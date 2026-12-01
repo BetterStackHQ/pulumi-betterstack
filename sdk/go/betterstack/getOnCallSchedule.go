@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetOnCallSchedule(ctx, &betterstack.LookupOnCallScheduleArgs{
-//				Name: pulumi.StringRef("Primary on-call"),
+//				Name: pulumi.StringRef("Backend on-call"),
 //			}, nil)
 //			if err != nil {
 //				return err

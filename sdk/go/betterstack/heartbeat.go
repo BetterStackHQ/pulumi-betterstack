@@ -136,7 +136,7 @@ type Heartbeat struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
 	CriticalAlert pulumi.BoolOutput `pulumi:"criticalAlert"`
-	// Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
 	// Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
 	Email pulumi.BoolOutput `pulumi:"email"`
@@ -235,7 +235,7 @@ type heartbeatState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
 	CriticalAlert *bool `pulumi:"criticalAlert"`
-	// Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
 	Email *bool `pulumi:"email"`
@@ -292,7 +292,7 @@ type HeartbeatState struct {
 	CreatedAt pulumi.StringPtrInput
 	// Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
 	CriticalAlert pulumi.BoolPtrInput
-	// Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
 	// Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
 	Email pulumi.BoolPtrInput
@@ -351,7 +351,7 @@ type heartbeatArgs struct {
 	Call *bool `pulumi:"call"`
 	// Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
 	CriticalAlert *bool `pulumi:"criticalAlert"`
-	// Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
 	Email *bool `pulumi:"email"`
@@ -397,7 +397,7 @@ type HeartbeatArgs struct {
 	Call pulumi.BoolPtrInput
 	// Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
 	CriticalAlert pulumi.BoolPtrInput
-	// Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
 	// Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
 	Email pulumi.BoolPtrInput
@@ -539,7 +539,7 @@ func (o HeartbeatOutput) CriticalAlert() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Heartbeat) pulumi.BoolOutput { return v.CriticalAlert }).(pulumi.BoolOutput)
 }
 
-// Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+// Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 func (o HeartbeatOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Heartbeat) pulumi.BoolOutput { return v.DeletionProtection }).(pulumi.BoolOutput)
 }

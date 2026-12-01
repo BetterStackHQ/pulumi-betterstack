@@ -16,7 +16,7 @@ import (
 //
 // ## Example Usage
 //
-// ### Create a dashboard section
+// ### Add a section for errors
 //
 // ```go
 // package main
@@ -30,8 +30,14 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewDashboardSection(ctx, "example", &betterstack.DashboardSectionArgs{
-//				DashboardId: pulumi.String("1234"),
+//			app, err := betterstack.NewDashboard(ctx, "app", &betterstack.DashboardArgs{
+//				Name: pulumi.String("Production app"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = betterstack.NewDashboardSection(ctx, "errors", &betterstack.DashboardSectionArgs{
+//				DashboardId: app.ID(),
 //				Name:        pulumi.String("Errors"),
 //				Y:           pulumi.Int(10),
 //			})
@@ -44,7 +50,7 @@ import (
 //
 // ```
 //
-// ### Collapsed below the last chart
+// ### Collapse a section below the last chart
 //
 // ```go
 // package main
@@ -58,8 +64,14 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewDashboardSection(ctx, "collapsed_below_the_last_chart", &betterstack.DashboardSectionArgs{
-//				DashboardId: pulumi.String("1234"),
+//			app, err := betterstack.NewDashboard(ctx, "app", &betterstack.DashboardArgs{
+//				Name: pulumi.String("Production app"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = betterstack.NewDashboardSection(ctx, "background_jobs", &betterstack.DashboardSectionArgs{
+//				DashboardId: app.ID(),
 //				Name:        pulumi.String("Background jobs"),
 //				Collapsed:   pulumi.Bool(true),
 //			})

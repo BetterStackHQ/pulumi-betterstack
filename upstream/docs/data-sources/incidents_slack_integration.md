@@ -41,7 +41,7 @@ Set `id`, or filter attributes matching exactly one record.
   - `active`: The connected Slack account is active.
   - `account_inactive`: Slack reports the connected account as inactive.
 - `integration_type` (String) How incidents are posted to Slack.
-  - `legacy`: Posts every incident to the connected channel, as `verbose` does. Slack users can't alert escalation policies from it.
+  - `legacy`: Posts every incident to the connected channel, as `verbose` does. Slack users can't notify escalation policies from it.
   - `verbose`: Posts every incident to the connected channel.
   - `thread`: Starts a thread for each incident in the connected channel. Needs a paid plan.
   - `channel`: Creates a new channel for each incident. Needs a paid plan.
@@ -61,7 +61,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `post_timeline_events` (Boolean) Whether to post incident timeline events about e-mails, phone calls and integrations.
 - `post_incident_metadata` (Boolean) Whether to post incident metadata.
 - `post_status_page_updates` (Boolean) Whether to post status page updates. Turning it off clears `status_page_update_resources`.
-- `notify_alongside_primary_responder` (Boolean) Whether this channel is notified alongside the primary responder on incidents with no escalation policy.
+- `notify_alongside_primary_responder` (Boolean) Whether to post to the connected Slack channel when we notify the primary responder of an incident with no escalation policy.
 - `team_name` (String) Name of the team that owns this integration.
 
 <a id="nestedatt--channel_invitees"></a>
@@ -70,7 +70,7 @@ Set `id`, or filter attributes matching exactly one record.
 Read-Only:
 
 - `type` (String) What is invited. Valid values: `user`, `on_call_calendar`, `slack_user_group`.
-- `id` (String) ID of the on-call calendar or Slack user group. A user is `u123` or their e-mail, and is returned as `u123`. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
+- `id` (String) ID of the on-call schedule or Slack user group. A user is `u123` or their e-mail, and is returned as `u123`. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
 
 <a id="nestedatt--alert_options"></a>
 ### Nested Schema for `alert_options`
@@ -78,18 +78,18 @@ Read-Only:
 Read-Only:
 
 - `type` (String) Type of routing target.
-  - `team`: A team, alerted through the channels turned on in this entry.
-  - `policy`: An escalation policy. Responses use this value.
-  - `escalation_policy`: An escalation policy. Requests accept it as well as `policy`.
+  - `team`: A team, notified through the channels turned on in this entry.
+  - `policy`: An escalation policy.
+  - `escalation_policy`: An escalation policy, the same as `policy`.
 - `id` (String) A team's ID from [List teams](https://betterstack.com/docs/uptime/api/teams/list/), such as `t123`, or an escalation policy's ID from [List escalation policies](https://betterstack.com/docs/uptime/api/list-all-escalation-policies/).
 - `name` (String) Team or escalation policy name.
 - `team_id` (String) The escalation policy's team, as its team ID such as `t123`. Only on policy entries.
 - `team_name` (String) The escalation policy's team name. Only on policy entries.
-- `call` (Boolean) Whether to alert the team by phone call. Only on `team` entries.
-- `sms` (Boolean) Whether to alert the team by SMS. Only on `team` entries.
-- `email` (Boolean) Whether to alert the team by e-mail. Only on `team` entries.
-- `push` (Boolean) Whether to alert the team by push notification. Only on `team` entries.
-- `critical_alert` (Boolean) Whether to alert the team by critical push notification. Only on `team` entries.
+- `call` (Boolean) Whether to notify the team by phone call. Only on `team` entries.
+- `sms` (Boolean) Whether to notify the team by SMS. Only on `team` entries.
+- `email` (Boolean) Whether to notify the team by e-mail. Only on `team` entries.
+- `push` (Boolean) Whether to send the team a push notification. Only on `team` entries.
+- `critical_alert` (Boolean) Whether to send the team a critical alert. Only on `team` entries.
 
 <a id="nestedatt--status_page_update_resources"></a>
 ### Nested Schema for `status_page_update_resources`

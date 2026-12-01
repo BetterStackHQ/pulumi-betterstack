@@ -1,0 +1,1 @@
+terraform import betterstack_reserved_ip.example 12345

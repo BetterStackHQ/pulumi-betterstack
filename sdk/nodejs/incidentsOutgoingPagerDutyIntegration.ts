@@ -12,26 +12,26 @@ import * as utilities from "./utilities";
  *
  * ## Example Usage
  *
- * ### Send incidents to a PagerDuty service as critical
+ * ### Send as critical
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as betterstack from "@better_stack/pulumi";
  *
- * const sendIncidentsToAPagerdutyServiceAsCritical = new betterstack.IncidentsOutgoingPagerDutyIntegration("send_incidents_to_a_pagerduty_service_as_critical", {
+ * const sendAsCritical = new betterstack.IncidentsOutgoingPagerDutyIntegration("send_as_critical", {
  *     name: "Production on-call",
  *     key: "e93facc04764012d7bfb002500d5d1a6",
  *     severity: betterstack.IncidentsOutgoingPagerDutyIntegrationSeverity.Critical,
  * });
  * ```
  *
- * ### Send warnings only when an escalation policy step notifies PagerDuty
+ * ### Only when a policy notifies it
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as betterstack from "@better_stack/pulumi";
  *
- * const sendWarningsOnlyWhenAnEscalationPolicyStepNotifiesPagerduty = new betterstack.IncidentsOutgoingPagerDutyIntegration("send_warnings_only_when_an_escalation_policy_step_notifies_pagerduty", {
+ * const onlyWhenAPolicyNotifiesIt = new betterstack.IncidentsOutgoingPagerDutyIntegration("only_when_a_policy_notifies_it", {
  *     name: "Staging alerts",
  *     key: "a1b2c3d4e5f60718293a4b5c6d7e8f90",
  *     severity: betterstack.IncidentsOutgoingPagerDutyIntegrationSeverity.Warning,
@@ -84,7 +84,7 @@ export class IncidentsOutgoingPagerDutyIntegration extends pulumi.CustomResource
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Whether to alert this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it. Defaults to true.
+     * Whether to notify this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's notified only when a step of that policy notifies it. Defaults to true.
      */
     declare public readonly notifyAlongsidePrimaryResponder: pulumi.Output<boolean>;
     /**
@@ -157,7 +157,7 @@ export interface IncidentsOutgoingPagerDutyIntegrationState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Whether to alert this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it. Defaults to true.
+     * Whether to notify this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's notified only when a step of that policy notifies it. Defaults to true.
      */
     notifyAlongsidePrimaryResponder?: pulumi.Input<boolean | undefined>;
     /**
@@ -187,7 +187,7 @@ export interface IncidentsOutgoingPagerDutyIntegrationArgs {
      */
     name: pulumi.Input<string>;
     /**
-     * Whether to alert this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it. Defaults to true.
+     * Whether to notify this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's notified only when a step of that policy notifies it. Defaults to true.
      */
     notifyAlongsidePrimaryResponder?: pulumi.Input<boolean | undefined>;
     /**

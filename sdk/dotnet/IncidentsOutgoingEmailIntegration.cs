@@ -14,7 +14,7 @@ namespace Pulumi.BetterStack
     /// 
     /// ## Example Usage
     /// 
-    /// ### E-mail a client's team with a custom subject
+    /// ### Custom subject
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -24,7 +24,7 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var eMailAClientSTeamWithACustomSubject = new BetterStack.IncidentsOutgoingEmailIntegration("e_mail_a_client_s_team_with_a_custom_subject", new()
+    ///     var customSubject = new BetterStack.IncidentsOutgoingEmailIntegration("custom_subject", new()
     ///     {
     ///         Name = "Client distribution list",
     ///         Recipients = new[]
@@ -53,7 +53,7 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// ### E-mail executives only when incidents start and are resolved
+    /// ### Only start and resolve
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -63,7 +63,7 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var eMailExecutivesOnlyWhenIncidentsStartAndAreResolved = new BetterStack.IncidentsOutgoingEmailIntegration("e_mail_executives_only_when_incidents_start_and_are_resolved", new()
+    ///     var onlyStartAndResolve = new BetterStack.IncidentsOutgoingEmailIntegration("only_start_and_resolve", new()
     ///     {
     ///         Name = "Executive updates",
     ///         Recipients = new[]

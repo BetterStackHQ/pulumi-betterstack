@@ -171,11 +171,11 @@ export class StatusPage extends pulumi.CustomResource {
      */
     declare public readonly darkLogoRemoteUrl: pulumi.Output<string | undefined>;
     /**
-     * The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+     * The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
      */
     declare public readonly darkLogoUrl: pulumi.Output<string | undefined>;
     /**
-     * Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+     * Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      */
     declare public readonly deletionProtection: pulumi.Output<boolean>;
     /**
@@ -183,7 +183,7 @@ export class StatusPage extends pulumi.CustomResource {
      */
     declare public readonly design: pulumi.Output<string>;
     /**
-     * The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+     * The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
      */
     declare public readonly faviconRemoteUrl: pulumi.Output<string | undefined>;
     /**
@@ -215,7 +215,7 @@ export class StatusPage extends pulumi.CustomResource {
      */
     declare public readonly logoRemoteUrl: pulumi.Output<string | undefined>;
     /**
-     * The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+     * The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
      */
     declare public readonly logoUrl: pulumi.Output<string | undefined>;
     /**
@@ -466,11 +466,11 @@ export interface StatusPageState {
      */
     darkLogoRemoteUrl?: pulumi.Input<string | undefined>;
     /**
-     * The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+     * The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
      */
     darkLogoUrl?: pulumi.Input<string | undefined>;
     /**
-     * Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+     * Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
@@ -478,7 +478,7 @@ export interface StatusPageState {
      */
     design?: pulumi.Input<string | enums.StatusPageDesign | undefined>;
     /**
-     * The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+     * The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
      */
     faviconRemoteUrl?: pulumi.Input<string | undefined>;
     /**
@@ -510,7 +510,7 @@ export interface StatusPageState {
      */
     logoRemoteUrl?: pulumi.Input<string | undefined>;
     /**
-     * The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+     * The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
      */
     logoUrl?: pulumi.Input<string | undefined>;
     /**
@@ -636,11 +636,11 @@ export interface StatusPageArgs {
      */
     darkLogoRemoteUrl?: pulumi.Input<string | undefined>;
     /**
-     * The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+     * The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
      */
     darkLogoUrl?: pulumi.Input<string | undefined>;
     /**
-     * Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+     * Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
@@ -648,7 +648,7 @@ export interface StatusPageArgs {
      */
     design?: pulumi.Input<string | enums.StatusPageDesign | undefined>;
     /**
-     * The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+     * The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
      */
     faviconRemoteUrl?: pulumi.Input<string | undefined>;
     /**
@@ -676,7 +676,7 @@ export interface StatusPageArgs {
      */
     logoRemoteUrl?: pulumi.Input<string | undefined>;
     /**
-     * The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+     * The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
      */
     logoUrl?: pulumi.Input<string | undefined>;
     /**

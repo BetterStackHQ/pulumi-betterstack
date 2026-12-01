@@ -209,30 +209,30 @@ class IncidentsSplunkOnCallIntegration(pulumi.CustomResource):
 
         ## Example Usage
 
-        ### Forward incidents to a Splunk On-Call routing key
+        ### Forward every incident
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        forward_incidents_to_a_splunk_on_call_routing_key = betterstack.IncidentsSplunkOnCallIntegration("forward_incidents_to_a_splunk_on_call_routing_key",
+        forward_every_incident = betterstack.IncidentsSplunkOnCallIntegration("forward_every_incident",
             name="Production alerts",
             url="https://alert.victorops.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/production")
         ```
 
-        ### Forward only when an escalation policy step notifies Splunk On-Call
+        ### Only when a policy notifies it
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        forward_only_when_an_escalation_policy_step_notifies_splunk_on_call = betterstack.IncidentsSplunkOnCallIntegration("forward_only_when_an_escalation_policy_step_notifies_splunk_on_call",
+        only_when_a_policy_notifies_it = betterstack.IncidentsSplunkOnCallIntegration("only_when_a_policy_notifies_it",
             name="Database escalations",
             url="https://alert.victorops.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/database",
             notify_alongside_primary_responder=False)
         ```
 
-        > Use only IDs from [List Splunk On-Call integrations](https://betterstack.com/docs/uptime/api/list-all-splunk-on-call-integrations/). Getting, updating or deleting a Splunk On-Call integration also accepts the ID of an outgoing webhook integration, and then acts on that webhook.
+        > Updating or deleting a Splunk On-Call integration with the ID of an outgoing webhook integration acts on that webhook. Use only IDs from [List Splunk On-Call integrations](https://betterstack.com/docs/uptime/api/list-all-splunk-on-call-integrations/).
 
         ## Import
 
@@ -261,30 +261,30 @@ class IncidentsSplunkOnCallIntegration(pulumi.CustomResource):
 
         ## Example Usage
 
-        ### Forward incidents to a Splunk On-Call routing key
+        ### Forward every incident
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        forward_incidents_to_a_splunk_on_call_routing_key = betterstack.IncidentsSplunkOnCallIntegration("forward_incidents_to_a_splunk_on_call_routing_key",
+        forward_every_incident = betterstack.IncidentsSplunkOnCallIntegration("forward_every_incident",
             name="Production alerts",
             url="https://alert.victorops.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/production")
         ```
 
-        ### Forward only when an escalation policy step notifies Splunk On-Call
+        ### Only when a policy notifies it
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        forward_only_when_an_escalation_policy_step_notifies_splunk_on_call = betterstack.IncidentsSplunkOnCallIntegration("forward_only_when_an_escalation_policy_step_notifies_splunk_on_call",
+        only_when_a_policy_notifies_it = betterstack.IncidentsSplunkOnCallIntegration("only_when_a_policy_notifies_it",
             name="Database escalations",
             url="https://alert.victorops.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/database",
             notify_alongside_primary_responder=False)
         ```
 
-        > Use only IDs from [List Splunk On-Call integrations](https://betterstack.com/docs/uptime/api/list-all-splunk-on-call-integrations/). Getting, updating or deleting a Splunk On-Call integration also accepts the ID of an outgoing webhook integration, and then acts on that webhook.
+        > Updating or deleting a Splunk On-Call integration with the ID of an outgoing webhook integration acts on that webhook. Use only IDs from [List Splunk On-Call integrations](https://betterstack.com/docs/uptime/api/list-all-splunk-on-call-integrations/).
 
         ## Import
 

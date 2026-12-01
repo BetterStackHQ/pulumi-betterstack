@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetDashboardTemplate
     {
         /// <summary>
-        /// A prebuilt dashboard template that can be exported and imported to create a dashboard.
+        /// A prebuilt dashboard template you can create a dashboard from.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -40,7 +40,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetDashboardTemplateResult>("betterstack:index/getDashboardTemplate:getDashboardTemplate", args ?? new GetDashboardTemplateArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A prebuilt dashboard template that can be exported and imported to create a dashboard.
+        /// A prebuilt dashboard template you can create a dashboard from.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -68,7 +68,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetDashboardTemplateResult>("betterstack:index/getDashboardTemplate:getDashboardTemplate", args ?? new GetDashboardTemplateInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A prebuilt dashboard template that can be exported and imported to create a dashboard.
+        /// A prebuilt dashboard template you can create a dashboard from.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 

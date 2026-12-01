@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetTeamMember.Invoke(new()
         ///     {
-        ///         Email = "alice@example.com",
+        ///         Email = "new.user@example.com",
         ///     });
         /// 
         /// });
@@ -50,7 +50,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetTeamMember.Invoke(new()
         ///     {
-        ///         Email = "alice@example.com",
+        ///         Email = "new.user@example.com",
         ///     });
         /// 
         /// });
@@ -74,7 +74,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetTeamMember.Invoke(new()
         ///     {
-        ///         Email = "alice@example.com",
+        ///         Email = "new.user@example.com",
         ///     });
         /// 
         /// });
@@ -146,7 +146,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string CreatedAt;
         /// <summary>
-        /// Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        /// Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         /// </summary>
         public readonly bool DeletionProtection;
         /// <summary>

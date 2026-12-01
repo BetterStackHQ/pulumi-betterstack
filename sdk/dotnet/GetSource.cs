@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetSource.Invoke(new()
         ///     {
-        ///         Name = "Nginx",
+        ///         Name = "Production servers",
         ///     });
         /// 
         /// });
@@ -56,7 +56,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetSource.Invoke(new()
         ///     {
-        ///         Name = "Nginx",
+        ///         Name = "Production servers",
         ///     });
         /// 
         /// });
@@ -86,7 +86,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetSource.Invoke(new()
         ///     {
-        ///         Name = "Nginx",
+        ///         Name = "Production servers",
         ///     });
         /// 
         /// });

@@ -18,6 +18,8 @@ import * as utilities from "./utilities";
  *
  * const example = betterstack.getMetadata({
  *     ownerType: "Monitor",
+ *     ownerId: "2",
+ *     key: "Owner",
  * });
  * ```
  *
@@ -28,6 +30,7 @@ export function getMetadata(args?: GetMetadataArgs, opts?: pulumi.InvokeOptions)
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("betterstack:index/getMetadata:getMetadata", {
         "id": args.id,
+        "key": args.key,
         "ownerId": args.ownerId,
         "ownerType": args.ownerType,
         "teamId": args.teamId,
@@ -39,6 +42,7 @@ export function getMetadata(args?: GetMetadataArgs, opts?: pulumi.InvokeOptions)
  */
 export interface GetMetadataArgs {
     id?: string;
+    key?: string;
     ownerId?: string;
     ownerType?: string;
     teamId?: string;
@@ -68,6 +72,8 @@ export interface GetMetadataResult {
  *
  * const example = betterstack.getMetadata({
  *     ownerType: "Monitor",
+ *     ownerId: "2",
+ *     key: "Owner",
  * });
  * ```
  *
@@ -78,6 +84,7 @@ export function getMetadataOutput(args?: GetMetadataOutputArgs, opts?: pulumi.In
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("betterstack:index/getMetadata:getMetadata", {
         "id": args.id,
+        "key": args.key,
         "ownerId": args.ownerId,
         "ownerType": args.ownerType,
         "teamId": args.teamId,
@@ -89,6 +96,7 @@ export function getMetadataOutput(args?: GetMetadataOutputArgs, opts?: pulumi.In
  */
 export interface GetMetadataOutputArgs {
     id?: pulumi.Input<string | undefined>;
+    key?: pulumi.Input<string | undefined>;
     ownerId?: pulumi.Input<string | undefined>;
     ownerType?: pulumi.Input<string | undefined>;
     teamId?: pulumi.Input<string | undefined>;

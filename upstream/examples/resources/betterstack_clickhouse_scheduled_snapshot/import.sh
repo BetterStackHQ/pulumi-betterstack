@@ -1,0 +1,1 @@
+terraform import betterstack_clickhouse_scheduled_snapshot.example <clickhouse_id>/12345

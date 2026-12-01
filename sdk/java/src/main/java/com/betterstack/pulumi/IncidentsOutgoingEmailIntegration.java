@@ -23,11 +23,11 @@ import javax.annotation.Nullable;
  * 
  * ## Example Usage
  * 
- * ### E-mail a client&#39;s team with a custom subject
+ * ### Custom subject
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -49,7 +49,7 @@ import javax.annotation.Nullable;
  *     }}{@code
  * 
  *     public static void stack(Context ctx) }{{@code
- *         var eMailAClientSTeamWithACustomSubject = new IncidentsOutgoingEmailIntegration("eMailAClientSTeamWithACustomSubject", IncidentsOutgoingEmailIntegrationArgs.builder()
+ *         var customSubject = new IncidentsOutgoingEmailIntegration("customSubject", IncidentsOutgoingEmailIntegrationArgs.builder()
  *             .name("Client distribution list")
  *             .recipients(            
  *                 IncidentsOutgoingEmailIntegrationRecipientArgs.builder()
@@ -71,11 +71,11 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * ### E-mail executives only when incidents start and are resolved
+ * ### Only start and resolve
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -97,7 +97,7 @@ import javax.annotation.Nullable;
  *     }}{@code
  * 
  *     public static void stack(Context ctx) }{{@code
- *         var eMailExecutivesOnlyWhenIncidentsStartAndAreResolved = new IncidentsOutgoingEmailIntegration("eMailExecutivesOnlyWhenIncidentsStartAndAreResolved", IncidentsOutgoingEmailIntegrationArgs.builder()
+ *         var onlyStartAndResolve = new IncidentsOutgoingEmailIntegration("onlyStartAndResolve", IncidentsOutgoingEmailIntegrationArgs.builder()
  *             .name("Executive updates")
  *             .recipients(            
  *                 IncidentsOutgoingEmailIntegrationRecipientArgs.builder()

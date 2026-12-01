@@ -9,27 +9,29 @@ import * as utilities from "./utilities";
  *
  * ## Example Usage
  *
- * ### Create a dashboard section
+ * ### Add a section for errors
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as betterstack from "@better_stack/pulumi";
  *
- * const example = new betterstack.DashboardSection("example", {
- *     dashboardId: "1234",
+ * const app = new betterstack.Dashboard("app", {name: "Production app"});
+ * const errors = new betterstack.DashboardSection("errors", {
+ *     dashboardId: app.id,
  *     name: "Errors",
  *     y: 10,
  * });
  * ```
  *
- * ### Collapsed below the last chart
+ * ### Collapse a section below the last chart
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as betterstack from "@better_stack/pulumi";
  *
- * const collapsedBelowTheLastChart = new betterstack.DashboardSection("collapsed_below_the_last_chart", {
- *     dashboardId: "1234",
+ * const app = new betterstack.Dashboard("app", {name: "Production app"});
+ * const backgroundJobs = new betterstack.DashboardSection("background_jobs", {
+ *     dashboardId: app.id,
  *     name: "Background jobs",
  *     collapsed: true,
  * });

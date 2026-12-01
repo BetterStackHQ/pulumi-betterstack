@@ -29,7 +29,7 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetDashboardChart(ctx, &betterstack.LookupDashboardChartArgs{
 //				DashboardId: "12345",
-//				Name:        pulumi.StringRef("CPU Usage"),
+//				Name:        pulumi.StringRef("Errors"),
 //			}, nil)
 //			if err != nil {
 //				return err

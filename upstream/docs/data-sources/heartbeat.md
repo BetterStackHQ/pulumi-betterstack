@@ -13,7 +13,7 @@ A heartbeat watches a cron job or background service. Your job requests the hear
 
 ```terraform
 data "betterstack_heartbeat" "example" {
-  name = "Testing heartbeat"
+  name = "Nightly database backup"
 }
 ```
 
@@ -62,7 +62,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `updated_at` (String (RFC 3339)) When the heartbeat was last updated.
 - `team_name` (String) Name of the team that owns this heartbeat.
 - `metadata` (Attributes Map) Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as `u123` and team references as `t123`. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Values under one key must all be the same type and can't repeat. Each key holds its list under `values`, for example `{ owner = { values = [ ... ] } }`. (see [below for nested schema](#nestedatt--metadata))
-- `deletion_protection` (Boolean) Whether destroying or replacing this heartbeat is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+- `deletion_protection` (Boolean) Whether destroying or replacing this heartbeat is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 
 <a id="nestedatt--metadata"></a>
 ### Nested Schema for `metadata`

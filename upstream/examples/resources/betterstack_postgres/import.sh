@@ -1,0 +1,1 @@
+terraform import betterstack_postgres.example 12345

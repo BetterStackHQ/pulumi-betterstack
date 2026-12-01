@@ -14,7 +14,7 @@ namespace Pulumi.BetterStack
     /// 
     /// ## Example Usage
     /// 
-    /// ### Create metadata
+    /// ### Tag a monitor with the team that owns it
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -24,28 +24,31 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var example = new BetterStack.Metadata("example", new()
+    ///     var website = new BetterStack.Monitor("website", new()
     ///     {
-    ///         Key = "Key 1",
+    ///         Url = "https://uptime.betterstack.com",
+    ///         PronounceableName = "Website",
+    ///     });
+    /// 
+    ///     var owner = new BetterStack.Metadata("owner", new()
+    ///     {
+    ///         OwnerType = "Monitor",
+    ///         OwnerId = website.Id,
+    ///         Key = "Owner",
     ///         Values = new[]
     ///         {
     ///             new BetterStack.Inputs.MetadataValueArgs
     ///             {
-    ///                 Value = "Value 1",
-    ///             },
-    ///             new BetterStack.Inputs.MetadataValueArgs
-    ///             {
-    ///                 Value = "Value 2",
+    ///                 Type = "String",
+    ///                 Value = "Platform team",
     ///             },
     ///         },
-    ///         OwnerId = "2",
-    ///         OwnerType = "Monitor",
     ///     });
     /// 
     /// });
     /// ```
     /// 
-    /// ### Typed values
+    /// ### Point a monitor at the escalation policy that owns it
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -55,52 +58,51 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var typedValues = new BetterStack.Metadata("typed_values", new()
+    ///     var high = BetterStack.GetSeverity.Invoke(new()
     ///     {
-    ///         Key = "Key 1",
-    ///         Values = new[]
-    ///         {
-    ///             new BetterStack.Inputs.MetadataValueArgs
-    ///             {
-    ///                 Type = "User",
-    ///                 ItemId = "u123",
-    ///             },
-    ///             new BetterStack.Inputs.MetadataValueArgs
-    ///             {
-    ///                 Type = "User",
-    ///                 Email = "alice@example.com",
-    ///             },
-    ///         },
-    ///         OwnerId = "2",
-    ///         OwnerType = "Monitor",
+    ///         Name = "High severity",
     ///     });
     /// 
-    /// });
-    /// ```
-    /// 
-    /// ### Merge values
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using BetterStack = Pulumi.BetterStack;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var mergeValues = new BetterStack.Metadata("merge_values", new()
+    ///     var payments = new BetterStack.EscalationPolicy("payments", new()
     ///     {
-    ///         Key = "Key 1",
+    ///         Name = "Payments on-call",
+    ///         Steps = new[]
+    ///         {
+    ///             new BetterStack.Inputs.EscalationPolicyStepArgs
+    ///             {
+    ///                 Type = "escalation",
+    ///                 WaitBefore = 0,
+    ///                 SeverityId = high.Apply(getSeverityResult =&gt; getSeverityResult.Id),
+    ///                 StepMembers = new[]
+    ///                 {
+    ///                     new BetterStack.Inputs.EscalationPolicyStepStepMemberArgs
+    ///                     {
+    ///                         Type = "current_on_call",
+    ///                     },
+    ///                 },
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var checkout = new BetterStack.Monitor("checkout", new()
+    ///     {
+    ///         Url = "https://uptime.betterstack.com",
+    ///         PronounceableName = "Checkout",
+    ///     });
+    /// 
+    ///     var escalation = new BetterStack.Metadata("escalation", new()
+    ///     {
+    ///         OwnerType = "Monitor",
+    ///         OwnerId = checkout.Id,
+    ///         Key = "Escalation policy",
     ///         Values = new[]
     ///         {
     ///             new BetterStack.Inputs.MetadataValueArgs
     ///             {
-    ///                 Value = "Value 3",
+    ///                 Type = "EscalationPolicy",
+    ///                 ItemId = payments.Id,
     ///             },
     ///         },
-    ///         Mode = BetterStack.MetadataMode.Merge,
-    ///         OwnerId = "2",
-    ///         OwnerType = "Monitor",
     ///     });
     /// 
     /// });
@@ -114,7 +116,7 @@ namespace Pulumi.BetterStack
     /// 
     /// ## Import
     /// 
-    /// Import an existing metadata by its ID. Get the ID from the matching get function, which finds it by `OwnerType` or `OwnerId`.
+    /// Import an existing metadata by its ID. Get the ID from the matching get function, which finds it by `OwnerType`, `OwnerId` or `Key`.
     /// 
     /// ```sh
     /// $ pulumi import betterstack:index/metadata:Metadata example 12345

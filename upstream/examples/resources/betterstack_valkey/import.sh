@@ -1,0 +1,1 @@
+terraform import betterstack_valkey.example 12345

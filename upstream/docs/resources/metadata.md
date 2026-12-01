@@ -11,37 +11,44 @@ Metadata is a key with one or more values that you attach to a monitor, heartbea
 
 ## Example Usage
 
-### Create metadata
+### Tag a monitor with the team that owns it
 
 ```terraform
-resource "betterstack_metadata" "example" {
-  key        = "Key 1"
-  values     = [{ value = "Value 1" }, { value = "Value 2" }]
-  owner_id   = "2"
+resource "betterstack_monitor" "website" {
+  url                = "https://uptime.betterstack.com"
+  pronounceable_name = "Website"
+}
+
+resource "betterstack_metadata" "owner" {
   owner_type = "Monitor"
+  owner_id   = betterstack_monitor.website.id
+  key        = "Owner"
+  values     = [{ type = "String", value = "Platform team" }]
 }
 ```
 
-### Typed values
+### Point a monitor at the escalation policy that owns it
 
 ```terraform
-resource "betterstack_metadata" "typed_values" {
-  key        = "Key 1"
-  values     = [{ type = "User", item_id = "u123" }, { type = "User", email = "alice@example.com" }]
-  owner_id   = "2"
-  owner_type = "Monitor"
+data "betterstack_severity" "high" {
+  name = "High severity"
 }
-```
 
-### Merge values
+resource "betterstack_escalation_policy" "payments" {
+  name  = "Payments on-call"
+  steps = [{ type = "escalation", wait_before = 0, severity_id = data.betterstack_severity.high.id, step_members = [{ type = "current_on_call" }] }]
+}
 
-```terraform
-resource "betterstack_metadata" "merge_values" {
-  key        = "Key 1"
-  values     = [{ value = "Value 3" }]
-  mode       = "merge"
-  owner_id   = "2"
+resource "betterstack_monitor" "checkout" {
+  url                = "https://uptime.betterstack.com"
+  pronounceable_name = "Checkout"
+}
+
+resource "betterstack_metadata" "escalation" {
   owner_type = "Monitor"
+  owner_id   = betterstack_monitor.checkout.id
+  key        = "Escalation policy"
+  values     = [{ type = "EscalationPolicy", item_id = betterstack_escalation_policy.payments.id }]
 }
 ```
 
@@ -85,7 +92,7 @@ Optional:
 
 ## Import
 
-Import an existing metadata by its ID. Get the ID from the [`betterstack_metadata` data source](../data-sources/metadata.md), which finds it by `owner_type` or `owner_id`.
+Import an existing metadata by its ID. Get the ID from the [`betterstack_metadata` data source](../data-sources/metadata.md), which finds it by `owner_type`, `owner_id` or `key`.
 
 With Terraform 1.5 or later, use an `import` block:
 

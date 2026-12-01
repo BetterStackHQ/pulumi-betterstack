@@ -26,6 +26,7 @@ class ProviderArgs:
                  api_retry_wait_min: pulumi.Input[Optional[_builtins.int]] = None,
                  api_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  api_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 availability_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                  team_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -38,6 +39,7 @@ class ProviderArgs:
         :param pulumi.Input[_builtins.int] api_retry_wait_min: The shortest wait before a retry, in seconds. Defaults to 10.
         :param pulumi.Input[_builtins.int] api_timeout: How long one request may take, in seconds. Defaults to 60, and 0 turns the timeout off.
         :param pulumi.Input[_builtins.str] api_token: Better Stack API token. Falls back to the BETTERSTACK_API_TOKEN environment variable.
+        :param pulumi.Input[_builtins.str] availability_zone: The zone, such as us-west-2a. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
         :param pulumi.Input[_builtins.str] endpoint: The API base URL to use instead of Better Stack's, such as a test server.
         :param pulumi.Input[_builtins.str] team_id: Selects the team when the API token can reach several.
         """
@@ -55,6 +57,8 @@ class ProviderArgs:
             pulumi.set(__self__, "api_timeout", api_timeout)
         if api_token is not None:
             pulumi.set(__self__, "api_token", api_token)
+        if availability_zone is not None:
+            pulumi.set(__self__, "availability_zone", availability_zone)
         if endpoint is not None:
             pulumi.set(__self__, "endpoint", endpoint)
         if team_id is not None:
@@ -145,6 +149,18 @@ class ProviderArgs:
         pulumi.set(self, "api_token", value)
 
     @_builtins.property
+    @pulumi.getter(name="availabilityZone")
+    def availability_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The zone, such as us-west-2a. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
+        """
+        return pulumi.get(self, "availability_zone")
+
+    @availability_zone.setter
+    def availability_zone(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "availability_zone", value)
+
+    @_builtins.property
     @pulumi.getter
     def endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -182,6 +198,7 @@ class Provider(pulumi.ProviderResource):
                  api_retry_wait_min: pulumi.Input[Optional[_builtins.int]] = None,
                  api_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  api_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 availability_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -201,6 +218,7 @@ class Provider(pulumi.ProviderResource):
         :param pulumi.Input[_builtins.int] api_retry_wait_min: The shortest wait before a retry, in seconds. Defaults to 10.
         :param pulumi.Input[_builtins.int] api_timeout: How long one request may take, in seconds. Defaults to 60, and 0 turns the timeout off.
         :param pulumi.Input[_builtins.str] api_token: Better Stack API token. Falls back to the BETTERSTACK_API_TOKEN environment variable.
+        :param pulumi.Input[_builtins.str] availability_zone: The zone, such as us-west-2a. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
         :param pulumi.Input[_builtins.str] endpoint: The API base URL to use instead of Better Stack's, such as a test server.
         :param pulumi.Input[_builtins.str] team_id: Selects the team when the API token can reach several.
         """
@@ -239,6 +257,7 @@ class Provider(pulumi.ProviderResource):
                  api_retry_wait_min: pulumi.Input[Optional[_builtins.int]] = None,
                  api_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  api_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 availability_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -257,6 +276,7 @@ class Provider(pulumi.ProviderResource):
             __props__.__dict__["api_retry_wait_min"] = pulumi.Output.from_input(api_retry_wait_min).apply(pulumi.runtime.to_json) if api_retry_wait_min is not None else None
             __props__.__dict__["api_timeout"] = pulumi.Output.from_input(api_timeout).apply(pulumi.runtime.to_json) if api_timeout is not None else None
             __props__.__dict__["api_token"] = None if api_token is None else pulumi.Output.secret(api_token)
+            __props__.__dict__["availability_zone"] = availability_zone
             __props__.__dict__["endpoint"] = endpoint
             __props__.__dict__["team_id"] = team_id
         secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["apiToken"])
@@ -274,6 +294,14 @@ class Provider(pulumi.ProviderResource):
         Better Stack API token. Falls back to the BETTERSTACK_API_TOKEN environment variable.
         """
         return pulumi.get(self, "api_token")
+
+    @_builtins.property
+    @pulumi.getter(name="availabilityZone")
+    def availability_zone(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The zone, such as us-west-2a. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
+        """
+        return pulumi.get(self, "availability_zone")
 
     @_builtins.property
     @pulumi.getter

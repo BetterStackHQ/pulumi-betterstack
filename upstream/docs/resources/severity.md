@@ -13,32 +13,27 @@ A named alerting level, such as low or high, that sets how people are alerted wh
 
 ## Example Usage
 
-### Create a severity
+### Call and text people for critical incidents
 
 ```terraform
-resource "betterstack_severity" "example" {
-  name  = "New severity"
-  sms   = false
-  call  = true
-  email = false
-  push  = true
+resource "betterstack_severity" "critical" {
+  name = "Critical"
+  call = true
+  sms  = true
 }
 ```
 
-### In a severity group
+### Group severities
 
 ```terraform
-resource "betterstack_severity_group" "example" {
+resource "betterstack_severity_group" "customer_facing" {
   name = "Customer-facing"
 }
 
-resource "betterstack_severity" "in_severity_group" {
-  name              = "New severity"
-  sms               = false
+resource "betterstack_severity" "outage" {
+  name              = "Customer-facing outage"
   call              = true
-  email             = false
-  push              = true
-  severity_group_id = betterstack_severity_group.example.id
+  severity_group_id = betterstack_severity_group.customer_facing.id
 }
 ```
 

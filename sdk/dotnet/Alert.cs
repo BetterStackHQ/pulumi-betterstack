@@ -74,8 +74,6 @@ namespace Pulumi.BetterStack
     /// 
     /// &gt; The `EscalationTarget` attribute holds the ID of an escalation policy in Incidents.
     /// 
-    /// &gt; With an OAuth token, the user needs the dashboards permission, and the alert's resource group can also deny access.
-    /// 
     /// ## Import
     /// 
     /// Import an existing alert by its ID. Get the ID from the matching get function, which finds it by `DashboardId`, `ChartId`, `ExplorationId` or `Name`.

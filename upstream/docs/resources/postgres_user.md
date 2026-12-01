@@ -1,0 +1,71 @@
+---
+page_title: "betterstack_postgres_user Resource - terraform-provider-betterstack"
+subcategory: "Cloud"
+description: |-
+  A user of a PostgreSQL instance, with its access level on each database.
+---
+
+# betterstack_postgres_user (Resource)
+
+A user of a PostgreSQL instance, with its access level on each database.
+
+## Example Usage
+
+```terraform
+provider "betterstack" {
+  availability_zone = "us-west-2a"
+}
+
+resource "betterstack_postgres" "example" {
+  name    = "example"
+  type    = "PG1"
+  team_id = "t123"
+}
+
+resource "betterstack_postgres_user" "example" {
+  postgres_id = betterstack_postgres.example.id
+  username    = "example"
+}
+```
+
+## Schema
+
+### Address
+
+This object lives under a parent collection, so its parent is part of its address.
+
+- `postgres_id` (String, Required) The ID of the parent this postgres belongs to. Changing it replaces the resource.
+
+### Required
+
+- `username` (String, Forces replacement) The user name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, starting with a letter or an underscore. Can't be changed after the user is created. Can't be `postgres` or `pgbouncer` or start with `pg_`.
+
+### Optional
+
+- `privileges` (Dynamic, Computed) The user's access to each database, as an object that maps a database name to `none`, `read`, `read_write` or `all`. A database that isn't in the object gets no access. Each key must be a database of this instance. Leave it out on create for no access to any database. An update replaces the whole object, and leaving it out removes all access.
+
+### Read-Only
+
+- `id` (String) The ID of this PostgreSQL user.
+- `id` (String) The user's ID, a UUID.
+- `default_user` (Boolean) Whether this is the instance's default `admin` user. We manage the default user's access, and the default user can't be deleted.
+- `created_at` (String (RFC 3339)) When the user was created.
+
+## Import
+
+Import an existing PostgreSQL user by its ID as `postgres_id/id`.
+
+With Terraform 1.5 or later, use an `import` block:
+
+```terraform
+import {
+  to = betterstack_postgres_user.example
+  id = "<postgres_id>/12345"
+}
+```
+
+Or run `terraform import`:
+
+```shell
+terraform import betterstack_postgres_user.example <postgres_id>/12345
+```

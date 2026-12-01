@@ -14,6 +14,8 @@ Metadata is a key with one or more values that you attach to a monitor, heartbea
 ```terraform
 data "betterstack_metadata" "example" {
   owner_type = "Monitor"
+  owner_id   = "2"
+  key        = "Owner"
 }
 ```
 
@@ -26,6 +28,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `id` (String) Look up by id.
 - `owner_type` (String) Type of object this metadata is attached to, one of `Monitor`, `Heartbeat`, `Incident`, `WebhookIntegration`, `EmailIntegration`, `IncomingWebhook`, `AmazonSnsIntegration` or `CallRouting`. Create and update accept every type except `CallRouting`. Changing it together with `owner_id` moves the key to another object.
 - `owner_id` (String) ID of the object this metadata is attached to.
+- `key` (String) Metadata key. Renaming it keeps the entry's ID and values.
 
 ### Optional
 
@@ -33,7 +36,6 @@ Set `id`, or filter attributes matching exactly one record.
 
 ### Read-Only
 
-- `key` (String) Metadata key. Renaming it keeps the entry's ID and values.
 - `values` (Attributes List) Values attached to the key. (see [below for nested schema](#nestedatt--values))
 - `mode` (String) What create does when the object already has this key.
   - `replace`: Overwrites the key's values.

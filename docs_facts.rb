@@ -106,14 +106,14 @@ def install_list
     "* Python: #{l[:pypi]}",
     "* Go: #{l[:go]}",
     "* .NET: #{l[:nuget]}",
-    "* Java: #{l[:maven]} (package `#{packages[:java_package]}`)"
+    "* Java: #{l[:maven]}, package `#{packages[:java_package]}`"
   ].join("\n")
 end
 
 def vendor_packages
   l = package_links
   "- Packages: npm #{l[:npm]}, PyPI #{l[:pypi]}, NuGet #{l[:nuget]}, Maven Central #{l[:maven]} " \
-    "(package `#{packages[:java_package]}`), Go `#{packages[:go]}`"
+    "with package `#{packages[:java_package]}`, Go `#{packages[:go]}`"
 end
 
 def config_table

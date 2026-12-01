@@ -14,7 +14,7 @@ namespace Pulumi.BetterStack
     /// 
     /// ## Example Usage
     /// 
-    /// ### Create an exploration
+    /// ### Chart the error rate
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -24,56 +24,19 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var example = new BetterStack.Exploration("example", new()
+    ///     var errors = new BetterStack.Exploration("errors", new()
     ///     {
     ///         Name = "Error Rate Analysis",
-    ///         DateRangeFrom = "now-3h",
-    ///         DateRangeTo = "now",
     ///         Chart = new BetterStack.Inputs.ExplorationChartArgs
     ///         {
     ///             ChartType = "line_chart",
-    ///             Description = "Shows error rates across all services",
-    ///             Settings = new BetterStack.Inputs.ExplorationChartSettingsArgs
-    ///             {
-    ///                 Unit = "auto",
-    ///                 DecimalPlaces = 0,
-    ///                 Legend = "shown_below",
-    ///                 Stacking = "dont_stack",
-    ///             },
     ///         },
     ///         Queries = new[]
     ///         {
     ///             new BetterStack.Inputs.ExplorationQueryArgs
     ///             {
-    ///                 Name = "Main Query",
     ///                 QueryType = "sql_expression",
-    ///                 SqlQuery = @"SELECT {{time}} AS time, count(*) AS value
-    /// FROM {{source}}
-    /// WHERE dt BETWEEN {{start_time}} AND {{end_time}}
-    ///   [[ AND match(JSONExtractString(raw, 'level'), {{level}}) ]]
-    /// GROUP BY time",
-    ///                 SourceVariable = "source",
-    ///             },
-    ///         },
-    ///         Variables = new[]
-    ///         {
-    ///             new BetterStack.Inputs.ExplorationVariableArgs
-    ///             {
-    ///                 Name = "source",
-    ///                 VariableType = "source",
-    ///                 Values = new[]
-    ///                 {
-    ///                     "123",
-    ///                 },
-    ///             },
-    ///             new BetterStack.Inputs.ExplorationVariableArgs
-    ///             {
-    ///                 Name = "level",
-    ///                 VariableType = "select_with_sql",
-    ///                 Values = new() { },
-    ///                 DefaultValues = new() { },
-    ///                 SqlDefinition = "JSONExtractString(raw, 'level')",
-    ///                 AllowMultipleValues = true,
+    ///                 SqlQuery = "SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time",
     ///             },
     ///         },
     ///     });
@@ -81,7 +44,7 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// ### In an exploration group
+    /// ### Keep an exploration in a group
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -91,64 +54,27 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var example = new BetterStack.ExplorationGroup("example", new()
+    ///     var production = new BetterStack.ExplorationGroup("production", new()
     ///     {
     ///         Name = "Production Monitoring",
     ///     });
     /// 
-    ///     var inExplorationGroup = new BetterStack.Exploration("in_exploration_group", new()
+    ///     var groupedErrors = new BetterStack.Exploration("grouped_errors", new()
     ///     {
     ///         Name = "Error Rate Analysis",
-    ///         DateRangeFrom = "now-3h",
-    ///         DateRangeTo = "now",
+    ///         ExplorationGroupId = production.Id,
     ///         Chart = new BetterStack.Inputs.ExplorationChartArgs
     ///         {
     ///             ChartType = "line_chart",
-    ///             Description = "Shows error rates across all services",
-    ///             Settings = new BetterStack.Inputs.ExplorationChartSettingsArgs
-    ///             {
-    ///                 Unit = "auto",
-    ///                 DecimalPlaces = 0,
-    ///                 Legend = "shown_below",
-    ///                 Stacking = "dont_stack",
-    ///             },
     ///         },
     ///         Queries = new[]
     ///         {
     ///             new BetterStack.Inputs.ExplorationQueryArgs
     ///             {
-    ///                 Name = "Main Query",
     ///                 QueryType = "sql_expression",
-    ///                 SqlQuery = @"SELECT {{time}} AS time, count(*) AS value
-    /// FROM {{source}}
-    /// WHERE dt BETWEEN {{start_time}} AND {{end_time}}
-    ///   [[ AND match(JSONExtractString(raw, 'level'), {{level}}) ]]
-    /// GROUP BY time",
-    ///                 SourceVariable = "source",
+    ///                 SqlQuery = "SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time",
     ///             },
     ///         },
-    ///         Variables = new[]
-    ///         {
-    ///             new BetterStack.Inputs.ExplorationVariableArgs
-    ///             {
-    ///                 Name = "source",
-    ///                 VariableType = "source",
-    ///                 Values = new[]
-    ///                 {
-    ///                     "123",
-    ///                 },
-    ///             },
-    ///             new BetterStack.Inputs.ExplorationVariableArgs
-    ///             {
-    ///                 Name = "level",
-    ///                 VariableType = "select_with_sql",
-    ///                 Values = new() { },
-    ///                 DefaultValues = new() { },
-    ///                 SqlDefinition = "JSONExtractString(raw, 'level')",
-    ///                 AllowMultipleValues = true,
-    ///             },
-    ///         },
-    ///         ExplorationGroupId = example.Id,
     ///     });
     /// 
     /// });
@@ -212,7 +138,7 @@ namespace Pulumi.BetterStack
         public Output<string> Product { get; private set; } = null!;
 
         /// <summary>
-        /// The chart's queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `QueryType` uses. A 'sql_expression' query uses `SqlQuery` and `SourceVariable`. A 'tail_query' uses `WhereCondition` and `SourceVariable`. A `StaticText` query uses `StaticText`, and a `FunnelQuery` uses `FunnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
+        /// The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `QueryType` uses. A 'sql_expression' query uses `SqlQuery` and `SourceVariable`. A 'tail_query' uses `WhereCondition` and `SourceVariable`. A `StaticText` query uses `StaticText`, and a `FunnelQuery` uses `FunnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
         /// </summary>
         [Output("queries")]
         public Output<ImmutableArray<Outputs.ExplorationQuery>> Queries { get; private set; } = null!;
@@ -340,7 +266,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.ExplorationQueryArgs>? _queries;
 
         /// <summary>
-        /// The chart's queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `QueryType` uses. A 'sql_expression' query uses `SqlQuery` and `SourceVariable`. A 'tail_query' uses `WhereCondition` and `SourceVariable`. A `StaticText` query uses `StaticText`, and a `FunnelQuery` uses `FunnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
+        /// The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `QueryType` uses. A 'sql_expression' query uses `SqlQuery` and `SourceVariable`. A 'tail_query' uses `WhereCondition` and `SourceVariable`. A `StaticText` query uses `StaticText`, and a `FunnelQuery` uses `FunnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
         /// </summary>
         public InputList<Inputs.ExplorationQueryArgs> Queries
         {
@@ -432,7 +358,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.ExplorationQueryGetArgs>? _queries;
 
         /// <summary>
-        /// The chart's queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `QueryType` uses. A 'sql_expression' query uses `SqlQuery` and `SourceVariable`. A 'tail_query' uses `WhereCondition` and `SourceVariable`. A `StaticText` query uses `StaticText`, and a `FunnelQuery` uses `FunnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
+        /// The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `QueryType` uses. A 'sql_expression' query uses `SqlQuery` and `SourceVariable`. A 'tail_query' uses `WhereCondition` and `SourceVariable`. A `StaticText` query uses `StaticText`, and a `FunnelQuery` uses `FunnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
         /// </summary>
         public InputList<Inputs.ExplorationQueryGetArgs> Queries
         {

@@ -18,7 +18,7 @@ public final class GetTeamMemberResult {
      */
     private String createdAt;
     /**
-     * @return Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+     * @return Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      * 
      */
     private Boolean deletionProtection;
@@ -77,7 +77,7 @@ public final class GetTeamMemberResult {
         return this.createdAt;
     }
     /**
-     * @return Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+     * @return Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      * 
      */
     public Boolean deletionProtection() {

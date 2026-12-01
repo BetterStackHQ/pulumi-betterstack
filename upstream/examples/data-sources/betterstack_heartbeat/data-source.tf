@@ -1,3 +1,3 @@
 data "betterstack_heartbeat" "example" {
-  name = "Testing heartbeat"
+  name = "Nightly database backup"
 }

@@ -57,7 +57,7 @@ func (r *TeamMemberResource) Schema(ctx context.Context, req resource.SchemaRequ
 		Attributes: map[string]schema.Attribute{
 			"id":                   schema.StringAttribute{Computed: true, Description: "The e-mail address, as the API stores it. Import takes it too.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"created_at":           schema.StringAttribute{Computed: true, Description: "When the user account was created. Absent on a pending invitation.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
-			"deletion_protection":  schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true), Description: "Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.", MarkdownDescription: "Whether destroying or replacing this team member is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack."},
+			"deletion_protection":  schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true), Description: "Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.", MarkdownDescription: "Whether destroying or replacing this team member is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack."},
 			"email":                schema.StringAttribute{Required: true, Description: "E-mail address. Required to invite, and can't be changed afterward.", PlanModifiers: []planmodifier.String{replaceWarningString{keyReplaceString{}, "betterstack_team_member"}}},
 			"first_name":           schema.StringAttribute{Computed: true, Description: "The member's first name, or null when they haven't set one. Absent on a pending invitation.", MarkdownDescription: "The member's first name, or `null` when they haven't set one. Absent on a pending invitation."},
 			"invited_at":           schema.StringAttribute{Computed: true, Description: "When the invitation was created. Present only on a pending invitation."},
@@ -304,9 +304,10 @@ func (r *TeamMemberResource) Update(ctx context.Context, req resource.UpdateRequ
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	if plan.RoleId.Equal(state.RoleId) && plan.Role.Equal(state.Role) {
-		// Only Terraform's own attributes changed (deletion_protection): nothing to send.
-		resp.State.Raw = stateFromPlan(req.Plan.Raw, req.State.Raw, map[string]interface{}{})
+	if onlyDeletionProtectionChanged(req.Plan.Raw, req.Config.Raw, req.State.Raw) {
+		// Only Terraform's own attributes changed (deletion_protection): nothing to send, and every
+		// value Terraform plans as unknown keeps the one in state.
+		resp.State.Raw = stateFromPlan(req.Plan.Raw, req.State.Raw, nil)
 		return
 	}
 	ctx = inStateTeam(ctx, state.TeamId.ValueString())

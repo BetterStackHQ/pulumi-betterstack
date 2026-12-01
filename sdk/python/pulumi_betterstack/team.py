@@ -35,7 +35,7 @@ class TeamArgs:
         The set of arguments for constructing a Team resource.
 
         :param pulumi.Input[_builtins.str] name: The team's name. Must be unique in the organization, ignoring letter case.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] incident_grouping_metadata_scope: Metadata keys whose values must match for incidents to be grouped. New teams start with `["Origin"]`. null groups the same way as `["Origin"]`. Defaults to `["Origin"]`.
         :param pulumi.Input[_builtins.int] incident_grouping_period: Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
         :param pulumi.Input[_builtins.str] logo_remote_url: The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
@@ -87,7 +87,7 @@ class TeamArgs:
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -238,7 +238,7 @@ class _TeamState:
         Input properties used for looking up and filtering Team resources.
 
         :param pulumi.Input[_builtins.str] created_at: When the team was created.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] incident_grouping_metadata_scope: Metadata keys whose values must match for incidents to be grouped. New teams start with `["Origin"]`. null groups the same way as `["Origin"]`. Defaults to `["Origin"]`.
         :param pulumi.Input[_builtins.int] incident_grouping_period: Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
         :param pulumi.Input[_builtins.str] logo_remote_url: The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
@@ -300,7 +300,7 @@ class _TeamState:
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -545,7 +545,7 @@ class Team(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] incident_grouping_metadata_scope: Metadata keys whose values must match for incidents to be grouped. New teams start with `["Origin"]`. null groups the same way as `["Origin"]`. Defaults to `["Origin"]`.
         :param pulumi.Input[_builtins.int] incident_grouping_period: Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
         :param pulumi.Input[_builtins.str] logo_remote_url: The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
@@ -709,7 +709,7 @@ class Team(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: When the team was created.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] incident_grouping_metadata_scope: Metadata keys whose values must match for incidents to be grouped. New teams start with `["Origin"]`. null groups the same way as `["Origin"]`. Defaults to `["Origin"]`.
         :param pulumi.Input[_builtins.int] incident_grouping_period: Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
         :param pulumi.Input[_builtins.str] logo_remote_url: The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
@@ -757,7 +757,7 @@ class Team(pulumi.CustomResource):
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         """
         return pulumi.get(self, "deletion_protection")
 

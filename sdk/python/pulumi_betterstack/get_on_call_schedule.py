@@ -141,7 +141,7 @@ def get_on_call_schedule(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_on_call_schedule(name="Primary on-call")
+    example = betterstack.get_on_call_schedule(name="Backend on-call")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -179,7 +179,7 @@ def get_on_call_schedule_output(id: pulumi.Input[Optional[Optional[_builtins.str
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_on_call_schedule(name="Primary on-call")
+    example = betterstack.get_on_call_schedule(name="Backend on-call")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

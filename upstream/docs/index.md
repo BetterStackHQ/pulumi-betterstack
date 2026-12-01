@@ -1,15 +1,15 @@
 ---
 page_title: "Better Stack Provider"
 description: |-
-  Manage Better Stack resources for uptime monitoring, on-call, telemetry and error tracking with one provider and one API token.
+  Manage Better Stack resources for uptime monitoring, on-call, telemetry and error tracking with one provider and one global API token.
 ---
 
 # Better Stack Provider
 
-The `betterstack` provider manages [Better Stack](https://betterstack.com) resources. It covers uptime monitors,
+The `betterstack` provider manages [Better Stack](https://betterstack.com) resources. The provider covers uptime monitors,
 heartbeats, on-call and escalation, status pages, log sources, collectors, dashboards, error tracking
-and everything else in the Better Stack API, with 57 resources, 61 data sources
-and one API token.
+and everything else in the Better Stack API, with 93 resources, 113 data sources
+and one global API token.
 
 Moving from the `better-uptime` or `logtail` provider? See the
 [migration guide](guides/migration.md).
@@ -41,6 +41,49 @@ resource "betterstack_monitor" "example" {
 }
 ```
 
+Monitors, heartbeats, sources and some other resources start with `deletion_protection = true`, so
+`terraform destroy` stops at them until you set it to `false` and run `terraform apply`.
+
+## API tokens
+
+A global API token works with every resource. Create one in [Better Stack → API tokens → Global tokens](https://betterstack.com/settings/global-api-tokens),
+and set `team_id` when it can reach several teams.
+
+Create a team API token in [Better Stack → API tokens → Team-based tokens](https://betterstack.com/settings/api-tokens/0).
+A team API token works only with the product it was created for:
+
+- An Incidents API token works with uptime monitoring, on-call, status pages, team members and roles.
+- A Telemetry API token works with sources, collectors, dashboards, metrics and error tracking.
+- A Cloud API token works with Cloud's servers, networking, storage, managed services and Kubernetes.
+
+Teams and ClickHouse connections need a global API token. With another product's resources, a team API token
+is refused with `401 Invalid Team API token`, though the token itself is valid. To manage more than one product with team
+API tokens, configure the provider once per product and pick it on each resource:
+
+```terraform
+provider "betterstack" {
+  alias     = "incidents"
+  api_token = var.incidents_api_token
+}
+
+provider "betterstack" {
+  alias     = "telemetry"
+  api_token = var.telemetry_api_token
+}
+
+resource "betterstack_monitor" "website" {
+  provider     = betterstack.incidents
+  url          = "https://example.com"
+  monitor_type = "status"
+}
+
+resource "betterstack_source" "app" {
+  provider = betterstack.telemetry
+  name     = "App"
+  platform = "http"
+}
+```
+
 ## Schema
 
 ### Optional
@@ -54,6 +97,7 @@ resource "betterstack_monitor" "example" {
 - `api_rate_limit` (Number) The most requests per second. Defaults to `8`, and `0` turns the limit off.
 - `api_rate_burst` (Number) How many requests may go out at once above the rate. Defaults to twice the rate, at least `10`, when set to `0`.
 - `team_id` (String) Selects the team when the API token can reach several.
+- `availability_zone` (String) The zone, such as `us-west-2a`. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
 
 Retry waits can't be negative, and `api_retry_wait_min` can't be more than `api_retry_wait_max`.
 A create, or another change that isn't safe to repeat, is retried only after Better Stack answers

@@ -14,7 +14,7 @@ namespace Pulumi.BetterStack
     /// 
     /// ## Example Usage
     /// 
-    /// ### Tag who is on call with a new Slack user group
+    /// ### New Slack user group
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -24,7 +24,7 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var tagWhoIsOnCallWithANewSlackUserGroup = new BetterStack.OnCallSchedule("tag_who_is_on_call_with_a_new_slack_user_group", new()
+    ///     var newSlackUserGroup = new BetterStack.OnCallSchedule("new_slack_user_group", new()
     ///     {
     ///         Name = "Backend on-call",
     ///         SlackGroupHandle = "backend-oncall",
@@ -33,7 +33,7 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// ### Tag who is on call with an existing Slack user group
+    /// ### Existing Slack user group
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -43,7 +43,7 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var tagWhoIsOnCallWithAnExistingSlackUserGroup = new BetterStack.OnCallSchedule("tag_who_is_on_call_with_an_existing_slack_user_group", new()
+    ///     var existingSlackUserGroup = new BetterStack.OnCallSchedule("existing_slack_user_group", new()
     ///     {
     ///         Name = "Platform on-call",
     ///         SlackGroupHandle = "platform-team",
@@ -89,7 +89,7 @@ namespace Pulumi.BetterStack
         public Output<ImmutableArray<Outputs.OnCallScheduleShift>> Shifts { get; private set; } = null!;
 
         /// <summary>
-        /// The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `SlackGroups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+        /// The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `SlackGroups` then shows why. Accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
         /// </summary>
         [Output("slackGroupHandle")]
         public Output<string?> SlackGroupHandle { get; private set; } = null!;
@@ -172,7 +172,7 @@ namespace Pulumi.BetterStack
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `SlackGroups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+        /// The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `SlackGroups` then shows why. Accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
         /// </summary>
         [Input("slackGroupHandle")]
         public Input<string>? SlackGroupHandle { get; set; }
@@ -234,7 +234,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `SlackGroups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+        /// The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `SlackGroups` then shows why. Accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
         /// </summary>
         [Input("slackGroupHandle")]
         public Input<string>? SlackGroupHandle { get; set; }

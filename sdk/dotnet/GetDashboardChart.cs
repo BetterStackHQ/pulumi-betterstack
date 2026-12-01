@@ -27,7 +27,7 @@ namespace Pulumi.BetterStack
         ///     var example = BetterStack.GetDashboardChart.Invoke(new()
         ///     {
         ///         DashboardId = "12345",
-        ///         Name = "CPU Usage",
+        ///         Name = "Errors",
         ///     });
         /// 
         /// });
@@ -54,7 +54,7 @@ namespace Pulumi.BetterStack
         ///     var example = BetterStack.GetDashboardChart.Invoke(new()
         ///     {
         ///         DashboardId = "12345",
-        ///         Name = "CPU Usage",
+        ///         Name = "Errors",
         ///     });
         /// 
         /// });
@@ -81,7 +81,7 @@ namespace Pulumi.BetterStack
         ///     var example = BetterStack.GetDashboardChart.Invoke(new()
         ///     {
         ///         DashboardId = "12345",
-        ///         Name = "CPU Usage",
+        ///         Name = "Errors",
         ///     });
         /// 
         /// });

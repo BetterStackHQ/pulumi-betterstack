@@ -12,14 +12,18 @@ import * as utilities from "./utilities";
  *
  * ## Example Usage
  *
- * ### Create a metric
+ * ### Chart request durations from your logs
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as betterstack from "@better_stack/pulumi";
  *
- * const example = new betterstack.ExtractedMetric("example", {
- *     sourceId: "123",
+ * const app = new betterstack.Source("app", {
+ *     name: "Production app",
+ *     platform: betterstack.SourcePlatform.Ubuntu,
+ * });
+ * const duration = new betterstack.ExtractedMetric("duration", {
+ *     sourceId: app.id,
  *     name: "duration_ms",
  *     sqlExpression: "JSONExtract(raw, 'message_json', 'duration_ms', 'Nullable(Float64)')",
  *     aggregations: [
@@ -31,16 +35,20 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
- * ### Create a label
+ * ### Extract a label to filter by
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as betterstack from "@better_stack/pulumi";
  *
- * const example = new betterstack.ExtractedMetric("example", {
- *     sourceId: "123",
+ * const app = new betterstack.Source("app", {
+ *     name: "Production app",
+ *     platform: betterstack.SourcePlatform.Ubuntu,
+ * });
+ * const logType = new betterstack.ExtractedMetric("log_type", {
+ *     sourceId: app.id,
  *     name: "log_type",
- *     sqlExpression: "JSONExtractString(raw, 'message_json', 'log_type')",
+ *     sqlExpression: "JSONExtract(raw, 'message_json', 'log_type', 'Nullable(String)')",
  * });
  * ```
  *

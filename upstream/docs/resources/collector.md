@@ -62,7 +62,7 @@ resource "betterstack_collector" "in_source_group" {
 ### Optional
 
 - `note` (String) A note about the collector. Remove the argument to clear it.
-- `data_region` (String, Forces replacement) The data region, `europe`, `us`, `singapore` or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the collector is created. Defaults to the organization's default data region.
+- `data_region` (String, Forces replacement) The data region, `europe`, `us`, `singapore` or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the collector is created. Defaults to the organization's default data region.
 - `logs_retention` (Number, Computed) Days logs are kept, one of the retention periods your plan offers.
 - `metrics_retention` (Number, Computed) Days metrics are kept, one of the retention periods your plan offers.
 - `ingesting_paused` (Boolean) Whether ingestion is paused for this collector. Defaults to `false`.
@@ -81,7 +81,7 @@ resource "betterstack_collector" "in_source_group" {
 - `custom_bucket` (Attributes) Your own S3-compatible bucket to archive data in, or `null` when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. To rotate the key pair, update only `access_key_id` and `secret_access_key`. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource. (see [below for nested schema](#nestedatt--custom_bucket))
 - `connected_source_ids` (List of String, Computed) IDs of the sources connected to the collector's source, so you can correlate their logs and traces. Connections go both ways. The collector's source is connected to each listed source and to every source those are already connected to. Sending a list adds connections without removing any. Send `[]` to disconnect the collector's source from all of them.
 - `service_fields` (Attributes List, Computed) Log fields that break data down by service. Each entry needs a `name_key`, and `type_key` can be `null` to skip it. The list replaces the existing one, and `[]` removes them all. (see [below for nested schema](#nestedatt--service_fields))
-- `deletion_protection` (Boolean) Whether destroying or replacing this collector is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+- `deletion_protection` (Boolean) Whether destroying or replacing this collector is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 
 ### Read-Only
 
@@ -183,8 +183,6 @@ Optional:
 - `type_key` (String) The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
 
 -> A failed validation returns `errors` as a list of messages, next to `invalid_attributes`.
-
--> With an OAuth token, the user needs the sources permission.
 
 ## Import
 

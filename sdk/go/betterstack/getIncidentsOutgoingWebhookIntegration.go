@@ -60,7 +60,7 @@ type LookupIncidentsOutgoingWebhookIntegrationArgs struct {
 type LookupIncidentsOutgoingWebhookIntegrationResult struct {
 	// The saved request template, returned under 'included'. null when the webhook has no custom template.
 	CustomWebhookTemplate GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplate `pulumi:"customWebhookTemplate"`
-	// Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`.
+	// Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call schedule's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`.
 	CustomWebhookTemplateAttributes GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes `pulumi:"customWebhookTemplateAttributes"`
 	// The ID of the outgoing webhook integration to look up.
 	Id string `pulumi:"id"`
@@ -131,7 +131,7 @@ func (o LookupIncidentsOutgoingWebhookIntegrationResultOutput) CustomWebhookTemp
 	}).(GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateOutput)
 }
 
-// Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`.
+// Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call schedule's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`.
 func (o LookupIncidentsOutgoingWebhookIntegrationResultOutput) CustomWebhookTemplateAttributes() GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesOutput {
 	return o.ApplyT(func(v LookupIncidentsOutgoingWebhookIntegrationResult) GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes {
 		return v.CustomWebhookTemplateAttributes

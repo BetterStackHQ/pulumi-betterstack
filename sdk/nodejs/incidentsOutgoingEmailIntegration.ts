@@ -12,13 +12,13 @@ import * as utilities from "./utilities";
  *
  * ## Example Usage
  *
- * ### E-mail a client's team with a custom subject
+ * ### Custom subject
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as betterstack from "@better_stack/pulumi";
  *
- * const eMailAClientSTeamWithACustomSubject = new betterstack.IncidentsOutgoingEmailIntegration("e_mail_a_client_s_team_with_a_custom_subject", {
+ * const customSubject = new betterstack.IncidentsOutgoingEmailIntegration("custom_subject", {
  *     name: "Client distribution list",
  *     recipients: [
  *         {
@@ -37,13 +37,13 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
- * ### E-mail executives only when incidents start and are resolved
+ * ### Only start and resolve
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as betterstack from "@better_stack/pulumi";
  *
- * const eMailExecutivesOnlyWhenIncidentsStartAndAreResolved = new betterstack.IncidentsOutgoingEmailIntegration("e_mail_executives_only_when_incidents_start_and_are_resolved", {
+ * const onlyStartAndResolve = new betterstack.IncidentsOutgoingEmailIntegration("only_start_and_resolve", {
  *     name: "Executive updates",
  *     recipients: [
  *         {

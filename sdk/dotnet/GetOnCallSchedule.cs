@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetOnCallSchedule.Invoke(new()
         ///     {
-        ///         Name = "Primary on-call",
+        ///         Name = "Backend on-call",
         ///     });
         /// 
         /// });
@@ -54,7 +54,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetOnCallSchedule.Invoke(new()
         ///     {
-        ///         Name = "Primary on-call",
+        ///         Name = "Backend on-call",
         ///     });
         /// 
         /// });
@@ -82,7 +82,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetOnCallSchedule.Invoke(new()
         ///     {
-        ///         Name = "Primary on-call",
+        ///         Name = "Backend on-call",
         ///     });
         /// 
         /// });

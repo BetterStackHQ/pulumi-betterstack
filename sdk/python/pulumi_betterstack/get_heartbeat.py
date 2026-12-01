@@ -304,7 +304,7 @@ def get_heartbeat(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_heartbeat(name="Testing heartbeat")
+    example = betterstack.get_heartbeat(name="Nightly database backup")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -360,7 +360,7 @@ def get_heartbeat_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = N
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_heartbeat(name="Testing heartbeat")
+    example = betterstack.get_heartbeat(name="Nightly database backup")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

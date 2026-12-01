@@ -9,6 +9,10 @@
 # conversion and the output, so the generated schema.json and the Java SDK's javadoc are rewritten
 # here, from the schema's own `language.java`.
 #
+# The same generator puts every example in `package generated_program;`, while `pulumi new java`
+# runs `myproject.App`: copied into a new project as written, an example fails with
+# ClassNotFoundException. Each example's class is already `App`, so only the package is renamed.
+#
 #   ruby java_examples.rb --write   # make schema and make build_sdks run it
 #   ruby java_examples.rb --check   # every Java import in schema.json resolves to the SDK (verify.sh)
 
@@ -27,11 +31,16 @@ java = schema.fetch("language").fetch("java")
 target = "#{java.fetch('basePackage')}.#{java.fetch('packages').fetch(name)}."
 wrong = ["#{java.fetch('basePackage')}.#{name}.", "com.pulumi.#{name}."].uniq - [target]
 
+# The package `pulumi new java` creates and runs (pulumi/templates, java/src/main/java/myproject).
+TEMPLATE_PACKAGE = "package myproject;"
+GENERATED_PACKAGE = "package generated_program;"
+
 def java_files = Dir[File.join(JAVA_SRC, "**/*.java")]
 
 def rewrite(path, wrong, target)
   text = File.read(path)
   fixed = wrong.reduce(text) { |out, prefix| out.gsub("import #{prefix}", "import #{target}").gsub("import static #{prefix}", "import static #{target}") }
+  fixed = fixed.gsub(GENERATED_PACKAGE, TEMPLATE_PACKAGE)
   File.write(path, fixed) if fixed != text
 end
 
@@ -56,8 +65,9 @@ when "--check"
     candidates = [imp, imp.sub(/\.[^.]+\z/, "")].map { |c| File.join(JAVA_SRC, "#{c.tr('.', '/')}.java") }
     errors << "schema.json imports #{imp}, which the Java SDK lacks" if candidates.none? { |f| File.exist?(f) }
   end
-  stale = java_files.select { |f| wrong.any? { |prefix| File.read(f).include?("import #{prefix}") } }
-  errors << "#{stale.size} Java SDK files import #{wrong.join(' or ')}: run `make build_sdks`" unless stale.empty?
+  errors << "schema.json has Java examples in #{GENERATED_PACKAGE}, which pulumi new java can't run: run `ruby java_examples.rb --write`" if File.read(SCHEMA).include?(GENERATED_PACKAGE)
+  stale = java_files.select { |f| wrong.any? { |prefix| File.read(f).include?("import #{prefix}") } || File.read(f).include?(GENERATED_PACKAGE) }
+  errors << "#{stale.size} Java SDK files import #{wrong.join(' or ')} or use #{GENERATED_PACKAGE}: run `make build_sdks`" unless stale.empty?
   errors.each { |e| warn e }
   exit(errors.empty? ? 0 : 1)
 else

@@ -36,8 +36,8 @@ data "betterstack_on_call_rotation" "example" {
 - `end_rotations_at` (String (RFC 3339)) When the rotation schedule ends.
 - `timezone` (String) Time zone for `working_hours` and for handovers across daylight saving changes. A new rotation with `working_hours` defaults to UTC.
 - `effective_timezone` (String) The time zone `working_hours` are read in. Same as `timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set.
-- `apply_from` (String (RFC 3339)) When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now.
-- `apply_from_timezone` (String) Time zone that `apply_from` is read in when it has no UTC offset. Defaults to UTC.
+- `apply_from` (String (RFC 3339)) The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now.
+- `apply_from_timezone` (String) Time zone for `apply_from`. Ignored when `apply_from` has a UTC offset.
 - `working_hours` (Attributes Set) The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `working_hours`, or with an empty list, the rotation pages around the clock. (see [below for nested schema](#nestedatt--working_hours))
 
 <a id="nestedatt--working_hours"></a>

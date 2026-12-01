@@ -19,7 +19,7 @@ import javax.annotation.Nullable;
  * The AWS account connected to an &#39;aws&#39; source, through the IAM role from Better Stack&#39;s CloudFormation stack.
  * 
  * This resource takes over an object that already exists in Better Stack, named by its `sourceId`, and
- * applies the arguments you set to it. It never creates one.
+ * applies the arguments you set to it. The resource never creates one.
  * 
  * Destroying this resource only removes it from the Pulumi state. Nothing changes in Better Stack.
  * 
@@ -29,7 +29,7 @@ import javax.annotation.Nullable;
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -88,7 +88,7 @@ import javax.annotation.Nullable;
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;

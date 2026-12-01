@@ -242,26 +242,28 @@ class DashboardSection(pulumi.CustomResource):
 
         ## Example Usage
 
-        ### Create a dashboard section
+        ### Add a section for errors
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        example = betterstack.DashboardSection("example",
-            dashboard_id="1234",
+        app = betterstack.Dashboard("app", name="Production app")
+        errors = betterstack.DashboardSection("errors",
+            dashboard_id=app.id,
             name="Errors",
             y=10)
         ```
 
-        ### Collapsed below the last chart
+        ### Collapse a section below the last chart
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        collapsed_below_the_last_chart = betterstack.DashboardSection("collapsed_below_the_last_chart",
-            dashboard_id="1234",
+        app = betterstack.Dashboard("app", name="Production app")
+        background_jobs = betterstack.DashboardSection("background_jobs",
+            dashboard_id=app.id,
             name="Background jobs",
             collapsed=True)
         ```
@@ -297,26 +299,28 @@ class DashboardSection(pulumi.CustomResource):
 
         ## Example Usage
 
-        ### Create a dashboard section
+        ### Add a section for errors
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        example = betterstack.DashboardSection("example",
-            dashboard_id="1234",
+        app = betterstack.Dashboard("app", name="Production app")
+        errors = betterstack.DashboardSection("errors",
+            dashboard_id=app.id,
             name="Errors",
             y=10)
         ```
 
-        ### Collapsed below the last chart
+        ### Collapse a section below the last chart
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        collapsed_below_the_last_chart = betterstack.DashboardSection("collapsed_below_the_last_chart",
-            dashboard_id="1234",
+        app = betterstack.Dashboard("app", name="Production app")
+        background_jobs = betterstack.DashboardSection("background_jobs",
+            dashboard_id=app.id,
             name="Background jobs",
             collapsed=True)
         ```

@@ -73,7 +73,7 @@ data "betterstack_status_page" "example" {
 - `public_url` (String) The address visitors open the page at. The `custom_domain` when the page has one, otherwise the betterstack.com `subdomain`.
 - `created_at` (String (RFC 3339)) When the status page was created.
 - `updated_at` (String (RFC 3339)) When the status page was last updated.
-- `deletion_protection` (Boolean) Whether destroying or replacing this status page is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+- `deletion_protection` (Boolean) Whether destroying or replacing this status page is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 
 <a id="nestedatt--navigation_links"></a>
 ### Nested Schema for `navigation_links`
@@ -103,7 +103,7 @@ Read-Only:
   - `MonitorGroup`: Shows a monitor group.
   - `Heartbeat`: Shows a heartbeat.
   - `HeartbeatGroup`: Shows a heartbeat group.
-  - `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana.
+  - `WebhookIntegration`: Shows an integration that creates incidents from another tool's alerts, such as Datadog or Grafana.
   - `EmailIntegration`: Shows an e-mail integration.
   - `IncomingWebhook`: Shows an incoming webhook.
   - `AmazonSnsIntegration`: Shows an Amazon SNS integration.

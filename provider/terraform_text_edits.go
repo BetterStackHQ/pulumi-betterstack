@@ -23,8 +23,6 @@ var terraformTextRules = []terraformTextRule{
 	{"retained delete", regexp.MustCompile("Destroying this resource only removes it from Terraform state\\."), "Destroying this resource only removes it from the Pulumi state."},
 	{"adopted id", regexp.MustCompile("Changing it replaces this Terraform resource\\."), "Changing it replaces this resource."},
 	{"adopted key", regexp.MustCompile("Changing it makes Terraform take over that object instead\\."), "Changing it takes over that object instead."},
-	{"endpoint family", regexp.MustCompile("One Terraform resource maps to one endpoint family; use `(?:terraform|pulumi) import` or the data source for objects created elsewhere\\."),
-		"One resource maps to one endpoint family; use pulumi import or the matching get function for objects created elsewhere."},
 	{"read-only object", regexp.MustCompile("so the data source is its only Terraform surface\\."), "so this function is its only Pulumi surface."},
 	{"write-only value", regexp.MustCompile("so Terraform keeps the value you set\\."), "so Pulumi keeps the value you set."},
 	{"write-only values",

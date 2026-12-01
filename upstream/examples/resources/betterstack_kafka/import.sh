@@ -1,0 +1,1 @@
+terraform import betterstack_kafka.example 12345

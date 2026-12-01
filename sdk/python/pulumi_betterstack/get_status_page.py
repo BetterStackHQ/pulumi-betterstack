@@ -285,7 +285,7 @@ class GetStatusPageResult:
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> _builtins.bool:
         """
-        Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         """
         return pulumi.get(self, "deletion_protection")
 

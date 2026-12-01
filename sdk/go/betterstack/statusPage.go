@@ -162,13 +162,13 @@ type StatusPage struct {
 	CustomJavascript pulumi.StringPtrOutput `pulumi:"customJavascript"`
 	// The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `darkLogoUrl`, `darkLogoUrl` is used.
 	DarkLogoRemoteUrl pulumi.StringPtrOutput `pulumi:"darkLogoRemoteUrl"`
-	// The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+	// The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
 	DarkLogoUrl pulumi.StringPtrOutput `pulumi:"darkLogoUrl"`
-	// Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
 	// Page design. Defaults to 'v1'. 'v1': The classic design. 'v2': The modern design.
 	Design pulumi.StringOutput `pulumi:"design"`
-	// The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+	// The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
 	FaviconRemoteUrl pulumi.StringPtrOutput `pulumi:"faviconRemoteUrl"`
 	// The icon browsers show in the page's tab, as the URL of the stored favicon. Only the 'v2' design shows it.
 	FaviconUrl pulumi.StringOutput `pulumi:"faviconUrl"`
@@ -184,7 +184,7 @@ type StatusPage struct {
 	Layout pulumi.StringOutput `pulumi:"layout"`
 	// The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logoUrl`, `logoUrl` is used.
 	LogoRemoteUrl pulumi.StringPtrOutput `pulumi:"logoRemoteUrl"`
-	// The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+	// The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
 	LogoUrl pulumi.StringPtrOutput `pulumi:"logoUrl"`
 	// Shortest incident the page shows, in seconds. '0' shows every incident. Must be less than a year. Defaults to '0'.
 	MinIncidentLength pulumi.IntOutput `pulumi:"minIncidentLength"`
@@ -296,13 +296,13 @@ type statusPageState struct {
 	CustomJavascript *string `pulumi:"customJavascript"`
 	// The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `darkLogoUrl`, `darkLogoUrl` is used.
 	DarkLogoRemoteUrl *string `pulumi:"darkLogoRemoteUrl"`
-	// The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+	// The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
 	DarkLogoUrl *string `pulumi:"darkLogoUrl"`
-	// Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// Page design. Defaults to 'v1'. 'v1': The classic design. 'v2': The modern design.
 	Design *string `pulumi:"design"`
-	// The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+	// The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
 	FaviconRemoteUrl *string `pulumi:"faviconRemoteUrl"`
 	// The icon browsers show in the page's tab, as the URL of the stored favicon. Only the 'v2' design shows it.
 	FaviconUrl *string `pulumi:"faviconUrl"`
@@ -318,7 +318,7 @@ type statusPageState struct {
 	Layout *string `pulumi:"layout"`
 	// The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logoUrl`, `logoUrl` is used.
 	LogoRemoteUrl *string `pulumi:"logoRemoteUrl"`
-	// The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+	// The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
 	LogoUrl *string `pulumi:"logoUrl"`
 	// Shortest incident the page shows, in seconds. '0' shows every incident. Must be less than a year. Defaults to '0'.
 	MinIncidentLength *int `pulumi:"minIncidentLength"`
@@ -385,13 +385,13 @@ type StatusPageState struct {
 	CustomJavascript pulumi.StringPtrInput
 	// The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `darkLogoUrl`, `darkLogoUrl` is used.
 	DarkLogoRemoteUrl pulumi.StringPtrInput
-	// The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+	// The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
 	DarkLogoUrl pulumi.StringPtrInput
-	// Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
 	// Page design. Defaults to 'v1'. 'v1': The classic design. 'v2': The modern design.
 	Design pulumi.StringPtrInput
-	// The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+	// The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
 	FaviconRemoteUrl pulumi.StringPtrInput
 	// The icon browsers show in the page's tab, as the URL of the stored favicon. Only the 'v2' design shows it.
 	FaviconUrl pulumi.StringPtrInput
@@ -407,7 +407,7 @@ type StatusPageState struct {
 	Layout pulumi.StringPtrInput
 	// The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logoUrl`, `logoUrl` is used.
 	LogoRemoteUrl pulumi.StringPtrInput
-	// The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+	// The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
 	LogoUrl pulumi.StringPtrInput
 	// Shortest incident the page shows, in seconds. '0' shows every incident. Must be less than a year. Defaults to '0'.
 	MinIncidentLength pulumi.IntPtrInput
@@ -474,13 +474,13 @@ type statusPageArgs struct {
 	CustomJavascript *string `pulumi:"customJavascript"`
 	// The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `darkLogoUrl`, `darkLogoUrl` is used.
 	DarkLogoRemoteUrl *string `pulumi:"darkLogoRemoteUrl"`
-	// The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+	// The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
 	DarkLogoUrl *string `pulumi:"darkLogoUrl"`
-	// Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// Page design. Defaults to 'v1'. 'v1': The classic design. 'v2': The modern design.
 	Design *string `pulumi:"design"`
-	// The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+	// The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
 	FaviconRemoteUrl *string `pulumi:"faviconRemoteUrl"`
 	// Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
 	GoogleAnalyticsId *string `pulumi:"googleAnalyticsId"`
@@ -494,7 +494,7 @@ type statusPageArgs struct {
 	Layout *string `pulumi:"layout"`
 	// The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logoUrl`, `logoUrl` is used.
 	LogoRemoteUrl *string `pulumi:"logoRemoteUrl"`
-	// The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+	// The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
 	LogoUrl *string `pulumi:"logoUrl"`
 	// Shortest incident the page shows, in seconds. '0' shows every incident. Must be less than a year. Defaults to '0'.
 	MinIncidentLength *int `pulumi:"minIncidentLength"`
@@ -554,13 +554,13 @@ type StatusPageArgs struct {
 	CustomJavascript pulumi.StringPtrInput
 	// The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `darkLogoUrl`, `darkLogoUrl` is used.
 	DarkLogoRemoteUrl pulumi.StringPtrInput
-	// The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+	// The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
 	DarkLogoUrl pulumi.StringPtrInput
-	// Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
 	// Page design. Defaults to 'v1'. 'v1': The classic design. 'v2': The modern design.
 	Design pulumi.StringPtrInput
-	// The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+	// The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
 	FaviconRemoteUrl pulumi.StringPtrInput
 	// Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
 	GoogleAnalyticsId pulumi.StringPtrInput
@@ -574,7 +574,7 @@ type StatusPageArgs struct {
 	Layout pulumi.StringPtrInput
 	// The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logoUrl`, `logoUrl` is used.
 	LogoRemoteUrl pulumi.StringPtrInput
-	// The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+	// The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
 	LogoUrl pulumi.StringPtrInput
 	// Shortest incident the page shows, in seconds. '0' shows every incident. Must be less than a year. Defaults to '0'.
 	MinIncidentLength pulumi.IntPtrInput
@@ -765,12 +765,12 @@ func (o StatusPageOutput) DarkLogoRemoteUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.StringPtrOutput { return v.DarkLogoRemoteUrl }).(pulumi.StringPtrOutput)
 }
 
-// The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+// The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
 func (o StatusPageOutput) DarkLogoUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.StringPtrOutput { return v.DarkLogoUrl }).(pulumi.StringPtrOutput)
 }
 
-// Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+// Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 func (o StatusPageOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.BoolOutput { return v.DeletionProtection }).(pulumi.BoolOutput)
 }
@@ -780,7 +780,7 @@ func (o StatusPageOutput) Design() pulumi.StringOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.StringOutput { return v.Design }).(pulumi.StringOutput)
 }
 
-// The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+// The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
 func (o StatusPageOutput) FaviconRemoteUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.StringPtrOutput { return v.FaviconRemoteUrl }).(pulumi.StringPtrOutput)
 }
@@ -820,7 +820,7 @@ func (o StatusPageOutput) LogoRemoteUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.StringPtrOutput { return v.LogoRemoteUrl }).(pulumi.StringPtrOutput)
 }
 
-// The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+// The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
 func (o StatusPageOutput) LogoUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.StringPtrOutput { return v.LogoUrl }).(pulumi.StringPtrOutput)
 }

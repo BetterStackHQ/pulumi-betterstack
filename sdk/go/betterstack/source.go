@@ -105,9 +105,9 @@ type Source struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket SourceCustomBucketPtrOutput `pulumi:"customBucket"`
-	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the source is created. Defaults to the organization's default data region.
+	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
 	DataRegion pulumi.StringOutput `pulumi:"dataRegion"`
-	// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
 	// Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. Each GCP metric's 'collected' says whether these rules collect it. Only for the 'gcp' platform.
 	GcpMetricsFilters SourceGcpMetricsFilterArrayOutput `pulumi:"gcpMetricsFilters"`
@@ -149,7 +149,7 @@ type Source struct {
 	SourceGroupId pulumi.StringPtrOutput `pulumi:"sourceGroupId"`
 	// Kinds of data the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
 	SourceTypes pulumi.StringArrayOutput `pulumi:"sourceTypes"`
-	// The name you query the source's data by, such as 'nginx'.
+	// The name you query the source's data by, such as 'prometheus'.
 	TableName pulumi.StringOutput `pulumi:"tableName"`
 	// Team that owns the source, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
@@ -219,9 +219,9 @@ type sourceState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket *SourceCustomBucket `pulumi:"customBucket"`
-	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the source is created. Defaults to the organization's default data region.
+	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
 	DataRegion *string `pulumi:"dataRegion"`
-	// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. Each GCP metric's 'collected' says whether these rules collect it. Only for the 'gcp' platform.
 	GcpMetricsFilters []SourceGcpMetricsFilter `pulumi:"gcpMetricsFilters"`
@@ -263,7 +263,7 @@ type sourceState struct {
 	SourceGroupId *string `pulumi:"sourceGroupId"`
 	// Kinds of data the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
 	SourceTypes []string `pulumi:"sourceTypes"`
-	// The name you query the source's data by, such as 'nginx'.
+	// The name you query the source's data by, such as 'prometheus'.
 	TableName *string `pulumi:"tableName"`
 	// Team that owns the source, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
@@ -290,9 +290,9 @@ type SourceState struct {
 	CreatedAt pulumi.StringPtrInput
 	// Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket SourceCustomBucketPtrInput
-	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the source is created. Defaults to the organization's default data region.
+	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
 	DataRegion pulumi.StringPtrInput
-	// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
 	// Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. Each GCP metric's 'collected' says whether these rules collect it. Only for the 'gcp' platform.
 	GcpMetricsFilters SourceGcpMetricsFilterArrayInput
@@ -334,7 +334,7 @@ type SourceState struct {
 	SourceGroupId pulumi.StringPtrInput
 	// Kinds of data the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
 	SourceTypes pulumi.StringArrayInput
-	// The name you query the source's data by, such as 'nginx'.
+	// The name you query the source's data by, such as 'prometheus'.
 	TableName pulumi.StringPtrInput
 	// Team that owns the source, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
@@ -361,9 +361,9 @@ type sourceArgs struct {
 	ConnectedSourceIds []string `pulumi:"connectedSourceIds"`
 	// Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket *SourceCustomBucket `pulumi:"customBucket"`
-	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the source is created. Defaults to the organization's default data region.
+	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
 	DataRegion *string `pulumi:"dataRegion"`
-	// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. Each GCP metric's 'collected' says whether these rules collect it. Only for the 'gcp' platform.
 	GcpMetricsFilters []SourceGcpMetricsFilter `pulumi:"gcpMetricsFilters"`
@@ -413,9 +413,9 @@ type SourceArgs struct {
 	ConnectedSourceIds pulumi.StringArrayInput
 	// Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket SourceCustomBucketPtrInput
-	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the source is created. Defaults to the organization's default data region.
+	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
 	DataRegion pulumi.StringPtrInput
-	// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
 	// Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. Each GCP metric's 'collected' says whether these rules collect it. Only for the 'gcp' platform.
 	GcpMetricsFilters SourceGcpMetricsFilterArrayInput
@@ -569,12 +569,12 @@ func (o SourceOutput) CustomBucket() SourceCustomBucketPtrOutput {
 	return o.ApplyT(func(v *Source) SourceCustomBucketPtrOutput { return v.CustomBucket }).(SourceCustomBucketPtrOutput)
 }
 
-// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the source is created. Defaults to the organization's default data region.
+// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
 func (o SourceOutput) DataRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringOutput { return v.DataRegion }).(pulumi.StringOutput)
 }
 
-// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 func (o SourceOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Source) pulumi.BoolOutput { return v.DeletionProtection }).(pulumi.BoolOutput)
 }
@@ -679,7 +679,7 @@ func (o SourceOutput) SourceTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringArrayOutput { return v.SourceTypes }).(pulumi.StringArrayOutput)
 }
 
-// The name you query the source's data by, such as 'nginx'.
+// The name you query the source's data by, such as 'prometheus'.
 func (o SourceOutput) TableName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringOutput { return v.TableName }).(pulumi.StringOutput)
 }

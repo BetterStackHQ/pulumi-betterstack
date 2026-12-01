@@ -131,6 +131,7 @@ func Provider() tfbridge.ProviderInfo {
 	applyIDInputs(&info)
 	applyEnums(&info)
 	applySingularLists(&info)
+	applyCSharpNames(&info)
 	applyNestedTypeNames(&info)
 	for _, name := range shim.DeletesFirst() {
 		if res := info.Resources[name]; res != nil {

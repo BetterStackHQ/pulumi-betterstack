@@ -13,6 +13,9 @@ from .application_group import *
 from .aws_log_group_subscription import *
 from .catalog_record import *
 from .catalog_relation import *
+from .certificate import *
+from .click_house import *
+from .click_house_scheduled_snapshot import *
 from .collector import *
 from .collector_target import *
 from .connection import *
@@ -29,12 +32,19 @@ from .escalation_policy_group import *
 from .exploration import *
 from .exploration_group import *
 from .extracted_metric import *
+from .firewall import *
+from .firewall_rule import *
 from .get_alert import *
 from .get_application import *
 from .get_application_group import *
 from .get_aws_log_group_subscription import *
 from .get_catalog_record import *
 from .get_catalog_relation import *
+from .get_certificate import *
+from .get_click_house import *
+from .get_click_house_scheduled_snapshot import *
+from .get_click_house_type import *
+from .get_click_house_version import *
 from .get_collector import *
 from .get_collector_target import *
 from .get_connection import *
@@ -53,9 +63,12 @@ from .get_escalation_policy_group import *
 from .get_exploration import *
 from .get_exploration_group import *
 from .get_extracted_metric import *
+from .get_firewall import *
+from .get_firewall_rule import *
 from .get_gcp_metric import *
 from .get_heartbeat import *
 from .get_heartbeat_group import *
+from .get_image import *
 from .get_incidents_amazon_sns_integration import *
 from .get_incidents_aws_cloud_watch_integration import *
 from .get_incidents_azure_integration import *
@@ -75,21 +88,65 @@ from .get_incidents_prometheus_integration import *
 from .get_incidents_slack_integration import *
 from .get_incidents_splunk_on_call_integration import *
 from .get_ip_list import *
+from .get_kafka import *
+from .get_kafka_topic import *
+from .get_kafka_type import *
+from .get_kafka_user import *
+from .get_kafka_version import *
+from .get_kubernetes_cluster import *
+from .get_kubernetes_node_pool import *
+from .get_kubernetes_scheduled_snapshot import *
+from .get_kubernetes_version import *
+from .get_load_balancer import *
+from .get_load_balancer_service import *
+from .get_load_balancer_target import *
+from .get_load_balancer_type import *
 from .get_metadata import *
 from .get_monitor import *
 from .get_monitor_group import *
+from .get_my_sql import *
+from .get_my_sql_scheduled_snapshot import *
+from .get_my_sql_type import *
+from .get_my_sql_version import *
+from .get_network import *
+from .get_object_cache import *
+from .get_object_cache_bucket import *
+from .get_object_cache_type import *
 from .get_on_call_rotation import *
 from .get_on_call_schedule import *
+from .get_otlp import *
+from .get_placement_group import *
+from .get_postgres import *
+from .get_postgres_database import *
+from .get_postgres_scheduled_snapshot import *
+from .get_postgres_type import *
+from .get_postgres_user import *
+from .get_postgres_version import *
+from .get_quota import *
 from .get_release import *
+from .get_reserved_ip import *
 from .get_role import *
+from .get_scheduled_snapshot import *
+from .get_scheduled_volume_snapshot import *
+from .get_server import *
+from .get_server_pool import *
+from .get_server_private_ip import *
+from .get_server_type import *
 from .get_severity import *
 from .get_severity_group import *
 from .get_source import *
 from .get_source_group import *
+from .get_ssh_key import *
 from .get_status_page import *
 from .get_status_page_group import *
 from .get_team import *
 from .get_team_member import *
+from .get_valkey import *
+from .get_valkey_scheduled_snapshot import *
+from .get_valkey_type import *
+from .get_valkey_version import *
+from .get_volume import *
+from .get_webhook import *
 from .heartbeat import *
 from .heartbeat_group import *
 from .incidents_amazon_sns_integration import *
@@ -109,23 +166,54 @@ from .incidents_outgoing_pager_duty_integration import *
 from .incidents_outgoing_webhook_integration import *
 from .incidents_prometheus_integration import *
 from .incidents_splunk_on_call_integration import *
+from .kafka import *
+from .kafka_topic import *
+from .kafka_user import *
+from .kubernetes_cluster import *
+from .kubernetes_node_pool import *
+from .kubernetes_scheduled_snapshot import *
+from .load_balancer import *
+from .load_balancer_service import *
+from .load_balancer_target import *
 from .metadata import *
 from .monitor import *
 from .monitor_group import *
+from .my_sql import *
+from .my_sql_scheduled_snapshot import *
+from .network import *
+from .object_cache import *
+from .object_cache_bucket import *
 from .on_call_rotation import *
 from .on_call_schedule import *
+from .otlp import *
+from .placement_group import *
+from .postgres import *
+from .postgres_database import *
+from .postgres_scheduled_snapshot import *
+from .postgres_user import *
 from .provider import *
 from .release import *
+from .reserved_ip import *
+from .scheduled_snapshot import *
+from .scheduled_volume_snapshot import *
+from .server import *
+from .server_pool import *
+from .server_private_ip import *
 from .severity import *
 from .severity_group import *
 from .source import *
 from .source_aws_account import *
 from .source_gcp_project import *
 from .source_group import *
+from .ssh_key import *
 from .status_page import *
 from .status_page_group import *
 from .team import *
 from .team_member import *
+from .valkey import *
+from .valkey_scheduled_snapshot import *
+from .volume import *
+from .webhook import *
 from ._inputs import *
 from . import outputs
 
@@ -185,6 +273,30 @@ _utilities.register(
   "fqn": "pulumi_betterstack",
   "classes": {
    "betterstack:index/catalogRelation:CatalogRelation": "CatalogRelation"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/certificate",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/certificate:Certificate": "Certificate"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/clickHouse",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/clickHouse:ClickHouse": "ClickHouse"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/clickHouseScheduledSnapshot",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/clickHouseScheduledSnapshot:ClickHouseScheduledSnapshot": "ClickHouseScheduledSnapshot"
   }
  },
  {
@@ -313,6 +425,22 @@ _utilities.register(
   "fqn": "pulumi_betterstack",
   "classes": {
    "betterstack:index/extractedMetric:ExtractedMetric": "ExtractedMetric"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/firewall",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/firewall:Firewall": "Firewall"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/firewallRule",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/firewallRule:FirewallRule": "FirewallRule"
   }
  },
  {
@@ -469,6 +597,78 @@ _utilities.register(
  },
  {
   "pkg": "betterstack",
+  "mod": "index/kafka",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/kafka:Kafka": "Kafka"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/kafkaTopic",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/kafkaTopic:KafkaTopic": "KafkaTopic"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/kafkaUser",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/kafkaUser:KafkaUser": "KafkaUser"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/kubernetesCluster",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/kubernetesCluster:KubernetesCluster": "KubernetesCluster"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/kubernetesNodePool",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/kubernetesNodePool:KubernetesNodePool": "KubernetesNodePool"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/kubernetesScheduledSnapshot",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/kubernetesScheduledSnapshot:KubernetesScheduledSnapshot": "KubernetesScheduledSnapshot"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/loadBalancer",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/loadBalancer:LoadBalancer": "LoadBalancer"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/loadBalancerService",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/loadBalancerService:LoadBalancerService": "LoadBalancerService"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/loadBalancerTarget",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/loadBalancerTarget:LoadBalancerTarget": "LoadBalancerTarget"
+  }
+ },
+ {
+  "pkg": "betterstack",
   "mod": "index/metadata",
   "fqn": "pulumi_betterstack",
   "classes": {
@@ -493,6 +693,46 @@ _utilities.register(
  },
  {
   "pkg": "betterstack",
+  "mod": "index/mySQL",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/mySQL:MySQL": "MySQL"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/mySQLScheduledSnapshot",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/mySQLScheduledSnapshot:MySQLScheduledSnapshot": "MySQLScheduledSnapshot"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/network",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/network:Network": "Network"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/objectCache",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/objectCache:ObjectCache": "ObjectCache"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/objectCacheBucket",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/objectCacheBucket:ObjectCacheBucket": "ObjectCacheBucket"
+  }
+ },
+ {
+  "pkg": "betterstack",
   "mod": "index/onCallRotation",
   "fqn": "pulumi_betterstack",
   "classes": {
@@ -509,10 +749,106 @@ _utilities.register(
  },
  {
   "pkg": "betterstack",
+  "mod": "index/otlp",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/otlp:Otlp": "Otlp"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/placementGroup",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/placementGroup:PlacementGroup": "PlacementGroup"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/postgres",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/postgres:Postgres": "Postgres"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/postgresDatabase",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/postgresDatabase:PostgresDatabase": "PostgresDatabase"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/postgresScheduledSnapshot",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/postgresScheduledSnapshot:PostgresScheduledSnapshot": "PostgresScheduledSnapshot"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/postgresUser",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/postgresUser:PostgresUser": "PostgresUser"
+  }
+ },
+ {
+  "pkg": "betterstack",
   "mod": "index/release",
   "fqn": "pulumi_betterstack",
   "classes": {
    "betterstack:index/release:Release": "Release"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/reservedIp",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/reservedIp:ReservedIp": "ReservedIp"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/scheduledSnapshot",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/scheduledSnapshot:ScheduledSnapshot": "ScheduledSnapshot"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/scheduledVolumeSnapshot",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/scheduledVolumeSnapshot:ScheduledVolumeSnapshot": "ScheduledVolumeSnapshot"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/server",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/server:Server": "Server"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/serverPool",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/serverPool:ServerPool": "ServerPool"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/serverPrivateIp",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/serverPrivateIp:ServerPrivateIp": "ServerPrivateIp"
   }
  },
  {
@@ -565,6 +901,14 @@ _utilities.register(
  },
  {
   "pkg": "betterstack",
+  "mod": "index/sshKey",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/sshKey:SshKey": "SshKey"
+  }
+ },
+ {
+  "pkg": "betterstack",
   "mod": "index/statusPage",
   "fqn": "pulumi_betterstack",
   "classes": {
@@ -593,6 +937,38 @@ _utilities.register(
   "fqn": "pulumi_betterstack",
   "classes": {
    "betterstack:index/teamMember:TeamMember": "TeamMember"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/valkey",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/valkey:Valkey": "Valkey"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/valkeyScheduledSnapshot",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/valkeyScheduledSnapshot:ValkeyScheduledSnapshot": "ValkeyScheduledSnapshot"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/volume",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/volume:Volume": "Volume"
+  }
+ },
+ {
+  "pkg": "betterstack",
+  "mod": "index/webhook",
+  "fqn": "pulumi_betterstack",
+  "classes": {
+   "betterstack:index/webhook:Webhook": "Webhook"
   }
  }
 ]

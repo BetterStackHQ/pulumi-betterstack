@@ -89,7 +89,7 @@ class GetIncidentsOutgoingWebhookIntegrationResult:
     @pulumi.getter(name="customWebhookTemplateAttributes")
     def custom_webhook_template_attributes(self) -> 'outputs.GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesResult':
         """
-        Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `custom_webhook_template`.
+        Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call schedule's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `custom_webhook_template`.
         """
         return pulumi.get(self, "custom_webhook_template_attributes")
 

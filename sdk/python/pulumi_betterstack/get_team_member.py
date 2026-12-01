@@ -73,7 +73,7 @@ class GetTeamMemberResult:
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> _builtins.bool:
         """
-        Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -182,7 +182,7 @@ def get_team_member(email: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_team_member(email="alice@example.com")
+    example = betterstack.get_team_member(email="new.user@example.com")
     ```
 
 
@@ -222,7 +222,7 @@ def get_team_member_output(email: pulumi.Input[Optional[Optional[_builtins.str]]
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_team_member(email="alice@example.com")
+    example = betterstack.get_team_member(email="new.user@example.com")
     ```
 
 

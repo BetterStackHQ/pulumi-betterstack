@@ -31,7 +31,7 @@ import javax.annotation.Nullable;
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -66,7 +66,7 @@ import javax.annotation.Nullable;
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -104,7 +104,7 @@ import javax.annotation.Nullable;
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -218,14 +218,14 @@ public class Application extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="correlateWithSourceId", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> correlateWithSourceId;
+    private Output<String> correlateWithSourceId;
 
     /**
      * @return The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
      * 
      */
-    public Output<Optional<String>> correlateWithSourceId() {
-        return Codegen.optional(this.correlateWithSourceId);
+    public Output<String> correlateWithSourceId() {
+        return this.correlateWithSourceId;
     }
     /**
      * When the application was created.
@@ -270,14 +270,14 @@ public class Application extends com.pulumi.resources.CustomResource {
         return this.dataRegion;
     }
     /**
-     * Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+     * Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      * 
      */
     @Export(name="deletionProtection", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> deletionProtection;
 
     /**
-     * @return Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+     * @return Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      * 
      */
     public Output<Boolean> deletionProtection() {

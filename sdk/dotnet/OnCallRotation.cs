@@ -14,7 +14,7 @@ namespace Pulumi.BetterStack
     /// 
     /// ## Example Usage
     /// 
-    /// ### Hand over daily, paging only in Prague business hours
+    /// ### Hand over daily
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -24,7 +24,7 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var handOverDailyPagingOnlyInPragueBusinessHours = new BetterStack.OnCallRotation("hand_over_daily_paging_only_in_prague_business_hours", new()
+    ///     var handOverDaily = new BetterStack.OnCallRotation("hand_over_daily", new()
     ///     {
     ///         ScheduleId = "default",
     ///         Users = new[]
@@ -75,7 +75,7 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// ### Hand over weekly, paging around the clock
+    /// ### Hand over weekly
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -85,7 +85,7 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var handOverWeeklyPagingAroundTheClock = new BetterStack.OnCallRotation("hand_over_weekly_paging_around_the_clock", new()
+    ///     var handOverWeekly = new BetterStack.OnCallRotation("hand_over_weekly", new()
     ///     {
     ///         ScheduleId = "default",
     ///         Users = new[]
@@ -103,7 +103,7 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// ### Switch to 12-hour shifts from a later date
+    /// ### Switch to 12-hour shifts
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -113,7 +113,7 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var switchTo12HourShiftsFromALaterDate = new BetterStack.OnCallRotation("switch_to_12_hour_shifts_from_a_later_date", new()
+    ///     var switchTo12HourShifts = new BetterStack.OnCallRotation("switch_to_12_hour_shifts", new()
     ///     {
     ///         ScheduleId = "default",
     ///         Users = new[]
@@ -144,13 +144,13 @@ namespace Pulumi.BetterStack
     public partial class OnCallRotation : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Output("applyFrom")]
         public Output<string> ApplyFrom { get; private set; } = null!;
 
         /// <summary>
-        /// Time zone that `ApplyFrom` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// Time zone for `ApplyFrom`. Ignored when `ApplyFrom` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Output("applyFromTimezone")]
         public Output<string> ApplyFromTimezone { get; private set; } = null!;
@@ -162,7 +162,7 @@ namespace Pulumi.BetterStack
         public Output<string> EffectiveTimezone { get; private set; } = null!;
 
         /// <summary>
-        /// When the rotation schedule ends. Must be after `StartRotationsAt`. Leave it out to keep the rotation running.
+        /// When the rotation schedule ends. Must be after `StartRotationsAt`. Shifts after it are removed. Leave it out to keep the rotation running.
         /// </summary>
         [Output("endRotationsAt")]
         public Output<string> EndRotationsAt { get; private set; } = null!;
@@ -263,19 +263,19 @@ namespace Pulumi.BetterStack
     public sealed class OnCallRotationArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Input("applyFrom")]
         public Input<string>? ApplyFrom { get; set; }
 
         /// <summary>
-        /// Time zone that `ApplyFrom` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// Time zone for `ApplyFrom`. Ignored when `ApplyFrom` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Input("applyFromTimezone")]
         public Input<string>? ApplyFromTimezone { get; set; }
 
         /// <summary>
-        /// When the rotation schedule ends. Must be after `StartRotationsAt`. Leave it out to keep the rotation running.
+        /// When the rotation schedule ends. Must be after `StartRotationsAt`. Shifts after it are removed. Leave it out to keep the rotation running.
         /// </summary>
         [Input("endRotationsAt")]
         public Input<string>? EndRotationsAt { get; set; }
@@ -349,13 +349,13 @@ namespace Pulumi.BetterStack
     public sealed class OnCallRotationState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Input("applyFrom")]
         public Input<string>? ApplyFrom { get; set; }
 
         /// <summary>
-        /// Time zone that `ApplyFrom` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// Time zone for `ApplyFrom`. Ignored when `ApplyFrom` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Input("applyFromTimezone")]
         public Input<string>? ApplyFromTimezone { get; set; }
@@ -367,7 +367,7 @@ namespace Pulumi.BetterStack
         public Input<string>? EffectiveTimezone { get; set; }
 
         /// <summary>
-        /// When the rotation schedule ends. Must be after `StartRotationsAt`. Leave it out to keep the rotation running.
+        /// When the rotation schedule ends. Must be after `StartRotationsAt`. Shifts after it are removed. Leave it out to keep the rotation running.
         /// </summary>
         [Input("endRotationsAt")]
         public Input<string>? EndRotationsAt { get; set; }

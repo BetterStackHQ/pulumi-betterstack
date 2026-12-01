@@ -1,0 +1,1 @@
+terraform import betterstack_ssh_key.example 12345

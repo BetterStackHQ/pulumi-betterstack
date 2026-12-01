@@ -70,6 +70,13 @@ class _ExportableConfig(types.ModuleType):
         return __config__.get('apiToken')
 
     @_builtins.property
+    def availability_zone(self) -> Optional[str]:
+        """
+        The zone, such as us-west-2a. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
+        """
+        return __config__.get('availabilityZone')
+
+    @_builtins.property
     def endpoint(self) -> Optional[str]:
         """
         The API base URL to use instead of Better Stack's, such as a test server.

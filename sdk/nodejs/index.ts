@@ -35,6 +35,21 @@ export type CatalogRelation = import("./catalogRelation").CatalogRelation;
 export const CatalogRelation: typeof import("./catalogRelation").CatalogRelation = null as any;
 utilities.lazyLoad(exports, ["CatalogRelation"], () => require("./catalogRelation"));
 
+export { CertificateArgs, CertificateState } from "./certificate";
+export type Certificate = import("./certificate").Certificate;
+export const Certificate: typeof import("./certificate").Certificate = null as any;
+utilities.lazyLoad(exports, ["Certificate"], () => require("./certificate"));
+
+export { ClickHouseArgs, ClickHouseState } from "./clickHouse";
+export type ClickHouse = import("./clickHouse").ClickHouse;
+export const ClickHouse: typeof import("./clickHouse").ClickHouse = null as any;
+utilities.lazyLoad(exports, ["ClickHouse"], () => require("./clickHouse"));
+
+export { ClickHouseScheduledSnapshotArgs, ClickHouseScheduledSnapshotState } from "./clickHouseScheduledSnapshot";
+export type ClickHouseScheduledSnapshot = import("./clickHouseScheduledSnapshot").ClickHouseScheduledSnapshot;
+export const ClickHouseScheduledSnapshot: typeof import("./clickHouseScheduledSnapshot").ClickHouseScheduledSnapshot = null as any;
+utilities.lazyLoad(exports, ["ClickHouseScheduledSnapshot"], () => require("./clickHouseScheduledSnapshot"));
+
 export { CollectorArgs, CollectorState } from "./collector";
 export type Collector = import("./collector").Collector;
 export const Collector: typeof import("./collector").Collector = null as any;
@@ -115,6 +130,16 @@ export type ExtractedMetric = import("./extractedMetric").ExtractedMetric;
 export const ExtractedMetric: typeof import("./extractedMetric").ExtractedMetric = null as any;
 utilities.lazyLoad(exports, ["ExtractedMetric"], () => require("./extractedMetric"));
 
+export { FirewallArgs, FirewallState } from "./firewall";
+export type Firewall = import("./firewall").Firewall;
+export const Firewall: typeof import("./firewall").Firewall = null as any;
+utilities.lazyLoad(exports, ["Firewall"], () => require("./firewall"));
+
+export { FirewallRuleArgs, FirewallRuleState } from "./firewallRule";
+export type FirewallRule = import("./firewallRule").FirewallRule;
+export const FirewallRule: typeof import("./firewallRule").FirewallRule = null as any;
+utilities.lazyLoad(exports, ["FirewallRule"], () => require("./firewallRule"));
+
 export { GetAlertArgs, GetAlertResult, GetAlertOutputArgs } from "./getAlert";
 export const getAlert: typeof import("./getAlert").getAlert = null as any;
 export const getAlertOutput: typeof import("./getAlert").getAlertOutput = null as any;
@@ -144,6 +169,31 @@ export { GetCatalogRelationArgs, GetCatalogRelationResult, GetCatalogRelationOut
 export const getCatalogRelation: typeof import("./getCatalogRelation").getCatalogRelation = null as any;
 export const getCatalogRelationOutput: typeof import("./getCatalogRelation").getCatalogRelationOutput = null as any;
 utilities.lazyLoad(exports, ["getCatalogRelation","getCatalogRelationOutput"], () => require("./getCatalogRelation"));
+
+export { GetCertificateArgs, GetCertificateResult, GetCertificateOutputArgs } from "./getCertificate";
+export const getCertificate: typeof import("./getCertificate").getCertificate = null as any;
+export const getCertificateOutput: typeof import("./getCertificate").getCertificateOutput = null as any;
+utilities.lazyLoad(exports, ["getCertificate","getCertificateOutput"], () => require("./getCertificate"));
+
+export { GetClickHouseArgs, GetClickHouseResult, GetClickHouseOutputArgs } from "./getClickHouse";
+export const getClickHouse: typeof import("./getClickHouse").getClickHouse = null as any;
+export const getClickHouseOutput: typeof import("./getClickHouse").getClickHouseOutput = null as any;
+utilities.lazyLoad(exports, ["getClickHouse","getClickHouseOutput"], () => require("./getClickHouse"));
+
+export { GetClickHouseScheduledSnapshotArgs, GetClickHouseScheduledSnapshotResult, GetClickHouseScheduledSnapshotOutputArgs } from "./getClickHouseScheduledSnapshot";
+export const getClickHouseScheduledSnapshot: typeof import("./getClickHouseScheduledSnapshot").getClickHouseScheduledSnapshot = null as any;
+export const getClickHouseScheduledSnapshotOutput: typeof import("./getClickHouseScheduledSnapshot").getClickHouseScheduledSnapshotOutput = null as any;
+utilities.lazyLoad(exports, ["getClickHouseScheduledSnapshot","getClickHouseScheduledSnapshotOutput"], () => require("./getClickHouseScheduledSnapshot"));
+
+export { GetClickHouseTypeArgs, GetClickHouseTypeResult, GetClickHouseTypeOutputArgs } from "./getClickHouseType";
+export const getClickHouseType: typeof import("./getClickHouseType").getClickHouseType = null as any;
+export const getClickHouseTypeOutput: typeof import("./getClickHouseType").getClickHouseTypeOutput = null as any;
+utilities.lazyLoad(exports, ["getClickHouseType","getClickHouseTypeOutput"], () => require("./getClickHouseType"));
+
+export { GetClickHouseVersionArgs, GetClickHouseVersionResult, GetClickHouseVersionOutputArgs } from "./getClickHouseVersion";
+export const getClickHouseVersion: typeof import("./getClickHouseVersion").getClickHouseVersion = null as any;
+export const getClickHouseVersionOutput: typeof import("./getClickHouseVersion").getClickHouseVersionOutput = null as any;
+utilities.lazyLoad(exports, ["getClickHouseVersion","getClickHouseVersionOutput"], () => require("./getClickHouseVersion"));
 
 export { GetCollectorArgs, GetCollectorResult, GetCollectorOutputArgs } from "./getCollector";
 export const getCollector: typeof import("./getCollector").getCollector = null as any;
@@ -235,6 +285,16 @@ export const getExtractedMetric: typeof import("./getExtractedMetric").getExtrac
 export const getExtractedMetricOutput: typeof import("./getExtractedMetric").getExtractedMetricOutput = null as any;
 utilities.lazyLoad(exports, ["getExtractedMetric","getExtractedMetricOutput"], () => require("./getExtractedMetric"));
 
+export { GetFirewallArgs, GetFirewallResult, GetFirewallOutputArgs } from "./getFirewall";
+export const getFirewall: typeof import("./getFirewall").getFirewall = null as any;
+export const getFirewallOutput: typeof import("./getFirewall").getFirewallOutput = null as any;
+utilities.lazyLoad(exports, ["getFirewall","getFirewallOutput"], () => require("./getFirewall"));
+
+export { GetFirewallRuleArgs, GetFirewallRuleResult, GetFirewallRuleOutputArgs } from "./getFirewallRule";
+export const getFirewallRule: typeof import("./getFirewallRule").getFirewallRule = null as any;
+export const getFirewallRuleOutput: typeof import("./getFirewallRule").getFirewallRuleOutput = null as any;
+utilities.lazyLoad(exports, ["getFirewallRule","getFirewallRuleOutput"], () => require("./getFirewallRule"));
+
 export { GetGcpMetricArgs, GetGcpMetricResult, GetGcpMetricOutputArgs } from "./getGcpMetric";
 export const getGcpMetric: typeof import("./getGcpMetric").getGcpMetric = null as any;
 export const getGcpMetricOutput: typeof import("./getGcpMetric").getGcpMetricOutput = null as any;
@@ -249,6 +309,11 @@ export { GetHeartbeatGroupArgs, GetHeartbeatGroupResult, GetHeartbeatGroupOutput
 export const getHeartbeatGroup: typeof import("./getHeartbeatGroup").getHeartbeatGroup = null as any;
 export const getHeartbeatGroupOutput: typeof import("./getHeartbeatGroup").getHeartbeatGroupOutput = null as any;
 utilities.lazyLoad(exports, ["getHeartbeatGroup","getHeartbeatGroupOutput"], () => require("./getHeartbeatGroup"));
+
+export { GetImageArgs, GetImageResult, GetImageOutputArgs } from "./getImage";
+export const getImage: typeof import("./getImage").getImage = null as any;
+export const getImageOutput: typeof import("./getImage").getImageOutput = null as any;
+utilities.lazyLoad(exports, ["getImage","getImageOutput"], () => require("./getImage"));
 
 export { GetIncidentsAmazonSnsIntegrationArgs, GetIncidentsAmazonSnsIntegrationResult, GetIncidentsAmazonSnsIntegrationOutputArgs } from "./getIncidentsAmazonSnsIntegration";
 export const getIncidentsAmazonSnsIntegration: typeof import("./getIncidentsAmazonSnsIntegration").getIncidentsAmazonSnsIntegration = null as any;
@@ -345,6 +410,71 @@ export const getIpList: typeof import("./getIpList").getIpList = null as any;
 export const getIpListOutput: typeof import("./getIpList").getIpListOutput = null as any;
 utilities.lazyLoad(exports, ["getIpList","getIpListOutput"], () => require("./getIpList"));
 
+export { GetKafkaArgs, GetKafkaResult, GetKafkaOutputArgs } from "./getKafka";
+export const getKafka: typeof import("./getKafka").getKafka = null as any;
+export const getKafkaOutput: typeof import("./getKafka").getKafkaOutput = null as any;
+utilities.lazyLoad(exports, ["getKafka","getKafkaOutput"], () => require("./getKafka"));
+
+export { GetKafkaTopicArgs, GetKafkaTopicResult, GetKafkaTopicOutputArgs } from "./getKafkaTopic";
+export const getKafkaTopic: typeof import("./getKafkaTopic").getKafkaTopic = null as any;
+export const getKafkaTopicOutput: typeof import("./getKafkaTopic").getKafkaTopicOutput = null as any;
+utilities.lazyLoad(exports, ["getKafkaTopic","getKafkaTopicOutput"], () => require("./getKafkaTopic"));
+
+export { GetKafkaTypeArgs, GetKafkaTypeResult, GetKafkaTypeOutputArgs } from "./getKafkaType";
+export const getKafkaType: typeof import("./getKafkaType").getKafkaType = null as any;
+export const getKafkaTypeOutput: typeof import("./getKafkaType").getKafkaTypeOutput = null as any;
+utilities.lazyLoad(exports, ["getKafkaType","getKafkaTypeOutput"], () => require("./getKafkaType"));
+
+export { GetKafkaUserArgs, GetKafkaUserResult, GetKafkaUserOutputArgs } from "./getKafkaUser";
+export const getKafkaUser: typeof import("./getKafkaUser").getKafkaUser = null as any;
+export const getKafkaUserOutput: typeof import("./getKafkaUser").getKafkaUserOutput = null as any;
+utilities.lazyLoad(exports, ["getKafkaUser","getKafkaUserOutput"], () => require("./getKafkaUser"));
+
+export { GetKafkaVersionArgs, GetKafkaVersionResult, GetKafkaVersionOutputArgs } from "./getKafkaVersion";
+export const getKafkaVersion: typeof import("./getKafkaVersion").getKafkaVersion = null as any;
+export const getKafkaVersionOutput: typeof import("./getKafkaVersion").getKafkaVersionOutput = null as any;
+utilities.lazyLoad(exports, ["getKafkaVersion","getKafkaVersionOutput"], () => require("./getKafkaVersion"));
+
+export { GetKubernetesClusterArgs, GetKubernetesClusterResult, GetKubernetesClusterOutputArgs } from "./getKubernetesCluster";
+export const getKubernetesCluster: typeof import("./getKubernetesCluster").getKubernetesCluster = null as any;
+export const getKubernetesClusterOutput: typeof import("./getKubernetesCluster").getKubernetesClusterOutput = null as any;
+utilities.lazyLoad(exports, ["getKubernetesCluster","getKubernetesClusterOutput"], () => require("./getKubernetesCluster"));
+
+export { GetKubernetesNodePoolArgs, GetKubernetesNodePoolResult, GetKubernetesNodePoolOutputArgs } from "./getKubernetesNodePool";
+export const getKubernetesNodePool: typeof import("./getKubernetesNodePool").getKubernetesNodePool = null as any;
+export const getKubernetesNodePoolOutput: typeof import("./getKubernetesNodePool").getKubernetesNodePoolOutput = null as any;
+utilities.lazyLoad(exports, ["getKubernetesNodePool","getKubernetesNodePoolOutput"], () => require("./getKubernetesNodePool"));
+
+export { GetKubernetesScheduledSnapshotArgs, GetKubernetesScheduledSnapshotResult, GetKubernetesScheduledSnapshotOutputArgs } from "./getKubernetesScheduledSnapshot";
+export const getKubernetesScheduledSnapshot: typeof import("./getKubernetesScheduledSnapshot").getKubernetesScheduledSnapshot = null as any;
+export const getKubernetesScheduledSnapshotOutput: typeof import("./getKubernetesScheduledSnapshot").getKubernetesScheduledSnapshotOutput = null as any;
+utilities.lazyLoad(exports, ["getKubernetesScheduledSnapshot","getKubernetesScheduledSnapshotOutput"], () => require("./getKubernetesScheduledSnapshot"));
+
+export { GetKubernetesVersionArgs, GetKubernetesVersionResult, GetKubernetesVersionOutputArgs } from "./getKubernetesVersion";
+export const getKubernetesVersion: typeof import("./getKubernetesVersion").getKubernetesVersion = null as any;
+export const getKubernetesVersionOutput: typeof import("./getKubernetesVersion").getKubernetesVersionOutput = null as any;
+utilities.lazyLoad(exports, ["getKubernetesVersion","getKubernetesVersionOutput"], () => require("./getKubernetesVersion"));
+
+export { GetLoadBalancerArgs, GetLoadBalancerResult, GetLoadBalancerOutputArgs } from "./getLoadBalancer";
+export const getLoadBalancer: typeof import("./getLoadBalancer").getLoadBalancer = null as any;
+export const getLoadBalancerOutput: typeof import("./getLoadBalancer").getLoadBalancerOutput = null as any;
+utilities.lazyLoad(exports, ["getLoadBalancer","getLoadBalancerOutput"], () => require("./getLoadBalancer"));
+
+export { GetLoadBalancerServiceArgs, GetLoadBalancerServiceResult, GetLoadBalancerServiceOutputArgs } from "./getLoadBalancerService";
+export const getLoadBalancerService: typeof import("./getLoadBalancerService").getLoadBalancerService = null as any;
+export const getLoadBalancerServiceOutput: typeof import("./getLoadBalancerService").getLoadBalancerServiceOutput = null as any;
+utilities.lazyLoad(exports, ["getLoadBalancerService","getLoadBalancerServiceOutput"], () => require("./getLoadBalancerService"));
+
+export { GetLoadBalancerTargetArgs, GetLoadBalancerTargetResult, GetLoadBalancerTargetOutputArgs } from "./getLoadBalancerTarget";
+export const getLoadBalancerTarget: typeof import("./getLoadBalancerTarget").getLoadBalancerTarget = null as any;
+export const getLoadBalancerTargetOutput: typeof import("./getLoadBalancerTarget").getLoadBalancerTargetOutput = null as any;
+utilities.lazyLoad(exports, ["getLoadBalancerTarget","getLoadBalancerTargetOutput"], () => require("./getLoadBalancerTarget"));
+
+export { GetLoadBalancerTypeArgs, GetLoadBalancerTypeResult, GetLoadBalancerTypeOutputArgs } from "./getLoadBalancerType";
+export const getLoadBalancerType: typeof import("./getLoadBalancerType").getLoadBalancerType = null as any;
+export const getLoadBalancerTypeOutput: typeof import("./getLoadBalancerType").getLoadBalancerTypeOutput = null as any;
+utilities.lazyLoad(exports, ["getLoadBalancerType","getLoadBalancerTypeOutput"], () => require("./getLoadBalancerType"));
+
 export { GetMetadataArgs, GetMetadataResult, GetMetadataOutputArgs } from "./getMetadata";
 export const getMetadata: typeof import("./getMetadata").getMetadata = null as any;
 export const getMetadataOutput: typeof import("./getMetadata").getMetadataOutput = null as any;
@@ -360,6 +490,46 @@ export const getMonitorGroup: typeof import("./getMonitorGroup").getMonitorGroup
 export const getMonitorGroupOutput: typeof import("./getMonitorGroup").getMonitorGroupOutput = null as any;
 utilities.lazyLoad(exports, ["getMonitorGroup","getMonitorGroupOutput"], () => require("./getMonitorGroup"));
 
+export { GetMySQLArgs, GetMySQLResult, GetMySQLOutputArgs } from "./getMySQL";
+export const getMySQL: typeof import("./getMySQL").getMySQL = null as any;
+export const getMySQLOutput: typeof import("./getMySQL").getMySQLOutput = null as any;
+utilities.lazyLoad(exports, ["getMySQL","getMySQLOutput"], () => require("./getMySQL"));
+
+export { GetMySQLScheduledSnapshotArgs, GetMySQLScheduledSnapshotResult, GetMySQLScheduledSnapshotOutputArgs } from "./getMySQLScheduledSnapshot";
+export const getMySQLScheduledSnapshot: typeof import("./getMySQLScheduledSnapshot").getMySQLScheduledSnapshot = null as any;
+export const getMySQLScheduledSnapshotOutput: typeof import("./getMySQLScheduledSnapshot").getMySQLScheduledSnapshotOutput = null as any;
+utilities.lazyLoad(exports, ["getMySQLScheduledSnapshot","getMySQLScheduledSnapshotOutput"], () => require("./getMySQLScheduledSnapshot"));
+
+export { GetMySQLTypeArgs, GetMySQLTypeResult, GetMySQLTypeOutputArgs } from "./getMySQLType";
+export const getMySQLType: typeof import("./getMySQLType").getMySQLType = null as any;
+export const getMySQLTypeOutput: typeof import("./getMySQLType").getMySQLTypeOutput = null as any;
+utilities.lazyLoad(exports, ["getMySQLType","getMySQLTypeOutput"], () => require("./getMySQLType"));
+
+export { GetMySQLVersionArgs, GetMySQLVersionResult, GetMySQLVersionOutputArgs } from "./getMySQLVersion";
+export const getMySQLVersion: typeof import("./getMySQLVersion").getMySQLVersion = null as any;
+export const getMySQLVersionOutput: typeof import("./getMySQLVersion").getMySQLVersionOutput = null as any;
+utilities.lazyLoad(exports, ["getMySQLVersion","getMySQLVersionOutput"], () => require("./getMySQLVersion"));
+
+export { GetNetworkArgs, GetNetworkResult, GetNetworkOutputArgs } from "./getNetwork";
+export const getNetwork: typeof import("./getNetwork").getNetwork = null as any;
+export const getNetworkOutput: typeof import("./getNetwork").getNetworkOutput = null as any;
+utilities.lazyLoad(exports, ["getNetwork","getNetworkOutput"], () => require("./getNetwork"));
+
+export { GetObjectCacheArgs, GetObjectCacheResult, GetObjectCacheOutputArgs } from "./getObjectCache";
+export const getObjectCache: typeof import("./getObjectCache").getObjectCache = null as any;
+export const getObjectCacheOutput: typeof import("./getObjectCache").getObjectCacheOutput = null as any;
+utilities.lazyLoad(exports, ["getObjectCache","getObjectCacheOutput"], () => require("./getObjectCache"));
+
+export { GetObjectCacheBucketArgs, GetObjectCacheBucketResult, GetObjectCacheBucketOutputArgs } from "./getObjectCacheBucket";
+export const getObjectCacheBucket: typeof import("./getObjectCacheBucket").getObjectCacheBucket = null as any;
+export const getObjectCacheBucketOutput: typeof import("./getObjectCacheBucket").getObjectCacheBucketOutput = null as any;
+utilities.lazyLoad(exports, ["getObjectCacheBucket","getObjectCacheBucketOutput"], () => require("./getObjectCacheBucket"));
+
+export { GetObjectCacheTypeArgs, GetObjectCacheTypeResult, GetObjectCacheTypeOutputArgs } from "./getObjectCacheType";
+export const getObjectCacheType: typeof import("./getObjectCacheType").getObjectCacheType = null as any;
+export const getObjectCacheTypeOutput: typeof import("./getObjectCacheType").getObjectCacheTypeOutput = null as any;
+utilities.lazyLoad(exports, ["getObjectCacheType","getObjectCacheTypeOutput"], () => require("./getObjectCacheType"));
+
 export { GetOnCallRotationArgs, GetOnCallRotationResult, GetOnCallRotationOutputArgs } from "./getOnCallRotation";
 export const getOnCallRotation: typeof import("./getOnCallRotation").getOnCallRotation = null as any;
 export const getOnCallRotationOutput: typeof import("./getOnCallRotation").getOnCallRotationOutput = null as any;
@@ -370,15 +540,95 @@ export const getOnCallSchedule: typeof import("./getOnCallSchedule").getOnCallSc
 export const getOnCallScheduleOutput: typeof import("./getOnCallSchedule").getOnCallScheduleOutput = null as any;
 utilities.lazyLoad(exports, ["getOnCallSchedule","getOnCallScheduleOutput"], () => require("./getOnCallSchedule"));
 
+export { GetOtlpArgs, GetOtlpResult, GetOtlpOutputArgs } from "./getOtlp";
+export const getOtlp: typeof import("./getOtlp").getOtlp = null as any;
+export const getOtlpOutput: typeof import("./getOtlp").getOtlpOutput = null as any;
+utilities.lazyLoad(exports, ["getOtlp","getOtlpOutput"], () => require("./getOtlp"));
+
+export { GetPlacementGroupArgs, GetPlacementGroupResult, GetPlacementGroupOutputArgs } from "./getPlacementGroup";
+export const getPlacementGroup: typeof import("./getPlacementGroup").getPlacementGroup = null as any;
+export const getPlacementGroupOutput: typeof import("./getPlacementGroup").getPlacementGroupOutput = null as any;
+utilities.lazyLoad(exports, ["getPlacementGroup","getPlacementGroupOutput"], () => require("./getPlacementGroup"));
+
+export { GetPostgresArgs, GetPostgresResult, GetPostgresOutputArgs } from "./getPostgres";
+export const getPostgres: typeof import("./getPostgres").getPostgres = null as any;
+export const getPostgresOutput: typeof import("./getPostgres").getPostgresOutput = null as any;
+utilities.lazyLoad(exports, ["getPostgres","getPostgresOutput"], () => require("./getPostgres"));
+
+export { GetPostgresDatabaseArgs, GetPostgresDatabaseResult, GetPostgresDatabaseOutputArgs } from "./getPostgresDatabase";
+export const getPostgresDatabase: typeof import("./getPostgresDatabase").getPostgresDatabase = null as any;
+export const getPostgresDatabaseOutput: typeof import("./getPostgresDatabase").getPostgresDatabaseOutput = null as any;
+utilities.lazyLoad(exports, ["getPostgresDatabase","getPostgresDatabaseOutput"], () => require("./getPostgresDatabase"));
+
+export { GetPostgresScheduledSnapshotArgs, GetPostgresScheduledSnapshotResult, GetPostgresScheduledSnapshotOutputArgs } from "./getPostgresScheduledSnapshot";
+export const getPostgresScheduledSnapshot: typeof import("./getPostgresScheduledSnapshot").getPostgresScheduledSnapshot = null as any;
+export const getPostgresScheduledSnapshotOutput: typeof import("./getPostgresScheduledSnapshot").getPostgresScheduledSnapshotOutput = null as any;
+utilities.lazyLoad(exports, ["getPostgresScheduledSnapshot","getPostgresScheduledSnapshotOutput"], () => require("./getPostgresScheduledSnapshot"));
+
+export { GetPostgresTypeArgs, GetPostgresTypeResult, GetPostgresTypeOutputArgs } from "./getPostgresType";
+export const getPostgresType: typeof import("./getPostgresType").getPostgresType = null as any;
+export const getPostgresTypeOutput: typeof import("./getPostgresType").getPostgresTypeOutput = null as any;
+utilities.lazyLoad(exports, ["getPostgresType","getPostgresTypeOutput"], () => require("./getPostgresType"));
+
+export { GetPostgresUserArgs, GetPostgresUserResult, GetPostgresUserOutputArgs } from "./getPostgresUser";
+export const getPostgresUser: typeof import("./getPostgresUser").getPostgresUser = null as any;
+export const getPostgresUserOutput: typeof import("./getPostgresUser").getPostgresUserOutput = null as any;
+utilities.lazyLoad(exports, ["getPostgresUser","getPostgresUserOutput"], () => require("./getPostgresUser"));
+
+export { GetPostgresVersionArgs, GetPostgresVersionResult, GetPostgresVersionOutputArgs } from "./getPostgresVersion";
+export const getPostgresVersion: typeof import("./getPostgresVersion").getPostgresVersion = null as any;
+export const getPostgresVersionOutput: typeof import("./getPostgresVersion").getPostgresVersionOutput = null as any;
+utilities.lazyLoad(exports, ["getPostgresVersion","getPostgresVersionOutput"], () => require("./getPostgresVersion"));
+
+export { GetQuotaResult } from "./getQuota";
+export const getQuota: typeof import("./getQuota").getQuota = null as any;
+export const getQuotaOutput: typeof import("./getQuota").getQuotaOutput = null as any;
+utilities.lazyLoad(exports, ["getQuota","getQuotaOutput"], () => require("./getQuota"));
+
 export { GetReleaseArgs, GetReleaseResult, GetReleaseOutputArgs } from "./getRelease";
 export const getRelease: typeof import("./getRelease").getRelease = null as any;
 export const getReleaseOutput: typeof import("./getRelease").getReleaseOutput = null as any;
 utilities.lazyLoad(exports, ["getRelease","getReleaseOutput"], () => require("./getRelease"));
 
+export { GetReservedIpArgs, GetReservedIpResult, GetReservedIpOutputArgs } from "./getReservedIp";
+export const getReservedIp: typeof import("./getReservedIp").getReservedIp = null as any;
+export const getReservedIpOutput: typeof import("./getReservedIp").getReservedIpOutput = null as any;
+utilities.lazyLoad(exports, ["getReservedIp","getReservedIpOutput"], () => require("./getReservedIp"));
+
 export { GetRoleArgs, GetRoleResult, GetRoleOutputArgs } from "./getRole";
 export const getRole: typeof import("./getRole").getRole = null as any;
 export const getRoleOutput: typeof import("./getRole").getRoleOutput = null as any;
 utilities.lazyLoad(exports, ["getRole","getRoleOutput"], () => require("./getRole"));
+
+export { GetScheduledSnapshotArgs, GetScheduledSnapshotResult, GetScheduledSnapshotOutputArgs } from "./getScheduledSnapshot";
+export const getScheduledSnapshot: typeof import("./getScheduledSnapshot").getScheduledSnapshot = null as any;
+export const getScheduledSnapshotOutput: typeof import("./getScheduledSnapshot").getScheduledSnapshotOutput = null as any;
+utilities.lazyLoad(exports, ["getScheduledSnapshot","getScheduledSnapshotOutput"], () => require("./getScheduledSnapshot"));
+
+export { GetScheduledVolumeSnapshotArgs, GetScheduledVolumeSnapshotResult, GetScheduledVolumeSnapshotOutputArgs } from "./getScheduledVolumeSnapshot";
+export const getScheduledVolumeSnapshot: typeof import("./getScheduledVolumeSnapshot").getScheduledVolumeSnapshot = null as any;
+export const getScheduledVolumeSnapshotOutput: typeof import("./getScheduledVolumeSnapshot").getScheduledVolumeSnapshotOutput = null as any;
+utilities.lazyLoad(exports, ["getScheduledVolumeSnapshot","getScheduledVolumeSnapshotOutput"], () => require("./getScheduledVolumeSnapshot"));
+
+export { GetServerArgs, GetServerResult, GetServerOutputArgs } from "./getServer";
+export const getServer: typeof import("./getServer").getServer = null as any;
+export const getServerOutput: typeof import("./getServer").getServerOutput = null as any;
+utilities.lazyLoad(exports, ["getServer","getServerOutput"], () => require("./getServer"));
+
+export { GetServerPoolArgs, GetServerPoolResult, GetServerPoolOutputArgs } from "./getServerPool";
+export const getServerPool: typeof import("./getServerPool").getServerPool = null as any;
+export const getServerPoolOutput: typeof import("./getServerPool").getServerPoolOutput = null as any;
+utilities.lazyLoad(exports, ["getServerPool","getServerPoolOutput"], () => require("./getServerPool"));
+
+export { GetServerPrivateIpArgs, GetServerPrivateIpResult, GetServerPrivateIpOutputArgs } from "./getServerPrivateIp";
+export const getServerPrivateIp: typeof import("./getServerPrivateIp").getServerPrivateIp = null as any;
+export const getServerPrivateIpOutput: typeof import("./getServerPrivateIp").getServerPrivateIpOutput = null as any;
+utilities.lazyLoad(exports, ["getServerPrivateIp","getServerPrivateIpOutput"], () => require("./getServerPrivateIp"));
+
+export { GetServerTypeArgs, GetServerTypeResult, GetServerTypeOutputArgs } from "./getServerType";
+export const getServerType: typeof import("./getServerType").getServerType = null as any;
+export const getServerTypeOutput: typeof import("./getServerType").getServerTypeOutput = null as any;
+utilities.lazyLoad(exports, ["getServerType","getServerTypeOutput"], () => require("./getServerType"));
 
 export { GetSeverityArgs, GetSeverityResult, GetSeverityOutputArgs } from "./getSeverity";
 export const getSeverity: typeof import("./getSeverity").getSeverity = null as any;
@@ -400,6 +650,11 @@ export const getSourceGroup: typeof import("./getSourceGroup").getSourceGroup = 
 export const getSourceGroupOutput: typeof import("./getSourceGroup").getSourceGroupOutput = null as any;
 utilities.lazyLoad(exports, ["getSourceGroup","getSourceGroupOutput"], () => require("./getSourceGroup"));
 
+export { GetSshKeyArgs, GetSshKeyResult, GetSshKeyOutputArgs } from "./getSshKey";
+export const getSshKey: typeof import("./getSshKey").getSshKey = null as any;
+export const getSshKeyOutput: typeof import("./getSshKey").getSshKeyOutput = null as any;
+utilities.lazyLoad(exports, ["getSshKey","getSshKeyOutput"], () => require("./getSshKey"));
+
 export { GetStatusPageArgs, GetStatusPageResult, GetStatusPageOutputArgs } from "./getStatusPage";
 export const getStatusPage: typeof import("./getStatusPage").getStatusPage = null as any;
 export const getStatusPageOutput: typeof import("./getStatusPage").getStatusPageOutput = null as any;
@@ -419,6 +674,36 @@ export { GetTeamMemberArgs, GetTeamMemberResult, GetTeamMemberOutputArgs } from 
 export const getTeamMember: typeof import("./getTeamMember").getTeamMember = null as any;
 export const getTeamMemberOutput: typeof import("./getTeamMember").getTeamMemberOutput = null as any;
 utilities.lazyLoad(exports, ["getTeamMember","getTeamMemberOutput"], () => require("./getTeamMember"));
+
+export { GetValkeyArgs, GetValkeyResult, GetValkeyOutputArgs } from "./getValkey";
+export const getValkey: typeof import("./getValkey").getValkey = null as any;
+export const getValkeyOutput: typeof import("./getValkey").getValkeyOutput = null as any;
+utilities.lazyLoad(exports, ["getValkey","getValkeyOutput"], () => require("./getValkey"));
+
+export { GetValkeyScheduledSnapshotArgs, GetValkeyScheduledSnapshotResult, GetValkeyScheduledSnapshotOutputArgs } from "./getValkeyScheduledSnapshot";
+export const getValkeyScheduledSnapshot: typeof import("./getValkeyScheduledSnapshot").getValkeyScheduledSnapshot = null as any;
+export const getValkeyScheduledSnapshotOutput: typeof import("./getValkeyScheduledSnapshot").getValkeyScheduledSnapshotOutput = null as any;
+utilities.lazyLoad(exports, ["getValkeyScheduledSnapshot","getValkeyScheduledSnapshotOutput"], () => require("./getValkeyScheduledSnapshot"));
+
+export { GetValkeyTypeArgs, GetValkeyTypeResult, GetValkeyTypeOutputArgs } from "./getValkeyType";
+export const getValkeyType: typeof import("./getValkeyType").getValkeyType = null as any;
+export const getValkeyTypeOutput: typeof import("./getValkeyType").getValkeyTypeOutput = null as any;
+utilities.lazyLoad(exports, ["getValkeyType","getValkeyTypeOutput"], () => require("./getValkeyType"));
+
+export { GetValkeyVersionArgs, GetValkeyVersionResult, GetValkeyVersionOutputArgs } from "./getValkeyVersion";
+export const getValkeyVersion: typeof import("./getValkeyVersion").getValkeyVersion = null as any;
+export const getValkeyVersionOutput: typeof import("./getValkeyVersion").getValkeyVersionOutput = null as any;
+utilities.lazyLoad(exports, ["getValkeyVersion","getValkeyVersionOutput"], () => require("./getValkeyVersion"));
+
+export { GetVolumeArgs, GetVolumeResult, GetVolumeOutputArgs } from "./getVolume";
+export const getVolume: typeof import("./getVolume").getVolume = null as any;
+export const getVolumeOutput: typeof import("./getVolume").getVolumeOutput = null as any;
+utilities.lazyLoad(exports, ["getVolume","getVolumeOutput"], () => require("./getVolume"));
+
+export { GetWebhookArgs, GetWebhookResult, GetWebhookOutputArgs } from "./getWebhook";
+export const getWebhook: typeof import("./getWebhook").getWebhook = null as any;
+export const getWebhookOutput: typeof import("./getWebhook").getWebhookOutput = null as any;
+utilities.lazyLoad(exports, ["getWebhook","getWebhookOutput"], () => require("./getWebhook"));
 
 export { HeartbeatArgs, HeartbeatState } from "./heartbeat";
 export type Heartbeat = import("./heartbeat").Heartbeat;
@@ -515,6 +800,51 @@ export type IncidentsSplunkOnCallIntegration = import("./incidentsSplunkOnCallIn
 export const IncidentsSplunkOnCallIntegration: typeof import("./incidentsSplunkOnCallIntegration").IncidentsSplunkOnCallIntegration = null as any;
 utilities.lazyLoad(exports, ["IncidentsSplunkOnCallIntegration"], () => require("./incidentsSplunkOnCallIntegration"));
 
+export { KafkaArgs, KafkaState } from "./kafka";
+export type Kafka = import("./kafka").Kafka;
+export const Kafka: typeof import("./kafka").Kafka = null as any;
+utilities.lazyLoad(exports, ["Kafka"], () => require("./kafka"));
+
+export { KafkaTopicArgs, KafkaTopicState } from "./kafkaTopic";
+export type KafkaTopic = import("./kafkaTopic").KafkaTopic;
+export const KafkaTopic: typeof import("./kafkaTopic").KafkaTopic = null as any;
+utilities.lazyLoad(exports, ["KafkaTopic"], () => require("./kafkaTopic"));
+
+export { KafkaUserArgs, KafkaUserState } from "./kafkaUser";
+export type KafkaUser = import("./kafkaUser").KafkaUser;
+export const KafkaUser: typeof import("./kafkaUser").KafkaUser = null as any;
+utilities.lazyLoad(exports, ["KafkaUser"], () => require("./kafkaUser"));
+
+export { KubernetesClusterArgs, KubernetesClusterState } from "./kubernetesCluster";
+export type KubernetesCluster = import("./kubernetesCluster").KubernetesCluster;
+export const KubernetesCluster: typeof import("./kubernetesCluster").KubernetesCluster = null as any;
+utilities.lazyLoad(exports, ["KubernetesCluster"], () => require("./kubernetesCluster"));
+
+export { KubernetesNodePoolArgs, KubernetesNodePoolState } from "./kubernetesNodePool";
+export type KubernetesNodePool = import("./kubernetesNodePool").KubernetesNodePool;
+export const KubernetesNodePool: typeof import("./kubernetesNodePool").KubernetesNodePool = null as any;
+utilities.lazyLoad(exports, ["KubernetesNodePool"], () => require("./kubernetesNodePool"));
+
+export { KubernetesScheduledSnapshotArgs, KubernetesScheduledSnapshotState } from "./kubernetesScheduledSnapshot";
+export type KubernetesScheduledSnapshot = import("./kubernetesScheduledSnapshot").KubernetesScheduledSnapshot;
+export const KubernetesScheduledSnapshot: typeof import("./kubernetesScheduledSnapshot").KubernetesScheduledSnapshot = null as any;
+utilities.lazyLoad(exports, ["KubernetesScheduledSnapshot"], () => require("./kubernetesScheduledSnapshot"));
+
+export { LoadBalancerArgs, LoadBalancerState } from "./loadBalancer";
+export type LoadBalancer = import("./loadBalancer").LoadBalancer;
+export const LoadBalancer: typeof import("./loadBalancer").LoadBalancer = null as any;
+utilities.lazyLoad(exports, ["LoadBalancer"], () => require("./loadBalancer"));
+
+export { LoadBalancerServiceArgs, LoadBalancerServiceState } from "./loadBalancerService";
+export type LoadBalancerService = import("./loadBalancerService").LoadBalancerService;
+export const LoadBalancerService: typeof import("./loadBalancerService").LoadBalancerService = null as any;
+utilities.lazyLoad(exports, ["LoadBalancerService"], () => require("./loadBalancerService"));
+
+export { LoadBalancerTargetArgs, LoadBalancerTargetState } from "./loadBalancerTarget";
+export type LoadBalancerTarget = import("./loadBalancerTarget").LoadBalancerTarget;
+export const LoadBalancerTarget: typeof import("./loadBalancerTarget").LoadBalancerTarget = null as any;
+utilities.lazyLoad(exports, ["LoadBalancerTarget"], () => require("./loadBalancerTarget"));
+
 export { MetadataArgs, MetadataState } from "./metadata";
 export type Metadata = import("./metadata").Metadata;
 export const Metadata: typeof import("./metadata").Metadata = null as any;
@@ -530,6 +860,31 @@ export type MonitorGroup = import("./monitorGroup").MonitorGroup;
 export const MonitorGroup: typeof import("./monitorGroup").MonitorGroup = null as any;
 utilities.lazyLoad(exports, ["MonitorGroup"], () => require("./monitorGroup"));
 
+export { MySQLArgs, MySQLState } from "./mySQL";
+export type MySQL = import("./mySQL").MySQL;
+export const MySQL: typeof import("./mySQL").MySQL = null as any;
+utilities.lazyLoad(exports, ["MySQL"], () => require("./mySQL"));
+
+export { MySQLScheduledSnapshotArgs, MySQLScheduledSnapshotState } from "./mySQLScheduledSnapshot";
+export type MySQLScheduledSnapshot = import("./mySQLScheduledSnapshot").MySQLScheduledSnapshot;
+export const MySQLScheduledSnapshot: typeof import("./mySQLScheduledSnapshot").MySQLScheduledSnapshot = null as any;
+utilities.lazyLoad(exports, ["MySQLScheduledSnapshot"], () => require("./mySQLScheduledSnapshot"));
+
+export { NetworkArgs, NetworkState } from "./network";
+export type Network = import("./network").Network;
+export const Network: typeof import("./network").Network = null as any;
+utilities.lazyLoad(exports, ["Network"], () => require("./network"));
+
+export { ObjectCacheArgs, ObjectCacheState } from "./objectCache";
+export type ObjectCache = import("./objectCache").ObjectCache;
+export const ObjectCache: typeof import("./objectCache").ObjectCache = null as any;
+utilities.lazyLoad(exports, ["ObjectCache"], () => require("./objectCache"));
+
+export { ObjectCacheBucketArgs, ObjectCacheBucketState } from "./objectCacheBucket";
+export type ObjectCacheBucket = import("./objectCacheBucket").ObjectCacheBucket;
+export const ObjectCacheBucket: typeof import("./objectCacheBucket").ObjectCacheBucket = null as any;
+utilities.lazyLoad(exports, ["ObjectCacheBucket"], () => require("./objectCacheBucket"));
+
 export { OnCallRotationArgs, OnCallRotationState } from "./onCallRotation";
 export type OnCallRotation = import("./onCallRotation").OnCallRotation;
 export const OnCallRotation: typeof import("./onCallRotation").OnCallRotation = null as any;
@@ -540,6 +895,36 @@ export type OnCallSchedule = import("./onCallSchedule").OnCallSchedule;
 export const OnCallSchedule: typeof import("./onCallSchedule").OnCallSchedule = null as any;
 utilities.lazyLoad(exports, ["OnCallSchedule"], () => require("./onCallSchedule"));
 
+export { OtlpArgs, OtlpState } from "./otlp";
+export type Otlp = import("./otlp").Otlp;
+export const Otlp: typeof import("./otlp").Otlp = null as any;
+utilities.lazyLoad(exports, ["Otlp"], () => require("./otlp"));
+
+export { PlacementGroupArgs, PlacementGroupState } from "./placementGroup";
+export type PlacementGroup = import("./placementGroup").PlacementGroup;
+export const PlacementGroup: typeof import("./placementGroup").PlacementGroup = null as any;
+utilities.lazyLoad(exports, ["PlacementGroup"], () => require("./placementGroup"));
+
+export { PostgresArgs, PostgresState } from "./postgres";
+export type Postgres = import("./postgres").Postgres;
+export const Postgres: typeof import("./postgres").Postgres = null as any;
+utilities.lazyLoad(exports, ["Postgres"], () => require("./postgres"));
+
+export { PostgresDatabaseArgs, PostgresDatabaseState } from "./postgresDatabase";
+export type PostgresDatabase = import("./postgresDatabase").PostgresDatabase;
+export const PostgresDatabase: typeof import("./postgresDatabase").PostgresDatabase = null as any;
+utilities.lazyLoad(exports, ["PostgresDatabase"], () => require("./postgresDatabase"));
+
+export { PostgresScheduledSnapshotArgs, PostgresScheduledSnapshotState } from "./postgresScheduledSnapshot";
+export type PostgresScheduledSnapshot = import("./postgresScheduledSnapshot").PostgresScheduledSnapshot;
+export const PostgresScheduledSnapshot: typeof import("./postgresScheduledSnapshot").PostgresScheduledSnapshot = null as any;
+utilities.lazyLoad(exports, ["PostgresScheduledSnapshot"], () => require("./postgresScheduledSnapshot"));
+
+export { PostgresUserArgs, PostgresUserState } from "./postgresUser";
+export type PostgresUser = import("./postgresUser").PostgresUser;
+export const PostgresUser: typeof import("./postgresUser").PostgresUser = null as any;
+utilities.lazyLoad(exports, ["PostgresUser"], () => require("./postgresUser"));
+
 export * from "./provider";
 import { Provider } from "./provider";
 
@@ -547,6 +932,36 @@ export { ReleaseArgs, ReleaseState } from "./release";
 export type Release = import("./release").Release;
 export const Release: typeof import("./release").Release = null as any;
 utilities.lazyLoad(exports, ["Release"], () => require("./release"));
+
+export { ReservedIpArgs, ReservedIpState } from "./reservedIp";
+export type ReservedIp = import("./reservedIp").ReservedIp;
+export const ReservedIp: typeof import("./reservedIp").ReservedIp = null as any;
+utilities.lazyLoad(exports, ["ReservedIp"], () => require("./reservedIp"));
+
+export { ScheduledSnapshotArgs, ScheduledSnapshotState } from "./scheduledSnapshot";
+export type ScheduledSnapshot = import("./scheduledSnapshot").ScheduledSnapshot;
+export const ScheduledSnapshot: typeof import("./scheduledSnapshot").ScheduledSnapshot = null as any;
+utilities.lazyLoad(exports, ["ScheduledSnapshot"], () => require("./scheduledSnapshot"));
+
+export { ScheduledVolumeSnapshotArgs, ScheduledVolumeSnapshotState } from "./scheduledVolumeSnapshot";
+export type ScheduledVolumeSnapshot = import("./scheduledVolumeSnapshot").ScheduledVolumeSnapshot;
+export const ScheduledVolumeSnapshot: typeof import("./scheduledVolumeSnapshot").ScheduledVolumeSnapshot = null as any;
+utilities.lazyLoad(exports, ["ScheduledVolumeSnapshot"], () => require("./scheduledVolumeSnapshot"));
+
+export { ServerArgs, ServerState } from "./server";
+export type Server = import("./server").Server;
+export const Server: typeof import("./server").Server = null as any;
+utilities.lazyLoad(exports, ["Server"], () => require("./server"));
+
+export { ServerPoolArgs, ServerPoolState } from "./serverPool";
+export type ServerPool = import("./serverPool").ServerPool;
+export const ServerPool: typeof import("./serverPool").ServerPool = null as any;
+utilities.lazyLoad(exports, ["ServerPool"], () => require("./serverPool"));
+
+export { ServerPrivateIpArgs, ServerPrivateIpState } from "./serverPrivateIp";
+export type ServerPrivateIp = import("./serverPrivateIp").ServerPrivateIp;
+export const ServerPrivateIp: typeof import("./serverPrivateIp").ServerPrivateIp = null as any;
+utilities.lazyLoad(exports, ["ServerPrivateIp"], () => require("./serverPrivateIp"));
 
 export { SeverityArgs, SeverityState } from "./severity";
 export type Severity = import("./severity").Severity;
@@ -578,6 +993,11 @@ export type SourceGroup = import("./sourceGroup").SourceGroup;
 export const SourceGroup: typeof import("./sourceGroup").SourceGroup = null as any;
 utilities.lazyLoad(exports, ["SourceGroup"], () => require("./sourceGroup"));
 
+export { SshKeyArgs, SshKeyState } from "./sshKey";
+export type SshKey = import("./sshKey").SshKey;
+export const SshKey: typeof import("./sshKey").SshKey = null as any;
+utilities.lazyLoad(exports, ["SshKey"], () => require("./sshKey"));
+
 export { StatusPageArgs, StatusPageState } from "./statusPage";
 export type StatusPage = import("./statusPage").StatusPage;
 export const StatusPage: typeof import("./statusPage").StatusPage = null as any;
@@ -597,6 +1017,26 @@ export { TeamMemberArgs, TeamMemberState } from "./teamMember";
 export type TeamMember = import("./teamMember").TeamMember;
 export const TeamMember: typeof import("./teamMember").TeamMember = null as any;
 utilities.lazyLoad(exports, ["TeamMember"], () => require("./teamMember"));
+
+export { ValkeyArgs, ValkeyState } from "./valkey";
+export type Valkey = import("./valkey").Valkey;
+export const Valkey: typeof import("./valkey").Valkey = null as any;
+utilities.lazyLoad(exports, ["Valkey"], () => require("./valkey"));
+
+export { ValkeyScheduledSnapshotArgs, ValkeyScheduledSnapshotState } from "./valkeyScheduledSnapshot";
+export type ValkeyScheduledSnapshot = import("./valkeyScheduledSnapshot").ValkeyScheduledSnapshot;
+export const ValkeyScheduledSnapshot: typeof import("./valkeyScheduledSnapshot").ValkeyScheduledSnapshot = null as any;
+utilities.lazyLoad(exports, ["ValkeyScheduledSnapshot"], () => require("./valkeyScheduledSnapshot"));
+
+export { VolumeArgs, VolumeState } from "./volume";
+export type Volume = import("./volume").Volume;
+export const Volume: typeof import("./volume").Volume = null as any;
+utilities.lazyLoad(exports, ["Volume"], () => require("./volume"));
+
+export { WebhookArgs, WebhookState } from "./webhook";
+export type Webhook = import("./webhook").Webhook;
+export const Webhook: typeof import("./webhook").Webhook = null as any;
+utilities.lazyLoad(exports, ["Webhook"], () => require("./webhook"));
 
 
 // Export enums:
@@ -627,6 +1067,12 @@ const _module = {
                 return new CatalogRecord(name, <any>undefined, { urn })
             case "betterstack:index/catalogRelation:CatalogRelation":
                 return new CatalogRelation(name, <any>undefined, { urn })
+            case "betterstack:index/certificate:Certificate":
+                return new Certificate(name, <any>undefined, { urn })
+            case "betterstack:index/clickHouse:ClickHouse":
+                return new ClickHouse(name, <any>undefined, { urn })
+            case "betterstack:index/clickHouseScheduledSnapshot:ClickHouseScheduledSnapshot":
+                return new ClickHouseScheduledSnapshot(name, <any>undefined, { urn })
             case "betterstack:index/collector:Collector":
                 return new Collector(name, <any>undefined, { urn })
             case "betterstack:index/collectorTarget:CollectorTarget":
@@ -659,6 +1105,10 @@ const _module = {
                 return new ExplorationGroup(name, <any>undefined, { urn })
             case "betterstack:index/extractedMetric:ExtractedMetric":
                 return new ExtractedMetric(name, <any>undefined, { urn })
+            case "betterstack:index/firewall:Firewall":
+                return new Firewall(name, <any>undefined, { urn })
+            case "betterstack:index/firewallRule:FirewallRule":
+                return new FirewallRule(name, <any>undefined, { urn })
             case "betterstack:index/heartbeat:Heartbeat":
                 return new Heartbeat(name, <any>undefined, { urn })
             case "betterstack:index/heartbeatGroup:HeartbeatGroup":
@@ -697,18 +1147,70 @@ const _module = {
                 return new IncidentsPrometheusIntegration(name, <any>undefined, { urn })
             case "betterstack:index/incidentsSplunkOnCallIntegration:IncidentsSplunkOnCallIntegration":
                 return new IncidentsSplunkOnCallIntegration(name, <any>undefined, { urn })
+            case "betterstack:index/kafka:Kafka":
+                return new Kafka(name, <any>undefined, { urn })
+            case "betterstack:index/kafkaTopic:KafkaTopic":
+                return new KafkaTopic(name, <any>undefined, { urn })
+            case "betterstack:index/kafkaUser:KafkaUser":
+                return new KafkaUser(name, <any>undefined, { urn })
+            case "betterstack:index/kubernetesCluster:KubernetesCluster":
+                return new KubernetesCluster(name, <any>undefined, { urn })
+            case "betterstack:index/kubernetesNodePool:KubernetesNodePool":
+                return new KubernetesNodePool(name, <any>undefined, { urn })
+            case "betterstack:index/kubernetesScheduledSnapshot:KubernetesScheduledSnapshot":
+                return new KubernetesScheduledSnapshot(name, <any>undefined, { urn })
+            case "betterstack:index/loadBalancer:LoadBalancer":
+                return new LoadBalancer(name, <any>undefined, { urn })
+            case "betterstack:index/loadBalancerService:LoadBalancerService":
+                return new LoadBalancerService(name, <any>undefined, { urn })
+            case "betterstack:index/loadBalancerTarget:LoadBalancerTarget":
+                return new LoadBalancerTarget(name, <any>undefined, { urn })
             case "betterstack:index/metadata:Metadata":
                 return new Metadata(name, <any>undefined, { urn })
             case "betterstack:index/monitor:Monitor":
                 return new Monitor(name, <any>undefined, { urn })
             case "betterstack:index/monitorGroup:MonitorGroup":
                 return new MonitorGroup(name, <any>undefined, { urn })
+            case "betterstack:index/mySQL:MySQL":
+                return new MySQL(name, <any>undefined, { urn })
+            case "betterstack:index/mySQLScheduledSnapshot:MySQLScheduledSnapshot":
+                return new MySQLScheduledSnapshot(name, <any>undefined, { urn })
+            case "betterstack:index/network:Network":
+                return new Network(name, <any>undefined, { urn })
+            case "betterstack:index/objectCache:ObjectCache":
+                return new ObjectCache(name, <any>undefined, { urn })
+            case "betterstack:index/objectCacheBucket:ObjectCacheBucket":
+                return new ObjectCacheBucket(name, <any>undefined, { urn })
             case "betterstack:index/onCallRotation:OnCallRotation":
                 return new OnCallRotation(name, <any>undefined, { urn })
             case "betterstack:index/onCallSchedule:OnCallSchedule":
                 return new OnCallSchedule(name, <any>undefined, { urn })
+            case "betterstack:index/otlp:Otlp":
+                return new Otlp(name, <any>undefined, { urn })
+            case "betterstack:index/placementGroup:PlacementGroup":
+                return new PlacementGroup(name, <any>undefined, { urn })
+            case "betterstack:index/postgres:Postgres":
+                return new Postgres(name, <any>undefined, { urn })
+            case "betterstack:index/postgresDatabase:PostgresDatabase":
+                return new PostgresDatabase(name, <any>undefined, { urn })
+            case "betterstack:index/postgresScheduledSnapshot:PostgresScheduledSnapshot":
+                return new PostgresScheduledSnapshot(name, <any>undefined, { urn })
+            case "betterstack:index/postgresUser:PostgresUser":
+                return new PostgresUser(name, <any>undefined, { urn })
             case "betterstack:index/release:Release":
                 return new Release(name, <any>undefined, { urn })
+            case "betterstack:index/reservedIp:ReservedIp":
+                return new ReservedIp(name, <any>undefined, { urn })
+            case "betterstack:index/scheduledSnapshot:ScheduledSnapshot":
+                return new ScheduledSnapshot(name, <any>undefined, { urn })
+            case "betterstack:index/scheduledVolumeSnapshot:ScheduledVolumeSnapshot":
+                return new ScheduledVolumeSnapshot(name, <any>undefined, { urn })
+            case "betterstack:index/server:Server":
+                return new Server(name, <any>undefined, { urn })
+            case "betterstack:index/serverPool:ServerPool":
+                return new ServerPool(name, <any>undefined, { urn })
+            case "betterstack:index/serverPrivateIp:ServerPrivateIp":
+                return new ServerPrivateIp(name, <any>undefined, { urn })
             case "betterstack:index/severity:Severity":
                 return new Severity(name, <any>undefined, { urn })
             case "betterstack:index/severityGroup:SeverityGroup":
@@ -721,6 +1223,8 @@ const _module = {
                 return new SourceGcpProject(name, <any>undefined, { urn })
             case "betterstack:index/sourceGroup:SourceGroup":
                 return new SourceGroup(name, <any>undefined, { urn })
+            case "betterstack:index/sshKey:SshKey":
+                return new SshKey(name, <any>undefined, { urn })
             case "betterstack:index/statusPage:StatusPage":
                 return new StatusPage(name, <any>undefined, { urn })
             case "betterstack:index/statusPageGroup:StatusPageGroup":
@@ -729,6 +1233,14 @@ const _module = {
                 return new Team(name, <any>undefined, { urn })
             case "betterstack:index/teamMember:TeamMember":
                 return new TeamMember(name, <any>undefined, { urn })
+            case "betterstack:index/valkey:Valkey":
+                return new Valkey(name, <any>undefined, { urn })
+            case "betterstack:index/valkeyScheduledSnapshot:ValkeyScheduledSnapshot":
+                return new ValkeyScheduledSnapshot(name, <any>undefined, { urn })
+            case "betterstack:index/volume:Volume":
+                return new Volume(name, <any>undefined, { urn })
+            case "betterstack:index/webhook:Webhook":
+                return new Webhook(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -740,6 +1252,9 @@ pulumi.runtime.registerResourceModule("betterstack", "index/applicationGroup", _
 pulumi.runtime.registerResourceModule("betterstack", "index/awsLogGroupSubscription", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/catalogRecord", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/catalogRelation", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/certificate", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/clickHouse", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/clickHouseScheduledSnapshot", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/collector", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/collectorTarget", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/connection", _module)
@@ -756,6 +1271,8 @@ pulumi.runtime.registerResourceModule("betterstack", "index/escalationPolicyGrou
 pulumi.runtime.registerResourceModule("betterstack", "index/exploration", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/explorationGroup", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/extractedMetric", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/firewall", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/firewallRule", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/heartbeat", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/heartbeatGroup", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/incidentsAmazonSnsIntegration", _module)
@@ -775,22 +1292,53 @@ pulumi.runtime.registerResourceModule("betterstack", "index/incidentsOutgoingPag
 pulumi.runtime.registerResourceModule("betterstack", "index/incidentsOutgoingWebhookIntegration", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/incidentsPrometheusIntegration", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/incidentsSplunkOnCallIntegration", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/kafka", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/kafkaTopic", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/kafkaUser", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/kubernetesCluster", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/kubernetesNodePool", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/kubernetesScheduledSnapshot", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/loadBalancer", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/loadBalancerService", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/loadBalancerTarget", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/metadata", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/monitor", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/monitorGroup", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/mySQL", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/mySQLScheduledSnapshot", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/network", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/objectCache", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/objectCacheBucket", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/onCallRotation", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/onCallSchedule", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/otlp", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/placementGroup", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/postgres", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/postgresDatabase", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/postgresScheduledSnapshot", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/postgresUser", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/release", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/reservedIp", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/scheduledSnapshot", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/scheduledVolumeSnapshot", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/server", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/serverPool", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/serverPrivateIp", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/severity", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/severityGroup", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/source", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/sourceAwsAccount", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/sourceGcpProject", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/sourceGroup", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/sshKey", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/statusPage", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/statusPageGroup", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/team", _module)
 pulumi.runtime.registerResourceModule("betterstack", "index/teamMember", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/valkey", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/valkeyScheduledSnapshot", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/volume", _module)
+pulumi.runtime.registerResourceModule("betterstack", "index/webhook", _module)
 pulumi.runtime.registerResourcePackage("betterstack", {
     version: utilities.getVersion(),
     constructProvider: (name: string, type: string, urn: string): pulumi.ProviderResource => {

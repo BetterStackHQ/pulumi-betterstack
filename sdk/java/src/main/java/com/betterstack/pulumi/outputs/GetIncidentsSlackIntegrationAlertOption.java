@@ -12,17 +12,17 @@ import java.util.Objects;
 @CustomType
 public final class GetIncidentsSlackIntegrationAlertOption {
     /**
-     * @return Whether to alert the team by phone call. Only on &#39;team&#39; entries.
+     * @return Whether to notify the team by phone call. Only on &#39;team&#39; entries.
      * 
      */
     private Boolean call;
     /**
-     * @return Whether to alert the team by critical push notification. Only on &#39;team&#39; entries.
+     * @return Whether to send the team a critical alert. Only on &#39;team&#39; entries.
      * 
      */
     private Boolean criticalAlert;
     /**
-     * @return Whether to alert the team by e-mail. Only on &#39;team&#39; entries.
+     * @return Whether to notify the team by e-mail. Only on &#39;team&#39; entries.
      * 
      */
     private Boolean email;
@@ -37,12 +37,12 @@ public final class GetIncidentsSlackIntegrationAlertOption {
      */
     private String name;
     /**
-     * @return Whether to alert the team by push notification. Only on &#39;team&#39; entries.
+     * @return Whether to send the team a push notification. Only on &#39;team&#39; entries.
      * 
      */
     private Boolean push;
     /**
-     * @return Whether to alert the team by SMS. Only on &#39;team&#39; entries.
+     * @return Whether to notify the team by SMS. Only on &#39;team&#39; entries.
      * 
      */
     private Boolean sms;
@@ -57,28 +57,28 @@ public final class GetIncidentsSlackIntegrationAlertOption {
      */
     private String teamName;
     /**
-     * @return Type of routing target. &#39;team&#39;: A team, alerted through the channels turned on in this entry. &#39;policy&#39;: An escalation policy. Responses use this value. &#39;escalation_policy&#39;: An escalation policy. Requests accept it as well as &#39;policy&#39;.
+     * @return Type of routing target. &#39;team&#39;: A team, notified through the channels turned on in this entry. &#39;policy&#39;: An escalation policy. &#39;escalation_policy&#39;: An escalation policy, the same as &#39;policy&#39;.
      * 
      */
     private String type;
 
     private GetIncidentsSlackIntegrationAlertOption() {}
     /**
-     * @return Whether to alert the team by phone call. Only on &#39;team&#39; entries.
+     * @return Whether to notify the team by phone call. Only on &#39;team&#39; entries.
      * 
      */
     public Boolean call() {
         return this.call;
     }
     /**
-     * @return Whether to alert the team by critical push notification. Only on &#39;team&#39; entries.
+     * @return Whether to send the team a critical alert. Only on &#39;team&#39; entries.
      * 
      */
     public Boolean criticalAlert() {
         return this.criticalAlert;
     }
     /**
-     * @return Whether to alert the team by e-mail. Only on &#39;team&#39; entries.
+     * @return Whether to notify the team by e-mail. Only on &#39;team&#39; entries.
      * 
      */
     public Boolean email() {
@@ -99,14 +99,14 @@ public final class GetIncidentsSlackIntegrationAlertOption {
         return this.name;
     }
     /**
-     * @return Whether to alert the team by push notification. Only on &#39;team&#39; entries.
+     * @return Whether to send the team a push notification. Only on &#39;team&#39; entries.
      * 
      */
     public Boolean push() {
         return this.push;
     }
     /**
-     * @return Whether to alert the team by SMS. Only on &#39;team&#39; entries.
+     * @return Whether to notify the team by SMS. Only on &#39;team&#39; entries.
      * 
      */
     public Boolean sms() {
@@ -127,7 +127,7 @@ public final class GetIncidentsSlackIntegrationAlertOption {
         return this.teamName;
     }
     /**
-     * @return Type of routing target. &#39;team&#39;: A team, alerted through the channels turned on in this entry. &#39;policy&#39;: An escalation policy. Responses use this value. &#39;escalation_policy&#39;: An escalation policy. Requests accept it as well as &#39;policy&#39;.
+     * @return Type of routing target. &#39;team&#39;: A team, notified through the channels turned on in this entry. &#39;policy&#39;: An escalation policy. &#39;escalation_policy&#39;: An escalation policy, the same as &#39;policy&#39;.
      * 
      */
     public String type() {

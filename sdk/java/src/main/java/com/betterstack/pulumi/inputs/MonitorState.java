@@ -70,14 +70,14 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan&#39;s shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to &#39;180&#39;. &#39;playwright&#39;: It accepts &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;21600&#39;, &#39;43200&#39; or &#39;86400&#39;. Every other type: It accepts &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39; or &#39;1800&#39;.
+     * How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan&#39;s shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to &#39;180&#39;. &#39;playwright&#39;: accepts &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;21600&#39;, &#39;43200&#39; or &#39;86400&#39;. Every other type: accepts &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39; or &#39;1800&#39;.
      * 
      */
     @Import(name="checkFrequency")
     private @Nullable Output<Integer> checkFrequency;
 
     /**
-     * @return How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan&#39;s shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to &#39;180&#39;. &#39;playwright&#39;: It accepts &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;21600&#39;, &#39;43200&#39; or &#39;86400&#39;. Every other type: It accepts &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39; or &#39;1800&#39;.
+     * @return How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan&#39;s shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to &#39;180&#39;. &#39;playwright&#39;: accepts &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;21600&#39;, &#39;43200&#39; or &#39;86400&#39;. Every other type: accepts &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39; or &#39;1800&#39;.
      * 
      */
     public Optional<Output<Integer>> checkFrequency() {
@@ -145,14 +145,14 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+     * Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      * 
      */
     @Import(name="deletionProtection")
     private @Nullable Output<Boolean> deletionProtection;
 
     /**
-     * @return Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+     * @return Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      * 
      */
     public Optional<Output<Boolean>> deletionProtection() {
@@ -250,14 +250,14 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * HTTP status codes from &#39;100&#39; to &#39;599&#39; that count as up. A &#39;3xx&#39; code needs `followRedirects` and `rememberCookies` set to false. Required for &#39;expected_status_code&#39; monitors. Defaults to `[]`.
+     * HTTP status codes from &#39;100&#39; to &#39;599&#39; that count as up. A &#39;3xx&#39; code needs `followRedirects` set to false. Required for &#39;expected_status_code&#39; monitors. Defaults to `[]`.
      * 
      */
     @Import(name="expectedStatusCodes")
     private @Nullable Output<List<Integer>> expectedStatusCodes;
 
     /**
-     * @return HTTP status codes from &#39;100&#39; to &#39;599&#39; that count as up. A &#39;3xx&#39; code needs `followRedirects` and `rememberCookies` set to false. Required for &#39;expected_status_code&#39; monitors. Defaults to `[]`.
+     * @return HTTP status codes from &#39;100&#39; to &#39;599&#39; that count as up. A &#39;3xx&#39; code needs `followRedirects` set to false. Required for &#39;expected_status_code&#39; monitors. Defaults to `[]`.
      * 
      */
     public Optional<Output<List<Integer>>> expectedStatusCodes() {
@@ -640,14 +640,14 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39;: In seconds. It accepts &#39;2&#39;, &#39;3&#39;, &#39;5&#39;, &#39;10&#39;, &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;90&#39;, &#39;120&#39; or &#39;180&#39; and defaults to &#39;30&#39;. &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39;: In milliseconds. It accepts &#39;500&#39;, &#39;1000&#39;, &#39;2000&#39;, &#39;3000&#39; or &#39;5000&#39; and defaults to &#39;5000&#39;. &#39;playwright&#39;: In seconds. It accepts &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;240&#39;, &#39;300&#39;, &#39;360&#39;, &#39;480&#39;, &#39;600&#39; or &#39;900&#39; and defaults to &#39;30&#39;.
+     * How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39;: in seconds, accepts &#39;2&#39;, &#39;3&#39;, &#39;5&#39;, &#39;10&#39;, &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;90&#39;, &#39;120&#39; or &#39;180&#39; and defaults to &#39;30&#39;. &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39;: in milliseconds, accepts &#39;500&#39;, &#39;1000&#39;, &#39;2000&#39;, &#39;3000&#39; or &#39;5000&#39; and defaults to &#39;5000&#39;. &#39;playwright&#39;: in seconds, accepts &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;240&#39;, &#39;300&#39;, &#39;360&#39;, &#39;480&#39;, &#39;600&#39; or &#39;900&#39; and defaults to &#39;30&#39;.
      * 
      */
     @Import(name="requestTimeout")
     private @Nullable Output<Integer> requestTimeout;
 
     /**
-     * @return How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39;: In seconds. It accepts &#39;2&#39;, &#39;3&#39;, &#39;5&#39;, &#39;10&#39;, &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;90&#39;, &#39;120&#39; or &#39;180&#39; and defaults to &#39;30&#39;. &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39;: In milliseconds. It accepts &#39;500&#39;, &#39;1000&#39;, &#39;2000&#39;, &#39;3000&#39; or &#39;5000&#39; and defaults to &#39;5000&#39;. &#39;playwright&#39;: In seconds. It accepts &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;240&#39;, &#39;300&#39;, &#39;360&#39;, &#39;480&#39;, &#39;600&#39; or &#39;900&#39; and defaults to &#39;30&#39;.
+     * @return How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39;: in seconds, accepts &#39;2&#39;, &#39;3&#39;, &#39;5&#39;, &#39;10&#39;, &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;90&#39;, &#39;120&#39; or &#39;180&#39; and defaults to &#39;30&#39;. &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39;: in milliseconds, accepts &#39;500&#39;, &#39;1000&#39;, &#39;2000&#39;, &#39;3000&#39; or &#39;5000&#39; and defaults to &#39;5000&#39;. &#39;playwright&#39;: in seconds, accepts &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;240&#39;, &#39;300&#39;, &#39;360&#39;, &#39;480&#39;, &#39;600&#39; or &#39;900&#39; and defaults to &#39;30&#39;.
      * 
      */
     public Optional<Output<Integer>> requestTimeout() {
@@ -959,7 +959,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param checkFrequency How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan&#39;s shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to &#39;180&#39;. &#39;playwright&#39;: It accepts &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;21600&#39;, &#39;43200&#39; or &#39;86400&#39;. Every other type: It accepts &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39; or &#39;1800&#39;.
+         * @param checkFrequency How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan&#39;s shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to &#39;180&#39;. &#39;playwright&#39;: accepts &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;21600&#39;, &#39;43200&#39; or &#39;86400&#39;. Every other type: accepts &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39; or &#39;1800&#39;.
          * 
          * @return builder
          * 
@@ -970,7 +970,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param checkFrequency How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan&#39;s shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to &#39;180&#39;. &#39;playwright&#39;: It accepts &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;21600&#39;, &#39;43200&#39; or &#39;86400&#39;. Every other type: It accepts &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39; or &#39;1800&#39;.
+         * @param checkFrequency How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan&#39;s shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to &#39;180&#39;. &#39;playwright&#39;: accepts &#39;60&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39;, &#39;1800&#39;, &#39;3600&#39;, &#39;21600&#39;, &#39;43200&#39; or &#39;86400&#39;. Every other type: accepts &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;300&#39;, &#39;600&#39;, &#39;900&#39; or &#39;1800&#39;.
          * 
          * @return builder
          * 
@@ -1064,7 +1064,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deletionProtection Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+         * @param deletionProtection Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
          * 
          * @return builder
          * 
@@ -1075,7 +1075,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deletionProtection Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+         * @param deletionProtection Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
          * 
          * @return builder
          * 
@@ -1211,7 +1211,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param expectedStatusCodes HTTP status codes from &#39;100&#39; to &#39;599&#39; that count as up. A &#39;3xx&#39; code needs `followRedirects` and `rememberCookies` set to false. Required for &#39;expected_status_code&#39; monitors. Defaults to `[]`.
+         * @param expectedStatusCodes HTTP status codes from &#39;100&#39; to &#39;599&#39; that count as up. A &#39;3xx&#39; code needs `followRedirects` set to false. Required for &#39;expected_status_code&#39; monitors. Defaults to `[]`.
          * 
          * @return builder
          * 
@@ -1222,7 +1222,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param expectedStatusCodes HTTP status codes from &#39;100&#39; to &#39;599&#39; that count as up. A &#39;3xx&#39; code needs `followRedirects` and `rememberCookies` set to false. Required for &#39;expected_status_code&#39; monitors. Defaults to `[]`.
+         * @param expectedStatusCodes HTTP status codes from &#39;100&#39; to &#39;599&#39; that count as up. A &#39;3xx&#39; code needs `followRedirects` set to false. Required for &#39;expected_status_code&#39; monitors. Defaults to `[]`.
          * 
          * @return builder
          * 
@@ -1232,7 +1232,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param expectedStatusCodes HTTP status codes from &#39;100&#39; to &#39;599&#39; that count as up. A &#39;3xx&#39; code needs `followRedirects` and `rememberCookies` set to false. Required for &#39;expected_status_code&#39; monitors. Defaults to `[]`.
+         * @param expectedStatusCodes HTTP status codes from &#39;100&#39; to &#39;599&#39; that count as up. A &#39;3xx&#39; code needs `followRedirects` set to false. Required for &#39;expected_status_code&#39; monitors. Defaults to `[]`.
          * 
          * @return builder
          * 
@@ -1837,7 +1837,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param requestTimeout How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39;: In seconds. It accepts &#39;2&#39;, &#39;3&#39;, &#39;5&#39;, &#39;10&#39;, &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;90&#39;, &#39;120&#39; or &#39;180&#39; and defaults to &#39;30&#39;. &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39;: In milliseconds. It accepts &#39;500&#39;, &#39;1000&#39;, &#39;2000&#39;, &#39;3000&#39; or &#39;5000&#39; and defaults to &#39;5000&#39;. &#39;playwright&#39;: In seconds. It accepts &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;240&#39;, &#39;300&#39;, &#39;360&#39;, &#39;480&#39;, &#39;600&#39; or &#39;900&#39; and defaults to &#39;30&#39;.
+         * @param requestTimeout How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39;: in seconds, accepts &#39;2&#39;, &#39;3&#39;, &#39;5&#39;, &#39;10&#39;, &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;90&#39;, &#39;120&#39; or &#39;180&#39; and defaults to &#39;30&#39;. &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39;: in milliseconds, accepts &#39;500&#39;, &#39;1000&#39;, &#39;2000&#39;, &#39;3000&#39; or &#39;5000&#39; and defaults to &#39;5000&#39;. &#39;playwright&#39;: in seconds, accepts &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;240&#39;, &#39;300&#39;, &#39;360&#39;, &#39;480&#39;, &#39;600&#39; or &#39;900&#39; and defaults to &#39;30&#39;.
          * 
          * @return builder
          * 
@@ -1848,7 +1848,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param requestTimeout How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39;: In seconds. It accepts &#39;2&#39;, &#39;3&#39;, &#39;5&#39;, &#39;10&#39;, &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;90&#39;, &#39;120&#39; or &#39;180&#39; and defaults to &#39;30&#39;. &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39;: In milliseconds. It accepts &#39;500&#39;, &#39;1000&#39;, &#39;2000&#39;, &#39;3000&#39; or &#39;5000&#39; and defaults to &#39;5000&#39;. &#39;playwright&#39;: In seconds. It accepts &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;240&#39;, &#39;300&#39;, &#39;360&#39;, &#39;480&#39;, &#39;600&#39; or &#39;900&#39; and defaults to &#39;30&#39;.
+         * @param requestTimeout How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, &#39;expected_status_code&#39;, &#39;keyword&#39; and &#39;keyword_absence&#39;: in seconds, accepts &#39;2&#39;, &#39;3&#39;, &#39;5&#39;, &#39;10&#39;, &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;90&#39;, &#39;120&#39; or &#39;180&#39; and defaults to &#39;30&#39;. &#39;ping&#39;, &#39;tcp&#39;, &#39;udp&#39;, &#39;smtp&#39;, &#39;pop&#39;, &#39;imap&#39; and &#39;dns&#39;: in milliseconds, accepts &#39;500&#39;, &#39;1000&#39;, &#39;2000&#39;, &#39;3000&#39; or &#39;5000&#39; and defaults to &#39;5000&#39;. &#39;playwright&#39;: in seconds, accepts &#39;15&#39;, &#39;30&#39;, &#39;45&#39;, &#39;60&#39;, &#39;120&#39;, &#39;180&#39;, &#39;240&#39;, &#39;300&#39;, &#39;360&#39;, &#39;480&#39;, &#39;600&#39; or &#39;900&#39; and defaults to &#39;30&#39;.
          * 
          * @return builder
          * 

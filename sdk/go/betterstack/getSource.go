@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetSource(ctx, &betterstack.LookupSourceArgs{
-//				Name: pulumi.StringRef("Nginx"),
+//				Name: pulumi.StringRef("Production servers"),
 //			}, nil)
 //			if err != nil {
 //				return err

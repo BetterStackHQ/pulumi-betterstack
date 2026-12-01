@@ -77,17 +77,17 @@ class StatusPageArgs:
         :param pulumi.Input[_builtins.str] custom_domain: A host name you own to serve the page from, such as `status.example.com`. Point its CNAME record to `statuspage.betteruptime.com`.
         :param pulumi.Input[_builtins.str] custom_javascript: Custom JavaScript added to the page.
         :param pulumi.Input[_builtins.str] dark_logo_remote_url: The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `dark_logo_url`, `dark_logo_url` is used.
-        :param pulumi.Input[_builtins.str] dark_logo_url: The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        :param pulumi.Input[_builtins.str] dark_logo_url: The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Union[_builtins.str, 'StatusPageDesign']] design: Page design. Defaults to 'v1'. 'v1': The classic design. 'v2': The modern design.
-        :param pulumi.Input[_builtins.str] favicon_remote_url: The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+        :param pulumi.Input[_builtins.str] favicon_remote_url: The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
         :param pulumi.Input[_builtins.str] google_analytics_id: Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
         :param pulumi.Input[_builtins.bool] hide_from_search_engines: Whether to hide the page from search engines with a 'noindex' tag. Defaults to false.
         :param pulumi.Input[_builtins.int] history: Number of days of history the page shows, from 7 to 365. Defaults to '90'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_allowlist: IP addresses or CIDR ranges allowed to view the page. Entries starting with `#` are comments. Set it to `[]` to let anyone view it.
         :param pulumi.Input[Union[_builtins.str, 'StatusPageLayout']] layout: Header layout of the page. Only the 'v2' design uses it. Valid values: 'vertical', 'horizontal'. Defaults to 'vertical'.
         :param pulumi.Input[_builtins.str] logo_remote_url: The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logo_url`, `logo_url` is used.
-        :param pulumi.Input[_builtins.str] logo_url: The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+        :param pulumi.Input[_builtins.str] logo_url: The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         :param pulumi.Input[_builtins.int] min_incident_length: Shortest incident the page shows, in seconds. '0' shows every incident. Must be less than a year. Defaults to '0'.
         :param pulumi.Input[Sequence[pulumi.Input['StatusPageNavigationLinkArgs']]] navigation_links: Up to four links in the page's navigation, each with `text` and `href`. Only the 'v2' design shows them. An empty list removes them all.
         :param pulumi.Input[_builtins.str] organization_id: The ID of the organization the page belongs to, such as '123'. Get the ID from `organization_id` in [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Required on create when you sign in with OAuth and can access more than one organization.
@@ -348,7 +348,7 @@ class StatusPageArgs:
     @pulumi.getter(name="darkLogoUrl")
     def dark_logo_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+        The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         """
         return pulumi.get(self, "dark_logo_url")
 
@@ -360,7 +360,7 @@ class StatusPageArgs:
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -384,7 +384,7 @@ class StatusPageArgs:
     @pulumi.getter(name="faviconRemoteUrl")
     def favicon_remote_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+        The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
         """
         return pulumi.get(self, "favicon_remote_url")
 
@@ -468,7 +468,7 @@ class StatusPageArgs:
     @pulumi.getter(name="logoUrl")
     def logo_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+        The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         """
         return pulumi.get(self, "logo_url")
 
@@ -696,10 +696,10 @@ class _StatusPageState:
         :param pulumi.Input[_builtins.str] custom_domain: A host name you own to serve the page from, such as `status.example.com`. Point its CNAME record to `statuspage.betteruptime.com`.
         :param pulumi.Input[_builtins.str] custom_javascript: Custom JavaScript added to the page.
         :param pulumi.Input[_builtins.str] dark_logo_remote_url: The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `dark_logo_url`, `dark_logo_url` is used.
-        :param pulumi.Input[_builtins.str] dark_logo_url: The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        :param pulumi.Input[_builtins.str] dark_logo_url: The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Union[_builtins.str, 'StatusPageDesign']] design: Page design. Defaults to 'v1'. 'v1': The classic design. 'v2': The modern design.
-        :param pulumi.Input[_builtins.str] favicon_remote_url: The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+        :param pulumi.Input[_builtins.str] favicon_remote_url: The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
         :param pulumi.Input[_builtins.str] favicon_url: The icon browsers show in the page's tab, as the URL of the stored favicon. Only the 'v2' design shows it.
         :param pulumi.Input[_builtins.str] google_analytics_id: Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
         :param pulumi.Input[_builtins.bool] hide_from_search_engines: Whether to hide the page from search engines with a 'noindex' tag. Defaults to false.
@@ -707,7 +707,7 @@ class _StatusPageState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_allowlist: IP addresses or CIDR ranges allowed to view the page. Entries starting with `#` are comments. Set it to `[]` to let anyone view it.
         :param pulumi.Input[Union[_builtins.str, 'StatusPageLayout']] layout: Header layout of the page. Only the 'v2' design uses it. Valid values: 'vertical', 'horizontal'. Defaults to 'vertical'.
         :param pulumi.Input[_builtins.str] logo_remote_url: The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logo_url`, `logo_url` is used.
-        :param pulumi.Input[_builtins.str] logo_url: The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+        :param pulumi.Input[_builtins.str] logo_url: The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         :param pulumi.Input[_builtins.int] min_incident_length: Shortest incident the page shows, in seconds. '0' shows every incident. Must be less than a year. Defaults to '0'.
         :param pulumi.Input[Sequence[pulumi.Input['StatusPageNavigationLinkArgs']]] navigation_links: Up to four links in the page's navigation, each with `text` and `href`. Only the 'v2' design shows them. An empty list removes them all.
         :param pulumi.Input[_builtins.str] organization_id: The ID of the organization the page belongs to, such as '123'. Get the ID from `organization_id` in [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Required on create when you sign in with OAuth and can access more than one organization.
@@ -985,7 +985,7 @@ class _StatusPageState:
     @pulumi.getter(name="darkLogoUrl")
     def dark_logo_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+        The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         """
         return pulumi.get(self, "dark_logo_url")
 
@@ -997,7 +997,7 @@ class _StatusPageState:
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -1021,7 +1021,7 @@ class _StatusPageState:
     @pulumi.getter(name="faviconRemoteUrl")
     def favicon_remote_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+        The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
         """
         return pulumi.get(self, "favicon_remote_url")
 
@@ -1117,7 +1117,7 @@ class _StatusPageState:
     @pulumi.getter(name="logoUrl")
     def logo_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+        The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         """
         return pulumi.get(self, "logo_url")
 
@@ -1465,17 +1465,17 @@ class StatusPage(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] custom_domain: A host name you own to serve the page from, such as `status.example.com`. Point its CNAME record to `statuspage.betteruptime.com`.
         :param pulumi.Input[_builtins.str] custom_javascript: Custom JavaScript added to the page.
         :param pulumi.Input[_builtins.str] dark_logo_remote_url: The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `dark_logo_url`, `dark_logo_url` is used.
-        :param pulumi.Input[_builtins.str] dark_logo_url: The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        :param pulumi.Input[_builtins.str] dark_logo_url: The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Union[_builtins.str, 'StatusPageDesign']] design: Page design. Defaults to 'v1'. 'v1': The classic design. 'v2': The modern design.
-        :param pulumi.Input[_builtins.str] favicon_remote_url: The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+        :param pulumi.Input[_builtins.str] favicon_remote_url: The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
         :param pulumi.Input[_builtins.str] google_analytics_id: Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
         :param pulumi.Input[_builtins.bool] hide_from_search_engines: Whether to hide the page from search engines with a 'noindex' tag. Defaults to false.
         :param pulumi.Input[_builtins.int] history: Number of days of history the page shows, from 7 to 365. Defaults to '90'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_allowlist: IP addresses or CIDR ranges allowed to view the page. Entries starting with `#` are comments. Set it to `[]` to let anyone view it.
         :param pulumi.Input[Union[_builtins.str, 'StatusPageLayout']] layout: Header layout of the page. Only the 'v2' design uses it. Valid values: 'vertical', 'horizontal'. Defaults to 'vertical'.
         :param pulumi.Input[_builtins.str] logo_remote_url: The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logo_url`, `logo_url` is used.
-        :param pulumi.Input[_builtins.str] logo_url: The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+        :param pulumi.Input[_builtins.str] logo_url: The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         :param pulumi.Input[_builtins.int] min_incident_length: Shortest incident the page shows, in seconds. '0' shows every incident. Must be less than a year. Defaults to '0'.
         :param pulumi.Input[Sequence[pulumi.Input[Union['StatusPageNavigationLinkArgs', 'StatusPageNavigationLinkArgsDict', 'outputs.StatusPageNavigationLink']]]] navigation_links: Up to four links in the page's navigation, each with `text` and `href`. Only the 'v2' design shows them. An empty list removes them all.
         :param pulumi.Input[_builtins.str] organization_id: The ID of the organization the page belongs to, such as '123'. Get the ID from `organization_id` in [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Required on create when you sign in with OAuth and can access more than one organization.
@@ -1761,10 +1761,10 @@ class StatusPage(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] custom_domain: A host name you own to serve the page from, such as `status.example.com`. Point its CNAME record to `statuspage.betteruptime.com`.
         :param pulumi.Input[_builtins.str] custom_javascript: Custom JavaScript added to the page.
         :param pulumi.Input[_builtins.str] dark_logo_remote_url: The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `dark_logo_url`, `dark_logo_url` is used.
-        :param pulumi.Input[_builtins.str] dark_logo_url: The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        :param pulumi.Input[_builtins.str] dark_logo_url: The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Union[_builtins.str, 'StatusPageDesign']] design: Page design. Defaults to 'v1'. 'v1': The classic design. 'v2': The modern design.
-        :param pulumi.Input[_builtins.str] favicon_remote_url: The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+        :param pulumi.Input[_builtins.str] favicon_remote_url: The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
         :param pulumi.Input[_builtins.str] favicon_url: The icon browsers show in the page's tab, as the URL of the stored favicon. Only the 'v2' design shows it.
         :param pulumi.Input[_builtins.str] google_analytics_id: Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
         :param pulumi.Input[_builtins.bool] hide_from_search_engines: Whether to hide the page from search engines with a 'noindex' tag. Defaults to false.
@@ -1772,7 +1772,7 @@ class StatusPage(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_allowlist: IP addresses or CIDR ranges allowed to view the page. Entries starting with `#` are comments. Set it to `[]` to let anyone view it.
         :param pulumi.Input[Union[_builtins.str, 'StatusPageLayout']] layout: Header layout of the page. Only the 'v2' design uses it. Valid values: 'vertical', 'horizontal'. Defaults to 'vertical'.
         :param pulumi.Input[_builtins.str] logo_remote_url: The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logo_url`, `logo_url` is used.
-        :param pulumi.Input[_builtins.str] logo_url: The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+        :param pulumi.Input[_builtins.str] logo_url: The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         :param pulumi.Input[_builtins.int] min_incident_length: Shortest incident the page shows, in seconds. '0' shows every incident. Must be less than a year. Defaults to '0'.
         :param pulumi.Input[Sequence[pulumi.Input[Union['StatusPageNavigationLinkArgs', 'StatusPageNavigationLinkArgsDict', 'outputs.StatusPageNavigationLink']]]] navigation_links: Up to four links in the page's navigation, each with `text` and `href`. Only the 'v2' design shows them. An empty list removes them all.
         :param pulumi.Input[_builtins.str] organization_id: The ID of the organization the page belongs to, such as '123'. Get the ID from `organization_id` in [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Required on create when you sign in with OAuth and can access more than one organization.
@@ -1956,7 +1956,7 @@ class StatusPage(pulumi.CustomResource):
     @pulumi.getter(name="darkLogoUrl")
     def dark_logo_url(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+        The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         """
         return pulumi.get(self, "dark_logo_url")
 
@@ -1964,7 +1964,7 @@ class StatusPage(pulumi.CustomResource):
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -1980,7 +1980,7 @@ class StatusPage(pulumi.CustomResource):
     @pulumi.getter(name="faviconRemoteUrl")
     def favicon_remote_url(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+        The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
         """
         return pulumi.get(self, "favicon_remote_url")
 
@@ -2044,7 +2044,7 @@ class StatusPage(pulumi.CustomResource):
     @pulumi.getter(name="logoUrl")
     def logo_url(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+        The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         """
         return pulumi.get(self, "logo_url")
 

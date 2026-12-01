@@ -19,6 +19,15 @@ catalog_record
 catalog_relation
   warning: [WARNING] Changing organizationId replaces this resource: Pulumi creates the new one first, then deletes this one.
 
+certificate
+  warning: [WARNING] Changing certificateType replaces this resource: Pulumi creates the new one first, then deletes this one.
+
+clickhouse
+  warning: [WARNING] Changing teamId replaces this resource: Pulumi deletes this one first, then creates the new one.
+
+clickhouse_scheduled_snapshot
+  (no replace fixture: no create-only input)
+
 collector
   warning: [WARNING] Changing platform replaces this resource: Pulumi creates the new one first, then deletes this one.
 
@@ -66,6 +75,12 @@ exploration_group
 
 extracted_metric
   (no replace fixture: no create-only input)
+
+firewall
+  warning: [WARNING] Changing teamId replaces this resource: Pulumi deletes this one first, then creates the new one.
+
+firewall_rule
+  warning: [WARNING] Changing direction replaces this resource: Pulumi creates the new one first, then deletes this one.
 
 heartbeat
   (no replace fixture: no create-only input)
@@ -124,6 +139,34 @@ incidents_prometheus_integration
 incidents_splunk_on_call_integration
   (no replace fixture: no create-only input)
 
+kafka
+  warning: [WARNING] Changing teamId replaces this resource: Pulumi deletes this one first, then creates the new one.
+
+kafka_topic
+  warning: [WARNING] Changing name replaces this resource: Pulumi creates the new one first, then deletes this one.
+  warning: [WARNING] Removing partitions keeps its current value in Better Stack: it has no default to reset to. Set it to the value you want instead.
+
+kafka_user
+  warning: [WARNING] Changing username replaces this resource: Pulumi creates the new one first, then deletes this one.
+
+kubernetes_cluster
+  warning: [WARNING] Changing podCidr replaces this resource: Pulumi deletes this one first, then creates the new one.
+
+kubernetes_node_pool
+  warning: [WARNING] Changing name replaces this resource: Pulumi creates the new one first, then deletes this one.
+
+kubernetes_scheduled_snapshot
+  (no replace fixture: no create-only input)
+
+load_balancer
+  warning: [WARNING] Changing teamId replaces this resource: Pulumi deletes this one first, then creates the new one.
+
+load_balancer_service
+  (no replace fixture: no create-only input)
+
+load_balancer_target
+  warning: [WARNING] Changing type replaces this resource: Pulumi deletes this one first, then creates the new one.
+
 metadata
   warning: [WARNING] Changing mode replaces this resource: Pulumi creates the new one first, then deletes this one.
 
@@ -133,14 +176,65 @@ monitor
 monitor_group
   (no replace fixture: no create-only input)
 
+mysql
+  warning: [WARNING] Changing teamId replaces this resource: Pulumi deletes this one first, then creates the new one.
+
+mysql_scheduled_snapshot
+  (no replace fixture: no create-only input)
+
+network
+  warning: [WARNING] Changing ipPrefix replaces this resource: Pulumi creates the new one first, then deletes this one.
+
+object_cache
+  warning: [WARNING] Changing placementGroupId replaces this resource: Pulumi deletes this one first, then creates the new one.
+
+object_cache_bucket
+  warning: [WARNING] Changing name replaces this resource: Pulumi deletes this one first, then creates the new one.
+
 on_call_rotation
   (no replace fixture: no create-only input)
 
 on_call_schedule
   (no replace fixture: no create-only input)
 
+otlp
+  warning: [WARNING] Changing teamId replaces this resource: Pulumi deletes this one first, then creates the new one.
+
+placement_group
+  warning: [WARNING] Changing placementType replaces this resource: Pulumi creates the new one first, then deletes this one.
+
+postgres
+  warning: [WARNING] Changing database replaces this resource: Pulumi deletes this one first, then creates the new one.
+
+postgres_database
+  warning: [WARNING] Changing name replaces this resource: Pulumi creates the new one first, then deletes this one.
+
+postgres_scheduled_snapshot
+  (no replace fixture: no create-only input)
+
+postgres_user
+  warning: [WARNING] Changing username replaces this resource: Pulumi creates the new one first, then deletes this one.
+
 release
   warning: [WARNING] Changing teamId replaces this resource: Pulumi creates the new one first, then deletes this one.
+
+reserved_ip
+  warning: [WARNING] Changing type replaces this resource: Pulumi deletes this one first, then creates the new one.
+
+scheduled_snapshot
+  warning: [WARNING] Changing serverId replaces this resource: Pulumi creates the new one first, then deletes this one.
+
+scheduled_volume_snapshot
+  warning: [WARNING] Changing volumeId replaces this resource: Pulumi creates the new one first, then deletes this one.
+
+server
+  warning: [WARNING] Changing image replaces this resource: Pulumi deletes this one first, then creates the new one.
+
+server_pool
+  warning: [WARNING] Changing serverType replaces this resource: Pulumi deletes this one first, then creates the new one.
+
+server_private_ip
+  warning: [WARNING] Changing networkId replaces this resource: Pulumi deletes this one first, then creates the new one.
 
 severity
   (no replace fixture: no create-only input)
@@ -160,6 +254,9 @@ source_gcp_project
 source_group
   (no replace fixture: no create-only input)
 
+ssh_key
+  warning: [WARNING] Changing slug replaces this resource: Pulumi creates the new one first, then deletes this one.
+
 status_page
   warning: [WARNING] Changing organizationId replaces this resource: Pulumi deletes this one first, then creates the new one.
 
@@ -172,3 +269,15 @@ team
 team_member
   warning: [WARNING] Changing email replaces this resource: Pulumi creates the new one first, then deletes this one.
   warning: [WARNING] Removing roleId keeps its current value in Better Stack: it has no default to reset to. Set it to the value you want instead.
+
+valkey
+  warning: [WARNING] Changing teamId replaces this resource: Pulumi deletes this one first, then creates the new one.
+
+valkey_scheduled_snapshot
+  (no replace fixture: no create-only input)
+
+volume
+  warning: [WARNING] Changing format replaces this resource: Pulumi deletes this one first, then creates the new one.
+
+webhook
+  warning: [WARNING] Changing teamId replaces this resource: Pulumi deletes this one first, then creates the new one.

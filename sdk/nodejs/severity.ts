@@ -9,35 +9,30 @@ import * as utilities from "./utilities";
  *
  * ## Example Usage
  *
- * ### Create a severity
+ * ### Call and text people for critical incidents
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as betterstack from "@better_stack/pulumi";
  *
- * const example = new betterstack.Severity("example", {
- *     name: "New severity",
- *     sms: false,
+ * const critical = new betterstack.Severity("critical", {
+ *     name: "Critical",
  *     call: true,
- *     email: false,
- *     push: true,
+ *     sms: true,
  * });
  * ```
  *
- * ### In a severity group
+ * ### Group severities
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as betterstack from "@better_stack/pulumi";
  *
- * const example = new betterstack.SeverityGroup("example", {name: "Customer-facing"});
- * const inSeverityGroup = new betterstack.Severity("in_severity_group", {
- *     name: "New severity",
- *     sms: false,
+ * const customerFacing = new betterstack.SeverityGroup("customer_facing", {name: "Customer-facing"});
+ * const outage = new betterstack.Severity("outage", {
+ *     name: "Customer-facing outage",
  *     call: true,
- *     email: false,
- *     push: true,
- *     severityGroupId: example.id,
+ *     severityGroupId: customerFacing.id,
  * });
  * ```
  *

@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetTeamMember(ctx, &betterstack.LookupTeamMemberArgs{
-//				Email: pulumi.StringRef("alice@example.com"),
+//				Email: pulumi.StringRef("new.user@example.com"),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -62,7 +62,7 @@ type LookupTeamMemberArgs struct {
 type LookupTeamMemberResult struct {
 	// When the user account was created. Absent on a pending invitation.
 	CreatedAt string `pulumi:"createdAt"`
-	// Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection bool `pulumi:"deletionProtection"`
 	// The e-mail address of the team member to look up. Set it, or `id` to the same value.
 	Email string `pulumi:"email"`
@@ -123,7 +123,7 @@ func (o LookupTeamMemberResultOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupTeamMemberResult) string { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+// Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 func (o LookupTeamMemberResultOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupTeamMemberResult) bool { return v.DeletionProtection }).(pulumi.BoolOutput)
 }

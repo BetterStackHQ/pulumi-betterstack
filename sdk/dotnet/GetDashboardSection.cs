@@ -27,7 +27,7 @@ namespace Pulumi.BetterStack
         ///     var example = BetterStack.GetDashboardSection.Invoke(new()
         ///     {
         ///         DashboardId = "12345",
-        ///         Name = "Key Metrics",
+        ///         Name = "Errors",
         ///     });
         /// 
         /// });
@@ -54,7 +54,7 @@ namespace Pulumi.BetterStack
         ///     var example = BetterStack.GetDashboardSection.Invoke(new()
         ///     {
         ///         DashboardId = "12345",
-        ///         Name = "Key Metrics",
+        ///         Name = "Errors",
         ///     });
         /// 
         /// });
@@ -81,7 +81,7 @@ namespace Pulumi.BetterStack
         ///     var example = BetterStack.GetDashboardSection.Invoke(new()
         ///     {
         ///         DashboardId = "12345",
-        ///         Name = "Key Metrics",
+        ///         Name = "Errors",
         ///     });
         /// 
         /// });

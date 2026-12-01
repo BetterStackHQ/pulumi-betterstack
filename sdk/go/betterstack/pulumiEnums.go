@@ -1375,6 +1375,505 @@ func (in *catalogRelationMatchModePtr) ToCatalogRelationMatchModePtrOutputWithCo
 	return pulumi.ToOutputWithContext(ctx, in).(CatalogRelationMatchModePtrOutput)
 }
 
+type CertificateType string
+
+const (
+	CertificateTypeUploaded = CertificateType("uploaded")
+	CertificateTypeManaged  = CertificateType("managed")
+)
+
+func (CertificateType) ElementType() reflect.Type {
+	return reflect.TypeOf((*CertificateType)(nil)).Elem()
+}
+
+func (e CertificateType) ToCertificateTypeOutput() CertificateTypeOutput {
+	return pulumi.ToOutput(e).(CertificateTypeOutput)
+}
+
+func (e CertificateType) ToCertificateTypeOutputWithContext(ctx context.Context) CertificateTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(CertificateTypeOutput)
+}
+
+func (e CertificateType) ToCertificateTypePtrOutput() CertificateTypePtrOutput {
+	return e.ToCertificateTypePtrOutputWithContext(context.Background())
+}
+
+func (e CertificateType) ToCertificateTypePtrOutputWithContext(ctx context.Context) CertificateTypePtrOutput {
+	return CertificateType(e).ToCertificateTypeOutputWithContext(ctx).ToCertificateTypePtrOutputWithContext(ctx)
+}
+
+func (e CertificateType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e CertificateType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e CertificateType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e CertificateType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type CertificateTypeOutput struct{ *pulumi.OutputState }
+
+func (CertificateTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CertificateType)(nil)).Elem()
+}
+
+func (o CertificateTypeOutput) ToCertificateTypeOutput() CertificateTypeOutput {
+	return o
+}
+
+func (o CertificateTypeOutput) ToCertificateTypeOutputWithContext(ctx context.Context) CertificateTypeOutput {
+	return o
+}
+
+func (o CertificateTypeOutput) ToCertificateTypePtrOutput() CertificateTypePtrOutput {
+	return o.ToCertificateTypePtrOutputWithContext(context.Background())
+}
+
+func (o CertificateTypeOutput) ToCertificateTypePtrOutputWithContext(ctx context.Context) CertificateTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CertificateType) *CertificateType {
+		return &v
+	}).(CertificateTypePtrOutput)
+}
+
+func (o CertificateTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o CertificateTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e CertificateType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o CertificateTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o CertificateTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e CertificateType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type CertificateTypePtrOutput struct{ *pulumi.OutputState }
+
+func (CertificateTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CertificateType)(nil)).Elem()
+}
+
+func (o CertificateTypePtrOutput) ToCertificateTypePtrOutput() CertificateTypePtrOutput {
+	return o
+}
+
+func (o CertificateTypePtrOutput) ToCertificateTypePtrOutputWithContext(ctx context.Context) CertificateTypePtrOutput {
+	return o
+}
+
+func (o CertificateTypePtrOutput) Elem() CertificateTypeOutput {
+	return o.ApplyT(func(v *CertificateType) CertificateType {
+		if v != nil {
+			return *v
+		}
+		var ret CertificateType
+		return ret
+	}).(CertificateTypeOutput)
+}
+
+func (o CertificateTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o CertificateTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *CertificateType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// CertificateTypeInput is an input type that accepts values of the CertificateType enum
+// A concrete instance of `CertificateTypeInput` can be one of the following:
+//
+//	CertificateTypeUploaded
+//	CertificateTypeManaged
+type CertificateTypeInput interface {
+	pulumi.Input
+
+	ToCertificateTypeOutput() CertificateTypeOutput
+	ToCertificateTypeOutputWithContext(context.Context) CertificateTypeOutput
+}
+
+var certificateTypePtrType = reflect.TypeOf((**CertificateType)(nil)).Elem()
+
+type CertificateTypePtrInput interface {
+	pulumi.Input
+
+	ToCertificateTypePtrOutput() CertificateTypePtrOutput
+	ToCertificateTypePtrOutputWithContext(context.Context) CertificateTypePtrOutput
+}
+
+type certificateTypePtr string
+
+func CertificateTypePtr(v string) CertificateTypePtrInput {
+	return (*certificateTypePtr)(&v)
+}
+
+func (*certificateTypePtr) ElementType() reflect.Type {
+	return certificateTypePtrType
+}
+
+func (in *certificateTypePtr) ToCertificateTypePtrOutput() CertificateTypePtrOutput {
+	return pulumi.ToOutput(in).(CertificateTypePtrOutput)
+}
+
+func (in *certificateTypePtr) ToCertificateTypePtrOutputWithContext(ctx context.Context) CertificateTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(CertificateTypePtrOutput)
+}
+
+type ClickHouseScheduledSnapshotFrequency string
+
+const (
+	ClickHouseScheduledSnapshotFrequencyHourly  = ClickHouseScheduledSnapshotFrequency("hourly")
+	ClickHouseScheduledSnapshotFrequencyDaily   = ClickHouseScheduledSnapshotFrequency("daily")
+	ClickHouseScheduledSnapshotFrequencyWeekly  = ClickHouseScheduledSnapshotFrequency("weekly")
+	ClickHouseScheduledSnapshotFrequencyMonthly = ClickHouseScheduledSnapshotFrequency("monthly")
+)
+
+func (ClickHouseScheduledSnapshotFrequency) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClickHouseScheduledSnapshotFrequency)(nil)).Elem()
+}
+
+func (e ClickHouseScheduledSnapshotFrequency) ToClickHouseScheduledSnapshotFrequencyOutput() ClickHouseScheduledSnapshotFrequencyOutput {
+	return pulumi.ToOutput(e).(ClickHouseScheduledSnapshotFrequencyOutput)
+}
+
+func (e ClickHouseScheduledSnapshotFrequency) ToClickHouseScheduledSnapshotFrequencyOutputWithContext(ctx context.Context) ClickHouseScheduledSnapshotFrequencyOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ClickHouseScheduledSnapshotFrequencyOutput)
+}
+
+func (e ClickHouseScheduledSnapshotFrequency) ToClickHouseScheduledSnapshotFrequencyPtrOutput() ClickHouseScheduledSnapshotFrequencyPtrOutput {
+	return e.ToClickHouseScheduledSnapshotFrequencyPtrOutputWithContext(context.Background())
+}
+
+func (e ClickHouseScheduledSnapshotFrequency) ToClickHouseScheduledSnapshotFrequencyPtrOutputWithContext(ctx context.Context) ClickHouseScheduledSnapshotFrequencyPtrOutput {
+	return ClickHouseScheduledSnapshotFrequency(e).ToClickHouseScheduledSnapshotFrequencyOutputWithContext(ctx).ToClickHouseScheduledSnapshotFrequencyPtrOutputWithContext(ctx)
+}
+
+func (e ClickHouseScheduledSnapshotFrequency) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ClickHouseScheduledSnapshotFrequency) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ClickHouseScheduledSnapshotFrequency) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ClickHouseScheduledSnapshotFrequency) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ClickHouseScheduledSnapshotFrequencyOutput struct{ *pulumi.OutputState }
+
+func (ClickHouseScheduledSnapshotFrequencyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClickHouseScheduledSnapshotFrequency)(nil)).Elem()
+}
+
+func (o ClickHouseScheduledSnapshotFrequencyOutput) ToClickHouseScheduledSnapshotFrequencyOutput() ClickHouseScheduledSnapshotFrequencyOutput {
+	return o
+}
+
+func (o ClickHouseScheduledSnapshotFrequencyOutput) ToClickHouseScheduledSnapshotFrequencyOutputWithContext(ctx context.Context) ClickHouseScheduledSnapshotFrequencyOutput {
+	return o
+}
+
+func (o ClickHouseScheduledSnapshotFrequencyOutput) ToClickHouseScheduledSnapshotFrequencyPtrOutput() ClickHouseScheduledSnapshotFrequencyPtrOutput {
+	return o.ToClickHouseScheduledSnapshotFrequencyPtrOutputWithContext(context.Background())
+}
+
+func (o ClickHouseScheduledSnapshotFrequencyOutput) ToClickHouseScheduledSnapshotFrequencyPtrOutputWithContext(ctx context.Context) ClickHouseScheduledSnapshotFrequencyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClickHouseScheduledSnapshotFrequency) *ClickHouseScheduledSnapshotFrequency {
+		return &v
+	}).(ClickHouseScheduledSnapshotFrequencyPtrOutput)
+}
+
+func (o ClickHouseScheduledSnapshotFrequencyOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ClickHouseScheduledSnapshotFrequencyOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ClickHouseScheduledSnapshotFrequency) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ClickHouseScheduledSnapshotFrequencyOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ClickHouseScheduledSnapshotFrequencyOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ClickHouseScheduledSnapshotFrequency) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ClickHouseScheduledSnapshotFrequencyPtrOutput struct{ *pulumi.OutputState }
+
+func (ClickHouseScheduledSnapshotFrequencyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClickHouseScheduledSnapshotFrequency)(nil)).Elem()
+}
+
+func (o ClickHouseScheduledSnapshotFrequencyPtrOutput) ToClickHouseScheduledSnapshotFrequencyPtrOutput() ClickHouseScheduledSnapshotFrequencyPtrOutput {
+	return o
+}
+
+func (o ClickHouseScheduledSnapshotFrequencyPtrOutput) ToClickHouseScheduledSnapshotFrequencyPtrOutputWithContext(ctx context.Context) ClickHouseScheduledSnapshotFrequencyPtrOutput {
+	return o
+}
+
+func (o ClickHouseScheduledSnapshotFrequencyPtrOutput) Elem() ClickHouseScheduledSnapshotFrequencyOutput {
+	return o.ApplyT(func(v *ClickHouseScheduledSnapshotFrequency) ClickHouseScheduledSnapshotFrequency {
+		if v != nil {
+			return *v
+		}
+		var ret ClickHouseScheduledSnapshotFrequency
+		return ret
+	}).(ClickHouseScheduledSnapshotFrequencyOutput)
+}
+
+func (o ClickHouseScheduledSnapshotFrequencyPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ClickHouseScheduledSnapshotFrequencyPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ClickHouseScheduledSnapshotFrequency) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ClickHouseScheduledSnapshotFrequencyInput is an input type that accepts values of the ClickHouseScheduledSnapshotFrequency enum
+// A concrete instance of `ClickHouseScheduledSnapshotFrequencyInput` can be one of the following:
+//
+//	ClickHouseScheduledSnapshotFrequencyHourly
+//	ClickHouseScheduledSnapshotFrequencyDaily
+//	ClickHouseScheduledSnapshotFrequencyWeekly
+//	ClickHouseScheduledSnapshotFrequencyMonthly
+type ClickHouseScheduledSnapshotFrequencyInput interface {
+	pulumi.Input
+
+	ToClickHouseScheduledSnapshotFrequencyOutput() ClickHouseScheduledSnapshotFrequencyOutput
+	ToClickHouseScheduledSnapshotFrequencyOutputWithContext(context.Context) ClickHouseScheduledSnapshotFrequencyOutput
+}
+
+var clickHouseScheduledSnapshotFrequencyPtrType = reflect.TypeOf((**ClickHouseScheduledSnapshotFrequency)(nil)).Elem()
+
+type ClickHouseScheduledSnapshotFrequencyPtrInput interface {
+	pulumi.Input
+
+	ToClickHouseScheduledSnapshotFrequencyPtrOutput() ClickHouseScheduledSnapshotFrequencyPtrOutput
+	ToClickHouseScheduledSnapshotFrequencyPtrOutputWithContext(context.Context) ClickHouseScheduledSnapshotFrequencyPtrOutput
+}
+
+type clickHouseScheduledSnapshotFrequencyPtr string
+
+func ClickHouseScheduledSnapshotFrequencyPtr(v string) ClickHouseScheduledSnapshotFrequencyPtrInput {
+	return (*clickHouseScheduledSnapshotFrequencyPtr)(&v)
+}
+
+func (*clickHouseScheduledSnapshotFrequencyPtr) ElementType() reflect.Type {
+	return clickHouseScheduledSnapshotFrequencyPtrType
+}
+
+func (in *clickHouseScheduledSnapshotFrequencyPtr) ToClickHouseScheduledSnapshotFrequencyPtrOutput() ClickHouseScheduledSnapshotFrequencyPtrOutput {
+	return pulumi.ToOutput(in).(ClickHouseScheduledSnapshotFrequencyPtrOutput)
+}
+
+func (in *clickHouseScheduledSnapshotFrequencyPtr) ToClickHouseScheduledSnapshotFrequencyPtrOutputWithContext(ctx context.Context) ClickHouseScheduledSnapshotFrequencyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ClickHouseScheduledSnapshotFrequencyPtrOutput)
+}
+
+type ClickHouseTerm string
+
+const (
+	ClickHouseTermMonthly = ClickHouseTerm("monthly")
+	ClickHouseTermAnnual  = ClickHouseTerm("annual")
+)
+
+func (ClickHouseTerm) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClickHouseTerm)(nil)).Elem()
+}
+
+func (e ClickHouseTerm) ToClickHouseTermOutput() ClickHouseTermOutput {
+	return pulumi.ToOutput(e).(ClickHouseTermOutput)
+}
+
+func (e ClickHouseTerm) ToClickHouseTermOutputWithContext(ctx context.Context) ClickHouseTermOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ClickHouseTermOutput)
+}
+
+func (e ClickHouseTerm) ToClickHouseTermPtrOutput() ClickHouseTermPtrOutput {
+	return e.ToClickHouseTermPtrOutputWithContext(context.Background())
+}
+
+func (e ClickHouseTerm) ToClickHouseTermPtrOutputWithContext(ctx context.Context) ClickHouseTermPtrOutput {
+	return ClickHouseTerm(e).ToClickHouseTermOutputWithContext(ctx).ToClickHouseTermPtrOutputWithContext(ctx)
+}
+
+func (e ClickHouseTerm) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ClickHouseTerm) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ClickHouseTerm) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ClickHouseTerm) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ClickHouseTermOutput struct{ *pulumi.OutputState }
+
+func (ClickHouseTermOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClickHouseTerm)(nil)).Elem()
+}
+
+func (o ClickHouseTermOutput) ToClickHouseTermOutput() ClickHouseTermOutput {
+	return o
+}
+
+func (o ClickHouseTermOutput) ToClickHouseTermOutputWithContext(ctx context.Context) ClickHouseTermOutput {
+	return o
+}
+
+func (o ClickHouseTermOutput) ToClickHouseTermPtrOutput() ClickHouseTermPtrOutput {
+	return o.ToClickHouseTermPtrOutputWithContext(context.Background())
+}
+
+func (o ClickHouseTermOutput) ToClickHouseTermPtrOutputWithContext(ctx context.Context) ClickHouseTermPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClickHouseTerm) *ClickHouseTerm {
+		return &v
+	}).(ClickHouseTermPtrOutput)
+}
+
+func (o ClickHouseTermOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ClickHouseTermOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ClickHouseTerm) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ClickHouseTermOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ClickHouseTermOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ClickHouseTerm) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ClickHouseTermPtrOutput struct{ *pulumi.OutputState }
+
+func (ClickHouseTermPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClickHouseTerm)(nil)).Elem()
+}
+
+func (o ClickHouseTermPtrOutput) ToClickHouseTermPtrOutput() ClickHouseTermPtrOutput {
+	return o
+}
+
+func (o ClickHouseTermPtrOutput) ToClickHouseTermPtrOutputWithContext(ctx context.Context) ClickHouseTermPtrOutput {
+	return o
+}
+
+func (o ClickHouseTermPtrOutput) Elem() ClickHouseTermOutput {
+	return o.ApplyT(func(v *ClickHouseTerm) ClickHouseTerm {
+		if v != nil {
+			return *v
+		}
+		var ret ClickHouseTerm
+		return ret
+	}).(ClickHouseTermOutput)
+}
+
+func (o ClickHouseTermPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ClickHouseTermPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ClickHouseTerm) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ClickHouseTermInput is an input type that accepts values of the ClickHouseTerm enum
+// A concrete instance of `ClickHouseTermInput` can be one of the following:
+//
+//	ClickHouseTermMonthly
+//	ClickHouseTermAnnual
+type ClickHouseTermInput interface {
+	pulumi.Input
+
+	ToClickHouseTermOutput() ClickHouseTermOutput
+	ToClickHouseTermOutputWithContext(context.Context) ClickHouseTermOutput
+}
+
+var clickHouseTermPtrType = reflect.TypeOf((**ClickHouseTerm)(nil)).Elem()
+
+type ClickHouseTermPtrInput interface {
+	pulumi.Input
+
+	ToClickHouseTermPtrOutput() ClickHouseTermPtrOutput
+	ToClickHouseTermPtrOutputWithContext(context.Context) ClickHouseTermPtrOutput
+}
+
+type clickHouseTermPtr string
+
+func ClickHouseTermPtr(v string) ClickHouseTermPtrInput {
+	return (*clickHouseTermPtr)(&v)
+}
+
+func (*clickHouseTermPtr) ElementType() reflect.Type {
+	return clickHouseTermPtrType
+}
+
+func (in *clickHouseTermPtr) ToClickHouseTermPtrOutput() ClickHouseTermPtrOutput {
+	return pulumi.ToOutput(in).(ClickHouseTermPtrOutput)
+}
+
+func (in *clickHouseTermPtr) ToClickHouseTermPtrOutputWithContext(ctx context.Context) ClickHouseTermPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ClickHouseTermPtrOutput)
+}
+
 type CollectorPlatform string
 
 const (
@@ -4439,6 +4938,344 @@ func (in *extractedMetricTypePtr) ToExtractedMetricTypePtrOutputWithContext(ctx 
 	return pulumi.ToOutputWithContext(ctx, in).(ExtractedMetricTypePtrOutput)
 }
 
+type FirewallRuleDirection string
+
+const (
+	FirewallRuleDirectionInbound  = FirewallRuleDirection("inbound")
+	FirewallRuleDirectionOutbound = FirewallRuleDirection("outbound")
+)
+
+func (FirewallRuleDirection) ElementType() reflect.Type {
+	return reflect.TypeOf((*FirewallRuleDirection)(nil)).Elem()
+}
+
+func (e FirewallRuleDirection) ToFirewallRuleDirectionOutput() FirewallRuleDirectionOutput {
+	return pulumi.ToOutput(e).(FirewallRuleDirectionOutput)
+}
+
+func (e FirewallRuleDirection) ToFirewallRuleDirectionOutputWithContext(ctx context.Context) FirewallRuleDirectionOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(FirewallRuleDirectionOutput)
+}
+
+func (e FirewallRuleDirection) ToFirewallRuleDirectionPtrOutput() FirewallRuleDirectionPtrOutput {
+	return e.ToFirewallRuleDirectionPtrOutputWithContext(context.Background())
+}
+
+func (e FirewallRuleDirection) ToFirewallRuleDirectionPtrOutputWithContext(ctx context.Context) FirewallRuleDirectionPtrOutput {
+	return FirewallRuleDirection(e).ToFirewallRuleDirectionOutputWithContext(ctx).ToFirewallRuleDirectionPtrOutputWithContext(ctx)
+}
+
+func (e FirewallRuleDirection) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e FirewallRuleDirection) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e FirewallRuleDirection) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e FirewallRuleDirection) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type FirewallRuleDirectionOutput struct{ *pulumi.OutputState }
+
+func (FirewallRuleDirectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FirewallRuleDirection)(nil)).Elem()
+}
+
+func (o FirewallRuleDirectionOutput) ToFirewallRuleDirectionOutput() FirewallRuleDirectionOutput {
+	return o
+}
+
+func (o FirewallRuleDirectionOutput) ToFirewallRuleDirectionOutputWithContext(ctx context.Context) FirewallRuleDirectionOutput {
+	return o
+}
+
+func (o FirewallRuleDirectionOutput) ToFirewallRuleDirectionPtrOutput() FirewallRuleDirectionPtrOutput {
+	return o.ToFirewallRuleDirectionPtrOutputWithContext(context.Background())
+}
+
+func (o FirewallRuleDirectionOutput) ToFirewallRuleDirectionPtrOutputWithContext(ctx context.Context) FirewallRuleDirectionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FirewallRuleDirection) *FirewallRuleDirection {
+		return &v
+	}).(FirewallRuleDirectionPtrOutput)
+}
+
+func (o FirewallRuleDirectionOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o FirewallRuleDirectionOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e FirewallRuleDirection) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o FirewallRuleDirectionOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o FirewallRuleDirectionOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e FirewallRuleDirection) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type FirewallRuleDirectionPtrOutput struct{ *pulumi.OutputState }
+
+func (FirewallRuleDirectionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FirewallRuleDirection)(nil)).Elem()
+}
+
+func (o FirewallRuleDirectionPtrOutput) ToFirewallRuleDirectionPtrOutput() FirewallRuleDirectionPtrOutput {
+	return o
+}
+
+func (o FirewallRuleDirectionPtrOutput) ToFirewallRuleDirectionPtrOutputWithContext(ctx context.Context) FirewallRuleDirectionPtrOutput {
+	return o
+}
+
+func (o FirewallRuleDirectionPtrOutput) Elem() FirewallRuleDirectionOutput {
+	return o.ApplyT(func(v *FirewallRuleDirection) FirewallRuleDirection {
+		if v != nil {
+			return *v
+		}
+		var ret FirewallRuleDirection
+		return ret
+	}).(FirewallRuleDirectionOutput)
+}
+
+func (o FirewallRuleDirectionPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o FirewallRuleDirectionPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *FirewallRuleDirection) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// FirewallRuleDirectionInput is an input type that accepts values of the FirewallRuleDirection enum
+// A concrete instance of `FirewallRuleDirectionInput` can be one of the following:
+//
+//	FirewallRuleDirectionInbound
+//	FirewallRuleDirectionOutbound
+type FirewallRuleDirectionInput interface {
+	pulumi.Input
+
+	ToFirewallRuleDirectionOutput() FirewallRuleDirectionOutput
+	ToFirewallRuleDirectionOutputWithContext(context.Context) FirewallRuleDirectionOutput
+}
+
+var firewallRuleDirectionPtrType = reflect.TypeOf((**FirewallRuleDirection)(nil)).Elem()
+
+type FirewallRuleDirectionPtrInput interface {
+	pulumi.Input
+
+	ToFirewallRuleDirectionPtrOutput() FirewallRuleDirectionPtrOutput
+	ToFirewallRuleDirectionPtrOutputWithContext(context.Context) FirewallRuleDirectionPtrOutput
+}
+
+type firewallRuleDirectionPtr string
+
+func FirewallRuleDirectionPtr(v string) FirewallRuleDirectionPtrInput {
+	return (*firewallRuleDirectionPtr)(&v)
+}
+
+func (*firewallRuleDirectionPtr) ElementType() reflect.Type {
+	return firewallRuleDirectionPtrType
+}
+
+func (in *firewallRuleDirectionPtr) ToFirewallRuleDirectionPtrOutput() FirewallRuleDirectionPtrOutput {
+	return pulumi.ToOutput(in).(FirewallRuleDirectionPtrOutput)
+}
+
+func (in *firewallRuleDirectionPtr) ToFirewallRuleDirectionPtrOutputWithContext(ctx context.Context) FirewallRuleDirectionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(FirewallRuleDirectionPtrOutput)
+}
+
+type FirewallRuleProtocol string
+
+const (
+	FirewallRuleProtocolTcp  = FirewallRuleProtocol("tcp")
+	FirewallRuleProtocolUdp  = FirewallRuleProtocol("udp")
+	FirewallRuleProtocolIcmp = FirewallRuleProtocol("icmp")
+	FirewallRuleProtocolGre  = FirewallRuleProtocol("gre")
+	FirewallRuleProtocolEsp  = FirewallRuleProtocol("esp")
+	FirewallRuleProtocolAny  = FirewallRuleProtocol("any")
+)
+
+func (FirewallRuleProtocol) ElementType() reflect.Type {
+	return reflect.TypeOf((*FirewallRuleProtocol)(nil)).Elem()
+}
+
+func (e FirewallRuleProtocol) ToFirewallRuleProtocolOutput() FirewallRuleProtocolOutput {
+	return pulumi.ToOutput(e).(FirewallRuleProtocolOutput)
+}
+
+func (e FirewallRuleProtocol) ToFirewallRuleProtocolOutputWithContext(ctx context.Context) FirewallRuleProtocolOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(FirewallRuleProtocolOutput)
+}
+
+func (e FirewallRuleProtocol) ToFirewallRuleProtocolPtrOutput() FirewallRuleProtocolPtrOutput {
+	return e.ToFirewallRuleProtocolPtrOutputWithContext(context.Background())
+}
+
+func (e FirewallRuleProtocol) ToFirewallRuleProtocolPtrOutputWithContext(ctx context.Context) FirewallRuleProtocolPtrOutput {
+	return FirewallRuleProtocol(e).ToFirewallRuleProtocolOutputWithContext(ctx).ToFirewallRuleProtocolPtrOutputWithContext(ctx)
+}
+
+func (e FirewallRuleProtocol) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e FirewallRuleProtocol) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e FirewallRuleProtocol) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e FirewallRuleProtocol) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type FirewallRuleProtocolOutput struct{ *pulumi.OutputState }
+
+func (FirewallRuleProtocolOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FirewallRuleProtocol)(nil)).Elem()
+}
+
+func (o FirewallRuleProtocolOutput) ToFirewallRuleProtocolOutput() FirewallRuleProtocolOutput {
+	return o
+}
+
+func (o FirewallRuleProtocolOutput) ToFirewallRuleProtocolOutputWithContext(ctx context.Context) FirewallRuleProtocolOutput {
+	return o
+}
+
+func (o FirewallRuleProtocolOutput) ToFirewallRuleProtocolPtrOutput() FirewallRuleProtocolPtrOutput {
+	return o.ToFirewallRuleProtocolPtrOutputWithContext(context.Background())
+}
+
+func (o FirewallRuleProtocolOutput) ToFirewallRuleProtocolPtrOutputWithContext(ctx context.Context) FirewallRuleProtocolPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FirewallRuleProtocol) *FirewallRuleProtocol {
+		return &v
+	}).(FirewallRuleProtocolPtrOutput)
+}
+
+func (o FirewallRuleProtocolOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o FirewallRuleProtocolOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e FirewallRuleProtocol) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o FirewallRuleProtocolOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o FirewallRuleProtocolOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e FirewallRuleProtocol) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type FirewallRuleProtocolPtrOutput struct{ *pulumi.OutputState }
+
+func (FirewallRuleProtocolPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FirewallRuleProtocol)(nil)).Elem()
+}
+
+func (o FirewallRuleProtocolPtrOutput) ToFirewallRuleProtocolPtrOutput() FirewallRuleProtocolPtrOutput {
+	return o
+}
+
+func (o FirewallRuleProtocolPtrOutput) ToFirewallRuleProtocolPtrOutputWithContext(ctx context.Context) FirewallRuleProtocolPtrOutput {
+	return o
+}
+
+func (o FirewallRuleProtocolPtrOutput) Elem() FirewallRuleProtocolOutput {
+	return o.ApplyT(func(v *FirewallRuleProtocol) FirewallRuleProtocol {
+		if v != nil {
+			return *v
+		}
+		var ret FirewallRuleProtocol
+		return ret
+	}).(FirewallRuleProtocolOutput)
+}
+
+func (o FirewallRuleProtocolPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o FirewallRuleProtocolPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *FirewallRuleProtocol) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// FirewallRuleProtocolInput is an input type that accepts values of the FirewallRuleProtocol enum
+// A concrete instance of `FirewallRuleProtocolInput` can be one of the following:
+//
+//	FirewallRuleProtocolTcp
+//	FirewallRuleProtocolUdp
+//	FirewallRuleProtocolIcmp
+//	FirewallRuleProtocolGre
+//	FirewallRuleProtocolEsp
+//	FirewallRuleProtocolAny
+type FirewallRuleProtocolInput interface {
+	pulumi.Input
+
+	ToFirewallRuleProtocolOutput() FirewallRuleProtocolOutput
+	ToFirewallRuleProtocolOutputWithContext(context.Context) FirewallRuleProtocolOutput
+}
+
+var firewallRuleProtocolPtrType = reflect.TypeOf((**FirewallRuleProtocol)(nil)).Elem()
+
+type FirewallRuleProtocolPtrInput interface {
+	pulumi.Input
+
+	ToFirewallRuleProtocolPtrOutput() FirewallRuleProtocolPtrOutput
+	ToFirewallRuleProtocolPtrOutputWithContext(context.Context) FirewallRuleProtocolPtrOutput
+}
+
+type firewallRuleProtocolPtr string
+
+func FirewallRuleProtocolPtr(v string) FirewallRuleProtocolPtrInput {
+	return (*firewallRuleProtocolPtr)(&v)
+}
+
+func (*firewallRuleProtocolPtr) ElementType() reflect.Type {
+	return firewallRuleProtocolPtrType
+}
+
+func (in *firewallRuleProtocolPtr) ToFirewallRuleProtocolPtrOutput() FirewallRuleProtocolPtrOutput {
+	return pulumi.ToOutput(in).(FirewallRuleProtocolPtrOutput)
+}
+
+func (in *firewallRuleProtocolPtr) ToFirewallRuleProtocolPtrOutputWithContext(ctx context.Context) FirewallRuleProtocolPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(FirewallRuleProtocolPtrOutput)
+}
+
 type IncidentsAmazonSnsIntegrationAcknowledgedRuleType string
 
 const (
@@ -6944,6 +7781,1340 @@ func (in *incidentsOutgoingWebhookIntegrationTriggerTypePtr) ToIncidentsOutgoing
 	return pulumi.ToOutputWithContext(ctx, in).(IncidentsOutgoingWebhookIntegrationTriggerTypePtrOutput)
 }
 
+type KafkaTerm string
+
+const (
+	KafkaTermMonthly = KafkaTerm("monthly")
+	KafkaTermAnnual  = KafkaTerm("annual")
+)
+
+func (KafkaTerm) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaTerm)(nil)).Elem()
+}
+
+func (e KafkaTerm) ToKafkaTermOutput() KafkaTermOutput {
+	return pulumi.ToOutput(e).(KafkaTermOutput)
+}
+
+func (e KafkaTerm) ToKafkaTermOutputWithContext(ctx context.Context) KafkaTermOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(KafkaTermOutput)
+}
+
+func (e KafkaTerm) ToKafkaTermPtrOutput() KafkaTermPtrOutput {
+	return e.ToKafkaTermPtrOutputWithContext(context.Background())
+}
+
+func (e KafkaTerm) ToKafkaTermPtrOutputWithContext(ctx context.Context) KafkaTermPtrOutput {
+	return KafkaTerm(e).ToKafkaTermOutputWithContext(ctx).ToKafkaTermPtrOutputWithContext(ctx)
+}
+
+func (e KafkaTerm) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e KafkaTerm) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e KafkaTerm) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e KafkaTerm) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type KafkaTermOutput struct{ *pulumi.OutputState }
+
+func (KafkaTermOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaTerm)(nil)).Elem()
+}
+
+func (o KafkaTermOutput) ToKafkaTermOutput() KafkaTermOutput {
+	return o
+}
+
+func (o KafkaTermOutput) ToKafkaTermOutputWithContext(ctx context.Context) KafkaTermOutput {
+	return o
+}
+
+func (o KafkaTermOutput) ToKafkaTermPtrOutput() KafkaTermPtrOutput {
+	return o.ToKafkaTermPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaTermOutput) ToKafkaTermPtrOutputWithContext(ctx context.Context) KafkaTermPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KafkaTerm) *KafkaTerm {
+		return &v
+	}).(KafkaTermPtrOutput)
+}
+
+func (o KafkaTermOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o KafkaTermOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaTerm) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o KafkaTermOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaTermOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaTerm) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type KafkaTermPtrOutput struct{ *pulumi.OutputState }
+
+func (KafkaTermPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KafkaTerm)(nil)).Elem()
+}
+
+func (o KafkaTermPtrOutput) ToKafkaTermPtrOutput() KafkaTermPtrOutput {
+	return o
+}
+
+func (o KafkaTermPtrOutput) ToKafkaTermPtrOutputWithContext(ctx context.Context) KafkaTermPtrOutput {
+	return o
+}
+
+func (o KafkaTermPtrOutput) Elem() KafkaTermOutput {
+	return o.ApplyT(func(v *KafkaTerm) KafkaTerm {
+		if v != nil {
+			return *v
+		}
+		var ret KafkaTerm
+		return ret
+	}).(KafkaTermOutput)
+}
+
+func (o KafkaTermPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaTermPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *KafkaTerm) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// KafkaTermInput is an input type that accepts values of the KafkaTerm enum
+// A concrete instance of `KafkaTermInput` can be one of the following:
+//
+//	KafkaTermMonthly
+//	KafkaTermAnnual
+type KafkaTermInput interface {
+	pulumi.Input
+
+	ToKafkaTermOutput() KafkaTermOutput
+	ToKafkaTermOutputWithContext(context.Context) KafkaTermOutput
+}
+
+var kafkaTermPtrType = reflect.TypeOf((**KafkaTerm)(nil)).Elem()
+
+type KafkaTermPtrInput interface {
+	pulumi.Input
+
+	ToKafkaTermPtrOutput() KafkaTermPtrOutput
+	ToKafkaTermPtrOutputWithContext(context.Context) KafkaTermPtrOutput
+}
+
+type kafkaTermPtr string
+
+func KafkaTermPtr(v string) KafkaTermPtrInput {
+	return (*kafkaTermPtr)(&v)
+}
+
+func (*kafkaTermPtr) ElementType() reflect.Type {
+	return kafkaTermPtrType
+}
+
+func (in *kafkaTermPtr) ToKafkaTermPtrOutput() KafkaTermPtrOutput {
+	return pulumi.ToOutput(in).(KafkaTermPtrOutput)
+}
+
+func (in *kafkaTermPtr) ToKafkaTermPtrOutputWithContext(ctx context.Context) KafkaTermPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(KafkaTermPtrOutput)
+}
+
+type KafkaTopicCleanupPolicy string
+
+const (
+	KafkaTopicCleanupPolicyDelete        = KafkaTopicCleanupPolicy("delete")
+	KafkaTopicCleanupPolicyCompact       = KafkaTopicCleanupPolicy("compact")
+	KafkaTopicCleanupPolicyCompactDelete = KafkaTopicCleanupPolicy("compact_delete")
+)
+
+func (KafkaTopicCleanupPolicy) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaTopicCleanupPolicy)(nil)).Elem()
+}
+
+func (e KafkaTopicCleanupPolicy) ToKafkaTopicCleanupPolicyOutput() KafkaTopicCleanupPolicyOutput {
+	return pulumi.ToOutput(e).(KafkaTopicCleanupPolicyOutput)
+}
+
+func (e KafkaTopicCleanupPolicy) ToKafkaTopicCleanupPolicyOutputWithContext(ctx context.Context) KafkaTopicCleanupPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(KafkaTopicCleanupPolicyOutput)
+}
+
+func (e KafkaTopicCleanupPolicy) ToKafkaTopicCleanupPolicyPtrOutput() KafkaTopicCleanupPolicyPtrOutput {
+	return e.ToKafkaTopicCleanupPolicyPtrOutputWithContext(context.Background())
+}
+
+func (e KafkaTopicCleanupPolicy) ToKafkaTopicCleanupPolicyPtrOutputWithContext(ctx context.Context) KafkaTopicCleanupPolicyPtrOutput {
+	return KafkaTopicCleanupPolicy(e).ToKafkaTopicCleanupPolicyOutputWithContext(ctx).ToKafkaTopicCleanupPolicyPtrOutputWithContext(ctx)
+}
+
+func (e KafkaTopicCleanupPolicy) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e KafkaTopicCleanupPolicy) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e KafkaTopicCleanupPolicy) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e KafkaTopicCleanupPolicy) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type KafkaTopicCleanupPolicyOutput struct{ *pulumi.OutputState }
+
+func (KafkaTopicCleanupPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaTopicCleanupPolicy)(nil)).Elem()
+}
+
+func (o KafkaTopicCleanupPolicyOutput) ToKafkaTopicCleanupPolicyOutput() KafkaTopicCleanupPolicyOutput {
+	return o
+}
+
+func (o KafkaTopicCleanupPolicyOutput) ToKafkaTopicCleanupPolicyOutputWithContext(ctx context.Context) KafkaTopicCleanupPolicyOutput {
+	return o
+}
+
+func (o KafkaTopicCleanupPolicyOutput) ToKafkaTopicCleanupPolicyPtrOutput() KafkaTopicCleanupPolicyPtrOutput {
+	return o.ToKafkaTopicCleanupPolicyPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicCleanupPolicyOutput) ToKafkaTopicCleanupPolicyPtrOutputWithContext(ctx context.Context) KafkaTopicCleanupPolicyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KafkaTopicCleanupPolicy) *KafkaTopicCleanupPolicy {
+		return &v
+	}).(KafkaTopicCleanupPolicyPtrOutput)
+}
+
+func (o KafkaTopicCleanupPolicyOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicCleanupPolicyOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaTopicCleanupPolicy) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o KafkaTopicCleanupPolicyOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicCleanupPolicyOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaTopicCleanupPolicy) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type KafkaTopicCleanupPolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (KafkaTopicCleanupPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KafkaTopicCleanupPolicy)(nil)).Elem()
+}
+
+func (o KafkaTopicCleanupPolicyPtrOutput) ToKafkaTopicCleanupPolicyPtrOutput() KafkaTopicCleanupPolicyPtrOutput {
+	return o
+}
+
+func (o KafkaTopicCleanupPolicyPtrOutput) ToKafkaTopicCleanupPolicyPtrOutputWithContext(ctx context.Context) KafkaTopicCleanupPolicyPtrOutput {
+	return o
+}
+
+func (o KafkaTopicCleanupPolicyPtrOutput) Elem() KafkaTopicCleanupPolicyOutput {
+	return o.ApplyT(func(v *KafkaTopicCleanupPolicy) KafkaTopicCleanupPolicy {
+		if v != nil {
+			return *v
+		}
+		var ret KafkaTopicCleanupPolicy
+		return ret
+	}).(KafkaTopicCleanupPolicyOutput)
+}
+
+func (o KafkaTopicCleanupPolicyPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicCleanupPolicyPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *KafkaTopicCleanupPolicy) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// KafkaTopicCleanupPolicyInput is an input type that accepts values of the KafkaTopicCleanupPolicy enum
+// A concrete instance of `KafkaTopicCleanupPolicyInput` can be one of the following:
+//
+//	KafkaTopicCleanupPolicyDelete
+//	KafkaTopicCleanupPolicyCompact
+//	KafkaTopicCleanupPolicyCompactDelete
+type KafkaTopicCleanupPolicyInput interface {
+	pulumi.Input
+
+	ToKafkaTopicCleanupPolicyOutput() KafkaTopicCleanupPolicyOutput
+	ToKafkaTopicCleanupPolicyOutputWithContext(context.Context) KafkaTopicCleanupPolicyOutput
+}
+
+var kafkaTopicCleanupPolicyPtrType = reflect.TypeOf((**KafkaTopicCleanupPolicy)(nil)).Elem()
+
+type KafkaTopicCleanupPolicyPtrInput interface {
+	pulumi.Input
+
+	ToKafkaTopicCleanupPolicyPtrOutput() KafkaTopicCleanupPolicyPtrOutput
+	ToKafkaTopicCleanupPolicyPtrOutputWithContext(context.Context) KafkaTopicCleanupPolicyPtrOutput
+}
+
+type kafkaTopicCleanupPolicyPtr string
+
+func KafkaTopicCleanupPolicyPtr(v string) KafkaTopicCleanupPolicyPtrInput {
+	return (*kafkaTopicCleanupPolicyPtr)(&v)
+}
+
+func (*kafkaTopicCleanupPolicyPtr) ElementType() reflect.Type {
+	return kafkaTopicCleanupPolicyPtrType
+}
+
+func (in *kafkaTopicCleanupPolicyPtr) ToKafkaTopicCleanupPolicyPtrOutput() KafkaTopicCleanupPolicyPtrOutput {
+	return pulumi.ToOutput(in).(KafkaTopicCleanupPolicyPtrOutput)
+}
+
+func (in *kafkaTopicCleanupPolicyPtr) ToKafkaTopicCleanupPolicyPtrOutputWithContext(ctx context.Context) KafkaTopicCleanupPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(KafkaTopicCleanupPolicyPtrOutput)
+}
+
+type KubernetesScheduledSnapshotFrequency string
+
+const (
+	KubernetesScheduledSnapshotFrequencyHourly  = KubernetesScheduledSnapshotFrequency("hourly")
+	KubernetesScheduledSnapshotFrequencyDaily   = KubernetesScheduledSnapshotFrequency("daily")
+	KubernetesScheduledSnapshotFrequencyWeekly  = KubernetesScheduledSnapshotFrequency("weekly")
+	KubernetesScheduledSnapshotFrequencyMonthly = KubernetesScheduledSnapshotFrequency("monthly")
+)
+
+func (KubernetesScheduledSnapshotFrequency) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesScheduledSnapshotFrequency)(nil)).Elem()
+}
+
+func (e KubernetesScheduledSnapshotFrequency) ToKubernetesScheduledSnapshotFrequencyOutput() KubernetesScheduledSnapshotFrequencyOutput {
+	return pulumi.ToOutput(e).(KubernetesScheduledSnapshotFrequencyOutput)
+}
+
+func (e KubernetesScheduledSnapshotFrequency) ToKubernetesScheduledSnapshotFrequencyOutputWithContext(ctx context.Context) KubernetesScheduledSnapshotFrequencyOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(KubernetesScheduledSnapshotFrequencyOutput)
+}
+
+func (e KubernetesScheduledSnapshotFrequency) ToKubernetesScheduledSnapshotFrequencyPtrOutput() KubernetesScheduledSnapshotFrequencyPtrOutput {
+	return e.ToKubernetesScheduledSnapshotFrequencyPtrOutputWithContext(context.Background())
+}
+
+func (e KubernetesScheduledSnapshotFrequency) ToKubernetesScheduledSnapshotFrequencyPtrOutputWithContext(ctx context.Context) KubernetesScheduledSnapshotFrequencyPtrOutput {
+	return KubernetesScheduledSnapshotFrequency(e).ToKubernetesScheduledSnapshotFrequencyOutputWithContext(ctx).ToKubernetesScheduledSnapshotFrequencyPtrOutputWithContext(ctx)
+}
+
+func (e KubernetesScheduledSnapshotFrequency) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e KubernetesScheduledSnapshotFrequency) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e KubernetesScheduledSnapshotFrequency) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e KubernetesScheduledSnapshotFrequency) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type KubernetesScheduledSnapshotFrequencyOutput struct{ *pulumi.OutputState }
+
+func (KubernetesScheduledSnapshotFrequencyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesScheduledSnapshotFrequency)(nil)).Elem()
+}
+
+func (o KubernetesScheduledSnapshotFrequencyOutput) ToKubernetesScheduledSnapshotFrequencyOutput() KubernetesScheduledSnapshotFrequencyOutput {
+	return o
+}
+
+func (o KubernetesScheduledSnapshotFrequencyOutput) ToKubernetesScheduledSnapshotFrequencyOutputWithContext(ctx context.Context) KubernetesScheduledSnapshotFrequencyOutput {
+	return o
+}
+
+func (o KubernetesScheduledSnapshotFrequencyOutput) ToKubernetesScheduledSnapshotFrequencyPtrOutput() KubernetesScheduledSnapshotFrequencyPtrOutput {
+	return o.ToKubernetesScheduledSnapshotFrequencyPtrOutputWithContext(context.Background())
+}
+
+func (o KubernetesScheduledSnapshotFrequencyOutput) ToKubernetesScheduledSnapshotFrequencyPtrOutputWithContext(ctx context.Context) KubernetesScheduledSnapshotFrequencyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KubernetesScheduledSnapshotFrequency) *KubernetesScheduledSnapshotFrequency {
+		return &v
+	}).(KubernetesScheduledSnapshotFrequencyPtrOutput)
+}
+
+func (o KubernetesScheduledSnapshotFrequencyOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o KubernetesScheduledSnapshotFrequencyOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KubernetesScheduledSnapshotFrequency) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o KubernetesScheduledSnapshotFrequencyOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KubernetesScheduledSnapshotFrequencyOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KubernetesScheduledSnapshotFrequency) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type KubernetesScheduledSnapshotFrequencyPtrOutput struct{ *pulumi.OutputState }
+
+func (KubernetesScheduledSnapshotFrequencyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesScheduledSnapshotFrequency)(nil)).Elem()
+}
+
+func (o KubernetesScheduledSnapshotFrequencyPtrOutput) ToKubernetesScheduledSnapshotFrequencyPtrOutput() KubernetesScheduledSnapshotFrequencyPtrOutput {
+	return o
+}
+
+func (o KubernetesScheduledSnapshotFrequencyPtrOutput) ToKubernetesScheduledSnapshotFrequencyPtrOutputWithContext(ctx context.Context) KubernetesScheduledSnapshotFrequencyPtrOutput {
+	return o
+}
+
+func (o KubernetesScheduledSnapshotFrequencyPtrOutput) Elem() KubernetesScheduledSnapshotFrequencyOutput {
+	return o.ApplyT(func(v *KubernetesScheduledSnapshotFrequency) KubernetesScheduledSnapshotFrequency {
+		if v != nil {
+			return *v
+		}
+		var ret KubernetesScheduledSnapshotFrequency
+		return ret
+	}).(KubernetesScheduledSnapshotFrequencyOutput)
+}
+
+func (o KubernetesScheduledSnapshotFrequencyPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KubernetesScheduledSnapshotFrequencyPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *KubernetesScheduledSnapshotFrequency) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// KubernetesScheduledSnapshotFrequencyInput is an input type that accepts values of the KubernetesScheduledSnapshotFrequency enum
+// A concrete instance of `KubernetesScheduledSnapshotFrequencyInput` can be one of the following:
+//
+//	KubernetesScheduledSnapshotFrequencyHourly
+//	KubernetesScheduledSnapshotFrequencyDaily
+//	KubernetesScheduledSnapshotFrequencyWeekly
+//	KubernetesScheduledSnapshotFrequencyMonthly
+type KubernetesScheduledSnapshotFrequencyInput interface {
+	pulumi.Input
+
+	ToKubernetesScheduledSnapshotFrequencyOutput() KubernetesScheduledSnapshotFrequencyOutput
+	ToKubernetesScheduledSnapshotFrequencyOutputWithContext(context.Context) KubernetesScheduledSnapshotFrequencyOutput
+}
+
+var kubernetesScheduledSnapshotFrequencyPtrType = reflect.TypeOf((**KubernetesScheduledSnapshotFrequency)(nil)).Elem()
+
+type KubernetesScheduledSnapshotFrequencyPtrInput interface {
+	pulumi.Input
+
+	ToKubernetesScheduledSnapshotFrequencyPtrOutput() KubernetesScheduledSnapshotFrequencyPtrOutput
+	ToKubernetesScheduledSnapshotFrequencyPtrOutputWithContext(context.Context) KubernetesScheduledSnapshotFrequencyPtrOutput
+}
+
+type kubernetesScheduledSnapshotFrequencyPtr string
+
+func KubernetesScheduledSnapshotFrequencyPtr(v string) KubernetesScheduledSnapshotFrequencyPtrInput {
+	return (*kubernetesScheduledSnapshotFrequencyPtr)(&v)
+}
+
+func (*kubernetesScheduledSnapshotFrequencyPtr) ElementType() reflect.Type {
+	return kubernetesScheduledSnapshotFrequencyPtrType
+}
+
+func (in *kubernetesScheduledSnapshotFrequencyPtr) ToKubernetesScheduledSnapshotFrequencyPtrOutput() KubernetesScheduledSnapshotFrequencyPtrOutput {
+	return pulumi.ToOutput(in).(KubernetesScheduledSnapshotFrequencyPtrOutput)
+}
+
+func (in *kubernetesScheduledSnapshotFrequencyPtr) ToKubernetesScheduledSnapshotFrequencyPtrOutputWithContext(ctx context.Context) KubernetesScheduledSnapshotFrequencyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(KubernetesScheduledSnapshotFrequencyPtrOutput)
+}
+
+type LoadBalancerAlgorithm string
+
+const (
+	LoadBalancerAlgorithmRoundRobin       = LoadBalancerAlgorithm("round_robin")
+	LoadBalancerAlgorithmLeastConnections = LoadBalancerAlgorithm("least_connections")
+	LoadBalancerAlgorithmSourceIp         = LoadBalancerAlgorithm("source_ip")
+)
+
+func (LoadBalancerAlgorithm) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerAlgorithm)(nil)).Elem()
+}
+
+func (e LoadBalancerAlgorithm) ToLoadBalancerAlgorithmOutput() LoadBalancerAlgorithmOutput {
+	return pulumi.ToOutput(e).(LoadBalancerAlgorithmOutput)
+}
+
+func (e LoadBalancerAlgorithm) ToLoadBalancerAlgorithmOutputWithContext(ctx context.Context) LoadBalancerAlgorithmOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(LoadBalancerAlgorithmOutput)
+}
+
+func (e LoadBalancerAlgorithm) ToLoadBalancerAlgorithmPtrOutput() LoadBalancerAlgorithmPtrOutput {
+	return e.ToLoadBalancerAlgorithmPtrOutputWithContext(context.Background())
+}
+
+func (e LoadBalancerAlgorithm) ToLoadBalancerAlgorithmPtrOutputWithContext(ctx context.Context) LoadBalancerAlgorithmPtrOutput {
+	return LoadBalancerAlgorithm(e).ToLoadBalancerAlgorithmOutputWithContext(ctx).ToLoadBalancerAlgorithmPtrOutputWithContext(ctx)
+}
+
+func (e LoadBalancerAlgorithm) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e LoadBalancerAlgorithm) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e LoadBalancerAlgorithm) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e LoadBalancerAlgorithm) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type LoadBalancerAlgorithmOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerAlgorithmOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerAlgorithm)(nil)).Elem()
+}
+
+func (o LoadBalancerAlgorithmOutput) ToLoadBalancerAlgorithmOutput() LoadBalancerAlgorithmOutput {
+	return o
+}
+
+func (o LoadBalancerAlgorithmOutput) ToLoadBalancerAlgorithmOutputWithContext(ctx context.Context) LoadBalancerAlgorithmOutput {
+	return o
+}
+
+func (o LoadBalancerAlgorithmOutput) ToLoadBalancerAlgorithmPtrOutput() LoadBalancerAlgorithmPtrOutput {
+	return o.ToLoadBalancerAlgorithmPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerAlgorithmOutput) ToLoadBalancerAlgorithmPtrOutputWithContext(ctx context.Context) LoadBalancerAlgorithmPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LoadBalancerAlgorithm) *LoadBalancerAlgorithm {
+		return &v
+	}).(LoadBalancerAlgorithmPtrOutput)
+}
+
+func (o LoadBalancerAlgorithmOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerAlgorithmOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e LoadBalancerAlgorithm) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o LoadBalancerAlgorithmOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerAlgorithmOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e LoadBalancerAlgorithm) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type LoadBalancerAlgorithmPtrOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerAlgorithmPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoadBalancerAlgorithm)(nil)).Elem()
+}
+
+func (o LoadBalancerAlgorithmPtrOutput) ToLoadBalancerAlgorithmPtrOutput() LoadBalancerAlgorithmPtrOutput {
+	return o
+}
+
+func (o LoadBalancerAlgorithmPtrOutput) ToLoadBalancerAlgorithmPtrOutputWithContext(ctx context.Context) LoadBalancerAlgorithmPtrOutput {
+	return o
+}
+
+func (o LoadBalancerAlgorithmPtrOutput) Elem() LoadBalancerAlgorithmOutput {
+	return o.ApplyT(func(v *LoadBalancerAlgorithm) LoadBalancerAlgorithm {
+		if v != nil {
+			return *v
+		}
+		var ret LoadBalancerAlgorithm
+		return ret
+	}).(LoadBalancerAlgorithmOutput)
+}
+
+func (o LoadBalancerAlgorithmPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerAlgorithmPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *LoadBalancerAlgorithm) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// LoadBalancerAlgorithmInput is an input type that accepts values of the LoadBalancerAlgorithm enum
+// A concrete instance of `LoadBalancerAlgorithmInput` can be one of the following:
+//
+//	LoadBalancerAlgorithmRoundRobin
+//	LoadBalancerAlgorithmLeastConnections
+//	LoadBalancerAlgorithmSourceIp
+type LoadBalancerAlgorithmInput interface {
+	pulumi.Input
+
+	ToLoadBalancerAlgorithmOutput() LoadBalancerAlgorithmOutput
+	ToLoadBalancerAlgorithmOutputWithContext(context.Context) LoadBalancerAlgorithmOutput
+}
+
+var loadBalancerAlgorithmPtrType = reflect.TypeOf((**LoadBalancerAlgorithm)(nil)).Elem()
+
+type LoadBalancerAlgorithmPtrInput interface {
+	pulumi.Input
+
+	ToLoadBalancerAlgorithmPtrOutput() LoadBalancerAlgorithmPtrOutput
+	ToLoadBalancerAlgorithmPtrOutputWithContext(context.Context) LoadBalancerAlgorithmPtrOutput
+}
+
+type loadBalancerAlgorithmPtr string
+
+func LoadBalancerAlgorithmPtr(v string) LoadBalancerAlgorithmPtrInput {
+	return (*loadBalancerAlgorithmPtr)(&v)
+}
+
+func (*loadBalancerAlgorithmPtr) ElementType() reflect.Type {
+	return loadBalancerAlgorithmPtrType
+}
+
+func (in *loadBalancerAlgorithmPtr) ToLoadBalancerAlgorithmPtrOutput() LoadBalancerAlgorithmPtrOutput {
+	return pulumi.ToOutput(in).(LoadBalancerAlgorithmPtrOutput)
+}
+
+func (in *loadBalancerAlgorithmPtr) ToLoadBalancerAlgorithmPtrOutputWithContext(ctx context.Context) LoadBalancerAlgorithmPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(LoadBalancerAlgorithmPtrOutput)
+}
+
+type LoadBalancerServiceProtocol string
+
+const (
+	LoadBalancerServiceProtocolTcp   = LoadBalancerServiceProtocol("tcp")
+	LoadBalancerServiceProtocolHttp  = LoadBalancerServiceProtocol("http")
+	LoadBalancerServiceProtocolHttps = LoadBalancerServiceProtocol("https")
+	LoadBalancerServiceProtocolUdp   = LoadBalancerServiceProtocol("udp")
+)
+
+func (LoadBalancerServiceProtocol) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerServiceProtocol)(nil)).Elem()
+}
+
+func (e LoadBalancerServiceProtocol) ToLoadBalancerServiceProtocolOutput() LoadBalancerServiceProtocolOutput {
+	return pulumi.ToOutput(e).(LoadBalancerServiceProtocolOutput)
+}
+
+func (e LoadBalancerServiceProtocol) ToLoadBalancerServiceProtocolOutputWithContext(ctx context.Context) LoadBalancerServiceProtocolOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(LoadBalancerServiceProtocolOutput)
+}
+
+func (e LoadBalancerServiceProtocol) ToLoadBalancerServiceProtocolPtrOutput() LoadBalancerServiceProtocolPtrOutput {
+	return e.ToLoadBalancerServiceProtocolPtrOutputWithContext(context.Background())
+}
+
+func (e LoadBalancerServiceProtocol) ToLoadBalancerServiceProtocolPtrOutputWithContext(ctx context.Context) LoadBalancerServiceProtocolPtrOutput {
+	return LoadBalancerServiceProtocol(e).ToLoadBalancerServiceProtocolOutputWithContext(ctx).ToLoadBalancerServiceProtocolPtrOutputWithContext(ctx)
+}
+
+func (e LoadBalancerServiceProtocol) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e LoadBalancerServiceProtocol) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e LoadBalancerServiceProtocol) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e LoadBalancerServiceProtocol) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type LoadBalancerServiceProtocolOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerServiceProtocolOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerServiceProtocol)(nil)).Elem()
+}
+
+func (o LoadBalancerServiceProtocolOutput) ToLoadBalancerServiceProtocolOutput() LoadBalancerServiceProtocolOutput {
+	return o
+}
+
+func (o LoadBalancerServiceProtocolOutput) ToLoadBalancerServiceProtocolOutputWithContext(ctx context.Context) LoadBalancerServiceProtocolOutput {
+	return o
+}
+
+func (o LoadBalancerServiceProtocolOutput) ToLoadBalancerServiceProtocolPtrOutput() LoadBalancerServiceProtocolPtrOutput {
+	return o.ToLoadBalancerServiceProtocolPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerServiceProtocolOutput) ToLoadBalancerServiceProtocolPtrOutputWithContext(ctx context.Context) LoadBalancerServiceProtocolPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LoadBalancerServiceProtocol) *LoadBalancerServiceProtocol {
+		return &v
+	}).(LoadBalancerServiceProtocolPtrOutput)
+}
+
+func (o LoadBalancerServiceProtocolOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerServiceProtocolOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e LoadBalancerServiceProtocol) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o LoadBalancerServiceProtocolOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerServiceProtocolOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e LoadBalancerServiceProtocol) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type LoadBalancerServiceProtocolPtrOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerServiceProtocolPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoadBalancerServiceProtocol)(nil)).Elem()
+}
+
+func (o LoadBalancerServiceProtocolPtrOutput) ToLoadBalancerServiceProtocolPtrOutput() LoadBalancerServiceProtocolPtrOutput {
+	return o
+}
+
+func (o LoadBalancerServiceProtocolPtrOutput) ToLoadBalancerServiceProtocolPtrOutputWithContext(ctx context.Context) LoadBalancerServiceProtocolPtrOutput {
+	return o
+}
+
+func (o LoadBalancerServiceProtocolPtrOutput) Elem() LoadBalancerServiceProtocolOutput {
+	return o.ApplyT(func(v *LoadBalancerServiceProtocol) LoadBalancerServiceProtocol {
+		if v != nil {
+			return *v
+		}
+		var ret LoadBalancerServiceProtocol
+		return ret
+	}).(LoadBalancerServiceProtocolOutput)
+}
+
+func (o LoadBalancerServiceProtocolPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerServiceProtocolPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *LoadBalancerServiceProtocol) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// LoadBalancerServiceProtocolInput is an input type that accepts values of the LoadBalancerServiceProtocol enum
+// A concrete instance of `LoadBalancerServiceProtocolInput` can be one of the following:
+//
+//	LoadBalancerServiceProtocolTcp
+//	LoadBalancerServiceProtocolHttp
+//	LoadBalancerServiceProtocolHttps
+//	LoadBalancerServiceProtocolUdp
+type LoadBalancerServiceProtocolInput interface {
+	pulumi.Input
+
+	ToLoadBalancerServiceProtocolOutput() LoadBalancerServiceProtocolOutput
+	ToLoadBalancerServiceProtocolOutputWithContext(context.Context) LoadBalancerServiceProtocolOutput
+}
+
+var loadBalancerServiceProtocolPtrType = reflect.TypeOf((**LoadBalancerServiceProtocol)(nil)).Elem()
+
+type LoadBalancerServiceProtocolPtrInput interface {
+	pulumi.Input
+
+	ToLoadBalancerServiceProtocolPtrOutput() LoadBalancerServiceProtocolPtrOutput
+	ToLoadBalancerServiceProtocolPtrOutputWithContext(context.Context) LoadBalancerServiceProtocolPtrOutput
+}
+
+type loadBalancerServiceProtocolPtr string
+
+func LoadBalancerServiceProtocolPtr(v string) LoadBalancerServiceProtocolPtrInput {
+	return (*loadBalancerServiceProtocolPtr)(&v)
+}
+
+func (*loadBalancerServiceProtocolPtr) ElementType() reflect.Type {
+	return loadBalancerServiceProtocolPtrType
+}
+
+func (in *loadBalancerServiceProtocolPtr) ToLoadBalancerServiceProtocolPtrOutput() LoadBalancerServiceProtocolPtrOutput {
+	return pulumi.ToOutput(in).(LoadBalancerServiceProtocolPtrOutput)
+}
+
+func (in *loadBalancerServiceProtocolPtr) ToLoadBalancerServiceProtocolPtrOutputWithContext(ctx context.Context) LoadBalancerServiceProtocolPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(LoadBalancerServiceProtocolPtrOutput)
+}
+
+type LoadBalancerServiceProxyProtocol string
+
+const (
+	LoadBalancerServiceProxyProtocolDisabled = LoadBalancerServiceProxyProtocol("disabled")
+	LoadBalancerServiceProxyProtocolV1       = LoadBalancerServiceProxyProtocol("v1")
+	LoadBalancerServiceProxyProtocolV2       = LoadBalancerServiceProxyProtocol("v2")
+)
+
+func (LoadBalancerServiceProxyProtocol) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerServiceProxyProtocol)(nil)).Elem()
+}
+
+func (e LoadBalancerServiceProxyProtocol) ToLoadBalancerServiceProxyProtocolOutput() LoadBalancerServiceProxyProtocolOutput {
+	return pulumi.ToOutput(e).(LoadBalancerServiceProxyProtocolOutput)
+}
+
+func (e LoadBalancerServiceProxyProtocol) ToLoadBalancerServiceProxyProtocolOutputWithContext(ctx context.Context) LoadBalancerServiceProxyProtocolOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(LoadBalancerServiceProxyProtocolOutput)
+}
+
+func (e LoadBalancerServiceProxyProtocol) ToLoadBalancerServiceProxyProtocolPtrOutput() LoadBalancerServiceProxyProtocolPtrOutput {
+	return e.ToLoadBalancerServiceProxyProtocolPtrOutputWithContext(context.Background())
+}
+
+func (e LoadBalancerServiceProxyProtocol) ToLoadBalancerServiceProxyProtocolPtrOutputWithContext(ctx context.Context) LoadBalancerServiceProxyProtocolPtrOutput {
+	return LoadBalancerServiceProxyProtocol(e).ToLoadBalancerServiceProxyProtocolOutputWithContext(ctx).ToLoadBalancerServiceProxyProtocolPtrOutputWithContext(ctx)
+}
+
+func (e LoadBalancerServiceProxyProtocol) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e LoadBalancerServiceProxyProtocol) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e LoadBalancerServiceProxyProtocol) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e LoadBalancerServiceProxyProtocol) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type LoadBalancerServiceProxyProtocolOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerServiceProxyProtocolOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerServiceProxyProtocol)(nil)).Elem()
+}
+
+func (o LoadBalancerServiceProxyProtocolOutput) ToLoadBalancerServiceProxyProtocolOutput() LoadBalancerServiceProxyProtocolOutput {
+	return o
+}
+
+func (o LoadBalancerServiceProxyProtocolOutput) ToLoadBalancerServiceProxyProtocolOutputWithContext(ctx context.Context) LoadBalancerServiceProxyProtocolOutput {
+	return o
+}
+
+func (o LoadBalancerServiceProxyProtocolOutput) ToLoadBalancerServiceProxyProtocolPtrOutput() LoadBalancerServiceProxyProtocolPtrOutput {
+	return o.ToLoadBalancerServiceProxyProtocolPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerServiceProxyProtocolOutput) ToLoadBalancerServiceProxyProtocolPtrOutputWithContext(ctx context.Context) LoadBalancerServiceProxyProtocolPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LoadBalancerServiceProxyProtocol) *LoadBalancerServiceProxyProtocol {
+		return &v
+	}).(LoadBalancerServiceProxyProtocolPtrOutput)
+}
+
+func (o LoadBalancerServiceProxyProtocolOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerServiceProxyProtocolOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e LoadBalancerServiceProxyProtocol) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o LoadBalancerServiceProxyProtocolOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerServiceProxyProtocolOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e LoadBalancerServiceProxyProtocol) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type LoadBalancerServiceProxyProtocolPtrOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerServiceProxyProtocolPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoadBalancerServiceProxyProtocol)(nil)).Elem()
+}
+
+func (o LoadBalancerServiceProxyProtocolPtrOutput) ToLoadBalancerServiceProxyProtocolPtrOutput() LoadBalancerServiceProxyProtocolPtrOutput {
+	return o
+}
+
+func (o LoadBalancerServiceProxyProtocolPtrOutput) ToLoadBalancerServiceProxyProtocolPtrOutputWithContext(ctx context.Context) LoadBalancerServiceProxyProtocolPtrOutput {
+	return o
+}
+
+func (o LoadBalancerServiceProxyProtocolPtrOutput) Elem() LoadBalancerServiceProxyProtocolOutput {
+	return o.ApplyT(func(v *LoadBalancerServiceProxyProtocol) LoadBalancerServiceProxyProtocol {
+		if v != nil {
+			return *v
+		}
+		var ret LoadBalancerServiceProxyProtocol
+		return ret
+	}).(LoadBalancerServiceProxyProtocolOutput)
+}
+
+func (o LoadBalancerServiceProxyProtocolPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerServiceProxyProtocolPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *LoadBalancerServiceProxyProtocol) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// LoadBalancerServiceProxyProtocolInput is an input type that accepts values of the LoadBalancerServiceProxyProtocol enum
+// A concrete instance of `LoadBalancerServiceProxyProtocolInput` can be one of the following:
+//
+//	LoadBalancerServiceProxyProtocolDisabled
+//	LoadBalancerServiceProxyProtocolV1
+//	LoadBalancerServiceProxyProtocolV2
+type LoadBalancerServiceProxyProtocolInput interface {
+	pulumi.Input
+
+	ToLoadBalancerServiceProxyProtocolOutput() LoadBalancerServiceProxyProtocolOutput
+	ToLoadBalancerServiceProxyProtocolOutputWithContext(context.Context) LoadBalancerServiceProxyProtocolOutput
+}
+
+var loadBalancerServiceProxyProtocolPtrType = reflect.TypeOf((**LoadBalancerServiceProxyProtocol)(nil)).Elem()
+
+type LoadBalancerServiceProxyProtocolPtrInput interface {
+	pulumi.Input
+
+	ToLoadBalancerServiceProxyProtocolPtrOutput() LoadBalancerServiceProxyProtocolPtrOutput
+	ToLoadBalancerServiceProxyProtocolPtrOutputWithContext(context.Context) LoadBalancerServiceProxyProtocolPtrOutput
+}
+
+type loadBalancerServiceProxyProtocolPtr string
+
+func LoadBalancerServiceProxyProtocolPtr(v string) LoadBalancerServiceProxyProtocolPtrInput {
+	return (*loadBalancerServiceProxyProtocolPtr)(&v)
+}
+
+func (*loadBalancerServiceProxyProtocolPtr) ElementType() reflect.Type {
+	return loadBalancerServiceProxyProtocolPtrType
+}
+
+func (in *loadBalancerServiceProxyProtocolPtr) ToLoadBalancerServiceProxyProtocolPtrOutput() LoadBalancerServiceProxyProtocolPtrOutput {
+	return pulumi.ToOutput(in).(LoadBalancerServiceProxyProtocolPtrOutput)
+}
+
+func (in *loadBalancerServiceProxyProtocolPtr) ToLoadBalancerServiceProxyProtocolPtrOutputWithContext(ctx context.Context) LoadBalancerServiceProxyProtocolPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(LoadBalancerServiceProxyProtocolPtrOutput)
+}
+
+type LoadBalancerTargetType string
+
+const (
+	LoadBalancerTargetTypeServer        = LoadBalancerTargetType("server")
+	LoadBalancerTargetTypeLabelSelector = LoadBalancerTargetType("label_selector")
+)
+
+func (LoadBalancerTargetType) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerTargetType)(nil)).Elem()
+}
+
+func (e LoadBalancerTargetType) ToLoadBalancerTargetTypeOutput() LoadBalancerTargetTypeOutput {
+	return pulumi.ToOutput(e).(LoadBalancerTargetTypeOutput)
+}
+
+func (e LoadBalancerTargetType) ToLoadBalancerTargetTypeOutputWithContext(ctx context.Context) LoadBalancerTargetTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(LoadBalancerTargetTypeOutput)
+}
+
+func (e LoadBalancerTargetType) ToLoadBalancerTargetTypePtrOutput() LoadBalancerTargetTypePtrOutput {
+	return e.ToLoadBalancerTargetTypePtrOutputWithContext(context.Background())
+}
+
+func (e LoadBalancerTargetType) ToLoadBalancerTargetTypePtrOutputWithContext(ctx context.Context) LoadBalancerTargetTypePtrOutput {
+	return LoadBalancerTargetType(e).ToLoadBalancerTargetTypeOutputWithContext(ctx).ToLoadBalancerTargetTypePtrOutputWithContext(ctx)
+}
+
+func (e LoadBalancerTargetType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e LoadBalancerTargetType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e LoadBalancerTargetType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e LoadBalancerTargetType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type LoadBalancerTargetTypeOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerTargetTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerTargetType)(nil)).Elem()
+}
+
+func (o LoadBalancerTargetTypeOutput) ToLoadBalancerTargetTypeOutput() LoadBalancerTargetTypeOutput {
+	return o
+}
+
+func (o LoadBalancerTargetTypeOutput) ToLoadBalancerTargetTypeOutputWithContext(ctx context.Context) LoadBalancerTargetTypeOutput {
+	return o
+}
+
+func (o LoadBalancerTargetTypeOutput) ToLoadBalancerTargetTypePtrOutput() LoadBalancerTargetTypePtrOutput {
+	return o.ToLoadBalancerTargetTypePtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerTargetTypeOutput) ToLoadBalancerTargetTypePtrOutputWithContext(ctx context.Context) LoadBalancerTargetTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LoadBalancerTargetType) *LoadBalancerTargetType {
+		return &v
+	}).(LoadBalancerTargetTypePtrOutput)
+}
+
+func (o LoadBalancerTargetTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerTargetTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e LoadBalancerTargetType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o LoadBalancerTargetTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerTargetTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e LoadBalancerTargetType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type LoadBalancerTargetTypePtrOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerTargetTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoadBalancerTargetType)(nil)).Elem()
+}
+
+func (o LoadBalancerTargetTypePtrOutput) ToLoadBalancerTargetTypePtrOutput() LoadBalancerTargetTypePtrOutput {
+	return o
+}
+
+func (o LoadBalancerTargetTypePtrOutput) ToLoadBalancerTargetTypePtrOutputWithContext(ctx context.Context) LoadBalancerTargetTypePtrOutput {
+	return o
+}
+
+func (o LoadBalancerTargetTypePtrOutput) Elem() LoadBalancerTargetTypeOutput {
+	return o.ApplyT(func(v *LoadBalancerTargetType) LoadBalancerTargetType {
+		if v != nil {
+			return *v
+		}
+		var ret LoadBalancerTargetType
+		return ret
+	}).(LoadBalancerTargetTypeOutput)
+}
+
+func (o LoadBalancerTargetTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerTargetTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *LoadBalancerTargetType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// LoadBalancerTargetTypeInput is an input type that accepts values of the LoadBalancerTargetType enum
+// A concrete instance of `LoadBalancerTargetTypeInput` can be one of the following:
+//
+//	LoadBalancerTargetTypeServer
+//	LoadBalancerTargetTypeLabelSelector
+type LoadBalancerTargetTypeInput interface {
+	pulumi.Input
+
+	ToLoadBalancerTargetTypeOutput() LoadBalancerTargetTypeOutput
+	ToLoadBalancerTargetTypeOutputWithContext(context.Context) LoadBalancerTargetTypeOutput
+}
+
+var loadBalancerTargetTypePtrType = reflect.TypeOf((**LoadBalancerTargetType)(nil)).Elem()
+
+type LoadBalancerTargetTypePtrInput interface {
+	pulumi.Input
+
+	ToLoadBalancerTargetTypePtrOutput() LoadBalancerTargetTypePtrOutput
+	ToLoadBalancerTargetTypePtrOutputWithContext(context.Context) LoadBalancerTargetTypePtrOutput
+}
+
+type loadBalancerTargetTypePtr string
+
+func LoadBalancerTargetTypePtr(v string) LoadBalancerTargetTypePtrInput {
+	return (*loadBalancerTargetTypePtr)(&v)
+}
+
+func (*loadBalancerTargetTypePtr) ElementType() reflect.Type {
+	return loadBalancerTargetTypePtrType
+}
+
+func (in *loadBalancerTargetTypePtr) ToLoadBalancerTargetTypePtrOutput() LoadBalancerTargetTypePtrOutput {
+	return pulumi.ToOutput(in).(LoadBalancerTargetTypePtrOutput)
+}
+
+func (in *loadBalancerTargetTypePtr) ToLoadBalancerTargetTypePtrOutputWithContext(ctx context.Context) LoadBalancerTargetTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(LoadBalancerTargetTypePtrOutput)
+}
+
+type LoadBalancerTerm string
+
+const (
+	LoadBalancerTermMonthly = LoadBalancerTerm("monthly")
+	LoadBalancerTermAnnual  = LoadBalancerTerm("annual")
+)
+
+func (LoadBalancerTerm) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerTerm)(nil)).Elem()
+}
+
+func (e LoadBalancerTerm) ToLoadBalancerTermOutput() LoadBalancerTermOutput {
+	return pulumi.ToOutput(e).(LoadBalancerTermOutput)
+}
+
+func (e LoadBalancerTerm) ToLoadBalancerTermOutputWithContext(ctx context.Context) LoadBalancerTermOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(LoadBalancerTermOutput)
+}
+
+func (e LoadBalancerTerm) ToLoadBalancerTermPtrOutput() LoadBalancerTermPtrOutput {
+	return e.ToLoadBalancerTermPtrOutputWithContext(context.Background())
+}
+
+func (e LoadBalancerTerm) ToLoadBalancerTermPtrOutputWithContext(ctx context.Context) LoadBalancerTermPtrOutput {
+	return LoadBalancerTerm(e).ToLoadBalancerTermOutputWithContext(ctx).ToLoadBalancerTermPtrOutputWithContext(ctx)
+}
+
+func (e LoadBalancerTerm) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e LoadBalancerTerm) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e LoadBalancerTerm) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e LoadBalancerTerm) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type LoadBalancerTermOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerTermOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerTerm)(nil)).Elem()
+}
+
+func (o LoadBalancerTermOutput) ToLoadBalancerTermOutput() LoadBalancerTermOutput {
+	return o
+}
+
+func (o LoadBalancerTermOutput) ToLoadBalancerTermOutputWithContext(ctx context.Context) LoadBalancerTermOutput {
+	return o
+}
+
+func (o LoadBalancerTermOutput) ToLoadBalancerTermPtrOutput() LoadBalancerTermPtrOutput {
+	return o.ToLoadBalancerTermPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerTermOutput) ToLoadBalancerTermPtrOutputWithContext(ctx context.Context) LoadBalancerTermPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LoadBalancerTerm) *LoadBalancerTerm {
+		return &v
+	}).(LoadBalancerTermPtrOutput)
+}
+
+func (o LoadBalancerTermOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerTermOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e LoadBalancerTerm) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o LoadBalancerTermOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerTermOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e LoadBalancerTerm) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type LoadBalancerTermPtrOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerTermPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoadBalancerTerm)(nil)).Elem()
+}
+
+func (o LoadBalancerTermPtrOutput) ToLoadBalancerTermPtrOutput() LoadBalancerTermPtrOutput {
+	return o
+}
+
+func (o LoadBalancerTermPtrOutput) ToLoadBalancerTermPtrOutputWithContext(ctx context.Context) LoadBalancerTermPtrOutput {
+	return o
+}
+
+func (o LoadBalancerTermPtrOutput) Elem() LoadBalancerTermOutput {
+	return o.ApplyT(func(v *LoadBalancerTerm) LoadBalancerTerm {
+		if v != nil {
+			return *v
+		}
+		var ret LoadBalancerTerm
+		return ret
+	}).(LoadBalancerTermOutput)
+}
+
+func (o LoadBalancerTermPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerTermPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *LoadBalancerTerm) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// LoadBalancerTermInput is an input type that accepts values of the LoadBalancerTerm enum
+// A concrete instance of `LoadBalancerTermInput` can be one of the following:
+//
+//	LoadBalancerTermMonthly
+//	LoadBalancerTermAnnual
+type LoadBalancerTermInput interface {
+	pulumi.Input
+
+	ToLoadBalancerTermOutput() LoadBalancerTermOutput
+	ToLoadBalancerTermOutputWithContext(context.Context) LoadBalancerTermOutput
+}
+
+var loadBalancerTermPtrType = reflect.TypeOf((**LoadBalancerTerm)(nil)).Elem()
+
+type LoadBalancerTermPtrInput interface {
+	pulumi.Input
+
+	ToLoadBalancerTermPtrOutput() LoadBalancerTermPtrOutput
+	ToLoadBalancerTermPtrOutputWithContext(context.Context) LoadBalancerTermPtrOutput
+}
+
+type loadBalancerTermPtr string
+
+func LoadBalancerTermPtr(v string) LoadBalancerTermPtrInput {
+	return (*loadBalancerTermPtr)(&v)
+}
+
+func (*loadBalancerTermPtr) ElementType() reflect.Type {
+	return loadBalancerTermPtrType
+}
+
+func (in *loadBalancerTermPtr) ToLoadBalancerTermPtrOutput() LoadBalancerTermPtrOutput {
+	return pulumi.ToOutput(in).(LoadBalancerTermPtrOutput)
+}
+
+func (in *loadBalancerTermPtr) ToLoadBalancerTermPtrOutputWithContext(ctx context.Context) LoadBalancerTermPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(LoadBalancerTermPtrOutput)
+}
+
 type MetadataMode string
 
 const (
@@ -7459,6 +9630,670 @@ func (in *monitorTypePtr) ToMonitorTypePtrOutputWithContext(ctx context.Context)
 	return pulumi.ToOutputWithContext(ctx, in).(MonitorTypePtrOutput)
 }
 
+type MySQLScheduledSnapshotFrequency string
+
+const (
+	MySQLScheduledSnapshotFrequencyHourly  = MySQLScheduledSnapshotFrequency("hourly")
+	MySQLScheduledSnapshotFrequencyDaily   = MySQLScheduledSnapshotFrequency("daily")
+	MySQLScheduledSnapshotFrequencyWeekly  = MySQLScheduledSnapshotFrequency("weekly")
+	MySQLScheduledSnapshotFrequencyMonthly = MySQLScheduledSnapshotFrequency("monthly")
+)
+
+func (MySQLScheduledSnapshotFrequency) ElementType() reflect.Type {
+	return reflect.TypeOf((*MySQLScheduledSnapshotFrequency)(nil)).Elem()
+}
+
+func (e MySQLScheduledSnapshotFrequency) ToMySQLScheduledSnapshotFrequencyOutput() MySQLScheduledSnapshotFrequencyOutput {
+	return pulumi.ToOutput(e).(MySQLScheduledSnapshotFrequencyOutput)
+}
+
+func (e MySQLScheduledSnapshotFrequency) ToMySQLScheduledSnapshotFrequencyOutputWithContext(ctx context.Context) MySQLScheduledSnapshotFrequencyOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(MySQLScheduledSnapshotFrequencyOutput)
+}
+
+func (e MySQLScheduledSnapshotFrequency) ToMySQLScheduledSnapshotFrequencyPtrOutput() MySQLScheduledSnapshotFrequencyPtrOutput {
+	return e.ToMySQLScheduledSnapshotFrequencyPtrOutputWithContext(context.Background())
+}
+
+func (e MySQLScheduledSnapshotFrequency) ToMySQLScheduledSnapshotFrequencyPtrOutputWithContext(ctx context.Context) MySQLScheduledSnapshotFrequencyPtrOutput {
+	return MySQLScheduledSnapshotFrequency(e).ToMySQLScheduledSnapshotFrequencyOutputWithContext(ctx).ToMySQLScheduledSnapshotFrequencyPtrOutputWithContext(ctx)
+}
+
+func (e MySQLScheduledSnapshotFrequency) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e MySQLScheduledSnapshotFrequency) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e MySQLScheduledSnapshotFrequency) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e MySQLScheduledSnapshotFrequency) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type MySQLScheduledSnapshotFrequencyOutput struct{ *pulumi.OutputState }
+
+func (MySQLScheduledSnapshotFrequencyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MySQLScheduledSnapshotFrequency)(nil)).Elem()
+}
+
+func (o MySQLScheduledSnapshotFrequencyOutput) ToMySQLScheduledSnapshotFrequencyOutput() MySQLScheduledSnapshotFrequencyOutput {
+	return o
+}
+
+func (o MySQLScheduledSnapshotFrequencyOutput) ToMySQLScheduledSnapshotFrequencyOutputWithContext(ctx context.Context) MySQLScheduledSnapshotFrequencyOutput {
+	return o
+}
+
+func (o MySQLScheduledSnapshotFrequencyOutput) ToMySQLScheduledSnapshotFrequencyPtrOutput() MySQLScheduledSnapshotFrequencyPtrOutput {
+	return o.ToMySQLScheduledSnapshotFrequencyPtrOutputWithContext(context.Background())
+}
+
+func (o MySQLScheduledSnapshotFrequencyOutput) ToMySQLScheduledSnapshotFrequencyPtrOutputWithContext(ctx context.Context) MySQLScheduledSnapshotFrequencyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MySQLScheduledSnapshotFrequency) *MySQLScheduledSnapshotFrequency {
+		return &v
+	}).(MySQLScheduledSnapshotFrequencyPtrOutput)
+}
+
+func (o MySQLScheduledSnapshotFrequencyOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o MySQLScheduledSnapshotFrequencyOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e MySQLScheduledSnapshotFrequency) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o MySQLScheduledSnapshotFrequencyOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o MySQLScheduledSnapshotFrequencyOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e MySQLScheduledSnapshotFrequency) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type MySQLScheduledSnapshotFrequencyPtrOutput struct{ *pulumi.OutputState }
+
+func (MySQLScheduledSnapshotFrequencyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MySQLScheduledSnapshotFrequency)(nil)).Elem()
+}
+
+func (o MySQLScheduledSnapshotFrequencyPtrOutput) ToMySQLScheduledSnapshotFrequencyPtrOutput() MySQLScheduledSnapshotFrequencyPtrOutput {
+	return o
+}
+
+func (o MySQLScheduledSnapshotFrequencyPtrOutput) ToMySQLScheduledSnapshotFrequencyPtrOutputWithContext(ctx context.Context) MySQLScheduledSnapshotFrequencyPtrOutput {
+	return o
+}
+
+func (o MySQLScheduledSnapshotFrequencyPtrOutput) Elem() MySQLScheduledSnapshotFrequencyOutput {
+	return o.ApplyT(func(v *MySQLScheduledSnapshotFrequency) MySQLScheduledSnapshotFrequency {
+		if v != nil {
+			return *v
+		}
+		var ret MySQLScheduledSnapshotFrequency
+		return ret
+	}).(MySQLScheduledSnapshotFrequencyOutput)
+}
+
+func (o MySQLScheduledSnapshotFrequencyPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o MySQLScheduledSnapshotFrequencyPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *MySQLScheduledSnapshotFrequency) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// MySQLScheduledSnapshotFrequencyInput is an input type that accepts values of the MySQLScheduledSnapshotFrequency enum
+// A concrete instance of `MySQLScheduledSnapshotFrequencyInput` can be one of the following:
+//
+//	MySQLScheduledSnapshotFrequencyHourly
+//	MySQLScheduledSnapshotFrequencyDaily
+//	MySQLScheduledSnapshotFrequencyWeekly
+//	MySQLScheduledSnapshotFrequencyMonthly
+type MySQLScheduledSnapshotFrequencyInput interface {
+	pulumi.Input
+
+	ToMySQLScheduledSnapshotFrequencyOutput() MySQLScheduledSnapshotFrequencyOutput
+	ToMySQLScheduledSnapshotFrequencyOutputWithContext(context.Context) MySQLScheduledSnapshotFrequencyOutput
+}
+
+var mySQLScheduledSnapshotFrequencyPtrType = reflect.TypeOf((**MySQLScheduledSnapshotFrequency)(nil)).Elem()
+
+type MySQLScheduledSnapshotFrequencyPtrInput interface {
+	pulumi.Input
+
+	ToMySQLScheduledSnapshotFrequencyPtrOutput() MySQLScheduledSnapshotFrequencyPtrOutput
+	ToMySQLScheduledSnapshotFrequencyPtrOutputWithContext(context.Context) MySQLScheduledSnapshotFrequencyPtrOutput
+}
+
+type mySQLScheduledSnapshotFrequencyPtr string
+
+func MySQLScheduledSnapshotFrequencyPtr(v string) MySQLScheduledSnapshotFrequencyPtrInput {
+	return (*mySQLScheduledSnapshotFrequencyPtr)(&v)
+}
+
+func (*mySQLScheduledSnapshotFrequencyPtr) ElementType() reflect.Type {
+	return mySQLScheduledSnapshotFrequencyPtrType
+}
+
+func (in *mySQLScheduledSnapshotFrequencyPtr) ToMySQLScheduledSnapshotFrequencyPtrOutput() MySQLScheduledSnapshotFrequencyPtrOutput {
+	return pulumi.ToOutput(in).(MySQLScheduledSnapshotFrequencyPtrOutput)
+}
+
+func (in *mySQLScheduledSnapshotFrequencyPtr) ToMySQLScheduledSnapshotFrequencyPtrOutputWithContext(ctx context.Context) MySQLScheduledSnapshotFrequencyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(MySQLScheduledSnapshotFrequencyPtrOutput)
+}
+
+type MySQLTerm string
+
+const (
+	MySQLTermMonthly = MySQLTerm("monthly")
+	MySQLTermAnnual  = MySQLTerm("annual")
+)
+
+func (MySQLTerm) ElementType() reflect.Type {
+	return reflect.TypeOf((*MySQLTerm)(nil)).Elem()
+}
+
+func (e MySQLTerm) ToMySQLTermOutput() MySQLTermOutput {
+	return pulumi.ToOutput(e).(MySQLTermOutput)
+}
+
+func (e MySQLTerm) ToMySQLTermOutputWithContext(ctx context.Context) MySQLTermOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(MySQLTermOutput)
+}
+
+func (e MySQLTerm) ToMySQLTermPtrOutput() MySQLTermPtrOutput {
+	return e.ToMySQLTermPtrOutputWithContext(context.Background())
+}
+
+func (e MySQLTerm) ToMySQLTermPtrOutputWithContext(ctx context.Context) MySQLTermPtrOutput {
+	return MySQLTerm(e).ToMySQLTermOutputWithContext(ctx).ToMySQLTermPtrOutputWithContext(ctx)
+}
+
+func (e MySQLTerm) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e MySQLTerm) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e MySQLTerm) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e MySQLTerm) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type MySQLTermOutput struct{ *pulumi.OutputState }
+
+func (MySQLTermOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MySQLTerm)(nil)).Elem()
+}
+
+func (o MySQLTermOutput) ToMySQLTermOutput() MySQLTermOutput {
+	return o
+}
+
+func (o MySQLTermOutput) ToMySQLTermOutputWithContext(ctx context.Context) MySQLTermOutput {
+	return o
+}
+
+func (o MySQLTermOutput) ToMySQLTermPtrOutput() MySQLTermPtrOutput {
+	return o.ToMySQLTermPtrOutputWithContext(context.Background())
+}
+
+func (o MySQLTermOutput) ToMySQLTermPtrOutputWithContext(ctx context.Context) MySQLTermPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MySQLTerm) *MySQLTerm {
+		return &v
+	}).(MySQLTermPtrOutput)
+}
+
+func (o MySQLTermOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o MySQLTermOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e MySQLTerm) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o MySQLTermOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o MySQLTermOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e MySQLTerm) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type MySQLTermPtrOutput struct{ *pulumi.OutputState }
+
+func (MySQLTermPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MySQLTerm)(nil)).Elem()
+}
+
+func (o MySQLTermPtrOutput) ToMySQLTermPtrOutput() MySQLTermPtrOutput {
+	return o
+}
+
+func (o MySQLTermPtrOutput) ToMySQLTermPtrOutputWithContext(ctx context.Context) MySQLTermPtrOutput {
+	return o
+}
+
+func (o MySQLTermPtrOutput) Elem() MySQLTermOutput {
+	return o.ApplyT(func(v *MySQLTerm) MySQLTerm {
+		if v != nil {
+			return *v
+		}
+		var ret MySQLTerm
+		return ret
+	}).(MySQLTermOutput)
+}
+
+func (o MySQLTermPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o MySQLTermPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *MySQLTerm) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// MySQLTermInput is an input type that accepts values of the MySQLTerm enum
+// A concrete instance of `MySQLTermInput` can be one of the following:
+//
+//	MySQLTermMonthly
+//	MySQLTermAnnual
+type MySQLTermInput interface {
+	pulumi.Input
+
+	ToMySQLTermOutput() MySQLTermOutput
+	ToMySQLTermOutputWithContext(context.Context) MySQLTermOutput
+}
+
+var mySQLTermPtrType = reflect.TypeOf((**MySQLTerm)(nil)).Elem()
+
+type MySQLTermPtrInput interface {
+	pulumi.Input
+
+	ToMySQLTermPtrOutput() MySQLTermPtrOutput
+	ToMySQLTermPtrOutputWithContext(context.Context) MySQLTermPtrOutput
+}
+
+type mySQLTermPtr string
+
+func MySQLTermPtr(v string) MySQLTermPtrInput {
+	return (*mySQLTermPtr)(&v)
+}
+
+func (*mySQLTermPtr) ElementType() reflect.Type {
+	return mySQLTermPtrType
+}
+
+func (in *mySQLTermPtr) ToMySQLTermPtrOutput() MySQLTermPtrOutput {
+	return pulumi.ToOutput(in).(MySQLTermPtrOutput)
+}
+
+func (in *mySQLTermPtr) ToMySQLTermPtrOutputWithContext(ctx context.Context) MySQLTermPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(MySQLTermPtrOutput)
+}
+
+type ObjectCacheEvictionPolicy string
+
+const (
+	ObjectCacheEvictionPolicyLeastFrequentlyUsed = ObjectCacheEvictionPolicy("least_frequently_used")
+	ObjectCacheEvictionPolicyLeastRecentlyUsed   = ObjectCacheEvictionPolicy("least_recently_used")
+)
+
+func (ObjectCacheEvictionPolicy) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObjectCacheEvictionPolicy)(nil)).Elem()
+}
+
+func (e ObjectCacheEvictionPolicy) ToObjectCacheEvictionPolicyOutput() ObjectCacheEvictionPolicyOutput {
+	return pulumi.ToOutput(e).(ObjectCacheEvictionPolicyOutput)
+}
+
+func (e ObjectCacheEvictionPolicy) ToObjectCacheEvictionPolicyOutputWithContext(ctx context.Context) ObjectCacheEvictionPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ObjectCacheEvictionPolicyOutput)
+}
+
+func (e ObjectCacheEvictionPolicy) ToObjectCacheEvictionPolicyPtrOutput() ObjectCacheEvictionPolicyPtrOutput {
+	return e.ToObjectCacheEvictionPolicyPtrOutputWithContext(context.Background())
+}
+
+func (e ObjectCacheEvictionPolicy) ToObjectCacheEvictionPolicyPtrOutputWithContext(ctx context.Context) ObjectCacheEvictionPolicyPtrOutput {
+	return ObjectCacheEvictionPolicy(e).ToObjectCacheEvictionPolicyOutputWithContext(ctx).ToObjectCacheEvictionPolicyPtrOutputWithContext(ctx)
+}
+
+func (e ObjectCacheEvictionPolicy) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ObjectCacheEvictionPolicy) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ObjectCacheEvictionPolicy) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ObjectCacheEvictionPolicy) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ObjectCacheEvictionPolicyOutput struct{ *pulumi.OutputState }
+
+func (ObjectCacheEvictionPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObjectCacheEvictionPolicy)(nil)).Elem()
+}
+
+func (o ObjectCacheEvictionPolicyOutput) ToObjectCacheEvictionPolicyOutput() ObjectCacheEvictionPolicyOutput {
+	return o
+}
+
+func (o ObjectCacheEvictionPolicyOutput) ToObjectCacheEvictionPolicyOutputWithContext(ctx context.Context) ObjectCacheEvictionPolicyOutput {
+	return o
+}
+
+func (o ObjectCacheEvictionPolicyOutput) ToObjectCacheEvictionPolicyPtrOutput() ObjectCacheEvictionPolicyPtrOutput {
+	return o.ToObjectCacheEvictionPolicyPtrOutputWithContext(context.Background())
+}
+
+func (o ObjectCacheEvictionPolicyOutput) ToObjectCacheEvictionPolicyPtrOutputWithContext(ctx context.Context) ObjectCacheEvictionPolicyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObjectCacheEvictionPolicy) *ObjectCacheEvictionPolicy {
+		return &v
+	}).(ObjectCacheEvictionPolicyPtrOutput)
+}
+
+func (o ObjectCacheEvictionPolicyOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ObjectCacheEvictionPolicyOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ObjectCacheEvictionPolicy) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ObjectCacheEvictionPolicyOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ObjectCacheEvictionPolicyOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ObjectCacheEvictionPolicy) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ObjectCacheEvictionPolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (ObjectCacheEvictionPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObjectCacheEvictionPolicy)(nil)).Elem()
+}
+
+func (o ObjectCacheEvictionPolicyPtrOutput) ToObjectCacheEvictionPolicyPtrOutput() ObjectCacheEvictionPolicyPtrOutput {
+	return o
+}
+
+func (o ObjectCacheEvictionPolicyPtrOutput) ToObjectCacheEvictionPolicyPtrOutputWithContext(ctx context.Context) ObjectCacheEvictionPolicyPtrOutput {
+	return o
+}
+
+func (o ObjectCacheEvictionPolicyPtrOutput) Elem() ObjectCacheEvictionPolicyOutput {
+	return o.ApplyT(func(v *ObjectCacheEvictionPolicy) ObjectCacheEvictionPolicy {
+		if v != nil {
+			return *v
+		}
+		var ret ObjectCacheEvictionPolicy
+		return ret
+	}).(ObjectCacheEvictionPolicyOutput)
+}
+
+func (o ObjectCacheEvictionPolicyPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ObjectCacheEvictionPolicyPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ObjectCacheEvictionPolicy) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ObjectCacheEvictionPolicyInput is an input type that accepts values of the ObjectCacheEvictionPolicy enum
+// A concrete instance of `ObjectCacheEvictionPolicyInput` can be one of the following:
+//
+//	ObjectCacheEvictionPolicyLeastFrequentlyUsed
+//	ObjectCacheEvictionPolicyLeastRecentlyUsed
+type ObjectCacheEvictionPolicyInput interface {
+	pulumi.Input
+
+	ToObjectCacheEvictionPolicyOutput() ObjectCacheEvictionPolicyOutput
+	ToObjectCacheEvictionPolicyOutputWithContext(context.Context) ObjectCacheEvictionPolicyOutput
+}
+
+var objectCacheEvictionPolicyPtrType = reflect.TypeOf((**ObjectCacheEvictionPolicy)(nil)).Elem()
+
+type ObjectCacheEvictionPolicyPtrInput interface {
+	pulumi.Input
+
+	ToObjectCacheEvictionPolicyPtrOutput() ObjectCacheEvictionPolicyPtrOutput
+	ToObjectCacheEvictionPolicyPtrOutputWithContext(context.Context) ObjectCacheEvictionPolicyPtrOutput
+}
+
+type objectCacheEvictionPolicyPtr string
+
+func ObjectCacheEvictionPolicyPtr(v string) ObjectCacheEvictionPolicyPtrInput {
+	return (*objectCacheEvictionPolicyPtr)(&v)
+}
+
+func (*objectCacheEvictionPolicyPtr) ElementType() reflect.Type {
+	return objectCacheEvictionPolicyPtrType
+}
+
+func (in *objectCacheEvictionPolicyPtr) ToObjectCacheEvictionPolicyPtrOutput() ObjectCacheEvictionPolicyPtrOutput {
+	return pulumi.ToOutput(in).(ObjectCacheEvictionPolicyPtrOutput)
+}
+
+func (in *objectCacheEvictionPolicyPtr) ToObjectCacheEvictionPolicyPtrOutputWithContext(ctx context.Context) ObjectCacheEvictionPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ObjectCacheEvictionPolicyPtrOutput)
+}
+
+type ObjectCacheTerm string
+
+const (
+	ObjectCacheTermMonthly = ObjectCacheTerm("monthly")
+	ObjectCacheTermAnnual  = ObjectCacheTerm("annual")
+)
+
+func (ObjectCacheTerm) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObjectCacheTerm)(nil)).Elem()
+}
+
+func (e ObjectCacheTerm) ToObjectCacheTermOutput() ObjectCacheTermOutput {
+	return pulumi.ToOutput(e).(ObjectCacheTermOutput)
+}
+
+func (e ObjectCacheTerm) ToObjectCacheTermOutputWithContext(ctx context.Context) ObjectCacheTermOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ObjectCacheTermOutput)
+}
+
+func (e ObjectCacheTerm) ToObjectCacheTermPtrOutput() ObjectCacheTermPtrOutput {
+	return e.ToObjectCacheTermPtrOutputWithContext(context.Background())
+}
+
+func (e ObjectCacheTerm) ToObjectCacheTermPtrOutputWithContext(ctx context.Context) ObjectCacheTermPtrOutput {
+	return ObjectCacheTerm(e).ToObjectCacheTermOutputWithContext(ctx).ToObjectCacheTermPtrOutputWithContext(ctx)
+}
+
+func (e ObjectCacheTerm) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ObjectCacheTerm) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ObjectCacheTerm) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ObjectCacheTerm) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ObjectCacheTermOutput struct{ *pulumi.OutputState }
+
+func (ObjectCacheTermOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObjectCacheTerm)(nil)).Elem()
+}
+
+func (o ObjectCacheTermOutput) ToObjectCacheTermOutput() ObjectCacheTermOutput {
+	return o
+}
+
+func (o ObjectCacheTermOutput) ToObjectCacheTermOutputWithContext(ctx context.Context) ObjectCacheTermOutput {
+	return o
+}
+
+func (o ObjectCacheTermOutput) ToObjectCacheTermPtrOutput() ObjectCacheTermPtrOutput {
+	return o.ToObjectCacheTermPtrOutputWithContext(context.Background())
+}
+
+func (o ObjectCacheTermOutput) ToObjectCacheTermPtrOutputWithContext(ctx context.Context) ObjectCacheTermPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObjectCacheTerm) *ObjectCacheTerm {
+		return &v
+	}).(ObjectCacheTermPtrOutput)
+}
+
+func (o ObjectCacheTermOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ObjectCacheTermOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ObjectCacheTerm) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ObjectCacheTermOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ObjectCacheTermOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ObjectCacheTerm) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ObjectCacheTermPtrOutput struct{ *pulumi.OutputState }
+
+func (ObjectCacheTermPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObjectCacheTerm)(nil)).Elem()
+}
+
+func (o ObjectCacheTermPtrOutput) ToObjectCacheTermPtrOutput() ObjectCacheTermPtrOutput {
+	return o
+}
+
+func (o ObjectCacheTermPtrOutput) ToObjectCacheTermPtrOutputWithContext(ctx context.Context) ObjectCacheTermPtrOutput {
+	return o
+}
+
+func (o ObjectCacheTermPtrOutput) Elem() ObjectCacheTermOutput {
+	return o.ApplyT(func(v *ObjectCacheTerm) ObjectCacheTerm {
+		if v != nil {
+			return *v
+		}
+		var ret ObjectCacheTerm
+		return ret
+	}).(ObjectCacheTermOutput)
+}
+
+func (o ObjectCacheTermPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ObjectCacheTermPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ObjectCacheTerm) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ObjectCacheTermInput is an input type that accepts values of the ObjectCacheTerm enum
+// A concrete instance of `ObjectCacheTermInput` can be one of the following:
+//
+//	ObjectCacheTermMonthly
+//	ObjectCacheTermAnnual
+type ObjectCacheTermInput interface {
+	pulumi.Input
+
+	ToObjectCacheTermOutput() ObjectCacheTermOutput
+	ToObjectCacheTermOutputWithContext(context.Context) ObjectCacheTermOutput
+}
+
+var objectCacheTermPtrType = reflect.TypeOf((**ObjectCacheTerm)(nil)).Elem()
+
+type ObjectCacheTermPtrInput interface {
+	pulumi.Input
+
+	ToObjectCacheTermPtrOutput() ObjectCacheTermPtrOutput
+	ToObjectCacheTermPtrOutputWithContext(context.Context) ObjectCacheTermPtrOutput
+}
+
+type objectCacheTermPtr string
+
+func ObjectCacheTermPtr(v string) ObjectCacheTermPtrInput {
+	return (*objectCacheTermPtr)(&v)
+}
+
+func (*objectCacheTermPtr) ElementType() reflect.Type {
+	return objectCacheTermPtrType
+}
+
+func (in *objectCacheTermPtr) ToObjectCacheTermPtrOutput() ObjectCacheTermPtrOutput {
+	return pulumi.ToOutput(in).(ObjectCacheTermPtrOutput)
+}
+
+func (in *objectCacheTermPtr) ToObjectCacheTermPtrOutputWithContext(ctx context.Context) ObjectCacheTermPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ObjectCacheTermPtrOutput)
+}
+
 type OnCallRotationRotationInterval string
 
 const (
@@ -7624,6 +10459,1668 @@ func (in *onCallRotationRotationIntervalPtr) ToOnCallRotationRotationIntervalPtr
 
 func (in *onCallRotationRotationIntervalPtr) ToOnCallRotationRotationIntervalPtrOutputWithContext(ctx context.Context) OnCallRotationRotationIntervalPtrOutput {
 	return pulumi.ToOutputWithContext(ctx, in).(OnCallRotationRotationIntervalPtrOutput)
+}
+
+type OtlpStatus string
+
+const (
+	OtlpStatusActive = OtlpStatus("active")
+	OtlpStatusPaused = OtlpStatus("paused")
+)
+
+func (OtlpStatus) ElementType() reflect.Type {
+	return reflect.TypeOf((*OtlpStatus)(nil)).Elem()
+}
+
+func (e OtlpStatus) ToOtlpStatusOutput() OtlpStatusOutput {
+	return pulumi.ToOutput(e).(OtlpStatusOutput)
+}
+
+func (e OtlpStatus) ToOtlpStatusOutputWithContext(ctx context.Context) OtlpStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(OtlpStatusOutput)
+}
+
+func (e OtlpStatus) ToOtlpStatusPtrOutput() OtlpStatusPtrOutput {
+	return e.ToOtlpStatusPtrOutputWithContext(context.Background())
+}
+
+func (e OtlpStatus) ToOtlpStatusPtrOutputWithContext(ctx context.Context) OtlpStatusPtrOutput {
+	return OtlpStatus(e).ToOtlpStatusOutputWithContext(ctx).ToOtlpStatusPtrOutputWithContext(ctx)
+}
+
+func (e OtlpStatus) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e OtlpStatus) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e OtlpStatus) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e OtlpStatus) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type OtlpStatusOutput struct{ *pulumi.OutputState }
+
+func (OtlpStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OtlpStatus)(nil)).Elem()
+}
+
+func (o OtlpStatusOutput) ToOtlpStatusOutput() OtlpStatusOutput {
+	return o
+}
+
+func (o OtlpStatusOutput) ToOtlpStatusOutputWithContext(ctx context.Context) OtlpStatusOutput {
+	return o
+}
+
+func (o OtlpStatusOutput) ToOtlpStatusPtrOutput() OtlpStatusPtrOutput {
+	return o.ToOtlpStatusPtrOutputWithContext(context.Background())
+}
+
+func (o OtlpStatusOutput) ToOtlpStatusPtrOutputWithContext(ctx context.Context) OtlpStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OtlpStatus) *OtlpStatus {
+		return &v
+	}).(OtlpStatusPtrOutput)
+}
+
+func (o OtlpStatusOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o OtlpStatusOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e OtlpStatus) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o OtlpStatusOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o OtlpStatusOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e OtlpStatus) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type OtlpStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (OtlpStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OtlpStatus)(nil)).Elem()
+}
+
+func (o OtlpStatusPtrOutput) ToOtlpStatusPtrOutput() OtlpStatusPtrOutput {
+	return o
+}
+
+func (o OtlpStatusPtrOutput) ToOtlpStatusPtrOutputWithContext(ctx context.Context) OtlpStatusPtrOutput {
+	return o
+}
+
+func (o OtlpStatusPtrOutput) Elem() OtlpStatusOutput {
+	return o.ApplyT(func(v *OtlpStatus) OtlpStatus {
+		if v != nil {
+			return *v
+		}
+		var ret OtlpStatus
+		return ret
+	}).(OtlpStatusOutput)
+}
+
+func (o OtlpStatusPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o OtlpStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *OtlpStatus) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// OtlpStatusInput is an input type that accepts values of the OtlpStatus enum
+// A concrete instance of `OtlpStatusInput` can be one of the following:
+//
+//	OtlpStatusActive
+//	OtlpStatusPaused
+type OtlpStatusInput interface {
+	pulumi.Input
+
+	ToOtlpStatusOutput() OtlpStatusOutput
+	ToOtlpStatusOutputWithContext(context.Context) OtlpStatusOutput
+}
+
+var otlpStatusPtrType = reflect.TypeOf((**OtlpStatus)(nil)).Elem()
+
+type OtlpStatusPtrInput interface {
+	pulumi.Input
+
+	ToOtlpStatusPtrOutput() OtlpStatusPtrOutput
+	ToOtlpStatusPtrOutputWithContext(context.Context) OtlpStatusPtrOutput
+}
+
+type otlpStatusPtr string
+
+func OtlpStatusPtr(v string) OtlpStatusPtrInput {
+	return (*otlpStatusPtr)(&v)
+}
+
+func (*otlpStatusPtr) ElementType() reflect.Type {
+	return otlpStatusPtrType
+}
+
+func (in *otlpStatusPtr) ToOtlpStatusPtrOutput() OtlpStatusPtrOutput {
+	return pulumi.ToOutput(in).(OtlpStatusPtrOutput)
+}
+
+func (in *otlpStatusPtr) ToOtlpStatusPtrOutputWithContext(ctx context.Context) OtlpStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(OtlpStatusPtrOutput)
+}
+
+type OtlpTemporality string
+
+const (
+	OtlpTemporalityCumulative = OtlpTemporality("cumulative")
+	OtlpTemporalityDelta      = OtlpTemporality("delta")
+)
+
+func (OtlpTemporality) ElementType() reflect.Type {
+	return reflect.TypeOf((*OtlpTemporality)(nil)).Elem()
+}
+
+func (e OtlpTemporality) ToOtlpTemporalityOutput() OtlpTemporalityOutput {
+	return pulumi.ToOutput(e).(OtlpTemporalityOutput)
+}
+
+func (e OtlpTemporality) ToOtlpTemporalityOutputWithContext(ctx context.Context) OtlpTemporalityOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(OtlpTemporalityOutput)
+}
+
+func (e OtlpTemporality) ToOtlpTemporalityPtrOutput() OtlpTemporalityPtrOutput {
+	return e.ToOtlpTemporalityPtrOutputWithContext(context.Background())
+}
+
+func (e OtlpTemporality) ToOtlpTemporalityPtrOutputWithContext(ctx context.Context) OtlpTemporalityPtrOutput {
+	return OtlpTemporality(e).ToOtlpTemporalityOutputWithContext(ctx).ToOtlpTemporalityPtrOutputWithContext(ctx)
+}
+
+func (e OtlpTemporality) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e OtlpTemporality) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e OtlpTemporality) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e OtlpTemporality) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type OtlpTemporalityOutput struct{ *pulumi.OutputState }
+
+func (OtlpTemporalityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OtlpTemporality)(nil)).Elem()
+}
+
+func (o OtlpTemporalityOutput) ToOtlpTemporalityOutput() OtlpTemporalityOutput {
+	return o
+}
+
+func (o OtlpTemporalityOutput) ToOtlpTemporalityOutputWithContext(ctx context.Context) OtlpTemporalityOutput {
+	return o
+}
+
+func (o OtlpTemporalityOutput) ToOtlpTemporalityPtrOutput() OtlpTemporalityPtrOutput {
+	return o.ToOtlpTemporalityPtrOutputWithContext(context.Background())
+}
+
+func (o OtlpTemporalityOutput) ToOtlpTemporalityPtrOutputWithContext(ctx context.Context) OtlpTemporalityPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OtlpTemporality) *OtlpTemporality {
+		return &v
+	}).(OtlpTemporalityPtrOutput)
+}
+
+func (o OtlpTemporalityOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o OtlpTemporalityOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e OtlpTemporality) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o OtlpTemporalityOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o OtlpTemporalityOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e OtlpTemporality) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type OtlpTemporalityPtrOutput struct{ *pulumi.OutputState }
+
+func (OtlpTemporalityPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OtlpTemporality)(nil)).Elem()
+}
+
+func (o OtlpTemporalityPtrOutput) ToOtlpTemporalityPtrOutput() OtlpTemporalityPtrOutput {
+	return o
+}
+
+func (o OtlpTemporalityPtrOutput) ToOtlpTemporalityPtrOutputWithContext(ctx context.Context) OtlpTemporalityPtrOutput {
+	return o
+}
+
+func (o OtlpTemporalityPtrOutput) Elem() OtlpTemporalityOutput {
+	return o.ApplyT(func(v *OtlpTemporality) OtlpTemporality {
+		if v != nil {
+			return *v
+		}
+		var ret OtlpTemporality
+		return ret
+	}).(OtlpTemporalityOutput)
+}
+
+func (o OtlpTemporalityPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o OtlpTemporalityPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *OtlpTemporality) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// OtlpTemporalityInput is an input type that accepts values of the OtlpTemporality enum
+// A concrete instance of `OtlpTemporalityInput` can be one of the following:
+//
+//	OtlpTemporalityCumulative
+//	OtlpTemporalityDelta
+type OtlpTemporalityInput interface {
+	pulumi.Input
+
+	ToOtlpTemporalityOutput() OtlpTemporalityOutput
+	ToOtlpTemporalityOutputWithContext(context.Context) OtlpTemporalityOutput
+}
+
+var otlpTemporalityPtrType = reflect.TypeOf((**OtlpTemporality)(nil)).Elem()
+
+type OtlpTemporalityPtrInput interface {
+	pulumi.Input
+
+	ToOtlpTemporalityPtrOutput() OtlpTemporalityPtrOutput
+	ToOtlpTemporalityPtrOutputWithContext(context.Context) OtlpTemporalityPtrOutput
+}
+
+type otlpTemporalityPtr string
+
+func OtlpTemporalityPtr(v string) OtlpTemporalityPtrInput {
+	return (*otlpTemporalityPtr)(&v)
+}
+
+func (*otlpTemporalityPtr) ElementType() reflect.Type {
+	return otlpTemporalityPtrType
+}
+
+func (in *otlpTemporalityPtr) ToOtlpTemporalityPtrOutput() OtlpTemporalityPtrOutput {
+	return pulumi.ToOutput(in).(OtlpTemporalityPtrOutput)
+}
+
+func (in *otlpTemporalityPtr) ToOtlpTemporalityPtrOutputWithContext(ctx context.Context) OtlpTemporalityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(OtlpTemporalityPtrOutput)
+}
+
+type PlacementGroupPlacementType string
+
+const (
+	PlacementGroupPlacementTypeSpread  = PlacementGroupPlacementType("spread")
+	PlacementGroupPlacementTypeCompact = PlacementGroupPlacementType("compact")
+)
+
+func (PlacementGroupPlacementType) ElementType() reflect.Type {
+	return reflect.TypeOf((*PlacementGroupPlacementType)(nil)).Elem()
+}
+
+func (e PlacementGroupPlacementType) ToPlacementGroupPlacementTypeOutput() PlacementGroupPlacementTypeOutput {
+	return pulumi.ToOutput(e).(PlacementGroupPlacementTypeOutput)
+}
+
+func (e PlacementGroupPlacementType) ToPlacementGroupPlacementTypeOutputWithContext(ctx context.Context) PlacementGroupPlacementTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(PlacementGroupPlacementTypeOutput)
+}
+
+func (e PlacementGroupPlacementType) ToPlacementGroupPlacementTypePtrOutput() PlacementGroupPlacementTypePtrOutput {
+	return e.ToPlacementGroupPlacementTypePtrOutputWithContext(context.Background())
+}
+
+func (e PlacementGroupPlacementType) ToPlacementGroupPlacementTypePtrOutputWithContext(ctx context.Context) PlacementGroupPlacementTypePtrOutput {
+	return PlacementGroupPlacementType(e).ToPlacementGroupPlacementTypeOutputWithContext(ctx).ToPlacementGroupPlacementTypePtrOutputWithContext(ctx)
+}
+
+func (e PlacementGroupPlacementType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e PlacementGroupPlacementType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e PlacementGroupPlacementType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e PlacementGroupPlacementType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type PlacementGroupPlacementTypeOutput struct{ *pulumi.OutputState }
+
+func (PlacementGroupPlacementTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PlacementGroupPlacementType)(nil)).Elem()
+}
+
+func (o PlacementGroupPlacementTypeOutput) ToPlacementGroupPlacementTypeOutput() PlacementGroupPlacementTypeOutput {
+	return o
+}
+
+func (o PlacementGroupPlacementTypeOutput) ToPlacementGroupPlacementTypeOutputWithContext(ctx context.Context) PlacementGroupPlacementTypeOutput {
+	return o
+}
+
+func (o PlacementGroupPlacementTypeOutput) ToPlacementGroupPlacementTypePtrOutput() PlacementGroupPlacementTypePtrOutput {
+	return o.ToPlacementGroupPlacementTypePtrOutputWithContext(context.Background())
+}
+
+func (o PlacementGroupPlacementTypeOutput) ToPlacementGroupPlacementTypePtrOutputWithContext(ctx context.Context) PlacementGroupPlacementTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PlacementGroupPlacementType) *PlacementGroupPlacementType {
+		return &v
+	}).(PlacementGroupPlacementTypePtrOutput)
+}
+
+func (o PlacementGroupPlacementTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o PlacementGroupPlacementTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PlacementGroupPlacementType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o PlacementGroupPlacementTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o PlacementGroupPlacementTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PlacementGroupPlacementType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type PlacementGroupPlacementTypePtrOutput struct{ *pulumi.OutputState }
+
+func (PlacementGroupPlacementTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PlacementGroupPlacementType)(nil)).Elem()
+}
+
+func (o PlacementGroupPlacementTypePtrOutput) ToPlacementGroupPlacementTypePtrOutput() PlacementGroupPlacementTypePtrOutput {
+	return o
+}
+
+func (o PlacementGroupPlacementTypePtrOutput) ToPlacementGroupPlacementTypePtrOutputWithContext(ctx context.Context) PlacementGroupPlacementTypePtrOutput {
+	return o
+}
+
+func (o PlacementGroupPlacementTypePtrOutput) Elem() PlacementGroupPlacementTypeOutput {
+	return o.ApplyT(func(v *PlacementGroupPlacementType) PlacementGroupPlacementType {
+		if v != nil {
+			return *v
+		}
+		var ret PlacementGroupPlacementType
+		return ret
+	}).(PlacementGroupPlacementTypeOutput)
+}
+
+func (o PlacementGroupPlacementTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o PlacementGroupPlacementTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PlacementGroupPlacementType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// PlacementGroupPlacementTypeInput is an input type that accepts values of the PlacementGroupPlacementType enum
+// A concrete instance of `PlacementGroupPlacementTypeInput` can be one of the following:
+//
+//	PlacementGroupPlacementTypeSpread
+//	PlacementGroupPlacementTypeCompact
+type PlacementGroupPlacementTypeInput interface {
+	pulumi.Input
+
+	ToPlacementGroupPlacementTypeOutput() PlacementGroupPlacementTypeOutput
+	ToPlacementGroupPlacementTypeOutputWithContext(context.Context) PlacementGroupPlacementTypeOutput
+}
+
+var placementGroupPlacementTypePtrType = reflect.TypeOf((**PlacementGroupPlacementType)(nil)).Elem()
+
+type PlacementGroupPlacementTypePtrInput interface {
+	pulumi.Input
+
+	ToPlacementGroupPlacementTypePtrOutput() PlacementGroupPlacementTypePtrOutput
+	ToPlacementGroupPlacementTypePtrOutputWithContext(context.Context) PlacementGroupPlacementTypePtrOutput
+}
+
+type placementGroupPlacementTypePtr string
+
+func PlacementGroupPlacementTypePtr(v string) PlacementGroupPlacementTypePtrInput {
+	return (*placementGroupPlacementTypePtr)(&v)
+}
+
+func (*placementGroupPlacementTypePtr) ElementType() reflect.Type {
+	return placementGroupPlacementTypePtrType
+}
+
+func (in *placementGroupPlacementTypePtr) ToPlacementGroupPlacementTypePtrOutput() PlacementGroupPlacementTypePtrOutput {
+	return pulumi.ToOutput(in).(PlacementGroupPlacementTypePtrOutput)
+}
+
+func (in *placementGroupPlacementTypePtr) ToPlacementGroupPlacementTypePtrOutputWithContext(ctx context.Context) PlacementGroupPlacementTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(PlacementGroupPlacementTypePtrOutput)
+}
+
+type PostgresScheduledSnapshotFrequency string
+
+const (
+	PostgresScheduledSnapshotFrequencyHourly  = PostgresScheduledSnapshotFrequency("hourly")
+	PostgresScheduledSnapshotFrequencyDaily   = PostgresScheduledSnapshotFrequency("daily")
+	PostgresScheduledSnapshotFrequencyWeekly  = PostgresScheduledSnapshotFrequency("weekly")
+	PostgresScheduledSnapshotFrequencyMonthly = PostgresScheduledSnapshotFrequency("monthly")
+)
+
+func (PostgresScheduledSnapshotFrequency) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresScheduledSnapshotFrequency)(nil)).Elem()
+}
+
+func (e PostgresScheduledSnapshotFrequency) ToPostgresScheduledSnapshotFrequencyOutput() PostgresScheduledSnapshotFrequencyOutput {
+	return pulumi.ToOutput(e).(PostgresScheduledSnapshotFrequencyOutput)
+}
+
+func (e PostgresScheduledSnapshotFrequency) ToPostgresScheduledSnapshotFrequencyOutputWithContext(ctx context.Context) PostgresScheduledSnapshotFrequencyOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(PostgresScheduledSnapshotFrequencyOutput)
+}
+
+func (e PostgresScheduledSnapshotFrequency) ToPostgresScheduledSnapshotFrequencyPtrOutput() PostgresScheduledSnapshotFrequencyPtrOutput {
+	return e.ToPostgresScheduledSnapshotFrequencyPtrOutputWithContext(context.Background())
+}
+
+func (e PostgresScheduledSnapshotFrequency) ToPostgresScheduledSnapshotFrequencyPtrOutputWithContext(ctx context.Context) PostgresScheduledSnapshotFrequencyPtrOutput {
+	return PostgresScheduledSnapshotFrequency(e).ToPostgresScheduledSnapshotFrequencyOutputWithContext(ctx).ToPostgresScheduledSnapshotFrequencyPtrOutputWithContext(ctx)
+}
+
+func (e PostgresScheduledSnapshotFrequency) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e PostgresScheduledSnapshotFrequency) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e PostgresScheduledSnapshotFrequency) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e PostgresScheduledSnapshotFrequency) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type PostgresScheduledSnapshotFrequencyOutput struct{ *pulumi.OutputState }
+
+func (PostgresScheduledSnapshotFrequencyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresScheduledSnapshotFrequency)(nil)).Elem()
+}
+
+func (o PostgresScheduledSnapshotFrequencyOutput) ToPostgresScheduledSnapshotFrequencyOutput() PostgresScheduledSnapshotFrequencyOutput {
+	return o
+}
+
+func (o PostgresScheduledSnapshotFrequencyOutput) ToPostgresScheduledSnapshotFrequencyOutputWithContext(ctx context.Context) PostgresScheduledSnapshotFrequencyOutput {
+	return o
+}
+
+func (o PostgresScheduledSnapshotFrequencyOutput) ToPostgresScheduledSnapshotFrequencyPtrOutput() PostgresScheduledSnapshotFrequencyPtrOutput {
+	return o.ToPostgresScheduledSnapshotFrequencyPtrOutputWithContext(context.Background())
+}
+
+func (o PostgresScheduledSnapshotFrequencyOutput) ToPostgresScheduledSnapshotFrequencyPtrOutputWithContext(ctx context.Context) PostgresScheduledSnapshotFrequencyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresScheduledSnapshotFrequency) *PostgresScheduledSnapshotFrequency {
+		return &v
+	}).(PostgresScheduledSnapshotFrequencyPtrOutput)
+}
+
+func (o PostgresScheduledSnapshotFrequencyOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o PostgresScheduledSnapshotFrequencyOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresScheduledSnapshotFrequency) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o PostgresScheduledSnapshotFrequencyOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o PostgresScheduledSnapshotFrequencyOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresScheduledSnapshotFrequency) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type PostgresScheduledSnapshotFrequencyPtrOutput struct{ *pulumi.OutputState }
+
+func (PostgresScheduledSnapshotFrequencyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PostgresScheduledSnapshotFrequency)(nil)).Elem()
+}
+
+func (o PostgresScheduledSnapshotFrequencyPtrOutput) ToPostgresScheduledSnapshotFrequencyPtrOutput() PostgresScheduledSnapshotFrequencyPtrOutput {
+	return o
+}
+
+func (o PostgresScheduledSnapshotFrequencyPtrOutput) ToPostgresScheduledSnapshotFrequencyPtrOutputWithContext(ctx context.Context) PostgresScheduledSnapshotFrequencyPtrOutput {
+	return o
+}
+
+func (o PostgresScheduledSnapshotFrequencyPtrOutput) Elem() PostgresScheduledSnapshotFrequencyOutput {
+	return o.ApplyT(func(v *PostgresScheduledSnapshotFrequency) PostgresScheduledSnapshotFrequency {
+		if v != nil {
+			return *v
+		}
+		var ret PostgresScheduledSnapshotFrequency
+		return ret
+	}).(PostgresScheduledSnapshotFrequencyOutput)
+}
+
+func (o PostgresScheduledSnapshotFrequencyPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o PostgresScheduledSnapshotFrequencyPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PostgresScheduledSnapshotFrequency) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// PostgresScheduledSnapshotFrequencyInput is an input type that accepts values of the PostgresScheduledSnapshotFrequency enum
+// A concrete instance of `PostgresScheduledSnapshotFrequencyInput` can be one of the following:
+//
+//	PostgresScheduledSnapshotFrequencyHourly
+//	PostgresScheduledSnapshotFrequencyDaily
+//	PostgresScheduledSnapshotFrequencyWeekly
+//	PostgresScheduledSnapshotFrequencyMonthly
+type PostgresScheduledSnapshotFrequencyInput interface {
+	pulumi.Input
+
+	ToPostgresScheduledSnapshotFrequencyOutput() PostgresScheduledSnapshotFrequencyOutput
+	ToPostgresScheduledSnapshotFrequencyOutputWithContext(context.Context) PostgresScheduledSnapshotFrequencyOutput
+}
+
+var postgresScheduledSnapshotFrequencyPtrType = reflect.TypeOf((**PostgresScheduledSnapshotFrequency)(nil)).Elem()
+
+type PostgresScheduledSnapshotFrequencyPtrInput interface {
+	pulumi.Input
+
+	ToPostgresScheduledSnapshotFrequencyPtrOutput() PostgresScheduledSnapshotFrequencyPtrOutput
+	ToPostgresScheduledSnapshotFrequencyPtrOutputWithContext(context.Context) PostgresScheduledSnapshotFrequencyPtrOutput
+}
+
+type postgresScheduledSnapshotFrequencyPtr string
+
+func PostgresScheduledSnapshotFrequencyPtr(v string) PostgresScheduledSnapshotFrequencyPtrInput {
+	return (*postgresScheduledSnapshotFrequencyPtr)(&v)
+}
+
+func (*postgresScheduledSnapshotFrequencyPtr) ElementType() reflect.Type {
+	return postgresScheduledSnapshotFrequencyPtrType
+}
+
+func (in *postgresScheduledSnapshotFrequencyPtr) ToPostgresScheduledSnapshotFrequencyPtrOutput() PostgresScheduledSnapshotFrequencyPtrOutput {
+	return pulumi.ToOutput(in).(PostgresScheduledSnapshotFrequencyPtrOutput)
+}
+
+func (in *postgresScheduledSnapshotFrequencyPtr) ToPostgresScheduledSnapshotFrequencyPtrOutputWithContext(ctx context.Context) PostgresScheduledSnapshotFrequencyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(PostgresScheduledSnapshotFrequencyPtrOutput)
+}
+
+type PostgresTerm string
+
+const (
+	PostgresTermMonthly = PostgresTerm("monthly")
+	PostgresTermAnnual  = PostgresTerm("annual")
+)
+
+func (PostgresTerm) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresTerm)(nil)).Elem()
+}
+
+func (e PostgresTerm) ToPostgresTermOutput() PostgresTermOutput {
+	return pulumi.ToOutput(e).(PostgresTermOutput)
+}
+
+func (e PostgresTerm) ToPostgresTermOutputWithContext(ctx context.Context) PostgresTermOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(PostgresTermOutput)
+}
+
+func (e PostgresTerm) ToPostgresTermPtrOutput() PostgresTermPtrOutput {
+	return e.ToPostgresTermPtrOutputWithContext(context.Background())
+}
+
+func (e PostgresTerm) ToPostgresTermPtrOutputWithContext(ctx context.Context) PostgresTermPtrOutput {
+	return PostgresTerm(e).ToPostgresTermOutputWithContext(ctx).ToPostgresTermPtrOutputWithContext(ctx)
+}
+
+func (e PostgresTerm) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e PostgresTerm) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e PostgresTerm) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e PostgresTerm) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type PostgresTermOutput struct{ *pulumi.OutputState }
+
+func (PostgresTermOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresTerm)(nil)).Elem()
+}
+
+func (o PostgresTermOutput) ToPostgresTermOutput() PostgresTermOutput {
+	return o
+}
+
+func (o PostgresTermOutput) ToPostgresTermOutputWithContext(ctx context.Context) PostgresTermOutput {
+	return o
+}
+
+func (o PostgresTermOutput) ToPostgresTermPtrOutput() PostgresTermPtrOutput {
+	return o.ToPostgresTermPtrOutputWithContext(context.Background())
+}
+
+func (o PostgresTermOutput) ToPostgresTermPtrOutputWithContext(ctx context.Context) PostgresTermPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresTerm) *PostgresTerm {
+		return &v
+	}).(PostgresTermPtrOutput)
+}
+
+func (o PostgresTermOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o PostgresTermOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresTerm) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o PostgresTermOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o PostgresTermOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresTerm) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type PostgresTermPtrOutput struct{ *pulumi.OutputState }
+
+func (PostgresTermPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PostgresTerm)(nil)).Elem()
+}
+
+func (o PostgresTermPtrOutput) ToPostgresTermPtrOutput() PostgresTermPtrOutput {
+	return o
+}
+
+func (o PostgresTermPtrOutput) ToPostgresTermPtrOutputWithContext(ctx context.Context) PostgresTermPtrOutput {
+	return o
+}
+
+func (o PostgresTermPtrOutput) Elem() PostgresTermOutput {
+	return o.ApplyT(func(v *PostgresTerm) PostgresTerm {
+		if v != nil {
+			return *v
+		}
+		var ret PostgresTerm
+		return ret
+	}).(PostgresTermOutput)
+}
+
+func (o PostgresTermPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o PostgresTermPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PostgresTerm) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// PostgresTermInput is an input type that accepts values of the PostgresTerm enum
+// A concrete instance of `PostgresTermInput` can be one of the following:
+//
+//	PostgresTermMonthly
+//	PostgresTermAnnual
+type PostgresTermInput interface {
+	pulumi.Input
+
+	ToPostgresTermOutput() PostgresTermOutput
+	ToPostgresTermOutputWithContext(context.Context) PostgresTermOutput
+}
+
+var postgresTermPtrType = reflect.TypeOf((**PostgresTerm)(nil)).Elem()
+
+type PostgresTermPtrInput interface {
+	pulumi.Input
+
+	ToPostgresTermPtrOutput() PostgresTermPtrOutput
+	ToPostgresTermPtrOutputWithContext(context.Context) PostgresTermPtrOutput
+}
+
+type postgresTermPtr string
+
+func PostgresTermPtr(v string) PostgresTermPtrInput {
+	return (*postgresTermPtr)(&v)
+}
+
+func (*postgresTermPtr) ElementType() reflect.Type {
+	return postgresTermPtrType
+}
+
+func (in *postgresTermPtr) ToPostgresTermPtrOutput() PostgresTermPtrOutput {
+	return pulumi.ToOutput(in).(PostgresTermPtrOutput)
+}
+
+func (in *postgresTermPtr) ToPostgresTermPtrOutputWithContext(ctx context.Context) PostgresTermPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(PostgresTermPtrOutput)
+}
+
+type ReservedIpTerm string
+
+const (
+	ReservedIpTermMonthly = ReservedIpTerm("monthly")
+	ReservedIpTermAnnual  = ReservedIpTerm("annual")
+)
+
+func (ReservedIpTerm) ElementType() reflect.Type {
+	return reflect.TypeOf((*ReservedIpTerm)(nil)).Elem()
+}
+
+func (e ReservedIpTerm) ToReservedIpTermOutput() ReservedIpTermOutput {
+	return pulumi.ToOutput(e).(ReservedIpTermOutput)
+}
+
+func (e ReservedIpTerm) ToReservedIpTermOutputWithContext(ctx context.Context) ReservedIpTermOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ReservedIpTermOutput)
+}
+
+func (e ReservedIpTerm) ToReservedIpTermPtrOutput() ReservedIpTermPtrOutput {
+	return e.ToReservedIpTermPtrOutputWithContext(context.Background())
+}
+
+func (e ReservedIpTerm) ToReservedIpTermPtrOutputWithContext(ctx context.Context) ReservedIpTermPtrOutput {
+	return ReservedIpTerm(e).ToReservedIpTermOutputWithContext(ctx).ToReservedIpTermPtrOutputWithContext(ctx)
+}
+
+func (e ReservedIpTerm) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ReservedIpTerm) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ReservedIpTerm) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ReservedIpTerm) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ReservedIpTermOutput struct{ *pulumi.OutputState }
+
+func (ReservedIpTermOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ReservedIpTerm)(nil)).Elem()
+}
+
+func (o ReservedIpTermOutput) ToReservedIpTermOutput() ReservedIpTermOutput {
+	return o
+}
+
+func (o ReservedIpTermOutput) ToReservedIpTermOutputWithContext(ctx context.Context) ReservedIpTermOutput {
+	return o
+}
+
+func (o ReservedIpTermOutput) ToReservedIpTermPtrOutput() ReservedIpTermPtrOutput {
+	return o.ToReservedIpTermPtrOutputWithContext(context.Background())
+}
+
+func (o ReservedIpTermOutput) ToReservedIpTermPtrOutputWithContext(ctx context.Context) ReservedIpTermPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ReservedIpTerm) *ReservedIpTerm {
+		return &v
+	}).(ReservedIpTermPtrOutput)
+}
+
+func (o ReservedIpTermOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ReservedIpTermOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ReservedIpTerm) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ReservedIpTermOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ReservedIpTermOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ReservedIpTerm) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ReservedIpTermPtrOutput struct{ *pulumi.OutputState }
+
+func (ReservedIpTermPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ReservedIpTerm)(nil)).Elem()
+}
+
+func (o ReservedIpTermPtrOutput) ToReservedIpTermPtrOutput() ReservedIpTermPtrOutput {
+	return o
+}
+
+func (o ReservedIpTermPtrOutput) ToReservedIpTermPtrOutputWithContext(ctx context.Context) ReservedIpTermPtrOutput {
+	return o
+}
+
+func (o ReservedIpTermPtrOutput) Elem() ReservedIpTermOutput {
+	return o.ApplyT(func(v *ReservedIpTerm) ReservedIpTerm {
+		if v != nil {
+			return *v
+		}
+		var ret ReservedIpTerm
+		return ret
+	}).(ReservedIpTermOutput)
+}
+
+func (o ReservedIpTermPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ReservedIpTermPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ReservedIpTerm) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ReservedIpTermInput is an input type that accepts values of the ReservedIpTerm enum
+// A concrete instance of `ReservedIpTermInput` can be one of the following:
+//
+//	ReservedIpTermMonthly
+//	ReservedIpTermAnnual
+type ReservedIpTermInput interface {
+	pulumi.Input
+
+	ToReservedIpTermOutput() ReservedIpTermOutput
+	ToReservedIpTermOutputWithContext(context.Context) ReservedIpTermOutput
+}
+
+var reservedIpTermPtrType = reflect.TypeOf((**ReservedIpTerm)(nil)).Elem()
+
+type ReservedIpTermPtrInput interface {
+	pulumi.Input
+
+	ToReservedIpTermPtrOutput() ReservedIpTermPtrOutput
+	ToReservedIpTermPtrOutputWithContext(context.Context) ReservedIpTermPtrOutput
+}
+
+type reservedIpTermPtr string
+
+func ReservedIpTermPtr(v string) ReservedIpTermPtrInput {
+	return (*reservedIpTermPtr)(&v)
+}
+
+func (*reservedIpTermPtr) ElementType() reflect.Type {
+	return reservedIpTermPtrType
+}
+
+func (in *reservedIpTermPtr) ToReservedIpTermPtrOutput() ReservedIpTermPtrOutput {
+	return pulumi.ToOutput(in).(ReservedIpTermPtrOutput)
+}
+
+func (in *reservedIpTermPtr) ToReservedIpTermPtrOutputWithContext(ctx context.Context) ReservedIpTermPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ReservedIpTermPtrOutput)
+}
+
+type ReservedIpType string
+
+const (
+	ReservedIpTypeIpv4 = ReservedIpType("ipv4")
+	ReservedIpTypeIpv6 = ReservedIpType("ipv6")
+)
+
+func (ReservedIpType) ElementType() reflect.Type {
+	return reflect.TypeOf((*ReservedIpType)(nil)).Elem()
+}
+
+func (e ReservedIpType) ToReservedIpTypeOutput() ReservedIpTypeOutput {
+	return pulumi.ToOutput(e).(ReservedIpTypeOutput)
+}
+
+func (e ReservedIpType) ToReservedIpTypeOutputWithContext(ctx context.Context) ReservedIpTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ReservedIpTypeOutput)
+}
+
+func (e ReservedIpType) ToReservedIpTypePtrOutput() ReservedIpTypePtrOutput {
+	return e.ToReservedIpTypePtrOutputWithContext(context.Background())
+}
+
+func (e ReservedIpType) ToReservedIpTypePtrOutputWithContext(ctx context.Context) ReservedIpTypePtrOutput {
+	return ReservedIpType(e).ToReservedIpTypeOutputWithContext(ctx).ToReservedIpTypePtrOutputWithContext(ctx)
+}
+
+func (e ReservedIpType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ReservedIpType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ReservedIpType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ReservedIpType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ReservedIpTypeOutput struct{ *pulumi.OutputState }
+
+func (ReservedIpTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ReservedIpType)(nil)).Elem()
+}
+
+func (o ReservedIpTypeOutput) ToReservedIpTypeOutput() ReservedIpTypeOutput {
+	return o
+}
+
+func (o ReservedIpTypeOutput) ToReservedIpTypeOutputWithContext(ctx context.Context) ReservedIpTypeOutput {
+	return o
+}
+
+func (o ReservedIpTypeOutput) ToReservedIpTypePtrOutput() ReservedIpTypePtrOutput {
+	return o.ToReservedIpTypePtrOutputWithContext(context.Background())
+}
+
+func (o ReservedIpTypeOutput) ToReservedIpTypePtrOutputWithContext(ctx context.Context) ReservedIpTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ReservedIpType) *ReservedIpType {
+		return &v
+	}).(ReservedIpTypePtrOutput)
+}
+
+func (o ReservedIpTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ReservedIpTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ReservedIpType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ReservedIpTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ReservedIpTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ReservedIpType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ReservedIpTypePtrOutput struct{ *pulumi.OutputState }
+
+func (ReservedIpTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ReservedIpType)(nil)).Elem()
+}
+
+func (o ReservedIpTypePtrOutput) ToReservedIpTypePtrOutput() ReservedIpTypePtrOutput {
+	return o
+}
+
+func (o ReservedIpTypePtrOutput) ToReservedIpTypePtrOutputWithContext(ctx context.Context) ReservedIpTypePtrOutput {
+	return o
+}
+
+func (o ReservedIpTypePtrOutput) Elem() ReservedIpTypeOutput {
+	return o.ApplyT(func(v *ReservedIpType) ReservedIpType {
+		if v != nil {
+			return *v
+		}
+		var ret ReservedIpType
+		return ret
+	}).(ReservedIpTypeOutput)
+}
+
+func (o ReservedIpTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ReservedIpTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ReservedIpType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ReservedIpTypeInput is an input type that accepts values of the ReservedIpType enum
+// A concrete instance of `ReservedIpTypeInput` can be one of the following:
+//
+//	ReservedIpTypeIpv4
+//	ReservedIpTypeIpv6
+type ReservedIpTypeInput interface {
+	pulumi.Input
+
+	ToReservedIpTypeOutput() ReservedIpTypeOutput
+	ToReservedIpTypeOutputWithContext(context.Context) ReservedIpTypeOutput
+}
+
+var reservedIpTypePtrType = reflect.TypeOf((**ReservedIpType)(nil)).Elem()
+
+type ReservedIpTypePtrInput interface {
+	pulumi.Input
+
+	ToReservedIpTypePtrOutput() ReservedIpTypePtrOutput
+	ToReservedIpTypePtrOutputWithContext(context.Context) ReservedIpTypePtrOutput
+}
+
+type reservedIpTypePtr string
+
+func ReservedIpTypePtr(v string) ReservedIpTypePtrInput {
+	return (*reservedIpTypePtr)(&v)
+}
+
+func (*reservedIpTypePtr) ElementType() reflect.Type {
+	return reservedIpTypePtrType
+}
+
+func (in *reservedIpTypePtr) ToReservedIpTypePtrOutput() ReservedIpTypePtrOutput {
+	return pulumi.ToOutput(in).(ReservedIpTypePtrOutput)
+}
+
+func (in *reservedIpTypePtr) ToReservedIpTypePtrOutputWithContext(ctx context.Context) ReservedIpTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ReservedIpTypePtrOutput)
+}
+
+type ScheduledSnapshotFrequency string
+
+const (
+	ScheduledSnapshotFrequencyHourly  = ScheduledSnapshotFrequency("hourly")
+	ScheduledSnapshotFrequencyDaily   = ScheduledSnapshotFrequency("daily")
+	ScheduledSnapshotFrequencyWeekly  = ScheduledSnapshotFrequency("weekly")
+	ScheduledSnapshotFrequencyMonthly = ScheduledSnapshotFrequency("monthly")
+)
+
+func (ScheduledSnapshotFrequency) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScheduledSnapshotFrequency)(nil)).Elem()
+}
+
+func (e ScheduledSnapshotFrequency) ToScheduledSnapshotFrequencyOutput() ScheduledSnapshotFrequencyOutput {
+	return pulumi.ToOutput(e).(ScheduledSnapshotFrequencyOutput)
+}
+
+func (e ScheduledSnapshotFrequency) ToScheduledSnapshotFrequencyOutputWithContext(ctx context.Context) ScheduledSnapshotFrequencyOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ScheduledSnapshotFrequencyOutput)
+}
+
+func (e ScheduledSnapshotFrequency) ToScheduledSnapshotFrequencyPtrOutput() ScheduledSnapshotFrequencyPtrOutput {
+	return e.ToScheduledSnapshotFrequencyPtrOutputWithContext(context.Background())
+}
+
+func (e ScheduledSnapshotFrequency) ToScheduledSnapshotFrequencyPtrOutputWithContext(ctx context.Context) ScheduledSnapshotFrequencyPtrOutput {
+	return ScheduledSnapshotFrequency(e).ToScheduledSnapshotFrequencyOutputWithContext(ctx).ToScheduledSnapshotFrequencyPtrOutputWithContext(ctx)
+}
+
+func (e ScheduledSnapshotFrequency) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ScheduledSnapshotFrequency) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ScheduledSnapshotFrequency) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ScheduledSnapshotFrequency) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ScheduledSnapshotFrequencyOutput struct{ *pulumi.OutputState }
+
+func (ScheduledSnapshotFrequencyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScheduledSnapshotFrequency)(nil)).Elem()
+}
+
+func (o ScheduledSnapshotFrequencyOutput) ToScheduledSnapshotFrequencyOutput() ScheduledSnapshotFrequencyOutput {
+	return o
+}
+
+func (o ScheduledSnapshotFrequencyOutput) ToScheduledSnapshotFrequencyOutputWithContext(ctx context.Context) ScheduledSnapshotFrequencyOutput {
+	return o
+}
+
+func (o ScheduledSnapshotFrequencyOutput) ToScheduledSnapshotFrequencyPtrOutput() ScheduledSnapshotFrequencyPtrOutput {
+	return o.ToScheduledSnapshotFrequencyPtrOutputWithContext(context.Background())
+}
+
+func (o ScheduledSnapshotFrequencyOutput) ToScheduledSnapshotFrequencyPtrOutputWithContext(ctx context.Context) ScheduledSnapshotFrequencyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ScheduledSnapshotFrequency) *ScheduledSnapshotFrequency {
+		return &v
+	}).(ScheduledSnapshotFrequencyPtrOutput)
+}
+
+func (o ScheduledSnapshotFrequencyOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ScheduledSnapshotFrequencyOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ScheduledSnapshotFrequency) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ScheduledSnapshotFrequencyOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ScheduledSnapshotFrequencyOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ScheduledSnapshotFrequency) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ScheduledSnapshotFrequencyPtrOutput struct{ *pulumi.OutputState }
+
+func (ScheduledSnapshotFrequencyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScheduledSnapshotFrequency)(nil)).Elem()
+}
+
+func (o ScheduledSnapshotFrequencyPtrOutput) ToScheduledSnapshotFrequencyPtrOutput() ScheduledSnapshotFrequencyPtrOutput {
+	return o
+}
+
+func (o ScheduledSnapshotFrequencyPtrOutput) ToScheduledSnapshotFrequencyPtrOutputWithContext(ctx context.Context) ScheduledSnapshotFrequencyPtrOutput {
+	return o
+}
+
+func (o ScheduledSnapshotFrequencyPtrOutput) Elem() ScheduledSnapshotFrequencyOutput {
+	return o.ApplyT(func(v *ScheduledSnapshotFrequency) ScheduledSnapshotFrequency {
+		if v != nil {
+			return *v
+		}
+		var ret ScheduledSnapshotFrequency
+		return ret
+	}).(ScheduledSnapshotFrequencyOutput)
+}
+
+func (o ScheduledSnapshotFrequencyPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ScheduledSnapshotFrequencyPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ScheduledSnapshotFrequency) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ScheduledSnapshotFrequencyInput is an input type that accepts values of the ScheduledSnapshotFrequency enum
+// A concrete instance of `ScheduledSnapshotFrequencyInput` can be one of the following:
+//
+//	ScheduledSnapshotFrequencyHourly
+//	ScheduledSnapshotFrequencyDaily
+//	ScheduledSnapshotFrequencyWeekly
+//	ScheduledSnapshotFrequencyMonthly
+type ScheduledSnapshotFrequencyInput interface {
+	pulumi.Input
+
+	ToScheduledSnapshotFrequencyOutput() ScheduledSnapshotFrequencyOutput
+	ToScheduledSnapshotFrequencyOutputWithContext(context.Context) ScheduledSnapshotFrequencyOutput
+}
+
+var scheduledSnapshotFrequencyPtrType = reflect.TypeOf((**ScheduledSnapshotFrequency)(nil)).Elem()
+
+type ScheduledSnapshotFrequencyPtrInput interface {
+	pulumi.Input
+
+	ToScheduledSnapshotFrequencyPtrOutput() ScheduledSnapshotFrequencyPtrOutput
+	ToScheduledSnapshotFrequencyPtrOutputWithContext(context.Context) ScheduledSnapshotFrequencyPtrOutput
+}
+
+type scheduledSnapshotFrequencyPtr string
+
+func ScheduledSnapshotFrequencyPtr(v string) ScheduledSnapshotFrequencyPtrInput {
+	return (*scheduledSnapshotFrequencyPtr)(&v)
+}
+
+func (*scheduledSnapshotFrequencyPtr) ElementType() reflect.Type {
+	return scheduledSnapshotFrequencyPtrType
+}
+
+func (in *scheduledSnapshotFrequencyPtr) ToScheduledSnapshotFrequencyPtrOutput() ScheduledSnapshotFrequencyPtrOutput {
+	return pulumi.ToOutput(in).(ScheduledSnapshotFrequencyPtrOutput)
+}
+
+func (in *scheduledSnapshotFrequencyPtr) ToScheduledSnapshotFrequencyPtrOutputWithContext(ctx context.Context) ScheduledSnapshotFrequencyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ScheduledSnapshotFrequencyPtrOutput)
+}
+
+type ScheduledVolumeSnapshotFrequency string
+
+const (
+	ScheduledVolumeSnapshotFrequencyHourly  = ScheduledVolumeSnapshotFrequency("hourly")
+	ScheduledVolumeSnapshotFrequencyDaily   = ScheduledVolumeSnapshotFrequency("daily")
+	ScheduledVolumeSnapshotFrequencyWeekly  = ScheduledVolumeSnapshotFrequency("weekly")
+	ScheduledVolumeSnapshotFrequencyMonthly = ScheduledVolumeSnapshotFrequency("monthly")
+)
+
+func (ScheduledVolumeSnapshotFrequency) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScheduledVolumeSnapshotFrequency)(nil)).Elem()
+}
+
+func (e ScheduledVolumeSnapshotFrequency) ToScheduledVolumeSnapshotFrequencyOutput() ScheduledVolumeSnapshotFrequencyOutput {
+	return pulumi.ToOutput(e).(ScheduledVolumeSnapshotFrequencyOutput)
+}
+
+func (e ScheduledVolumeSnapshotFrequency) ToScheduledVolumeSnapshotFrequencyOutputWithContext(ctx context.Context) ScheduledVolumeSnapshotFrequencyOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ScheduledVolumeSnapshotFrequencyOutput)
+}
+
+func (e ScheduledVolumeSnapshotFrequency) ToScheduledVolumeSnapshotFrequencyPtrOutput() ScheduledVolumeSnapshotFrequencyPtrOutput {
+	return e.ToScheduledVolumeSnapshotFrequencyPtrOutputWithContext(context.Background())
+}
+
+func (e ScheduledVolumeSnapshotFrequency) ToScheduledVolumeSnapshotFrequencyPtrOutputWithContext(ctx context.Context) ScheduledVolumeSnapshotFrequencyPtrOutput {
+	return ScheduledVolumeSnapshotFrequency(e).ToScheduledVolumeSnapshotFrequencyOutputWithContext(ctx).ToScheduledVolumeSnapshotFrequencyPtrOutputWithContext(ctx)
+}
+
+func (e ScheduledVolumeSnapshotFrequency) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ScheduledVolumeSnapshotFrequency) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ScheduledVolumeSnapshotFrequency) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ScheduledVolumeSnapshotFrequency) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ScheduledVolumeSnapshotFrequencyOutput struct{ *pulumi.OutputState }
+
+func (ScheduledVolumeSnapshotFrequencyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScheduledVolumeSnapshotFrequency)(nil)).Elem()
+}
+
+func (o ScheduledVolumeSnapshotFrequencyOutput) ToScheduledVolumeSnapshotFrequencyOutput() ScheduledVolumeSnapshotFrequencyOutput {
+	return o
+}
+
+func (o ScheduledVolumeSnapshotFrequencyOutput) ToScheduledVolumeSnapshotFrequencyOutputWithContext(ctx context.Context) ScheduledVolumeSnapshotFrequencyOutput {
+	return o
+}
+
+func (o ScheduledVolumeSnapshotFrequencyOutput) ToScheduledVolumeSnapshotFrequencyPtrOutput() ScheduledVolumeSnapshotFrequencyPtrOutput {
+	return o.ToScheduledVolumeSnapshotFrequencyPtrOutputWithContext(context.Background())
+}
+
+func (o ScheduledVolumeSnapshotFrequencyOutput) ToScheduledVolumeSnapshotFrequencyPtrOutputWithContext(ctx context.Context) ScheduledVolumeSnapshotFrequencyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ScheduledVolumeSnapshotFrequency) *ScheduledVolumeSnapshotFrequency {
+		return &v
+	}).(ScheduledVolumeSnapshotFrequencyPtrOutput)
+}
+
+func (o ScheduledVolumeSnapshotFrequencyOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ScheduledVolumeSnapshotFrequencyOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ScheduledVolumeSnapshotFrequency) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ScheduledVolumeSnapshotFrequencyOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ScheduledVolumeSnapshotFrequencyOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ScheduledVolumeSnapshotFrequency) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ScheduledVolumeSnapshotFrequencyPtrOutput struct{ *pulumi.OutputState }
+
+func (ScheduledVolumeSnapshotFrequencyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScheduledVolumeSnapshotFrequency)(nil)).Elem()
+}
+
+func (o ScheduledVolumeSnapshotFrequencyPtrOutput) ToScheduledVolumeSnapshotFrequencyPtrOutput() ScheduledVolumeSnapshotFrequencyPtrOutput {
+	return o
+}
+
+func (o ScheduledVolumeSnapshotFrequencyPtrOutput) ToScheduledVolumeSnapshotFrequencyPtrOutputWithContext(ctx context.Context) ScheduledVolumeSnapshotFrequencyPtrOutput {
+	return o
+}
+
+func (o ScheduledVolumeSnapshotFrequencyPtrOutput) Elem() ScheduledVolumeSnapshotFrequencyOutput {
+	return o.ApplyT(func(v *ScheduledVolumeSnapshotFrequency) ScheduledVolumeSnapshotFrequency {
+		if v != nil {
+			return *v
+		}
+		var ret ScheduledVolumeSnapshotFrequency
+		return ret
+	}).(ScheduledVolumeSnapshotFrequencyOutput)
+}
+
+func (o ScheduledVolumeSnapshotFrequencyPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ScheduledVolumeSnapshotFrequencyPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ScheduledVolumeSnapshotFrequency) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ScheduledVolumeSnapshotFrequencyInput is an input type that accepts values of the ScheduledVolumeSnapshotFrequency enum
+// A concrete instance of `ScheduledVolumeSnapshotFrequencyInput` can be one of the following:
+//
+//	ScheduledVolumeSnapshotFrequencyHourly
+//	ScheduledVolumeSnapshotFrequencyDaily
+//	ScheduledVolumeSnapshotFrequencyWeekly
+//	ScheduledVolumeSnapshotFrequencyMonthly
+type ScheduledVolumeSnapshotFrequencyInput interface {
+	pulumi.Input
+
+	ToScheduledVolumeSnapshotFrequencyOutput() ScheduledVolumeSnapshotFrequencyOutput
+	ToScheduledVolumeSnapshotFrequencyOutputWithContext(context.Context) ScheduledVolumeSnapshotFrequencyOutput
+}
+
+var scheduledVolumeSnapshotFrequencyPtrType = reflect.TypeOf((**ScheduledVolumeSnapshotFrequency)(nil)).Elem()
+
+type ScheduledVolumeSnapshotFrequencyPtrInput interface {
+	pulumi.Input
+
+	ToScheduledVolumeSnapshotFrequencyPtrOutput() ScheduledVolumeSnapshotFrequencyPtrOutput
+	ToScheduledVolumeSnapshotFrequencyPtrOutputWithContext(context.Context) ScheduledVolumeSnapshotFrequencyPtrOutput
+}
+
+type scheduledVolumeSnapshotFrequencyPtr string
+
+func ScheduledVolumeSnapshotFrequencyPtr(v string) ScheduledVolumeSnapshotFrequencyPtrInput {
+	return (*scheduledVolumeSnapshotFrequencyPtr)(&v)
+}
+
+func (*scheduledVolumeSnapshotFrequencyPtr) ElementType() reflect.Type {
+	return scheduledVolumeSnapshotFrequencyPtrType
+}
+
+func (in *scheduledVolumeSnapshotFrequencyPtr) ToScheduledVolumeSnapshotFrequencyPtrOutput() ScheduledVolumeSnapshotFrequencyPtrOutput {
+	return pulumi.ToOutput(in).(ScheduledVolumeSnapshotFrequencyPtrOutput)
+}
+
+func (in *scheduledVolumeSnapshotFrequencyPtr) ToScheduledVolumeSnapshotFrequencyPtrOutputWithContext(ctx context.Context) ScheduledVolumeSnapshotFrequencyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ScheduledVolumeSnapshotFrequencyPtrOutput)
+}
+
+type ServerTerm string
+
+const (
+	ServerTermMonthly = ServerTerm("monthly")
+	ServerTermAnnual  = ServerTerm("annual")
+)
+
+func (ServerTerm) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServerTerm)(nil)).Elem()
+}
+
+func (e ServerTerm) ToServerTermOutput() ServerTermOutput {
+	return pulumi.ToOutput(e).(ServerTermOutput)
+}
+
+func (e ServerTerm) ToServerTermOutputWithContext(ctx context.Context) ServerTermOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ServerTermOutput)
+}
+
+func (e ServerTerm) ToServerTermPtrOutput() ServerTermPtrOutput {
+	return e.ToServerTermPtrOutputWithContext(context.Background())
+}
+
+func (e ServerTerm) ToServerTermPtrOutputWithContext(ctx context.Context) ServerTermPtrOutput {
+	return ServerTerm(e).ToServerTermOutputWithContext(ctx).ToServerTermPtrOutputWithContext(ctx)
+}
+
+func (e ServerTerm) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ServerTerm) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ServerTerm) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ServerTerm) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ServerTermOutput struct{ *pulumi.OutputState }
+
+func (ServerTermOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServerTerm)(nil)).Elem()
+}
+
+func (o ServerTermOutput) ToServerTermOutput() ServerTermOutput {
+	return o
+}
+
+func (o ServerTermOutput) ToServerTermOutputWithContext(ctx context.Context) ServerTermOutput {
+	return o
+}
+
+func (o ServerTermOutput) ToServerTermPtrOutput() ServerTermPtrOutput {
+	return o.ToServerTermPtrOutputWithContext(context.Background())
+}
+
+func (o ServerTermOutput) ToServerTermPtrOutputWithContext(ctx context.Context) ServerTermPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ServerTerm) *ServerTerm {
+		return &v
+	}).(ServerTermPtrOutput)
+}
+
+func (o ServerTermOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ServerTermOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ServerTerm) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ServerTermOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ServerTermOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ServerTerm) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ServerTermPtrOutput struct{ *pulumi.OutputState }
+
+func (ServerTermPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ServerTerm)(nil)).Elem()
+}
+
+func (o ServerTermPtrOutput) ToServerTermPtrOutput() ServerTermPtrOutput {
+	return o
+}
+
+func (o ServerTermPtrOutput) ToServerTermPtrOutputWithContext(ctx context.Context) ServerTermPtrOutput {
+	return o
+}
+
+func (o ServerTermPtrOutput) Elem() ServerTermOutput {
+	return o.ApplyT(func(v *ServerTerm) ServerTerm {
+		if v != nil {
+			return *v
+		}
+		var ret ServerTerm
+		return ret
+	}).(ServerTermOutput)
+}
+
+func (o ServerTermPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ServerTermPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ServerTerm) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ServerTermInput is an input type that accepts values of the ServerTerm enum
+// A concrete instance of `ServerTermInput` can be one of the following:
+//
+//	ServerTermMonthly
+//	ServerTermAnnual
+type ServerTermInput interface {
+	pulumi.Input
+
+	ToServerTermOutput() ServerTermOutput
+	ToServerTermOutputWithContext(context.Context) ServerTermOutput
+}
+
+var serverTermPtrType = reflect.TypeOf((**ServerTerm)(nil)).Elem()
+
+type ServerTermPtrInput interface {
+	pulumi.Input
+
+	ToServerTermPtrOutput() ServerTermPtrOutput
+	ToServerTermPtrOutputWithContext(context.Context) ServerTermPtrOutput
+}
+
+type serverTermPtr string
+
+func ServerTermPtr(v string) ServerTermPtrInput {
+	return (*serverTermPtr)(&v)
+}
+
+func (*serverTermPtr) ElementType() reflect.Type {
+	return serverTermPtrType
+}
+
+func (in *serverTermPtr) ToServerTermPtrOutput() ServerTermPtrOutput {
+	return pulumi.ToOutput(in).(ServerTermPtrOutput)
+}
+
+func (in *serverTermPtr) ToServerTermPtrOutputWithContext(ctx context.Context) ServerTermPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ServerTermPtrOutput)
 }
 
 type SourcePlatform string
@@ -8571,6 +13068,1175 @@ func (in *teamMemberRolePtr) ToTeamMemberRolePtrOutputWithContext(ctx context.Co
 	return pulumi.ToOutputWithContext(ctx, in).(TeamMemberRolePtrOutput)
 }
 
+type ValkeyEvictionPolicy string
+
+const (
+	ValkeyEvictionPolicyNoeviction     = ValkeyEvictionPolicy("noeviction")
+	ValkeyEvictionPolicyAllkeysLru     = ValkeyEvictionPolicy("allkeys-lru")
+	ValkeyEvictionPolicyAllkeysLfu     = ValkeyEvictionPolicy("allkeys-lfu")
+	ValkeyEvictionPolicyAllkeysRandom  = ValkeyEvictionPolicy("allkeys-random")
+	ValkeyEvictionPolicyVolatileLru    = ValkeyEvictionPolicy("volatile-lru")
+	ValkeyEvictionPolicyVolatileLfu    = ValkeyEvictionPolicy("volatile-lfu")
+	ValkeyEvictionPolicyVolatileRandom = ValkeyEvictionPolicy("volatile-random")
+	ValkeyEvictionPolicyVolatileTtl    = ValkeyEvictionPolicy("volatile-ttl")
+)
+
+func (ValkeyEvictionPolicy) ElementType() reflect.Type {
+	return reflect.TypeOf((*ValkeyEvictionPolicy)(nil)).Elem()
+}
+
+func (e ValkeyEvictionPolicy) ToValkeyEvictionPolicyOutput() ValkeyEvictionPolicyOutput {
+	return pulumi.ToOutput(e).(ValkeyEvictionPolicyOutput)
+}
+
+func (e ValkeyEvictionPolicy) ToValkeyEvictionPolicyOutputWithContext(ctx context.Context) ValkeyEvictionPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ValkeyEvictionPolicyOutput)
+}
+
+func (e ValkeyEvictionPolicy) ToValkeyEvictionPolicyPtrOutput() ValkeyEvictionPolicyPtrOutput {
+	return e.ToValkeyEvictionPolicyPtrOutputWithContext(context.Background())
+}
+
+func (e ValkeyEvictionPolicy) ToValkeyEvictionPolicyPtrOutputWithContext(ctx context.Context) ValkeyEvictionPolicyPtrOutput {
+	return ValkeyEvictionPolicy(e).ToValkeyEvictionPolicyOutputWithContext(ctx).ToValkeyEvictionPolicyPtrOutputWithContext(ctx)
+}
+
+func (e ValkeyEvictionPolicy) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ValkeyEvictionPolicy) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ValkeyEvictionPolicy) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ValkeyEvictionPolicy) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ValkeyEvictionPolicyOutput struct{ *pulumi.OutputState }
+
+func (ValkeyEvictionPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ValkeyEvictionPolicy)(nil)).Elem()
+}
+
+func (o ValkeyEvictionPolicyOutput) ToValkeyEvictionPolicyOutput() ValkeyEvictionPolicyOutput {
+	return o
+}
+
+func (o ValkeyEvictionPolicyOutput) ToValkeyEvictionPolicyOutputWithContext(ctx context.Context) ValkeyEvictionPolicyOutput {
+	return o
+}
+
+func (o ValkeyEvictionPolicyOutput) ToValkeyEvictionPolicyPtrOutput() ValkeyEvictionPolicyPtrOutput {
+	return o.ToValkeyEvictionPolicyPtrOutputWithContext(context.Background())
+}
+
+func (o ValkeyEvictionPolicyOutput) ToValkeyEvictionPolicyPtrOutputWithContext(ctx context.Context) ValkeyEvictionPolicyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ValkeyEvictionPolicy) *ValkeyEvictionPolicy {
+		return &v
+	}).(ValkeyEvictionPolicyPtrOutput)
+}
+
+func (o ValkeyEvictionPolicyOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ValkeyEvictionPolicyOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ValkeyEvictionPolicy) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ValkeyEvictionPolicyOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ValkeyEvictionPolicyOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ValkeyEvictionPolicy) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ValkeyEvictionPolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (ValkeyEvictionPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ValkeyEvictionPolicy)(nil)).Elem()
+}
+
+func (o ValkeyEvictionPolicyPtrOutput) ToValkeyEvictionPolicyPtrOutput() ValkeyEvictionPolicyPtrOutput {
+	return o
+}
+
+func (o ValkeyEvictionPolicyPtrOutput) ToValkeyEvictionPolicyPtrOutputWithContext(ctx context.Context) ValkeyEvictionPolicyPtrOutput {
+	return o
+}
+
+func (o ValkeyEvictionPolicyPtrOutput) Elem() ValkeyEvictionPolicyOutput {
+	return o.ApplyT(func(v *ValkeyEvictionPolicy) ValkeyEvictionPolicy {
+		if v != nil {
+			return *v
+		}
+		var ret ValkeyEvictionPolicy
+		return ret
+	}).(ValkeyEvictionPolicyOutput)
+}
+
+func (o ValkeyEvictionPolicyPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ValkeyEvictionPolicyPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ValkeyEvictionPolicy) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ValkeyEvictionPolicyInput is an input type that accepts values of the ValkeyEvictionPolicy enum
+// A concrete instance of `ValkeyEvictionPolicyInput` can be one of the following:
+//
+//	ValkeyEvictionPolicyNoeviction
+//	ValkeyEvictionPolicyAllkeysLru
+//	ValkeyEvictionPolicyAllkeysLfu
+//	ValkeyEvictionPolicyAllkeysRandom
+//	ValkeyEvictionPolicyVolatileLru
+//	ValkeyEvictionPolicyVolatileLfu
+//	ValkeyEvictionPolicyVolatileRandom
+//	ValkeyEvictionPolicyVolatileTtl
+type ValkeyEvictionPolicyInput interface {
+	pulumi.Input
+
+	ToValkeyEvictionPolicyOutput() ValkeyEvictionPolicyOutput
+	ToValkeyEvictionPolicyOutputWithContext(context.Context) ValkeyEvictionPolicyOutput
+}
+
+var valkeyEvictionPolicyPtrType = reflect.TypeOf((**ValkeyEvictionPolicy)(nil)).Elem()
+
+type ValkeyEvictionPolicyPtrInput interface {
+	pulumi.Input
+
+	ToValkeyEvictionPolicyPtrOutput() ValkeyEvictionPolicyPtrOutput
+	ToValkeyEvictionPolicyPtrOutputWithContext(context.Context) ValkeyEvictionPolicyPtrOutput
+}
+
+type valkeyEvictionPolicyPtr string
+
+func ValkeyEvictionPolicyPtr(v string) ValkeyEvictionPolicyPtrInput {
+	return (*valkeyEvictionPolicyPtr)(&v)
+}
+
+func (*valkeyEvictionPolicyPtr) ElementType() reflect.Type {
+	return valkeyEvictionPolicyPtrType
+}
+
+func (in *valkeyEvictionPolicyPtr) ToValkeyEvictionPolicyPtrOutput() ValkeyEvictionPolicyPtrOutput {
+	return pulumi.ToOutput(in).(ValkeyEvictionPolicyPtrOutput)
+}
+
+func (in *valkeyEvictionPolicyPtr) ToValkeyEvictionPolicyPtrOutputWithContext(ctx context.Context) ValkeyEvictionPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ValkeyEvictionPolicyPtrOutput)
+}
+
+type ValkeyPersistence string
+
+const (
+	ValkeyPersistenceRdb  = ValkeyPersistence("rdb")
+	ValkeyPersistenceNone = ValkeyPersistence("none")
+)
+
+func (ValkeyPersistence) ElementType() reflect.Type {
+	return reflect.TypeOf((*ValkeyPersistence)(nil)).Elem()
+}
+
+func (e ValkeyPersistence) ToValkeyPersistenceOutput() ValkeyPersistenceOutput {
+	return pulumi.ToOutput(e).(ValkeyPersistenceOutput)
+}
+
+func (e ValkeyPersistence) ToValkeyPersistenceOutputWithContext(ctx context.Context) ValkeyPersistenceOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ValkeyPersistenceOutput)
+}
+
+func (e ValkeyPersistence) ToValkeyPersistencePtrOutput() ValkeyPersistencePtrOutput {
+	return e.ToValkeyPersistencePtrOutputWithContext(context.Background())
+}
+
+func (e ValkeyPersistence) ToValkeyPersistencePtrOutputWithContext(ctx context.Context) ValkeyPersistencePtrOutput {
+	return ValkeyPersistence(e).ToValkeyPersistenceOutputWithContext(ctx).ToValkeyPersistencePtrOutputWithContext(ctx)
+}
+
+func (e ValkeyPersistence) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ValkeyPersistence) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ValkeyPersistence) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ValkeyPersistence) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ValkeyPersistenceOutput struct{ *pulumi.OutputState }
+
+func (ValkeyPersistenceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ValkeyPersistence)(nil)).Elem()
+}
+
+func (o ValkeyPersistenceOutput) ToValkeyPersistenceOutput() ValkeyPersistenceOutput {
+	return o
+}
+
+func (o ValkeyPersistenceOutput) ToValkeyPersistenceOutputWithContext(ctx context.Context) ValkeyPersistenceOutput {
+	return o
+}
+
+func (o ValkeyPersistenceOutput) ToValkeyPersistencePtrOutput() ValkeyPersistencePtrOutput {
+	return o.ToValkeyPersistencePtrOutputWithContext(context.Background())
+}
+
+func (o ValkeyPersistenceOutput) ToValkeyPersistencePtrOutputWithContext(ctx context.Context) ValkeyPersistencePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ValkeyPersistence) *ValkeyPersistence {
+		return &v
+	}).(ValkeyPersistencePtrOutput)
+}
+
+func (o ValkeyPersistenceOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ValkeyPersistenceOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ValkeyPersistence) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ValkeyPersistenceOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ValkeyPersistenceOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ValkeyPersistence) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ValkeyPersistencePtrOutput struct{ *pulumi.OutputState }
+
+func (ValkeyPersistencePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ValkeyPersistence)(nil)).Elem()
+}
+
+func (o ValkeyPersistencePtrOutput) ToValkeyPersistencePtrOutput() ValkeyPersistencePtrOutput {
+	return o
+}
+
+func (o ValkeyPersistencePtrOutput) ToValkeyPersistencePtrOutputWithContext(ctx context.Context) ValkeyPersistencePtrOutput {
+	return o
+}
+
+func (o ValkeyPersistencePtrOutput) Elem() ValkeyPersistenceOutput {
+	return o.ApplyT(func(v *ValkeyPersistence) ValkeyPersistence {
+		if v != nil {
+			return *v
+		}
+		var ret ValkeyPersistence
+		return ret
+	}).(ValkeyPersistenceOutput)
+}
+
+func (o ValkeyPersistencePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ValkeyPersistencePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ValkeyPersistence) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ValkeyPersistenceInput is an input type that accepts values of the ValkeyPersistence enum
+// A concrete instance of `ValkeyPersistenceInput` can be one of the following:
+//
+//	ValkeyPersistenceRdb
+//	ValkeyPersistenceNone
+type ValkeyPersistenceInput interface {
+	pulumi.Input
+
+	ToValkeyPersistenceOutput() ValkeyPersistenceOutput
+	ToValkeyPersistenceOutputWithContext(context.Context) ValkeyPersistenceOutput
+}
+
+var valkeyPersistencePtrType = reflect.TypeOf((**ValkeyPersistence)(nil)).Elem()
+
+type ValkeyPersistencePtrInput interface {
+	pulumi.Input
+
+	ToValkeyPersistencePtrOutput() ValkeyPersistencePtrOutput
+	ToValkeyPersistencePtrOutputWithContext(context.Context) ValkeyPersistencePtrOutput
+}
+
+type valkeyPersistencePtr string
+
+func ValkeyPersistencePtr(v string) ValkeyPersistencePtrInput {
+	return (*valkeyPersistencePtr)(&v)
+}
+
+func (*valkeyPersistencePtr) ElementType() reflect.Type {
+	return valkeyPersistencePtrType
+}
+
+func (in *valkeyPersistencePtr) ToValkeyPersistencePtrOutput() ValkeyPersistencePtrOutput {
+	return pulumi.ToOutput(in).(ValkeyPersistencePtrOutput)
+}
+
+func (in *valkeyPersistencePtr) ToValkeyPersistencePtrOutputWithContext(ctx context.Context) ValkeyPersistencePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ValkeyPersistencePtrOutput)
+}
+
+type ValkeyScheduledSnapshotFrequency string
+
+const (
+	ValkeyScheduledSnapshotFrequencyHourly  = ValkeyScheduledSnapshotFrequency("hourly")
+	ValkeyScheduledSnapshotFrequencyDaily   = ValkeyScheduledSnapshotFrequency("daily")
+	ValkeyScheduledSnapshotFrequencyWeekly  = ValkeyScheduledSnapshotFrequency("weekly")
+	ValkeyScheduledSnapshotFrequencyMonthly = ValkeyScheduledSnapshotFrequency("monthly")
+)
+
+func (ValkeyScheduledSnapshotFrequency) ElementType() reflect.Type {
+	return reflect.TypeOf((*ValkeyScheduledSnapshotFrequency)(nil)).Elem()
+}
+
+func (e ValkeyScheduledSnapshotFrequency) ToValkeyScheduledSnapshotFrequencyOutput() ValkeyScheduledSnapshotFrequencyOutput {
+	return pulumi.ToOutput(e).(ValkeyScheduledSnapshotFrequencyOutput)
+}
+
+func (e ValkeyScheduledSnapshotFrequency) ToValkeyScheduledSnapshotFrequencyOutputWithContext(ctx context.Context) ValkeyScheduledSnapshotFrequencyOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ValkeyScheduledSnapshotFrequencyOutput)
+}
+
+func (e ValkeyScheduledSnapshotFrequency) ToValkeyScheduledSnapshotFrequencyPtrOutput() ValkeyScheduledSnapshotFrequencyPtrOutput {
+	return e.ToValkeyScheduledSnapshotFrequencyPtrOutputWithContext(context.Background())
+}
+
+func (e ValkeyScheduledSnapshotFrequency) ToValkeyScheduledSnapshotFrequencyPtrOutputWithContext(ctx context.Context) ValkeyScheduledSnapshotFrequencyPtrOutput {
+	return ValkeyScheduledSnapshotFrequency(e).ToValkeyScheduledSnapshotFrequencyOutputWithContext(ctx).ToValkeyScheduledSnapshotFrequencyPtrOutputWithContext(ctx)
+}
+
+func (e ValkeyScheduledSnapshotFrequency) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ValkeyScheduledSnapshotFrequency) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ValkeyScheduledSnapshotFrequency) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ValkeyScheduledSnapshotFrequency) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ValkeyScheduledSnapshotFrequencyOutput struct{ *pulumi.OutputState }
+
+func (ValkeyScheduledSnapshotFrequencyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ValkeyScheduledSnapshotFrequency)(nil)).Elem()
+}
+
+func (o ValkeyScheduledSnapshotFrequencyOutput) ToValkeyScheduledSnapshotFrequencyOutput() ValkeyScheduledSnapshotFrequencyOutput {
+	return o
+}
+
+func (o ValkeyScheduledSnapshotFrequencyOutput) ToValkeyScheduledSnapshotFrequencyOutputWithContext(ctx context.Context) ValkeyScheduledSnapshotFrequencyOutput {
+	return o
+}
+
+func (o ValkeyScheduledSnapshotFrequencyOutput) ToValkeyScheduledSnapshotFrequencyPtrOutput() ValkeyScheduledSnapshotFrequencyPtrOutput {
+	return o.ToValkeyScheduledSnapshotFrequencyPtrOutputWithContext(context.Background())
+}
+
+func (o ValkeyScheduledSnapshotFrequencyOutput) ToValkeyScheduledSnapshotFrequencyPtrOutputWithContext(ctx context.Context) ValkeyScheduledSnapshotFrequencyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ValkeyScheduledSnapshotFrequency) *ValkeyScheduledSnapshotFrequency {
+		return &v
+	}).(ValkeyScheduledSnapshotFrequencyPtrOutput)
+}
+
+func (o ValkeyScheduledSnapshotFrequencyOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ValkeyScheduledSnapshotFrequencyOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ValkeyScheduledSnapshotFrequency) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ValkeyScheduledSnapshotFrequencyOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ValkeyScheduledSnapshotFrequencyOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ValkeyScheduledSnapshotFrequency) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ValkeyScheduledSnapshotFrequencyPtrOutput struct{ *pulumi.OutputState }
+
+func (ValkeyScheduledSnapshotFrequencyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ValkeyScheduledSnapshotFrequency)(nil)).Elem()
+}
+
+func (o ValkeyScheduledSnapshotFrequencyPtrOutput) ToValkeyScheduledSnapshotFrequencyPtrOutput() ValkeyScheduledSnapshotFrequencyPtrOutput {
+	return o
+}
+
+func (o ValkeyScheduledSnapshotFrequencyPtrOutput) ToValkeyScheduledSnapshotFrequencyPtrOutputWithContext(ctx context.Context) ValkeyScheduledSnapshotFrequencyPtrOutput {
+	return o
+}
+
+func (o ValkeyScheduledSnapshotFrequencyPtrOutput) Elem() ValkeyScheduledSnapshotFrequencyOutput {
+	return o.ApplyT(func(v *ValkeyScheduledSnapshotFrequency) ValkeyScheduledSnapshotFrequency {
+		if v != nil {
+			return *v
+		}
+		var ret ValkeyScheduledSnapshotFrequency
+		return ret
+	}).(ValkeyScheduledSnapshotFrequencyOutput)
+}
+
+func (o ValkeyScheduledSnapshotFrequencyPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ValkeyScheduledSnapshotFrequencyPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ValkeyScheduledSnapshotFrequency) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ValkeyScheduledSnapshotFrequencyInput is an input type that accepts values of the ValkeyScheduledSnapshotFrequency enum
+// A concrete instance of `ValkeyScheduledSnapshotFrequencyInput` can be one of the following:
+//
+//	ValkeyScheduledSnapshotFrequencyHourly
+//	ValkeyScheduledSnapshotFrequencyDaily
+//	ValkeyScheduledSnapshotFrequencyWeekly
+//	ValkeyScheduledSnapshotFrequencyMonthly
+type ValkeyScheduledSnapshotFrequencyInput interface {
+	pulumi.Input
+
+	ToValkeyScheduledSnapshotFrequencyOutput() ValkeyScheduledSnapshotFrequencyOutput
+	ToValkeyScheduledSnapshotFrequencyOutputWithContext(context.Context) ValkeyScheduledSnapshotFrequencyOutput
+}
+
+var valkeyScheduledSnapshotFrequencyPtrType = reflect.TypeOf((**ValkeyScheduledSnapshotFrequency)(nil)).Elem()
+
+type ValkeyScheduledSnapshotFrequencyPtrInput interface {
+	pulumi.Input
+
+	ToValkeyScheduledSnapshotFrequencyPtrOutput() ValkeyScheduledSnapshotFrequencyPtrOutput
+	ToValkeyScheduledSnapshotFrequencyPtrOutputWithContext(context.Context) ValkeyScheduledSnapshotFrequencyPtrOutput
+}
+
+type valkeyScheduledSnapshotFrequencyPtr string
+
+func ValkeyScheduledSnapshotFrequencyPtr(v string) ValkeyScheduledSnapshotFrequencyPtrInput {
+	return (*valkeyScheduledSnapshotFrequencyPtr)(&v)
+}
+
+func (*valkeyScheduledSnapshotFrequencyPtr) ElementType() reflect.Type {
+	return valkeyScheduledSnapshotFrequencyPtrType
+}
+
+func (in *valkeyScheduledSnapshotFrequencyPtr) ToValkeyScheduledSnapshotFrequencyPtrOutput() ValkeyScheduledSnapshotFrequencyPtrOutput {
+	return pulumi.ToOutput(in).(ValkeyScheduledSnapshotFrequencyPtrOutput)
+}
+
+func (in *valkeyScheduledSnapshotFrequencyPtr) ToValkeyScheduledSnapshotFrequencyPtrOutputWithContext(ctx context.Context) ValkeyScheduledSnapshotFrequencyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ValkeyScheduledSnapshotFrequencyPtrOutput)
+}
+
+type ValkeyTerm string
+
+const (
+	ValkeyTermMonthly = ValkeyTerm("monthly")
+	ValkeyTermAnnual  = ValkeyTerm("annual")
+)
+
+func (ValkeyTerm) ElementType() reflect.Type {
+	return reflect.TypeOf((*ValkeyTerm)(nil)).Elem()
+}
+
+func (e ValkeyTerm) ToValkeyTermOutput() ValkeyTermOutput {
+	return pulumi.ToOutput(e).(ValkeyTermOutput)
+}
+
+func (e ValkeyTerm) ToValkeyTermOutputWithContext(ctx context.Context) ValkeyTermOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ValkeyTermOutput)
+}
+
+func (e ValkeyTerm) ToValkeyTermPtrOutput() ValkeyTermPtrOutput {
+	return e.ToValkeyTermPtrOutputWithContext(context.Background())
+}
+
+func (e ValkeyTerm) ToValkeyTermPtrOutputWithContext(ctx context.Context) ValkeyTermPtrOutput {
+	return ValkeyTerm(e).ToValkeyTermOutputWithContext(ctx).ToValkeyTermPtrOutputWithContext(ctx)
+}
+
+func (e ValkeyTerm) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ValkeyTerm) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ValkeyTerm) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ValkeyTerm) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ValkeyTermOutput struct{ *pulumi.OutputState }
+
+func (ValkeyTermOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ValkeyTerm)(nil)).Elem()
+}
+
+func (o ValkeyTermOutput) ToValkeyTermOutput() ValkeyTermOutput {
+	return o
+}
+
+func (o ValkeyTermOutput) ToValkeyTermOutputWithContext(ctx context.Context) ValkeyTermOutput {
+	return o
+}
+
+func (o ValkeyTermOutput) ToValkeyTermPtrOutput() ValkeyTermPtrOutput {
+	return o.ToValkeyTermPtrOutputWithContext(context.Background())
+}
+
+func (o ValkeyTermOutput) ToValkeyTermPtrOutputWithContext(ctx context.Context) ValkeyTermPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ValkeyTerm) *ValkeyTerm {
+		return &v
+	}).(ValkeyTermPtrOutput)
+}
+
+func (o ValkeyTermOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ValkeyTermOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ValkeyTerm) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ValkeyTermOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ValkeyTermOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ValkeyTerm) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ValkeyTermPtrOutput struct{ *pulumi.OutputState }
+
+func (ValkeyTermPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ValkeyTerm)(nil)).Elem()
+}
+
+func (o ValkeyTermPtrOutput) ToValkeyTermPtrOutput() ValkeyTermPtrOutput {
+	return o
+}
+
+func (o ValkeyTermPtrOutput) ToValkeyTermPtrOutputWithContext(ctx context.Context) ValkeyTermPtrOutput {
+	return o
+}
+
+func (o ValkeyTermPtrOutput) Elem() ValkeyTermOutput {
+	return o.ApplyT(func(v *ValkeyTerm) ValkeyTerm {
+		if v != nil {
+			return *v
+		}
+		var ret ValkeyTerm
+		return ret
+	}).(ValkeyTermOutput)
+}
+
+func (o ValkeyTermPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ValkeyTermPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ValkeyTerm) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ValkeyTermInput is an input type that accepts values of the ValkeyTerm enum
+// A concrete instance of `ValkeyTermInput` can be one of the following:
+//
+//	ValkeyTermMonthly
+//	ValkeyTermAnnual
+type ValkeyTermInput interface {
+	pulumi.Input
+
+	ToValkeyTermOutput() ValkeyTermOutput
+	ToValkeyTermOutputWithContext(context.Context) ValkeyTermOutput
+}
+
+var valkeyTermPtrType = reflect.TypeOf((**ValkeyTerm)(nil)).Elem()
+
+type ValkeyTermPtrInput interface {
+	pulumi.Input
+
+	ToValkeyTermPtrOutput() ValkeyTermPtrOutput
+	ToValkeyTermPtrOutputWithContext(context.Context) ValkeyTermPtrOutput
+}
+
+type valkeyTermPtr string
+
+func ValkeyTermPtr(v string) ValkeyTermPtrInput {
+	return (*valkeyTermPtr)(&v)
+}
+
+func (*valkeyTermPtr) ElementType() reflect.Type {
+	return valkeyTermPtrType
+}
+
+func (in *valkeyTermPtr) ToValkeyTermPtrOutput() ValkeyTermPtrOutput {
+	return pulumi.ToOutput(in).(ValkeyTermPtrOutput)
+}
+
+func (in *valkeyTermPtr) ToValkeyTermPtrOutputWithContext(ctx context.Context) ValkeyTermPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ValkeyTermPtrOutput)
+}
+
+type VolumeFormat string
+
+const (
+	VolumeFormatExt4 = VolumeFormat("ext4")
+	VolumeFormatXfs  = VolumeFormat("xfs")
+)
+
+func (VolumeFormat) ElementType() reflect.Type {
+	return reflect.TypeOf((*VolumeFormat)(nil)).Elem()
+}
+
+func (e VolumeFormat) ToVolumeFormatOutput() VolumeFormatOutput {
+	return pulumi.ToOutput(e).(VolumeFormatOutput)
+}
+
+func (e VolumeFormat) ToVolumeFormatOutputWithContext(ctx context.Context) VolumeFormatOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(VolumeFormatOutput)
+}
+
+func (e VolumeFormat) ToVolumeFormatPtrOutput() VolumeFormatPtrOutput {
+	return e.ToVolumeFormatPtrOutputWithContext(context.Background())
+}
+
+func (e VolumeFormat) ToVolumeFormatPtrOutputWithContext(ctx context.Context) VolumeFormatPtrOutput {
+	return VolumeFormat(e).ToVolumeFormatOutputWithContext(ctx).ToVolumeFormatPtrOutputWithContext(ctx)
+}
+
+func (e VolumeFormat) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e VolumeFormat) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e VolumeFormat) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e VolumeFormat) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type VolumeFormatOutput struct{ *pulumi.OutputState }
+
+func (VolumeFormatOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VolumeFormat)(nil)).Elem()
+}
+
+func (o VolumeFormatOutput) ToVolumeFormatOutput() VolumeFormatOutput {
+	return o
+}
+
+func (o VolumeFormatOutput) ToVolumeFormatOutputWithContext(ctx context.Context) VolumeFormatOutput {
+	return o
+}
+
+func (o VolumeFormatOutput) ToVolumeFormatPtrOutput() VolumeFormatPtrOutput {
+	return o.ToVolumeFormatPtrOutputWithContext(context.Background())
+}
+
+func (o VolumeFormatOutput) ToVolumeFormatPtrOutputWithContext(ctx context.Context) VolumeFormatPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VolumeFormat) *VolumeFormat {
+		return &v
+	}).(VolumeFormatPtrOutput)
+}
+
+func (o VolumeFormatOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o VolumeFormatOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e VolumeFormat) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o VolumeFormatOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o VolumeFormatOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e VolumeFormat) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type VolumeFormatPtrOutput struct{ *pulumi.OutputState }
+
+func (VolumeFormatPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VolumeFormat)(nil)).Elem()
+}
+
+func (o VolumeFormatPtrOutput) ToVolumeFormatPtrOutput() VolumeFormatPtrOutput {
+	return o
+}
+
+func (o VolumeFormatPtrOutput) ToVolumeFormatPtrOutputWithContext(ctx context.Context) VolumeFormatPtrOutput {
+	return o
+}
+
+func (o VolumeFormatPtrOutput) Elem() VolumeFormatOutput {
+	return o.ApplyT(func(v *VolumeFormat) VolumeFormat {
+		if v != nil {
+			return *v
+		}
+		var ret VolumeFormat
+		return ret
+	}).(VolumeFormatOutput)
+}
+
+func (o VolumeFormatPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o VolumeFormatPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *VolumeFormat) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// VolumeFormatInput is an input type that accepts values of the VolumeFormat enum
+// A concrete instance of `VolumeFormatInput` can be one of the following:
+//
+//	VolumeFormatExt4
+//	VolumeFormatXfs
+type VolumeFormatInput interface {
+	pulumi.Input
+
+	ToVolumeFormatOutput() VolumeFormatOutput
+	ToVolumeFormatOutputWithContext(context.Context) VolumeFormatOutput
+}
+
+var volumeFormatPtrType = reflect.TypeOf((**VolumeFormat)(nil)).Elem()
+
+type VolumeFormatPtrInput interface {
+	pulumi.Input
+
+	ToVolumeFormatPtrOutput() VolumeFormatPtrOutput
+	ToVolumeFormatPtrOutputWithContext(context.Context) VolumeFormatPtrOutput
+}
+
+type volumeFormatPtr string
+
+func VolumeFormatPtr(v string) VolumeFormatPtrInput {
+	return (*volumeFormatPtr)(&v)
+}
+
+func (*volumeFormatPtr) ElementType() reflect.Type {
+	return volumeFormatPtrType
+}
+
+func (in *volumeFormatPtr) ToVolumeFormatPtrOutput() VolumeFormatPtrOutput {
+	return pulumi.ToOutput(in).(VolumeFormatPtrOutput)
+}
+
+func (in *volumeFormatPtr) ToVolumeFormatPtrOutputWithContext(ctx context.Context) VolumeFormatPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(VolumeFormatPtrOutput)
+}
+
+type VolumeType string
+
+const (
+	VolumeTypeNvme = VolumeType("nvme")
+)
+
+func (VolumeType) ElementType() reflect.Type {
+	return reflect.TypeOf((*VolumeType)(nil)).Elem()
+}
+
+func (e VolumeType) ToVolumeTypeOutput() VolumeTypeOutput {
+	return pulumi.ToOutput(e).(VolumeTypeOutput)
+}
+
+func (e VolumeType) ToVolumeTypeOutputWithContext(ctx context.Context) VolumeTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(VolumeTypeOutput)
+}
+
+func (e VolumeType) ToVolumeTypePtrOutput() VolumeTypePtrOutput {
+	return e.ToVolumeTypePtrOutputWithContext(context.Background())
+}
+
+func (e VolumeType) ToVolumeTypePtrOutputWithContext(ctx context.Context) VolumeTypePtrOutput {
+	return VolumeType(e).ToVolumeTypeOutputWithContext(ctx).ToVolumeTypePtrOutputWithContext(ctx)
+}
+
+func (e VolumeType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e VolumeType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e VolumeType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e VolumeType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type VolumeTypeOutput struct{ *pulumi.OutputState }
+
+func (VolumeTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VolumeType)(nil)).Elem()
+}
+
+func (o VolumeTypeOutput) ToVolumeTypeOutput() VolumeTypeOutput {
+	return o
+}
+
+func (o VolumeTypeOutput) ToVolumeTypeOutputWithContext(ctx context.Context) VolumeTypeOutput {
+	return o
+}
+
+func (o VolumeTypeOutput) ToVolumeTypePtrOutput() VolumeTypePtrOutput {
+	return o.ToVolumeTypePtrOutputWithContext(context.Background())
+}
+
+func (o VolumeTypeOutput) ToVolumeTypePtrOutputWithContext(ctx context.Context) VolumeTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VolumeType) *VolumeType {
+		return &v
+	}).(VolumeTypePtrOutput)
+}
+
+func (o VolumeTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o VolumeTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e VolumeType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o VolumeTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o VolumeTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e VolumeType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type VolumeTypePtrOutput struct{ *pulumi.OutputState }
+
+func (VolumeTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VolumeType)(nil)).Elem()
+}
+
+func (o VolumeTypePtrOutput) ToVolumeTypePtrOutput() VolumeTypePtrOutput {
+	return o
+}
+
+func (o VolumeTypePtrOutput) ToVolumeTypePtrOutputWithContext(ctx context.Context) VolumeTypePtrOutput {
+	return o
+}
+
+func (o VolumeTypePtrOutput) Elem() VolumeTypeOutput {
+	return o.ApplyT(func(v *VolumeType) VolumeType {
+		if v != nil {
+			return *v
+		}
+		var ret VolumeType
+		return ret
+	}).(VolumeTypeOutput)
+}
+
+func (o VolumeTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o VolumeTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *VolumeType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// VolumeTypeInput is an input type that accepts values of the VolumeType enum
+// A concrete instance of `VolumeTypeInput` can be one of the following:
+//
+//	VolumeTypeNvme
+type VolumeTypeInput interface {
+	pulumi.Input
+
+	ToVolumeTypeOutput() VolumeTypeOutput
+	ToVolumeTypeOutputWithContext(context.Context) VolumeTypeOutput
+}
+
+var volumeTypePtrType = reflect.TypeOf((**VolumeType)(nil)).Elem()
+
+type VolumeTypePtrInput interface {
+	pulumi.Input
+
+	ToVolumeTypePtrOutput() VolumeTypePtrOutput
+	ToVolumeTypePtrOutputWithContext(context.Context) VolumeTypePtrOutput
+}
+
+type volumeTypePtr string
+
+func VolumeTypePtr(v string) VolumeTypePtrInput {
+	return (*volumeTypePtr)(&v)
+}
+
+func (*volumeTypePtr) ElementType() reflect.Type {
+	return volumeTypePtrType
+}
+
+func (in *volumeTypePtr) ToVolumeTypePtrOutput() VolumeTypePtrOutput {
+	return pulumi.ToOutput(in).(VolumeTypePtrOutput)
+}
+
+func (in *volumeTypePtr) ToVolumeTypePtrOutputWithContext(ctx context.Context) VolumeTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(VolumeTypePtrOutput)
+}
+
+type WebhookStatus string
+
+const (
+	WebhookStatusActive = WebhookStatus("active")
+	WebhookStatusPaused = WebhookStatus("paused")
+)
+
+func (WebhookStatus) ElementType() reflect.Type {
+	return reflect.TypeOf((*WebhookStatus)(nil)).Elem()
+}
+
+func (e WebhookStatus) ToWebhookStatusOutput() WebhookStatusOutput {
+	return pulumi.ToOutput(e).(WebhookStatusOutput)
+}
+
+func (e WebhookStatus) ToWebhookStatusOutputWithContext(ctx context.Context) WebhookStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(WebhookStatusOutput)
+}
+
+func (e WebhookStatus) ToWebhookStatusPtrOutput() WebhookStatusPtrOutput {
+	return e.ToWebhookStatusPtrOutputWithContext(context.Background())
+}
+
+func (e WebhookStatus) ToWebhookStatusPtrOutputWithContext(ctx context.Context) WebhookStatusPtrOutput {
+	return WebhookStatus(e).ToWebhookStatusOutputWithContext(ctx).ToWebhookStatusPtrOutputWithContext(ctx)
+}
+
+func (e WebhookStatus) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e WebhookStatus) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e WebhookStatus) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e WebhookStatus) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type WebhookStatusOutput struct{ *pulumi.OutputState }
+
+func (WebhookStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WebhookStatus)(nil)).Elem()
+}
+
+func (o WebhookStatusOutput) ToWebhookStatusOutput() WebhookStatusOutput {
+	return o
+}
+
+func (o WebhookStatusOutput) ToWebhookStatusOutputWithContext(ctx context.Context) WebhookStatusOutput {
+	return o
+}
+
+func (o WebhookStatusOutput) ToWebhookStatusPtrOutput() WebhookStatusPtrOutput {
+	return o.ToWebhookStatusPtrOutputWithContext(context.Background())
+}
+
+func (o WebhookStatusOutput) ToWebhookStatusPtrOutputWithContext(ctx context.Context) WebhookStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WebhookStatus) *WebhookStatus {
+		return &v
+	}).(WebhookStatusPtrOutput)
+}
+
+func (o WebhookStatusOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o WebhookStatusOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e WebhookStatus) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o WebhookStatusOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o WebhookStatusOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e WebhookStatus) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type WebhookStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (WebhookStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WebhookStatus)(nil)).Elem()
+}
+
+func (o WebhookStatusPtrOutput) ToWebhookStatusPtrOutput() WebhookStatusPtrOutput {
+	return o
+}
+
+func (o WebhookStatusPtrOutput) ToWebhookStatusPtrOutputWithContext(ctx context.Context) WebhookStatusPtrOutput {
+	return o
+}
+
+func (o WebhookStatusPtrOutput) Elem() WebhookStatusOutput {
+	return o.ApplyT(func(v *WebhookStatus) WebhookStatus {
+		if v != nil {
+			return *v
+		}
+		var ret WebhookStatus
+		return ret
+	}).(WebhookStatusOutput)
+}
+
+func (o WebhookStatusPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o WebhookStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *WebhookStatus) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// WebhookStatusInput is an input type that accepts values of the WebhookStatus enum
+// A concrete instance of `WebhookStatusInput` can be one of the following:
+//
+//	WebhookStatusActive
+//	WebhookStatusPaused
+type WebhookStatusInput interface {
+	pulumi.Input
+
+	ToWebhookStatusOutput() WebhookStatusOutput
+	ToWebhookStatusOutputWithContext(context.Context) WebhookStatusOutput
+}
+
+var webhookStatusPtrType = reflect.TypeOf((**WebhookStatus)(nil)).Elem()
+
+type WebhookStatusPtrInput interface {
+	pulumi.Input
+
+	ToWebhookStatusPtrOutput() WebhookStatusPtrOutput
+	ToWebhookStatusPtrOutputWithContext(context.Context) WebhookStatusPtrOutput
+}
+
+type webhookStatusPtr string
+
+func WebhookStatusPtr(v string) WebhookStatusPtrInput {
+	return (*webhookStatusPtr)(&v)
+}
+
+func (*webhookStatusPtr) ElementType() reflect.Type {
+	return webhookStatusPtrType
+}
+
+func (in *webhookStatusPtr) ToWebhookStatusPtrOutput() WebhookStatusPtrOutput {
+	return pulumi.ToOutput(in).(WebhookStatusPtrOutput)
+}
+
+func (in *webhookStatusPtr) ToWebhookStatusPtrOutputWithContext(ctx context.Context) WebhookStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(WebhookStatusPtrOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertAnomalyTriggerInput)(nil)).Elem(), AlertAnomalyTrigger("any"))
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertAnomalyTriggerPtrInput)(nil)).Elem(), AlertAnomalyTrigger("any"))
@@ -8586,6 +14252,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ApplicationPlatformPtrInput)(nil)).Elem(), ApplicationPlatform("aiohttp_errors"))
 	pulumi.RegisterInputType(reflect.TypeOf((*CatalogRelationMatchModeInput)(nil)).Elem(), CatalogRelationMatchMode("any"))
 	pulumi.RegisterInputType(reflect.TypeOf((*CatalogRelationMatchModePtrInput)(nil)).Elem(), CatalogRelationMatchMode("any"))
+	pulumi.RegisterInputType(reflect.TypeOf((*CertificateTypeInput)(nil)).Elem(), CertificateType("uploaded"))
+	pulumi.RegisterInputType(reflect.TypeOf((*CertificateTypePtrInput)(nil)).Elem(), CertificateType("uploaded"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ClickHouseScheduledSnapshotFrequencyInput)(nil)).Elem(), ClickHouseScheduledSnapshotFrequency("hourly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ClickHouseScheduledSnapshotFrequencyPtrInput)(nil)).Elem(), ClickHouseScheduledSnapshotFrequency("hourly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ClickHouseTermInput)(nil)).Elem(), ClickHouseTerm("monthly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ClickHouseTermPtrInput)(nil)).Elem(), ClickHouseTerm("monthly"))
 	pulumi.RegisterInputType(reflect.TypeOf((*CollectorPlatformInput)(nil)).Elem(), CollectorPlatform("docker"))
 	pulumi.RegisterInputType(reflect.TypeOf((*CollectorPlatformPtrInput)(nil)).Elem(), CollectorPlatform("docker"))
 	pulumi.RegisterInputType(reflect.TypeOf((*CollectorTargetKindInput)(nil)).Elem(), CollectorTargetKind("postgres"))
@@ -8622,6 +14294,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ExtractedMetricBuildTypePtrInput)(nil)).Elem(), ExtractedMetricBuildType("new_data"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ExtractedMetricTypeInput)(nil)).Elem(), ExtractedMetricType("string"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ExtractedMetricTypePtrInput)(nil)).Elem(), ExtractedMetricType("string"))
+	pulumi.RegisterInputType(reflect.TypeOf((*FirewallRuleDirectionInput)(nil)).Elem(), FirewallRuleDirection("inbound"))
+	pulumi.RegisterInputType(reflect.TypeOf((*FirewallRuleDirectionPtrInput)(nil)).Elem(), FirewallRuleDirection("inbound"))
+	pulumi.RegisterInputType(reflect.TypeOf((*FirewallRuleProtocolInput)(nil)).Elem(), FirewallRuleProtocol("tcp"))
+	pulumi.RegisterInputType(reflect.TypeOf((*FirewallRuleProtocolPtrInput)(nil)).Elem(), FirewallRuleProtocol("tcp"))
 	pulumi.RegisterInputType(reflect.TypeOf((*IncidentsAmazonSnsIntegrationAcknowledgedRuleTypeInput)(nil)).Elem(), IncidentsAmazonSnsIntegrationAcknowledgedRuleType("unused"))
 	pulumi.RegisterInputType(reflect.TypeOf((*IncidentsAmazonSnsIntegrationAcknowledgedRuleTypePtrInput)(nil)).Elem(), IncidentsAmazonSnsIntegrationAcknowledgedRuleType("unused"))
 	pulumi.RegisterInputType(reflect.TypeOf((*IncidentsAmazonSnsIntegrationResolvedRuleTypeInput)(nil)).Elem(), IncidentsAmazonSnsIntegrationResolvedRuleType("unused"))
@@ -8652,14 +14328,58 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*IncidentsOutgoingWebhookIntegrationMetadataApiVersionPtrInput)(nil)).Elem(), IncidentsOutgoingWebhookIntegrationMetadataApiVersion("v2"))
 	pulumi.RegisterInputType(reflect.TypeOf((*IncidentsOutgoingWebhookIntegrationTriggerTypeInput)(nil)).Elem(), IncidentsOutgoingWebhookIntegrationTriggerType("incident_change"))
 	pulumi.RegisterInputType(reflect.TypeOf((*IncidentsOutgoingWebhookIntegrationTriggerTypePtrInput)(nil)).Elem(), IncidentsOutgoingWebhookIntegrationTriggerType("incident_change"))
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaTermInput)(nil)).Elem(), KafkaTerm("monthly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaTermPtrInput)(nil)).Elem(), KafkaTerm("monthly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaTopicCleanupPolicyInput)(nil)).Elem(), KafkaTopicCleanupPolicy("delete"))
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaTopicCleanupPolicyPtrInput)(nil)).Elem(), KafkaTopicCleanupPolicy("delete"))
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesScheduledSnapshotFrequencyInput)(nil)).Elem(), KubernetesScheduledSnapshotFrequency("hourly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesScheduledSnapshotFrequencyPtrInput)(nil)).Elem(), KubernetesScheduledSnapshotFrequency("hourly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerAlgorithmInput)(nil)).Elem(), LoadBalancerAlgorithm("round_robin"))
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerAlgorithmPtrInput)(nil)).Elem(), LoadBalancerAlgorithm("round_robin"))
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerServiceProtocolInput)(nil)).Elem(), LoadBalancerServiceProtocol("tcp"))
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerServiceProtocolPtrInput)(nil)).Elem(), LoadBalancerServiceProtocol("tcp"))
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerServiceProxyProtocolInput)(nil)).Elem(), LoadBalancerServiceProxyProtocol("disabled"))
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerServiceProxyProtocolPtrInput)(nil)).Elem(), LoadBalancerServiceProxyProtocol("disabled"))
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerTargetTypeInput)(nil)).Elem(), LoadBalancerTargetType("server"))
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerTargetTypePtrInput)(nil)).Elem(), LoadBalancerTargetType("server"))
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerTermInput)(nil)).Elem(), LoadBalancerTerm("monthly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerTermPtrInput)(nil)).Elem(), LoadBalancerTerm("monthly"))
 	pulumi.RegisterInputType(reflect.TypeOf((*MetadataModeInput)(nil)).Elem(), MetadataMode("replace"))
 	pulumi.RegisterInputType(reflect.TypeOf((*MetadataModePtrInput)(nil)).Elem(), MetadataMode("replace"))
 	pulumi.RegisterInputType(reflect.TypeOf((*MonitorIpVersionInput)(nil)).Elem(), MonitorIpVersion("ipv4"))
 	pulumi.RegisterInputType(reflect.TypeOf((*MonitorIpVersionPtrInput)(nil)).Elem(), MonitorIpVersion("ipv4"))
 	pulumi.RegisterInputType(reflect.TypeOf((*MonitorTypeInput)(nil)).Elem(), MonitorType("status"))
 	pulumi.RegisterInputType(reflect.TypeOf((*MonitorTypePtrInput)(nil)).Elem(), MonitorType("status"))
+	pulumi.RegisterInputType(reflect.TypeOf((*MySQLScheduledSnapshotFrequencyInput)(nil)).Elem(), MySQLScheduledSnapshotFrequency("hourly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*MySQLScheduledSnapshotFrequencyPtrInput)(nil)).Elem(), MySQLScheduledSnapshotFrequency("hourly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*MySQLTermInput)(nil)).Elem(), MySQLTerm("monthly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*MySQLTermPtrInput)(nil)).Elem(), MySQLTerm("monthly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ObjectCacheEvictionPolicyInput)(nil)).Elem(), ObjectCacheEvictionPolicy("least_frequently_used"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ObjectCacheEvictionPolicyPtrInput)(nil)).Elem(), ObjectCacheEvictionPolicy("least_frequently_used"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ObjectCacheTermInput)(nil)).Elem(), ObjectCacheTerm("monthly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ObjectCacheTermPtrInput)(nil)).Elem(), ObjectCacheTerm("monthly"))
 	pulumi.RegisterInputType(reflect.TypeOf((*OnCallRotationRotationIntervalInput)(nil)).Elem(), OnCallRotationRotationInterval("hour"))
 	pulumi.RegisterInputType(reflect.TypeOf((*OnCallRotationRotationIntervalPtrInput)(nil)).Elem(), OnCallRotationRotationInterval("hour"))
+	pulumi.RegisterInputType(reflect.TypeOf((*OtlpStatusInput)(nil)).Elem(), OtlpStatus("active"))
+	pulumi.RegisterInputType(reflect.TypeOf((*OtlpStatusPtrInput)(nil)).Elem(), OtlpStatus("active"))
+	pulumi.RegisterInputType(reflect.TypeOf((*OtlpTemporalityInput)(nil)).Elem(), OtlpTemporality("cumulative"))
+	pulumi.RegisterInputType(reflect.TypeOf((*OtlpTemporalityPtrInput)(nil)).Elem(), OtlpTemporality("cumulative"))
+	pulumi.RegisterInputType(reflect.TypeOf((*PlacementGroupPlacementTypeInput)(nil)).Elem(), PlacementGroupPlacementType("spread"))
+	pulumi.RegisterInputType(reflect.TypeOf((*PlacementGroupPlacementTypePtrInput)(nil)).Elem(), PlacementGroupPlacementType("spread"))
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresScheduledSnapshotFrequencyInput)(nil)).Elem(), PostgresScheduledSnapshotFrequency("hourly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresScheduledSnapshotFrequencyPtrInput)(nil)).Elem(), PostgresScheduledSnapshotFrequency("hourly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresTermInput)(nil)).Elem(), PostgresTerm("monthly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresTermPtrInput)(nil)).Elem(), PostgresTerm("monthly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ReservedIpTermInput)(nil)).Elem(), ReservedIpTerm("monthly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ReservedIpTermPtrInput)(nil)).Elem(), ReservedIpTerm("monthly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ReservedIpTypeInput)(nil)).Elem(), ReservedIpType("ipv4"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ReservedIpTypePtrInput)(nil)).Elem(), ReservedIpType("ipv4"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ScheduledSnapshotFrequencyInput)(nil)).Elem(), ScheduledSnapshotFrequency("hourly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ScheduledSnapshotFrequencyPtrInput)(nil)).Elem(), ScheduledSnapshotFrequency("hourly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ScheduledVolumeSnapshotFrequencyInput)(nil)).Elem(), ScheduledVolumeSnapshotFrequency("hourly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ScheduledVolumeSnapshotFrequencyPtrInput)(nil)).Elem(), ScheduledVolumeSnapshotFrequency("hourly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ServerTermInput)(nil)).Elem(), ServerTerm("monthly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ServerTermPtrInput)(nil)).Elem(), ServerTerm("monthly"))
 	pulumi.RegisterInputType(reflect.TypeOf((*SourcePlatformInput)(nil)).Elem(), SourcePlatform("apache2"))
 	pulumi.RegisterInputType(reflect.TypeOf((*SourcePlatformPtrInput)(nil)).Elem(), SourcePlatform("apache2"))
 	pulumi.RegisterInputType(reflect.TypeOf((*StatusPageDesignInput)(nil)).Elem(), StatusPageDesign("v1"))
@@ -8670,6 +14390,20 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*StatusPageThemePtrInput)(nil)).Elem(), StatusPageTheme("light"))
 	pulumi.RegisterInputType(reflect.TypeOf((*TeamMemberRoleInput)(nil)).Elem(), TeamMemberRole("admin"))
 	pulumi.RegisterInputType(reflect.TypeOf((*TeamMemberRolePtrInput)(nil)).Elem(), TeamMemberRole("admin"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ValkeyEvictionPolicyInput)(nil)).Elem(), ValkeyEvictionPolicy("noeviction"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ValkeyEvictionPolicyPtrInput)(nil)).Elem(), ValkeyEvictionPolicy("noeviction"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ValkeyPersistenceInput)(nil)).Elem(), ValkeyPersistence("rdb"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ValkeyPersistencePtrInput)(nil)).Elem(), ValkeyPersistence("rdb"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ValkeyScheduledSnapshotFrequencyInput)(nil)).Elem(), ValkeyScheduledSnapshotFrequency("hourly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ValkeyScheduledSnapshotFrequencyPtrInput)(nil)).Elem(), ValkeyScheduledSnapshotFrequency("hourly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ValkeyTermInput)(nil)).Elem(), ValkeyTerm("monthly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ValkeyTermPtrInput)(nil)).Elem(), ValkeyTerm("monthly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*VolumeFormatInput)(nil)).Elem(), VolumeFormat("ext4"))
+	pulumi.RegisterInputType(reflect.TypeOf((*VolumeFormatPtrInput)(nil)).Elem(), VolumeFormat("ext4"))
+	pulumi.RegisterInputType(reflect.TypeOf((*VolumeTypeInput)(nil)).Elem(), VolumeType("nvme"))
+	pulumi.RegisterInputType(reflect.TypeOf((*VolumeTypePtrInput)(nil)).Elem(), VolumeType("nvme"))
+	pulumi.RegisterInputType(reflect.TypeOf((*WebhookStatusInput)(nil)).Elem(), WebhookStatus("active"))
+	pulumi.RegisterInputType(reflect.TypeOf((*WebhookStatusPtrInput)(nil)).Elem(), WebhookStatus("active"))
 	pulumi.RegisterOutputType(AlertAnomalyTriggerOutput{})
 	pulumi.RegisterOutputType(AlertAnomalyTriggerPtrOutput{})
 	pulumi.RegisterOutputType(AlertOnMissingDataOutput{})
@@ -8684,6 +14418,12 @@ func init() {
 	pulumi.RegisterOutputType(ApplicationPlatformPtrOutput{})
 	pulumi.RegisterOutputType(CatalogRelationMatchModeOutput{})
 	pulumi.RegisterOutputType(CatalogRelationMatchModePtrOutput{})
+	pulumi.RegisterOutputType(CertificateTypeOutput{})
+	pulumi.RegisterOutputType(CertificateTypePtrOutput{})
+	pulumi.RegisterOutputType(ClickHouseScheduledSnapshotFrequencyOutput{})
+	pulumi.RegisterOutputType(ClickHouseScheduledSnapshotFrequencyPtrOutput{})
+	pulumi.RegisterOutputType(ClickHouseTermOutput{})
+	pulumi.RegisterOutputType(ClickHouseTermPtrOutput{})
 	pulumi.RegisterOutputType(CollectorPlatformOutput{})
 	pulumi.RegisterOutputType(CollectorPlatformPtrOutput{})
 	pulumi.RegisterOutputType(CollectorTargetKindOutput{})
@@ -8720,6 +14460,10 @@ func init() {
 	pulumi.RegisterOutputType(ExtractedMetricBuildTypePtrOutput{})
 	pulumi.RegisterOutputType(ExtractedMetricTypeOutput{})
 	pulumi.RegisterOutputType(ExtractedMetricTypePtrOutput{})
+	pulumi.RegisterOutputType(FirewallRuleDirectionOutput{})
+	pulumi.RegisterOutputType(FirewallRuleDirectionPtrOutput{})
+	pulumi.RegisterOutputType(FirewallRuleProtocolOutput{})
+	pulumi.RegisterOutputType(FirewallRuleProtocolPtrOutput{})
 	pulumi.RegisterOutputType(IncidentsAmazonSnsIntegrationAcknowledgedRuleTypeOutput{})
 	pulumi.RegisterOutputType(IncidentsAmazonSnsIntegrationAcknowledgedRuleTypePtrOutput{})
 	pulumi.RegisterOutputType(IncidentsAmazonSnsIntegrationResolvedRuleTypeOutput{})
@@ -8750,14 +14494,58 @@ func init() {
 	pulumi.RegisterOutputType(IncidentsOutgoingWebhookIntegrationMetadataApiVersionPtrOutput{})
 	pulumi.RegisterOutputType(IncidentsOutgoingWebhookIntegrationTriggerTypeOutput{})
 	pulumi.RegisterOutputType(IncidentsOutgoingWebhookIntegrationTriggerTypePtrOutput{})
+	pulumi.RegisterOutputType(KafkaTermOutput{})
+	pulumi.RegisterOutputType(KafkaTermPtrOutput{})
+	pulumi.RegisterOutputType(KafkaTopicCleanupPolicyOutput{})
+	pulumi.RegisterOutputType(KafkaTopicCleanupPolicyPtrOutput{})
+	pulumi.RegisterOutputType(KubernetesScheduledSnapshotFrequencyOutput{})
+	pulumi.RegisterOutputType(KubernetesScheduledSnapshotFrequencyPtrOutput{})
+	pulumi.RegisterOutputType(LoadBalancerAlgorithmOutput{})
+	pulumi.RegisterOutputType(LoadBalancerAlgorithmPtrOutput{})
+	pulumi.RegisterOutputType(LoadBalancerServiceProtocolOutput{})
+	pulumi.RegisterOutputType(LoadBalancerServiceProtocolPtrOutput{})
+	pulumi.RegisterOutputType(LoadBalancerServiceProxyProtocolOutput{})
+	pulumi.RegisterOutputType(LoadBalancerServiceProxyProtocolPtrOutput{})
+	pulumi.RegisterOutputType(LoadBalancerTargetTypeOutput{})
+	pulumi.RegisterOutputType(LoadBalancerTargetTypePtrOutput{})
+	pulumi.RegisterOutputType(LoadBalancerTermOutput{})
+	pulumi.RegisterOutputType(LoadBalancerTermPtrOutput{})
 	pulumi.RegisterOutputType(MetadataModeOutput{})
 	pulumi.RegisterOutputType(MetadataModePtrOutput{})
 	pulumi.RegisterOutputType(MonitorIpVersionOutput{})
 	pulumi.RegisterOutputType(MonitorIpVersionPtrOutput{})
 	pulumi.RegisterOutputType(MonitorTypeOutput{})
 	pulumi.RegisterOutputType(MonitorTypePtrOutput{})
+	pulumi.RegisterOutputType(MySQLScheduledSnapshotFrequencyOutput{})
+	pulumi.RegisterOutputType(MySQLScheduledSnapshotFrequencyPtrOutput{})
+	pulumi.RegisterOutputType(MySQLTermOutput{})
+	pulumi.RegisterOutputType(MySQLTermPtrOutput{})
+	pulumi.RegisterOutputType(ObjectCacheEvictionPolicyOutput{})
+	pulumi.RegisterOutputType(ObjectCacheEvictionPolicyPtrOutput{})
+	pulumi.RegisterOutputType(ObjectCacheTermOutput{})
+	pulumi.RegisterOutputType(ObjectCacheTermPtrOutput{})
 	pulumi.RegisterOutputType(OnCallRotationRotationIntervalOutput{})
 	pulumi.RegisterOutputType(OnCallRotationRotationIntervalPtrOutput{})
+	pulumi.RegisterOutputType(OtlpStatusOutput{})
+	pulumi.RegisterOutputType(OtlpStatusPtrOutput{})
+	pulumi.RegisterOutputType(OtlpTemporalityOutput{})
+	pulumi.RegisterOutputType(OtlpTemporalityPtrOutput{})
+	pulumi.RegisterOutputType(PlacementGroupPlacementTypeOutput{})
+	pulumi.RegisterOutputType(PlacementGroupPlacementTypePtrOutput{})
+	pulumi.RegisterOutputType(PostgresScheduledSnapshotFrequencyOutput{})
+	pulumi.RegisterOutputType(PostgresScheduledSnapshotFrequencyPtrOutput{})
+	pulumi.RegisterOutputType(PostgresTermOutput{})
+	pulumi.RegisterOutputType(PostgresTermPtrOutput{})
+	pulumi.RegisterOutputType(ReservedIpTermOutput{})
+	pulumi.RegisterOutputType(ReservedIpTermPtrOutput{})
+	pulumi.RegisterOutputType(ReservedIpTypeOutput{})
+	pulumi.RegisterOutputType(ReservedIpTypePtrOutput{})
+	pulumi.RegisterOutputType(ScheduledSnapshotFrequencyOutput{})
+	pulumi.RegisterOutputType(ScheduledSnapshotFrequencyPtrOutput{})
+	pulumi.RegisterOutputType(ScheduledVolumeSnapshotFrequencyOutput{})
+	pulumi.RegisterOutputType(ScheduledVolumeSnapshotFrequencyPtrOutput{})
+	pulumi.RegisterOutputType(ServerTermOutput{})
+	pulumi.RegisterOutputType(ServerTermPtrOutput{})
 	pulumi.RegisterOutputType(SourcePlatformOutput{})
 	pulumi.RegisterOutputType(SourcePlatformPtrOutput{})
 	pulumi.RegisterOutputType(StatusPageDesignOutput{})
@@ -8768,4 +14556,18 @@ func init() {
 	pulumi.RegisterOutputType(StatusPageThemePtrOutput{})
 	pulumi.RegisterOutputType(TeamMemberRoleOutput{})
 	pulumi.RegisterOutputType(TeamMemberRolePtrOutput{})
+	pulumi.RegisterOutputType(ValkeyEvictionPolicyOutput{})
+	pulumi.RegisterOutputType(ValkeyEvictionPolicyPtrOutput{})
+	pulumi.RegisterOutputType(ValkeyPersistenceOutput{})
+	pulumi.RegisterOutputType(ValkeyPersistencePtrOutput{})
+	pulumi.RegisterOutputType(ValkeyScheduledSnapshotFrequencyOutput{})
+	pulumi.RegisterOutputType(ValkeyScheduledSnapshotFrequencyPtrOutput{})
+	pulumi.RegisterOutputType(ValkeyTermOutput{})
+	pulumi.RegisterOutputType(ValkeyTermPtrOutput{})
+	pulumi.RegisterOutputType(VolumeFormatOutput{})
+	pulumi.RegisterOutputType(VolumeFormatPtrOutput{})
+	pulumi.RegisterOutputType(VolumeTypeOutput{})
+	pulumi.RegisterOutputType(VolumeTypePtrOutput{})
+	pulumi.RegisterOutputType(WebhookStatusOutput{})
+	pulumi.RegisterOutputType(WebhookStatusPtrOutput{})
 }

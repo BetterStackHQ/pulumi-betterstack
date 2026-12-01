@@ -13,8 +13,8 @@ import (
 )
 
 // A monitor's request_headers is a list the API replaces whole when it's sent, numbering every
-// header anew. An edit made outside Terraform to another attribute (uptime copies one monitor's
-// domain_expiration to every monitor on the same domain) must plan only that attribute: the headers
+// header anew. An edit made outside Terraform to another attribute (a check frequency changed in the
+// web app) must plan only that attribute: the headers
 // keep their ids, and the update leaves them out. A header change is still sent.
 
 const replacedListAddr = "betterstack_monitor.test"
@@ -65,7 +65,7 @@ func TestAccMonitorRequestHeadersKeepTheirIDsWhenAnotherAttributeChanges(t *test
 			},
 			{
 				PreConfig: func() {
-					if mock.SetFields("monitor", "url", "https://example.com/", map[string]interface{}{"domain_expiration": 30}) != 1 {
+					if mock.SetFields("monitor", "url", "https://example.com/", map[string]interface{}{"check_frequency": 60}) != 1 {
 						t.Fatal("no monitor to change")
 					}
 				},
@@ -77,14 +77,14 @@ func TestAccMonitorRequestHeadersKeepTheirIDsWhenAnotherAttributeChanges(t *test
 					},
 				},
 				Check: resource.ComposeTestCheckFunc(
-					resource.TestCheckNoResourceAttr(replacedListAddr, "domain_expiration"),
+					resource.TestCheckResourceAttr(replacedListAddr, "check_frequency", "180"),
 					func(s *terraform.State) error {
 						body := string(mock.LastRequestBody("monitor"))
 						if strings.Contains(body, "request_headers") {
 							return fmt.Errorf("the update sent the unchanged headers: %s", body)
 						}
-						if !strings.Contains(body, `"domain_expiration":null`) {
-							return fmt.Errorf("the update didn't clear domain_expiration: %s", body)
+						if !strings.Contains(body, `"check_frequency":180`) {
+							return fmt.Errorf("the update didn't set check_frequency back: %s", body)
 						}
 						if got := readID(s); got != headerID {
 							return fmt.Errorf("the header's id changed from %s to %s", headerID, got)

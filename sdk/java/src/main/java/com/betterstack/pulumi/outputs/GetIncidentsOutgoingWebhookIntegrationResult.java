@@ -19,7 +19,7 @@ public final class GetIncidentsOutgoingWebhookIntegrationResult {
      */
     private GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplate customWebhookTemplate;
     /**
-     * @return Custom request method, headers, body and basic authentication. Without a custom template, an &#39;incident_change&#39; or &#39;monitor_change&#39; webhook sends the incident or monitor under &#39;data&#39;, with what happened in &#39;event&#39;, such as &#39;started&#39; or &#39;created&#39;. Without a custom template, an &#39;on_call_change&#39; webhook sends the on-call calendar&#39;s &#39;message&#39;, &#39;emails&#39;, &#39;on_holiday_emails&#39;, &#39;change&#39;, &#39;calendar_id&#39;, &#39;calendar_name&#39; and &#39;primary_calendar&#39; under &#39;data&#39;. Returned as `customWebhookTemplate`.
+     * @return Custom request method, headers, body and basic authentication. Without a custom template, an &#39;incident_change&#39; or &#39;monitor_change&#39; webhook sends the incident or monitor under &#39;data&#39;, with what happened in &#39;event&#39;, such as &#39;started&#39; or &#39;created&#39;. Without a custom template, an &#39;on_call_change&#39; webhook sends the on-call schedule&#39;s &#39;message&#39;, &#39;emails&#39;, &#39;on_holiday_emails&#39;, &#39;change&#39;, &#39;calendar_id&#39;, &#39;calendar_name&#39; and &#39;primary_calendar&#39; under &#39;data&#39;. Returned as `customWebhookTemplate`.
      * 
      */
     private GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes customWebhookTemplateAttributes;
@@ -103,7 +103,7 @@ public final class GetIncidentsOutgoingWebhookIntegrationResult {
         return this.customWebhookTemplate;
     }
     /**
-     * @return Custom request method, headers, body and basic authentication. Without a custom template, an &#39;incident_change&#39; or &#39;monitor_change&#39; webhook sends the incident or monitor under &#39;data&#39;, with what happened in &#39;event&#39;, such as &#39;started&#39; or &#39;created&#39;. Without a custom template, an &#39;on_call_change&#39; webhook sends the on-call calendar&#39;s &#39;message&#39;, &#39;emails&#39;, &#39;on_holiday_emails&#39;, &#39;change&#39;, &#39;calendar_id&#39;, &#39;calendar_name&#39; and &#39;primary_calendar&#39; under &#39;data&#39;. Returned as `customWebhookTemplate`.
+     * @return Custom request method, headers, body and basic authentication. Without a custom template, an &#39;incident_change&#39; or &#39;monitor_change&#39; webhook sends the incident or monitor under &#39;data&#39;, with what happened in &#39;event&#39;, such as &#39;started&#39; or &#39;created&#39;. Without a custom template, an &#39;on_call_change&#39; webhook sends the on-call schedule&#39;s &#39;message&#39;, &#39;emails&#39;, &#39;on_holiday_emails&#39;, &#39;change&#39;, &#39;calendar_id&#39;, &#39;calendar_name&#39; and &#39;primary_calendar&#39; under &#39;data&#39;. Returned as `customWebhookTemplate`.
      * 
      */
     public GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes customWebhookTemplateAttributes() {

@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getSource({
- *     name: "Nginx",
+ *     name: "Production servers",
  * });
  * ```
  *
@@ -98,7 +98,7 @@ export interface GetSourceResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getSource({
- *     name: "Nginx",
+ *     name: "Production servers",
  * });
  * ```
  *

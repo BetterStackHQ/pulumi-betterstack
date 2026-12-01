@@ -10,7 +10,7 @@ Build a dashboard in the web app, then bring it under Terraform as it is: the sa
 
 ## 1. Import the dashboard
 
-Open the dashboard in the web app. Its id is the number in the page address, for example `1234` in `https://telemetry.betterstack.com/team/t123/dashboards/1234`. Add an `import` block for it:
+Open the dashboard in the web app. The dashboard's id is the number in the page address, for example `1234` in `https://telemetry.betterstack.com/team/t123/dashboards/1234`. Add an `import` block for it:
 
 ```terraform
 import {
@@ -66,6 +66,6 @@ Review the files and replace each `dashboard_id = "1234"` with `dashboard_id = b
 
 ## 4. Apply
 
-Run `terraform plan`. It should only import: no changes, nothing added or destroyed. Then run `terraform apply`. You can remove the `import` blocks afterwards.
+Run `terraform plan`. The plan should only import: no changes, nothing added or destroyed. Then run `terraform apply`. You can remove the `import` blocks afterwards.
 
 From now on, change the dashboard in Terraform. A change made in the web app shows as a difference in the next plan.

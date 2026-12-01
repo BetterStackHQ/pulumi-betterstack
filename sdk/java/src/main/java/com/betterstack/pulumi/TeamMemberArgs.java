@@ -20,14 +20,14 @@ public final class TeamMemberArgs extends com.pulumi.resources.ResourceArgs {
     public static final TeamMemberArgs Empty = new TeamMemberArgs();
 
     /**
-     * Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+     * Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      * 
      */
     @Import(name="deletionProtection")
     private @Nullable Output<Boolean> deletionProtection;
 
     /**
-     * @return Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+     * @return Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      * 
      */
     public Optional<Output<Boolean>> deletionProtection() {
@@ -123,7 +123,7 @@ public final class TeamMemberArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deletionProtection Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+         * @param deletionProtection Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
          * 
          * @return builder
          * 
@@ -134,7 +134,7 @@ public final class TeamMemberArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deletionProtection Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+         * @param deletionProtection Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
          * 
          * @return builder
          * 

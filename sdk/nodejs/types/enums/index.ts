@@ -156,6 +156,29 @@ export const CatalogRelationMatchMode = {
 
 export type CatalogRelationMatchMode = (typeof CatalogRelationMatchMode)[keyof typeof CatalogRelationMatchMode];
 
+export const CertificateType = {
+    Uploaded: "uploaded",
+    Managed: "managed",
+} as const;
+
+export type CertificateType = (typeof CertificateType)[keyof typeof CertificateType];
+
+export const ClickHouseScheduledSnapshotFrequency = {
+    Hourly: "hourly",
+    Daily: "daily",
+    Weekly: "weekly",
+    Monthly: "monthly",
+} as const;
+
+export type ClickHouseScheduledSnapshotFrequency = (typeof ClickHouseScheduledSnapshotFrequency)[keyof typeof ClickHouseScheduledSnapshotFrequency];
+
+export const ClickHouseTerm = {
+    Monthly: "monthly",
+    Annual: "annual",
+} as const;
+
+export type ClickHouseTerm = (typeof ClickHouseTerm)[keyof typeof ClickHouseTerm];
+
 export const CollectorPlatform = {
     Docker: "docker",
     Swarm: "swarm",
@@ -329,6 +352,24 @@ export const ExtractedMetricType = {
 
 export type ExtractedMetricType = (typeof ExtractedMetricType)[keyof typeof ExtractedMetricType];
 
+export const FirewallRuleDirection = {
+    Inbound: "inbound",
+    Outbound: "outbound",
+} as const;
+
+export type FirewallRuleDirection = (typeof FirewallRuleDirection)[keyof typeof FirewallRuleDirection];
+
+export const FirewallRuleProtocol = {
+    Tcp: "tcp",
+    Udp: "udp",
+    Icmp: "icmp",
+    Gre: "gre",
+    Esp: "esp",
+    Any: "any",
+} as const;
+
+export type FirewallRuleProtocol = (typeof FirewallRuleProtocol)[keyof typeof FirewallRuleProtocol];
+
 export const IncidentsAmazonSnsIntegrationAcknowledgedRuleType = {
     Unused: "unused",
     Any: "any",
@@ -449,6 +490,69 @@ export const IncidentsOutgoingWebhookIntegrationTriggerType = {
 
 export type IncidentsOutgoingWebhookIntegrationTriggerType = (typeof IncidentsOutgoingWebhookIntegrationTriggerType)[keyof typeof IncidentsOutgoingWebhookIntegrationTriggerType];
 
+export const KafkaTerm = {
+    Monthly: "monthly",
+    Annual: "annual",
+} as const;
+
+export type KafkaTerm = (typeof KafkaTerm)[keyof typeof KafkaTerm];
+
+export const KafkaTopicCleanupPolicy = {
+    Delete: "delete",
+    Compact: "compact",
+    CompactDelete: "compact_delete",
+} as const;
+
+export type KafkaTopicCleanupPolicy = (typeof KafkaTopicCleanupPolicy)[keyof typeof KafkaTopicCleanupPolicy];
+
+export const KubernetesScheduledSnapshotFrequency = {
+    Hourly: "hourly",
+    Daily: "daily",
+    Weekly: "weekly",
+    Monthly: "monthly",
+} as const;
+
+export type KubernetesScheduledSnapshotFrequency = (typeof KubernetesScheduledSnapshotFrequency)[keyof typeof KubernetesScheduledSnapshotFrequency];
+
+export const LoadBalancerAlgorithm = {
+    RoundRobin: "round_robin",
+    LeastConnections: "least_connections",
+    SourceIp: "source_ip",
+} as const;
+
+export type LoadBalancerAlgorithm = (typeof LoadBalancerAlgorithm)[keyof typeof LoadBalancerAlgorithm];
+
+export const LoadBalancerServiceProtocol = {
+    Tcp: "tcp",
+    Http: "http",
+    Https: "https",
+    Udp: "udp",
+} as const;
+
+export type LoadBalancerServiceProtocol = (typeof LoadBalancerServiceProtocol)[keyof typeof LoadBalancerServiceProtocol];
+
+export const LoadBalancerServiceProxyProtocol = {
+    Disabled: "disabled",
+    V1: "v1",
+    V2: "v2",
+} as const;
+
+export type LoadBalancerServiceProxyProtocol = (typeof LoadBalancerServiceProxyProtocol)[keyof typeof LoadBalancerServiceProxyProtocol];
+
+export const LoadBalancerTargetType = {
+    Server: "server",
+    LabelSelector: "label_selector",
+} as const;
+
+export type LoadBalancerTargetType = (typeof LoadBalancerTargetType)[keyof typeof LoadBalancerTargetType];
+
+export const LoadBalancerTerm = {
+    Monthly: "monthly",
+    Annual: "annual",
+} as const;
+
+export type LoadBalancerTerm = (typeof LoadBalancerTerm)[keyof typeof LoadBalancerTerm];
+
 export const MetadataMode = {
     Replace: "replace",
     Merge: "merge",
@@ -480,6 +584,36 @@ export const MonitorType = {
 
 export type MonitorType = (typeof MonitorType)[keyof typeof MonitorType];
 
+export const MySQLScheduledSnapshotFrequency = {
+    Hourly: "hourly",
+    Daily: "daily",
+    Weekly: "weekly",
+    Monthly: "monthly",
+} as const;
+
+export type MySQLScheduledSnapshotFrequency = (typeof MySQLScheduledSnapshotFrequency)[keyof typeof MySQLScheduledSnapshotFrequency];
+
+export const MySQLTerm = {
+    Monthly: "monthly",
+    Annual: "annual",
+} as const;
+
+export type MySQLTerm = (typeof MySQLTerm)[keyof typeof MySQLTerm];
+
+export const ObjectCacheEvictionPolicy = {
+    LeastFrequentlyUsed: "least_frequently_used",
+    LeastRecentlyUsed: "least_recently_used",
+} as const;
+
+export type ObjectCacheEvictionPolicy = (typeof ObjectCacheEvictionPolicy)[keyof typeof ObjectCacheEvictionPolicy];
+
+export const ObjectCacheTerm = {
+    Monthly: "monthly",
+    Annual: "annual",
+} as const;
+
+export type ObjectCacheTerm = (typeof ObjectCacheTerm)[keyof typeof ObjectCacheTerm];
+
 export const OnCallRotationRotationInterval = {
     Hour: "hour",
     Day: "day",
@@ -487,6 +621,82 @@ export const OnCallRotationRotationInterval = {
 } as const;
 
 export type OnCallRotationRotationInterval = (typeof OnCallRotationRotationInterval)[keyof typeof OnCallRotationRotationInterval];
+
+export const OtlpStatus = {
+    Active: "active",
+    Paused: "paused",
+} as const;
+
+export type OtlpStatus = (typeof OtlpStatus)[keyof typeof OtlpStatus];
+
+export const OtlpTemporality = {
+    Cumulative: "cumulative",
+    Delta: "delta",
+} as const;
+
+export type OtlpTemporality = (typeof OtlpTemporality)[keyof typeof OtlpTemporality];
+
+export const PlacementGroupPlacementType = {
+    Spread: "spread",
+    Compact: "compact",
+} as const;
+
+export type PlacementGroupPlacementType = (typeof PlacementGroupPlacementType)[keyof typeof PlacementGroupPlacementType];
+
+export const PostgresScheduledSnapshotFrequency = {
+    Hourly: "hourly",
+    Daily: "daily",
+    Weekly: "weekly",
+    Monthly: "monthly",
+} as const;
+
+export type PostgresScheduledSnapshotFrequency = (typeof PostgresScheduledSnapshotFrequency)[keyof typeof PostgresScheduledSnapshotFrequency];
+
+export const PostgresTerm = {
+    Monthly: "monthly",
+    Annual: "annual",
+} as const;
+
+export type PostgresTerm = (typeof PostgresTerm)[keyof typeof PostgresTerm];
+
+export const ReservedIpTerm = {
+    Monthly: "monthly",
+    Annual: "annual",
+} as const;
+
+export type ReservedIpTerm = (typeof ReservedIpTerm)[keyof typeof ReservedIpTerm];
+
+export const ReservedIpType = {
+    Ipv4: "ipv4",
+    Ipv6: "ipv6",
+} as const;
+
+export type ReservedIpType = (typeof ReservedIpType)[keyof typeof ReservedIpType];
+
+export const ScheduledSnapshotFrequency = {
+    Hourly: "hourly",
+    Daily: "daily",
+    Weekly: "weekly",
+    Monthly: "monthly",
+} as const;
+
+export type ScheduledSnapshotFrequency = (typeof ScheduledSnapshotFrequency)[keyof typeof ScheduledSnapshotFrequency];
+
+export const ScheduledVolumeSnapshotFrequency = {
+    Hourly: "hourly",
+    Daily: "daily",
+    Weekly: "weekly",
+    Monthly: "monthly",
+} as const;
+
+export type ScheduledVolumeSnapshotFrequency = (typeof ScheduledVolumeSnapshotFrequency)[keyof typeof ScheduledVolumeSnapshotFrequency];
+
+export const ServerTerm = {
+    Monthly: "monthly",
+    Annual: "annual",
+} as const;
+
+export type ServerTerm = (typeof ServerTerm)[keyof typeof ServerTerm];
 
 export const SourcePlatform = {
     Apache2: "apache2",
@@ -582,3 +792,59 @@ export const TeamMemberRole = {
 } as const;
 
 export type TeamMemberRole = (typeof TeamMemberRole)[keyof typeof TeamMemberRole];
+
+export const ValkeyEvictionPolicy = {
+    Noeviction: "noeviction",
+    AllkeysLru: "allkeys-lru",
+    AllkeysLfu: "allkeys-lfu",
+    AllkeysRandom: "allkeys-random",
+    VolatileLru: "volatile-lru",
+    VolatileLfu: "volatile-lfu",
+    VolatileRandom: "volatile-random",
+    VolatileTtl: "volatile-ttl",
+} as const;
+
+export type ValkeyEvictionPolicy = (typeof ValkeyEvictionPolicy)[keyof typeof ValkeyEvictionPolicy];
+
+export const ValkeyPersistence = {
+    Rdb: "rdb",
+    None: "none",
+} as const;
+
+export type ValkeyPersistence = (typeof ValkeyPersistence)[keyof typeof ValkeyPersistence];
+
+export const ValkeyScheduledSnapshotFrequency = {
+    Hourly: "hourly",
+    Daily: "daily",
+    Weekly: "weekly",
+    Monthly: "monthly",
+} as const;
+
+export type ValkeyScheduledSnapshotFrequency = (typeof ValkeyScheduledSnapshotFrequency)[keyof typeof ValkeyScheduledSnapshotFrequency];
+
+export const ValkeyTerm = {
+    Monthly: "monthly",
+    Annual: "annual",
+} as const;
+
+export type ValkeyTerm = (typeof ValkeyTerm)[keyof typeof ValkeyTerm];
+
+export const VolumeFormat = {
+    Ext4: "ext4",
+    Xfs: "xfs",
+} as const;
+
+export type VolumeFormat = (typeof VolumeFormat)[keyof typeof VolumeFormat];
+
+export const VolumeType = {
+    Nvme: "nvme",
+} as const;
+
+export type VolumeType = (typeof VolumeType)[keyof typeof VolumeType];
+
+export const WebhookStatus = {
+    Active: "active",
+    Paused: "paused",
+} as const;
+
+export type WebhookStatus = (typeof WebhookStatus)[keyof typeof WebhookStatus];

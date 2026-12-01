@@ -475,7 +475,7 @@ class ErrorsJiraIntegration(pulumi.CustomResource):
         An Error tracking Jira integration. The integration sets which errors are filed as Jira work items, in which space, and with which work type and fields.
 
         This resource takes over an object that already exists in Better Stack, named by its `id`, and
-        applies the arguments you set to it. It never creates one.
+        applies the arguments you set to it. The resource never creates one.
 
         Destroying this resource only removes it from the Pulumi state. Nothing changes in Better Stack.
 
@@ -526,7 +526,7 @@ class ErrorsJiraIntegration(pulumi.CustomResource):
         An Error tracking Jira integration. The integration sets which errors are filed as Jira work items, in which space, and with which work type and fields.
 
         This resource takes over an object that already exists in Better Stack, named by its `id`, and
-        applies the arguments you set to it. It never creates one.
+        applies the arguments you set to it. The resource never creates one.
 
         Destroying this resource only removes it from the Pulumi state. Nothing changes in Better Stack.
 

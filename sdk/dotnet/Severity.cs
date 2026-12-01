@@ -14,7 +14,7 @@ namespace Pulumi.BetterStack
     /// 
     /// ## Example Usage
     /// 
-    /// ### Create a severity
+    /// ### Call and text people for critical incidents
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -24,19 +24,17 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var example = new BetterStack.Severity("example", new()
+    ///     var critical = new BetterStack.Severity("critical", new()
     ///     {
-    ///         Name = "New severity",
-    ///         Sms = false,
+    ///         Name = "Critical",
     ///         Call = true,
-    ///         Email = false,
-    ///         Push = true,
+    ///         Sms = true,
     ///     });
     /// 
     /// });
     /// ```
     /// 
-    /// ### In a severity group
+    /// ### Group severities
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -46,19 +44,16 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var example = new BetterStack.SeverityGroup("example", new()
+    ///     var customerFacing = new BetterStack.SeverityGroup("customer_facing", new()
     ///     {
     ///         Name = "Customer-facing",
     ///     });
     /// 
-    ///     var inSeverityGroup = new BetterStack.Severity("in_severity_group", new()
+    ///     var outage = new BetterStack.Severity("outage", new()
     ///     {
-    ///         Name = "New severity",
-    ///         Sms = false,
+    ///         Name = "Customer-facing outage",
     ///         Call = true,
-    ///         Email = false,
-    ///         Push = true,
-    ///         SeverityGroupId = example.Id,
+    ///         SeverityGroupId = customerFacing.Id,
     ///     });
     /// 
     /// });

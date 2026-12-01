@@ -16,7 +16,7 @@ import (
 //
 // ## Example Usage
 //
-// ### Create a metric
+// ### Chart request durations from your logs
 //
 // ```go
 // package main
@@ -30,8 +30,15 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewExtractedMetric(ctx, "example", &betterstack.ExtractedMetricArgs{
-//				SourceId:      pulumi.String("123"),
+//			app, err := betterstack.NewSource(ctx, "app", &betterstack.SourceArgs{
+//				Name:     pulumi.String("Production app"),
+//				Platform: pulumi.String(betterstack.SourcePlatformUbuntu),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = betterstack.NewExtractedMetric(ctx, "duration", &betterstack.ExtractedMetricArgs{
+//				SourceId:      app.ID(),
 //				Name:          pulumi.String("duration_ms"),
 //				SqlExpression: pulumi.String("JSONExtract(raw, 'message_json', 'duration_ms', 'Nullable(Float64)')"),
 //				Aggregations: pulumi.StringArray{
@@ -50,7 +57,7 @@ import (
 //
 // ```
 //
-// ### Create a label
+// ### Extract a label to filter by
 //
 // ```go
 // package main
@@ -64,10 +71,17 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewExtractedMetric(ctx, "example", &betterstack.ExtractedMetricArgs{
-//				SourceId:      pulumi.String("123"),
+//			app, err := betterstack.NewSource(ctx, "app", &betterstack.SourceArgs{
+//				Name:     pulumi.String("Production app"),
+//				Platform: pulumi.String(betterstack.SourcePlatformUbuntu),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = betterstack.NewExtractedMetric(ctx, "log_type", &betterstack.ExtractedMetricArgs{
+//				SourceId:      app.ID(),
 //				Name:          pulumi.String("log_type"),
-//				SqlExpression: pulumi.String("JSONExtractString(raw, 'message_json', 'log_type')"),
+//				SqlExpression: pulumi.String("JSONExtract(raw, 'message_json', 'log_type', 'Nullable(String)')"),
 //			})
 //			if err != nil {
 //				return err

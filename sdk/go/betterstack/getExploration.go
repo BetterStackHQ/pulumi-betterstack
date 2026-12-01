@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetExploration(ctx, &betterstack.LookupExplorationArgs{
-//				ExplorationGroupId: pulumi.StringRef("456"),
+//				Name: pulumi.StringRef("Error Rate Analysis"),
 //			}, nil)
 //			if err != nil {
 //				return err

@@ -14,7 +14,7 @@ namespace Pulumi.BetterStack
     /// 
     /// ## Example Usage
     /// 
-    /// ### Send incidents to a PagerDuty service as critical
+    /// ### Send as critical
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -24,7 +24,7 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var sendIncidentsToAPagerdutyServiceAsCritical = new BetterStack.IncidentsOutgoingPagerDutyIntegration("send_incidents_to_a_pagerduty_service_as_critical", new()
+    ///     var sendAsCritical = new BetterStack.IncidentsOutgoingPagerDutyIntegration("send_as_critical", new()
     ///     {
     ///         Name = "Production on-call",
     ///         Key = "e93facc04764012d7bfb002500d5d1a6",
@@ -34,7 +34,7 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// ### Send warnings only when an escalation policy step notifies PagerDuty
+    /// ### Only when a policy notifies it
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -44,7 +44,7 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var sendWarningsOnlyWhenAnEscalationPolicyStepNotifiesPagerduty = new BetterStack.IncidentsOutgoingPagerDutyIntegration("send_warnings_only_when_an_escalation_policy_step_notifies_pagerduty", new()
+    ///     var onlyWhenAPolicyNotifiesIt = new BetterStack.IncidentsOutgoingPagerDutyIntegration("only_when_a_policy_notifies_it", new()
     ///     {
     ///         Name = "Staging alerts",
     ///         Key = "a1b2c3d4e5f60718293a4b5c6d7e8f90",
@@ -79,7 +79,7 @@ namespace Pulumi.BetterStack
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to alert this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it. Defaults to true.
+        /// Whether to notify this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's notified only when a step of that policy notifies it. Defaults to true.
         /// </summary>
         [Output("notifyAlongsidePrimaryResponder")]
         public Output<bool> NotifyAlongsidePrimaryResponder { get; private set; } = null!;
@@ -176,7 +176,7 @@ namespace Pulumi.BetterStack
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// Whether to alert this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it. Defaults to true.
+        /// Whether to notify this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's notified only when a step of that policy notifies it. Defaults to true.
         /// </summary>
         [Input("notifyAlongsidePrimaryResponder")]
         public Input<bool>? NotifyAlongsidePrimaryResponder { get; set; }
@@ -224,7 +224,7 @@ namespace Pulumi.BetterStack
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Whether to alert this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it. Defaults to true.
+        /// Whether to notify this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's notified only when a step of that policy notifies it. Defaults to true.
         /// </summary>
         [Input("notifyAlongsidePrimaryResponder")]
         public Input<bool>? NotifyAlongsidePrimaryResponder { get; set; }

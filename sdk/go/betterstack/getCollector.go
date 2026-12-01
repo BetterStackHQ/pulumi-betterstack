@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetCollector(ctx, &betterstack.LookupCollectorArgs{
-//				Name: pulumi.StringRef("Production Kubernetes"),
+//				Name: pulumi.StringRef("Configured K8s Collector"),
 //			}, nil)
 //			if err != nil {
 //				return err

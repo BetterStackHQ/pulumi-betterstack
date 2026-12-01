@@ -13,7 +13,7 @@ namespace Pulumi.BetterStack
     /// The AWS account connected to an 'aws' source, through the IAM role from Better Stack's CloudFormation stack.
     /// 
     /// This resource takes over an object that already exists in Better Stack, named by its `SourceId`, and
-    /// applies the arguments you set to it. It never creates one.
+    /// applies the arguments you set to it. The resource never creates one.
     /// 
     /// Destroying this resource only removes it from the Pulumi state. Nothing changes in Better Stack.
     /// 

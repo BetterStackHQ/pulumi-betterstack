@@ -78,7 +78,7 @@ def get_role(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_role(name="On-call lead")
+    example = betterstack.get_role(name="Team lead")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -107,7 +107,7 @@ def get_role_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_role(name="On-call lead")
+    example = betterstack.get_role(name="Team lead")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

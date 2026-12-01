@@ -13,7 +13,7 @@ namespace Pulumi.BetterStack
     /// An Error tracking Linear integration. The integration sets which errors are filed as Linear issues, with which issue properties, and how errors and issues are kept in sync.
     /// 
     /// This resource takes over an object that already exists in Better Stack, named by its `Id`, and
-    /// applies the arguments you set to it. It never creates one.
+    /// applies the arguments you set to it. The resource never creates one.
     /// 
     /// Destroying this resource only removes it from the Pulumi state. Nothing changes in Better Stack.
     /// 

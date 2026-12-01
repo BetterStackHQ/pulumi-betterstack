@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getCollector({
- *     name: "Production Kubernetes",
+ *     name: "Configured K8s Collector",
  * });
  * ```
  *
@@ -89,7 +89,7 @@ export interface GetCollectorResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getCollector({
- *     name: "Production Kubernetes",
+ *     name: "Configured K8s Collector",
  * });
  * ```
  *

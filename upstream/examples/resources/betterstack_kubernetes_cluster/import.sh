@@ -1,0 +1,1 @@
+terraform import betterstack_kubernetes_cluster.example 12345

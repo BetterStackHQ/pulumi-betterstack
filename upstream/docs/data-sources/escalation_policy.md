@@ -13,7 +13,7 @@ An escalation policy decides who we notify about an incident, in what order, and
 
 ```terraform
 data "betterstack_escalation_policy" "example" {
-  name = "Standard Escalation Policy"
+  name = "On-call, then the whole team"
 }
 ```
 

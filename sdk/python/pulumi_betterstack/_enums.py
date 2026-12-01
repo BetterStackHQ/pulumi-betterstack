@@ -14,6 +14,9 @@ __all__ = [
     'AlertType',
     'ApplicationPlatform',
     'CatalogRelationMatchMode',
+    'CertificateType',
+    'ClickHouseScheduledSnapshotFrequency',
+    'ClickHouseTerm',
     'CollectorPlatform',
     'CollectorTargetKind',
     'CollectorTargetScheme',
@@ -32,6 +35,8 @@ __all__ = [
     'ExplorationSourceType',
     'ExtractedMetricBuildType',
     'ExtractedMetricType',
+    'FirewallRuleDirection',
+    'FirewallRuleProtocol',
     'IncidentsAmazonSnsIntegrationAcknowledgedRuleType',
     'IncidentsAmazonSnsIntegrationResolvedRuleType',
     'IncidentsAmazonSnsIntegrationStartedRuleType',
@@ -47,15 +52,44 @@ __all__ = [
     'IncidentsOutgoingPagerDutyIntegrationSeverity',
     'IncidentsOutgoingWebhookIntegrationMetadataApiVersion',
     'IncidentsOutgoingWebhookIntegrationTriggerType',
+    'KafkaTerm',
+    'KafkaTopicCleanupPolicy',
+    'KubernetesScheduledSnapshotFrequency',
+    'LoadBalancerAlgorithm',
+    'LoadBalancerServiceProtocol',
+    'LoadBalancerServiceProxyProtocol',
+    'LoadBalancerTargetType',
+    'LoadBalancerTerm',
     'MetadataMode',
     'MonitorIpVersion',
     'MonitorType',
+    'MySQLScheduledSnapshotFrequency',
+    'MySQLTerm',
+    'ObjectCacheEvictionPolicy',
+    'ObjectCacheTerm',
     'OnCallRotationRotationInterval',
+    'OtlpStatus',
+    'OtlpTemporality',
+    'PlacementGroupPlacementType',
+    'PostgresScheduledSnapshotFrequency',
+    'PostgresTerm',
+    'ReservedIpTerm',
+    'ReservedIpType',
+    'ScheduledSnapshotFrequency',
+    'ScheduledVolumeSnapshotFrequency',
+    'ServerTerm',
     'SourcePlatform',
     'StatusPageDesign',
     'StatusPageLayout',
     'StatusPageTheme',
     'TeamMemberRole',
+    'ValkeyEvictionPolicy',
+    'ValkeyPersistence',
+    'ValkeyScheduledSnapshotFrequency',
+    'ValkeyTerm',
+    'VolumeFormat',
+    'VolumeType',
+    'WebhookStatus',
 ]
 
 
@@ -204,6 +238,26 @@ class ApplicationPlatform(_builtins.str, Enum):
 class CatalogRelationMatchMode(_builtins.str, Enum):
     ANY = "any"
     ALL = "all"
+
+
+@pulumi.type_token("betterstack:index/certificateType:CertificateType")
+class CertificateType(_builtins.str, Enum):
+    UPLOADED = "uploaded"
+    MANAGED = "managed"
+
+
+@pulumi.type_token("betterstack:index/clickHouseScheduledSnapshotFrequency:ClickHouseScheduledSnapshotFrequency")
+class ClickHouseScheduledSnapshotFrequency(_builtins.str, Enum):
+    HOURLY = "hourly"
+    DAILY = "daily"
+    WEEKLY = "weekly"
+    MONTHLY = "monthly"
+
+
+@pulumi.type_token("betterstack:index/clickHouseTerm:ClickHouseTerm")
+class ClickHouseTerm(_builtins.str, Enum):
+    MONTHLY = "monthly"
+    ANNUAL = "annual"
 
 
 @pulumi.type_token("betterstack:index/collectorPlatform:CollectorPlatform")
@@ -361,6 +415,22 @@ class ExtractedMetricType(_builtins.str, Enum):
     BOOLEAN = "boolean"
 
 
+@pulumi.type_token("betterstack:index/firewallRuleDirection:FirewallRuleDirection")
+class FirewallRuleDirection(_builtins.str, Enum):
+    INBOUND = "inbound"
+    OUTBOUND = "outbound"
+
+
+@pulumi.type_token("betterstack:index/firewallRuleProtocol:FirewallRuleProtocol")
+class FirewallRuleProtocol(_builtins.str, Enum):
+    TCP = "tcp"
+    UDP = "udp"
+    ICMP = "icmp"
+    GRE = "gre"
+    ESP = "esp"
+    ANY = "any"
+
+
 @pulumi.type_token("betterstack:index/incidentsAmazonSnsIntegrationAcknowledgedRuleType:IncidentsAmazonSnsIntegrationAcknowledgedRuleType")
 class IncidentsAmazonSnsIntegrationAcknowledgedRuleType(_builtins.str, Enum):
     UNUSED = "unused"
@@ -466,6 +536,61 @@ class IncidentsOutgoingWebhookIntegrationTriggerType(_builtins.str, Enum):
     MONITOR_CHANGE = "monitor_change"
 
 
+@pulumi.type_token("betterstack:index/kafkaTerm:KafkaTerm")
+class KafkaTerm(_builtins.str, Enum):
+    MONTHLY = "monthly"
+    ANNUAL = "annual"
+
+
+@pulumi.type_token("betterstack:index/kafkaTopicCleanupPolicy:KafkaTopicCleanupPolicy")
+class KafkaTopicCleanupPolicy(_builtins.str, Enum):
+    DELETE = "delete"
+    COMPACT = "compact"
+    COMPACT_DELETE = "compact_delete"
+
+
+@pulumi.type_token("betterstack:index/kubernetesScheduledSnapshotFrequency:KubernetesScheduledSnapshotFrequency")
+class KubernetesScheduledSnapshotFrequency(_builtins.str, Enum):
+    HOURLY = "hourly"
+    DAILY = "daily"
+    WEEKLY = "weekly"
+    MONTHLY = "monthly"
+
+
+@pulumi.type_token("betterstack:index/loadBalancerAlgorithm:LoadBalancerAlgorithm")
+class LoadBalancerAlgorithm(_builtins.str, Enum):
+    ROUND_ROBIN = "round_robin"
+    LEAST_CONNECTIONS = "least_connections"
+    SOURCE_IP = "source_ip"
+
+
+@pulumi.type_token("betterstack:index/loadBalancerServiceProtocol:LoadBalancerServiceProtocol")
+class LoadBalancerServiceProtocol(_builtins.str, Enum):
+    TCP = "tcp"
+    HTTP = "http"
+    HTTPS = "https"
+    UDP = "udp"
+
+
+@pulumi.type_token("betterstack:index/loadBalancerServiceProxyProtocol:LoadBalancerServiceProxyProtocol")
+class LoadBalancerServiceProxyProtocol(_builtins.str, Enum):
+    DISABLED = "disabled"
+    V1 = "v1"
+    V2 = "v2"
+
+
+@pulumi.type_token("betterstack:index/loadBalancerTargetType:LoadBalancerTargetType")
+class LoadBalancerTargetType(_builtins.str, Enum):
+    SERVER = "server"
+    LABEL_SELECTOR = "label_selector"
+
+
+@pulumi.type_token("betterstack:index/loadBalancerTerm:LoadBalancerTerm")
+class LoadBalancerTerm(_builtins.str, Enum):
+    MONTHLY = "monthly"
+    ANNUAL = "annual"
+
+
 @pulumi.type_token("betterstack:index/metadataMode:MetadataMode")
 class MetadataMode(_builtins.str, Enum):
     REPLACE = "replace"
@@ -494,11 +619,103 @@ class MonitorType(_builtins.str, Enum):
     PLAYWRIGHT = "playwright"
 
 
+@pulumi.type_token("betterstack:index/mySQLScheduledSnapshotFrequency:MySQLScheduledSnapshotFrequency")
+class MySQLScheduledSnapshotFrequency(_builtins.str, Enum):
+    HOURLY = "hourly"
+    DAILY = "daily"
+    WEEKLY = "weekly"
+    MONTHLY = "monthly"
+
+
+@pulumi.type_token("betterstack:index/mySQLTerm:MySQLTerm")
+class MySQLTerm(_builtins.str, Enum):
+    MONTHLY = "monthly"
+    ANNUAL = "annual"
+
+
+@pulumi.type_token("betterstack:index/objectCacheEvictionPolicy:ObjectCacheEvictionPolicy")
+class ObjectCacheEvictionPolicy(_builtins.str, Enum):
+    LEAST_FREQUENTLY_USED = "least_frequently_used"
+    LEAST_RECENTLY_USED = "least_recently_used"
+
+
+@pulumi.type_token("betterstack:index/objectCacheTerm:ObjectCacheTerm")
+class ObjectCacheTerm(_builtins.str, Enum):
+    MONTHLY = "monthly"
+    ANNUAL = "annual"
+
+
 @pulumi.type_token("betterstack:index/onCallRotationRotationInterval:OnCallRotationRotationInterval")
 class OnCallRotationRotationInterval(_builtins.str, Enum):
     HOUR = "hour"
     DAY = "day"
     WEEK = "week"
+
+
+@pulumi.type_token("betterstack:index/otlpStatus:OtlpStatus")
+class OtlpStatus(_builtins.str, Enum):
+    ACTIVE = "active"
+    PAUSED = "paused"
+
+
+@pulumi.type_token("betterstack:index/otlpTemporality:OtlpTemporality")
+class OtlpTemporality(_builtins.str, Enum):
+    CUMULATIVE = "cumulative"
+    DELTA = "delta"
+
+
+@pulumi.type_token("betterstack:index/placementGroupPlacementType:PlacementGroupPlacementType")
+class PlacementGroupPlacementType(_builtins.str, Enum):
+    SPREAD = "spread"
+    COMPACT = "compact"
+
+
+@pulumi.type_token("betterstack:index/postgresScheduledSnapshotFrequency:PostgresScheduledSnapshotFrequency")
+class PostgresScheduledSnapshotFrequency(_builtins.str, Enum):
+    HOURLY = "hourly"
+    DAILY = "daily"
+    WEEKLY = "weekly"
+    MONTHLY = "monthly"
+
+
+@pulumi.type_token("betterstack:index/postgresTerm:PostgresTerm")
+class PostgresTerm(_builtins.str, Enum):
+    MONTHLY = "monthly"
+    ANNUAL = "annual"
+
+
+@pulumi.type_token("betterstack:index/reservedIpTerm:ReservedIpTerm")
+class ReservedIpTerm(_builtins.str, Enum):
+    MONTHLY = "monthly"
+    ANNUAL = "annual"
+
+
+@pulumi.type_token("betterstack:index/reservedIpType:ReservedIpType")
+class ReservedIpType(_builtins.str, Enum):
+    IPV4 = "ipv4"
+    IPV6 = "ipv6"
+
+
+@pulumi.type_token("betterstack:index/scheduledSnapshotFrequency:ScheduledSnapshotFrequency")
+class ScheduledSnapshotFrequency(_builtins.str, Enum):
+    HOURLY = "hourly"
+    DAILY = "daily"
+    WEEKLY = "weekly"
+    MONTHLY = "monthly"
+
+
+@pulumi.type_token("betterstack:index/scheduledVolumeSnapshotFrequency:ScheduledVolumeSnapshotFrequency")
+class ScheduledVolumeSnapshotFrequency(_builtins.str, Enum):
+    HOURLY = "hourly"
+    DAILY = "daily"
+    WEEKLY = "weekly"
+    MONTHLY = "monthly"
+
+
+@pulumi.type_token("betterstack:index/serverTerm:ServerTerm")
+class ServerTerm(_builtins.str, Enum):
+    MONTHLY = "monthly"
+    ANNUAL = "annual"
 
 
 @pulumi.type_token("betterstack:index/sourcePlatform:SourcePlatform")
@@ -589,3 +806,52 @@ class TeamMemberRole(_builtins.str, Enum):
     RESPONDER = "responder"
     MEMBER = "member"
     CUSTOM = "custom"
+
+
+@pulumi.type_token("betterstack:index/valkeyEvictionPolicy:ValkeyEvictionPolicy")
+class ValkeyEvictionPolicy(_builtins.str, Enum):
+    NOEVICTION = "noeviction"
+    ALLKEYS_LRU = "allkeys-lru"
+    ALLKEYS_LFU = "allkeys-lfu"
+    ALLKEYS_RANDOM = "allkeys-random"
+    VOLATILE_LRU = "volatile-lru"
+    VOLATILE_LFU = "volatile-lfu"
+    VOLATILE_RANDOM = "volatile-random"
+    VOLATILE_TTL = "volatile-ttl"
+
+
+@pulumi.type_token("betterstack:index/valkeyPersistence:ValkeyPersistence")
+class ValkeyPersistence(_builtins.str, Enum):
+    RDB = "rdb"
+    NONE = "none"
+
+
+@pulumi.type_token("betterstack:index/valkeyScheduledSnapshotFrequency:ValkeyScheduledSnapshotFrequency")
+class ValkeyScheduledSnapshotFrequency(_builtins.str, Enum):
+    HOURLY = "hourly"
+    DAILY = "daily"
+    WEEKLY = "weekly"
+    MONTHLY = "monthly"
+
+
+@pulumi.type_token("betterstack:index/valkeyTerm:ValkeyTerm")
+class ValkeyTerm(_builtins.str, Enum):
+    MONTHLY = "monthly"
+    ANNUAL = "annual"
+
+
+@pulumi.type_token("betterstack:index/volumeFormat:VolumeFormat")
+class VolumeFormat(_builtins.str, Enum):
+    EXT4 = "ext4"
+    XFS = "xfs"
+
+
+@pulumi.type_token("betterstack:index/volumeType:VolumeType")
+class VolumeType(_builtins.str, Enum):
+    NVME = "nvme"
+
+
+@pulumi.type_token("betterstack:index/webhookStatus:WebhookStatus")
+class WebhookStatus(_builtins.str, Enum):
+    ACTIVE = "active"
+    PAUSED = "paused"

@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getExploration({
- *     explorationGroupId: "456",
+ *     name: "Error Rate Analysis",
  * });
  * ```
  *
@@ -76,7 +76,7 @@ export interface GetExplorationResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getExploration({
- *     explorationGroupId: "456",
+ *     name: "Error Rate Analysis",
  * });
  * ```
  *

@@ -102,7 +102,7 @@ import (
 //
 // ## Import
 //
-// Import an existing team member by its ID. Its ID is its e-mail address, such as `alice@example.com`.
+// Import an existing team member by its ID. The ID is the e-mail address, such as `alice@example.com`.
 //
 // ```sh
 // $ pulumi import betterstack:index/teamMember:TeamMember example alice@example.com
@@ -112,7 +112,7 @@ type TeamMember struct {
 
 	// When the user account was created. Absent on a pending invitation.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
-	// Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
 	// E-mail address. Required to invite, and can't be changed afterward.
 	Email pulumi.StringOutput `pulumi:"email"`
@@ -167,7 +167,7 @@ func GetTeamMember(ctx *pulumi.Context,
 type teamMemberState struct {
 	// When the user account was created. Absent on a pending invitation.
 	CreatedAt *string `pulumi:"createdAt"`
-	// Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// E-mail address. Required to invite, and can't be changed afterward.
 	Email *string `pulumi:"email"`
@@ -190,7 +190,7 @@ type teamMemberState struct {
 type TeamMemberState struct {
 	// When the user account was created. Absent on a pending invitation.
 	CreatedAt pulumi.StringPtrInput
-	// Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
 	// E-mail address. Required to invite, and can't be changed afterward.
 	Email pulumi.StringPtrInput
@@ -215,7 +215,7 @@ func (TeamMemberState) ElementType() reflect.Type {
 }
 
 type teamMemberArgs struct {
-	// Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// E-mail address. Required to invite, and can't be changed afterward.
 	Email string `pulumi:"email"`
@@ -229,7 +229,7 @@ type teamMemberArgs struct {
 
 // The set of arguments for constructing a TeamMember resource.
 type TeamMemberArgs struct {
-	// Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
 	// E-mail address. Required to invite, and can't be changed afterward.
 	Email pulumi.StringInput
@@ -333,7 +333,7 @@ func (o TeamMemberOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *TeamMember) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+// Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 func (o TeamMemberOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v *TeamMember) pulumi.BoolOutput { return v.DeletionProtection }).(pulumi.BoolOutput)
 }

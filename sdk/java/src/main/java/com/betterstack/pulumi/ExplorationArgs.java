@@ -114,14 +114,14 @@ public final class ExplorationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The chart&#39;s queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A &#39;sql_expression&#39; query uses `sqlQuery` and `sourceVariable`. A &#39;tail_query&#39; uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than &#39;line_chart&#39;, is refused.
+     * The chart&#39;s queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A &#39;sql_expression&#39; query uses `sqlQuery` and `sourceVariable`. A &#39;tail_query&#39; uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than &#39;line_chart&#39;, is refused.
      * 
      */
     @Import(name="queries", required=true)
     private Output<List<ExplorationQueryArgs>> queries;
 
     /**
-     * @return The chart&#39;s queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A &#39;sql_expression&#39; query uses `sqlQuery` and `sourceVariable`. A &#39;tail_query&#39; uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than &#39;line_chart&#39;, is refused.
+     * @return The chart&#39;s queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A &#39;sql_expression&#39; query uses `sqlQuery` and `sourceVariable`. A &#39;tail_query&#39; uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than &#39;line_chart&#39;, is refused.
      * 
      */
     public Output<List<ExplorationQueryArgs>> queries() {
@@ -369,7 +369,7 @@ public final class ExplorationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param queries The chart&#39;s queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A &#39;sql_expression&#39; query uses `sqlQuery` and `sourceVariable`. A &#39;tail_query&#39; uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than &#39;line_chart&#39;, is refused.
+         * @param queries The chart&#39;s queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A &#39;sql_expression&#39; query uses `sqlQuery` and `sourceVariable`. A &#39;tail_query&#39; uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than &#39;line_chart&#39;, is refused.
          * 
          * @return builder
          * 
@@ -380,7 +380,7 @@ public final class ExplorationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param queries The chart&#39;s queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A &#39;sql_expression&#39; query uses `sqlQuery` and `sourceVariable`. A &#39;tail_query&#39; uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than &#39;line_chart&#39;, is refused.
+         * @param queries The chart&#39;s queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A &#39;sql_expression&#39; query uses `sqlQuery` and `sourceVariable`. A &#39;tail_query&#39; uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than &#39;line_chart&#39;, is refused.
          * 
          * @return builder
          * 
@@ -390,7 +390,7 @@ public final class ExplorationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param queries The chart&#39;s queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A &#39;sql_expression&#39; query uses `sqlQuery` and `sourceVariable`. A &#39;tail_query&#39; uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than &#39;line_chart&#39;, is refused.
+         * @param queries The chart&#39;s queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A &#39;sql_expression&#39; query uses `sqlQuery` and `sourceVariable`. A &#39;tail_query&#39; uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than &#39;line_chart&#39;, is refused.
          * 
          * @return builder
          * 

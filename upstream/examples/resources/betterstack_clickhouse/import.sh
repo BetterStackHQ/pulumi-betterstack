@@ -1,0 +1,1 @@
+terraform import betterstack_clickhouse.example 12345

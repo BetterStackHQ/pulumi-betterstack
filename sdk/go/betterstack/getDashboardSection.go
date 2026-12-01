@@ -29,7 +29,7 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetDashboardSection(ctx, &betterstack.LookupDashboardSectionArgs{
 //				DashboardId: "12345",
-//				Name:        pulumi.StringRef("Key Metrics"),
+//				Name:        pulumi.StringRef("Errors"),
 //			}, nil)
 //			if err != nil {
 //				return err

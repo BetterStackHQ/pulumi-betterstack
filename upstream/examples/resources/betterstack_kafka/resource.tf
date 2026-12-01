@@ -1,0 +1,9 @@
+provider "betterstack" {
+  availability_zone = "us-west-2a"
+}
+
+resource "betterstack_kafka" "example" {
+  name    = "example"
+  type    = "KA1"
+  team_id = "t123"
+}

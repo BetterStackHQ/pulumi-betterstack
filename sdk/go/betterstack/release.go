@@ -23,7 +23,7 @@ import (
 //
 // ## Example Usage
 //
-// ### Create a release
+// ### Register a release of an application
 //
 // ```go
 // package main
@@ -37,9 +37,16 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewRelease(ctx, "example", &betterstack.ReleaseArgs{
+//			web, err := betterstack.NewApplication(ctx, "web", &betterstack.ApplicationArgs{
+//				Name:     pulumi.String("web-app"),
+//				Platform: pulumi.String(betterstack.ApplicationPlatformRubyErrors),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = betterstack.NewRelease(ctx, "v1_2_3", &betterstack.ReleaseArgs{
 //				Version:       pulumi.String("v1.2.3"),
-//				ApplicationId: pulumi.String("123"),
+//				ApplicationId: web.ID(),
 //				Environments: []string{
 //					"production",
 //				},
@@ -67,9 +74,16 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewRelease(ctx, "register_a_commit_deployed_to_staging", &betterstack.ReleaseArgs{
+//			web, err := betterstack.NewApplication(ctx, "web", &betterstack.ApplicationArgs{
+//				Name:     pulumi.String("web-app"),
+//				Platform: pulumi.String(betterstack.ApplicationPlatformRubyErrors),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = betterstack.NewRelease(ctx, "staging", &betterstack.ReleaseArgs{
 //				Version:       pulumi.String("9f3c2a1"),
-//				ApplicationId: pulumi.String("123"),
+//				ApplicationId: web.ID(),
 //				Environments: []string{
 //					"staging",
 //				},

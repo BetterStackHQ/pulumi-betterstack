@@ -21,11 +21,11 @@ import javax.annotation.Nullable;
  * 
  * ## Example Usage
  * 
- * ### Forward incidents to a Splunk On-Call routing key
+ * ### Forward every incident
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -45,7 +45,7 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var forwardIncidentsToASplunkOnCallRoutingKey = new IncidentsSplunkOnCallIntegration("forwardIncidentsToASplunkOnCallRoutingKey", IncidentsSplunkOnCallIntegrationArgs.builder()
+ *         var forwardEveryIncident = new IncidentsSplunkOnCallIntegration("forwardEveryIncident", IncidentsSplunkOnCallIntegrationArgs.builder()
  *             .name("Production alerts")
  *             .url("https://alert.victorops.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/production")
  *             .build());
@@ -55,11 +55,11 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * ### Forward only when an escalation policy step notifies Splunk On-Call
+ * ### Only when a policy notifies it
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -79,7 +79,7 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var forwardOnlyWhenAnEscalationPolicyStepNotifiesSplunkOnCall = new IncidentsSplunkOnCallIntegration("forwardOnlyWhenAnEscalationPolicyStepNotifiesSplunkOnCall", IncidentsSplunkOnCallIntegrationArgs.builder()
+ *         var onlyWhenAPolicyNotifiesIt = new IncidentsSplunkOnCallIntegration("onlyWhenAPolicyNotifiesIt", IncidentsSplunkOnCallIntegrationArgs.builder()
  *             .name("Database escalations")
  *             .url("https://alert.victorops.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/database")
  *             .notifyAlongsidePrimaryResponder(false)
@@ -90,7 +90,7 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * &gt; Use only IDs from [List Splunk On-Call integrations](https://betterstack.com/docs/uptime/api/list-all-splunk-on-call-integrations/). Getting, updating or deleting a Splunk On-Call integration also accepts the ID of an outgoing webhook integration, and then acts on that webhook.
+ * &gt; Updating or deleting a Splunk On-Call integration with the ID of an outgoing webhook integration acts on that webhook. Use only IDs from [List Splunk On-Call integrations](https://betterstack.com/docs/uptime/api/list-all-splunk-on-call-integrations/).
  * 
  * ## Import
  * 

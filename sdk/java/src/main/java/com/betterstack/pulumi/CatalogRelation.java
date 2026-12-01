@@ -26,7 +26,7 @@ import javax.annotation.Nullable;
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -47,7 +47,7 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var trackWhoOwnsEachService = new CatalogRelation("trackWhoOwnsEachService", CatalogRelationArgs.builder()
+ *         var services = new CatalogRelation("services", CatalogRelationArgs.builder()
  *             .name("Services")
  *             .attributes(            
  *                 CatalogRelationAttributeArgs.builder()
@@ -68,7 +68,7 @@ import javax.annotation.Nullable;
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -89,7 +89,7 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var matchAlertsByServiceAndEnvironmentTogether = new CatalogRelation("matchAlertsByServiceAndEnvironmentTogether", CatalogRelationArgs.builder()
+ *         var serviceEnvironments = new CatalogRelation("serviceEnvironments", CatalogRelationArgs.builder()
  *             .name("Service environments")
  *             .description("Who owns each service in each environment")
  *             .matchMode("all")

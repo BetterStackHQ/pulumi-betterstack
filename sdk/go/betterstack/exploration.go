@@ -16,7 +16,7 @@ import (
 //
 // ## Example Usage
 //
-// ### Create an exploration
+// ### Chart the error rate
 //
 // ```go
 // package main
@@ -30,43 +30,15 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewExploration(ctx, "example", &betterstack.ExplorationArgs{
-//				Name:          pulumi.String("Error Rate Analysis"),
-//				DateRangeFrom: pulumi.String("now-3h"),
-//				DateRangeTo:   pulumi.String("now"),
+//			_, err := betterstack.NewExploration(ctx, "errors", &betterstack.ExplorationArgs{
+//				Name: pulumi.String("Error Rate Analysis"),
 //				Chart: &betterstack.ExplorationChartArgs{
-//					ChartType:   pulumi.String("line_chart"),
-//					Description: pulumi.String("Shows error rates across all services"),
-//					Settings: &betterstack.ExplorationChartSettingsArgs{
-//						Unit:          pulumi.String("auto"),
-//						DecimalPlaces: pulumi.Int(0),
-//						Legend:        pulumi.String("shown_below"),
-//						Stacking:      pulumi.String("dont_stack"),
-//					},
+//					ChartType: pulumi.String("line_chart"),
 //				},
 //				Queries: betterstack.ExplorationQueryArray{
 //					&betterstack.ExplorationQueryArgs{
-//						Name:           pulumi.String("Main Query"),
-//						QueryType:      pulumi.String("sql_expression"),
-//						SqlQuery:       pulumi.String("SELECT {{time}} AS time, count(*) AS value\nFROM {{source}}\nWHERE dt BETWEEN {{start_time}} AND {{end_time}}\n  [[ AND match(JSONExtractString(raw, 'level'), {{level}}) ]]\nGROUP BY time"),
-//						SourceVariable: pulumi.String("source"),
-//					},
-//				},
-//				Variables: betterstack.ExplorationVariableArray{
-//					&betterstack.ExplorationVariableArgs{
-//						Name:         pulumi.String("source"),
-//						VariableType: pulumi.String("source"),
-//						Values: pulumi.StringArray{
-//							pulumi.String("123"),
-//						},
-//					},
-//					&betterstack.ExplorationVariableArgs{
-//						Name:                pulumi.String("level"),
-//						VariableType:        pulumi.String("select_with_sql"),
-//						Values:              pulumi.StringArray{},
-//						DefaultValues:       pulumi.StringArray{},
-//						SqlDefinition:       pulumi.String("JSONExtractString(raw, 'level')"),
-//						AllowMultipleValues: pulumi.Bool(true),
+//						QueryType: pulumi.String("sql_expression"),
+//						SqlQuery:  pulumi.String("SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time"),
 //					},
 //				},
 //			})
@@ -79,7 +51,7 @@ import (
 //
 // ```
 //
-// ### In an exploration group
+// ### Keep an exploration in a group
 //
 // ```go
 // package main
@@ -93,52 +65,24 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			example, err := betterstack.NewExplorationGroup(ctx, "example", &betterstack.ExplorationGroupArgs{
+//			production, err := betterstack.NewExplorationGroup(ctx, "production", &betterstack.ExplorationGroupArgs{
 //				Name: pulumi.String("Production Monitoring"),
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			_, err = betterstack.NewExploration(ctx, "in_exploration_group", &betterstack.ExplorationArgs{
-//				Name:          pulumi.String("Error Rate Analysis"),
-//				DateRangeFrom: pulumi.String("now-3h"),
-//				DateRangeTo:   pulumi.String("now"),
+//			_, err = betterstack.NewExploration(ctx, "grouped_errors", &betterstack.ExplorationArgs{
+//				Name:               pulumi.String("Error Rate Analysis"),
+//				ExplorationGroupId: production.ID(),
 //				Chart: &betterstack.ExplorationChartArgs{
-//					ChartType:   pulumi.String("line_chart"),
-//					Description: pulumi.String("Shows error rates across all services"),
-//					Settings: &betterstack.ExplorationChartSettingsArgs{
-//						Unit:          pulumi.String("auto"),
-//						DecimalPlaces: pulumi.Int(0),
-//						Legend:        pulumi.String("shown_below"),
-//						Stacking:      pulumi.String("dont_stack"),
-//					},
+//					ChartType: pulumi.String("line_chart"),
 //				},
 //				Queries: betterstack.ExplorationQueryArray{
 //					&betterstack.ExplorationQueryArgs{
-//						Name:           pulumi.String("Main Query"),
-//						QueryType:      pulumi.String("sql_expression"),
-//						SqlQuery:       pulumi.String("SELECT {{time}} AS time, count(*) AS value\nFROM {{source}}\nWHERE dt BETWEEN {{start_time}} AND {{end_time}}\n  [[ AND match(JSONExtractString(raw, 'level'), {{level}}) ]]\nGROUP BY time"),
-//						SourceVariable: pulumi.String("source"),
+//						QueryType: pulumi.String("sql_expression"),
+//						SqlQuery:  pulumi.String("SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time"),
 //					},
 //				},
-//				Variables: betterstack.ExplorationVariableArray{
-//					&betterstack.ExplorationVariableArgs{
-//						Name:         pulumi.String("source"),
-//						VariableType: pulumi.String("source"),
-//						Values: pulumi.StringArray{
-//							pulumi.String("123"),
-//						},
-//					},
-//					&betterstack.ExplorationVariableArgs{
-//						Name:                pulumi.String("level"),
-//						VariableType:        pulumi.String("select_with_sql"),
-//						Values:              pulumi.StringArray{},
-//						DefaultValues:       pulumi.StringArray{},
-//						SqlDefinition:       pulumi.String("JSONExtractString(raw, 'level')"),
-//						AllowMultipleValues: pulumi.Bool(true),
-//					},
-//				},
-//				ExplorationGroupId: example.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -177,7 +121,7 @@ type Exploration struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The Explore the exploration lives in. Leave it out on create to put the exploration in Telemetry's Explore. A funnel over web events goes in RUM's Explore instead. Changing it moves the exploration to the other Explore. 'telemetry': Telemetry's Explore. 'rum': RUM's Explore, which reads an application's web events only.
 	Product pulumi.StringOutput `pulumi:"product"`
-	// The chart's queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A 'sql_expression' query uses `sqlQuery` and `sourceVariable`. A 'tail_query' uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
+	// The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A 'sql_expression' query uses `sqlQuery` and `sourceVariable`. A 'tail_query' uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
 	Queries ExplorationQueryArrayOutput `pulumi:"queries"`
 	// ID of the source a funnel reads. Required when creating a funnel, and accepted only then. Other explorations pick their sources in the 'source' variable. Better Stack never returns it, so Pulumi keeps the value you set.
 	SourceId pulumi.StringOutput `pulumi:"sourceId"`
@@ -246,7 +190,7 @@ type explorationState struct {
 	Name *string `pulumi:"name"`
 	// The Explore the exploration lives in. Leave it out on create to put the exploration in Telemetry's Explore. A funnel over web events goes in RUM's Explore instead. Changing it moves the exploration to the other Explore. 'telemetry': Telemetry's Explore. 'rum': RUM's Explore, which reads an application's web events only.
 	Product *string `pulumi:"product"`
-	// The chart's queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A 'sql_expression' query uses `sqlQuery` and `sourceVariable`. A 'tail_query' uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
+	// The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A 'sql_expression' query uses `sqlQuery` and `sourceVariable`. A 'tail_query' uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
 	Queries []ExplorationQuery `pulumi:"queries"`
 	// ID of the source a funnel reads. Required when creating a funnel, and accepted only then. Other explorations pick their sources in the 'source' variable. Better Stack never returns it, so Pulumi keeps the value you set.
 	SourceId *string `pulumi:"sourceId"`
@@ -277,7 +221,7 @@ type ExplorationState struct {
 	Name pulumi.StringPtrInput
 	// The Explore the exploration lives in. Leave it out on create to put the exploration in Telemetry's Explore. A funnel over web events goes in RUM's Explore instead. Changing it moves the exploration to the other Explore. 'telemetry': Telemetry's Explore. 'rum': RUM's Explore, which reads an application's web events only.
 	Product pulumi.StringPtrInput
-	// The chart's queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A 'sql_expression' query uses `sqlQuery` and `sourceVariable`. A 'tail_query' uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
+	// The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A 'sql_expression' query uses `sqlQuery` and `sourceVariable`. A 'tail_query' uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
 	Queries ExplorationQueryArrayInput
 	// ID of the source a funnel reads. Required when creating a funnel, and accepted only then. Other explorations pick their sources in the 'source' variable. Better Stack never returns it, so Pulumi keeps the value you set.
 	SourceId pulumi.StringPtrInput
@@ -310,7 +254,7 @@ type explorationArgs struct {
 	Name string `pulumi:"name"`
 	// The Explore the exploration lives in. Leave it out on create to put the exploration in Telemetry's Explore. A funnel over web events goes in RUM's Explore instead. Changing it moves the exploration to the other Explore. 'telemetry': Telemetry's Explore. 'rum': RUM's Explore, which reads an application's web events only.
 	Product *string `pulumi:"product"`
-	// The chart's queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A 'sql_expression' query uses `sqlQuery` and `sourceVariable`. A 'tail_query' uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
+	// The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A 'sql_expression' query uses `sqlQuery` and `sourceVariable`. A 'tail_query' uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
 	Queries []ExplorationQuery `pulumi:"queries"`
 	// ID of the source a funnel reads. Required when creating a funnel, and accepted only then. Other explorations pick their sources in the 'source' variable. Better Stack never returns it, so Pulumi keeps the value you set.
 	SourceId *string `pulumi:"sourceId"`
@@ -336,7 +280,7 @@ type ExplorationArgs struct {
 	Name pulumi.StringInput
 	// The Explore the exploration lives in. Leave it out on create to put the exploration in Telemetry's Explore. A funnel over web events goes in RUM's Explore instead. Changing it moves the exploration to the other Explore. 'telemetry': Telemetry's Explore. 'rum': RUM's Explore, which reads an application's web events only.
 	Product pulumi.StringPtrInput
-	// The chart's queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A 'sql_expression' query uses `sqlQuery` and `sourceVariable`. A 'tail_query' uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
+	// The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A 'sql_expression' query uses `sqlQuery` and `sourceVariable`. A 'tail_query' uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
 	Queries ExplorationQueryArrayInput
 	// ID of the source a funnel reads. Required when creating a funnel, and accepted only then. Other explorations pick their sources in the 'source' variable. Better Stack never returns it, so Pulumi keeps the value you set.
 	SourceId pulumi.StringPtrInput
@@ -470,7 +414,7 @@ func (o ExplorationOutput) Product() pulumi.StringOutput {
 	return o.ApplyT(func(v *Exploration) pulumi.StringOutput { return v.Product }).(pulumi.StringOutput)
 }
 
-// The chart's queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A 'sql_expression' query uses `sqlQuery` and `sourceVariable`. A 'tail_query' uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
+// The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A 'sql_expression' query uses `sqlQuery` and `sourceVariable`. A 'tail_query' uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
 func (o ExplorationOutput) Queries() ExplorationQueryArrayOutput {
 	return o.ApplyT(func(v *Exploration) ExplorationQueryArrayOutput { return v.Queries }).(ExplorationQueryArrayOutput)
 }

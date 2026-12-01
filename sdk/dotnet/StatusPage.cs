@@ -208,13 +208,13 @@ namespace Pulumi.BetterStack
         public Output<string?> DarkLogoRemoteUrl { get; private set; } = null!;
 
         /// <summary>
-        /// The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+        /// The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         /// </summary>
         [Output("darkLogoUrl")]
         public Output<string?> DarkLogoUrl { get; private set; } = null!;
 
         /// <summary>
-        /// Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        /// Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         /// </summary>
         [Output("deletionProtection")]
         public Output<bool> DeletionProtection { get; private set; } = null!;
@@ -226,7 +226,7 @@ namespace Pulumi.BetterStack
         public Output<string> Design { get; private set; } = null!;
 
         /// <summary>
-        /// The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+        /// The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
         /// </summary>
         [Output("faviconRemoteUrl")]
         public Output<string?> FaviconRemoteUrl { get; private set; } = null!;
@@ -274,7 +274,7 @@ namespace Pulumi.BetterStack
         public Output<string?> LogoRemoteUrl { get; private set; } = null!;
 
         /// <summary>
-        /// The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+        /// The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         /// </summary>
         [Output("logoUrl")]
         public Output<string?> LogoUrl { get; private set; } = null!;
@@ -505,13 +505,13 @@ namespace Pulumi.BetterStack
         public Input<string>? DarkLogoRemoteUrl { get; set; }
 
         /// <summary>
-        /// The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+        /// The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         /// </summary>
         [Input("darkLogoUrl")]
         public Input<string>? DarkLogoUrl { get; set; }
 
         /// <summary>
-        /// Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        /// Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         /// </summary>
         [Input("deletionProtection")]
         public Input<bool>? DeletionProtection { get; set; }
@@ -523,7 +523,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.StatusPageDesign>? Design { get; set; }
 
         /// <summary>
-        /// The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+        /// The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
         /// </summary>
         [Input("faviconRemoteUrl")]
         public Input<string>? FaviconRemoteUrl { get; set; }
@@ -571,7 +571,7 @@ namespace Pulumi.BetterStack
         public Input<string>? LogoRemoteUrl { get; set; }
 
         /// <summary>
-        /// The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+        /// The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         /// </summary>
         [Input("logoUrl")]
         public Input<string>? LogoUrl { get; set; }
@@ -781,13 +781,13 @@ namespace Pulumi.BetterStack
         public Input<string>? DarkLogoRemoteUrl { get; set; }
 
         /// <summary>
-        /// The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+        /// The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         /// </summary>
         [Input("darkLogoUrl")]
         public Input<string>? DarkLogoUrl { get; set; }
 
         /// <summary>
-        /// Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        /// Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         /// </summary>
         [Input("deletionProtection")]
         public Input<bool>? DeletionProtection { get; set; }
@@ -799,7 +799,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.StatusPageDesign>? Design { get; set; }
 
         /// <summary>
-        /// The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+        /// The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
         /// </summary>
         [Input("faviconRemoteUrl")]
         public Input<string>? FaviconRemoteUrl { get; set; }
@@ -853,7 +853,7 @@ namespace Pulumi.BetterStack
         public Input<string>? LogoRemoteUrl { get; set; }
 
         /// <summary>
-        /// The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+        /// The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         /// </summary>
         [Input("logoUrl")]
         public Input<string>? LogoUrl { get; set; }

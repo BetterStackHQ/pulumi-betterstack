@@ -27,7 +27,7 @@ public final class GetIncidentsOutgoingPagerDutyIntegrationResult {
      */
     private String name;
     /**
-     * @return Whether to alert this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it&#39;s alerted only when a step of that policy notifies it.
+     * @return Whether to notify this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it&#39;s notified only when a step of that policy notifies it.
      * 
      */
     private Boolean notifyAlongsidePrimaryResponder;
@@ -70,7 +70,7 @@ public final class GetIncidentsOutgoingPagerDutyIntegrationResult {
         return this.name;
     }
     /**
-     * @return Whether to alert this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it&#39;s alerted only when a step of that policy notifies it.
+     * @return Whether to notify this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it&#39;s notified only when a step of that policy notifies it.
      * 
      */
     public Boolean notifyAlongsidePrimaryResponder() {

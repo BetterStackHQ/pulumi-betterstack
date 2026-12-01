@@ -15,7 +15,7 @@ import * as utilities from "./utilities";
  *
  * const example = betterstack.getDashboardSection({
  *     dashboardId: "12345",
- *     name: "Key Metrics",
+ *     name: "Errors",
  * });
  * ```
  *
@@ -70,7 +70,7 @@ export interface GetDashboardSectionResult {
  *
  * const example = betterstack.getDashboardSection({
  *     dashboardId: "12345",
- *     name: "Key Metrics",
+ *     name: "Errors",
  * });
  * ```
  *

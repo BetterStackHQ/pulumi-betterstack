@@ -19,15 +19,17 @@ import javax.annotation.Nullable;
  * 
  * ## Example Usage
  * 
- * ### Create a metric
+ * ### Chart request durations from your logs
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.betterstack.pulumi.Source;
+ * import com.betterstack.pulumi.SourceArgs;
  * import com.betterstack.pulumi.ExtractedMetric;
  * import com.betterstack.pulumi.ExtractedMetricArgs;
  * import java.util.ArrayList;
@@ -43,8 +45,13 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var example = new ExtractedMetric("example", ExtractedMetricArgs.builder()
- *             .sourceId("123")
+ *         var app = new Source("app", SourceArgs.builder()
+ *             .name("Production app")
+ *             .platform("ubuntu")
+ *             .build());
+ * 
+ *         var duration = new ExtractedMetric("duration", ExtractedMetricArgs.builder()
+ *             .sourceId(app.id())
  *             .name("duration_ms")
  *             .sqlExpression("JSONExtract(raw, 'message_json', 'duration_ms', 'Nullable(Float64)')")
  *             .aggregations(            
@@ -59,15 +66,17 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * ### Create a label
+ * ### Extract a label to filter by
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.betterstack.pulumi.Source;
+ * import com.betterstack.pulumi.SourceArgs;
  * import com.betterstack.pulumi.ExtractedMetric;
  * import com.betterstack.pulumi.ExtractedMetricArgs;
  * import java.util.ArrayList;
@@ -83,10 +92,15 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var example = new ExtractedMetric("example", ExtractedMetricArgs.builder()
- *             .sourceId("123")
+ *         var app = new Source("app", SourceArgs.builder()
+ *             .name("Production app")
+ *             .platform("ubuntu")
+ *             .build());
+ * 
+ *         var logType = new ExtractedMetric("logType", ExtractedMetricArgs.builder()
+ *             .sourceId(app.id())
  *             .name("log_type")
- *             .sqlExpression("JSONExtractString(raw, 'message_json', 'log_type')")
+ *             .sqlExpression("JSONExtract(raw, 'message_json', 'log_type', 'Nullable(String)')")
  *             .build());
  * 
  *     }

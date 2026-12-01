@@ -129,8 +129,6 @@ import (
 //
 // > A failed validation returns 'errors' as a list of messages, next to 'invalid_attributes'.
 //
-// > With an OAuth token, the user needs the sources permission.
-//
 // ## Import
 //
 // Import an existing collector by its ID. Get the ID from the matching get function, which finds it by `name`.
@@ -157,9 +155,9 @@ type Collector struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket CollectorCustomBucketPtrOutput `pulumi:"customBucket"`
-	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the collector is created. Defaults to the organization's default data region.
+	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the collector is created. Defaults to the organization's default data region.
 	DataRegion pulumi.StringOutput `pulumi:"dataRegion"`
-	// Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
 	// Whether ingestion is paused for this collector. Defaults to false.
 	IngestingPaused pulumi.BoolOutput `pulumi:"ingestingPaused"`
@@ -261,9 +259,9 @@ type collectorState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket *CollectorCustomBucket `pulumi:"customBucket"`
-	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the collector is created. Defaults to the organization's default data region.
+	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the collector is created. Defaults to the organization's default data region.
 	DataRegion *string `pulumi:"dataRegion"`
-	// Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// Whether ingestion is paused for this collector. Defaults to false.
 	IngestingPaused *bool `pulumi:"ingestingPaused"`
@@ -326,9 +324,9 @@ type CollectorState struct {
 	CreatedAt pulumi.StringPtrInput
 	// Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket CollectorCustomBucketPtrInput
-	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the collector is created. Defaults to the organization's default data region.
+	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the collector is created. Defaults to the organization's default data region.
 	DataRegion pulumi.StringPtrInput
-	// Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
 	// Whether ingestion is paused for this collector. Defaults to false.
 	IngestingPaused pulumi.BoolPtrInput
@@ -393,9 +391,9 @@ type collectorArgs struct {
 	ConnectedSourceIds []string `pulumi:"connectedSourceIds"`
 	// Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket *CollectorCustomBucket `pulumi:"customBucket"`
-	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the collector is created. Defaults to the organization's default data region.
+	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the collector is created. Defaults to the organization's default data region.
 	DataRegion *string `pulumi:"dataRegion"`
-	// Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// Whether ingestion is paused for this collector. Defaults to false.
 	IngestingPaused *bool `pulumi:"ingestingPaused"`
@@ -443,9 +441,9 @@ type CollectorArgs struct {
 	ConnectedSourceIds pulumi.StringArrayInput
 	// Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket CollectorCustomBucketPtrInput
-	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the collector is created. Defaults to the organization's default data region.
+	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the collector is created. Defaults to the organization's default data region.
 	DataRegion pulumi.StringPtrInput
-	// Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
 	// Whether ingestion is paused for this collector. Defaults to false.
 	IngestingPaused pulumi.BoolPtrInput
@@ -604,12 +602,12 @@ func (o CollectorOutput) CustomBucket() CollectorCustomBucketPtrOutput {
 	return o.ApplyT(func(v *Collector) CollectorCustomBucketPtrOutput { return v.CustomBucket }).(CollectorCustomBucketPtrOutput)
 }
 
-// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the collector is created. Defaults to the organization's default data region.
+// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the collector is created. Defaults to the organization's default data region.
 func (o CollectorOutput) DataRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Collector) pulumi.StringOutput { return v.DataRegion }).(pulumi.StringOutput)
 }
 
-// Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+// Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 func (o CollectorOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Collector) pulumi.BoolOutput { return v.DeletionProtection }).(pulumi.BoolOutput)
 }

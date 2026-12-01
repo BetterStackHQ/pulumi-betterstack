@@ -24,7 +24,7 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var trackWhoOwnsEachService = new BetterStack.CatalogRelation("track_who_owns_each_service", new()
+    ///     var services = new BetterStack.CatalogRelation("services", new()
     ///     {
     ///         Name = "Services",
     ///         Attributes = new[]
@@ -54,7 +54,7 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var matchAlertsByServiceAndEnvironmentTogether = new BetterStack.CatalogRelation("match_alerts_by_service_and_environment_together", new()
+    ///     var serviceEnvironments = new BetterStack.CatalogRelation("service_environments", new()
     ///     {
     ///         Name = "Service environments",
     ///         Description = "Who owns each service in each environment",

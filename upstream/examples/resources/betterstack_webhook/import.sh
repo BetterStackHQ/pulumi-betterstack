@@ -1,0 +1,1 @@
+terraform import betterstack_webhook.example 12345

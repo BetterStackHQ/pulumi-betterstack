@@ -14,7 +14,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getApplicationGroup({
- *     name: "production-apps",
+ *     name: "Production apps",
  * });
  * ```
  *
@@ -61,7 +61,7 @@ export interface GetApplicationGroupResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getApplicationGroup({
- *     name: "production-apps",
+ *     name: "Production apps",
  * });
  * ```
  *

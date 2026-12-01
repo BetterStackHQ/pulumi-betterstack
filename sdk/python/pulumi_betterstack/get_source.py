@@ -367,7 +367,7 @@ def get_source(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_source(name="Nginx")
+    example = betterstack.get_source(name="Production servers")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -434,7 +434,7 @@ def get_source_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_source(name="Nginx")
+    example = betterstack.get_source(name="Production servers")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

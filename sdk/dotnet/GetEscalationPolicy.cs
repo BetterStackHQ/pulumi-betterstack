@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetEscalationPolicy.Invoke(new()
         ///     {
-        ///         Name = "Standard Escalation Policy",
+        ///         Name = "On-call, then the whole team",
         ///     });
         /// 
         /// });
@@ -52,7 +52,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetEscalationPolicy.Invoke(new()
         ///     {
-        ///         Name = "Standard Escalation Policy",
+        ///         Name = "On-call, then the whole team",
         ///     });
         /// 
         /// });
@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetEscalationPolicy.Invoke(new()
         ///     {
-        ///         Name = "Standard Escalation Policy",
+        ///         Name = "On-call, then the whole team",
         ///     });
         /// 
         /// });

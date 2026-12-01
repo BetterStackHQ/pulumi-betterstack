@@ -1,0 +1,1 @@
+terraform import betterstack_kubernetes_scheduled_snapshot.example <kubernetes_cluster_id>/12345

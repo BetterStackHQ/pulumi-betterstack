@@ -88,19 +88,19 @@ At least one of `url` or `scenario_name` must be configured. The provider valida
 - `monitor_group_id` (String) ID of the monitor group this monitor belongs to.
 - `paused` (Boolean) Whether the monitor is paused. A paused monitor opens no incidents and sends no alerts. Set it to `true` to pause it or `false` to resume it. Defaults to `false`.
 - `check_frequency` (Number) How often to check, in seconds. Must be at least the `request_timeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitor_type`. Defaults to `180`.
-  - `playwright`: It accepts `60`, `180`, `300`, `600`, `900`, `1800`, `3600`, `21600`, `43200` or `86400`.
-  - Every other type: It accepts `30`, `45`, `60`, `120`, `180`, `300`, `600`, `900` or `1800`.
+  - `playwright`: accepts `60`, `180`, `300`, `600`, `900`, `1800`, `3600`, `21600`, `43200` or `86400`.
+  - Every other type: accepts `30`, `45`, `60`, `120`, `180`, `300`, `600`, `900` or `1800`.
 - `request_timeout` (Number, Computed) How long a check waits before it times out. The unit and accepted values depend on `monitor_type`.
-  - `status`, `expected_status_code`, `keyword` and `keyword_absence`: In seconds. It accepts `2`, `3`, `5`, `10`, `15`, `30`, `45`, `60`, `90`, `120` or `180` and defaults to `30`.
-  - `ping`, `tcp`, `udp`, `smtp`, `pop`, `imap` and `dns`: In milliseconds. It accepts `500`, `1000`, `2000`, `3000` or `5000` and defaults to `5000`.
-  - `playwright`: In seconds. It accepts `15`, `30`, `45`, `60`, `120`, `180`, `240`, `300`, `360`, `480`, `600` or `900` and defaults to `30`.
+  - `status`, `expected_status_code`, `keyword` and `keyword_absence`: in seconds, accepts `2`, `3`, `5`, `10`, `15`, `30`, `45`, `60`, `90`, `120` or `180` and defaults to `30`.
+  - `ping`, `tcp`, `udp`, `smtp`, `pop`, `imap` and `dns`: in milliseconds, accepts `500`, `1000`, `2000`, `3000` or `5000` and defaults to `5000`.
+  - `playwright`: in seconds, accepts `15`, `30`, `45`, `60`, `120`, `180`, `240`, `300`, `360`, `480`, `600` or `900` and defaults to `30`.
 - `recovery_period` (Number) How long checks must keep passing before the incident resolves, in seconds. Valid values: `0`, `60`, `180`, `300`, `900`, `1800`, `3600`, `7200`. Defaults to `180`.
 - `confirmation_period` (Number) How long to wait after a failure before starting an incident, in seconds, from `0` to `86400`. Defaults to `0`.
 - `required_keyword` (String) The keyword to look for. Required for `keyword`, `keyword_absence` and `udp` monitors.
 - `http_method` (String) The HTTP method of the request. Accepts `get`, `head`, `post`, `put`, `patch` or `options`. Responses return the method in lowercase. `head` can't be used with `keyword` or `keyword_absence` monitors. Defaults to `get`.
 - `request_body` (String) The body of the request. A `dns` monitor requires it. Set it to the domain to query. A `udp` monitor sends it as its content. Must be empty for `get`, `head` and `options` requests.
 - `request_headers` (Attributes List, Computed) Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. (see [below for nested schema](#nestedatt--request_headers))
-- `expected_status_codes` (List of Number) HTTP status codes from `100` to `599` that count as up. A `3xx` code needs `follow_redirects` and `remember_cookies` set to `false`. Required for `expected_status_code` monitors. Defaults to `[]`.
+- `expected_status_codes` (List of Number) HTTP status codes from `100` to `599` that count as up. A `3xx` code needs `follow_redirects` set to `false`. Required for `expected_status_code` monitors. Defaults to `[]`.
 - `follow_redirects` (Boolean) Whether we follow HTTP redirects. Defaults to `true`.
 - `remember_cookies` (Boolean) Whether we keep cookies when redirecting. Defaults to `true`.
 - `verify_ssl` (Boolean) Whether a check fails on an invalid SSL certificate. Defaults to `true`.
@@ -131,7 +131,7 @@ At least one of `url` or `scenario_name` must be configured. The provider valida
 - `scenario_name` (String) The name of a `playwright` monitor's scenario. Required for `playwright` monitors, and returned only for them. At least one of `url` or `scenario_name` must be configured.
 - `environment_variables` (Map of String, Sensitive, Computed) Environment variables the `playwright` scenario can use, as name and value pairs like `{"PASSWORD": "passw0rd"}`. Better Stack returns only the names, so Terraform keeps the values you set. A name added or removed outside Terraform shows in the plan.
 - `metadata` (Attributes Map, Computed) Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as `u123` and team references as `t123`. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Values under one key must all be the same type and can't repeat. Each key holds its list under `values`, for example `{ owner = { values = [ ... ] } }`. (see [below for nested schema](#nestedatt--metadata))
-- `deletion_protection` (Boolean) Whether destroying or replacing this monitor is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+- `deletion_protection` (Boolean) Whether destroying or replacing this monitor is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 
 ### Read-Only
 

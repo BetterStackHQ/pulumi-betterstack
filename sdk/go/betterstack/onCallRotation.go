@@ -16,7 +16,7 @@ import (
 //
 // ## Example Usage
 //
-// ### Hand over daily, paging only in Prague business hours
+// ### Hand over daily
 //
 // ```go
 // package main
@@ -30,7 +30,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewOnCallRotation(ctx, "hand_over_daily_paging_only_in_prague_business_hours", &betterstack.OnCallRotationArgs{
+//			_, err := betterstack.NewOnCallRotation(ctx, "hand_over_daily", &betterstack.OnCallRotationArgs{
 //				ScheduleId: pulumi.String("default"),
 //				Users: pulumi.StringArray{
 //					pulumi.String("bob@example.com"),
@@ -78,7 +78,7 @@ import (
 //
 // ```
 //
-// ### Hand over weekly, paging around the clock
+// ### Hand over weekly
 //
 // ```go
 // package main
@@ -92,7 +92,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewOnCallRotation(ctx, "hand_over_weekly_paging_around_the_clock", &betterstack.OnCallRotationArgs{
+//			_, err := betterstack.NewOnCallRotation(ctx, "hand_over_weekly", &betterstack.OnCallRotationArgs{
 //				ScheduleId: pulumi.String("default"),
 //				Users: pulumi.StringArray{
 //					pulumi.String("alice@example.com"),
@@ -113,7 +113,7 @@ import (
 //
 // ```
 //
-// ### Switch to 12-hour shifts from a later date
+// ### Switch to 12-hour shifts
 //
 // ```go
 // package main
@@ -127,7 +127,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewOnCallRotation(ctx, "switch_to_12_hour_shifts_from_a_later_date", &betterstack.OnCallRotationArgs{
+//			_, err := betterstack.NewOnCallRotation(ctx, "switch_to_12_hour_shifts", &betterstack.OnCallRotationArgs{
 //				ScheduleId: pulumi.String("default"),
 //				Users: pulumi.StringArray{
 //					pulumi.String("alice@example.com"),
@@ -159,13 +159,13 @@ import (
 type OnCallRotation struct {
 	pulumi.CustomResourceState
 
-	// When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
 	ApplyFrom pulumi.StringOutput `pulumi:"applyFrom"`
-	// Time zone that `applyFrom` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
+	// Time zone for `applyFrom`. Ignored when `applyFrom` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
 	ApplyFromTimezone pulumi.StringOutput `pulumi:"applyFromTimezone"`
 	// The time zone `workingHours` are read in. Same as `timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set.
 	EffectiveTimezone pulumi.StringOutput `pulumi:"effectiveTimezone"`
-	// When the rotation schedule ends. Must be after `startRotationsAt`. Leave it out to keep the rotation running.
+	// When the rotation schedule ends. Must be after `startRotationsAt`. Shifts after it are removed. Leave it out to keep the rotation running.
 	EndRotationsAt pulumi.StringOutput `pulumi:"endRotationsAt"`
 	// Unit for `rotationLength`. Valid values: 'hour', 'day', 'week'.
 	RotationInterval pulumi.StringOutput `pulumi:"rotationInterval"`
@@ -230,13 +230,13 @@ func GetOnCallRotation(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering OnCallRotation resources.
 type onCallRotationState struct {
-	// When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
 	ApplyFrom *string `pulumi:"applyFrom"`
-	// Time zone that `applyFrom` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
+	// Time zone for `applyFrom`. Ignored when `applyFrom` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
 	ApplyFromTimezone *string `pulumi:"applyFromTimezone"`
 	// The time zone `workingHours` are read in. Same as `timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set.
 	EffectiveTimezone *string `pulumi:"effectiveTimezone"`
-	// When the rotation schedule ends. Must be after `startRotationsAt`. Leave it out to keep the rotation running.
+	// When the rotation schedule ends. Must be after `startRotationsAt`. Shifts after it are removed. Leave it out to keep the rotation running.
 	EndRotationsAt *string `pulumi:"endRotationsAt"`
 	// Unit for `rotationLength`. Valid values: 'hour', 'day', 'week'.
 	RotationInterval *string `pulumi:"rotationInterval"`
@@ -257,13 +257,13 @@ type onCallRotationState struct {
 }
 
 type OnCallRotationState struct {
-	// When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
 	ApplyFrom pulumi.StringPtrInput
-	// Time zone that `applyFrom` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
+	// Time zone for `applyFrom`. Ignored when `applyFrom` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
 	ApplyFromTimezone pulumi.StringPtrInput
 	// The time zone `workingHours` are read in. Same as `timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set.
 	EffectiveTimezone pulumi.StringPtrInput
-	// When the rotation schedule ends. Must be after `startRotationsAt`. Leave it out to keep the rotation running.
+	// When the rotation schedule ends. Must be after `startRotationsAt`. Shifts after it are removed. Leave it out to keep the rotation running.
 	EndRotationsAt pulumi.StringPtrInput
 	// Unit for `rotationLength`. Valid values: 'hour', 'day', 'week'.
 	RotationInterval pulumi.StringPtrInput
@@ -288,11 +288,11 @@ func (OnCallRotationState) ElementType() reflect.Type {
 }
 
 type onCallRotationArgs struct {
-	// When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
 	ApplyFrom *string `pulumi:"applyFrom"`
-	// Time zone that `applyFrom` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
+	// Time zone for `applyFrom`. Ignored when `applyFrom` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
 	ApplyFromTimezone *string `pulumi:"applyFromTimezone"`
-	// When the rotation schedule ends. Must be after `startRotationsAt`. Leave it out to keep the rotation running.
+	// When the rotation schedule ends. Must be after `startRotationsAt`. Shifts after it are removed. Leave it out to keep the rotation running.
 	EndRotationsAt *string `pulumi:"endRotationsAt"`
 	// Unit for `rotationLength`. Valid values: 'hour', 'day', 'week'.
 	RotationInterval string `pulumi:"rotationInterval"`
@@ -314,11 +314,11 @@ type onCallRotationArgs struct {
 
 // The set of arguments for constructing a OnCallRotation resource.
 type OnCallRotationArgs struct {
-	// When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
 	ApplyFrom pulumi.StringPtrInput
-	// Time zone that `applyFrom` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
+	// Time zone for `applyFrom`. Ignored when `applyFrom` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
 	ApplyFromTimezone pulumi.StringPtrInput
-	// When the rotation schedule ends. Must be after `startRotationsAt`. Leave it out to keep the rotation running.
+	// When the rotation schedule ends. Must be after `startRotationsAt`. Shifts after it are removed. Leave it out to keep the rotation running.
 	EndRotationsAt pulumi.StringPtrInput
 	// Unit for `rotationLength`. Valid values: 'hour', 'day', 'week'.
 	RotationInterval pulumi.StringInput
@@ -425,12 +425,12 @@ func (o OnCallRotationOutput) ToOnCallRotationOutputWithContext(ctx context.Cont
 	return o
 }
 
-// When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
+// The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
 func (o OnCallRotationOutput) ApplyFrom() pulumi.StringOutput {
 	return o.ApplyT(func(v *OnCallRotation) pulumi.StringOutput { return v.ApplyFrom }).(pulumi.StringOutput)
 }
 
-// Time zone that `applyFrom` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
+// Time zone for `applyFrom`. Ignored when `applyFrom` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
 func (o OnCallRotationOutput) ApplyFromTimezone() pulumi.StringOutput {
 	return o.ApplyT(func(v *OnCallRotation) pulumi.StringOutput { return v.ApplyFromTimezone }).(pulumi.StringOutput)
 }
@@ -440,7 +440,7 @@ func (o OnCallRotationOutput) EffectiveTimezone() pulumi.StringOutput {
 	return o.ApplyT(func(v *OnCallRotation) pulumi.StringOutput { return v.EffectiveTimezone }).(pulumi.StringOutput)
 }
 
-// When the rotation schedule ends. Must be after `startRotationsAt`. Leave it out to keep the rotation running.
+// When the rotation schedule ends. Must be after `startRotationsAt`. Shifts after it are removed. Leave it out to keep the rotation running.
 func (o OnCallRotationOutput) EndRotationsAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *OnCallRotation) pulumi.StringOutput { return v.EndRotationsAt }).(pulumi.StringOutput)
 }

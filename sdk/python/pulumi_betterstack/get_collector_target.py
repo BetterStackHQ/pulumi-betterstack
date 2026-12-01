@@ -13,6 +13,7 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
 
 __all__ = [
     'GetCollectorTargetResult',
@@ -26,7 +27,10 @@ class GetCollectorTargetResult:
     """
     A collection of values returned by getCollectorTarget.
     """
-    def __init__(__self__, api_key=None, collector_id=None, container=None, created_at=None, enabled=None, endpoint=None, host=None, id=None, kind=None, listen_ip=None, password=None, port=None, scheme=None, service=None, ssl_mode=None, status=None, team_id=None, tls=None, updated_at=None, username=None):
+    def __init__(__self__, annotations=None, api_key=None, collector_id=None, container=None, created_at=None, enabled=None, endpoint=None, host=None, id=None, kind=None, listen_ip=None, password=None, port=None, scheme=None, service=None, ssl_mode=None, status=None, team_id=None, tls=None, updated_at=None, username=None):
+        if annotations and not isinstance(annotations, dict):
+            raise TypeError("Expected argument 'annotations' to be a dict")
+        pulumi.set(__self__, "annotations", annotations)
         if api_key and not isinstance(api_key, str):
             raise TypeError("Expected argument 'api_key' to be a str")
         pulumi.set(__self__, "api_key", api_key)
@@ -87,6 +91,14 @@ class GetCollectorTargetResult:
         if username and not isinstance(username, str):
             raise TypeError("Expected argument 'username' to be a str")
         pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter
+    def annotations(self) -> 'outputs.GetCollectorTargetAnnotationsResult':
+        """
+        Where the collector gets the target's credentials and connection settings while Kubernetes annotations control the target, or null when no annotations control it. While annotations control a target, the collector ignores the credentials and connection settings stored on the target. The target's `username`, `ssl_mode`, `tls` and `scheme` keep the values you stored.
+        """
+        return pulumi.get(self, "annotations")
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
@@ -212,7 +224,7 @@ class GetCollectorTargetResult:
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The connection status. An update that includes `host`, `port`, `service`, `listen_ip`, `endpoint`, `scheme`, `username`, `password`, `api_key`, `ssl_mode` or `tls` sets it back to 'pending'. 'pending': The collector hasn't reported on the target yet. 'up': The collector collects metrics from the target. 'unreachable': The collector can't connect to the target or hasn't seen it lately. 'down': The collector reaches the target, but its check fails. 'invalid_credentials': The target rejects the credentials. 'configuration_required': Metrics are collected, but the database needs more setup, such as the 'pg_stat_statements' extension. 'disabled': The target is paused and the collector doesn't check it. 'removed': The collector no longer finds the target.
+        The connection status. An update that includes `host`, `port`, `service`, `listen_ip`, `endpoint`, `scheme`, `username`, `password`, `api_key`, `ssl_mode` or `tls` sets it back to 'pending'. 'pending': The collector hasn't reported on the target yet. 'up': The collector collects metrics from the target. 'unreachable': The collector can't connect to the target or hasn't seen it lately. 'down': The collector reaches the target, but its check fails. 'invalid_credentials': The target rejects the credentials. 'configuration_required': The database needs more setup, such as the 'pg_stat_statements' extension. A target that Kubernetes annotations control also gets this status while the collector can't read one of its credentials. 'disabled': The target is paused and the collector doesn't check it. 'removed': The collector no longer finds the target.
         """
         return pulumi.get(self, "status")
 
@@ -244,7 +256,7 @@ class GetCollectorTargetResult:
     @pulumi.getter
     def username(self) -> _builtins.str:
         """
-        The username used to connect, or null when not set. Accepted and returned only for 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached' and 'elasticsearch'. Applies only when `kind` is 'postgres' or 'pgbouncer' or 'mysql' or 'redis' or 'mongodb' or 'memcached' or 'elasticsearch'.
+        The username for the connection, or null when not set. While Kubernetes annotations control the target, the collector gets the username as `annotations` shows instead. Accepted and returned only for 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached' and 'elasticsearch'. Applies only when `kind` is 'postgres' or 'pgbouncer' or 'mysql' or 'redis' or 'mongodb' or 'memcached' or 'elasticsearch'.
         """
         return pulumi.get(self, "username")
 
@@ -255,6 +267,7 @@ class AwaitableGetCollectorTargetResult(GetCollectorTargetResult):
         if False:
             yield self
         return GetCollectorTargetResult(
+            annotations=self.annotations,
             api_key=self.api_key,
             collector_id=self.collector_id,
             container=self.container,
@@ -307,6 +320,7 @@ def get_collector_target(collector_id: Optional[_builtins.str] = None,
     __ret__ = pulumi.runtime.invoke('betterstack:index/getCollectorTarget:getCollectorTarget', __args__, opts=opts, typ=GetCollectorTargetResult).value
 
     return AwaitableGetCollectorTargetResult(
+        annotations=pulumi.get(__ret__, 'annotations'),
         api_key=pulumi.get(__ret__, 'api_key'),
         collector_id=pulumi.get(__ret__, 'collector_id'),
         container=pulumi.get(__ret__, 'container'),
@@ -356,6 +370,7 @@ def get_collector_target_output(collector_id: pulumi.Input[Optional[_builtins.st
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('betterstack:index/getCollectorTarget:getCollectorTarget', __args__, opts=opts, typ=GetCollectorTargetResult)
     return __ret__.apply(lambda __response__: GetCollectorTargetResult(
+        annotations=pulumi.get(__response__, 'annotations'),
         api_key=pulumi.get(__response__, 'api_key'),
         collector_id=pulumi.get(__response__, 'collector_id'),
         container=pulumi.get(__response__, 'container'),

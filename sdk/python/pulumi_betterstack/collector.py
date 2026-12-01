@@ -57,8 +57,8 @@ class CollectorArgs:
         :param pulumi.Input['CollectorConfigurationArgs'] configuration: The collector's components, sampling rates, batching and buffering. An update changes only the components you send.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] connected_source_ids: IDs of the sources connected to the collector's source, so you can correlate their logs and traces. Connections go both ways. The collector's source is connected to each listed source and to every source those are already connected to. Sending a list adds connections without removing any. Send `[]` to disconnect the collector's source from all of them.
         :param pulumi.Input['CollectorCustomBucketArgs'] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. To rotate the key pair, update only `access_key_id` and `secret_access_key`. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
-        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the collector is created. Defaults to the organization's default data region.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the collector is created. Defaults to the organization's default data region.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.bool] ingesting_paused: Whether ingestion is paused for this collector. Defaults to false.
         :param pulumi.Input[_builtins.str] ingestion_logs_transformation: VRL program Better Stack runs on each log line from the collector as it's ingested. Remove the argument to clear it.
         :param pulumi.Input[_builtins.str] ingestion_traces_transformation: VRL program Better Stack runs on each span from the collector as it's ingested. Remove the argument to clear it.
@@ -229,7 +229,7 @@ class CollectorArgs:
     @pulumi.getter(name="dataRegion")
     def data_region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the collector is created. Defaults to the organization's default data region.
+        The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the collector is created. Defaults to the organization's default data region.
         """
         return pulumi.get(self, "data_region")
 
@@ -241,7 +241,7 @@ class CollectorArgs:
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -439,8 +439,8 @@ class _CollectorState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] connected_source_ids: IDs of the sources connected to the collector's source, so you can correlate their logs and traces. Connections go both ways. The collector's source is connected to each listed source and to every source those are already connected to. Sending a list adds connections without removing any. Send `[]` to disconnect the collector's source from all of them.
         :param pulumi.Input[_builtins.str] created_at: When the collector was created.
         :param pulumi.Input['CollectorCustomBucketArgs'] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. To rotate the key pair, update only `access_key_id` and `secret_access_key`. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
-        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the collector is created. Defaults to the organization's default data region.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the collector is created. Defaults to the organization's default data region.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.bool] ingesting_paused: Whether ingestion is paused for this collector. Defaults to false.
         :param pulumi.Input[_builtins.str] ingestion_logs_transformation: VRL program Better Stack runs on each log line from the collector as it's ingested. Remove the argument to clear it.
         :param pulumi.Input[_builtins.str] ingestion_traces_transformation: VRL program Better Stack runs on each span from the collector as it's ingested. Remove the argument to clear it.
@@ -626,7 +626,7 @@ class _CollectorState:
     @pulumi.getter(name="dataRegion")
     def data_region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the collector is created. Defaults to the organization's default data region.
+        The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the collector is created. Defaults to the organization's default data region.
         """
         return pulumi.get(self, "data_region")
 
@@ -638,7 +638,7 @@ class _CollectorState:
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -994,8 +994,6 @@ class Collector(pulumi.CustomResource):
 
         > A failed validation returns 'errors' as a list of messages, next to 'invalid_attributes'.
 
-        > With an OAuth token, the user needs the sources permission.
-
         ## Import
 
         Import an existing collector by its ID. Get the ID from the matching get function, which finds it by `name`.
@@ -1014,8 +1012,8 @@ class Collector(pulumi.CustomResource):
         :param pulumi.Input[Union['CollectorConfigurationArgs', 'CollectorConfigurationArgsDict', 'outputs.CollectorConfiguration']] configuration: The collector's components, sampling rates, batching and buffering. An update changes only the components you send.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] connected_source_ids: IDs of the sources connected to the collector's source, so you can correlate their logs and traces. Connections go both ways. The collector's source is connected to each listed source and to every source those are already connected to. Sending a list adds connections without removing any. Send `[]` to disconnect the collector's source from all of them.
         :param pulumi.Input[Union['CollectorCustomBucketArgs', 'CollectorCustomBucketArgsDict', 'outputs.CollectorCustomBucket']] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. To rotate the key pair, update only `access_key_id` and `secret_access_key`. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
-        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the collector is created. Defaults to the organization's default data region.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the collector is created. Defaults to the organization's default data region.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.bool] ingesting_paused: Whether ingestion is paused for this collector. Defaults to false.
         :param pulumi.Input[_builtins.str] ingestion_logs_transformation: VRL program Better Stack runs on each log line from the collector as it's ingested. Remove the argument to clear it.
         :param pulumi.Input[_builtins.str] ingestion_traces_transformation: VRL program Better Stack runs on each span from the collector as it's ingested. Remove the argument to clear it.
@@ -1101,8 +1099,6 @@ class Collector(pulumi.CustomResource):
         ```
 
         > A failed validation returns 'errors' as a list of messages, next to 'invalid_attributes'.
-
-        > With an OAuth token, the user needs the sources permission.
 
         ## Import
 
@@ -1253,8 +1249,8 @@ class Collector(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] connected_source_ids: IDs of the sources connected to the collector's source, so you can correlate their logs and traces. Connections go both ways. The collector's source is connected to each listed source and to every source those are already connected to. Sending a list adds connections without removing any. Send `[]` to disconnect the collector's source from all of them.
         :param pulumi.Input[_builtins.str] created_at: When the collector was created.
         :param pulumi.Input[Union['CollectorCustomBucketArgs', 'CollectorCustomBucketArgsDict', 'outputs.CollectorCustomBucket']] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. To rotate the key pair, update only `access_key_id` and `secret_access_key`. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
-        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the collector is created. Defaults to the organization's default data region.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the collector is created. Defaults to the organization's default data region.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.bool] ingesting_paused: Whether ingestion is paused for this collector. Defaults to false.
         :param pulumi.Input[_builtins.str] ingestion_logs_transformation: VRL program Better Stack runs on each log line from the collector as it's ingested. Remove the argument to clear it.
         :param pulumi.Input[_builtins.str] ingestion_traces_transformation: VRL program Better Stack runs on each span from the collector as it's ingested. Remove the argument to clear it.
@@ -1382,7 +1378,7 @@ class Collector(pulumi.CustomResource):
     @pulumi.getter(name="dataRegion")
     def data_region(self) -> pulumi.Output[_builtins.str]:
         """
-        The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the collector is created. Defaults to the organization's default data region.
+        The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the collector is created. Defaults to the organization's default data region.
         """
         return pulumi.get(self, "data_region")
 
@@ -1390,7 +1386,7 @@ class Collector(pulumi.CustomResource):
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         """
         return pulumi.get(self, "deletion_protection")
 

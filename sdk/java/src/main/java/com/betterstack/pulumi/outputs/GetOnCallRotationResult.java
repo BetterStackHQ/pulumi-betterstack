@@ -14,12 +14,12 @@ import java.util.Objects;
 @CustomType
 public final class GetOnCallRotationResult {
     /**
-     * @return When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now.
+     * @return The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now.
      * 
      */
     private String applyFrom;
     /**
-     * @return Time zone that `applyFrom` is read in when it has no UTC offset. Defaults to UTC.
+     * @return Time zone for `applyFrom`. Ignored when `applyFrom` has a UTC offset.
      * 
      */
     private String applyFromTimezone;
@@ -76,14 +76,14 @@ public final class GetOnCallRotationResult {
 
     private GetOnCallRotationResult() {}
     /**
-     * @return When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now.
+     * @return The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now.
      * 
      */
     public String applyFrom() {
         return this.applyFrom;
     }
     /**
-     * @return Time zone that `applyFrom` is read in when it has no UTC offset. Defaults to UTC.
+     * @return Time zone for `applyFrom`. Ignored when `applyFrom` has a UTC offset.
      * 
      */
     public String applyFromTimezone() {

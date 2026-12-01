@@ -29,7 +29,7 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetExtractedMetric(ctx, &betterstack.LookupExtractedMetricArgs{
 //				SourceId: "12345",
-//				Name:     pulumi.StringRef("level"),
+//				Name:     pulumi.StringRef("duration_ms"),
 //			}, nil)
 //			if err != nil {
 //				return err

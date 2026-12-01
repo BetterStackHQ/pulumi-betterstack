@@ -67,16 +67,16 @@ resource "betterstack_status_page" "services" {
 
 ### Optional
 
-- `deletion_protection` (Boolean) Whether destroying or replacing this status page is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+- `deletion_protection` (Boolean) Whether destroying or replacing this status page is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 - `organization_id` (String, Forces replacement) The ID of the organization the page belongs to, such as `123`. Get the ID from `organization_id` in [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Required on create when you sign in with OAuth and can access more than one organization.
 - `company_url` (String) Company website URL.
 - `custom_domain` (String) A host name you own to serve the page from, such as `status.example.com`. Point its CNAME record to `statuspage.betteruptime.com`.
 - `contact_url` (String) URL visitors can use to get in touch, such as a support page or a `mailto:` address like `mailto:support@example.com`.
-- `logo_url` (String) The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
-- `dark_logo_url` (String) The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+- `logo_url` (String) The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+- `dark_logo_url` (String) The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
 - `logo_remote_url` (String) The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logo_url`, `logo_url` is used.
 - `dark_logo_remote_url` (String) The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `dark_logo_url`, `dark_logo_url` is used.
-- `favicon_remote_url` (String) The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+- `favicon_remote_url` (String) The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
 - `custom_css` (String) Custom CSS added to the page.
 - `custom_javascript` (String) Custom JavaScript added to the page.
 - `google_analytics_id` (String) Your Google Analytics ID, such as `G-XXXXXXXX`. Must start with `G-`, `UA-` or `GTM-`.
@@ -146,7 +146,7 @@ Optional:
   - `MonitorGroup`: Shows a monitor group.
   - `Heartbeat`: Shows a heartbeat.
   - `HeartbeatGroup`: Shows a heartbeat group.
-  - `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana.
+  - `WebhookIntegration`: Shows an integration that creates incidents from another tool's alerts, such as Datadog or Grafana.
   - `EmailIntegration`: Shows an e-mail integration.
   - `IncomingWebhook`: Shows an incoming webhook.
   - `AmazonSnsIntegration`: Shows an Amazon SNS integration.

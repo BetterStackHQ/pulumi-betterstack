@@ -206,14 +206,14 @@ public final class StatusPageArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+     * The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
      * 
      */
     @Import(name="darkLogoUrl")
     private @Nullable Output<String> darkLogoUrl;
 
     /**
-     * @return The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+     * @return The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
      * 
      */
     public Optional<Output<String>> darkLogoUrl() {
@@ -221,14 +221,14 @@ public final class StatusPageArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+     * Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      * 
      */
     @Import(name="deletionProtection")
     private @Nullable Output<Boolean> deletionProtection;
 
     /**
-     * @return Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+     * @return Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      * 
      */
     public Optional<Output<Boolean>> deletionProtection() {
@@ -251,14 +251,14 @@ public final class StatusPageArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+     * The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
      * 
      */
     @Import(name="faviconRemoteUrl")
     private @Nullable Output<String> faviconRemoteUrl;
 
     /**
-     * @return The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+     * @return The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
      * 
      */
     public Optional<Output<String>> faviconRemoteUrl() {
@@ -356,14 +356,14 @@ public final class StatusPageArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+     * The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
      * 
      */
     @Import(name="logoUrl")
     private @Nullable Output<String> logoUrl;
 
     /**
-     * @return The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+     * @return The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
      * 
      */
     public Optional<Output<String>> logoUrl() {
@@ -909,7 +909,7 @@ public final class StatusPageArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param darkLogoUrl The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+         * @param darkLogoUrl The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
          * 
          * @return builder
          * 
@@ -920,7 +920,7 @@ public final class StatusPageArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param darkLogoUrl The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+         * @param darkLogoUrl The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
          * 
          * @return builder
          * 
@@ -930,7 +930,7 @@ public final class StatusPageArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deletionProtection Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+         * @param deletionProtection Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
          * 
          * @return builder
          * 
@@ -941,7 +941,7 @@ public final class StatusPageArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deletionProtection Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+         * @param deletionProtection Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
          * 
          * @return builder
          * 
@@ -992,7 +992,7 @@ public final class StatusPageArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param faviconRemoteUrl The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+         * @param faviconRemoteUrl The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
          * 
          * @return builder
          * 
@@ -1003,7 +1003,7 @@ public final class StatusPageArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param faviconRemoteUrl The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+         * @param faviconRemoteUrl The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
          * 
          * @return builder
          * 
@@ -1169,7 +1169,7 @@ public final class StatusPageArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logoUrl The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+         * @param logoUrl The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
          * 
          * @return builder
          * 
@@ -1180,7 +1180,7 @@ public final class StatusPageArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logoUrl The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+         * @param logoUrl The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
          * 
          * @return builder
          * 

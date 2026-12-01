@@ -69,7 +69,7 @@ class GetOnCallRotationResult:
     @pulumi.getter(name="applyFrom")
     def apply_from(self) -> _builtins.str:
         """
-        When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now.
+        The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now.
         """
         return pulumi.get(self, "apply_from")
 
@@ -77,7 +77,7 @@ class GetOnCallRotationResult:
     @pulumi.getter(name="applyFromTimezone")
     def apply_from_timezone(self) -> _builtins.str:
         """
-        Time zone that `apply_from` is read in when it has no UTC offset. Defaults to UTC.
+        Time zone for `apply_from`. Ignored when `apply_from` has a UTC offset.
         """
         return pulumi.get(self, "apply_from_timezone")
 

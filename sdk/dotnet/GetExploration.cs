@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetExploration.Invoke(new()
         ///     {
-        ///         ExplorationGroupId = "456",
+        ///         Name = "Error Rate Analysis",
         ///     });
         /// 
         /// });
@@ -52,7 +52,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetExploration.Invoke(new()
         ///     {
-        ///         ExplorationGroupId = "456",
+        ///         Name = "Error Rate Analysis",
         ///     });
         /// 
         /// });
@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetExploration.Invoke(new()
         ///     {
-        ///         ExplorationGroupId = "456",
+        ///         Name = "Error Rate Analysis",
         ///     });
         /// 
         /// });

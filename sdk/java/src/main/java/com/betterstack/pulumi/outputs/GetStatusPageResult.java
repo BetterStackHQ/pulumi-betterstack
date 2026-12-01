@@ -91,7 +91,7 @@ public final class GetStatusPageResult {
      */
     private String darkLogoUrl;
     /**
-     * @return Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+     * @return Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      * 
      */
     private Boolean deletionProtection;
@@ -343,7 +343,7 @@ public final class GetStatusPageResult {
         return this.darkLogoUrl;
     }
     /**
-     * @return Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+     * @return Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      * 
      */
     public Boolean deletionProtection() {

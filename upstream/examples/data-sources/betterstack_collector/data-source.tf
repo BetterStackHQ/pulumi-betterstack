@@ -1,3 +1,3 @@
 data "betterstack_collector" "example" {
-  name = "Production Kubernetes"
+  name = "Configured K8s Collector"
 }

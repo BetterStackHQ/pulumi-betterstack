@@ -24,11 +24,14 @@ import javax.annotation.Nullable;
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.betterstack.pulumi.CatalogRelation;
+ * import com.betterstack.pulumi.CatalogRelationArgs;
+ * import com.betterstack.pulumi.inputs.CatalogRelationAttributeArgs;
  * import com.betterstack.pulumi.CatalogRecord;
  * import com.betterstack.pulumi.CatalogRecordArgs;
  * import com.betterstack.pulumi.inputs.CatalogRecordAttributeArgs;
@@ -47,12 +50,23 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var nameTheTeamThatOwnsAService = new CatalogRecord("nameTheTeamThatOwnsAService", CatalogRecordArgs.builder()
- *             .catalogRelationId("67")
+ *         var services = new CatalogRelation("services", CatalogRelationArgs.builder()
+ *             .name("Services")
+ *             .attributes(            
+ *                 CatalogRelationAttributeArgs.builder()
+ *                     .name("Service")
+ *                     .primary(true)
+ *                     .build(),
+ *                 CatalogRelationAttributeArgs.builder()
+ *                     .name("Owner")
+ *                     .build())
+ *             .build());
+ * 
+ *         var checkout = new CatalogRecord("checkout", CatalogRecordArgs.builder()
+ *             .catalogRelationId(services.id())
  *             .attributes(            
  *                 CatalogRecordAttributeArgs.builder()
  *                     .attribute(CatalogRecordAttributeAttributeArgs.builder()
- *                         .id("56")
  *                         .name("Service")
  *                         .build())
  *                     .values(CatalogRecordAttributeValueArgs.builder()
@@ -62,12 +76,11 @@ import javax.annotation.Nullable;
  *                     .build(),
  *                 CatalogRecordAttributeArgs.builder()
  *                     .attribute(CatalogRecordAttributeAttributeArgs.builder()
- *                         .id("57")
  *                         .name("Owner")
  *                         .build())
  *                     .values(CatalogRecordAttributeValueArgs.builder()
- *                         .type("Team")
- *                         .itemId("t123")
+ *                         .type("String")
+ *                         .value("Payments team")
  *                         .build())
  *                     .build())
  *             .build());
@@ -77,15 +90,24 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * ### Route a service to its escalation policy and tech lead
+ * ### Route a service to its escalation policy
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.betterstack.pulumi.BetterstackFunctions;
+ * import com.betterstack.pulumi.inputs.GetSeverityArgs;
+ * import com.betterstack.pulumi.EscalationPolicy;
+ * import com.betterstack.pulumi.EscalationPolicyArgs;
+ * import com.betterstack.pulumi.inputs.EscalationPolicyStepArgs;
+ * import com.betterstack.pulumi.inputs.EscalationPolicyStepStepMemberArgs;
+ * import com.betterstack.pulumi.CatalogRelation;
+ * import com.betterstack.pulumi.CatalogRelationArgs;
+ * import com.betterstack.pulumi.inputs.CatalogRelationAttributeArgs;
  * import com.betterstack.pulumi.CatalogRecord;
  * import com.betterstack.pulumi.CatalogRecordArgs;
  * import com.betterstack.pulumi.inputs.CatalogRecordAttributeArgs;
@@ -98,18 +120,45 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
+ * public class App {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
- *     }}{@code
+ *     }
  * 
- *     public static void stack(Context ctx) }{{@code
- *         var routeAServiceToItsEscalationPolicyAndTechLead = new CatalogRecord("routeAServiceToItsEscalationPolicyAndTechLead", CatalogRecordArgs.builder()
- *             .catalogRelationId("67")
+ *     public static void stack(Context ctx) {
+ *         final var high = BetterstackFunctions.getSeverity(GetSeverityArgs.builder()
+ *             .name("High severity")
+ *             .build());
+ * 
+ *         var payments = new EscalationPolicy("payments", EscalationPolicyArgs.builder()
+ *             .name("Payments on-call")
+ *             .steps(EscalationPolicyStepArgs.builder()
+ *                 .type("escalation")
+ *                 .waitBefore(0)
+ *                 .severityId(high.id())
+ *                 .stepMembers(EscalationPolicyStepStepMemberArgs.builder()
+ *                     .type("current_on_call")
+ *                     .build())
+ *                 .build())
+ *             .build());
+ * 
+ *         var routing = new CatalogRelation("routing", CatalogRelationArgs.builder()
+ *             .name("Service routing")
+ *             .attributes(            
+ *                 CatalogRelationAttributeArgs.builder()
+ *                     .name("Service")
+ *                     .primary(true)
+ *                     .build(),
+ *                 CatalogRelationAttributeArgs.builder()
+ *                     .name("Escalation policy")
+ *                     .build())
+ *             .build());
+ * 
+ *         var paymentsCatalogRecord = new CatalogRecord("paymentsCatalogRecord", CatalogRecordArgs.builder()
+ *             .catalogRelationId(routing.id())
  *             .attributes(            
  *                 CatalogRecordAttributeArgs.builder()
  *                     .attribute(CatalogRecordAttributeAttributeArgs.builder()
- *                         .id("56")
  *                         .name("Service")
  *                         .build())
  *                     .values(CatalogRecordAttributeValueArgs.builder()
@@ -119,34 +168,21 @@ import javax.annotation.Nullable;
  *                     .build(),
  *                 CatalogRecordAttributeArgs.builder()
  *                     .attribute(CatalogRecordAttributeAttributeArgs.builder()
- *                         .id("58")
  *                         .name("Escalation policy")
  *                         .build())
  *                     .values(CatalogRecordAttributeValueArgs.builder()
  *                         .type("EscalationPolicy")
- *                         .name("Payments on-call")
- *                         .build())
- *                     .build(),
- *                 CatalogRecordAttributeArgs.builder()
- *                     .attribute(CatalogRecordAttributeAttributeArgs.builder()
- *                         .id("59")
- *                         .name("Tech lead")
- *                         .build())
- *                     .values(CatalogRecordAttributeValueArgs.builder()
- *                         .type("User")
- *                         .email("jane.cooper}{@literal @}{@code example.com")
+ *                         .itemId(payments.id())
  *                         .build())
  *                     .build())
  *             .build());
  * 
- *     }}{@code
- * }}{@code
+ *     }
+ * }
  * }
  * </pre>
  * 
  * This object lives under a parent collection, so its parent is part of its address.
- * 
- * &gt; The API also serves this object under `/api/v4/catalog/relations/{catalog_relation_id}/records/batch`. One resource maps to one endpoint family; use pulumi import or the matching get function for objects created elsewhere.
  * 
  * &gt; A value is `{type: &#34;String&#34;, value: &#34;...&#34;}` or a reference to an item in the organization. Write a reference as `{type: &lt;ItemType&gt;, item_id: &lt;id&gt;}`, or look the item up with `{type:, name:}` or `{type: &#34;User&#34;, email:}`. Responses always return `{type:, item_id:, name:}`, plus `email` for a User. A reference&#39;s type is one of `User`, `Team`, `EscalationPolicy`, `OnCallSchedule`, `Monitor`, `SlackIntegration`, `LinearIntegration`, `JiraIntegration`, `MicrosoftTeamsIntegration`, `ZapierZap`, `OutgoingWebhook`, `PagerDutyIntegration` or `Source`. In requests and responses, a user&#39;s `itemId` is &#39;u123&#39; or their e-mail, and a team&#39;s is &#39;t123&#39;. Get a user&#39;s ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team&#39;s ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
  * 

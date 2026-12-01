@@ -86,7 +86,7 @@ type LookupStatusPageResult struct {
 	DarkLogoRemoteUrl string `pulumi:"darkLogoRemoteUrl"`
 	// The logo shown in dark mode. Responses return the URL of the stored logo.
 	DarkLogoUrl string `pulumi:"darkLogoUrl"`
-	// Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection bool `pulumi:"deletionProtection"`
 	// Page design. 'v1': The classic design. 'v2': The modern design.
 	Design string `pulumi:"design"`
@@ -251,7 +251,7 @@ func (o LookupStatusPageResultOutput) DarkLogoUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStatusPageResult) string { return v.DarkLogoUrl }).(pulumi.StringOutput)
 }
 
-// Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+// Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 func (o LookupStatusPageResultOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupStatusPageResult) bool { return v.DeletionProtection }).(pulumi.BoolOutput)
 }

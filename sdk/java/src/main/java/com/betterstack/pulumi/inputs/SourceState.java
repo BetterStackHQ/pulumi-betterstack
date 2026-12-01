@@ -101,14 +101,14 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
+     * The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
      * 
      */
     @Import(name="dataRegion")
     private @Nullable Output<String> dataRegion;
 
     /**
-     * @return The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
+     * @return The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
      * 
      */
     public Optional<Output<String>> dataRegion() {
@@ -116,14 +116,14 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+     * Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      * 
      */
     @Import(name="deletionProtection")
     private @Nullable Output<Boolean> deletionProtection;
 
     /**
-     * @return Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+     * @return Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      * 
      */
     public Optional<Output<Boolean>> deletionProtection() {
@@ -431,14 +431,14 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name you query the source&#39;s data by, such as &#39;nginx&#39;.
+     * The name you query the source&#39;s data by, such as &#39;prometheus&#39;.
      * 
      */
     @Import(name="tableName")
     private @Nullable Output<String> tableName;
 
     /**
-     * @return The name you query the source&#39;s data by, such as &#39;nginx&#39;.
+     * @return The name you query the source&#39;s data by, such as &#39;prometheus&#39;.
      * 
      */
     public Optional<Output<String>> tableName() {
@@ -718,7 +718,7 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataRegion The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
+         * @param dataRegion The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
          * 
          * @return builder
          * 
@@ -729,7 +729,7 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataRegion The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
+         * @param dataRegion The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
          * 
          * @return builder
          * 
@@ -739,7 +739,7 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deletionProtection Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+         * @param deletionProtection Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
          * 
          * @return builder
          * 
@@ -750,7 +750,7 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deletionProtection Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+         * @param deletionProtection Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
          * 
          * @return builder
          * 
@@ -1250,7 +1250,7 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tableName The name you query the source&#39;s data by, such as &#39;nginx&#39;.
+         * @param tableName The name you query the source&#39;s data by, such as &#39;prometheus&#39;.
          * 
          * @return builder
          * 
@@ -1261,7 +1261,7 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tableName The name you query the source&#39;s data by, such as &#39;nginx&#39;.
+         * @param tableName The name you query the source&#39;s data by, such as &#39;prometheus&#39;.
          * 
          * @return builder
          * 

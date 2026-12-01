@@ -39,4 +39,4 @@ data "betterstack_team" "example" {
 - `logo_remote_url` (String) The URL the team's logo was fetched from.
 - `created_at` (String (RFC 3339)) When the team was created.
 - `updated_at` (String (RFC 3339)) When the team was last updated.
-- `deletion_protection` (Boolean) Whether destroying or replacing this team is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+- `deletion_protection` (Boolean) Whether destroying or replacing this team is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.

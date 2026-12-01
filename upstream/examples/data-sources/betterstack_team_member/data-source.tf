@@ -1,3 +1,3 @@
 data "betterstack_team_member" "example" {
-  email = "alice@example.com"
+  email = "new.user@example.com"
 }

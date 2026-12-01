@@ -58,7 +58,7 @@ type LookupTeamArgs struct {
 type LookupTeamResult struct {
 	// When the team was created.
 	CreatedAt string `pulumi:"createdAt"`
-	// Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection bool `pulumi:"deletionProtection"`
 	// The ID of the team to look up.
 	Id string `pulumi:"id"`
@@ -125,7 +125,7 @@ func (o LookupTeamResultOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupTeamResult) string { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+// Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 func (o LookupTeamResultOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupTeamResult) bool { return v.DeletionProtection }).(pulumi.BoolOutput)
 }

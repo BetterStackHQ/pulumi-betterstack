@@ -52,7 +52,7 @@ resource "betterstack_team" "alert_only_for_the_first_incident_in_a_group" {
 
 ### Optional
 
-- `deletion_protection` (Boolean) Whether destroying or replacing this team is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+- `deletion_protection` (Boolean) Whether destroying or replacing this team is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 - `incident_grouping_period` (Number) Seconds within which a new incident is grouped with an earlier one that's still open, for example `300` for 5 minutes. `0` never groups incidents. From `0` to `2147483647`, and new teams start at `300`. Defaults to `300`.
 - `incident_grouping_metadata_scope` (List of String) Metadata keys whose values must match for incidents to be grouped. New teams start with `["Origin"]`. `null` groups the same way as `["Origin"]`. Defaults to `["Origin"]`.
 - `notify_about_all_incidents_in_a_group` (Boolean) Whether every incident in a group alerts, rather than only the first. New teams start at `true`. Defaults to `true`.

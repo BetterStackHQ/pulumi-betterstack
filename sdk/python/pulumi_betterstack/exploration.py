@@ -38,7 +38,7 @@ class ExplorationArgs:
 
         :param pulumi.Input['ExplorationChartArgs'] chart: Chart settings. `chart_type` is required on create. A funnel's `settings` accept `funnel_unit_name`, the word the chart counts in. The chart is always placed at `x: 0, y: 0, w: 12, h: 10`, and its name comes from the exploration's name. Returned without an `id`.
         :param pulumi.Input[_builtins.str] name: Exploration name. Until you name the exploration, a name generated from its query is returned. The chart is named after the exploration, so you never send a chart name.
-        :param pulumi.Input[Sequence[pulumi.Input['ExplorationQueryArgs']]] queries: The chart's queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `query_type` uses. A 'sql_expression' query uses `sql_query` and `source_variable`. A 'tail_query' uses `where_condition` and `source_variable`. A `static_text` query uses `static_text`, and a `funnel_query` uses `funnel_query`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
+        :param pulumi.Input[Sequence[pulumi.Input['ExplorationQueryArgs']]] queries: The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `query_type` uses. A 'sql_expression' query uses `sql_query` and `source_variable`. A 'tail_query' uses `where_condition` and `source_variable`. A `static_text` query uses `static_text`, and a `funnel_query` uses `funnel_query`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
         :param pulumi.Input[_builtins.str] date_range_from: Start of the default date range, such as `now-3h`. A funnel's range starts at `now-7d` by default. Once set, it can't be cleared. Defaults to `now-3h`.
         :param pulumi.Input[_builtins.str] date_range_to: End of the default date range, such as 'now'. Once set, it can't be cleared. Defaults to 'now'.
         :param pulumi.Input[_builtins.str] exploration_group_id: Group this exploration belongs to. Remove the argument or set it to `"0"` to clear it from its group.
@@ -96,7 +96,7 @@ class ExplorationArgs:
     @pulumi.getter
     def queries(self) -> pulumi.Input[Sequence[pulumi.Input['ExplorationQueryArgs']]]:
         """
-        The chart's queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `query_type` uses. A 'sql_expression' query uses `sql_query` and `source_variable`. A 'tail_query' uses `where_condition` and `source_variable`. A `static_text` query uses `static_text`, and a `funnel_query` uses `funnel_query`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
+        The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `query_type` uses. A 'sql_expression' query uses `sql_query` and `source_variable`. A 'tail_query' uses `where_condition` and `source_variable`. A `static_text` query uses `static_text`, and a `funnel_query` uses `funnel_query`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
         """
         return pulumi.get(self, "queries")
 
@@ -228,7 +228,7 @@ class _ExplorationState:
         :param pulumi.Input[_builtins.str] exploration_group_id: Group this exploration belongs to. Remove the argument or set it to `"0"` to clear it from its group.
         :param pulumi.Input[_builtins.str] name: Exploration name. Until you name the exploration, a name generated from its query is returned. The chart is named after the exploration, so you never send a chart name.
         :param pulumi.Input[Union[_builtins.str, 'ExplorationProduct']] product: The Explore the exploration lives in. Leave it out on create to put the exploration in Telemetry's Explore. A funnel over web events goes in RUM's Explore instead. Changing it moves the exploration to the other Explore. 'telemetry': Telemetry's Explore. 'rum': RUM's Explore, which reads an application's web events only.
-        :param pulumi.Input[Sequence[pulumi.Input['ExplorationQueryArgs']]] queries: The chart's queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `query_type` uses. A 'sql_expression' query uses `sql_query` and `source_variable`. A 'tail_query' uses `where_condition` and `source_variable`. A `static_text` query uses `static_text`, and a `funnel_query` uses `funnel_query`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
+        :param pulumi.Input[Sequence[pulumi.Input['ExplorationQueryArgs']]] queries: The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `query_type` uses. A 'sql_expression' query uses `sql_query` and `source_variable`. A 'tail_query' uses `where_condition` and `source_variable`. A `static_text` query uses `static_text`, and a `funnel_query` uses `funnel_query`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
         :param pulumi.Input[_builtins.str] source_id: ID of the source a funnel reads. Required when creating a funnel, and accepted only then. Other explorations pick their sources in the 'source' variable. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[Union[_builtins.str, 'ExplorationSourceType']] source_type: The events a funnel reads from its source. When `source_type` is left out or the source doesn't have those events, the funnel reads the first of web events, logs and spans that the source has. Valid values: 'web_events', 'logs', 'spans'. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the exploration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
@@ -353,7 +353,7 @@ class _ExplorationState:
     @pulumi.getter
     def queries(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ExplorationQueryArgs']]]]:
         """
-        The chart's queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `query_type` uses. A 'sql_expression' query uses `sql_query` and `source_variable`. A 'tail_query' uses `where_condition` and `source_variable`. A `static_text` query uses `static_text`, and a `funnel_query` uses `funnel_query`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
+        The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `query_type` uses. A 'sql_expression' query uses `sql_query` and `source_variable`. A 'tail_query' uses `where_condition` and `source_variable`. A `static_text` query uses `static_text`, and a `funnel_query` uses `funnel_query`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
         """
         return pulumi.get(self, "queries")
 
@@ -457,100 +457,40 @@ class Exploration(pulumi.CustomResource):
 
         ## Example Usage
 
-        ### Create an exploration
+        ### Chart the error rate
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        example = betterstack.Exploration("example",
+        errors = betterstack.Exploration("errors",
             name="Error Rate Analysis",
-            date_range_from="now-3h",
-            date_range_to="now",
             chart={
                 "chart_type": "line_chart",
-                "description": "Shows error rates across all services",
-                "settings": {
-                    "unit": "auto",
-                    "decimal_places": 0,
-                    "legend": "shown_below",
-                    "stacking": "dont_stack",
-                },
             },
             queries=[{
-                "name": "Main Query",
                 "query_type": "sql_expression",
-                "sql_query": \"\"\"SELECT {{time}} AS time, count(*) AS value
-        FROM {{source}}
-        WHERE dt BETWEEN {{start_time}} AND {{end_time}}
-          [[ AND match(JSONExtractString(raw, 'level'), {{level}}) ]]
-        GROUP BY time\"\"\",
-                "source_variable": "source",
-            }],
-            variables=[
-                {
-                    "name": "source",
-                    "variable_type": "source",
-                    "values": ["123"],
-                },
-                {
-                    "name": "level",
-                    "variable_type": "select_with_sql",
-                    "values": [],
-                    "default_values": [],
-                    "sql_definition": "JSONExtractString(raw, 'level')",
-                    "allow_multiple_values": True,
-                },
-            ])
+                "sql_query": "SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time",
+            }])
         ```
 
-        ### In an exploration group
+        ### Keep an exploration in a group
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        example = betterstack.ExplorationGroup("example", name="Production Monitoring")
-        in_exploration_group = betterstack.Exploration("in_exploration_group",
+        production = betterstack.ExplorationGroup("production", name="Production Monitoring")
+        grouped_errors = betterstack.Exploration("grouped_errors",
             name="Error Rate Analysis",
-            date_range_from="now-3h",
-            date_range_to="now",
+            exploration_group_id=production.id,
             chart={
                 "chart_type": "line_chart",
-                "description": "Shows error rates across all services",
-                "settings": {
-                    "unit": "auto",
-                    "decimal_places": 0,
-                    "legend": "shown_below",
-                    "stacking": "dont_stack",
-                },
             },
             queries=[{
-                "name": "Main Query",
                 "query_type": "sql_expression",
-                "sql_query": \"\"\"SELECT {{time}} AS time, count(*) AS value
-        FROM {{source}}
-        WHERE dt BETWEEN {{start_time}} AND {{end_time}}
-          [[ AND match(JSONExtractString(raw, 'level'), {{level}}) ]]
-        GROUP BY time\"\"\",
-                "source_variable": "source",
-            }],
-            variables=[
-                {
-                    "name": "source",
-                    "variable_type": "source",
-                    "values": ["123"],
-                },
-                {
-                    "name": "level",
-                    "variable_type": "select_with_sql",
-                    "values": [],
-                    "default_values": [],
-                    "sql_definition": "JSONExtractString(raw, 'level')",
-                    "allow_multiple_values": True,
-                },
-            ],
-            exploration_group_id=example.id)
+                "sql_query": "SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time",
+            }])
         ```
 
         > Telemetry's and RUM's Explore are both served on telemetry.betterstack.com and rum.betterstack.com. `product` says which one an exploration lives in.
@@ -574,7 +514,7 @@ class Exploration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] exploration_group_id: Group this exploration belongs to. Remove the argument or set it to `"0"` to clear it from its group.
         :param pulumi.Input[_builtins.str] name: Exploration name. Until you name the exploration, a name generated from its query is returned. The chart is named after the exploration, so you never send a chart name.
         :param pulumi.Input[Union[_builtins.str, 'ExplorationProduct']] product: The Explore the exploration lives in. Leave it out on create to put the exploration in Telemetry's Explore. A funnel over web events goes in RUM's Explore instead. Changing it moves the exploration to the other Explore. 'telemetry': Telemetry's Explore. 'rum': RUM's Explore, which reads an application's web events only.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ExplorationQueryArgs', 'ExplorationQueryArgsDict', 'outputs.ExplorationQuery']]]] queries: The chart's queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `query_type` uses. A 'sql_expression' query uses `sql_query` and `source_variable`. A 'tail_query' uses `where_condition` and `source_variable`. A `static_text` query uses `static_text`, and a `funnel_query` uses `funnel_query`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ExplorationQueryArgs', 'ExplorationQueryArgsDict', 'outputs.ExplorationQuery']]]] queries: The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `query_type` uses. A 'sql_expression' query uses `sql_query` and `source_variable`. A 'tail_query' uses `where_condition` and `source_variable`. A `static_text` query uses `static_text`, and a `funnel_query` uses `funnel_query`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
         :param pulumi.Input[_builtins.str] source_id: ID of the source a funnel reads. Required when creating a funnel, and accepted only then. Other explorations pick their sources in the 'source' variable. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[Union[_builtins.str, 'ExplorationSourceType']] source_type: The events a funnel reads from its source. When `source_type` is left out or the source doesn't have those events, the funnel reads the first of web events, logs and spans that the source has. Valid values: 'web_events', 'logs', 'spans'. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the exploration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
@@ -591,100 +531,40 @@ class Exploration(pulumi.CustomResource):
 
         ## Example Usage
 
-        ### Create an exploration
+        ### Chart the error rate
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        example = betterstack.Exploration("example",
+        errors = betterstack.Exploration("errors",
             name="Error Rate Analysis",
-            date_range_from="now-3h",
-            date_range_to="now",
             chart={
                 "chart_type": "line_chart",
-                "description": "Shows error rates across all services",
-                "settings": {
-                    "unit": "auto",
-                    "decimal_places": 0,
-                    "legend": "shown_below",
-                    "stacking": "dont_stack",
-                },
             },
             queries=[{
-                "name": "Main Query",
                 "query_type": "sql_expression",
-                "sql_query": \"\"\"SELECT {{time}} AS time, count(*) AS value
-        FROM {{source}}
-        WHERE dt BETWEEN {{start_time}} AND {{end_time}}
-          [[ AND match(JSONExtractString(raw, 'level'), {{level}}) ]]
-        GROUP BY time\"\"\",
-                "source_variable": "source",
-            }],
-            variables=[
-                {
-                    "name": "source",
-                    "variable_type": "source",
-                    "values": ["123"],
-                },
-                {
-                    "name": "level",
-                    "variable_type": "select_with_sql",
-                    "values": [],
-                    "default_values": [],
-                    "sql_definition": "JSONExtractString(raw, 'level')",
-                    "allow_multiple_values": True,
-                },
-            ])
+                "sql_query": "SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time",
+            }])
         ```
 
-        ### In an exploration group
+        ### Keep an exploration in a group
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        example = betterstack.ExplorationGroup("example", name="Production Monitoring")
-        in_exploration_group = betterstack.Exploration("in_exploration_group",
+        production = betterstack.ExplorationGroup("production", name="Production Monitoring")
+        grouped_errors = betterstack.Exploration("grouped_errors",
             name="Error Rate Analysis",
-            date_range_from="now-3h",
-            date_range_to="now",
+            exploration_group_id=production.id,
             chart={
                 "chart_type": "line_chart",
-                "description": "Shows error rates across all services",
-                "settings": {
-                    "unit": "auto",
-                    "decimal_places": 0,
-                    "legend": "shown_below",
-                    "stacking": "dont_stack",
-                },
             },
             queries=[{
-                "name": "Main Query",
                 "query_type": "sql_expression",
-                "sql_query": \"\"\"SELECT {{time}} AS time, count(*) AS value
-        FROM {{source}}
-        WHERE dt BETWEEN {{start_time}} AND {{end_time}}
-          [[ AND match(JSONExtractString(raw, 'level'), {{level}}) ]]
-        GROUP BY time\"\"\",
-                "source_variable": "source",
-            }],
-            variables=[
-                {
-                    "name": "source",
-                    "variable_type": "source",
-                    "values": ["123"],
-                },
-                {
-                    "name": "level",
-                    "variable_type": "select_with_sql",
-                    "values": [],
-                    "default_values": [],
-                    "sql_definition": "JSONExtractString(raw, 'level')",
-                    "allow_multiple_values": True,
-                },
-            ],
-            exploration_group_id=example.id)
+                "sql_query": "SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time",
+            }])
         ```
 
         > Telemetry's and RUM's Explore are both served on telemetry.betterstack.com and rum.betterstack.com. `product` says which one an exploration lives in.
@@ -793,7 +673,7 @@ class Exploration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] exploration_group_id: Group this exploration belongs to. Remove the argument or set it to `"0"` to clear it from its group.
         :param pulumi.Input[_builtins.str] name: Exploration name. Until you name the exploration, a name generated from its query is returned. The chart is named after the exploration, so you never send a chart name.
         :param pulumi.Input[Union[_builtins.str, 'ExplorationProduct']] product: The Explore the exploration lives in. Leave it out on create to put the exploration in Telemetry's Explore. A funnel over web events goes in RUM's Explore instead. Changing it moves the exploration to the other Explore. 'telemetry': Telemetry's Explore. 'rum': RUM's Explore, which reads an application's web events only.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ExplorationQueryArgs', 'ExplorationQueryArgsDict', 'outputs.ExplorationQuery']]]] queries: The chart's queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `query_type` uses. A 'sql_expression' query uses `sql_query` and `source_variable`. A 'tail_query' uses `where_condition` and `source_variable`. A `static_text` query uses `static_text`, and a `funnel_query` uses `funnel_query`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ExplorationQueryArgs', 'ExplorationQueryArgsDict', 'outputs.ExplorationQuery']]]] queries: The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `query_type` uses. A 'sql_expression' query uses `sql_query` and `source_variable`. A 'tail_query' uses `where_condition` and `source_variable`. A `static_text` query uses `static_text`, and a `funnel_query` uses `funnel_query`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
         :param pulumi.Input[_builtins.str] source_id: ID of the source a funnel reads. Required when creating a funnel, and accepted only then. Other explorations pick their sources in the 'source' variable. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[Union[_builtins.str, 'ExplorationSourceType']] source_type: The events a funnel reads from its source. When `source_type` is left out or the source doesn't have those events, the funnel reads the first of web events, logs and spans that the source has. Valid values: 'web_events', 'logs', 'spans'. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the exploration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
@@ -881,7 +761,7 @@ class Exploration(pulumi.CustomResource):
     @pulumi.getter
     def queries(self) -> pulumi.Output[Sequence['outputs.ExplorationQuery']]:
         """
-        The chart's queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `query_type` uses. A 'sql_expression' query uses `sql_query` and `source_variable`. A 'tail_query' uses `where_condition` and `source_variable`. A `static_text` query uses `static_text`, and a `funnel_query` uses `funnel_query`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
+        The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `query_type` uses. A 'sql_expression' query uses `sql_query` and `source_variable`. A 'tail_query' uses `where_condition` and `source_variable`. A `static_text` query uses `static_text`, and a `funnel_query` uses `funnel_query`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
         """
         return pulumi.get(self, "queries")
 

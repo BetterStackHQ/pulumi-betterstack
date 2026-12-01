@@ -13,7 +13,7 @@ An uptime monitor that periodically checks a URL, host, or service and alerts on
 
 ```terraform
 data "betterstack_monitor" "example" {
-  url = "https://uptime.betterstack.com"
+  pronounceable_name = "Uptime homepage"
 }
 ```
 
@@ -56,24 +56,24 @@ Set `id`, or filter attributes matching exactly one record.
   - `playwright`: Runs the scenario in `playwright_script`.
 - `monitor_group_id` (String) ID of the monitor group this monitor belongs to.
 - `check_frequency` (Number) How often to check, in seconds. Must be at least the `request_timeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitor_type`.
-  - `playwright`: It accepts `60`, `180`, `300`, `600`, `900`, `1800`, `3600`, `21600`, `43200` or `86400`.
-  - Every other type: It accepts `30`, `45`, `60`, `120`, `180`, `300`, `600`, `900` or `1800`.
+  - `playwright`: accepts `60`, `180`, `300`, `600`, `900`, `1800`, `3600`, `21600`, `43200` or `86400`.
+  - Every other type: accepts `30`, `45`, `60`, `120`, `180`, `300`, `600`, `900` or `1800`.
 - `effective_check_frequency` (Number) How often the monitor actually checks, in seconds. `effective_check_frequency_reason` says why it differs from `check_frequency`.
 - `effective_check_frequency_reason` (String) Why `effective_check_frequency` differs from `check_frequency`. `null` when they're the same.
   - `slowed_down`: We check less often after repeated `429` responses or timeouts.
   - `plan_minimum`: Your plan's shortest interval between checks is longer than `check_frequency`, which was saved before the plan changed.
   - `request_timeout`: The monitor's `request_timeout` is longer than `check_frequency`.
 - `request_timeout` (Number) How long a check waits before it times out. The unit and accepted values depend on `monitor_type`.
-  - `status`, `expected_status_code`, `keyword` and `keyword_absence`: In seconds. It accepts `2`, `3`, `5`, `10`, `15`, `30`, `45`, `60`, `90`, `120` or `180` and defaults to `30`.
-  - `ping`, `tcp`, `udp`, `smtp`, `pop`, `imap` and `dns`: In milliseconds. It accepts `500`, `1000`, `2000`, `3000` or `5000` and defaults to `5000`.
-  - `playwright`: In seconds. It accepts `15`, `30`, `45`, `60`, `120`, `180`, `240`, `300`, `360`, `480`, `600` or `900` and defaults to `30`.
+  - `status`, `expected_status_code`, `keyword` and `keyword_absence`: in seconds, accepts `2`, `3`, `5`, `10`, `15`, `30`, `45`, `60`, `90`, `120` or `180` and defaults to `30`.
+  - `ping`, `tcp`, `udp`, `smtp`, `pop`, `imap` and `dns`: in milliseconds, accepts `500`, `1000`, `2000`, `3000` or `5000` and defaults to `5000`.
+  - `playwright`: in seconds, accepts `15`, `30`, `45`, `60`, `120`, `180`, `240`, `300`, `360`, `480`, `600` or `900` and defaults to `30`.
 - `recovery_period` (Number) How long checks must keep passing before the incident resolves, in seconds. Valid values: `0`, `60`, `180`, `300`, `900`, `1800`, `3600`, `7200`.
 - `confirmation_period` (Number) How long to wait after a failure before starting an incident, in seconds, from `0` to `86400`.
 - `required_keyword` (String) The keyword to look for.
 - `http_method` (String) The HTTP method of the request. Accepts `get`, `head`, `post`, `put`, `patch` or `options`. Responses return the method in lowercase. `head` can't be used with `keyword` or `keyword_absence` monitors.
 - `request_body` (String) The body of the request. A `dns` monitor requires it. Set it to the domain to query. A `udp` monitor sends it as its content.
 - `request_headers` (Attributes List) Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. (see [below for nested schema](#nestedatt--request_headers))
-- `expected_status_codes` (List of Number) HTTP status codes from `100` to `599` that count as up. A `3xx` code needs `follow_redirects` and `remember_cookies` set to `false`.
+- `expected_status_codes` (List of Number) HTTP status codes from `100` to `599` that count as up. A `3xx` code needs `follow_redirects` set to `false`.
 - `follow_redirects` (Boolean) Whether we follow HTTP redirects.
 - `remember_cookies` (Boolean) Whether we keep cookies when redirecting.
 - `verify_ssl` (Boolean) Whether a check fails on an invalid SSL certificate.
@@ -110,7 +110,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `updated_at` (String (RFC 3339)) When the monitor was last updated.
 - `team_name` (String) Name of the team that owns this monitor.
 - `metadata` (Attributes Map) Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as `u123` and team references as `t123`. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Values under one key must all be the same type and can't repeat. Each key holds its list under `values`, for example `{ owner = { values = [ ... ] } }`. (see [below for nested schema](#nestedatt--metadata))
-- `deletion_protection` (Boolean) Whether destroying or replacing this monitor is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+- `deletion_protection` (Boolean) Whether destroying or replacing this monitor is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 
 <a id="nestedatt--request_headers"></a>
 ### Nested Schema for `request_headers`

@@ -282,6 +282,108 @@ export interface CatalogRelationAttribute {
     primary: boolean;
 }
 
+export interface ClickHouseEndpoint {
+    /**
+     * The hostname to connect to from your private networks. The hostname resolves to the instance's addresses in those networks.
+     */
+    hostname: string;
+    /**
+     * The ports the instance listens on.
+     */
+    ports: outputs.ClickHouseEndpointPorts;
+    /**
+     * The instance's addresses in the private networks attached to it.
+     */
+    privateIps: outputs.ClickHouseEndpointPrivateIp[];
+    /**
+     * The hostname to connect to from the internet, or null when `publicAccess` is false. The hostname resolves to the instance's public IP addresses.
+     */
+    publicHostname: string;
+    /**
+     * The instance's public IP addresses. Empty when `publicAccess` is false.
+     */
+    publicIps: outputs.ClickHouseEndpointPublicIp[];
+}
+
+export interface ClickHouseEndpointPorts {
+    /**
+     * The HTTP port, '8123'.
+     */
+    http: number;
+    /**
+     * The HTTPS port, '8443'.
+     */
+    https: number;
+    /**
+     * The native protocol port, '9000'.
+     */
+    native: number;
+    /**
+     * The native protocol port with TLS, '9440'.
+     */
+    nativeTls: number;
+}
+
+export interface ClickHouseEndpointPrivateIp {
+    /**
+     * The instance's IP address in that network.
+     */
+    ipAddress: string;
+    /**
+     * The ID of the private network.
+     */
+    networkId: string;
+}
+
+export interface ClickHouseEndpointPublicIp {
+    /**
+     * The public IP address.
+     */
+    ip: string;
+    /**
+     * The address type, 'ipv4' or 'ipv6'.
+     */
+    type: string;
+}
+
+export interface ClickHouseMember {
+    /**
+     * When the member was created.
+     */
+    createdAt: string;
+    /**
+     * The disk space the member uses, in bytes.
+     */
+    diskUsedBytes: number;
+    /**
+     * The member's ID.
+     */
+    id: string;
+    /**
+     * The member's addresses in the attached private networks.
+     */
+    privateIps: outputs.ClickHouseMemberPrivateIp[];
+    /**
+     * The member's role, always 'primary'. Valid values: 'primary'.
+     */
+    role: string;
+    /**
+     * The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+     */
+    status: string;
+}
+
+export interface ClickHouseMemberPrivateIp {
+    /**
+     * The member's IP address in that network.
+     */
+    ipAddress: string;
+    /**
+     * The ID of the private network.
+     */
+    networkId: string;
+}
+
 export interface CollectorConfiguration {
     /**
      * How many events the collector's memory buffer holds before it moves them to disk. Defaults to 10000.
@@ -478,6 +580,81 @@ export interface CollectorServiceField {
      * The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
      */
     typeKey: string;
+}
+
+export interface CollectorTargetAnnotations {
+    /**
+     * Where the collector gets the API key. Present only for 'elasticsearch' targets.
+     */
+    apiKey: outputs.CollectorTargetAnnotationsApiKey;
+    /**
+     * The annotation keys that apply to the target, each with the Kubernetes object it's on. A key whose value isn't valid is listed too, and the collector ignores it.
+     */
+    keys: outputs.CollectorTargetAnnotationsKey[];
+    /**
+     * Where the collector gets the password.
+     */
+    password: outputs.CollectorTargetAnnotationsPassword;
+    /**
+     * The connection scheme the collector uses, from an annotation or the default 'http'. Present only for 'elasticsearch' targets. Valid values: 'http', 'https'.
+     */
+    scheme: string;
+    /**
+     * The SSL mode the collector uses, from an annotation or the default 'disable'. Present only for 'postgres', 'pgbouncer' and 'pgcat' targets. 'disable': Connects without SSL. 'require': Connects over SSL without verifying the server's certificate. `verify-ca`: Connects over SSL and checks that a trusted certificate authority signed the server's certificate.
+     */
+    sslMode: string;
+    /**
+     * The TLS mode the collector uses, from an annotation or the default false. Present only for 'mysql' targets. false: Connects without TLS. true: Connects over TLS and verifies the server's certificate. `skip-verify`: Connects over TLS without verifying the server's certificate. 'preferred': Uses TLS when the server supports it, without verifying the server's certificate.
+     */
+    tls: string;
+    /**
+     * Where the collector gets the username.
+     */
+    username: outputs.CollectorTargetAnnotationsUsername;
+}
+
+export interface CollectorTargetAnnotationsApiKey {
+    /**
+     * Where the value comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the value directly. 'secret': The value comes from a Kubernetes Secret.
+     */
+    source: string;
+}
+
+export interface CollectorTargetAnnotationsKey {
+    /**
+     * The annotation key, such as `betterstack.com/postgres-secret-name`.
+     */
+    key: string;
+    /**
+     * The kind of Kubernetes object the annotation is on, or null for an object of another kind. Valid values: `Deployment`, `StatefulSet`, `DaemonSet`, `Namespace`.
+     */
+    kind: string;
+    /**
+     * The name of the object. When `kind` is null, `name` holds the object's full reference, such as `shop/CronJob/backup`.
+     */
+    name: string;
+    /**
+     * The namespace of the object. Present only for a `Deployment`, `StatefulSet` or `DaemonSet`.
+     */
+    namespace: string;
+}
+
+export interface CollectorTargetAnnotationsPassword {
+    /**
+     * Where the password comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the password directly. 'secret': The password comes from a Kubernetes Secret.
+     */
+    source: string;
+}
+
+export interface CollectorTargetAnnotationsUsername {
+    /**
+     * Where the username comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the username directly. 'secret': The username comes from a Kubernetes Secret.
+     */
+    source: string;
+    /**
+     * The username when an annotation sets it directly, or null otherwise.
+     */
+    value: string;
 }
 
 export interface ConnectionCluster {
@@ -3069,6 +3246,33 @@ export interface ExplorationVariableStructuredValueFilter {
     sql: string;
 }
 
+export interface FirewallRuleSummary {
+    /**
+     * Which traffic the rule matches, 'inbound' or 'outbound'.
+     */
+    direction: string;
+    /**
+     * The rule's ID, a UUID.
+     */
+    id: string;
+    /**
+     * The addresses the rule applies to, in CIDR notation.
+     */
+    ipAddresses: string[];
+    /**
+     * The first port of the range.
+     */
+    portFrom: number;
+    /**
+     * The last port of the range, or null when the rule matches only `portFrom`.
+     */
+    portTo: number;
+    /**
+     * The IP protocol the rule matches. 'any' matches every protocol.
+     */
+    protocol: string;
+}
+
 export interface GetAlertAdditionalCondition {
     /**
      * The type of the condition, 'threshold' or 'relative'.
@@ -3345,6 +3549,108 @@ export interface GetCatalogRelationAttribute {
     primary: boolean;
 }
 
+export interface GetClickHouseEndpoint {
+    /**
+     * The hostname to connect to from your private networks. The hostname resolves to the instance's addresses in those networks.
+     */
+    hostname: string;
+    /**
+     * The ports the instance listens on.
+     */
+    ports: outputs.GetClickHouseEndpointPorts;
+    /**
+     * The instance's addresses in the private networks attached to it.
+     */
+    privateIps: outputs.GetClickHouseEndpointPrivateIp[];
+    /**
+     * The hostname to connect to from the internet, or null when `publicAccess` is false. The hostname resolves to the instance's public IP addresses.
+     */
+    publicHostname: string;
+    /**
+     * The instance's public IP addresses. Empty when `publicAccess` is false.
+     */
+    publicIps: outputs.GetClickHouseEndpointPublicIp[];
+}
+
+export interface GetClickHouseEndpointPorts {
+    /**
+     * The HTTP port, '8123'.
+     */
+    http: number;
+    /**
+     * The HTTPS port, '8443'.
+     */
+    https: number;
+    /**
+     * The native protocol port, '9000'.
+     */
+    native: number;
+    /**
+     * The native protocol port with TLS, '9440'.
+     */
+    nativeTls: number;
+}
+
+export interface GetClickHouseEndpointPrivateIp {
+    /**
+     * The instance's IP address in that network.
+     */
+    ipAddress: string;
+    /**
+     * The ID of the private network.
+     */
+    networkId: string;
+}
+
+export interface GetClickHouseEndpointPublicIp {
+    /**
+     * The public IP address.
+     */
+    ip: string;
+    /**
+     * The address type, 'ipv4' or 'ipv6'.
+     */
+    type: string;
+}
+
+export interface GetClickHouseMember {
+    /**
+     * When the member was created.
+     */
+    createdAt: string;
+    /**
+     * The disk space the member uses, in bytes.
+     */
+    diskUsedBytes: number;
+    /**
+     * The member's ID.
+     */
+    id: string;
+    /**
+     * The member's addresses in the attached private networks.
+     */
+    privateIps: outputs.GetClickHouseMemberPrivateIp[];
+    /**
+     * The member's role, always 'primary'. Valid values: 'primary'.
+     */
+    role: string;
+    /**
+     * The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+     */
+    status: string;
+}
+
+export interface GetClickHouseMemberPrivateIp {
+    /**
+     * The member's IP address in that network.
+     */
+    ipAddress: string;
+    /**
+     * The ID of the private network.
+     */
+    networkId: string;
+}
+
 export interface GetCollectorConfiguration {
     /**
      * How many events the collector's memory buffer holds before it moves them to disk. Defaults to 10000.
@@ -3541,6 +3847,81 @@ export interface GetCollectorServiceField {
      * The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
      */
     typeKey: string;
+}
+
+export interface GetCollectorTargetAnnotations {
+    /**
+     * Where the collector gets the API key. Present only for 'elasticsearch' targets.
+     */
+    apiKey: outputs.GetCollectorTargetAnnotationsApiKey;
+    /**
+     * The annotation keys that apply to the target, each with the Kubernetes object it's on. A key whose value isn't valid is listed too, and the collector ignores it.
+     */
+    keys: outputs.GetCollectorTargetAnnotationsKey[];
+    /**
+     * Where the collector gets the password.
+     */
+    password: outputs.GetCollectorTargetAnnotationsPassword;
+    /**
+     * The connection scheme the collector uses, from an annotation or the default 'http'. Present only for 'elasticsearch' targets. Valid values: 'http', 'https'.
+     */
+    scheme: string;
+    /**
+     * The SSL mode the collector uses, from an annotation or the default 'disable'. Present only for 'postgres', 'pgbouncer' and 'pgcat' targets. 'disable': Connects without SSL. 'require': Connects over SSL without verifying the server's certificate. `verify-ca`: Connects over SSL and checks that a trusted certificate authority signed the server's certificate.
+     */
+    sslMode: string;
+    /**
+     * The TLS mode the collector uses, from an annotation or the default false. Present only for 'mysql' targets. false: Connects without TLS. true: Connects over TLS and verifies the server's certificate. `skip-verify`: Connects over TLS without verifying the server's certificate. 'preferred': Uses TLS when the server supports it, without verifying the server's certificate.
+     */
+    tls: string;
+    /**
+     * Where the collector gets the username.
+     */
+    username: outputs.GetCollectorTargetAnnotationsUsername;
+}
+
+export interface GetCollectorTargetAnnotationsApiKey {
+    /**
+     * Where the value comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the value directly. 'secret': The value comes from a Kubernetes Secret.
+     */
+    source: string;
+}
+
+export interface GetCollectorTargetAnnotationsKey {
+    /**
+     * The annotation key, such as `betterstack.com/postgres-secret-name`.
+     */
+    key: string;
+    /**
+     * The kind of Kubernetes object the annotation is on, or null for an object of another kind. Valid values: `Deployment`, `StatefulSet`, `DaemonSet`, `Namespace`.
+     */
+    kind: string;
+    /**
+     * The name of the object. When `kind` is null, `name` holds the object's full reference, such as `shop/CronJob/backup`.
+     */
+    name: string;
+    /**
+     * The namespace of the object. Present only for a `Deployment`, `StatefulSet` or `DaemonSet`.
+     */
+    namespace: string;
+}
+
+export interface GetCollectorTargetAnnotationsPassword {
+    /**
+     * Where the password comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the password directly. 'secret': The password comes from a Kubernetes Secret.
+     */
+    source: string;
+}
+
+export interface GetCollectorTargetAnnotationsUsername {
+    /**
+     * Where the username comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the username directly. 'secret': The username comes from a Kubernetes Secret.
+     */
+    source: string;
+    /**
+     * The username when an annotation sets it directly, or null otherwise.
+     */
+    value: string;
 }
 
 export interface GetConnectionCluster {
@@ -6147,6 +6528,33 @@ export interface GetExplorationVariableStructuredValueFilter {
     sql: string;
 }
 
+export interface GetFirewallRuleSummary {
+    /**
+     * Which traffic the rule matches, 'inbound' or 'outbound'.
+     */
+    direction: string;
+    /**
+     * The rule's ID, a UUID.
+     */
+    id: string;
+    /**
+     * The addresses the rule applies to, in CIDR notation.
+     */
+    ipAddresses: string[];
+    /**
+     * The first port of the range.
+     */
+    portFrom: number;
+    /**
+     * The last port of the range, or null when the rule matches only `portFrom`.
+     */
+    portTo: number;
+    /**
+     * The IP protocol the rule matches. 'any' matches every protocol.
+     */
+    protocol: string;
+}
+
 export interface GetHeartbeatMetadata {
     values: outputs.GetHeartbeatMetadataValue[];
 }
@@ -7401,15 +7809,15 @@ export interface GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateHead
 
 export interface GetIncidentsSlackIntegrationAlertOption {
     /**
-     * Whether to alert the team by phone call. Only on 'team' entries.
+     * Whether to notify the team by phone call. Only on 'team' entries.
      */
     call: boolean;
     /**
-     * Whether to alert the team by critical push notification. Only on 'team' entries.
+     * Whether to send the team a critical alert. Only on 'team' entries.
      */
     criticalAlert: boolean;
     /**
-     * Whether to alert the team by e-mail. Only on 'team' entries.
+     * Whether to notify the team by e-mail. Only on 'team' entries.
      */
     email: boolean;
     /**
@@ -7421,11 +7829,11 @@ export interface GetIncidentsSlackIntegrationAlertOption {
      */
     name: string;
     /**
-     * Whether to alert the team by push notification. Only on 'team' entries.
+     * Whether to send the team a push notification. Only on 'team' entries.
      */
     push: boolean;
     /**
-     * Whether to alert the team by SMS. Only on 'team' entries.
+     * Whether to notify the team by SMS. Only on 'team' entries.
      */
     sms: boolean;
     /**
@@ -7437,14 +7845,14 @@ export interface GetIncidentsSlackIntegrationAlertOption {
      */
     teamName: string;
     /**
-     * Type of routing target. 'team': A team, alerted through the channels turned on in this entry. 'policy': An escalation policy. Responses use this value. 'escalation_policy': An escalation policy. Requests accept it as well as 'policy'.
+     * Type of routing target. 'team': A team, notified through the channels turned on in this entry. 'policy': An escalation policy. 'escalation_policy': An escalation policy, the same as 'policy'.
      */
     type: string;
 }
 
 export interface GetIncidentsSlackIntegrationChannelInvitee {
     /**
-     * ID of the on-call calendar or Slack user group. A user is 'u123' or their e-mail, and is returned as 'u123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
+     * ID of the on-call schedule or Slack user group. A user is 'u123' or their e-mail, and is returned as 'u123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
      */
     id: string;
     /**
@@ -7462,6 +7870,420 @@ export interface GetIncidentsSlackIntegrationStatusPageUpdateResource {
      * Resource type. Valid values: 'status_page', 'monitor', 'heartbeat', 'monitor_group', 'heartbeat_group', 'webhook_integration', 'email_integration', 'incoming_webhook', 'amazon_sns_integration', 'manually_tracked_item', 'logs_chart', 'catalog_reference'.
      */
     type: string;
+}
+
+export interface GetKafkaBroker {
+    diskUsedBytes: number;
+    hostname: string;
+    id: string;
+    lastSeenAt: string;
+    nodeId: string;
+    privateIps: outputs.GetKafkaBrokerPrivateIp[];
+    /**
+     * Valid values: 'provisioning', 'starting', 'running', 'down'.
+     */
+    status: string;
+    underReplicatedPartitions: number;
+}
+
+export interface GetKafkaBrokerPrivateIp {
+    ipAddress: string;
+    networkId: string;
+}
+
+export interface GetKafkaEndpoint {
+    bootstrapServers: string;
+    brokers: outputs.GetKafkaEndpointBroker[];
+    hostname: string;
+    port: number;
+    publicBootstrapServers: string;
+    publicBrokers: outputs.GetKafkaEndpointPublicBroker[];
+    publicHostname: string;
+    publicPort: number;
+    saslMechanism: string;
+    securityProtocol: string;
+}
+
+export interface GetKafkaEndpointBroker {
+    hostname: string;
+    nodeId: string;
+}
+
+export interface GetKafkaEndpointPublicBroker {
+    hostname: string;
+    nodeId: string;
+}
+
+export interface GetKafkaTopicSummary {
+    budgetBytes: number;
+    /**
+     * Valid values: 'delete', 'compact', 'compact_delete'.
+     */
+    cleanupPolicy: string;
+    createdAt: string;
+    id: string;
+    maxMessageBytes: number;
+    name: string;
+    partitions: number;
+    replicationFactor: number;
+    retentionBytes: number;
+    retentionMs: number;
+    updatedAt: string;
+}
+
+export interface GetKafkaUserPrivilege {
+    /**
+     * What the user can do on the matching topics. 'consume': Read and describe the matching topics, and join consumer groups. 'produce': Write and describe the matching topics, and use transactions and the `enable.idempotence` producer setting. 'produce_consume': Both 'consume' and 'produce'.
+     */
+    permission: string;
+    /**
+     * A topic name, or a prefix followed by a trailing `*`, made of letters, digits, dots, hyphens and underscores, up to 249 characters. `*` alone matches every topic.
+     */
+    topicPattern: string;
+}
+
+export interface GetKafkaUserSummary {
+    createdAt: string;
+    defaultUser: boolean;
+    id: string;
+    privileges: outputs.GetKafkaUserSummaryPrivilege[];
+    updatedAt: string;
+    username: string;
+}
+
+export interface GetKafkaUserSummaryPrivilege {
+    /**
+     * Valid values: 'consume', 'produce', 'produce_consume'.
+     */
+    permission: string;
+    topicPattern: string;
+}
+
+export interface GetKubernetesClusterEndpoint {
+    /**
+     * The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs.
+     */
+    apiAllowedCidrs: string[];
+    /**
+     * The host name of the Kubernetes API.
+     */
+    hostname: string;
+    /**
+     * The port of the Kubernetes API, always '6443'.
+     */
+    port: number;
+}
+
+export interface GetKubernetesClusterNodePool {
+    /**
+     * The node pool's ID, a UUID.
+     */
+    id: string;
+    /**
+     * The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().
+     */
+    labels: string;
+    /**
+     * The node pool's name.
+     */
+    name: string;
+    /**
+     * How many workers the node pool should have.
+     */
+    nodeCount: number;
+    /**
+     * The node pool's workers.
+     */
+    nodes: outputs.GetKubernetesClusterNodePoolNode[];
+    /**
+     * How many workers of the node pool are 'ready'.
+     */
+    nodesReady: number;
+    /**
+     * How a change of size is going while the node pool is `scaling`, or null otherwise.
+     */
+    scaling: outputs.GetKubernetesClusterNodePoolScaling;
+    /**
+     * The server type of the workers.
+     */
+    serverType: string;
+    /**
+     * The node pool's state. A node pool that's 'active' can still have workers that aren't ready. Valid values: 'active', 'scaling', 'deleting', 'destroyed'.
+     */
+    status: string;
+    /**
+     * Why the node pool has fewer workers than `nodeCount`, or null.
+     */
+    statusMessage: string;
+    /**
+     * The Kubernetes taints of the workers.
+     */
+    taints: outputs.GetKubernetesClusterNodePoolTaint[];
+}
+
+export interface GetKubernetesClusterNodePoolNode {
+    /**
+     * The worker's ID.
+     */
+    id: string;
+    /**
+     * When we last saw the worker ready.
+     */
+    lastSeenAt: string;
+    /**
+     * The worker's name in Kubernetes.
+     */
+    name: string;
+    /**
+     * The ID of the server that runs the worker, or null while the worker is 'queued'.
+     */
+    serverId: string;
+    /**
+     * The worker's state. Valid values: 'queued', 'provisioning', 'joining', 'ready', 'not_ready', 'draining', 'replacing', 'destroyed'.
+     */
+    status: string;
+    /**
+     * The Kubernetes version the worker reports.
+     */
+    version: string;
+}
+
+export interface GetKubernetesClusterNodePoolScaling {
+    /**
+     * When we expect the change to be done.
+     */
+    estimatedReadyAt: string;
+    /**
+     * The number of workers before the change.
+     */
+    from: number;
+    /**
+     * When the change started.
+     */
+    startedAt: string;
+    /**
+     * The `nodeCount` to reach.
+     */
+    to: number;
+}
+
+export interface GetKubernetesClusterNodePoolTaint {
+    /**
+     * What the taint does to pods that don't tolerate it, as in Kubernetes. Valid values: `NoSchedule`, `PreferNoSchedule`, `NoExecute`.
+     */
+    effect: string;
+    /**
+     * The taint's key.
+     */
+    key: string;
+    /**
+     * The taint's value, or null when the taint has none.
+     */
+    value: string;
+}
+
+export interface GetKubernetesNodePoolNode {
+    /**
+     * The worker's ID. Use it to recycle the worker.
+     */
+    id: string;
+    /**
+     * When we last saw the worker ready.
+     */
+    lastSeenAt: string;
+    /**
+     * The worker's name in Kubernetes.
+     */
+    name: string;
+    /**
+     * The ID of the server that runs the worker, or null while the worker is 'queued'.
+     */
+    serverId: string;
+    /**
+     * The worker's state. 'queued': We'll create the worker. 'provisioning': We're creating the worker's server. 'joining': The worker is joining the cluster. 'ready': The worker is ready in Kubernetes. 'not_ready': The worker joined, but Kubernetes reports it as not ready. 'draining': We're moving pods off the worker before we remove it. 'replacing': We're creating a new worker to replace this one. 'destroyed': The worker is removed.
+     */
+    status: string;
+    /**
+     * The Kubernetes version the worker reports.
+     */
+    version: string;
+}
+
+export interface GetKubernetesNodePoolScaling {
+    /**
+     * When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+     */
+    estimatedReadyAt: string;
+    /**
+     * The number of workers before the change.
+     */
+    from: number;
+    /**
+     * When the change started.
+     */
+    startedAt: string;
+    /**
+     * The `nodeCount` to reach.
+     */
+    to: number;
+}
+
+export interface GetKubernetesNodePoolTaint {
+    /**
+     * What the taint does to pods that don't tolerate it, as in Kubernetes. Valid values: `NoSchedule`, `PreferNoSchedule`, `NoExecute`.
+     */
+    effect: string;
+    /**
+     * The taint's key.
+     */
+    key: string;
+    /**
+     * The taint's value, or null when the taint has none.
+     */
+    value: string;
+}
+
+export interface GetLoadBalancerPrivateIp {
+    ipAddress: string;
+    networkId: string;
+}
+
+export interface GetLoadBalancerPublicIp {
+    ip: string;
+    type: string;
+}
+
+export interface GetLoadBalancerServiceHealthCheck {
+    /**
+     * The hostname we send in the `Host` header of an HTTP check.
+     */
+    domain: string;
+    /**
+     * How often we check each target, 2–3600 seconds.
+     */
+    intervalSeconds: number;
+    /**
+     * The path an HTTP check requests, starting with `/`, with no spaces or quotes.
+     */
+    path: string;
+    /**
+     * The port we check, 1–65535. Without it, we check `destinationPort`.
+     */
+    port: number;
+    /**
+     * How we check the targets. 'tcp': Checks that the target accepts a TCP connection. The default for 'tcp' and 'udp' services. 'http': Sends an HTTP request to the target. The default for 'http' and 'https' services. On a 'tcp' or 'udp' service, an 'http' check needs its own `port`, different from `destinationPort`.
+     */
+    protocol: string;
+    /**
+     * Text the response must contain, at most 255 characters with no line breaks or quotes.
+     */
+    response: string;
+    /**
+     * How many checks in a row must fail before a target is down, 1–10.
+     */
+    retries: number;
+    /**
+     * The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+     */
+    statusCodes: string;
+    /**
+     * The check timeout in seconds, 1–60.
+     */
+    timeoutSeconds: number;
+    /**
+     * Whether checks connect with TLS.
+     */
+    tls: boolean;
+}
+
+export interface GetLoadBalancerServiceSummary {
+    certificateIds: string[];
+    createdAt: string;
+    destinationPort: number;
+    healthCheck: outputs.GetLoadBalancerServiceSummaryHealthCheck;
+    httpTimeoutSeconds: number;
+    id: string;
+    listenPort: number;
+    /**
+     * Valid values: 'tcp', 'http', 'https', 'udp'.
+     */
+    protocol: string;
+    /**
+     * Valid values: 'disabled', 'v1', 'v2'.
+     */
+    proxyProtocol: string;
+    redirectHttp: boolean;
+    stickyCookieLifetimeSeconds: number;
+    stickyCookieName: string;
+    stickySessions: boolean;
+    targetHealths: outputs.GetLoadBalancerServiceSummaryTargetHealth[];
+    updatedAt: string;
+}
+
+export interface GetLoadBalancerServiceSummaryHealthCheck {
+    domain: string;
+    intervalSeconds: number;
+    path: string;
+    port: number;
+    /**
+     * Valid values: 'tcp', 'http'.
+     */
+    protocol: string;
+    response: string;
+    retries: number;
+    statusCodes: string;
+    timeoutSeconds: number;
+    tls: boolean;
+}
+
+export interface GetLoadBalancerServiceSummaryTargetHealth {
+    serverId: string;
+    serviceId: string;
+    /**
+     * Valid values: 'up', 'down', 'unknown'.
+     */
+    state: string;
+    stateChangedAt: string;
+    statusMessage: string;
+}
+
+export interface GetLoadBalancerServiceTargetHealth {
+    /**
+     * The ID of the target server.
+     */
+    serverId: string;
+    /**
+     * The ID of the service.
+     */
+    serviceId: string;
+    /**
+     * Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
+     */
+    state: string;
+    /**
+     * When `state` last changed, or null.
+     */
+    stateChangedAt: string;
+    /**
+     * Why the target is down, or null.
+     */
+    statusMessage: string;
+}
+
+export interface GetLoadBalancerTargetSummary {
+    createdAt: string;
+    id: string;
+    /**
+     * Written as JSON, with jsonencode().
+     */
+    selector: string;
+    serverId: string;
+    /**
+     * Valid values: 'server', 'label_selector'.
+     */
+    type: string;
+    updatedAt: string;
+    usePrivateIp: boolean;
 }
 
 export interface GetMetadataValue {
@@ -7527,6 +8349,109 @@ export interface GetMonitorRequestHeader {
      * The header value, like `application/json`.
      */
     value: string;
+}
+
+export interface GetMySQLEndpoint {
+    /**
+     * The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+     */
+    hostname: string;
+    /**
+     * The port to connect to, '3306'.
+     */
+    port: number;
+    /**
+     * The primary's addresses in your networks.
+     */
+    privateIps: outputs.GetMySQLEndpointPrivateIp[];
+    /**
+     * The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary's public addresses.
+     */
+    publicHostname: string;
+    /**
+     * The primary's public addresses, empty when `publicAccess` is off.
+     */
+    publicIps: outputs.GetMySQLEndpointPublicIp[];
+}
+
+export interface GetMySQLEndpointPrivateIp {
+    /**
+     * The address in that network.
+     */
+    ipAddress: string;
+    /**
+     * The ID of the network.
+     */
+    networkId: string;
+}
+
+export interface GetMySQLEndpointPublicIp {
+    /**
+     * The public address.
+     */
+    ip: string;
+    /**
+     * Whether it's an 'ipv4' or 'ipv6' address.
+     */
+    type: string;
+}
+
+export interface GetMySQLMember {
+    createdAt: string;
+    diskUsedBytes: number;
+    id: string;
+    privateIps: outputs.GetMySQLMemberPrivateIp[];
+    replicationLagSeconds: number;
+    /**
+     * Valid values: 'primary', 'replica'.
+     */
+    role: string;
+    /**
+     * Valid values: 'provisioning', 'syncing', 'running', 'down'.
+     */
+    status: string;
+}
+
+export interface GetMySQLMemberPrivateIp {
+    ipAddress: string;
+    networkId: string;
+}
+
+export interface GetObjectCacheBucketSummary {
+    /**
+     * The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to 'origin_bucket'.
+     */
+    name: string;
+    originAccessKeyId: string;
+    originBucket: string;
+    /**
+     * The URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can't have a path, a query or a username.
+     */
+    originEndpoint: string;
+    originForcePathStyle: boolean;
+    /**
+     * The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+     */
+    originPrefix: string;
+    originRegion: string;
+    originSecretAccessKey: string;
+}
+
+export interface GetObjectCacheEndpoints {
+    privates: outputs.GetObjectCacheEndpointsPrivate[];
+    public: outputs.GetObjectCacheEndpointsPublic;
+}
+
+export interface GetObjectCacheEndpointsPrivate {
+    ipAddress: string;
+    networkId: string;
+    url: string;
+}
+
+export interface GetObjectCacheEndpointsPublic {
+    hostname: string;
+    records: string[];
+    url: string;
 }
 
 export interface GetOnCallRotationWorkingHour {
@@ -7661,6 +8586,917 @@ export interface GetOnCallScheduleSlackGroupUnconnectedUser {
      * The user's last name, or null when it isn't set.
      */
     lastName: string;
+}
+
+export interface GetPostgresEndpoint {
+    /**
+     * The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+     */
+    hostname: string;
+    /**
+     * The port for connections through PgBouncer, '6432'.
+     */
+    pooledPort: number;
+    /**
+     * The port for direct connections, '5432'.
+     */
+    port: number;
+    /**
+     * The primary's addresses in your networks.
+     */
+    privateIps: outputs.GetPostgresEndpointPrivateIp[];
+    /**
+     * The hostname to connect to from the internet, which resolves to the primary's public addresses. `publicHostname` is null when `publicAccess` is off.
+     */
+    publicHostname: string;
+    /**
+     * The public addresses, when `publicAccess` is on.
+     */
+    publicIps: outputs.GetPostgresEndpointPublicIp[];
+}
+
+export interface GetPostgresEndpointPrivateIp {
+    /**
+     * The address in that network.
+     */
+    ipAddress: string;
+    /**
+     * The ID of the network.
+     */
+    networkId: string;
+}
+
+export interface GetPostgresEndpointPublicIp {
+    /**
+     * The public address.
+     */
+    ip: string;
+    /**
+     * Whether it's an 'ipv4' or 'ipv6' address.
+     */
+    type: string;
+}
+
+export interface GetPostgresMember {
+    /**
+     * When the member was created.
+     */
+    createdAt: string;
+    /**
+     * The disk space the member uses, in bytes.
+     */
+    diskUsedBytes: number;
+    /**
+     * The member's ID.
+     */
+    id: string;
+    /**
+     * The member's addresses in your networks.
+     */
+    privateIps: outputs.GetPostgresMemberPrivateIp[];
+    /**
+     * How far the replica is behind the primary, in seconds, or null on the primary.
+     */
+    replicationLagSeconds: number;
+    /**
+     * Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
+     */
+    role: string;
+    /**
+     * The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+     */
+    status: string;
+}
+
+export interface GetPostgresMemberPrivateIp {
+    /**
+     * The address in that network.
+     */
+    ipAddress: string;
+    /**
+     * The ID of the network.
+     */
+    networkId: string;
+}
+
+export interface GetPostgresUserSummary {
+    createdAt: string;
+    defaultUser: boolean;
+    id: string;
+    privileges: {[key: string]: string};
+    username: string;
+}
+
+export interface GetQuotaApiRequestsPerMinute {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaCertificates {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaClickhouses {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaCloudflareRecords {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaConsoleSessions {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaDedicatedServers {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaDedicatedVcpus {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaFirewallRules {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaFirewalls {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaKafkas {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaKubernetesControlPlanes {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaLoadBalancers {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaMysqls {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaNetworks {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaObjectProxies {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaOtlps {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaPlacementGroupCount {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaPlacementGroupServers {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaPostgresInstances {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaPrivateIpsPerServerPerNetwork {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaPublicIpv4Addresses {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaPublicIpv6Addresses {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaRamGb {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaRegularServers {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaRegularVcpus {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaRescalesPerMinute {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaReservedIpv4Addresses {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaReservedIpv6Addresses {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaScheduledSnapshots {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaScheduledVolumeSnapshots {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaServerPoolSize {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaServersPerMinute {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaSnapshotStorageGb {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaSnapshots {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaSnapshotsPerMinute {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaSpotServers {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaSpotVcpus {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaSshKeys {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaValkeys {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaVolumeSnapshotStorageGb {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaVolumeSnapshots {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaVolumeSnapshotsPerMinute {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaVolumeStorageGb {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaVolumes {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetQuotaWebhooks {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
+export interface GetReservedIpServer {
+    /**
+     * The server's ID.
+     */
+    id: string;
+    /**
+     * The server's name.
+     */
+    name: string;
+    /**
+     * The server's status, such as 'running'.
+     */
+    status: string;
+}
+
+export interface GetServerCloudflareRecord {
+    /**
+     * The record's name.
+     */
+    aRecord: string;
+    /**
+     * The Cloudflare zone of the record.
+     */
+    domain: string;
+    /**
+     * The record's ID.
+     */
+    id: string;
+    /**
+     * Whether Cloudflare proxies the record.
+     */
+    proxied: boolean;
+    /**
+     * Whether we've created the record, 'pending', 'created' or 'failed'.
+     */
+    status: string;
+    /**
+     * The record's TTL in seconds. '1' means automatic.
+     */
+    ttl: number;
+    /**
+     * The record type, `A`, `AAAA` or `CNAME`.
+     */
+    type: string;
+}
+
+export interface GetServerConnectionTracking {
+    /**
+     * The most connections the server can have at once, 60,000 per vCPU of its type.
+     */
+    budget: number;
+    /**
+     * How many connections the server had at the last count, or null before the first count.
+     */
+    entries: number;
+    /**
+     * When we last counted the connections. We count once a minute.
+     */
+    measuredAt: string;
+    /**
+     * Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget.
+     */
+    overBudget: boolean;
+}
+
+export interface GetServerIpAddress {
+    /**
+     * The ID of the address on the server.
+     */
+    id: string;
+    /**
+     * The address.
+     */
+    ip: string;
+    /**
+     * The reverse DNS name, or null.
+     */
+    ptrRecord: string;
+    /**
+     * Whether it's a reserved IP.
+     */
+    reservedIp: boolean;
+    /**
+     * Whether it's an 'ipv4' or 'ipv6' address.
+     */
+    type: string;
+}
+
+export interface GetServerLock {
+    /**
+     * More about the lock, or null.
+     */
+    details: string;
+    /**
+     * When we locked the server.
+     */
+    lockedAt: string;
+    /**
+     * Why we locked the server. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+     */
+    reason: string;
+}
+
+export interface GetServerPoolDefaults {
+    /**
+     * The IDs of the firewalls to attach.
+     */
+    firewallIds: string[];
+    /**
+     * Tags as string pairs. Written as JSON, with jsonencode().
+     */
+    metadata: string;
+    /**
+     * The IDs of the private networks to join.
+     */
+    networkIds: string[];
+    /**
+     * The slugs of the SSH keys to add.
+     */
+    sshKeys: string[];
+}
+
+export interface GetServerPrivateIpItem {
+    /**
+     * The ID of the address on the server.
+     */
+    id: string;
+    /**
+     * The address in that network.
+     */
+    ip: string;
+    /**
+     * The ID of the network.
+     */
+    networkId: string;
 }
 
 export interface GetSourceCustomBucket {
@@ -7814,7 +9650,7 @@ export interface GetStatusPageSectionResource {
      */
     resourceId: string;
     /**
-     * Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
+     * Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that creates incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
      */
     resourceType: string;
     /**
@@ -7923,6 +9759,108 @@ export interface GetStatusPageSectionResourceMarkAsDownMetadataRuleValue {
      * The plain value, when `type` is `String`.
      */
     value: string;
+}
+
+export interface GetValkeyEndpoint {
+    /**
+     * The hostname to connect to from your private networks. Always points at the current primary's addresses in those networks.
+     */
+    hostname: string;
+    /**
+     * The port without TLS on private networks, '6379'.
+     */
+    port: number;
+    /**
+     * The primary's addresses in the attached private networks.
+     */
+    privateIps: outputs.GetValkeyEndpointPrivateIp[];
+    /**
+     * The hostname to connect to from the internet, on the public TLS endpoint, or null when `publicAccess` is off. Always points at the current primary's public IP addresses.
+     */
+    publicHostname: string;
+    /**
+     * The primary's public IP addresses, empty when `publicAccess` is off.
+     */
+    publicIps: outputs.GetValkeyEndpointPublicIp[];
+    /**
+     * The public TLS port, '6380', or null when `publicAccess` is off.
+     */
+    tlsPort: number;
+}
+
+export interface GetValkeyEndpointPrivateIp {
+    /**
+     * The primary's IP address in that network.
+     */
+    ipAddress: string;
+    /**
+     * The ID of the private network.
+     */
+    networkId: string;
+}
+
+export interface GetValkeyEndpointPublicIp {
+    /**
+     * The public IP address.
+     */
+    ip: string;
+    /**
+     * The address type, 'ipv4' or 'ipv6'.
+     */
+    type: string;
+}
+
+export interface GetValkeyMember {
+    /**
+     * When the member was created.
+     */
+    createdAt: string;
+    /**
+     * The member's ID.
+     */
+    id: string;
+    /**
+     * The member's addresses in the attached private networks.
+     */
+    privateIps: outputs.GetValkeyMemberPrivateIp[];
+    /**
+     * How far the replica is behind the primary, in bytes, or null for the primary.
+     */
+    replicationLagBytes: number;
+    /**
+     * The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
+     */
+    role: string;
+    /**
+     * The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+     */
+    status: string;
+}
+
+export interface GetValkeyMemberPrivateIp {
+    /**
+     * The member's IP address in that network.
+     */
+    ipAddress: string;
+    /**
+     * The ID of the private network.
+     */
+    networkId: string;
+}
+
+export interface GetVolumeLock {
+    /**
+     * More about the lock, or null.
+     */
+    details: string;
+    /**
+     * When we locked the volume.
+     */
+    lockedAt: string;
+    /**
+     * Why we locked the volume. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+     */
+    reason: string;
 }
 
 export interface HeartbeatMetadata {
@@ -9177,6 +11115,420 @@ export interface IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateHeaders
     value: string;
 }
 
+export interface KafkaBroker {
+    diskUsedBytes: number;
+    hostname: string;
+    id: string;
+    lastSeenAt: string;
+    nodeId: string;
+    privateIps: outputs.KafkaBrokerPrivateIp[];
+    /**
+     * Valid values: 'provisioning', 'starting', 'running', 'down'.
+     */
+    status: string;
+    underReplicatedPartitions: number;
+}
+
+export interface KafkaBrokerPrivateIp {
+    ipAddress: string;
+    networkId: string;
+}
+
+export interface KafkaEndpoint {
+    bootstrapServers: string;
+    brokers: outputs.KafkaEndpointBroker[];
+    hostname: string;
+    port: number;
+    publicBootstrapServers: string;
+    publicBrokers: outputs.KafkaEndpointPublicBroker[];
+    publicHostname: string;
+    publicPort: number;
+    saslMechanism: string;
+    securityProtocol: string;
+}
+
+export interface KafkaEndpointBroker {
+    hostname: string;
+    nodeId: string;
+}
+
+export interface KafkaEndpointPublicBroker {
+    hostname: string;
+    nodeId: string;
+}
+
+export interface KafkaTopicSummary {
+    budgetBytes: number;
+    /**
+     * Valid values: 'delete', 'compact', 'compact_delete'.
+     */
+    cleanupPolicy: string;
+    createdAt: string;
+    id: string;
+    maxMessageBytes: number;
+    name: string;
+    partitions: number;
+    replicationFactor: number;
+    retentionBytes: number;
+    retentionMs: number;
+    updatedAt: string;
+}
+
+export interface KafkaUserPrivilege {
+    /**
+     * What the user can do on the matching topics. 'consume': Read and describe the matching topics, and join consumer groups. 'produce': Write and describe the matching topics, and use transactions and the `enable.idempotence` producer setting. 'produce_consume': Both 'consume' and 'produce'.
+     */
+    permission: string;
+    /**
+     * A topic name, or a prefix followed by a trailing `*`, made of letters, digits, dots, hyphens and underscores, up to 249 characters. `*` alone matches every topic.
+     */
+    topicPattern: string;
+}
+
+export interface KafkaUserSummary {
+    createdAt: string;
+    defaultUser: boolean;
+    id: string;
+    privileges: outputs.KafkaUserSummaryPrivilege[];
+    updatedAt: string;
+    username: string;
+}
+
+export interface KafkaUserSummaryPrivilege {
+    /**
+     * Valid values: 'consume', 'produce', 'produce_consume'.
+     */
+    permission: string;
+    topicPattern: string;
+}
+
+export interface KubernetesClusterEndpoint {
+    /**
+     * The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs.
+     */
+    apiAllowedCidrs: string[];
+    /**
+     * The host name of the Kubernetes API.
+     */
+    hostname: string;
+    /**
+     * The port of the Kubernetes API, always '6443'.
+     */
+    port: number;
+}
+
+export interface KubernetesClusterNodePool {
+    /**
+     * The node pool's ID, a UUID.
+     */
+    id: string;
+    /**
+     * The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().
+     */
+    labels: string;
+    /**
+     * The node pool's name.
+     */
+    name: string;
+    /**
+     * How many workers the node pool should have.
+     */
+    nodeCount: number;
+    /**
+     * The node pool's workers.
+     */
+    nodes: outputs.KubernetesClusterNodePoolNode[];
+    /**
+     * How many workers of the node pool are 'ready'.
+     */
+    nodesReady: number;
+    /**
+     * How a change of size is going while the node pool is `scaling`, or null otherwise.
+     */
+    scaling: outputs.KubernetesClusterNodePoolScaling;
+    /**
+     * The server type of the workers.
+     */
+    serverType: string;
+    /**
+     * The node pool's state. A node pool that's 'active' can still have workers that aren't ready. Valid values: 'active', 'scaling', 'deleting', 'destroyed'.
+     */
+    status: string;
+    /**
+     * Why the node pool has fewer workers than `nodeCount`, or null.
+     */
+    statusMessage: string;
+    /**
+     * The Kubernetes taints of the workers.
+     */
+    taints: outputs.KubernetesClusterNodePoolTaint[];
+}
+
+export interface KubernetesClusterNodePoolNode {
+    /**
+     * The worker's ID.
+     */
+    id: string;
+    /**
+     * When we last saw the worker ready.
+     */
+    lastSeenAt: string;
+    /**
+     * The worker's name in Kubernetes.
+     */
+    name: string;
+    /**
+     * The ID of the server that runs the worker, or null while the worker is 'queued'.
+     */
+    serverId: string;
+    /**
+     * The worker's state. Valid values: 'queued', 'provisioning', 'joining', 'ready', 'not_ready', 'draining', 'replacing', 'destroyed'.
+     */
+    status: string;
+    /**
+     * The Kubernetes version the worker reports.
+     */
+    version: string;
+}
+
+export interface KubernetesClusterNodePoolScaling {
+    /**
+     * When we expect the change to be done.
+     */
+    estimatedReadyAt: string;
+    /**
+     * The number of workers before the change.
+     */
+    from: number;
+    /**
+     * When the change started.
+     */
+    startedAt: string;
+    /**
+     * The `nodeCount` to reach.
+     */
+    to: number;
+}
+
+export interface KubernetesClusterNodePoolTaint {
+    /**
+     * What the taint does to pods that don't tolerate it, as in Kubernetes. Valid values: `NoSchedule`, `PreferNoSchedule`, `NoExecute`.
+     */
+    effect: string;
+    /**
+     * The taint's key.
+     */
+    key: string;
+    /**
+     * The taint's value, or null when the taint has none.
+     */
+    value: string;
+}
+
+export interface KubernetesNodePoolNode {
+    /**
+     * The worker's ID. Use it to recycle the worker.
+     */
+    id: string;
+    /**
+     * When we last saw the worker ready.
+     */
+    lastSeenAt: string;
+    /**
+     * The worker's name in Kubernetes.
+     */
+    name: string;
+    /**
+     * The ID of the server that runs the worker, or null while the worker is 'queued'.
+     */
+    serverId: string;
+    /**
+     * The worker's state. 'queued': We'll create the worker. 'provisioning': We're creating the worker's server. 'joining': The worker is joining the cluster. 'ready': The worker is ready in Kubernetes. 'not_ready': The worker joined, but Kubernetes reports it as not ready. 'draining': We're moving pods off the worker before we remove it. 'replacing': We're creating a new worker to replace this one. 'destroyed': The worker is removed.
+     */
+    status: string;
+    /**
+     * The Kubernetes version the worker reports.
+     */
+    version: string;
+}
+
+export interface KubernetesNodePoolScaling {
+    /**
+     * When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+     */
+    estimatedReadyAt: string;
+    /**
+     * The number of workers before the change.
+     */
+    from: number;
+    /**
+     * When the change started.
+     */
+    startedAt: string;
+    /**
+     * The `nodeCount` to reach.
+     */
+    to: number;
+}
+
+export interface KubernetesNodePoolTaint {
+    /**
+     * What the taint does to pods that don't tolerate it, as in Kubernetes. Valid values: `NoSchedule`, `PreferNoSchedule`, `NoExecute`.
+     */
+    effect: string;
+    /**
+     * The taint's key.
+     */
+    key: string;
+    /**
+     * The taint's value, or null when the taint has none.
+     */
+    value: string;
+}
+
+export interface LoadBalancerPrivateIp {
+    ipAddress: string;
+    networkId: string;
+}
+
+export interface LoadBalancerPublicIp {
+    ip: string;
+    type: string;
+}
+
+export interface LoadBalancerServiceHealthCheck {
+    /**
+     * The hostname we send in the `Host` header of an HTTP check.
+     */
+    domain: string;
+    /**
+     * How often we check each target, 2–3600 seconds.
+     */
+    intervalSeconds: number;
+    /**
+     * The path an HTTP check requests, starting with `/`, with no spaces or quotes.
+     */
+    path: string;
+    /**
+     * The port we check, 1–65535. Without it, we check `destinationPort`.
+     */
+    port: number;
+    /**
+     * How we check the targets. 'tcp': Checks that the target accepts a TCP connection. The default for 'tcp' and 'udp' services. 'http': Sends an HTTP request to the target. The default for 'http' and 'https' services. On a 'tcp' or 'udp' service, an 'http' check needs its own `port`, different from `destinationPort`.
+     */
+    protocol: string;
+    /**
+     * Text the response must contain, at most 255 characters with no line breaks or quotes.
+     */
+    response: string;
+    /**
+     * How many checks in a row must fail before a target is down, 1–10.
+     */
+    retries: number;
+    /**
+     * The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+     */
+    statusCodes: string;
+    /**
+     * The check timeout in seconds, 1–60.
+     */
+    timeoutSeconds: number;
+    /**
+     * Whether checks connect with TLS.
+     */
+    tls: boolean;
+}
+
+export interface LoadBalancerServiceSummary {
+    certificateIds: string[];
+    createdAt: string;
+    destinationPort: number;
+    healthCheck: outputs.LoadBalancerServiceSummaryHealthCheck;
+    httpTimeoutSeconds: number;
+    id: string;
+    listenPort: number;
+    /**
+     * Valid values: 'tcp', 'http', 'https', 'udp'.
+     */
+    protocol: string;
+    /**
+     * Valid values: 'disabled', 'v1', 'v2'.
+     */
+    proxyProtocol: string;
+    redirectHttp: boolean;
+    stickyCookieLifetimeSeconds: number;
+    stickyCookieName: string;
+    stickySessions: boolean;
+    targetHealths: outputs.LoadBalancerServiceSummaryTargetHealth[];
+    updatedAt: string;
+}
+
+export interface LoadBalancerServiceSummaryHealthCheck {
+    domain: string;
+    intervalSeconds: number;
+    path: string;
+    port: number;
+    /**
+     * Valid values: 'tcp', 'http'.
+     */
+    protocol: string;
+    response: string;
+    retries: number;
+    statusCodes: string;
+    timeoutSeconds: number;
+    tls: boolean;
+}
+
+export interface LoadBalancerServiceSummaryTargetHealth {
+    serverId: string;
+    serviceId: string;
+    /**
+     * Valid values: 'up', 'down', 'unknown'.
+     */
+    state: string;
+    stateChangedAt: string;
+    statusMessage: string;
+}
+
+export interface LoadBalancerServiceTargetHealth {
+    /**
+     * The ID of the target server.
+     */
+    serverId: string;
+    /**
+     * The ID of the service.
+     */
+    serviceId: string;
+    /**
+     * Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
+     */
+    state: string;
+    /**
+     * When `state` last changed, or null.
+     */
+    stateChangedAt: string;
+    /**
+     * Why the target is down, or null.
+     */
+    statusMessage: string;
+}
+
+export interface LoadBalancerTargetSummary {
+    createdAt: string;
+    id: string;
+    /**
+     * Written as JSON, with jsonencode().
+     */
+    selector: string;
+    serverId: string;
+    /**
+     * Valid values: 'server', 'label_selector'.
+     */
+    type: string;
+    updatedAt: string;
+    usePrivateIp: boolean;
+}
+
 export interface MetadataValue {
     /**
      * Referenced user's e-mail, returned for a User. A user can also be found by e-mail.
@@ -9240,6 +11592,109 @@ export interface MonitorRequestHeader {
      * The header value, like `application/json`.
      */
     value: string;
+}
+
+export interface MySQLEndpoint {
+    /**
+     * The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+     */
+    hostname: string;
+    /**
+     * The port to connect to, '3306'.
+     */
+    port: number;
+    /**
+     * The primary's addresses in your networks.
+     */
+    privateIps: outputs.MySQLEndpointPrivateIp[];
+    /**
+     * The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary's public addresses.
+     */
+    publicHostname: string;
+    /**
+     * The primary's public addresses, empty when `publicAccess` is off.
+     */
+    publicIps: outputs.MySQLEndpointPublicIp[];
+}
+
+export interface MySQLEndpointPrivateIp {
+    /**
+     * The address in that network.
+     */
+    ipAddress: string;
+    /**
+     * The ID of the network.
+     */
+    networkId: string;
+}
+
+export interface MySQLEndpointPublicIp {
+    /**
+     * The public address.
+     */
+    ip: string;
+    /**
+     * Whether it's an 'ipv4' or 'ipv6' address.
+     */
+    type: string;
+}
+
+export interface MySQLMember {
+    createdAt: string;
+    diskUsedBytes: number;
+    id: string;
+    privateIps: outputs.MySQLMemberPrivateIp[];
+    replicationLagSeconds: number;
+    /**
+     * Valid values: 'primary', 'replica'.
+     */
+    role: string;
+    /**
+     * Valid values: 'provisioning', 'syncing', 'running', 'down'.
+     */
+    status: string;
+}
+
+export interface MySQLMemberPrivateIp {
+    ipAddress: string;
+    networkId: string;
+}
+
+export interface ObjectCacheBucketSummary {
+    /**
+     * The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to 'origin_bucket'.
+     */
+    name: string;
+    originAccessKeyId: string;
+    originBucket: string;
+    /**
+     * The URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can't have a path, a query or a username.
+     */
+    originEndpoint: string;
+    originForcePathStyle: boolean;
+    /**
+     * The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+     */
+    originPrefix: string;
+    originRegion: string;
+    originSecretAccessKey: string;
+}
+
+export interface ObjectCacheEndpoints {
+    privates: outputs.ObjectCacheEndpointsPrivate[];
+    public: outputs.ObjectCacheEndpointsPublic;
+}
+
+export interface ObjectCacheEndpointsPrivate {
+    ipAddress: string;
+    networkId: string;
+    url: string;
+}
+
+export interface ObjectCacheEndpointsPublic {
+    hostname: string;
+    records: string[];
+    url: string;
 }
 
 export interface OnCallRotationWorkingHour {
@@ -9374,6 +11829,242 @@ export interface OnCallScheduleSlackGroupUnconnectedUser {
      * The user's last name, or null when it isn't set.
      */
     lastName: string;
+}
+
+export interface PostgresEndpoint {
+    /**
+     * The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+     */
+    hostname: string;
+    /**
+     * The port for connections through PgBouncer, '6432'.
+     */
+    pooledPort: number;
+    /**
+     * The port for direct connections, '5432'.
+     */
+    port: number;
+    /**
+     * The primary's addresses in your networks.
+     */
+    privateIps: outputs.PostgresEndpointPrivateIp[];
+    /**
+     * The hostname to connect to from the internet, which resolves to the primary's public addresses. `publicHostname` is null when `publicAccess` is off.
+     */
+    publicHostname: string;
+    /**
+     * The public addresses, when `publicAccess` is on.
+     */
+    publicIps: outputs.PostgresEndpointPublicIp[];
+}
+
+export interface PostgresEndpointPrivateIp {
+    /**
+     * The address in that network.
+     */
+    ipAddress: string;
+    /**
+     * The ID of the network.
+     */
+    networkId: string;
+}
+
+export interface PostgresEndpointPublicIp {
+    /**
+     * The public address.
+     */
+    ip: string;
+    /**
+     * Whether it's an 'ipv4' or 'ipv6' address.
+     */
+    type: string;
+}
+
+export interface PostgresMember {
+    /**
+     * When the member was created.
+     */
+    createdAt: string;
+    /**
+     * The disk space the member uses, in bytes.
+     */
+    diskUsedBytes: number;
+    /**
+     * The member's ID.
+     */
+    id: string;
+    /**
+     * The member's addresses in your networks.
+     */
+    privateIps: outputs.PostgresMemberPrivateIp[];
+    /**
+     * How far the replica is behind the primary, in seconds, or null on the primary.
+     */
+    replicationLagSeconds: number;
+    /**
+     * Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
+     */
+    role: string;
+    /**
+     * The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+     */
+    status: string;
+}
+
+export interface PostgresMemberPrivateIp {
+    /**
+     * The address in that network.
+     */
+    ipAddress: string;
+    /**
+     * The ID of the network.
+     */
+    networkId: string;
+}
+
+export interface PostgresUserSummary {
+    createdAt: string;
+    defaultUser: boolean;
+    id: string;
+    privileges: {[key: string]: string};
+    username: string;
+}
+
+export interface ReservedIpServer {
+    /**
+     * The server's ID.
+     */
+    id: string;
+    /**
+     * The server's name.
+     */
+    name: string;
+    /**
+     * The server's status, such as 'running'.
+     */
+    status: string;
+}
+
+export interface ServerCloudflareRecord {
+    /**
+     * The record's name.
+     */
+    aRecord: string;
+    /**
+     * The Cloudflare zone of the record.
+     */
+    domain: string;
+    /**
+     * The record's ID.
+     */
+    id: string;
+    /**
+     * Whether Cloudflare proxies the record.
+     */
+    proxied: boolean;
+    /**
+     * Whether we've created the record, 'pending', 'created' or 'failed'.
+     */
+    status: string;
+    /**
+     * The record's TTL in seconds. '1' means automatic.
+     */
+    ttl: number;
+    /**
+     * The record type, `A`, `AAAA` or `CNAME`.
+     */
+    type: string;
+}
+
+export interface ServerConnectionTracking {
+    /**
+     * The most connections the server can have at once, 60,000 per vCPU of its type.
+     */
+    budget: number;
+    /**
+     * How many connections the server had at the last count, or null before the first count.
+     */
+    entries: number;
+    /**
+     * When we last counted the connections. We count once a minute.
+     */
+    measuredAt: string;
+    /**
+     * Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget.
+     */
+    overBudget: boolean;
+}
+
+export interface ServerIpAddress {
+    /**
+     * The ID of the address on the server.
+     */
+    id: string;
+    /**
+     * The address.
+     */
+    ip: string;
+    /**
+     * The reverse DNS name, or null.
+     */
+    ptrRecord: string;
+    /**
+     * Whether it's a reserved IP.
+     */
+    reservedIp: boolean;
+    /**
+     * Whether it's an 'ipv4' or 'ipv6' address.
+     */
+    type: string;
+}
+
+export interface ServerLock {
+    /**
+     * More about the lock, or null.
+     */
+    details: string;
+    /**
+     * When we locked the server.
+     */
+    lockedAt: string;
+    /**
+     * Why we locked the server. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+     */
+    reason: string;
+}
+
+export interface ServerPoolDefaults {
+    /**
+     * The IDs of the firewalls to attach.
+     */
+    firewallIds: string[];
+    /**
+     * Tags as string pairs. Written as JSON, with jsonencode().
+     */
+    metadata: string;
+    /**
+     * The IDs of the private networks to join.
+     */
+    networkIds: string[];
+    /**
+     * The slugs of the SSH keys to add.
+     */
+    sshKeys: string[];
+}
+
+export interface ServerPrivateIpItem {
+    /**
+     * The ID of the address on the server.
+     */
+    id: string;
+    /**
+     * The address in that network.
+     */
+    ip: string;
+    /**
+     * The ID of the network.
+     */
+    networkId: string;
 }
 
 export interface SourceCustomBucket {
@@ -9527,7 +12218,7 @@ export interface StatusPageSectionResource {
      */
     resourceId: string;
     /**
-     * Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
+     * Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that creates incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
      */
     resourceType: string;
     /**
@@ -9636,5 +12327,107 @@ export interface StatusPageSectionResourceMarkAsDownMetadataRuleValue {
      * The plain value, when `type` is `String`.
      */
     value: string;
+}
+
+export interface ValkeyEndpoint {
+    /**
+     * The hostname to connect to from your private networks. Always points at the current primary's addresses in those networks.
+     */
+    hostname: string;
+    /**
+     * The port without TLS on private networks, '6379'.
+     */
+    port: number;
+    /**
+     * The primary's addresses in the attached private networks.
+     */
+    privateIps: outputs.ValkeyEndpointPrivateIp[];
+    /**
+     * The hostname to connect to from the internet, on the public TLS endpoint, or null when `publicAccess` is off. Always points at the current primary's public IP addresses.
+     */
+    publicHostname: string;
+    /**
+     * The primary's public IP addresses, empty when `publicAccess` is off.
+     */
+    publicIps: outputs.ValkeyEndpointPublicIp[];
+    /**
+     * The public TLS port, '6380', or null when `publicAccess` is off.
+     */
+    tlsPort: number;
+}
+
+export interface ValkeyEndpointPrivateIp {
+    /**
+     * The primary's IP address in that network.
+     */
+    ipAddress: string;
+    /**
+     * The ID of the private network.
+     */
+    networkId: string;
+}
+
+export interface ValkeyEndpointPublicIp {
+    /**
+     * The public IP address.
+     */
+    ip: string;
+    /**
+     * The address type, 'ipv4' or 'ipv6'.
+     */
+    type: string;
+}
+
+export interface ValkeyMember {
+    /**
+     * When the member was created.
+     */
+    createdAt: string;
+    /**
+     * The member's ID.
+     */
+    id: string;
+    /**
+     * The member's addresses in the attached private networks.
+     */
+    privateIps: outputs.ValkeyMemberPrivateIp[];
+    /**
+     * How far the replica is behind the primary, in bytes, or null for the primary.
+     */
+    replicationLagBytes: number;
+    /**
+     * The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
+     */
+    role: string;
+    /**
+     * The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+     */
+    status: string;
+}
+
+export interface ValkeyMemberPrivateIp {
+    /**
+     * The member's IP address in that network.
+     */
+    ipAddress: string;
+    /**
+     * The ID of the private network.
+     */
+    networkId: string;
+}
+
+export interface VolumeLock {
+    /**
+     * More about the lock, or null.
+     */
+    details: string;
+    /**
+     * When we locked the volume.
+     */
+    lockedAt: string;
+    /**
+     * Why we locked the volume. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+     */
+    reason: string;
 }
 

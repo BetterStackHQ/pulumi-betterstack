@@ -15,7 +15,7 @@ import * as utilities from "./utilities";
  *
  * const example = betterstack.getExtractedMetric({
  *     sourceId: "12345",
- *     name: "level",
+ *     name: "duration_ms",
  * });
  * ```
  *
@@ -71,7 +71,7 @@ export interface GetExtractedMetricResult {
  *
  * const example = betterstack.getExtractedMetric({
  *     sourceId: "12345",
- *     name: "level",
+ *     name: "duration_ms",
  * });
  * ```
  *

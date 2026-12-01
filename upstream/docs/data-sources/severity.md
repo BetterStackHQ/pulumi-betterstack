@@ -13,7 +13,7 @@ A named alerting level, such as low or high, that sets how people are alerted wh
 
 ```terraform
 data "betterstack_severity" "example" {
-  name = "Low Severity"
+  name = "Critical"
 }
 ```
 

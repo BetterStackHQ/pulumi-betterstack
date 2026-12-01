@@ -14,7 +14,7 @@ namespace Pulumi.BetterStack
     /// 
     /// ## Example Usage
     /// 
-    /// ### Postgres
+    /// ### Monitor a PostgreSQL database
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -24,21 +24,25 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
+    ///     var production = new BetterStack.Collector("production", new()
+    ///     {
+    ///         Name = "Production Kubernetes",
+    ///         Platform = BetterStack.CollectorPlatform.Kubernetes,
+    ///     });
+    /// 
     ///     var postgres = new BetterStack.CollectorTarget("postgres", new()
     ///     {
-    ///         CollectorId = "1234",
+    ///         CollectorId = production.Id,
     ///         Kind = BetterStack.CollectorTargetKind.Postgres,
     ///         Host = "db.example.com",
     ///         Port = 5432,
-    ///         Username = "monitor",
-    ///         Password = "secret",
     ///         SslMode = BetterStack.CollectorTargetSslMode.Require,
     ///     });
     /// 
     /// });
     /// ```
     /// 
-    /// ### Elasticsearch
+    /// ### Monitor Elasticsearch over HTTPS
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -48,20 +52,25 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
+    ///     var production = new BetterStack.Collector("production", new()
+    ///     {
+    ///         Name = "Production Kubernetes",
+    ///         Platform = BetterStack.CollectorPlatform.Kubernetes,
+    ///     });
+    /// 
     ///     var elasticsearch = new BetterStack.CollectorTarget("elasticsearch", new()
     ///     {
-    ///         CollectorId = "1234",
+    ///         CollectorId = production.Id,
     ///         Kind = BetterStack.CollectorTargetKind.Elasticsearch,
     ///         Host = "search.example.com",
     ///         Port = 9200,
     ///         Scheme = BetterStack.CollectorTargetScheme.Https,
-    ///         ApiKey = "secret",
     ///     });
     /// 
     /// });
     /// ```
     /// 
-    /// ### Nginx
+    /// ### Monitor an Nginx service
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -71,9 +80,15 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
+    ///     var production = new BetterStack.Collector("production", new()
+    ///     {
+    ///         Name = "Production Kubernetes",
+    ///         Platform = BetterStack.CollectorPlatform.Kubernetes,
+    ///     });
+    /// 
     ///     var nginx = new BetterStack.CollectorTarget("nginx", new()
     ///     {
-    ///         CollectorId = "1234",
+    ///         CollectorId = production.Id,
     ///         Kind = BetterStack.CollectorTargetKind.Nginx,
     ///         Host = "web-1",
     ///         Service = "edge-nginx",
@@ -86,8 +101,6 @@ namespace Pulumi.BetterStack
     /// 
     /// This object lives under a parent collection, so its parent is part of its address.
     /// 
-    /// &gt; With an OAuth token, the user needs the sources permission.
-    /// 
     /// ## Import
     /// 
     /// Import an existing collector target by its ID as `collector_id/id`. Get the ID via [List collector targets](https://betterstack.com/docs/logs/api/list-collector-metrics-targets/).
@@ -99,6 +112,12 @@ namespace Pulumi.BetterStack
     [BetterStackResourceType("betterstack:index/collectorTarget:CollectorTarget")]
     public partial class CollectorTarget : global::Pulumi.CustomResource
     {
+        /// <summary>
+        /// Where the collector gets the target's credentials and connection settings while Kubernetes annotations control the target, or null when no annotations control it. While annotations control a target, the collector ignores the credentials and connection settings stored on the target. The target's `Username`, `SslMode`, `Tls` and `Scheme` keep the values you stored.
+        /// </summary>
+        [Output("annotations")]
+        public Output<Outputs.CollectorTargetAnnotations> Annotations { get; private set; } = null!;
+
         /// <summary>
         /// API key for 'elasticsearch' targets. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
@@ -184,7 +203,7 @@ namespace Pulumi.BetterStack
         public Output<string> SslMode { get; private set; } = null!;
 
         /// <summary>
-        /// The connection status. An update that includes `Host`, `Port`, `Service`, `ListenIp`, `Endpoint`, `Scheme`, `Username`, `Password`, `ApiKey`, `SslMode` or `Tls` sets it back to 'pending'. 'pending': The collector hasn't reported on the target yet. 'up': The collector collects metrics from the target. 'unreachable': The collector can't connect to the target or hasn't seen it lately. 'down': The collector reaches the target, but its check fails. 'invalid_credentials': The target rejects the credentials. 'configuration_required': Metrics are collected, but the database needs more setup, such as the 'pg_stat_statements' extension. 'disabled': The target is paused and the collector doesn't check it. 'removed': The collector no longer finds the target.
+        /// The connection status. An update that includes `Host`, `Port`, `Service`, `ListenIp`, `Endpoint`, `Scheme`, `Username`, `Password`, `ApiKey`, `SslMode` or `Tls` sets it back to 'pending'. 'pending': The collector hasn't reported on the target yet. 'up': The collector collects metrics from the target. 'unreachable': The collector can't connect to the target or hasn't seen it lately. 'down': The collector reaches the target, but its check fails. 'invalid_credentials': The target rejects the credentials. 'configuration_required': The database needs more setup, such as the 'pg_stat_statements' extension. A target that Kubernetes annotations control also gets this status while the collector can't read one of its credentials. 'disabled': The target is paused and the collector doesn't check it. 'removed': The collector no longer finds the target.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -208,7 +227,7 @@ namespace Pulumi.BetterStack
         public Output<string> UpdatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// The username used to connect, or null when not set. Accepted and returned only for 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached' and 'elasticsearch'. Applies only when `Kind` is 'postgres' or 'pgbouncer' or 'mysql' or 'redis' or 'mongodb' or 'memcached' or 'elasticsearch'.
+        /// The username for the connection, or null when not set. While Kubernetes annotations control the target, the collector gets the username as `Annotations` shows instead. Accepted and returned only for 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached' and 'elasticsearch'. Applies only when `Kind` is 'postgres' or 'pgbouncer' or 'mysql' or 'redis' or 'mongodb' or 'memcached' or 'elasticsearch'.
         /// </summary>
         [Output("username")]
         public Output<string?> Username { get; private set; } = null!;
@@ -370,7 +389,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.CollectorTargetTls>? Tls { get; set; }
 
         /// <summary>
-        /// The username used to connect, or null when not set. Accepted and returned only for 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached' and 'elasticsearch'. Applies only when `Kind` is 'postgres' or 'pgbouncer' or 'mysql' or 'redis' or 'mongodb' or 'memcached' or 'elasticsearch'.
+        /// The username for the connection, or null when not set. While Kubernetes annotations control the target, the collector gets the username as `Annotations` shows instead. Accepted and returned only for 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached' and 'elasticsearch'. Applies only when `Kind` is 'postgres' or 'pgbouncer' or 'mysql' or 'redis' or 'mongodb' or 'memcached' or 'elasticsearch'.
         /// </summary>
         [Input("username")]
         public Input<string>? Username { get; set; }
@@ -383,6 +402,12 @@ namespace Pulumi.BetterStack
 
     public sealed class CollectorTargetState : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Where the collector gets the target's credentials and connection settings while Kubernetes annotations control the target, or null when no annotations control it. While annotations control a target, the collector ignores the credentials and connection settings stored on the target. The target's `Username`, `SslMode`, `Tls` and `Scheme` keep the values you stored.
+        /// </summary>
+        [Input("annotations")]
+        public Input<Inputs.CollectorTargetAnnotationsGetArgs>? Annotations { get; set; }
+
         [Input("apiKey")]
         private Input<string>? _apiKey;
 
@@ -488,7 +513,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.CollectorTargetSslMode>? SslMode { get; set; }
 
         /// <summary>
-        /// The connection status. An update that includes `Host`, `Port`, `Service`, `ListenIp`, `Endpoint`, `Scheme`, `Username`, `Password`, `ApiKey`, `SslMode` or `Tls` sets it back to 'pending'. 'pending': The collector hasn't reported on the target yet. 'up': The collector collects metrics from the target. 'unreachable': The collector can't connect to the target or hasn't seen it lately. 'down': The collector reaches the target, but its check fails. 'invalid_credentials': The target rejects the credentials. 'configuration_required': Metrics are collected, but the database needs more setup, such as the 'pg_stat_statements' extension. 'disabled': The target is paused and the collector doesn't check it. 'removed': The collector no longer finds the target.
+        /// The connection status. An update that includes `Host`, `Port`, `Service`, `ListenIp`, `Endpoint`, `Scheme`, `Username`, `Password`, `ApiKey`, `SslMode` or `Tls` sets it back to 'pending'. 'pending': The collector hasn't reported on the target yet. 'up': The collector collects metrics from the target. 'unreachable': The collector can't connect to the target or hasn't seen it lately. 'down': The collector reaches the target, but its check fails. 'invalid_credentials': The target rejects the credentials. 'configuration_required': The database needs more setup, such as the 'pg_stat_statements' extension. A target that Kubernetes annotations control also gets this status while the collector can't read one of its credentials. 'disabled': The target is paused and the collector doesn't check it. 'removed': The collector no longer finds the target.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -512,7 +537,7 @@ namespace Pulumi.BetterStack
         public Input<string>? UpdatedAt { get; set; }
 
         /// <summary>
-        /// The username used to connect, or null when not set. Accepted and returned only for 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached' and 'elasticsearch'. Applies only when `Kind` is 'postgres' or 'pgbouncer' or 'mysql' or 'redis' or 'mongodb' or 'memcached' or 'elasticsearch'.
+        /// The username for the connection, or null when not set. While Kubernetes annotations control the target, the collector gets the username as `Annotations` shows instead. Accepted and returned only for 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached' and 'elasticsearch'. Applies only when `Kind` is 'postgres' or 'pgbouncer' or 'mysql' or 'redis' or 'mongodb' or 'memcached' or 'elasticsearch'.
         /// </summary>
         [Input("username")]
         public Input<string>? Username { get; set; }

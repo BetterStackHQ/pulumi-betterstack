@@ -117,7 +117,7 @@ export class Application extends pulumi.CustomResource {
     /**
      * The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
      */
-    declare public readonly correlateWithSourceId: pulumi.Output<string | undefined>;
+    declare public readonly correlateWithSourceId: pulumi.Output<string>;
     /**
      * When the application was created.
      */
@@ -131,7 +131,7 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly dataRegion: pulumi.Output<string>;
     /**
-     * Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+     * Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      */
     declare public readonly deletionProtection: pulumi.Output<boolean>;
     /**
@@ -375,7 +375,7 @@ export interface ApplicationState {
      */
     dataRegion?: pulumi.Input<string | undefined>;
     /**
-     * Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+     * Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
@@ -517,7 +517,7 @@ export interface ApplicationArgs {
      */
     dataRegion?: pulumi.Input<string | undefined>;
     /**
-     * Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+     * Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**

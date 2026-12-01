@@ -123,7 +123,7 @@ type Team struct {
 
 	// When the team was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
-	// Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
 	// Metadata keys whose values must match for incidents to be grouped. New teams start with `["Origin"]`. null groups the same way as `["Origin"]`. Defaults to `["Origin"]`.
 	IncidentGroupingMetadataScope pulumi.StringArrayOutput `pulumi:"incidentGroupingMetadataScope"`
@@ -188,7 +188,7 @@ func GetTeam(ctx *pulumi.Context,
 type teamState struct {
 	// When the team was created.
 	CreatedAt *string `pulumi:"createdAt"`
-	// Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// Metadata keys whose values must match for incidents to be grouped. New teams start with `["Origin"]`. null groups the same way as `["Origin"]`. Defaults to `["Origin"]`.
 	IncidentGroupingMetadataScope []string `pulumi:"incidentGroupingMetadataScope"`
@@ -221,7 +221,7 @@ type teamState struct {
 type TeamState struct {
 	// When the team was created.
 	CreatedAt pulumi.StringPtrInput
-	// Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
 	// Metadata keys whose values must match for incidents to be grouped. New teams start with `["Origin"]`. null groups the same way as `["Origin"]`. Defaults to `["Origin"]`.
 	IncidentGroupingMetadataScope pulumi.StringArrayInput
@@ -256,7 +256,7 @@ func (TeamState) ElementType() reflect.Type {
 }
 
 type teamArgs struct {
-	// Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// Metadata keys whose values must match for incidents to be grouped. New teams start with `["Origin"]`. null groups the same way as `["Origin"]`. Defaults to `["Origin"]`.
 	IncidentGroupingMetadataScope []string `pulumi:"incidentGroupingMetadataScope"`
@@ -284,7 +284,7 @@ type teamArgs struct {
 
 // The set of arguments for constructing a Team resource.
 type TeamArgs struct {
-	// Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
 	// Metadata keys whose values must match for incidents to be grouped. New teams start with `["Origin"]`. null groups the same way as `["Origin"]`. Defaults to `["Origin"]`.
 	IncidentGroupingMetadataScope pulumi.StringArrayInput
@@ -402,7 +402,7 @@ func (o TeamOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *Team) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+// Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 func (o TeamOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Team) pulumi.BoolOutput { return v.DeletionProtection }).(pulumi.BoolOutput)
 }

@@ -28,7 +28,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetRole.Invoke(new()
         ///     {
-        ///         Name = "On-call lead",
+        ///         Name = "Team lead",
         ///     });
         /// 
         /// });
@@ -56,7 +56,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetRole.Invoke(new()
         ///     {
-        ///         Name = "On-call lead",
+        ///         Name = "Team lead",
         ///     });
         /// 
         /// });
@@ -84,7 +84,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetRole.Invoke(new()
         ///     {
-        ///         Name = "On-call lead",
+        ///         Name = "Team lead",
         ///     });
         /// 
         /// });

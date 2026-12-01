@@ -13,37 +13,53 @@ A chart on a dashboard, backed by one or more queries.
 
 ## Example Usage
 
-### Create a dashboard chart
+### Chart errors over time
 
 ```terraform
-resource "betterstack_dashboard_chart" "example" {
-  dashboard_id = "1234"
+resource "betterstack_dashboard" "app" {
+  name = "Production app"
+}
+
+resource "betterstack_dashboard_chart" "errors" {
+  dashboard_id = betterstack_dashboard.app.id
   chart_type   = "line_chart"
-  name         = "Log volume"
-  x            = 0
-  y            = 4
-  queries      = [{ query_type = "sql_expression", sql_query = "SELECT {{time}} as time, count(*) as value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} GROUP BY time" }]
+  name         = "Errors"
+  queries = [{
+    query_type = "sql_expression"
+    sql_query  = "SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time"
+  }]
 }
 ```
 
-### Error count, red above 100
+### Show the error count in red above 100
 
 ```terraform
-resource "betterstack_dashboard_chart" "error_count_red_above_100" {
-  dashboard_id = "1234"
+resource "betterstack_dashboard" "app" {
+  name = "Production app"
+}
+
+resource "betterstack_dashboard_chart" "error_count" {
+  dashboard_id = betterstack_dashboard.app.id
   chart_type   = "number_chart"
   name         = "Errors"
   w            = 3
   settings     = { color_mode = "high_red", color_upper_threshold = 100, color_lower_threshold = 10 }
-  queries      = [{ query_type = "sql_expression", sql_query = "SELECT count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error'" }]
+  queries = [{
+    query_type = "sql_expression"
+    sql_query  = "SELECT count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error'"
+  }]
 }
 ```
 
-### Runbook link as text
+### Link a runbook in a text chart
 
 ```terraform
-resource "betterstack_dashboard_chart" "runbook_link_as_text" {
-  dashboard_id = "1234"
+resource "betterstack_dashboard" "app" {
+  name = "Production app"
+}
+
+resource "betterstack_dashboard_chart" "runbook" {
+  dashboard_id = betterstack_dashboard.app.id
   chart_type   = "static_text_chart"
   name         = "Runbook"
   x            = 0

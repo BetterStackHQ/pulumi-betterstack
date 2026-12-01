@@ -20,11 +20,11 @@ import javax.annotation.Nullable;
  * 
  * ## Example Usage
  * 
- * ### Send incidents to a PagerDuty service as critical
+ * ### Send as critical
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -44,7 +44,7 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var sendIncidentsToAPagerdutyServiceAsCritical = new IncidentsOutgoingPagerDutyIntegration("sendIncidentsToAPagerdutyServiceAsCritical", IncidentsOutgoingPagerDutyIntegrationArgs.builder()
+ *         var sendAsCritical = new IncidentsOutgoingPagerDutyIntegration("sendAsCritical", IncidentsOutgoingPagerDutyIntegrationArgs.builder()
  *             .name("Production on-call")
  *             .key("e93facc04764012d7bfb002500d5d1a6")
  *             .severity("critical")
@@ -55,11 +55,11 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * ### Send warnings only when an escalation policy step notifies PagerDuty
+ * ### Only when a policy notifies it
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -79,7 +79,7 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var sendWarningsOnlyWhenAnEscalationPolicyStepNotifiesPagerduty = new IncidentsOutgoingPagerDutyIntegration("sendWarningsOnlyWhenAnEscalationPolicyStepNotifiesPagerduty", IncidentsOutgoingPagerDutyIntegrationArgs.builder()
+ *         var onlyWhenAPolicyNotifiesIt = new IncidentsOutgoingPagerDutyIntegration("onlyWhenAPolicyNotifiesIt", IncidentsOutgoingPagerDutyIntegrationArgs.builder()
  *             .name("Staging alerts")
  *             .key("a1b2c3d4e5f60718293a4b5c6d7e8f90")
  *             .severity("warning")
@@ -131,14 +131,14 @@ public class IncidentsOutgoingPagerDutyIntegration extends com.pulumi.resources.
         return this.name;
     }
     /**
-     * Whether to alert this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it&#39;s alerted only when a step of that policy notifies it. Defaults to true.
+     * Whether to notify this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it&#39;s notified only when a step of that policy notifies it. Defaults to true.
      * 
      */
     @Export(name="notifyAlongsidePrimaryResponder", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> notifyAlongsidePrimaryResponder;
 
     /**
-     * @return Whether to alert this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it&#39;s alerted only when a step of that policy notifies it. Defaults to true.
+     * @return Whether to notify this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it&#39;s notified only when a step of that policy notifies it. Defaults to true.
      * 
      */
     public Output<Boolean> notifyAlongsidePrimaryResponder() {

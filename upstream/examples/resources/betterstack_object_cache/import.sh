@@ -1,0 +1,1 @@
+terraform import betterstack_object_cache.example 12345

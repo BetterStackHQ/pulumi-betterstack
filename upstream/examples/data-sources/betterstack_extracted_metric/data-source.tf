@@ -1,4 +1,4 @@
 data "betterstack_extracted_metric" "example" {
   source_id = "12345"
-  name      = "level"
+  name      = "duration_ms"
 }

@@ -12,64 +12,59 @@ import * as utilities from "./utilities";
  *
  * ## Example Usage
  *
- * ### Create metadata
+ * ### Tag a monitor with the team that owns it
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as betterstack from "@better_stack/pulumi";
  *
- * const example = new betterstack.Metadata("example", {
- *     key: "Key 1",
- *     values: [
- *         {
- *             value: "Value 1",
- *         },
- *         {
- *             value: "Value 2",
- *         },
- *     ],
- *     ownerId: "2",
- *     ownerType: "Monitor",
+ * const website = new betterstack.Monitor("website", {
+ *     url: "https://uptime.betterstack.com",
+ *     pronounceableName: "Website",
  * });
- * ```
- *
- * ### Typed values
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as betterstack from "@better_stack/pulumi";
- *
- * const typedValues = new betterstack.Metadata("typed_values", {
- *     key: "Key 1",
- *     values: [
- *         {
- *             type: "User",
- *             itemId: "u123",
- *         },
- *         {
- *             type: "User",
- *             email: "alice@example.com",
- *         },
- *     ],
- *     ownerId: "2",
+ * const owner = new betterstack.Metadata("owner", {
  *     ownerType: "Monitor",
- * });
- * ```
- *
- * ### Merge values
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as betterstack from "@better_stack/pulumi";
- *
- * const mergeValues = new betterstack.Metadata("merge_values", {
- *     key: "Key 1",
+ *     ownerId: website.id,
+ *     key: "Owner",
  *     values: [{
- *         value: "Value 3",
+ *         type: "String",
+ *         value: "Platform team",
  *     }],
- *     mode: betterstack.MetadataMode.Merge,
- *     ownerId: "2",
+ * });
+ * ```
+ *
+ * ### Point a monitor at the escalation policy that owns it
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as betterstack from "@better_stack/pulumi";
+ *
+ * const high = betterstack.getSeverity({
+ *     name: "High severity",
+ * });
+ * const payments = new betterstack.EscalationPolicy("payments", {
+ *     name: "Payments on-call",
+ *     steps: [{
+ *         type: "escalation",
+ *         waitBefore: 0,
+ *         severityId: high.then(high => high.id),
+ *         stepMembers: [{
+ *             type: "current_on_call",
+ *         }],
+ *     }],
+ * });
+ * const checkout = new betterstack.Monitor("checkout", {
+ *     url: "https://uptime.betterstack.com",
+ *     pronounceableName: "Checkout",
+ * });
+ * const escalation = new betterstack.Metadata("escalation", {
  *     ownerType: "Monitor",
+ *     ownerId: checkout.id,
+ *     key: "Escalation policy",
+ *     values: [{
+ *         type: "EscalationPolicy",
+ *         itemId: payments.id,
+ *     }],
  * });
  * ```
  *
@@ -81,7 +76,7 @@ import * as utilities from "./utilities";
  *
  * ## Import
  *
- * Import an existing metadata by its ID. Get the ID from the matching get function, which finds it by `ownerType` or `ownerId`.
+ * Import an existing metadata by its ID. Get the ID from the matching get function, which finds it by `ownerType`, `ownerId` or `key`.
  *
  * ```sh
  * $ pulumi import betterstack:index/metadata:Metadata example 12345

@@ -14,7 +14,7 @@ namespace Pulumi.BetterStack
     /// 
     /// ## Example Usage
     /// 
-    /// ### Create a dashboard chart
+    /// ### Chart errors over time
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -24,19 +24,22 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var example = new BetterStack.DashboardChart("example", new()
+    ///     var app = new BetterStack.Dashboard("app", new()
     ///     {
-    ///         DashboardId = "1234",
+    ///         Name = "Production app",
+    ///     });
+    /// 
+    ///     var errors = new BetterStack.DashboardChart("errors", new()
+    ///     {
+    ///         DashboardId = app.Id,
     ///         ChartType = BetterStack.DashboardChartChartType.LineChart,
-    ///         Name = "Log volume",
-    ///         X = 0,
-    ///         Y = 4,
+    ///         Name = "Errors",
     ///         Queries = new[]
     ///         {
     ///             new BetterStack.Inputs.DashboardChartQueryArgs
     ///             {
     ///                 QueryType = "sql_expression",
-    ///                 SqlQuery = "SELECT {{time}} as time, count(*) as value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} GROUP BY time",
+    ///                 SqlQuery = "SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time",
     ///             },
     ///         },
     ///     });
@@ -44,7 +47,7 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// ### Error count, red above 100
+    /// ### Show the error count in red above 100
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -54,9 +57,14 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var errorCountRedAbove100 = new BetterStack.DashboardChart("error_count_red_above_100", new()
+    ///     var app = new BetterStack.Dashboard("app", new()
     ///     {
-    ///         DashboardId = "1234",
+    ///         Name = "Production app",
+    ///     });
+    /// 
+    ///     var errorCount = new BetterStack.DashboardChart("error_count", new()
+    ///     {
+    ///         DashboardId = app.Id,
     ///         ChartType = BetterStack.DashboardChartChartType.NumberChart,
     ///         Name = "Errors",
     ///         W = 3,
@@ -79,7 +87,7 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// ### Runbook link as text
+    /// ### Link a runbook in a text chart
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -89,9 +97,14 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var runbookLinkAsText = new BetterStack.DashboardChart("runbook_link_as_text", new()
+    ///     var app = new BetterStack.Dashboard("app", new()
     ///     {
-    ///         DashboardId = "1234",
+    ///         Name = "Production app",
+    ///     });
+    /// 
+    ///     var runbook = new BetterStack.DashboardChart("runbook", new()
+    ///     {
+    ///         DashboardId = app.Id,
     ///         ChartType = BetterStack.DashboardChartChartType.StaticTextChart,
     ///         Name = "Runbook",
     ///         X = 0,

@@ -108,13 +108,13 @@ namespace Pulumi.BetterStack
         public Output<Outputs.SourceCustomBucket?> CustomBucket { get; private set; } = null!;
 
         /// <summary>
-        /// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the source is created. Defaults to the organization's default data region.
+        /// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
         /// </summary>
         [Output("dataRegion")]
         public Output<string> DataRegion { get; private set; } = null!;
 
         /// <summary>
-        /// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        /// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         /// </summary>
         [Output("deletionProtection")]
         public Output<bool> DeletionProtection { get; private set; } = null!;
@@ -240,7 +240,7 @@ namespace Pulumi.BetterStack
         public Output<ImmutableArray<string>> SourceTypes { get; private set; } = null!;
 
         /// <summary>
-        /// The name you query the source's data by, such as 'nginx'.
+        /// The name you query the source's data by, such as 'prometheus'.
         /// </summary>
         [Output("tableName")]
         public Output<string> TableName { get; private set; } = null!;
@@ -364,13 +364,13 @@ namespace Pulumi.BetterStack
         public Input<Inputs.SourceCustomBucketArgs>? CustomBucket { get; set; }
 
         /// <summary>
-        /// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the source is created. Defaults to the organization's default data region.
+        /// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
         /// </summary>
         [Input("dataRegion")]
         public Input<string>? DataRegion { get; set; }
 
         /// <summary>
-        /// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        /// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         /// </summary>
         [Input("deletionProtection")]
         public Input<bool>? DeletionProtection { get; set; }
@@ -574,13 +574,13 @@ namespace Pulumi.BetterStack
         public Input<Inputs.SourceCustomBucketGetArgs>? CustomBucket { get; set; }
 
         /// <summary>
-        /// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the source is created. Defaults to the organization's default data region.
+        /// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
         /// </summary>
         [Input("dataRegion")]
         public Input<string>? DataRegion { get; set; }
 
         /// <summary>
-        /// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        /// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         /// </summary>
         [Input("deletionProtection")]
         public Input<bool>? DeletionProtection { get; set; }
@@ -746,7 +746,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The name you query the source's data by, such as 'nginx'.
+        /// The name you query the source's data by, such as 'prometheus'.
         /// </summary>
         [Input("tableName")]
         public Input<string>? TableName { get; set; }

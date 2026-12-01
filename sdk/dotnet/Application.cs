@@ -128,7 +128,7 @@ namespace Pulumi.BetterStack
         /// The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
         /// </summary>
         [Output("correlateWithSourceId")]
-        public Output<string?> CorrelateWithSourceId { get; private set; } = null!;
+        public Output<string> CorrelateWithSourceId { get; private set; } = null!;
 
         /// <summary>
         /// When the application was created.
@@ -149,7 +149,7 @@ namespace Pulumi.BetterStack
         public Output<string> DataRegion { get; private set; } = null!;
 
         /// <summary>
-        /// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        /// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         /// </summary>
         [Output("deletionProtection")]
         public Output<bool> DeletionProtection { get; private set; } = null!;
@@ -405,7 +405,7 @@ namespace Pulumi.BetterStack
         public Input<string>? DataRegion { get; set; }
 
         /// <summary>
-        /// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        /// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         /// </summary>
         [Input("deletionProtection")]
         public Input<bool>? DeletionProtection { get; set; }
@@ -563,7 +563,7 @@ namespace Pulumi.BetterStack
         public Input<string>? DataRegion { get; set; }
 
         /// <summary>
-        /// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        /// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         /// </summary>
         [Input("deletionProtection")]
         public Input<bool>? DeletionProtection { get; set; }

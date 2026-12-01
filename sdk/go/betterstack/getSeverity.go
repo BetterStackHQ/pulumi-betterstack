@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetSeverity(ctx, &betterstack.LookupSeverityArgs{
-//				Name: pulumi.StringRef("Low Severity"),
+//				Name: pulumi.StringRef("Critical"),
 //			}, nil)
 //			if err != nil {
 //				return err

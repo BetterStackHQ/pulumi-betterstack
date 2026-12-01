@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getOnCallSchedule({
- *     name: "Primary on-call",
+ *     name: "Backend on-call",
  * });
  * ```
  *
@@ -69,7 +69,7 @@ export interface GetOnCallScheduleResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getOnCallSchedule({
- *     name: "Primary on-call",
+ *     name: "Backend on-call",
  * });
  * ```
  *

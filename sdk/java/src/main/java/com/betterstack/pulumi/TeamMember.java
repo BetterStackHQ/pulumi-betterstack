@@ -28,7 +28,7 @@ import javax.annotation.Nullable;
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -61,7 +61,7 @@ import javax.annotation.Nullable;
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -95,7 +95,7 @@ import javax.annotation.Nullable;
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -127,7 +127,7 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * Import an existing team member by its ID. Its ID is its e-mail address, such as `alice{@literal @}example.com`.
+ * Import an existing team member by its ID. The ID is the e-mail address, such as `alice{@literal @}example.com`.
  * 
  * ```sh
  * $ pulumi import betterstack:index/teamMember:TeamMember example alice{@literal @}example.com
@@ -151,14 +151,14 @@ public class TeamMember extends com.pulumi.resources.CustomResource {
         return this.createdAt;
     }
     /**
-     * Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+     * Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      * 
      */
     @Export(name="deletionProtection", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> deletionProtection;
 
     /**
-     * @return Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+     * @return Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      * 
      */
     public Output<Boolean> deletionProtection() {

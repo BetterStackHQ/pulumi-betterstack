@@ -14,7 +14,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getSeverity({
- *     name: "Low Severity",
+ *     name: "Critical",
  * });
  * ```
  *
@@ -64,7 +64,7 @@ export interface GetSeverityResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getSeverity({
- *     name: "Low Severity",
+ *     name: "Critical",
  * });
  * ```
  *

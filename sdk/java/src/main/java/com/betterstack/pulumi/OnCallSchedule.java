@@ -24,11 +24,11 @@ import javax.annotation.Nullable;
  * 
  * ## Example Usage
  * 
- * ### Tag who is on call with a new Slack user group
+ * ### New Slack user group
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -48,7 +48,7 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var tagWhoIsOnCallWithANewSlackUserGroup = new OnCallSchedule("tagWhoIsOnCallWithANewSlackUserGroup", OnCallScheduleArgs.builder()
+ *         var newSlackUserGroup = new OnCallSchedule("newSlackUserGroup", OnCallScheduleArgs.builder()
  *             .name("Backend on-call")
  *             .slackGroupHandle("backend-oncall")
  *             .build());
@@ -58,11 +58,11 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * ### Tag who is on call with an existing Slack user group
+ * ### Existing Slack user group
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -82,7 +82,7 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var tagWhoIsOnCallWithAnExistingSlackUserGroup = new OnCallSchedule("tagWhoIsOnCallWithAnExistingSlackUserGroup", OnCallScheduleArgs.builder()
+ *         var existingSlackUserGroup = new OnCallSchedule("existingSlackUserGroup", OnCallScheduleArgs.builder()
  *             .name("Platform on-call")
  *             .slackGroupHandle("platform-team")
  *             .useExistingSlackGroup(true)
@@ -161,14 +161,14 @@ public class OnCallSchedule extends com.pulumi.resources.CustomResource {
         return this.shifts;
     }
     /**
-     * The handle of a Slack user group that always holds whoever is on call, without the {@literal @}, or null when there&#39;s none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it&#39;s saved, and `slackGroups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can&#39;t already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+     * The handle of a Slack user group that always holds whoever is on call, without the {@literal @}, or null when there&#39;s none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it&#39;s saved, and `slackGroups` then shows why. Accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can&#39;t already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
      * 
      */
     @Export(name="slackGroupHandle", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> slackGroupHandle;
 
     /**
-     * @return The handle of a Slack user group that always holds whoever is on call, without the {@literal @}, or null when there&#39;s none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it&#39;s saved, and `slackGroups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can&#39;t already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+     * @return The handle of a Slack user group that always holds whoever is on call, without the {@literal @}, or null when there&#39;s none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it&#39;s saved, and `slackGroups` then shows why. Accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can&#39;t already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
      * 
      */
     public Output<Optional<String>> slackGroupHandle() {

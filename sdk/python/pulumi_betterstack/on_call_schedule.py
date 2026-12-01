@@ -29,7 +29,7 @@ class OnCallScheduleArgs:
         The set of arguments for constructing a OnCallSchedule resource.
 
         :param pulumi.Input[_builtins.str] name: Schedule name. null only on a primary schedule without a name of its own. Required on create.
-        :param pulumi.Input[_builtins.str] slack_group_handle: The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slack_groups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+        :param pulumi.Input[_builtins.str] slack_group_handle: The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slack_groups` then shows why. Accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the schedule, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.bool] use_existing_slack_group: Whether `slack_group_handle` names a user group that already exists in your connected Slack workspace, instead of a new group we create. An existing group keeps its other members. A handle that one of your Slack user groups already uses is refused unless this is true, and a handle no group uses is refused when it's true. Sent without `slack_group_handle`, the setting applies to the current handle. Defaults to false.
         """
@@ -57,7 +57,7 @@ class OnCallScheduleArgs:
     @pulumi.getter(name="slackGroupHandle")
     def slack_group_handle(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slack_groups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+        The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slack_groups` then shows why. Accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
         """
         return pulumi.get(self, "slack_group_handle")
 
@@ -109,7 +109,7 @@ class _OnCallScheduleState:
         :param pulumi.Input[_builtins.str] name: Schedule name. null only on a primary schedule without a name of its own. Required on create.
         :param pulumi.Input[Sequence[pulumi.Input['OnCallScheduleOnCallUserArgs']]] on_call_users: Users on call now, or at 'from' when you send it. Each user's entry under 'relationships' also has a 'meta' object with `email`, `on_holiday` and `holiday_ends_at`.
         :param pulumi.Input[Sequence[pulumi.Input['OnCallScheduleShiftArgs']]] shifts: Who is on call from 'from' to 'to', oldest first. Each entry is one part of a shift and the people on call during it. Where an override covers part of a shift, the override's entry replaces that part. Without 'from' and 'to', `shifts` holds only the shift running now. Returned when you get or list schedules.
-        :param pulumi.Input[_builtins.str] slack_group_handle: The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slack_groups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+        :param pulumi.Input[_builtins.str] slack_group_handle: The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slack_groups` then shows why. Accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
         :param pulumi.Input[Sequence[pulumi.Input['OnCallScheduleSlackGroupArgs']]] slack_groups: The state of the handle's user group in each connected Slack workspace.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the schedule, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the schedule.
@@ -186,7 +186,7 @@ class _OnCallScheduleState:
     @pulumi.getter(name="slackGroupHandle")
     def slack_group_handle(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slack_groups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+        The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slack_groups` then shows why. Accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
         """
         return pulumi.get(self, "slack_group_handle")
 
@@ -259,24 +259,24 @@ class OnCallSchedule(pulumi.CustomResource):
 
         ## Example Usage
 
-        ### Tag who is on call with a new Slack user group
+        ### New Slack user group
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        tag_who_is_on_call_with_a_new_slack_user_group = betterstack.OnCallSchedule("tag_who_is_on_call_with_a_new_slack_user_group",
+        new_slack_user_group = betterstack.OnCallSchedule("new_slack_user_group",
             name="Backend on-call",
             slack_group_handle="backend-oncall")
         ```
 
-        ### Tag who is on call with an existing Slack user group
+        ### Existing Slack user group
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        tag_who_is_on_call_with_an_existing_slack_user_group = betterstack.OnCallSchedule("tag_who_is_on_call_with_an_existing_slack_user_group",
+        existing_slack_user_group = betterstack.OnCallSchedule("existing_slack_user_group",
             name="Platform on-call",
             slack_group_handle="platform-team",
             use_existing_slack_group=True)
@@ -294,7 +294,7 @@ class OnCallSchedule(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: Schedule name. null only on a primary schedule without a name of its own. Required on create.
-        :param pulumi.Input[_builtins.str] slack_group_handle: The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slack_groups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+        :param pulumi.Input[_builtins.str] slack_group_handle: The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slack_groups` then shows why. Accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the schedule, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.bool] use_existing_slack_group: Whether `slack_group_handle` names a user group that already exists in your connected Slack workspace, instead of a new group we create. An existing group keeps its other members. A handle that one of your Slack user groups already uses is refused unless this is true, and a handle no group uses is refused when it's true. Sent without `slack_group_handle`, the setting applies to the current handle. Defaults to false.
         """
@@ -309,24 +309,24 @@ class OnCallSchedule(pulumi.CustomResource):
 
         ## Example Usage
 
-        ### Tag who is on call with a new Slack user group
+        ### New Slack user group
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        tag_who_is_on_call_with_a_new_slack_user_group = betterstack.OnCallSchedule("tag_who_is_on_call_with_a_new_slack_user_group",
+        new_slack_user_group = betterstack.OnCallSchedule("new_slack_user_group",
             name="Backend on-call",
             slack_group_handle="backend-oncall")
         ```
 
-        ### Tag who is on call with an existing Slack user group
+        ### Existing Slack user group
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        tag_who_is_on_call_with_an_existing_slack_user_group = betterstack.OnCallSchedule("tag_who_is_on_call_with_an_existing_slack_user_group",
+        existing_slack_user_group = betterstack.OnCallSchedule("existing_slack_user_group",
             name="Platform on-call",
             slack_group_handle="platform-team",
             use_existing_slack_group=True)
@@ -410,7 +410,7 @@ class OnCallSchedule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: Schedule name. null only on a primary schedule without a name of its own. Required on create.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OnCallScheduleOnCallUserArgs', 'OnCallScheduleOnCallUserArgsDict', 'outputs.OnCallScheduleOnCallUser']]]] on_call_users: Users on call now, or at 'from' when you send it. Each user's entry under 'relationships' also has a 'meta' object with `email`, `on_holiday` and `holiday_ends_at`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OnCallScheduleShiftArgs', 'OnCallScheduleShiftArgsDict', 'outputs.OnCallScheduleShift']]]] shifts: Who is on call from 'from' to 'to', oldest first. Each entry is one part of a shift and the people on call during it. Where an override covers part of a shift, the override's entry replaces that part. Without 'from' and 'to', `shifts` holds only the shift running now. Returned when you get or list schedules.
-        :param pulumi.Input[_builtins.str] slack_group_handle: The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slack_groups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+        :param pulumi.Input[_builtins.str] slack_group_handle: The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slack_groups` then shows why. Accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OnCallScheduleSlackGroupArgs', 'OnCallScheduleSlackGroupArgsDict', 'outputs.OnCallScheduleSlackGroup']]]] slack_groups: The state of the handle's user group in each connected Slack workspace.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the schedule, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the schedule.
@@ -467,7 +467,7 @@ class OnCallSchedule(pulumi.CustomResource):
     @pulumi.getter(name="slackGroupHandle")
     def slack_group_handle(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slack_groups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+        The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slack_groups` then shows why. Accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
         """
         return pulumi.get(self, "slack_group_handle")
 

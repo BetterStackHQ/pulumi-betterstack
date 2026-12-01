@@ -1,0 +1,1 @@
+terraform import betterstack_certificate.example 12345

@@ -130,11 +130,11 @@ namespace Pulumi.BetterStack
     public sealed class GetOnCallRotationResult
     {
         /// <summary>
-        /// When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now.
+        /// The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now.
         /// </summary>
         public readonly string ApplyFrom;
         /// <summary>
-        /// Time zone that `ApplyFrom` is read in when it has no UTC offset. Defaults to UTC.
+        /// Time zone for `ApplyFrom`. Ignored when `ApplyFrom` has a UTC offset.
         /// </summary>
         public readonly string ApplyFromTimezone;
         /// <summary>

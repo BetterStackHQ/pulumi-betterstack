@@ -111,6 +111,7 @@ class AwaitableGetMetadataResult(GetMetadataResult):
 
 
 def get_metadata(id: Optional[_builtins.str] = None,
+                 key: Optional[_builtins.str] = None,
                  owner_id: Optional[_builtins.str] = None,
                  owner_type: Optional[_builtins.str] = None,
                  team_id: Optional[_builtins.str] = None,
@@ -124,13 +125,16 @@ def get_metadata(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_metadata(owner_type="Monitor")
+    example = betterstack.get_metadata(owner_type="Monitor",
+        owner_id="2",
+        key="Owner")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
     """
     __args__ = dict()
     __args__['id'] = id
+    __args__['key'] = key
     __args__['ownerId'] = owner_id
     __args__['ownerType'] = owner_type
     __args__['teamId'] = team_id
@@ -147,6 +151,7 @@ def get_metadata(id: Optional[_builtins.str] = None,
         team_name=pulumi.get(__ret__, 'team_name'),
         values=pulumi.get(__ret__, 'values'))
 def get_metadata_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                        key: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                         owner_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                         owner_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                         team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
@@ -160,13 +165,16 @@ def get_metadata_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = No
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_metadata(owner_type="Monitor")
+    example = betterstack.get_metadata(owner_type="Monitor",
+        owner_id="2",
+        key="Owner")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
     """
     __args__ = dict()
     __args__['id'] = id
+    __args__['key'] = key
     __args__['ownerId'] = owner_id
     __args__['ownerType'] = owner_type
     __args__['teamId'] = team_id

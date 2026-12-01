@@ -30,7 +30,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetRole(ctx, &betterstack.GetRoleArgs{
-//				Name: pulumi.StringRef("On-call lead"),
+//				Name: pulumi.StringRef("Team lead"),
 //			}, nil)
 //			if err != nil {
 //				return err

@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getHeartbeat({
- *     name: "Testing heartbeat",
+ *     name: "Nightly database backup",
  * });
  * ```
  *
@@ -87,7 +87,7 @@ export interface GetHeartbeatResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getHeartbeat({
- *     name: "Testing heartbeat",
+ *     name: "Nightly database backup",
  * });
  * ```
  *

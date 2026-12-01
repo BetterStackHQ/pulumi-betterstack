@@ -11,10 +11,10 @@ An on-call rotation puts the users of an on-call schedule on call in turns, with
 
 ## Example Usage
 
-### Hand over daily, paging only in Prague business hours
+### Hand over daily
 
 ```terraform
-resource "betterstack_on_call_rotation" "hand_over_daily_paging_only_in_prague_business_hours" {
+resource "betterstack_on_call_rotation" "hand_over_daily" {
   id                 = "default"
   users              = ["bob@example.com", "alice@example.com"]
   rotation_length    = 1
@@ -26,10 +26,10 @@ resource "betterstack_on_call_rotation" "hand_over_daily_paging_only_in_prague_b
 }
 ```
 
-### Hand over weekly, paging around the clock
+### Hand over weekly
 
 ```terraform
-resource "betterstack_on_call_rotation" "hand_over_weekly_paging_around_the_clock" {
+resource "betterstack_on_call_rotation" "hand_over_weekly" {
   id                 = "default"
   users              = ["alice@example.com", "bob@example.com", "carol@example.com"]
   rotation_length    = 1
@@ -39,10 +39,10 @@ resource "betterstack_on_call_rotation" "hand_over_weekly_paging_around_the_cloc
 }
 ```
 
-### Switch to 12-hour shifts from a later date
+### Switch to 12-hour shifts
 
 ```terraform
-resource "betterstack_on_call_rotation" "switch_to_12_hour_shifts_from_a_later_date" {
+resource "betterstack_on_call_rotation" "switch_to_12_hour_shifts" {
   id                 = "default"
   users              = ["alice@example.com", "bob@example.com"]
   rotation_length    = 12
@@ -64,11 +64,11 @@ resource "betterstack_on_call_rotation" "switch_to_12_hour_shifts_from_a_later_d
 
 ### Optional
 
-- `end_rotations_at` (String (RFC 3339), Computed) When the rotation schedule ends. Must be after `start_rotations_at`. Leave it out to keep the rotation running.
+- `end_rotations_at` (String (RFC 3339), Computed) When the rotation schedule ends. Must be after `start_rotations_at`. Shifts after it are removed. Leave it out to keep the rotation running.
 - `team_id` (String) Team of the rotation's on-call schedule, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 - `timezone` (String, Computed) Time zone for `working_hours` and for handovers across daylight saving changes. A new rotation with `working_hours` defaults to UTC. Leave it out to keep the previous time zone.
-- `apply_from` (String (RFC 3339), Computed) When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Terraform keeps the value you set.
-- `apply_from_timezone` (String, Computed) Time zone that `apply_from` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Terraform keeps the value you set.
+- `apply_from` (String (RFC 3339), Computed) The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Terraform keeps the value you set.
+- `apply_from_timezone` (String) Time zone for `apply_from`. Ignored when `apply_from` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Terraform keeps the value you set.
 - `working_hours` (Attributes Set, Computed) The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `working_hours`, or with an empty list, the rotation pages around the clock. (see [below for nested schema](#nestedatt--working_hours))
 
 ### Read-Only

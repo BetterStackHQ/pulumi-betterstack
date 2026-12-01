@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
@@ -14,6 +15,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
+	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
 
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 )
@@ -33,6 +35,7 @@ func NewCollectorTargetResource() resource.Resource {
 
 type CollectorTargetModel struct {
 	Id          types.String `tfsdk:"id"`
+	Annotations types.Object `tfsdk:"annotations"`
 	ApiKey      types.String `tfsdk:"api_key"`
 	CollectorId types.String `tfsdk:"collector_id"`
 	Container   types.String `tfsdk:"container"`
@@ -54,6 +57,326 @@ type CollectorTargetModel struct {
 	Username    types.String `tfsdk:"username"`
 }
 
+type CollectorTargetAnnotationsModel struct {
+	Keys     types.List   `tfsdk:"keys"`
+	Username types.Object `tfsdk:"username"`
+	Password types.Object `tfsdk:"password"`
+	ApiKey   types.Object `tfsdk:"api_key"`
+	SslMode  types.String `tfsdk:"ssl_mode"`
+	Tls      types.String `tfsdk:"tls"`
+	Scheme   types.String `tfsdk:"scheme"`
+}
+
+func collectorTargetAnnotationsAttrTypes() map[string]attr.Type {
+	return map[string]attr.Type{
+		"keys":     types.ListType{ElemType: types.ObjectType{AttrTypes: collectorTargetAnnotationsKeysAttrTypes()}},
+		"username": types.ObjectType{AttrTypes: collectorTargetAnnotationsUsernameAttrTypes()},
+		"password": types.ObjectType{AttrTypes: collectorTargetAnnotationsPasswordAttrTypes()},
+		"api_key":  types.ObjectType{AttrTypes: collectorTargetAnnotationsApiKeyAttrTypes()},
+		"ssl_mode": types.StringType,
+		"tls":      types.StringType,
+		"scheme":   types.StringType,
+	}
+}
+
+// expandCollectorTargetAnnotations marshals a nested CollectorTargetAnnotations object into its request map.
+func expandCollectorTargetAnnotations(ctx context.Context, o types.Object) map[string]interface{} {
+	if o.IsNull() || o.IsUnknown() {
+		return nil
+	}
+	var m CollectorTargetAnnotationsModel
+	o.As(ctx, &m, basetypes.ObjectAsOptions{})
+	out := map[string]interface{}{}
+	if !m.Keys.IsNull() && !m.Keys.IsUnknown() {
+		items := make([]map[string]interface{}, 0, len(m.Keys.Elements()))
+		for _, el := range m.Keys.Elements() {
+			if obj, ok := el.(types.Object); ok {
+				items = append(items, expandCollectorTargetAnnotationsKeys(ctx, obj))
+			}
+		}
+		out["keys"] = items
+	}
+	if !m.Username.IsNull() && !m.Username.IsUnknown() {
+		out["username"] = expandCollectorTargetAnnotationsUsername(ctx, m.Username)
+	}
+	if !m.Password.IsNull() && !m.Password.IsUnknown() {
+		out["password"] = expandCollectorTargetAnnotationsPassword(ctx, m.Password)
+	}
+	if !m.ApiKey.IsNull() && !m.ApiKey.IsUnknown() {
+		out["api_key"] = expandCollectorTargetAnnotationsApiKey(ctx, m.ApiKey)
+	}
+	if !m.SslMode.IsNull() && !m.SslMode.IsUnknown() {
+		out["ssl_mode"] = m.SslMode.ValueString()
+	}
+	if !m.Tls.IsNull() && !m.Tls.IsUnknown() {
+		out["tls"] = m.Tls.ValueString()
+	}
+	if !m.Scheme.IsNull() && !m.Scheme.IsUnknown() {
+		out["scheme"] = m.Scheme.ValueString()
+	}
+	return out
+}
+
+// flattenCollectorTargetAnnotations refreshes a typed CollectorTargetAnnotations object from a response map,
+// merging into the prior value so write-only sub-keys (e.g. secrets) survive a refresh.
+func flattenCollectorTargetAnnotations(ctx context.Context, prior types.Object, raw map[string]interface{}) types.Object {
+	var m CollectorTargetAnnotationsModel
+	// Container fields need typed nulls: a zero-value types.Object/List/Map carries no element
+	// types, and ObjectValueFrom turns one into an unknown, which is poison in a refresh result.
+	m.Keys = types.ListNull(types.ObjectType{AttrTypes: collectorTargetAnnotationsKeysAttrTypes()})
+	m.Username = types.ObjectNull(collectorTargetAnnotationsUsernameAttrTypes())
+	m.Password = types.ObjectNull(collectorTargetAnnotationsPasswordAttrTypes())
+	m.ApiKey = types.ObjectNull(collectorTargetAnnotationsApiKeyAttrTypes())
+	if !prior.IsNull() && !prior.IsUnknown() {
+		prior.As(ctx, &m, basetypes.ObjectAsOptions{})
+	}
+	if raw, ok := raw["keys"].([]interface{}); ok {
+		items := make([]types.Object, 0, len(raw))
+		for _, e := range raw {
+			if mp, ok := e.(map[string]interface{}); ok {
+				prior := types.ObjectNull(collectorTargetAnnotationsKeysAttrTypes())
+				items = append(items, flattenCollectorTargetAnnotationsKeys(ctx, prior, mp))
+			}
+		}
+		lv, _ := types.ListValueFrom(ctx, types.ObjectType{AttrTypes: collectorTargetAnnotationsKeysAttrTypes()}, items)
+		m.Keys = lv
+	}
+	if raw, ok := raw["username"].(map[string]interface{}); ok {
+		m.Username = flattenCollectorTargetAnnotationsUsername(ctx, m.Username, raw)
+	}
+	if raw, ok := raw["password"].(map[string]interface{}); ok {
+		m.Password = flattenCollectorTargetAnnotationsPassword(ctx, m.Password, raw)
+	}
+	if raw, ok := raw["api_key"].(map[string]interface{}); ok {
+		m.ApiKey = flattenCollectorTargetAnnotationsApiKey(ctx, m.ApiKey, raw)
+	}
+	if v, ok := stringFromAPI(raw["ssl_mode"]); ok {
+		m.SslMode = types.StringValue(v)
+	}
+	if v, ok := stringFromAPI(raw["tls"]); ok {
+		m.Tls = types.StringValue(v)
+	}
+	if v, ok := stringFromAPI(raw["scheme"]); ok {
+		m.Scheme = types.StringValue(v)
+	}
+	obj, _ := types.ObjectValueFrom(ctx, collectorTargetAnnotationsAttrTypes(), m)
+	return obj
+}
+
+type CollectorTargetAnnotationsKeysModel struct {
+	Key       types.String `tfsdk:"key"`
+	Kind      types.String `tfsdk:"kind"`
+	Namespace types.String `tfsdk:"namespace"`
+	Name      types.String `tfsdk:"name"`
+}
+
+func collectorTargetAnnotationsKeysAttrTypes() map[string]attr.Type {
+	return map[string]attr.Type{
+		"key":       types.StringType,
+		"kind":      types.StringType,
+		"namespace": types.StringType,
+		"name":      types.StringType,
+	}
+}
+
+// expandCollectorTargetAnnotationsKeys marshals a nested CollectorTargetAnnotationsKeys object into its request map.
+func expandCollectorTargetAnnotationsKeys(ctx context.Context, o types.Object) map[string]interface{} {
+	if o.IsNull() || o.IsUnknown() {
+		return nil
+	}
+	var m CollectorTargetAnnotationsKeysModel
+	o.As(ctx, &m, basetypes.ObjectAsOptions{})
+	out := map[string]interface{}{}
+	if !m.Key.IsNull() && !m.Key.IsUnknown() {
+		out["key"] = m.Key.ValueString()
+	}
+	if !m.Kind.IsNull() && !m.Kind.IsUnknown() {
+		out["kind"] = m.Kind.ValueString()
+	}
+	if !m.Namespace.IsNull() && !m.Namespace.IsUnknown() {
+		out["namespace"] = m.Namespace.ValueString()
+	}
+	if !m.Name.IsNull() && !m.Name.IsUnknown() {
+		out["name"] = m.Name.ValueString()
+	}
+	return out
+}
+
+// flattenCollectorTargetAnnotationsKeys refreshes a typed CollectorTargetAnnotationsKeys object from a response map,
+// merging into the prior value so write-only sub-keys (e.g. secrets) survive a refresh.
+func flattenCollectorTargetAnnotationsKeys(ctx context.Context, prior types.Object, raw map[string]interface{}) types.Object {
+	var m CollectorTargetAnnotationsKeysModel
+	if !prior.IsNull() && !prior.IsUnknown() {
+		prior.As(ctx, &m, basetypes.ObjectAsOptions{})
+	}
+	if v, ok := stringFromAPI(raw["key"]); ok {
+		m.Key = types.StringValue(v)
+	}
+	if rawValue, exists := raw["kind"]; exists {
+		if rawValue == nil {
+			m.Kind = types.StringNull()
+		} else {
+			if v, ok := stringFromAPI(raw["kind"]); ok {
+				m.Kind = types.StringValue(v)
+			}
+		}
+	}
+	if v, ok := stringFromAPI(raw["namespace"]); ok {
+		m.Namespace = types.StringValue(v)
+	}
+	if v, ok := stringFromAPI(raw["name"]); ok {
+		m.Name = types.StringValue(v)
+	}
+	obj, _ := types.ObjectValueFrom(ctx, collectorTargetAnnotationsKeysAttrTypes(), m)
+	return obj
+}
+
+type CollectorTargetAnnotationsUsernameModel struct {
+	Source types.String `tfsdk:"source"`
+	Value  types.String `tfsdk:"value"`
+}
+
+func collectorTargetAnnotationsUsernameAttrTypes() map[string]attr.Type {
+	return map[string]attr.Type{
+		"source": types.StringType,
+		"value":  types.StringType,
+	}
+}
+
+// expandCollectorTargetAnnotationsUsername marshals a nested CollectorTargetAnnotationsUsername object into its request map.
+func expandCollectorTargetAnnotationsUsername(ctx context.Context, o types.Object) map[string]interface{} {
+	if o.IsNull() || o.IsUnknown() {
+		return nil
+	}
+	var m CollectorTargetAnnotationsUsernameModel
+	o.As(ctx, &m, basetypes.ObjectAsOptions{})
+	out := map[string]interface{}{}
+	if !m.Source.IsNull() && !m.Source.IsUnknown() {
+		out["source"] = m.Source.ValueString()
+	}
+	if !m.Value.IsNull() && !m.Value.IsUnknown() {
+		out["value"] = m.Value.ValueString()
+	}
+	return out
+}
+
+// flattenCollectorTargetAnnotationsUsername refreshes a typed CollectorTargetAnnotationsUsername object from a response map,
+// merging into the prior value so write-only sub-keys (e.g. secrets) survive a refresh.
+func flattenCollectorTargetAnnotationsUsername(ctx context.Context, prior types.Object, raw map[string]interface{}) types.Object {
+	var m CollectorTargetAnnotationsUsernameModel
+	if !prior.IsNull() && !prior.IsUnknown() {
+		prior.As(ctx, &m, basetypes.ObjectAsOptions{})
+	}
+	if rawValue, exists := raw["source"]; exists {
+		if rawValue == nil {
+			m.Source = types.StringNull()
+		} else {
+			if v, ok := stringFromAPI(raw["source"]); ok {
+				m.Source = types.StringValue(v)
+			}
+		}
+	}
+	if rawValue, exists := raw["value"]; exists {
+		if rawValue == nil {
+			m.Value = types.StringNull()
+		} else {
+			if v, ok := stringFromAPI(raw["value"]); ok {
+				m.Value = types.StringValue(v)
+			}
+		}
+	}
+	obj, _ := types.ObjectValueFrom(ctx, collectorTargetAnnotationsUsernameAttrTypes(), m)
+	return obj
+}
+
+type CollectorTargetAnnotationsPasswordModel struct {
+	Source types.String `tfsdk:"source"`
+}
+
+func collectorTargetAnnotationsPasswordAttrTypes() map[string]attr.Type {
+	return map[string]attr.Type{
+		"source": types.StringType,
+	}
+}
+
+// expandCollectorTargetAnnotationsPassword marshals a nested CollectorTargetAnnotationsPassword object into its request map.
+func expandCollectorTargetAnnotationsPassword(ctx context.Context, o types.Object) map[string]interface{} {
+	if o.IsNull() || o.IsUnknown() {
+		return nil
+	}
+	var m CollectorTargetAnnotationsPasswordModel
+	o.As(ctx, &m, basetypes.ObjectAsOptions{})
+	out := map[string]interface{}{}
+	if !m.Source.IsNull() && !m.Source.IsUnknown() {
+		out["source"] = m.Source.ValueString()
+	}
+	return out
+}
+
+// flattenCollectorTargetAnnotationsPassword refreshes a typed CollectorTargetAnnotationsPassword object from a response map,
+// merging into the prior value so write-only sub-keys (e.g. secrets) survive a refresh.
+func flattenCollectorTargetAnnotationsPassword(ctx context.Context, prior types.Object, raw map[string]interface{}) types.Object {
+	var m CollectorTargetAnnotationsPasswordModel
+	if !prior.IsNull() && !prior.IsUnknown() {
+		prior.As(ctx, &m, basetypes.ObjectAsOptions{})
+	}
+	if rawValue, exists := raw["source"]; exists {
+		if rawValue == nil {
+			m.Source = types.StringNull()
+		} else {
+			if v, ok := stringFromAPI(raw["source"]); ok {
+				m.Source = types.StringValue(v)
+			}
+		}
+	}
+	obj, _ := types.ObjectValueFrom(ctx, collectorTargetAnnotationsPasswordAttrTypes(), m)
+	return obj
+}
+
+type CollectorTargetAnnotationsApiKeyModel struct {
+	Source types.String `tfsdk:"source"`
+}
+
+func collectorTargetAnnotationsApiKeyAttrTypes() map[string]attr.Type {
+	return map[string]attr.Type{
+		"source": types.StringType,
+	}
+}
+
+// expandCollectorTargetAnnotationsApiKey marshals a nested CollectorTargetAnnotationsApiKey object into its request map.
+func expandCollectorTargetAnnotationsApiKey(ctx context.Context, o types.Object) map[string]interface{} {
+	if o.IsNull() || o.IsUnknown() {
+		return nil
+	}
+	var m CollectorTargetAnnotationsApiKeyModel
+	o.As(ctx, &m, basetypes.ObjectAsOptions{})
+	out := map[string]interface{}{}
+	if !m.Source.IsNull() && !m.Source.IsUnknown() {
+		out["source"] = m.Source.ValueString()
+	}
+	return out
+}
+
+// flattenCollectorTargetAnnotationsApiKey refreshes a typed CollectorTargetAnnotationsApiKey object from a response map,
+// merging into the prior value so write-only sub-keys (e.g. secrets) survive a refresh.
+func flattenCollectorTargetAnnotationsApiKey(ctx context.Context, prior types.Object, raw map[string]interface{}) types.Object {
+	var m CollectorTargetAnnotationsApiKeyModel
+	if !prior.IsNull() && !prior.IsUnknown() {
+		prior.As(ctx, &m, basetypes.ObjectAsOptions{})
+	}
+	if rawValue, exists := raw["source"]; exists {
+		if rawValue == nil {
+			m.Source = types.StringNull()
+		} else {
+			if v, ok := stringFromAPI(raw["source"]); ok {
+				m.Source = types.StringValue(v)
+			}
+		}
+	}
+	obj, _ := types.ObjectValueFrom(ctx, collectorTargetAnnotationsApiKeyAttrTypes(), m)
+	return obj
+}
+
 func (r *CollectorTargetResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
 	resp.TypeName = req.ProviderTypeName + "_collector_target"
 }
@@ -64,6 +387,7 @@ func (r *CollectorTargetResource) Schema(ctx context.Context, req resource.Schem
 		MarkdownDescription: "A database or process a collector scrapes for metrics, for example Postgres, nginx, or a Prometheus endpoint.",
 		Attributes: map[string]schema.Attribute{
 			"id":           schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
+			"annotations":  schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"keys": schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"key": schema.StringAttribute{Computed: true, Description: "The annotation key, such as betterstack.com/postgres-secret-name.", MarkdownDescription: "The annotation key, such as `betterstack.com/postgres-secret-name`."}, "kind": schema.StringAttribute{Computed: true, Description: "The kind of Kubernetes object the annotation is on, or null for an object of another kind.", MarkdownDescription: "The kind of Kubernetes object the annotation is on, or `null` for an object of another kind."}, "namespace": schema.StringAttribute{Computed: true, Description: "The namespace of the object. Present only for a Deployment, StatefulSet or DaemonSet.", MarkdownDescription: "The namespace of the object. Present only for a `Deployment`, `StatefulSet` or `DaemonSet`."}, "name": schema.StringAttribute{Computed: true, Description: "The name of the object. When kind is null, name holds the object's full reference, such as shop/CronJob/backup.", MarkdownDescription: "The name of the object. When `kind` is `null`, `name` holds the object's full reference, such as `shop/CronJob/backup`."}}}, Description: "The annotation keys that apply to the target, each with the Kubernetes object it's on. A key whose value isn't valid is listed too, and the collector ignores it."}, "username": schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"source": schema.StringAttribute{Computed: true, Description: "Where the username comes from, or null when no annotation sets it. With null, the collector connects without the credential.\n\n- annotation: An annotation sets the username directly.\n- secret: The username comes from a Kubernetes Secret.", MarkdownDescription: "Where the username comes from, or `null` when no annotation sets it. With `null`, the collector connects without the credential.\n\n- `annotation`: An annotation sets the username directly.\n- `secret`: The username comes from a Kubernetes Secret."}, "value": schema.StringAttribute{Computed: true, Description: "The username when an annotation sets it directly, or null otherwise.", MarkdownDescription: "The username when an annotation sets it directly, or `null` otherwise."}}, Description: "Where the collector gets the username."}, "password": schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"source": schema.StringAttribute{Computed: true, Description: "Where the password comes from, or null when no annotation sets it. With null, the collector connects without the credential.\n\n- annotation: An annotation sets the password directly.\n- secret: The password comes from a Kubernetes Secret.", MarkdownDescription: "Where the password comes from, or `null` when no annotation sets it. With `null`, the collector connects without the credential.\n\n- `annotation`: An annotation sets the password directly.\n- `secret`: The password comes from a Kubernetes Secret."}}, Description: "Where the collector gets the password."}, "api_key": schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"source": schema.StringAttribute{Computed: true, Description: "Where the value comes from, or null when no annotation sets it. With null, the collector connects without the credential.\n\n- annotation: An annotation sets the value directly.\n- secret: The value comes from a Kubernetes Secret.", MarkdownDescription: "Where the value comes from, or `null` when no annotation sets it. With `null`, the collector connects without the credential.\n\n- `annotation`: An annotation sets the value directly.\n- `secret`: The value comes from a Kubernetes Secret."}}, Description: "Where the collector gets the API key. Present only for elasticsearch targets.", MarkdownDescription: "Where the collector gets the API key. Present only for `elasticsearch` targets."}, "ssl_mode": schema.StringAttribute{Computed: true, Description: "The SSL mode the collector uses, from an annotation or the default disable. Present only for postgres, pgbouncer and pgcat targets.\n\n- disable: Connects without SSL.\n- require: Connects over SSL without verifying the server's certificate.\n- verify-ca: Connects over SSL and checks that a trusted certificate authority signed the server's certificate.", MarkdownDescription: "The SSL mode the collector uses, from an annotation or the default `disable`. Present only for `postgres`, `pgbouncer` and `pgcat` targets.\n\n- `disable`: Connects without SSL.\n- `require`: Connects over SSL without verifying the server's certificate.\n- `verify-ca`: Connects over SSL and checks that a trusted certificate authority signed the server's certificate."}, "tls": schema.StringAttribute{Computed: true, Description: "The TLS mode the collector uses, from an annotation or the default false. Present only for mysql targets.\n\n- false: Connects without TLS.\n- true: Connects over TLS and verifies the server's certificate.\n- skip-verify: Connects over TLS without verifying the server's certificate.\n- preferred: Uses TLS when the server supports it, without verifying the server's certificate.", MarkdownDescription: "The TLS mode the collector uses, from an annotation or the default `false`. Present only for `mysql` targets.\n\n- `false`: Connects without TLS.\n- `true`: Connects over TLS and verifies the server's certificate.\n- `skip-verify`: Connects over TLS without verifying the server's certificate.\n- `preferred`: Uses TLS when the server supports it, without verifying the server's certificate."}, "scheme": schema.StringAttribute{Computed: true, Description: "The connection scheme the collector uses, from an annotation or the default http. Present only for elasticsearch targets.", MarkdownDescription: "The connection scheme the collector uses, from an annotation or the default `http`. Present only for `elasticsearch` targets."}}, Description: "Where the collector gets the target's credentials and connection settings while Kubernetes annotations control the target, or null when no annotations control it. While annotations control a target, the collector ignores the credentials and connection settings stored on the target. The target's username, ssl_mode, tls and scheme keep the values you stored.", MarkdownDescription: "Where the collector gets the target's credentials and connection settings while Kubernetes annotations control the target, or `null` when no annotations control it. While annotations control a target, the collector ignores the credentials and connection settings stored on the target. The target's `username`, `ssl_mode`, `tls` and `scheme` keep the values you stored."},
 			"api_key":      schema.StringAttribute{Optional: true, Description: "API key for elasticsearch targets.", MarkdownDescription: "API key for `elasticsearch` targets.", Sensitive: true},
 			"collector_id": schema.StringAttribute{Required: true, Description: "The ID of the parent this collector belongs to.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_collector_target"}}},
 			"container":    schema.StringAttribute{Computed: true, Description: "Detected container."},
@@ -78,11 +402,11 @@ func (r *CollectorTargetResource) Schema(ctx context.Context, req resource.Schem
 			"scheme":       schema.StringAttribute{Optional: true, Computed: true, Description: "The connection scheme. Accepted and returned only for elasticsearch. Defaults to http.", MarkdownDescription: "The connection scheme. Accepted and returned only for `elasticsearch`. Defaults to `http`.", Validators: []validator.String{stringvalidator.OneOf("http", "https"), appliesWhenConfigString{When: []siblingCond{{Path: "kind", Values: []string{"elasticsearch"}}}}}, PlanModifiers: []planmodifier.String{appliesWhenPlanString{When: []siblingCond{{Path: "kind", Values: []string{"elasticsearch"}}}, Default: types.StringNull()}}},
 			"service":      schema.StringAttribute{Optional: true, Computed: true, Description: "The service name. Required for nginx, apache, kafka, prometheus and traefik targets, and accepted and returned only for those.", MarkdownDescription: "The service name. Required for `nginx`, `apache`, `kafka`, `prometheus` and `traefik` targets, and accepted and returned only for those.", Validators: []validator.String{appliesWhenConfigString{When: []siblingCond{{Path: "kind", Values: []string{"nginx", "apache", "kafka", "prometheus", "traefik"}}}}}, PlanModifiers: []planmodifier.String{appliesWhenPlanString{When: []siblingCond{{Path: "kind", Values: []string{"nginx", "apache", "kafka", "prometheus", "traefik"}}}, Default: types.StringNull()}}},
 			"ssl_mode":     schema.StringAttribute{Optional: true, Computed: true, Description: "The SSL mode for the connection. Required for postgres and pgbouncer, and accepted and returned only for those.\n\n- disable: Connects without SSL.\n- require: Connects over SSL without verifying the server's certificate.\n- verify-ca: Connects over SSL and checks that a trusted certificate authority signed the server's certificate.", MarkdownDescription: "The SSL mode for the connection. Required for `postgres` and `pgbouncer`, and accepted and returned only for those.\n\n- `disable`: Connects without SSL.\n- `require`: Connects over SSL without verifying the server's certificate.\n- `verify-ca`: Connects over SSL and checks that a trusted certificate authority signed the server's certificate.", Validators: []validator.String{stringvalidator.OneOf("disable", "require", "verify-ca"), appliesWhenConfigString{When: []siblingCond{{Path: "kind", Values: []string{"postgres", "pgbouncer"}}}}}, PlanModifiers: []planmodifier.String{appliesWhenPlanString{When: []siblingCond{{Path: "kind", Values: []string{"postgres", "pgbouncer"}}}, Default: types.StringNull()}}},
-			"status":       schema.StringAttribute{Computed: true, Description: "The connection status. An update that includes host, port, service, listen_ip, endpoint, scheme, username, password, api_key, ssl_mode or tls sets it back to pending.\n\n- pending: The collector hasn't reported on the target yet.\n- up: The collector collects metrics from the target.\n- unreachable: The collector can't connect to the target or hasn't seen it lately.\n- down: The collector reaches the target, but its check fails.\n- invalid_credentials: The target rejects the credentials.\n- configuration_required: Metrics are collected, but the database needs more setup, such as the pg_stat_statements extension.\n- disabled: The target is paused and the collector doesn't check it.\n- removed: The collector no longer finds the target.", MarkdownDescription: "The connection status. An update that includes `host`, `port`, `service`, `listen_ip`, `endpoint`, `scheme`, `username`, `password`, `api_key`, `ssl_mode` or `tls` sets it back to `pending`.\n\n- `pending`: The collector hasn't reported on the target yet.\n- `up`: The collector collects metrics from the target.\n- `unreachable`: The collector can't connect to the target or hasn't seen it lately.\n- `down`: The collector reaches the target, but its check fails.\n- `invalid_credentials`: The target rejects the credentials.\n- `configuration_required`: Metrics are collected, but the database needs more setup, such as the `pg_stat_statements` extension.\n- `disabled`: The target is paused and the collector doesn't check it.\n- `removed`: The collector no longer finds the target."},
+			"status":       schema.StringAttribute{Computed: true, Description: "The connection status. An update that includes host, port, service, listen_ip, endpoint, scheme, username, password, api_key, ssl_mode or tls sets it back to pending.\n\n- pending: The collector hasn't reported on the target yet.\n- up: The collector collects metrics from the target.\n- unreachable: The collector can't connect to the target or hasn't seen it lately.\n- down: The collector reaches the target, but its check fails.\n- invalid_credentials: The target rejects the credentials.\n- configuration_required: The database needs more setup, such as the pg_stat_statements extension. A target that Kubernetes annotations control also gets this status while the collector can't read one of its credentials.\n- disabled: The target is paused and the collector doesn't check it.\n- removed: The collector no longer finds the target.", MarkdownDescription: "The connection status. An update that includes `host`, `port`, `service`, `listen_ip`, `endpoint`, `scheme`, `username`, `password`, `api_key`, `ssl_mode` or `tls` sets it back to `pending`.\n\n- `pending`: The collector hasn't reported on the target yet.\n- `up`: The collector collects metrics from the target.\n- `unreachable`: The collector can't connect to the target or hasn't seen it lately.\n- `down`: The collector reaches the target, but its check fails.\n- `invalid_credentials`: The target rejects the credentials.\n- `configuration_required`: The database needs more setup, such as the `pg_stat_statements` extension. A target that Kubernetes annotations control also gets this status while the collector can't read one of its credentials.\n- `disabled`: The target is paused and the collector doesn't check it.\n- `removed`: The collector no longer finds the target."},
 			"team_id":      schema.StringAttribute{Optional: true, Computed: true, Description: "Team that owns the collector's source, such as t123. Defaults to the provider's team_id. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.", MarkdownDescription: "Team that owns the collector's source, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_collector_target"}}},
 			"tls":          schema.StringAttribute{Optional: true, Computed: true, Description: "The TLS mode for the connection. Required for mysql, and accepted and returned only for it.\n\n- false: Connects without TLS.\n- true: Connects over TLS and verifies the server's certificate.\n- skip-verify: Connects over TLS without verifying the server's certificate.\n- preferred: Uses TLS when the server supports it, without verifying the server's certificate.", MarkdownDescription: "The TLS mode for the connection. Required for `mysql`, and accepted and returned only for it.\n\n- `false`: Connects without TLS.\n- `true`: Connects over TLS and verifies the server's certificate.\n- `skip-verify`: Connects over TLS without verifying the server's certificate.\n- `preferred`: Uses TLS when the server supports it, without verifying the server's certificate.", Validators: []validator.String{stringvalidator.OneOf("false", "true", "skip-verify", "preferred"), appliesWhenConfigString{When: []siblingCond{{Path: "kind", Values: []string{"mysql"}}}}}, PlanModifiers: []planmodifier.String{appliesWhenPlanString{When: []siblingCond{{Path: "kind", Values: []string{"mysql"}}}, Default: types.StringNull()}}},
 			"updated_at":   schema.StringAttribute{Computed: true, Description: "When the target was last updated."},
-			"username":     schema.StringAttribute{Optional: true, Description: "The username used to connect, or null when not set. Accepted and returned only for postgres, pgbouncer, mysql, redis, mongodb, memcached and elasticsearch.", MarkdownDescription: "The username used to connect, or `null` when not set. Accepted and returned only for `postgres`, `pgbouncer`, `mysql`, `redis`, `mongodb`, `memcached` and `elasticsearch`.", Validators: []validator.String{appliesWhenConfigString{When: []siblingCond{{Path: "kind", Values: []string{"postgres", "pgbouncer", "mysql", "redis", "mongodb", "memcached", "elasticsearch"}}}}}, PlanModifiers: []planmodifier.String{appliesWhenPlanString{When: []siblingCond{{Path: "kind", Values: []string{"postgres", "pgbouncer", "mysql", "redis", "mongodb", "memcached", "elasticsearch"}}}, Default: types.StringNull()}}},
+			"username":     schema.StringAttribute{Optional: true, Description: "The username for the connection, or null when not set. While Kubernetes annotations control the target, the collector gets the username as annotations shows instead. Accepted and returned only for postgres, pgbouncer, mysql, redis, mongodb, memcached and elasticsearch.", MarkdownDescription: "The username for the connection, or `null` when not set. While Kubernetes annotations control the target, the collector gets the username as `annotations` shows instead. Accepted and returned only for `postgres`, `pgbouncer`, `mysql`, `redis`, `mongodb`, `memcached` and `elasticsearch`.", Validators: []validator.String{appliesWhenConfigString{When: []siblingCond{{Path: "kind", Values: []string{"postgres", "pgbouncer", "mysql", "redis", "mongodb", "memcached", "elasticsearch"}}}}}, PlanModifiers: []planmodifier.String{appliesWhenPlanString{When: []siblingCond{{Path: "kind", Values: []string{"postgres", "pgbouncer", "mysql", "redis", "mongodb", "memcached", "elasticsearch"}}}, Default: types.StringNull()}}},
 		},
 	}
 	pulumiSchemaDocs(resp.Schema.Attributes)
@@ -351,6 +675,15 @@ func populateCollectorTarget(ctx context.Context, m *CollectorTargetModel, attrs
 		} else {
 			if v, ok := stringFromAPI(attrs["container"]); ok {
 				m.Container = types.StringValue(v)
+			}
+		}
+	}
+	if rawValue, exists := attrs["annotations"]; exists {
+		if rawValue == nil {
+			m.Annotations = types.ObjectNull(collectorTargetAnnotationsAttrTypes())
+		} else {
+			if raw, ok := attrs["annotations"].(map[string]interface{}); ok {
+				m.Annotations = flattenCollectorTargetAnnotations(ctx, m.Annotations, raw)
 			}
 		}
 	}

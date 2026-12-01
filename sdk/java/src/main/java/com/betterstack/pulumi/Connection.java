@@ -30,7 +30,7 @@ import javax.annotation.Nullable;
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -69,7 +69,7 @@ import javax.annotation.Nullable;
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -103,8 +103,6 @@ import javax.annotation.Nullable;
  * </pre>
  * 
  * &gt; Error tracking has its own connections, separate from these.
- * 
- * &gt; With an OAuth token, the user sees and can grant only the teams where their role has the &#39;sql_api&#39; permission. Deleting a connection needs that permission in every team it reaches.
  * 
  * ## Import
  * 

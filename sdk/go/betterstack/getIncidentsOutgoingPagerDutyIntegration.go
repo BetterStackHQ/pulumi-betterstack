@@ -64,7 +64,7 @@ type LookupIncidentsOutgoingPagerDutyIntegrationResult struct {
 	Key string `pulumi:"key"`
 	// Integration name.
 	Name string `pulumi:"name"`
-	// Whether to alert this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it.
+	// Whether to notify this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's notified only when a step of that policy notifies it.
 	NotifyAlongsidePrimaryResponder bool `pulumi:"notifyAlongsidePrimaryResponder"`
 	// PagerDuty severity sent with the event. Valid values: 'info', 'warning', 'error', 'critical'.
 	Severity string `pulumi:"severity"`
@@ -121,7 +121,7 @@ func (o LookupIncidentsOutgoingPagerDutyIntegrationResultOutput) Name() pulumi.S
 	return o.ApplyT(func(v LookupIncidentsOutgoingPagerDutyIntegrationResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Whether to alert this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it.
+// Whether to notify this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's notified only when a step of that policy notifies it.
 func (o LookupIncidentsOutgoingPagerDutyIntegrationResultOutput) NotifyAlongsidePrimaryResponder() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupIncidentsOutgoingPagerDutyIntegrationResult) bool {
 		return v.NotifyAlongsidePrimaryResponder

@@ -279,15 +279,18 @@ class Release(pulumi.CustomResource):
 
         ## Example Usage
 
-        ### Create a release
+        ### Register a release of an application
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        example = betterstack.Release("example",
+        web = betterstack.Application("web",
+            name="web-app",
+            platform=betterstack.ApplicationPlatform.RUBY_ERRORS)
+        v123 = betterstack.Release("v1_2_3",
             version="v1.2.3",
-            application_id="123",
+            application_id=web.id,
             environments=["production"])
         ```
 
@@ -297,9 +300,12 @@ class Release(pulumi.CustomResource):
         import pulumi
         import pulumi_betterstack as betterstack
 
-        register_a_commit_deployed_to_staging = betterstack.Release("register_a_commit_deployed_to_staging",
+        web = betterstack.Application("web",
+            name="web-app",
+            platform=betterstack.ApplicationPlatform.RUBY_ERRORS)
+        staging = betterstack.Release("staging",
             version="9f3c2a1",
-            application_id="123",
+            application_id=web.id,
             environments=["staging"])
         ```
 
@@ -337,15 +343,18 @@ class Release(pulumi.CustomResource):
 
         ## Example Usage
 
-        ### Create a release
+        ### Register a release of an application
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        example = betterstack.Release("example",
+        web = betterstack.Application("web",
+            name="web-app",
+            platform=betterstack.ApplicationPlatform.RUBY_ERRORS)
+        v123 = betterstack.Release("v1_2_3",
             version="v1.2.3",
-            application_id="123",
+            application_id=web.id,
             environments=["production"])
         ```
 
@@ -355,9 +364,12 @@ class Release(pulumi.CustomResource):
         import pulumi
         import pulumi_betterstack as betterstack
 
-        register_a_commit_deployed_to_staging = betterstack.Release("register_a_commit_deployed_to_staging",
+        web = betterstack.Application("web",
+            name="web-app",
+            platform=betterstack.ApplicationPlatform.RUBY_ERRORS)
+        staging = betterstack.Release("staging",
             version="9f3c2a1",
-            application_id="123",
+            application_id=web.id,
             environments=["staging"])
         ```
 

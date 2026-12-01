@@ -13,7 +13,7 @@ A Better Stack Collector agent that ingests logs, metrics, and traces from a hos
 
 ```terraform
 data "betterstack_collector" "example" {
-  name = "Production Kubernetes"
+  name = "Configured K8s Collector"
 }
 ```
 
@@ -34,7 +34,7 @@ Set `id`, or filter attributes matching exactly one record.
 
 - `platform` (String) Where the collector runs. Valid values: `docker`, `swarm`, `kubernetes`.
 - `note` (String) A note about the collector.
-- `data_region` (String) The data region, `europe`, `us`, `singapore` or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name.
+- `data_region` (String) The data region, `europe`, `us`, `singapore` or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/).
 - `logs_retention` (Number) Days logs are kept, one of the retention periods your plan offers.
 - `metrics_retention` (Number) Days metrics are kept, one of the retention periods your plan offers.
 - `ingesting_paused` (Boolean) Whether ingestion is paused for this collector.
@@ -60,7 +60,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `created_at` (String (RFC 3339)) When the collector was created.
 - `updated_at` (String (RFC 3339)) When the collector was last updated.
 - `team_name` (String) Name of the team that owns the collector.
-- `deletion_protection` (Boolean) Whether destroying or replacing this collector is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+- `deletion_protection` (Boolean) Whether destroying or replacing this collector is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 
 <a id="nestedatt--configuration"></a>
 ### Nested Schema for `configuration`

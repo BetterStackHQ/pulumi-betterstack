@@ -14,7 +14,7 @@ A rule that extracts a metric, or a label, from a source's logs using its `sql_e
 ```terraform
 data "betterstack_extracted_metric" "example" {
   source_id = "12345"
-  name      = "level"
+  name      = "duration_ms"
 }
 ```
 

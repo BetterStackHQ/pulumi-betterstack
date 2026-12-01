@@ -13,34 +13,34 @@ A saved exploration, which is a chart with its queries and variables over logs, 
 
 ## Example Usage
 
-### Create an exploration
+### Chart the error rate
 
 ```terraform
-resource "betterstack_exploration" "example" {
-  name            = "Error Rate Analysis"
-  date_range_from = "now-3h"
-  date_range_to   = "now"
-  chart           = { chart_type = "line_chart", description = "Shows error rates across all services", settings = { unit = "auto", decimal_places = 0, legend = "shown_below", stacking = "dont_stack" } }
-  queries         = [{ name = "Main Query", query_type = "sql_expression", sql_query = "SELECT {{time}} AS time, count(*) AS value\nFROM {{source}}\nWHERE dt BETWEEN {{start_time}} AND {{end_time}}\n  [[ AND match(JSONExtractString(raw, 'level'), {{level}}) ]]\nGROUP BY time", source_variable = "source" }]
-  variables       = [{ name = "source", variable_type = "source", values = ["123"] }, { name = "level", variable_type = "select_with_sql", values = [], default_values = [], sql_definition = "JSONExtractString(raw, 'level')", allow_multiple_values = true }]
+resource "betterstack_exploration" "errors" {
+  name  = "Error Rate Analysis"
+  chart = { chart_type = "line_chart" }
+  queries = [{
+    query_type = "sql_expression"
+    sql_query  = "SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time"
+  }]
 }
 ```
 
-### In an exploration group
+### Keep an exploration in a group
 
 ```terraform
-resource "betterstack_exploration_group" "example" {
+resource "betterstack_exploration_group" "production" {
   name = "Production Monitoring"
 }
 
-resource "betterstack_exploration" "in_exploration_group" {
+resource "betterstack_exploration" "grouped_errors" {
   name                 = "Error Rate Analysis"
-  date_range_from      = "now-3h"
-  date_range_to        = "now"
-  chart                = { chart_type = "line_chart", description = "Shows error rates across all services", settings = { unit = "auto", decimal_places = 0, legend = "shown_below", stacking = "dont_stack" } }
-  queries              = [{ name = "Main Query", query_type = "sql_expression", sql_query = "SELECT {{time}} AS time, count(*) AS value\nFROM {{source}}\nWHERE dt BETWEEN {{start_time}} AND {{end_time}}\n  [[ AND match(JSONExtractString(raw, 'level'), {{level}}) ]]\nGROUP BY time", source_variable = "source" }]
-  variables            = [{ name = "source", variable_type = "source", values = ["123"] }, { name = "level", variable_type = "select_with_sql", values = [], default_values = [], sql_definition = "JSONExtractString(raw, 'level')", allow_multiple_values = true }]
-  exploration_group_id = betterstack_exploration_group.example.id
+  exploration_group_id = betterstack_exploration_group.production.id
+  chart                = { chart_type = "line_chart" }
+  queries = [{
+    query_type = "sql_expression"
+    sql_query  = "SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time"
+  }]
 }
 ```
 
@@ -50,7 +50,7 @@ resource "betterstack_exploration" "in_exploration_group" {
 
 - `name` (String) Exploration name. Until you name the exploration, a name generated from its query is returned. The chart is named after the exploration, so you never send a chart name.
 - `chart` (Attributes) Chart settings. `chart_type` is required on create. A funnel's `settings` accept `funnel_unit_name`, the word the chart counts in. The chart is always placed at `x: 0, y: 0, w: 12, h: 10`, and its name comes from the exploration's name. Returned without an `id`. (see [below for nested schema](#nestedatt--chart))
-- `queries` (Attributes List) The chart's queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `query_type` uses. A `sql_expression` query uses `sql_query` and `source_variable`. A `tail_query` uses `where_condition` and `source_variable`. A `static_text` query uses `static_text`, and a `funnel_query` uses `funnel_query`. A key another type uses, or more than one query on a chart other than `line_chart`, is refused. (see [below for nested schema](#nestedatt--queries))
+- `queries` (Attributes List) The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `query_type` uses. A `sql_expression` query uses `sql_query` and `source_variable`. A `tail_query` uses `where_condition` and `source_variable`. A `static_text` query uses `static_text`, and a `funnel_query` uses `funnel_query`. A key another type uses, or more than one query on a chart other than `line_chart`, is refused. (see [below for nested schema](#nestedatt--queries))
 
 ### Optional
 

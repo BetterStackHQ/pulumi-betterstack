@@ -111,9 +111,12 @@ type apiBinding struct {
 	Selector *tenantSelector
 	Envelope envelope
 	// Fields the schema declares as sideloaded; nothing else is lifted out of a relationship map.
-	Relationships   []string
-	Pagination      pagination
-	Errors          errorShape
+	Relationships []string
+	Pagination    pagination
+	Errors        errorShape
+	// TeamToken is the product a team API token has to be created for to reach this resource, as
+	// Better Stack's API tokens page names it. Empty when no team API token can.
+	TeamToken       string
 	Create          *endpoint
 	Read            *endpoint
 	List            *endpoint
@@ -489,6 +492,8 @@ type APIError struct {
 	Body    string
 	// Record holds the messages about the record as a whole, in the API's order.
 	Record []string
+	// Hint is what to do about the failure, on a line of its own after the API's message.
+	Hint string
 }
 
 // apiErrorEntry is one sentence the API wrote, with the request attribute it names ("" when it
@@ -543,7 +548,21 @@ func (e *APIError) Error() string {
 	for _, entry := range entries {
 		parts = append(parts, entry.Text)
 	}
-	return strings.Join(parts, "; ")
+	out := strings.Join(parts, "; ")
+	if e.Hint != "" {
+		out += "\n" + e.Hint
+	}
+	return out
+}
+
+// tokenHint explains a 401 the API words as an invalid token: a team API token is created for one
+// product, and every other product's API refuses it the same way, though the token is valid.
+func tokenHint(teamToken string) string {
+	const tail = " Create a global API token in Better Stack → API tokens → Global tokens. Otherwise, check that the token still exists in Better Stack and was copied in full."
+	if teamToken == "" {
+		return "This resource needs a global API token." + tail
+	}
+	return "This resource needs a team API token created for " + teamToken + ", or a global API token. A team API token works only with the product it was created for." + tail
 }
 
 func sortedKeys[V any](m map[string]V) []string {
@@ -924,7 +943,11 @@ func (c *Client) do(ctx context.Context, b *apiBinding, method, reqURL string, p
 			continue
 		}
 		if resp.StatusCode >= 400 {
-			return raw, resp.StatusCode, parseAPIError(b.Errors, method, reqURL, resp.StatusCode, raw)
+			apiErr := parseAPIError(b.Errors, method, reqURL, resp.StatusCode, raw)
+			if resp.StatusCode == http.StatusUnauthorized && b.Auth.Scheme != "" {
+				apiErr.Hint = tokenHint(b.TeamToken)
+			}
+			return raw, resp.StatusCode, apiErr
 		}
 		return raw, resp.StatusCode, nil
 	}

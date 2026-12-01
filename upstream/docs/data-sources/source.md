@@ -13,7 +13,7 @@ A telemetry source, a stream of logs, metrics, or traces ingested into Better St
 
 ```terraform
 data "betterstack_source" "example" {
-  name = "Nginx"
+  name = "Production servers"
 }
 ```
 
@@ -25,7 +25,7 @@ Set `id`, or filter attributes matching exactly one record.
 
 - `id` (String) Look up by id.
 - `name` (String) Source name.
-- `table_name` (String) The name you query the source's data by, such as `nginx`.
+- `table_name` (String) The name you query the source's data by, such as `prometheus`.
 
 ### Optional
 
@@ -34,7 +34,7 @@ Set `id`, or filter attributes matching exactly one record.
 ### Read-Only
 
 - `platform` (String) The platform the source ingests from. For a collector, use [Create a collector](https://betterstack.com/docs/logs/api/create-a-collector/), which creates its own source. See the [57 valid values](#values--platform).
-- `data_region` (String) The data region, `europe`, `us`, `singapore` or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name.
+- `data_region` (String) The data region, `europe`, `us`, `singapore` or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/).
 - `cluster` (String) The cluster the source's data is stored on, by its name. To connect Grafana to this data, send it as the `cluster` of [Create a connection](https://betterstack.com/docs/logs/api/connections/create/).
 - `source_group_id` (String) Source group this source belongs to, or `null` when it's in no group. Get the IDs via [List source groups](https://betterstack.com/docs/logs/api/list-all-existing-source-groups/).
 - `ingesting_paused` (Boolean) Whether ingestion is paused for this source.
@@ -63,7 +63,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `created_at` (String (RFC 3339)) When the source was created.
 - `updated_at` (String (RFC 3339)) When the source was last updated.
 - `team_name` (String) Name of the team that owns the source.
-- `deletion_protection` (Boolean) Whether destroying or replacing this source is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+- `deletion_protection` (Boolean) Whether destroying or replacing this source is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 
 <a id="values--platform"></a>
 ### Valid values for `platform`

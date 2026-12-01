@@ -18,7 +18,7 @@ import * as utilities from "./utilities";
  *
  * const example = betterstack.getDashboardChart({
  *     dashboardId: "12345",
- *     name: "CPU Usage",
+ *     name: "Errors",
  * });
  * ```
  *
@@ -79,7 +79,7 @@ export interface GetDashboardChartResult {
  *
  * const example = betterstack.getDashboardChart({
  *     dashboardId: "12345",
- *     name: "CPU Usage",
+ *     name: "Errors",
  * });
  * ```
  *

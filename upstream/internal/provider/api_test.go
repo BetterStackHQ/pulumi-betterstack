@@ -429,6 +429,30 @@ func TestListFollowsACursorStyle(t *testing.T) {
 	}
 }
 
+func TestAnUnauthorizedTokenNamesTheProductItNeeds(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusUnauthorized)
+		w.Write([]byte(`{"errors":"Invalid Team API token."}`))
+	}))
+	defer srv.Close()
+	b := testBinding(srv.URL, flatWrites)
+	b.TeamToken = "Telemetry"
+	_, _, err := testClient(srv.URL).Get(context.Background(), b, map[string]string{"id": "1"})
+	if err == nil || !strings.Contains(err.Error(), "Invalid Team API token.\nThis resource needs a team API token created for Telemetry, or a global API token. A team API token works only with the product it was created for.") {
+		t.Fatalf("a 401 must say which product's team token this needs: %v", err)
+	}
+	b.TeamToken = ""
+	_, _, err = testClient(srv.URL).Get(context.Background(), b, map[string]string{"id": "1"})
+	if err == nil || !strings.Contains(err.Error(), "This resource needs a global API token. Create a global API token") {
+		t.Fatalf("a 401 where no team token works must ask for a global one: %v", err)
+	}
+	b.Auth = authScheme{}
+	_, _, err = testClient(srv.URL).Get(context.Background(), b, map[string]string{"id": "1"})
+	if err == nil || strings.Contains(err.Error(), "team API token") {
+		t.Fatalf("an endpoint that takes no token gets no token hint: %v", err)
+	}
+}
+
 func TestErrorsAreParsedThroughTheDeclaredShape(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(422)

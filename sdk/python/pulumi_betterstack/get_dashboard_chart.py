@@ -173,7 +173,7 @@ def get_dashboard_chart(dashboard_id: Optional[_builtins.str] = None,
     import pulumi_betterstack as betterstack
 
     example = betterstack.get_dashboard_chart(dashboard_id="12345",
-        name="CPU Usage")
+        name="Errors")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -218,7 +218,7 @@ def get_dashboard_chart_output(dashboard_id: pulumi.Input[Optional[_builtins.str
     import pulumi_betterstack as betterstack
 
     example = betterstack.get_dashboard_chart(dashboard_id="12345",
-        name="CPU Usage")
+        name="Errors")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

@@ -11,10 +11,10 @@ Sends e-mails about your incidents to addresses outside Better Stack, such as a 
 
 ## Example Usage
 
-### E-mail a client's team with a custom subject
+### Custom subject
 
 ```terraform
-resource "betterstack_incidents_outgoing_email_integration" "e_mail_a_client_s_team_with_a_custom_subject" {
+resource "betterstack_incidents_outgoing_email_integration" "custom_subject" {
   name                 = "Client distribution list"
   recipients           = [{ email = "noc@client.com" }, { email = "ops@client.com" }]
   on_incident_started  = true
@@ -23,10 +23,10 @@ resource "betterstack_incidents_outgoing_email_integration" "e_mail_a_client_s_t
 }
 ```
 
-### E-mail executives only when incidents start and are resolved
+### Only start and resolve
 
 ```terraform
-resource "betterstack_incidents_outgoing_email_integration" "e_mail_executives_only_when_incidents_start_and_are_resolved" {
+resource "betterstack_incidents_outgoing_email_integration" "only_start_and_resolve" {
   name                     = "Executive updates"
   recipients               = [{ email = "cto@example.com" }, { email = "vp-engineering@example.com" }]
   on_incident_acknowledged = false

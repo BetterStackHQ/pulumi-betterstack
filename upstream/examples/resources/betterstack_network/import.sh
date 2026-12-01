@@ -1,0 +1,1 @@
+terraform import betterstack_network.example 12345

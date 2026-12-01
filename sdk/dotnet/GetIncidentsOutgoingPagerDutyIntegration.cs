@@ -142,7 +142,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Whether to alert this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it.
+        /// Whether to notify this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's notified only when a step of that policy notifies it.
         /// </summary>
         public readonly bool NotifyAlongsidePrimaryResponder;
         /// <summary>

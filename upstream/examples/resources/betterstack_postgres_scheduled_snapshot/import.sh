@@ -1,0 +1,1 @@
+terraform import betterstack_postgres_scheduled_snapshot.example <postgres_id>/12345

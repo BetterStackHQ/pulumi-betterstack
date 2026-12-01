@@ -32,8 +32,8 @@ func (d *OnCallRotationDataSource) Schema(ctx context.Context, req datasource.Sc
 		MarkdownDescription: "An on-call rotation puts the users of an on-call schedule on call in turns, with shifts of a set length.",
 		Attributes: map[string]schema.Attribute{
 			"id":                  schema.StringAttribute{Required: true, Description: "The ID of the on-call rotation to look up."},
-			"apply_from":          schema.StringAttribute{Computed: true, Description: "When this change applies, as Apply changes from in the web app. Shifts before it are kept. Leave it out to apply the change now.", MarkdownDescription: "When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now."},
-			"apply_from_timezone": schema.StringAttribute{Computed: true, Description: "Time zone that apply_from is read in when it has no UTC offset. Defaults to UTC.", MarkdownDescription: "Time zone that `apply_from` is read in when it has no UTC offset. Defaults to UTC."},
+			"apply_from":          schema.StringAttribute{Computed: true, Description: "The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now."},
+			"apply_from_timezone": schema.StringAttribute{Computed: true, Description: "Time zone for apply_from. Ignored when apply_from has a UTC offset.", MarkdownDescription: "Time zone for `apply_from`. Ignored when `apply_from` has a UTC offset."},
 			"effective_timezone":  schema.StringAttribute{Computed: true, Description: "The time zone working_hours are read in. Same as timezone when it's set, otherwise the schedule's default time zone, or UTC when neither is set.", MarkdownDescription: "The time zone `working_hours` are read in. Same as `timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set."},
 			"end_rotations_at":    schema.StringAttribute{Computed: true, Description: "When the rotation schedule ends."},
 			"rotation_interval":   schema.StringAttribute{Computed: true, Description: "Unit for rotation_length.", MarkdownDescription: "Unit for `rotation_length`."},

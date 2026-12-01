@@ -75,8 +75,6 @@ import * as utilities from "./utilities";
  *
  * > A failed validation returns 'errors' as a list of messages, next to 'invalid_attributes'.
  *
- * > With an OAuth token, the user needs the sources permission.
- *
  * ## Import
  *
  * Import an existing collector by its ID. Get the ID from the matching get function, which finds it by `name`.
@@ -146,11 +144,11 @@ export class Collector extends pulumi.CustomResource {
      */
     declare public readonly customBucket: pulumi.Output<outputs.CollectorCustomBucket | undefined>;
     /**
-     * The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the collector is created. Defaults to the organization's default data region.
+     * The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the collector is created. Defaults to the organization's default data region.
      */
     declare public readonly dataRegion: pulumi.Output<string>;
     /**
-     * Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+     * Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      */
     declare public readonly deletionProtection: pulumi.Output<boolean>;
     /**
@@ -366,11 +364,11 @@ export interface CollectorState {
      */
     customBucket?: pulumi.Input<inputs.CollectorCustomBucket | undefined>;
     /**
-     * The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the collector is created. Defaults to the organization's default data region.
+     * The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the collector is created. Defaults to the organization's default data region.
      */
     dataRegion?: pulumi.Input<string | undefined>;
     /**
-     * Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+     * Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
@@ -492,11 +490,11 @@ export interface CollectorArgs {
      */
     customBucket?: pulumi.Input<inputs.CollectorCustomBucket | undefined>;
     /**
-     * The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the collector is created. Defaults to the organization's default data region.
+     * The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the collector is created. Defaults to the organization's default data region.
      */
     dataRegion?: pulumi.Input<string | undefined>;
     /**
-     * Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+     * Whether destroying or replacing this collector is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**

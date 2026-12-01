@@ -13,7 +13,7 @@ An on-call schedule says who on your team is on call and when. A schedule has a 
 
 ```terraform
 data "betterstack_on_call_schedule" "example" {
-  name = "Primary on-call"
+  name = "Backend on-call"
 }
 ```
 

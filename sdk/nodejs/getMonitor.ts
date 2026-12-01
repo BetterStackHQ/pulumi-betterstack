@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getMonitor({
- *     url: "https://uptime.betterstack.com",
+ *     pronounceableName: "Uptime homepage",
  * });
  * ```
  *
@@ -117,7 +117,7 @@ export interface GetMonitorResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getMonitor({
- *     url: "https://uptime.betterstack.com",
+ *     pronounceableName: "Uptime homepage",
  * });
  * ```
  *

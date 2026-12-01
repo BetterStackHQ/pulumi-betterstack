@@ -41,7 +41,7 @@ func (d *CollectorDataSource) Schema(ctx context.Context, req datasource.SchemaR
 			"connected_source_ids":             schema.ListAttribute{Computed: true, ElementType: types.StringType, Description: "IDs of the sources connected to the collector's source, so you can correlate their logs and traces. Connections go both ways. The collector's source is connected to each listed source and to every source those are already connected to. Sending a list adds connections without removing any. Send [] to disconnect the collector's source from all of them.", MarkdownDescription: "IDs of the sources connected to the collector's source, so you can correlate their logs and traces. Connections go both ways. The collector's source is connected to each listed source and to every source those are already connected to. Sending a list adds connections without removing any. Send `[]` to disconnect the collector's source from all of them."},
 			"created_at":                       schema.StringAttribute{Computed: true, Description: "When the collector was created."},
 			"custom_bucket":                    schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"name": schema.StringAttribute{Computed: true, Description: "The bucket's name, taken from endpoint.", MarkdownDescription: "The bucket's name, taken from `endpoint`."}, "endpoint": schema.StringAttribute{Computed: true, Description: "The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set."}, "access_key_id": schema.StringAttribute{Computed: true, Description: "The access key ID Better Stack uses to write to the bucket."}, "secret_access_key": schema.StringAttribute{Computed: true, Description: "The secret access key for access_key_id. Write-only, so it's never returned.", MarkdownDescription: "The secret access key for `access_key_id`. Write-only, so it's never returned.", Sensitive: true}, "keep_data_after_retention": schema.BoolAttribute{Computed: true, Description: "Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set."}}, Description: "Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about hosting data in your own bucket (https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. To rotate the key pair, update only access_key_id and secret_access_key.", MarkdownDescription: "Your own S3-compatible bucket to archive data in, or `null` when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. To rotate the key pair, update only `access_key_id` and `secret_access_key`."},
-			"data_region":                      schema.StringAttribute{Computed: true, Description: "The data region, europe, us, singapore or a dedicated cluster's name from List data regions (https://betterstack.com/docs/logs/api/data-regions/). Returned as that name.", MarkdownDescription: "The data region, `europe`, `us`, `singapore` or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name."},
+			"data_region":                      schema.StringAttribute{Computed: true, Description: "The data region, europe, us, singapore or a dedicated cluster's name from List data regions (https://betterstack.com/docs/logs/api/data-regions/).", MarkdownDescription: "The data region, `europe`, `us`, `singapore` or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/)."},
 			"deletion_protection":              schema.BoolAttribute{Computed: true, Description: "Always null: deletion protection is a setting of the managed resource."},
 			"ingesting_paused":                 schema.BoolAttribute{Computed: true, Description: "Whether ingestion is paused for this collector."},
 			"ingestion_logs_transformation":    schema.StringAttribute{Computed: true, Description: "VRL program Better Stack runs on each log line from the collector as it's ingested."},
@@ -154,6 +154,18 @@ func (d *CollectorDataSource) Read(ctx context.Context, req datasource.ReadReque
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("collector not found", "no collector matched the lookup attributes")
 			return
+		}
+		// A list can return one record more than once (a dashboard template under each of its
+		// categories): matches that share one ID are one record.
+		if len(matches) > 1 {
+			unique := matches[:1]
+			for _, m := range matches[1:] {
+				if stringifyScalar(m["id"]) != stringifyScalar(unique[0]["id"]) {
+					unique = matches
+					break
+				}
+			}
+			matches = unique
 		}
 		if len(matches) > 1 {
 			resp.Diagnostics.AddError("collector lookup is ambiguous", fmt.Sprintf("%d collector records matched; look up by id instead", len(matches)))

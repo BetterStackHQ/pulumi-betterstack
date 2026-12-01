@@ -21,6 +21,13 @@ public final class GetMetadataPlainArgs extends com.pulumi.resources.InvokeArgs 
         return Optional.ofNullable(this.id);
     }
 
+    @Import(name="key")
+    private @Nullable String key;
+
+    public Optional<String> key() {
+        return Optional.ofNullable(this.key);
+    }
+
     @Import(name="ownerId")
     private @Nullable String ownerId;
 
@@ -46,6 +53,7 @@ public final class GetMetadataPlainArgs extends com.pulumi.resources.InvokeArgs 
 
     private GetMetadataPlainArgs(GetMetadataPlainArgs $) {
         this.id = $.id;
+        this.key = $.key;
         this.ownerId = $.ownerId;
         this.ownerType = $.ownerType;
         this.teamId = $.teamId;
@@ -71,6 +79,11 @@ public final class GetMetadataPlainArgs extends com.pulumi.resources.InvokeArgs 
 
         public Builder id(@Nullable String id) {
             $.id = id;
+            return this;
+        }
+
+        public Builder key(@Nullable String key) {
+            $.key = key;
             return this;
         }
 

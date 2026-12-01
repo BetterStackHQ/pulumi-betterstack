@@ -49,14 +49,14 @@ public final class IncidentsOutgoingPagerDutyIntegrationState extends com.pulumi
     }
 
     /**
-     * Whether to alert this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it&#39;s alerted only when a step of that policy notifies it. Defaults to true.
+     * Whether to notify this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it&#39;s notified only when a step of that policy notifies it. Defaults to true.
      * 
      */
     @Import(name="notifyAlongsidePrimaryResponder")
     private @Nullable Output<Boolean> notifyAlongsidePrimaryResponder;
 
     /**
-     * @return Whether to alert this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it&#39;s alerted only when a step of that policy notifies it. Defaults to true.
+     * @return Whether to notify this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it&#39;s notified only when a step of that policy notifies it. Defaults to true.
      * 
      */
     public Optional<Output<Boolean>> notifyAlongsidePrimaryResponder() {
@@ -180,7 +180,7 @@ public final class IncidentsOutgoingPagerDutyIntegrationState extends com.pulumi
         }
 
         /**
-         * @param notifyAlongsidePrimaryResponder Whether to alert this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it&#39;s alerted only when a step of that policy notifies it. Defaults to true.
+         * @param notifyAlongsidePrimaryResponder Whether to notify this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it&#39;s notified only when a step of that policy notifies it. Defaults to true.
          * 
          * @return builder
          * 
@@ -191,7 +191,7 @@ public final class IncidentsOutgoingPagerDutyIntegrationState extends com.pulumi
         }
 
         /**
-         * @param notifyAlongsidePrimaryResponder Whether to alert this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it&#39;s alerted only when a step of that policy notifies it. Defaults to true.
+         * @param notifyAlongsidePrimaryResponder Whether to notify this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it&#39;s notified only when a step of that policy notifies it. Defaults to true.
          * 
          * @return builder
          * 

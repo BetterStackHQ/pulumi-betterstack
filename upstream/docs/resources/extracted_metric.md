@@ -13,24 +13,34 @@ A rule that extracts a metric, or a label, from a source's logs using its `sql_e
 
 ## Example Usage
 
-### Create a metric
+### Chart request durations from your logs
 
 ```terraform
-resource "betterstack_extracted_metric" "example" {
-  source_id      = "123"
+resource "betterstack_source" "app" {
+  name     = "Production app"
+  platform = "ubuntu"
+}
+
+resource "betterstack_extracted_metric" "duration" {
+  source_id      = betterstack_source.app.id
   name           = "duration_ms"
   sql_expression = "JSONExtract(raw, 'message_json', 'duration_ms', 'Nullable(Float64)')"
   aggregations   = ["avg", "histogram", "min", "max"]
 }
 ```
 
-### Create a label
+### Extract a label to filter by
 
 ```terraform
-resource "betterstack_extracted_metric" "example" {
-  source_id      = "123"
+resource "betterstack_source" "app" {
+  name     = "Production app"
+  platform = "ubuntu"
+}
+
+resource "betterstack_extracted_metric" "log_type" {
+  source_id      = betterstack_source.app.id
   name           = "log_type"
-  sql_expression = "JSONExtractString(raw, 'message_json', 'log_type')"
+  sql_expression = "JSONExtract(raw, 'message_json', 'log_type', 'Nullable(String)')"
 }
 ```
 

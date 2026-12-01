@@ -14,7 +14,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getTeamMember({
- *     email: "alice@example.com",
+ *     email: "new.user@example.com",
  * });
  * ```
  */
@@ -55,7 +55,7 @@ export interface GetTeamMemberResult {
      */
     readonly createdAt: string;
     /**
-     * Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+     * Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      */
     readonly deletionProtection: boolean;
     /**
@@ -105,7 +105,7 @@ export interface GetTeamMemberResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getTeamMember({
- *     email: "alice@example.com",
+ *     email: "new.user@example.com",
  * });
  * ```
  */

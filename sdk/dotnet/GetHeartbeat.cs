@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetHeartbeat.Invoke(new()
         ///     {
-        ///         Name = "Testing heartbeat",
+        ///         Name = "Nightly database backup",
         ///     });
         /// 
         /// });
@@ -52,7 +52,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetHeartbeat.Invoke(new()
         ///     {
-        ///         Name = "Testing heartbeat",
+        ///         Name = "Nightly database backup",
         ///     });
         /// 
         /// });
@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetHeartbeat.Invoke(new()
         ///     {
-        ///         Name = "Testing heartbeat",
+        ///         Name = "Nightly database backup",
         ///     });
         /// 
         /// });

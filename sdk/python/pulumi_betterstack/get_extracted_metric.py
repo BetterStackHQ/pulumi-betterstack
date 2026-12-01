@@ -127,7 +127,7 @@ def get_extracted_metric(id: Optional[_builtins.str] = None,
     import pulumi_betterstack as betterstack
 
     example = betterstack.get_extracted_metric(source_id="12345",
-        name="level")
+        name="duration_ms")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -167,7 +167,7 @@ def get_extracted_metric_output(id: pulumi.Input[Optional[Optional[_builtins.str
     import pulumi_betterstack as betterstack
 
     example = betterstack.get_extracted_metric(source_id="12345",
-        name="level")
+        name="duration_ms")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

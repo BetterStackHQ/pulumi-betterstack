@@ -178,6 +178,118 @@ var smokeCases = []smokeCase{
 		computedChecks: map[string]string{},
 	},
 	{
+		name:  "certificate",
+		addr:  "betterstack_certificate.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_certificate" "test" {
+  name    = "example"
+  team_id = "12345"
+}`,
+		updateConfig: `resource "betterstack_certificate" "test" {
+  name    = "example-updated"
+  team_id = "12345"
+}`,
+		replaceConfig: `resource "betterstack_certificate" "test" {
+  name             = "example"
+  team_id          = "12345"
+  certificate_type = "managed"
+}`,
+		importIgnore:   []string{"private_key"},
+		importParts:    []string{"id"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "clickhouse",
+		addr:  "betterstack_clickhouse.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_clickhouse" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  deletion_protection = false
+}`,
+		updateConfig: `resource "betterstack_clickhouse" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  timezone            = "UTC-updated"
+  deletion_protection = false
+}`,
+		inPlaceConfigs: []string{`resource "betterstack_clickhouse" "test" {
+  name                = "example"
+  team_id             = "12345"
+  type                = "example-updated"
+  deletion_protection = false
+}`, `resource "betterstack_clickhouse" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  engine_version      = "example-updated"
+  deletion_protection = false
+}`, `resource "betterstack_clickhouse" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  network_ids         = ["one"]
+  deletion_protection = false
+}`, `resource "betterstack_clickhouse" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  network_ids         = ["one", "two"]
+  deletion_protection = false
+}`, `resource "betterstack_clickhouse" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  network_ids         = ["three"]
+  deletion_protection = false
+}`, `resource "betterstack_clickhouse" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  firewall_ids        = ["one"]
+  deletion_protection = false
+}`, `resource "betterstack_clickhouse" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  firewall_ids        = ["one", "two"]
+  deletion_protection = false
+}`, `resource "betterstack_clickhouse" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  firewall_ids        = ["three"]
+  deletion_protection = false
+}`},
+		replaceConfig: `resource "betterstack_clickhouse" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345-updated"
+  deletion_protection = false
+}`,
+		importIgnore:   []string{"deletion_protection"},
+		importParts:    []string{"id"},
+		settle:         map[string]interface{}{"status": "running"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "clickhouse_scheduled_snapshot",
+		addr:  "betterstack_clickhouse_scheduled_snapshot.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_clickhouse_scheduled_snapshot" "test" {
+  clickhouse_id = "12345"
+  frequency     = "hourly"
+}`,
+		importIgnore:   []string{},
+		importParts:    []string{"clickhouse_id", "id"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
 		name:  "collector",
 		addr:  "betterstack_collector.test",
 		idKey: "id",
@@ -484,6 +596,50 @@ var smokeCases = []smokeCase{
 		computedChecks: map[string]string{},
 	},
 	{
+		name:  "firewall",
+		addr:  "betterstack_firewall.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_firewall" "test" {
+  name    = "example"
+  team_id = "12345"
+}`,
+		updateConfig: `resource "betterstack_firewall" "test" {
+  name    = "example-updated"
+  team_id = "12345"
+}`,
+		replaceConfig: `resource "betterstack_firewall" "test" {
+  name    = "example"
+  team_id = "12345-updated"
+}`,
+		importIgnore:   []string{},
+		importParts:    []string{"id"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "firewall_rule",
+		addr:  "betterstack_firewall_rule.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_firewall_rule" "test" {
+  firewall_id  = "12345"
+  direction    = "inbound"
+  protocol     = "tcp"
+  ip_addresses = ["example"]
+  port_from    = 1
+}`,
+		replaceConfig: `resource "betterstack_firewall_rule" "test" {
+  firewall_id  = "12345"
+  direction    = "outbound"
+  protocol     = "tcp"
+  ip_addresses = ["example"]
+  port_from    = 1
+}`,
+		importIgnore:   []string{},
+		importParts:    []string{"firewall_id", "id"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
 		name:  "heartbeat",
 		addr:  "betterstack_heartbeat.test",
 		idKey: "id",
@@ -786,6 +942,324 @@ var smokeCases = []smokeCase{
 		computedChecks: map[string]string{},
 	},
 	{
+		name:  "kafka",
+		addr:  "betterstack_kafka.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_kafka" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  deletion_protection = false
+}`,
+		updateConfig: `resource "betterstack_kafka" "test" {
+  name                = "example-updated"
+  type                = "example"
+  team_id             = "12345"
+  deletion_protection = false
+}`,
+		inPlaceConfigs: []string{`resource "betterstack_kafka" "test" {
+  name                = "example"
+  team_id             = "12345"
+  type                = "example-updated"
+  deletion_protection = false
+}`, `resource "betterstack_kafka" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  engine_version      = "example-updated"
+  deletion_protection = false
+}`, `resource "betterstack_kafka" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  network_ids         = ["one"]
+  deletion_protection = false
+}`, `resource "betterstack_kafka" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  network_ids         = ["one", "two"]
+  deletion_protection = false
+}`, `resource "betterstack_kafka" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  network_ids         = ["three"]
+  deletion_protection = false
+}`, `resource "betterstack_kafka" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  firewall_ids        = ["one"]
+  deletion_protection = false
+}`, `resource "betterstack_kafka" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  firewall_ids        = ["one", "two"]
+  deletion_protection = false
+}`, `resource "betterstack_kafka" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  firewall_ids        = ["three"]
+  deletion_protection = false
+}`},
+		replaceConfig: `resource "betterstack_kafka" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345-updated"
+  deletion_protection = false
+}`,
+		importIgnore:   []string{"deletion_protection"},
+		importParts:    []string{"id"},
+		settle:         map[string]interface{}{"status": "running"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "kafka_topic",
+		addr:  "betterstack_kafka_topic.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_kafka_topic" "test" {
+  kafka_id            = "12345"
+  name                = "example"
+  deletion_protection = false
+}`,
+		updateConfig: `resource "betterstack_kafka_topic" "test" {
+  kafka_id            = "12345"
+  name                = "example"
+  partitions          = 2
+  deletion_protection = false
+}`,
+		replaceConfig: `resource "betterstack_kafka_topic" "test" {
+  kafka_id            = "12345"
+  name                = "example-updated"
+  deletion_protection = false
+}`,
+		importIgnore:   []string{"deletion_protection"},
+		importParts:    []string{"kafka_id", "id"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "kafka_user",
+		addr:  "betterstack_kafka_user.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_kafka_user" "test" {
+  kafka_id = "12345"
+  username = "example"
+}`,
+		replaceConfig: `resource "betterstack_kafka_user" "test" {
+  kafka_id = "12345"
+  username = "example-updated"
+}`,
+		importIgnore:   []string{},
+		importParts:    []string{"kafka_id", "id"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "kubernetes_cluster",
+		addr:  "betterstack_kubernetes_cluster.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_kubernetes_cluster" "test" {
+  name                = "example"
+  team_id             = "12345"
+  deletion_protection = false
+}`,
+		updateConfig: `resource "betterstack_kubernetes_cluster" "test" {
+  name                = "example-updated"
+  team_id             = "12345"
+  deletion_protection = false
+}`,
+		inPlaceConfigs: []string{`resource "betterstack_kubernetes_cluster" "test" {
+  name                = "example"
+  team_id             = "12345"
+  version             = "example-updated"
+  deletion_protection = false
+}`, `resource "betterstack_kubernetes_cluster" "test" {
+  name                = "example"
+  team_id             = "12345"
+  network_ids         = ["one"]
+  deletion_protection = false
+}`, `resource "betterstack_kubernetes_cluster" "test" {
+  name                = "example"
+  team_id             = "12345"
+  network_ids         = ["one", "two"]
+  deletion_protection = false
+}`, `resource "betterstack_kubernetes_cluster" "test" {
+  name                = "example"
+  team_id             = "12345"
+  network_ids         = ["three"]
+  deletion_protection = false
+}`, `resource "betterstack_kubernetes_cluster" "test" {
+  name                = "example"
+  team_id             = "12345"
+  firewall_ids        = ["one"]
+  deletion_protection = false
+}`, `resource "betterstack_kubernetes_cluster" "test" {
+  name                = "example"
+  team_id             = "12345"
+  firewall_ids        = ["one", "two"]
+  deletion_protection = false
+}`, `resource "betterstack_kubernetes_cluster" "test" {
+  name                = "example"
+  team_id             = "12345"
+  firewall_ids        = ["three"]
+  deletion_protection = false
+}`},
+		replaceConfig: `resource "betterstack_kubernetes_cluster" "test" {
+  name                = "example"
+  team_id             = "12345"
+  pod_cidr            = "example-updated"
+  deletion_protection = false
+}`,
+		importIgnore:   []string{"api_allowed_cidrs", "deletion_protection"},
+		importParts:    []string{"id"},
+		settle:         map[string]interface{}{"status": "running"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "kubernetes_node_pool",
+		addr:  "betterstack_kubernetes_node_pool.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_kubernetes_node_pool" "test" {
+  kubernetes_cluster_id = "12345"
+  name                  = "example"
+  server_type           = "example"
+}`,
+		updateConfig: `resource "betterstack_kubernetes_node_pool" "test" {
+  kubernetes_cluster_id = "12345"
+  name                  = "example"
+  server_type           = "example"
+  node_count            = 2
+}`,
+		replaceConfig: `resource "betterstack_kubernetes_node_pool" "test" {
+  kubernetes_cluster_id = "12345"
+  name                  = "example-updated"
+  server_type           = "example"
+}`,
+		importIgnore:   []string{},
+		importParts:    []string{"kubernetes_cluster_id", "id"},
+		settle:         map[string]interface{}{"status": "active"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "kubernetes_scheduled_snapshot",
+		addr:  "betterstack_kubernetes_scheduled_snapshot.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_kubernetes_scheduled_snapshot" "test" {
+  kubernetes_cluster_id = "12345"
+  frequency             = "hourly"
+}`,
+		importIgnore:   []string{},
+		importParts:    []string{"kubernetes_cluster_id", "id"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "load_balancer",
+		addr:  "betterstack_load_balancer.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_load_balancer" "test" {
+  name    = "example"
+  type    = "example"
+  team_id = "12345"
+}`,
+		updateConfig: `resource "betterstack_load_balancer" "test" {
+  name    = "example-updated"
+  type    = "example"
+  team_id = "12345"
+}`,
+		inPlaceConfigs: []string{`resource "betterstack_load_balancer" "test" {
+  name    = "example"
+  team_id = "12345"
+  type    = "example-updated"
+}`, `resource "betterstack_load_balancer" "test" {
+  name        = "example"
+  type        = "example"
+  team_id     = "12345"
+  network_ids = ["one"]
+}`, `resource "betterstack_load_balancer" "test" {
+  name        = "example"
+  type        = "example"
+  team_id     = "12345"
+  network_ids = ["one", "two"]
+}`, `resource "betterstack_load_balancer" "test" {
+  name        = "example"
+  type        = "example"
+  team_id     = "12345"
+  network_ids = ["three"]
+}`, `resource "betterstack_load_balancer" "test" {
+  name         = "example"
+  type         = "example"
+  team_id      = "12345"
+  firewall_ids = ["one"]
+}`, `resource "betterstack_load_balancer" "test" {
+  name         = "example"
+  type         = "example"
+  team_id      = "12345"
+  firewall_ids = ["one", "two"]
+}`, `resource "betterstack_load_balancer" "test" {
+  name         = "example"
+  type         = "example"
+  team_id      = "12345"
+  firewall_ids = ["three"]
+}`},
+		replaceConfig: `resource "betterstack_load_balancer" "test" {
+  name    = "example"
+  type    = "example"
+  team_id = "12345-updated"
+}`,
+		importIgnore:   []string{},
+		importParts:    []string{"id"},
+		settle:         map[string]interface{}{"status": "running"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "load_balancer_service",
+		addr:  "betterstack_load_balancer_service.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_load_balancer_service" "test" {
+  load_balancer_id = "12345"
+  protocol         = "tcp"
+  listen_port      = 1
+  destination_port = 1
+}`,
+		updateConfig: `resource "betterstack_load_balancer_service" "test" {
+  load_balancer_id   = "12345"
+  protocol           = "tcp"
+  listen_port        = 1
+  destination_port   = 1
+  sticky_cookie_name = "example-updated"
+}`,
+		importIgnore:   []string{},
+		importParts:    []string{"load_balancer_id", "id"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "load_balancer_target",
+		addr:  "betterstack_load_balancer_target.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_load_balancer_target" "test" {
+  load_balancer_id = "12345"
+  type             = "server"
+}`,
+		replaceConfig: `resource "betterstack_load_balancer_target" "test" {
+  load_balancer_id = "12345"
+  type             = "label_selector"
+}`,
+		importIgnore:   []string{},
+		importParts:    []string{"load_balancer_id", "id"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
 		name:  "metadata",
 		addr:  "betterstack_metadata.test",
 		idKey: "id",
@@ -846,6 +1320,226 @@ var smokeCases = []smokeCase{
 		computedChecks: map[string]string{},
 	},
 	{
+		name:  "mysql",
+		addr:  "betterstack_mysql.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_mysql" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  deletion_protection = false
+}`,
+		updateConfig: `resource "betterstack_mysql" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  sql_mode            = "example-updated"
+  deletion_protection = false
+}`,
+		inPlaceConfigs: []string{`resource "betterstack_mysql" "test" {
+  name                = "example"
+  team_id             = "12345"
+  type                = "example-updated"
+  deletion_protection = false
+}`, `resource "betterstack_mysql" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  engine_version      = "example-updated"
+  deletion_protection = false
+}`, `resource "betterstack_mysql" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  network_ids         = ["one"]
+  deletion_protection = false
+}`, `resource "betterstack_mysql" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  network_ids         = ["one", "two"]
+  deletion_protection = false
+}`, `resource "betterstack_mysql" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  network_ids         = ["three"]
+  deletion_protection = false
+}`, `resource "betterstack_mysql" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  firewall_ids        = ["one"]
+  deletion_protection = false
+}`, `resource "betterstack_mysql" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  firewall_ids        = ["one", "two"]
+  deletion_protection = false
+}`, `resource "betterstack_mysql" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  firewall_ids        = ["three"]
+  deletion_protection = false
+}`},
+		replaceConfig: `resource "betterstack_mysql" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345-updated"
+  deletion_protection = false
+}`,
+		importIgnore:   []string{"deletion_protection"},
+		importParts:    []string{"id"},
+		settle:         map[string]interface{}{"status": "running"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "mysql_scheduled_snapshot",
+		addr:  "betterstack_mysql_scheduled_snapshot.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_mysql_scheduled_snapshot" "test" {
+  mysql_id  = "12345"
+  frequency = "hourly"
+}`,
+		importIgnore:   []string{},
+		importParts:    []string{"mysql_id", "id"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "network",
+		addr:  "betterstack_network.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_network" "test" {
+  name             = "example"
+  ip_prefix        = "example"
+  ip_prefix_length = 1
+  team_id          = "12345"
+}`,
+		updateConfig: `resource "betterstack_network" "test" {
+  name             = "example-updated"
+  ip_prefix        = "example"
+  ip_prefix_length = 1
+  team_id          = "12345"
+}`,
+		replaceConfig: `resource "betterstack_network" "test" {
+  name             = "example"
+  ip_prefix        = "example-updated"
+  ip_prefix_length = 1
+  team_id          = "12345"
+}`,
+		importIgnore:   []string{},
+		importParts:    []string{"id"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "object_cache",
+		addr:  "betterstack_object_cache.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_object_cache" "test" {
+  name    = "example"
+  type    = "example"
+  buckets = [{ origin_endpoint = "example", origin_bucket = "example", origin_access_key_id = "12345", origin_secret_access_key = "example" }]
+  team_id = "12345"
+}`,
+		updateConfig: `resource "betterstack_object_cache" "test" {
+  name    = "example-updated"
+  type    = "example"
+  buckets = [{ origin_endpoint = "example", origin_bucket = "example", origin_access_key_id = "12345", origin_secret_access_key = "example" }]
+  team_id = "12345"
+}`,
+		inPlaceConfigs: []string{`resource "betterstack_object_cache" "test" {
+  name    = "example"
+  buckets = [{ origin_endpoint = "example", origin_bucket = "example", origin_access_key_id = "12345", origin_secret_access_key = "example" }]
+  team_id = "12345"
+  type    = "example-updated"
+}`, `resource "betterstack_object_cache" "test" {
+  name        = "example"
+  type        = "example"
+  buckets     = [{ origin_endpoint = "example", origin_bucket = "example", origin_access_key_id = "12345", origin_secret_access_key = "example" }]
+  team_id     = "12345"
+  network_ids = ["one"]
+}`, `resource "betterstack_object_cache" "test" {
+  name        = "example"
+  type        = "example"
+  buckets     = [{ origin_endpoint = "example", origin_bucket = "example", origin_access_key_id = "12345", origin_secret_access_key = "example" }]
+  team_id     = "12345"
+  network_ids = ["one", "two"]
+}`, `resource "betterstack_object_cache" "test" {
+  name        = "example"
+  type        = "example"
+  buckets     = [{ origin_endpoint = "example", origin_bucket = "example", origin_access_key_id = "12345", origin_secret_access_key = "example" }]
+  team_id     = "12345"
+  network_ids = ["three"]
+}`, `resource "betterstack_object_cache" "test" {
+  name         = "example"
+  type         = "example"
+  buckets      = [{ origin_endpoint = "example", origin_bucket = "example", origin_access_key_id = "12345", origin_secret_access_key = "example" }]
+  team_id      = "12345"
+  firewall_ids = ["one"]
+}`, `resource "betterstack_object_cache" "test" {
+  name         = "example"
+  type         = "example"
+  buckets      = [{ origin_endpoint = "example", origin_bucket = "example", origin_access_key_id = "12345", origin_secret_access_key = "example" }]
+  team_id      = "12345"
+  firewall_ids = ["one", "two"]
+}`, `resource "betterstack_object_cache" "test" {
+  name         = "example"
+  type         = "example"
+  buckets      = [{ origin_endpoint = "example", origin_bucket = "example", origin_access_key_id = "12345", origin_secret_access_key = "example" }]
+  team_id      = "12345"
+  firewall_ids = ["three"]
+}`},
+		replaceConfig: `resource "betterstack_object_cache" "test" {
+  name               = "example"
+  type               = "example"
+  buckets            = [{ origin_endpoint = "example", origin_bucket = "example", origin_access_key_id = "12345", origin_secret_access_key = "example" }]
+  team_id            = "12345"
+  placement_group_id = "12345-updated"
+}`,
+		importIgnore:   []string{"buckets.", "firewall_ids"},
+		importParts:    []string{"id"},
+		settle:         map[string]interface{}{"status": "running"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "object_cache_bucket",
+		addr:  "betterstack_object_cache_bucket.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_object_cache_bucket" "test" {
+  object_proxy_id          = "12345"
+  origin_endpoint          = "example"
+  origin_bucket            = "example"
+  origin_access_key_id     = "12345"
+  origin_secret_access_key = "example"
+}`,
+		updateConfig: `resource "betterstack_object_cache_bucket" "test" {
+  object_proxy_id          = "12345"
+  origin_endpoint          = "example"
+  origin_bucket            = "example"
+  origin_access_key_id     = "12345"
+  origin_secret_access_key = "example"
+  origin_region            = "example-updated"
+}`,
+		replaceConfig: `resource "betterstack_object_cache_bucket" "test" {
+  object_proxy_id          = "12345"
+  origin_endpoint          = "example"
+  origin_bucket            = "example"
+  origin_access_key_id     = "12345"
+  origin_secret_access_key = "example"
+  name                     = "example-updated"
+}`,
+		importIgnore:   []string{"origin_access_key_id", "origin_secret_access_key"},
+		importParts:    []string{"object_proxy_id", "id"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
 		name:  "on_call_rotation",
 		addr:  "betterstack_on_call_rotation.test",
 		idKey: "id",
@@ -886,6 +1580,183 @@ var smokeCases = []smokeCase{
 		computedChecks: map[string]string{},
 	},
 	{
+		name:  "otlp",
+		addr:  "betterstack_otlp.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_otlp" "test" {
+  name           = "example"
+  endpoint       = "example"
+  resource_types = ["example"]
+  team_id        = "12345"
+}`,
+		updateConfig: `resource "betterstack_otlp" "test" {
+  name           = "example-updated"
+  endpoint       = "example"
+  resource_types = ["example"]
+  team_id        = "12345"
+}`,
+		replaceConfig: `resource "betterstack_otlp" "test" {
+  name           = "example"
+  endpoint       = "example"
+  resource_types = ["example"]
+  team_id        = "12345-updated"
+}`,
+		importIgnore:   []string{"headers"},
+		importParts:    []string{"id"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "placement_group",
+		addr:  "betterstack_placement_group.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_placement_group" "test" {
+  name           = "example"
+  placement_type = "spread"
+  team_id        = "12345"
+}`,
+		updateConfig: `resource "betterstack_placement_group" "test" {
+  name           = "example-updated"
+  placement_type = "spread"
+  team_id        = "12345"
+}`,
+		replaceConfig: `resource "betterstack_placement_group" "test" {
+  name           = "example"
+  placement_type = "compact"
+  team_id        = "12345"
+}`,
+		importIgnore:   []string{},
+		importParts:    []string{"id"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "postgres",
+		addr:  "betterstack_postgres.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_postgres" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  deletion_protection = false
+}`,
+		updateConfig: `resource "betterstack_postgres" "test" {
+  name                = "example-updated"
+  type                = "example"
+  team_id             = "12345"
+  deletion_protection = false
+}`,
+		inPlaceConfigs: []string{`resource "betterstack_postgres" "test" {
+  name                = "example"
+  team_id             = "12345"
+  type                = "example-updated"
+  deletion_protection = false
+}`, `resource "betterstack_postgres" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  engine_version      = "example-updated"
+  deletion_protection = false
+}`, `resource "betterstack_postgres" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  network_ids         = ["one"]
+  deletion_protection = false
+}`, `resource "betterstack_postgres" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  network_ids         = ["one", "two"]
+  deletion_protection = false
+}`, `resource "betterstack_postgres" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  network_ids         = ["three"]
+  deletion_protection = false
+}`, `resource "betterstack_postgres" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  firewall_ids        = ["one"]
+  deletion_protection = false
+}`, `resource "betterstack_postgres" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  firewall_ids        = ["one", "two"]
+  deletion_protection = false
+}`, `resource "betterstack_postgres" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  firewall_ids        = ["three"]
+  deletion_protection = false
+}`},
+		replaceConfig: `resource "betterstack_postgres" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  database            = "example-updated"
+  deletion_protection = false
+}`,
+		importIgnore:   []string{"database", "deletion_protection"},
+		importParts:    []string{"id"},
+		settle:         map[string]interface{}{"status": "running"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "postgres_database",
+		addr:  "betterstack_postgres_database.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_postgres_database" "test" {
+  postgres_id         = "12345"
+  name                = "example"
+  deletion_protection = false
+}`,
+		replaceConfig: `resource "betterstack_postgres_database" "test" {
+  postgres_id         = "12345"
+  name                = "example-updated"
+  deletion_protection = false
+}`,
+		importIgnore:   []string{"deletion_protection"},
+		importParts:    []string{"postgres_id", "id"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "postgres_scheduled_snapshot",
+		addr:  "betterstack_postgres_scheduled_snapshot.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_postgres_scheduled_snapshot" "test" {
+  postgres_id = "12345"
+  frequency   = "hourly"
+}`,
+		importIgnore:   []string{},
+		importParts:    []string{"postgres_id", "id"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "postgres_user",
+		addr:  "betterstack_postgres_user.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_postgres_user" "test" {
+  postgres_id = "12345"
+  username    = "example"
+}`,
+		replaceConfig: `resource "betterstack_postgres_user" "test" {
+  postgres_id = "12345"
+  username    = "example-updated"
+}`,
+		importIgnore:   []string{},
+		importParts:    []string{"postgres_id", "id"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
 		name:  "release",
 		addr:  "betterstack_release.test",
 		idKey: "id",
@@ -900,6 +1771,239 @@ var smokeCases = []smokeCase{
 }`,
 		importIgnore:   []string{"environment", "team_id"},
 		importParts:    []string{"id"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "reserved_ip",
+		addr:  "betterstack_reserved_ip.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_reserved_ip" "test" {
+  type    = "ipv4"
+  team_id = "12345"
+}`,
+		updateConfig: `resource "betterstack_reserved_ip" "test" {
+  type    = "ipv4"
+  team_id = "12345"
+  name    = "example-updated"
+}`,
+		replaceConfig: `resource "betterstack_reserved_ip" "test" {
+  type    = "ipv6"
+  team_id = "12345"
+}`,
+		importIgnore:   []string{},
+		importParts:    []string{"id"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "scheduled_snapshot",
+		addr:  "betterstack_scheduled_snapshot.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_scheduled_snapshot" "test" {
+  server_id = "12345"
+  frequency = "hourly"
+}`,
+		replaceConfig: `resource "betterstack_scheduled_snapshot" "test" {
+  server_id = "12345-updated"
+  frequency = "hourly"
+}`,
+		importIgnore:   []string{},
+		importParts:    []string{"id"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "scheduled_volume_snapshot",
+		addr:  "betterstack_scheduled_volume_snapshot.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_scheduled_volume_snapshot" "test" {
+  volume_id = "12345"
+  frequency = "hourly"
+}`,
+		replaceConfig: `resource "betterstack_scheduled_volume_snapshot" "test" {
+  volume_id = "12345-updated"
+  frequency = "hourly"
+}`,
+		importIgnore:   []string{},
+		importParts:    []string{"id"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "server",
+		addr:  "betterstack_server.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_server" "test" {
+  name                = "example"
+  server_type         = "example"
+  image               = "example"
+  ssh_keys            = ["example"]
+  team_id             = "12345"
+  deletion_protection = false
+}`,
+		updateConfig: `resource "betterstack_server" "test" {
+  name                = "example-updated"
+  server_type         = "example"
+  image               = "example"
+  ssh_keys            = ["example"]
+  team_id             = "12345"
+  deletion_protection = false
+}`,
+		inPlaceConfigs: []string{`resource "betterstack_server" "test" {
+  name                = "example"
+  image               = "example"
+  ssh_keys            = ["example"]
+  team_id             = "12345"
+  server_type         = "example-updated"
+  deletion_protection = false
+}`, `resource "betterstack_server" "test" {
+  name                = "example"
+  server_type         = "example"
+  image               = "example"
+  ssh_keys            = ["example"]
+  team_id             = "12345"
+  network_ids         = ["one"]
+  deletion_protection = false
+}`, `resource "betterstack_server" "test" {
+  name                = "example"
+  server_type         = "example"
+  image               = "example"
+  ssh_keys            = ["example"]
+  team_id             = "12345"
+  network_ids         = ["one", "two"]
+  deletion_protection = false
+}`, `resource "betterstack_server" "test" {
+  name                = "example"
+  server_type         = "example"
+  image               = "example"
+  ssh_keys            = ["example"]
+  team_id             = "12345"
+  network_ids         = ["three"]
+  deletion_protection = false
+}`, `resource "betterstack_server" "test" {
+  name                = "example"
+  server_type         = "example"
+  image               = "example"
+  ssh_keys            = ["example"]
+  team_id             = "12345"
+  firewall_ids        = ["one"]
+  deletion_protection = false
+}`, `resource "betterstack_server" "test" {
+  name                = "example"
+  server_type         = "example"
+  image               = "example"
+  ssh_keys            = ["example"]
+  team_id             = "12345"
+  firewall_ids        = ["one", "two"]
+  deletion_protection = false
+}`, `resource "betterstack_server" "test" {
+  name                = "example"
+  server_type         = "example"
+  image               = "example"
+  ssh_keys            = ["example"]
+  team_id             = "12345"
+  firewall_ids        = ["three"]
+  deletion_protection = false
+}`, `resource "betterstack_server" "test" {
+  name                = "example"
+  server_type         = "example"
+  image               = "example"
+  team_id             = "12345"
+  ssh_keys            = ["one"]
+  deletion_protection = false
+}`, `resource "betterstack_server" "test" {
+  name                = "example"
+  server_type         = "example"
+  image               = "example"
+  team_id             = "12345"
+  ssh_keys            = ["one", "two"]
+  deletion_protection = false
+}`, `resource "betterstack_server" "test" {
+  name                = "example"
+  server_type         = "example"
+  image               = "example"
+  team_id             = "12345"
+  ssh_keys            = ["three"]
+  deletion_protection = false
+}`, `resource "betterstack_server" "test" {
+  name                = "example"
+  server_type         = "example"
+  image               = "example"
+  ssh_keys            = ["example"]
+  team_id             = "12345"
+  reserved_ip_ids     = ["one"]
+  deletion_protection = false
+}`, `resource "betterstack_server" "test" {
+  name                = "example"
+  server_type         = "example"
+  image               = "example"
+  ssh_keys            = ["example"]
+  team_id             = "12345"
+  reserved_ip_ids     = ["one", "two"]
+  deletion_protection = false
+}`, `resource "betterstack_server" "test" {
+  name                = "example"
+  server_type         = "example"
+  image               = "example"
+  ssh_keys            = ["example"]
+  team_id             = "12345"
+  reserved_ip_ids     = ["three"]
+  deletion_protection = false
+}`},
+		replaceConfig: `resource "betterstack_server" "test" {
+  name                = "example"
+  server_type         = "example"
+  image               = "example-updated"
+  ssh_keys            = ["example"]
+  team_id             = "12345"
+  deletion_protection = false
+}`,
+		importIgnore:   []string{"deletion_protection", "public_ipv4", "reserved_ip_ids", "user_data"},
+		importParts:    []string{"id"},
+		settle:         map[string]interface{}{"status": "running"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "server_pool",
+		addr:  "betterstack_server_pool.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_server_pool" "test" {
+  name    = "example"
+  team_id = "12345"
+  image   = "example"
+}`,
+		updateConfig: `resource "betterstack_server_pool" "test" {
+  name    = "example-updated"
+  team_id = "12345"
+  image   = "example"
+}`,
+		replaceConfig: `resource "betterstack_server_pool" "test" {
+  name        = "example"
+  team_id     = "12345"
+  image       = "example"
+  server_type = "example-updated"
+}`,
+		importIgnore:   []string{},
+		importParts:    []string{"id"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "server_private_ip",
+		addr:  "betterstack_server_private_ip.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_server_private_ip" "test" {
+  server_id  = "12345"
+  network_id = "12345"
+}`,
+		replaceConfig: `resource "betterstack_server_private_ip" "test" {
+  server_id  = "12345"
+  network_id = "12345-updated"
+}`,
+		importIgnore:   []string{},
+		importParts:    []string{"server_id", "id"},
 		computedFields: map[string]map[string]interface{}{},
 		computedChecks: map[string]string{},
 	},
@@ -1020,6 +2124,41 @@ var smokeCases = []smokeCase{
 		computedChecks: map[string]string{},
 	},
 	{
+		name:  "ssh_key",
+		addr:  "betterstack_ssh_key.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_ssh_key" "test" {
+  slug       = "example"
+  public_key = "example"
+  team_id    = "12345"
+}`,
+		inPlaceConfigs: []string{`resource "betterstack_ssh_key" "test" {
+  slug       = "example"
+  public_key = "example"
+  team_id    = "12345"
+  server_ids = ["one"]
+}`, `resource "betterstack_ssh_key" "test" {
+  slug       = "example"
+  public_key = "example"
+  team_id    = "12345"
+  server_ids = ["one", "two"]
+}`, `resource "betterstack_ssh_key" "test" {
+  slug       = "example"
+  public_key = "example"
+  team_id    = "12345"
+  server_ids = ["three"]
+}`},
+		replaceConfig: `resource "betterstack_ssh_key" "test" {
+  slug       = "example-updated"
+  public_key = "example"
+  team_id    = "12345"
+}`,
+		importIgnore:   []string{"server_ids"},
+		importParts:    []string{"id"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
 		name:  "status_page",
 		addr:  "betterstack_status_page.test",
 		idKey: "id",
@@ -1103,6 +2242,162 @@ var smokeCases = []smokeCase{
   deletion_protection = false
 }`,
 		importIgnore:   []string{"deletion_protection"},
+		importParts:    []string{"id"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "valkey",
+		addr:  "betterstack_valkey.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_valkey" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  deletion_protection = false
+}`,
+		updateConfig: `resource "betterstack_valkey" "test" {
+  name                = "example-updated"
+  type                = "example"
+  team_id             = "12345"
+  deletion_protection = false
+}`,
+		inPlaceConfigs: []string{`resource "betterstack_valkey" "test" {
+  name                = "example"
+  team_id             = "12345"
+  type                = "example-updated"
+  deletion_protection = false
+}`, `resource "betterstack_valkey" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  engine_version      = "example-updated"
+  deletion_protection = false
+}`, `resource "betterstack_valkey" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  network_ids         = ["one"]
+  deletion_protection = false
+}`, `resource "betterstack_valkey" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  network_ids         = ["one", "two"]
+  deletion_protection = false
+}`, `resource "betterstack_valkey" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  network_ids         = ["three"]
+  deletion_protection = false
+}`, `resource "betterstack_valkey" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  firewall_ids        = ["one"]
+  deletion_protection = false
+}`, `resource "betterstack_valkey" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  firewall_ids        = ["one", "two"]
+  deletion_protection = false
+}`, `resource "betterstack_valkey" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345"
+  firewall_ids        = ["three"]
+  deletion_protection = false
+}`},
+		replaceConfig: `resource "betterstack_valkey" "test" {
+  name                = "example"
+  type                = "example"
+  team_id             = "12345-updated"
+  deletion_protection = false
+}`,
+		importIgnore:   []string{"deletion_protection"},
+		importParts:    []string{"id"},
+		settle:         map[string]interface{}{"status": "running"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "valkey_scheduled_snapshot",
+		addr:  "betterstack_valkey_scheduled_snapshot.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_valkey_scheduled_snapshot" "test" {
+  valkey_id = "12345"
+  frequency = "hourly"
+}`,
+		importIgnore:   []string{},
+		importParts:    []string{"valkey_id", "id"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "volume",
+		addr:  "betterstack_volume.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_volume" "test" {
+  name                = "example"
+  size_gb             = 1
+  server_id           = "12345"
+  deletion_protection = false
+}`,
+		updateConfig: `resource "betterstack_volume" "test" {
+  name                = "example-updated"
+  size_gb             = 1
+  server_id           = "12345"
+  deletion_protection = false
+}`,
+		inPlaceConfigs: []string{`resource "betterstack_volume" "test" {
+  name                = "example"
+  server_id           = "12345"
+  size_gb             = 2
+  deletion_protection = false
+}`, `resource "betterstack_volume" "test" {
+  name                = "example"
+  size_gb             = 1
+  server_id           = "12345-updated"
+  deletion_protection = false
+}`},
+		replaceConfig: `resource "betterstack_volume" "test" {
+  name                = "example"
+  size_gb             = 1
+  server_id           = "12345"
+  format              = "xfs"
+  deletion_protection = false
+}`,
+		importIgnore:   []string{"deletion_protection"},
+		importParts:    []string{"id"},
+		settle:         map[string]interface{}{"status": "attached"},
+		computedFields: map[string]map[string]interface{}{},
+		computedChecks: map[string]string{},
+	},
+	{
+		name:  "webhook",
+		addr:  "betterstack_webhook.test",
+		idKey: "id",
+		createConfig: `resource "betterstack_webhook" "test" {
+  name          = "example"
+  url           = "https://example.com"
+  webhook_types = ["example"]
+  team_id       = "12345"
+}`,
+		updateConfig: `resource "betterstack_webhook" "test" {
+  name          = "example-updated"
+  url           = "https://example.com"
+  webhook_types = ["example"]
+  team_id       = "12345"
+}`,
+		replaceConfig: `resource "betterstack_webhook" "test" {
+  name          = "example"
+  url           = "https://example.com"
+  webhook_types = ["example"]
+  team_id       = "12345-updated"
+}`,
+		importIgnore:   []string{},
 		importParts:    []string{"id"},
 		computedFields: map[string]map[string]interface{}{},
 		computedChecks: map[string]string{},

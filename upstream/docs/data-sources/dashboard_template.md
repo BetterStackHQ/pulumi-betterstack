@@ -2,12 +2,12 @@
 page_title: "betterstack_dashboard_template Data Source - terraform-provider-betterstack"
 subcategory: "Telemetry"
 description: |-
-  A prebuilt dashboard template that can be exported and imported to create a dashboard.
+  A prebuilt dashboard template you can create a dashboard from.
 ---
 
 # betterstack_dashboard_template (Data Source)
 
-A prebuilt dashboard template that can be exported and imported to create a dashboard.
+A prebuilt dashboard template you can create a dashboard from.
 
 -> The API describes no create/delete for this object, so the data source is its only Terraform surface.
 

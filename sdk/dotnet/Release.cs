@@ -21,7 +21,7 @@ namespace Pulumi.BetterStack
     /// 
     /// ## Example Usage
     /// 
-    /// ### Create a release
+    /// ### Register a release of an application
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -31,10 +31,16 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var example = new BetterStack.Release("example", new()
+    ///     var web = new BetterStack.Application("web", new()
+    ///     {
+    ///         Name = "web-app",
+    ///         Platform = BetterStack.ApplicationPlatform.RubyErrors,
+    ///     });
+    /// 
+    ///     var v123 = new BetterStack.Release("v1_2_3", new()
     ///     {
     ///         Version = "v1.2.3",
-    ///         ApplicationId = "123",
+    ///         ApplicationId = web.Id,
     ///         Environments = new[]
     ///         {
     ///             "production",
@@ -54,10 +60,16 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var registerACommitDeployedToStaging = new BetterStack.Release("register_a_commit_deployed_to_staging", new()
+    ///     var web = new BetterStack.Application("web", new()
+    ///     {
+    ///         Name = "web-app",
+    ///         Platform = BetterStack.ApplicationPlatform.RubyErrors,
+    ///     });
+    /// 
+    ///     var staging = new BetterStack.Release("staging", new()
     ///     {
     ///         Version = "9f3c2a1",
-    ///         ApplicationId = "123",
+    ///         ApplicationId = web.Id,
     ///         Environments = new[]
     ///         {
     ///             "staging",

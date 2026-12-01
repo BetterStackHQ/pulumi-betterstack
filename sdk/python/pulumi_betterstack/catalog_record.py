@@ -118,12 +118,22 @@ class CatalogRecord(pulumi.CustomResource):
         import pulumi
         import pulumi_betterstack as betterstack
 
-        name_the_team_that_owns_a_service = betterstack.CatalogRecord("name_the_team_that_owns_a_service",
-            catalog_relation_id="67",
+        services = betterstack.CatalogRelation("services",
+            name="Services",
+            attributes=[
+                {
+                    "name": "Service",
+                    "primary": True,
+                },
+                {
+                    "name": "Owner",
+                },
+            ])
+        checkout = betterstack.CatalogRecord("checkout",
+            catalog_relation_id=services.id,
             attributes=[
                 {
                     "attribute": {
-                        "id": "56",
                         "name": "Service",
                     },
                     "values": [{
@@ -133,29 +143,49 @@ class CatalogRecord(pulumi.CustomResource):
                 },
                 {
                     "attribute": {
-                        "id": "57",
                         "name": "Owner",
                     },
                     "values": [{
-                        "type": "Team",
-                        "item_id": "t123",
+                        "type": "String",
+                        "value": "Payments team",
                     }],
                 },
             ])
         ```
 
-        ### Route a service to its escalation policy and tech lead
+        ### Route a service to its escalation policy
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        route_a_service_to_its_escalation_policy_and_tech_lead = betterstack.CatalogRecord("route_a_service_to_its_escalation_policy_and_tech_lead",
-            catalog_relation_id="67",
+        high = betterstack.get_severity(name="High severity")
+        payments = betterstack.EscalationPolicy("payments",
+            name="Payments on-call",
+            steps=[{
+                "type": "escalation",
+                "wait_before": 0,
+                "severity_id": high.id,
+                "step_members": [{
+                    "type": "current_on_call",
+                }],
+            }])
+        routing = betterstack.CatalogRelation("routing",
+            name="Service routing",
+            attributes=[
+                {
+                    "name": "Service",
+                    "primary": True,
+                },
+                {
+                    "name": "Escalation policy",
+                },
+            ])
+        payments_catalog_record = betterstack.CatalogRecord("payments",
+            catalog_relation_id=routing.id,
             attributes=[
                 {
                     "attribute": {
-                        "id": "56",
                         "name": "Service",
                     },
                     "values": [{
@@ -165,30 +195,17 @@ class CatalogRecord(pulumi.CustomResource):
                 },
                 {
                     "attribute": {
-                        "id": "58",
                         "name": "Escalation policy",
                     },
                     "values": [{
                         "type": "EscalationPolicy",
-                        "name": "Payments on-call",
-                    }],
-                },
-                {
-                    "attribute": {
-                        "id": "59",
-                        "name": "Tech lead",
-                    },
-                    "values": [{
-                        "type": "User",
-                        "email": "jane.cooper@example.com",
+                        "item_id": payments.id,
                     }],
                 },
             ])
         ```
 
         This object lives under a parent collection, so its parent is part of its address.
-
-        > The API also serves this object under `/api/v4/catalog/relations/{catalog_relation_id}/records/batch`. One resource maps to one endpoint family; use pulumi import or the matching get function for objects created elsewhere.
 
         > A value is `{type: "String", value: "..."}` or a reference to an item in the organization. Write a reference as `{type: <ItemType>, item_id: <id>}`, or look the item up with `{type:, name:}` or `{type: "User", email:}`. Responses always return `{type:, item_id:, name:}`, plus `email` for a User. A reference's type is one of `User`, `Team`, `EscalationPolicy`, `OnCallSchedule`, `Monitor`, `SlackIntegration`, `LinearIntegration`, `JiraIntegration`, `MicrosoftTeamsIntegration`, `ZapierZap`, `OutgoingWebhook`, `PagerDutyIntegration` or `Source`. In requests and responses, a user's `item_id` is 'u123' or their e-mail, and a team's is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 
@@ -223,12 +240,22 @@ class CatalogRecord(pulumi.CustomResource):
         import pulumi
         import pulumi_betterstack as betterstack
 
-        name_the_team_that_owns_a_service = betterstack.CatalogRecord("name_the_team_that_owns_a_service",
-            catalog_relation_id="67",
+        services = betterstack.CatalogRelation("services",
+            name="Services",
+            attributes=[
+                {
+                    "name": "Service",
+                    "primary": True,
+                },
+                {
+                    "name": "Owner",
+                },
+            ])
+        checkout = betterstack.CatalogRecord("checkout",
+            catalog_relation_id=services.id,
             attributes=[
                 {
                     "attribute": {
-                        "id": "56",
                         "name": "Service",
                     },
                     "values": [{
@@ -238,29 +265,49 @@ class CatalogRecord(pulumi.CustomResource):
                 },
                 {
                     "attribute": {
-                        "id": "57",
                         "name": "Owner",
                     },
                     "values": [{
-                        "type": "Team",
-                        "item_id": "t123",
+                        "type": "String",
+                        "value": "Payments team",
                     }],
                 },
             ])
         ```
 
-        ### Route a service to its escalation policy and tech lead
+        ### Route a service to its escalation policy
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        route_a_service_to_its_escalation_policy_and_tech_lead = betterstack.CatalogRecord("route_a_service_to_its_escalation_policy_and_tech_lead",
-            catalog_relation_id="67",
+        high = betterstack.get_severity(name="High severity")
+        payments = betterstack.EscalationPolicy("payments",
+            name="Payments on-call",
+            steps=[{
+                "type": "escalation",
+                "wait_before": 0,
+                "severity_id": high.id,
+                "step_members": [{
+                    "type": "current_on_call",
+                }],
+            }])
+        routing = betterstack.CatalogRelation("routing",
+            name="Service routing",
+            attributes=[
+                {
+                    "name": "Service",
+                    "primary": True,
+                },
+                {
+                    "name": "Escalation policy",
+                },
+            ])
+        payments_catalog_record = betterstack.CatalogRecord("payments",
+            catalog_relation_id=routing.id,
             attributes=[
                 {
                     "attribute": {
-                        "id": "56",
                         "name": "Service",
                     },
                     "values": [{
@@ -270,30 +317,17 @@ class CatalogRecord(pulumi.CustomResource):
                 },
                 {
                     "attribute": {
-                        "id": "58",
                         "name": "Escalation policy",
                     },
                     "values": [{
                         "type": "EscalationPolicy",
-                        "name": "Payments on-call",
-                    }],
-                },
-                {
-                    "attribute": {
-                        "id": "59",
-                        "name": "Tech lead",
-                    },
-                    "values": [{
-                        "type": "User",
-                        "email": "jane.cooper@example.com",
+                        "item_id": payments.id,
                     }],
                 },
             ])
         ```
 
         This object lives under a parent collection, so its parent is part of its address.
-
-        > The API also serves this object under `/api/v4/catalog/relations/{catalog_relation_id}/records/batch`. One resource maps to one endpoint family; use pulumi import or the matching get function for objects created elsewhere.
 
         > A value is `{type: "String", value: "..."}` or a reference to an item in the organization. Write a reference as `{type: <ItemType>, item_id: <id>}`, or look the item up with `{type:, name:}` or `{type: "User", email:}`. Responses always return `{type:, item_id:, name:}`, plus `email` for a User. A reference's type is one of `User`, `Team`, `EscalationPolicy`, `OnCallSchedule`, `Monitor`, `SlackIntegration`, `LinearIntegration`, `JiraIntegration`, `MicrosoftTeamsIntegration`, `ZapierZap`, `OutgoingWebhook`, `PagerDutyIntegration` or `Source`. In requests and responses, a user's `item_id` is 'u123' or their e-mail, and a team's is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 

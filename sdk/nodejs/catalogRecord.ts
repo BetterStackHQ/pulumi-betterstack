@@ -18,12 +18,23 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as betterstack from "@better_stack/pulumi";
  *
- * const nameTheTeamThatOwnsAService = new betterstack.CatalogRecord("name_the_team_that_owns_a_service", {
- *     catalogRelationId: "67",
+ * const services = new betterstack.CatalogRelation("services", {
+ *     name: "Services",
+ *     attributes: [
+ *         {
+ *             name: "Service",
+ *             primary: true,
+ *         },
+ *         {
+ *             name: "Owner",
+ *         },
+ *     ],
+ * });
+ * const checkout = new betterstack.CatalogRecord("checkout", {
+ *     catalogRelationId: services.id,
  *     attributes: [
  *         {
  *             attribute: {
- *                 id: "56",
  *                 name: "Service",
  *             },
  *             values: [{
@@ -33,30 +44,54 @@ import * as utilities from "./utilities";
  *         },
  *         {
  *             attribute: {
- *                 id: "57",
  *                 name: "Owner",
  *             },
  *             values: [{
- *                 type: "Team",
- *                 itemId: "t123",
+ *                 type: "String",
+ *                 value: "Payments team",
  *             }],
  *         },
  *     ],
  * });
  * ```
  *
- * ### Route a service to its escalation policy and tech lead
+ * ### Route a service to its escalation policy
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as betterstack from "@better_stack/pulumi";
  *
- * const routeAServiceToItsEscalationPolicyAndTechLead = new betterstack.CatalogRecord("route_a_service_to_its_escalation_policy_and_tech_lead", {
- *     catalogRelationId: "67",
+ * const high = betterstack.getSeverity({
+ *     name: "High severity",
+ * });
+ * const payments = new betterstack.EscalationPolicy("payments", {
+ *     name: "Payments on-call",
+ *     steps: [{
+ *         type: "escalation",
+ *         waitBefore: 0,
+ *         severityId: high.then(high => high.id),
+ *         stepMembers: [{
+ *             type: "current_on_call",
+ *         }],
+ *     }],
+ * });
+ * const routing = new betterstack.CatalogRelation("routing", {
+ *     name: "Service routing",
+ *     attributes: [
+ *         {
+ *             name: "Service",
+ *             primary: true,
+ *         },
+ *         {
+ *             name: "Escalation policy",
+ *         },
+ *     ],
+ * });
+ * const paymentsCatalogRecord = new betterstack.CatalogRecord("payments", {
+ *     catalogRelationId: routing.id,
  *     attributes: [
  *         {
  *             attribute: {
- *                 id: "56",
  *                 name: "Service",
  *             },
  *             values: [{
@@ -66,22 +101,11 @@ import * as utilities from "./utilities";
  *         },
  *         {
  *             attribute: {
- *                 id: "58",
  *                 name: "Escalation policy",
  *             },
  *             values: [{
  *                 type: "EscalationPolicy",
- *                 name: "Payments on-call",
- *             }],
- *         },
- *         {
- *             attribute: {
- *                 id: "59",
- *                 name: "Tech lead",
- *             },
- *             values: [{
- *                 type: "User",
- *                 email: "jane.cooper@example.com",
+ *                 itemId: payments.id,
  *             }],
  *         },
  *     ],
@@ -89,8 +113,6 @@ import * as utilities from "./utilities";
  * ```
  *
  * This object lives under a parent collection, so its parent is part of its address.
- *
- * > The API also serves this object under `/api/v4/catalog/relations/{catalog_relation_id}/records/batch`. One resource maps to one endpoint family; use pulumi import or the matching get function for objects created elsewhere.
  *
  * > A value is `{type: "String", value: "..."}` or a reference to an item in the organization. Write a reference as `{type: <ItemType>, item_id: <id>}`, or look the item up with `{type:, name:}` or `{type: "User", email:}`. Responses always return `{type:, item_id:, name:}`, plus `email` for a User. A reference's type is one of `User`, `Team`, `EscalationPolicy`, `OnCallSchedule`, `Monitor`, `SlackIntegration`, `LinearIntegration`, `JiraIntegration`, `MicrosoftTeamsIntegration`, `ZapierZap`, `OutgoingWebhook`, `PagerDutyIntegration` or `Source`. In requests and responses, a user's `itemId` is 'u123' or their e-mail, and a team's is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
  *

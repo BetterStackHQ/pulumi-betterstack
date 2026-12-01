@@ -49,3 +49,5 @@ resource "betterstack_heartbeat" "indexer" {
   grace   = 600
 }
 ```
+
+Heartbeats, teams and some other resources start with `deletion_protection = true`, so `terraform destroy` stops at them until you set it to `false` and run `terraform apply`.

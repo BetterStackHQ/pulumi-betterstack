@@ -30,12 +30,26 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewCatalogRecord(ctx, "name_the_team_that_owns_a_service", &betterstack.CatalogRecordArgs{
-//				CatalogRelationId: pulumi.String("67"),
+//			services, err := betterstack.NewCatalogRelation(ctx, "services", &betterstack.CatalogRelationArgs{
+//				Name: pulumi.String("Services"),
+//				Attributes: betterstack.CatalogRelationAttributeArray{
+//					&betterstack.CatalogRelationAttributeArgs{
+//						Name:    pulumi.String("Service"),
+//						Primary: pulumi.Bool(true),
+//					},
+//					&betterstack.CatalogRelationAttributeArgs{
+//						Name: pulumi.String("Owner"),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = betterstack.NewCatalogRecord(ctx, "checkout", &betterstack.CatalogRecordArgs{
+//				CatalogRelationId: services.ID(),
 //				Attributes: betterstack.CatalogRecordAttributeArray{
 //					&betterstack.CatalogRecordAttributeArgs{
 //						Attribute: &betterstack.CatalogRecordAttributeAttributeArgs{
-//							Id:   pulumi.String("56"),
 //							Name: pulumi.String("Service"),
 //						},
 //						Values: betterstack.CatalogRecordAttributeValueArray{
@@ -47,13 +61,12 @@ import (
 //					},
 //					&betterstack.CatalogRecordAttributeArgs{
 //						Attribute: &betterstack.CatalogRecordAttributeAttributeArgs{
-//							Id:   pulumi.String("57"),
 //							Name: pulumi.String("Owner"),
 //						},
 //						Values: betterstack.CatalogRecordAttributeValueArray{
 //							&betterstack.CatalogRecordAttributeValueArgs{
-//								Type:   pulumi.String("Team"),
-//								ItemId: pulumi.String("t123"),
+//								Type:  pulumi.String("String"),
+//								Value: pulumi.String("Payments team"),
 //							},
 //						},
 //					},
@@ -68,7 +81,7 @@ import (
 //
 // ```
 //
-// ### Route a service to its escalation policy and tech lead
+// ### Route a service to its escalation policy
 //
 // ```go
 // package main
@@ -82,12 +95,50 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewCatalogRecord(ctx, "route_a_service_to_its_escalation_policy_and_tech_lead", &betterstack.CatalogRecordArgs{
-//				CatalogRelationId: pulumi.String("67"),
+//			high, err := betterstack.GetSeverity(ctx, &betterstack.LookupSeverityArgs{
+//				Name: pulumi.StringRef("High severity"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			payments, err := betterstack.NewEscalationPolicy(ctx, "payments", &betterstack.EscalationPolicyArgs{
+//				Name: pulumi.String("Payments on-call"),
+//				Steps: betterstack.EscalationPolicyStepArray{
+//					&betterstack.EscalationPolicyStepArgs{
+//						Type:       pulumi.String("escalation"),
+//						WaitBefore: pulumi.Int(0),
+//						SeverityId: pulumi.String(high.Id),
+//						StepMembers: betterstack.EscalationPolicyStepStepMemberArray{
+//							&betterstack.EscalationPolicyStepStepMemberArgs{
+//								Type: pulumi.String("current_on_call"),
+//							},
+//						},
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			routing, err := betterstack.NewCatalogRelation(ctx, "routing", &betterstack.CatalogRelationArgs{
+//				Name: pulumi.String("Service routing"),
+//				Attributes: betterstack.CatalogRelationAttributeArray{
+//					&betterstack.CatalogRelationAttributeArgs{
+//						Name:    pulumi.String("Service"),
+//						Primary: pulumi.Bool(true),
+//					},
+//					&betterstack.CatalogRelationAttributeArgs{
+//						Name: pulumi.String("Escalation policy"),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = betterstack.NewCatalogRecord(ctx, "payments", &betterstack.CatalogRecordArgs{
+//				CatalogRelationId: routing.ID(),
 //				Attributes: betterstack.CatalogRecordAttributeArray{
 //					&betterstack.CatalogRecordAttributeArgs{
 //						Attribute: &betterstack.CatalogRecordAttributeAttributeArgs{
-//							Id:   pulumi.String("56"),
 //							Name: pulumi.String("Service"),
 //						},
 //						Values: betterstack.CatalogRecordAttributeValueArray{
@@ -99,25 +150,12 @@ import (
 //					},
 //					&betterstack.CatalogRecordAttributeArgs{
 //						Attribute: &betterstack.CatalogRecordAttributeAttributeArgs{
-//							Id:   pulumi.String("58"),
 //							Name: pulumi.String("Escalation policy"),
 //						},
 //						Values: betterstack.CatalogRecordAttributeValueArray{
 //							&betterstack.CatalogRecordAttributeValueArgs{
-//								Type: pulumi.String("EscalationPolicy"),
-//								Name: pulumi.String("Payments on-call"),
-//							},
-//						},
-//					},
-//					&betterstack.CatalogRecordAttributeArgs{
-//						Attribute: &betterstack.CatalogRecordAttributeAttributeArgs{
-//							Id:   pulumi.String("59"),
-//							Name: pulumi.String("Tech lead"),
-//						},
-//						Values: betterstack.CatalogRecordAttributeValueArray{
-//							&betterstack.CatalogRecordAttributeValueArgs{
-//								Type:  pulumi.String("User"),
-//								Email: pulumi.String("jane.cooper@example.com"),
+//								Type:   pulumi.String("EscalationPolicy"),
+//								ItemId: payments.ID(),
 //							},
 //						},
 //					},
@@ -133,8 +171,6 @@ import (
 // ```
 //
 // This object lives under a parent collection, so its parent is part of its address.
-//
-// > The API also serves this object under `/api/v4/catalog/relations/{catalog_relation_id}/records/batch`. One resource maps to one endpoint family; use pulumi import or the matching get function for objects created elsewhere.
 //
 // > A value is `{type: "String", value: "..."}` or a reference to an item in the organization. Write a reference as `{type: <ItemType>, item_id: <id>}`, or look the item up with `{type:, name:}` or `{type: "User", email:}`. Responses always return `{type:, item_id:, name:}`, plus `email` for a User. A reference's type is one of `User`, `Team`, `EscalationPolicy`, `OnCallSchedule`, `Monitor`, `SlackIntegration`, `LinearIntegration`, `JiraIntegration`, `MicrosoftTeamsIntegration`, `ZapierZap`, `OutgoingWebhook`, `PagerDutyIntegration` or `Source`. In requests and responses, a user's `itemId` is 'u123' or their e-mail, and a team's is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 //

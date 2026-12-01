@@ -10,7 +10,7 @@ description: |-
 An Error tracking Microsoft Teams integration. The integration sets which errors reach which channels of the team the Better Stack app was added to.
 
 This resource takes over an object that already exists in Better Stack, named by its `id`, and
-applies the arguments you set to it. It never creates one.
+applies the arguments you set to it. The resource never creates one.
 
 Destroying this resource only removes it from Terraform state. Nothing changes in Better Stack.
 

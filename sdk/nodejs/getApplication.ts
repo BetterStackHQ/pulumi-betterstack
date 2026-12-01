@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getApplication({
- *     name: "example",
+ *     name: "new-web-app",
  * });
  * ```
  *
@@ -97,7 +97,7 @@ export interface GetApplicationResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getApplication({
- *     name: "example",
+ *     name: "new-web-app",
  * });
  * ```
  *

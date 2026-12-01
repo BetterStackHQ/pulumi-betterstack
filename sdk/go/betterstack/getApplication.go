@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetApplication(ctx, &betterstack.LookupApplicationArgs{
-//				Name: pulumi.StringRef("example"),
+//				Name: pulumi.StringRef("new-web-app"),
 //			}, nil)
 //			if err != nil {
 //				return err

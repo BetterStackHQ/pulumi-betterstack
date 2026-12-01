@@ -25,6 +25,12 @@ namespace Pulumi.BetterStack
         public Output<string?> ApiToken { get; private set; } = null!;
 
         /// <summary>
+        /// The zone, such as us-west-2a. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
+        /// </summary>
+        [Output("availabilityZone")]
+        public Output<string?> AvailabilityZone { get; private set; } = null!;
+
+        /// <summary>
         /// The API base URL to use instead of Better Stack's, such as a test server.
         /// </summary>
         [Output("endpoint")]
@@ -126,6 +132,12 @@ namespace Pulumi.BetterStack
                 _apiToken = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        /// <summary>
+        /// The zone, such as us-west-2a. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
+        /// </summary>
+        [Input("availabilityZone")]
+        public Input<string>? AvailabilityZone { get; set; }
 
         /// <summary>
         /// The API base URL to use instead of Better Stack's, such as a test server.

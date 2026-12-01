@@ -21,15 +21,17 @@ import javax.annotation.Nullable;
  * 
  * ## Example Usage
  * 
- * ### Create a dashboard section
+ * ### Add a section for errors
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.betterstack.pulumi.Dashboard;
+ * import com.betterstack.pulumi.DashboardArgs;
  * import com.betterstack.pulumi.DashboardSection;
  * import com.betterstack.pulumi.DashboardSectionArgs;
  * import java.util.ArrayList;
@@ -45,8 +47,12 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var example = new DashboardSection("example", DashboardSectionArgs.builder()
- *             .dashboardId("1234")
+ *         var app = new Dashboard("app", DashboardArgs.builder()
+ *             .name("Production app")
+ *             .build());
+ * 
+ *         var errors = new DashboardSection("errors", DashboardSectionArgs.builder()
+ *             .dashboardId(app.id())
  *             .name("Errors")
  *             .y(10)
  *             .build());
@@ -56,15 +62,17 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * ### Collapsed below the last chart
+ * ### Collapse a section below the last chart
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.betterstack.pulumi.Dashboard;
+ * import com.betterstack.pulumi.DashboardArgs;
  * import com.betterstack.pulumi.DashboardSection;
  * import com.betterstack.pulumi.DashboardSectionArgs;
  * import java.util.ArrayList;
@@ -80,8 +88,12 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var collapsedBelowTheLastChart = new DashboardSection("collapsedBelowTheLastChart", DashboardSectionArgs.builder()
- *             .dashboardId("1234")
+ *         var app = new Dashboard("app", DashboardArgs.builder()
+ *             .name("Production app")
+ *             .build());
+ * 
+ *         var backgroundJobs = new DashboardSection("backgroundJobs", DashboardSectionArgs.builder()
+ *             .dashboardId(app.id())
  *             .name("Background jobs")
  *             .collapsed(true)
  *             .build());

@@ -14,7 +14,7 @@ A full-width section divider that groups charts on a dashboard.
 ```terraform
 data "betterstack_dashboard_section" "example" {
   dashboard_id = "12345"
-  name         = "Key Metrics"
+  name         = "Errors"
 }
 ```
 

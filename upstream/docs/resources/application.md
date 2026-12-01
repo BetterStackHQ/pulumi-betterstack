@@ -83,7 +83,7 @@ resource "betterstack_application" "in_application_group" {
 - `spike_protection_baseline_multiplier` (Number) The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. `null` while spike protection is off. Remove the argument to turn spike protection off.
 - `ai_prompt_template` (String, Computed) The AI prompt used to fix this application's errors, or the default prompt when the application has none of its own. A blank prompt is refused.
 - `js_tag_configuration` (Attributes, Computed) Settings of the JavaScript tag, as on the application's **Frontend** page. `null` for an application without a JavaScript tag. (see [below for nested schema](#nestedatt--js_tag_configuration))
-- `deletion_protection` (Boolean) Whether destroying or replacing this application is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+- `deletion_protection` (Boolean) Whether destroying or replacing this application is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 
 ### Read-Only
 

@@ -10,6 +10,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/setplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -111,10 +112,10 @@ func (r *OnCallRotationResource) Schema(ctx context.Context, req resource.Schema
 		Attributes: map[string]schema.Attribute{
 			// The declared lifecycle addresses an existing object, so identity is configured.
 			"id":                  schema.StringAttribute{Required: true, Description: "Id of the object this resource belongs to; it is also this resource's id.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_on_call_rotation"}}},
-			"apply_from":          schema.StringAttribute{Optional: true, Computed: true, Description: "When this change applies, as Apply changes from in the web app. Shifts before it are kept. Leave it out to apply the change now.", MarkdownDescription: "When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
-			"apply_from_timezone": schema.StringAttribute{Optional: true, Computed: true, Description: "Time zone that apply_from is read in when it has no UTC offset. Defaults to UTC.", MarkdownDescription: "Time zone that `apply_from` is read in when it has no UTC offset. Defaults to UTC.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
+			"apply_from":          schema.StringAttribute{Optional: true, Computed: true, Description: "The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
+			"apply_from_timezone": schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString("UTC"), Description: "Time zone for apply_from. Ignored when apply_from has a UTC offset.", MarkdownDescription: "Time zone for `apply_from`. Ignored when `apply_from` has a UTC offset."},
 			"effective_timezone":  schema.StringAttribute{Computed: true, Description: "The time zone working_hours are read in. Same as timezone when it's set, otherwise the schedule's default time zone, or UTC when neither is set.", MarkdownDescription: "The time zone `working_hours` are read in. Same as `timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set."},
-			"end_rotations_at":    schema.StringAttribute{Optional: true, Computed: true, Description: "When the rotation schedule ends. Must be after start_rotations_at. Leave it out to keep the rotation running.", MarkdownDescription: "When the rotation schedule ends. Must be after `start_rotations_at`. Leave it out to keep the rotation running."},
+			"end_rotations_at":    schema.StringAttribute{Optional: true, Computed: true, Description: "When the rotation schedule ends. Must be after start_rotations_at. Shifts after it are removed. Leave it out to keep the rotation running.", MarkdownDescription: "When the rotation schedule ends. Must be after `start_rotations_at`. Shifts after it are removed. Leave it out to keep the rotation running."},
 			"rotation_interval":   schema.StringAttribute{Required: true, Description: "Unit for rotation_length.", MarkdownDescription: "Unit for `rotation_length`.", Validators: []validator.String{stringvalidator.OneOf("hour", "day", "week")}},
 			"rotation_length":     schema.Int64Attribute{Required: true, Description: "How long each shift lasts, in rotation_interval units. A whole number of at least 1.", MarkdownDescription: "How long each shift lasts, in `rotation_interval` units. A whole number of at least `1`."},
 			"start_rotations_at":  schema.StringAttribute{Required: true, Description: "When the rotation schedule starts."},
@@ -182,6 +183,7 @@ func (r *OnCallRotationResource) Create(ctx context.Context, req resource.Create
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request OnCallRotationModel
 	resp.Diagnostics.Append(configWithPlannedUnknowns(ctx, req.Config, req.Plan, nullValue(req.Plan.Raw.Type()), &request)...)
+	request.ApplyFromTimezone = plan.ApplyFromTimezone // its schema default travels when unset, so removing the line resets it
 	if resp.Diagnostics.HasError() {
 		return
 	}
@@ -329,6 +331,11 @@ func (r *OnCallRotationResource) Update(ctx context.Context, req resource.Update
 	if resp.Diagnostics.HasError() {
 		return
 	}
+	// An unset line's default travels only when it changes the stored value (the line was just
+	// removed): resending an unchanged default can act on its own, e.g. unpause a group's members.
+	if !plan.ApplyFromTimezone.Equal(state.ApplyFromTimezone) {
+		request.ApplyFromTimezone = plan.ApplyFromTimezone
+	}
 	ctx = inStateTeam(ctx, state.TeamId.ValueString()) // team_id changes replace, so it is the plan's too
 	vars := map[string]string{}
 	vars["id"] = plan.Id.ValueString()
@@ -359,7 +366,7 @@ func (r *OnCallRotationResource) Delete(ctx context.Context, req resource.Delete
 }
 
 // Attributes whose removal from the configuration keeps the server's value (no default, no null).
-var onCallRotationKeptOnRemoval = []string{"apply_from", "apply_from_timezone", "end_rotations_at", "timezone", "working_hours"}
+var onCallRotationKeptOnRemoval = []string{"apply_from", "end_rotations_at", "timezone", "working_hours"}
 
 func (r *OnCallRotationResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
 	refuseUnnamedTeam(ctx, req, resp, r.client, "on call rotation")
@@ -369,4 +376,5 @@ func (r *OnCallRotationResource) ModifyPlan(ctx context.Context, req resource.Mo
 func (r *OnCallRotationResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
 	markImported(ctx, resp.Private, &resp.Diagnostics)
 	resource.ImportStatePassthroughID(ctx, path.Root("id"), req, resp)
+	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("apply_from_timezone"), "UTC")...)
 }

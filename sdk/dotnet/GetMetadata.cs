@@ -27,6 +27,8 @@ namespace Pulumi.BetterStack
         ///     var example = BetterStack.GetMetadata.Invoke(new()
         ///     {
         ///         OwnerType = "Monitor",
+        ///         OwnerId = "2",
+        ///         Key = "Owner",
         ///     });
         /// 
         /// });
@@ -53,6 +55,8 @@ namespace Pulumi.BetterStack
         ///     var example = BetterStack.GetMetadata.Invoke(new()
         ///     {
         ///         OwnerType = "Monitor",
+        ///         OwnerId = "2",
+        ///         Key = "Owner",
         ///     });
         /// 
         /// });
@@ -79,6 +83,8 @@ namespace Pulumi.BetterStack
         ///     var example = BetterStack.GetMetadata.Invoke(new()
         ///     {
         ///         OwnerType = "Monitor",
+        ///         OwnerId = "2",
+        ///         Key = "Owner",
         ///     });
         /// 
         /// });
@@ -95,6 +101,9 @@ namespace Pulumi.BetterStack
     {
         [Input("id")]
         public string? Id { get; set; }
+
+        [Input("key")]
+        public string? Key { get; set; }
 
         [Input("ownerId")]
         public string? OwnerId { get; set; }
@@ -115,6 +124,9 @@ namespace Pulumi.BetterStack
     {
         [Input("id")]
         public Input<string>? Id { get; set; }
+
+        [Input("key")]
+        public Input<string>? Key { get; set; }
 
         [Input("ownerId")]
         public Input<string>? OwnerId { get; set; }

@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetApplication.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "new-web-app",
         ///     });
         /// 
         /// });
@@ -56,7 +56,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetApplication.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "new-web-app",
         ///     });
         /// 
         /// });
@@ -86,7 +86,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetApplication.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "new-web-app",
         ///     });
         /// 
         /// });

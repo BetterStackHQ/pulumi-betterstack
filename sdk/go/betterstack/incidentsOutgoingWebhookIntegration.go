@@ -16,7 +16,7 @@ import (
 //
 // ## Example Usage
 //
-// ### Create an outgoing webhook integration
+// ### On-call changes
 //
 // ```go
 // package main
@@ -30,7 +30,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewIncidentsOutgoingWebhookIntegration(ctx, "example", &betterstack.IncidentsOutgoingWebhookIntegrationArgs{
+//			_, err := betterstack.NewIncidentsOutgoingWebhookIntegration(ctx, "on_call_changes", &betterstack.IncidentsOutgoingWebhookIntegrationArgs{
 //				Name:        pulumi.String("Test"),
 //				Url:         pulumi.String("https://example.com"),
 //				TriggerType: pulumi.String(betterstack.IncidentsOutgoingWebhookIntegrationTriggerTypeOnCallChange),
@@ -44,7 +44,7 @@ import (
 //
 // ```
 //
-// ### Send incidents with a text template
+// ### Incidents as text
 //
 // ```go
 // package main
@@ -58,7 +58,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewIncidentsOutgoingWebhookIntegration(ctx, "send_incidents_with_a_text_template", &betterstack.IncidentsOutgoingWebhookIntegrationArgs{
+//			_, err := betterstack.NewIncidentsOutgoingWebhookIntegration(ctx, "incidents_as_text", &betterstack.IncidentsOutgoingWebhookIntegrationArgs{
 //				Name:        pulumi.String("Incidents to ops tooling"),
 //				Url:         pulumi.String("https://example.com/webhooks/incidents"),
 //				TriggerType: pulumi.String(betterstack.IncidentsOutgoingWebhookIntegrationTriggerTypeIncidentChange),
@@ -96,7 +96,7 @@ import (
 //
 // ```
 //
-// ### Send on-call changes with the default body as a template
+// ### Custom on-call body
 //
 // ```go
 // package main
@@ -110,7 +110,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewIncidentsOutgoingWebhookIntegration(ctx, "send_on_call_changes_with_the_default_body_as_a_template", &betterstack.IncidentsOutgoingWebhookIntegrationArgs{
+//			_, err := betterstack.NewIncidentsOutgoingWebhookIntegration(ctx, "custom_on_call_body", &betterstack.IncidentsOutgoingWebhookIntegrationArgs{
 //				Name:        pulumi.String("On-call changes to ops tooling"),
 //				Url:         pulumi.String("https://example.com/webhooks/on-call"),
 //				TriggerType: pulumi.String(betterstack.IncidentsOutgoingWebhookIntegrationTriggerTypeOnCallChange),
@@ -152,7 +152,7 @@ type IncidentsOutgoingWebhookIntegration struct {
 
 	// The saved request template, returned under 'included'. null when the webhook has no custom template.
 	CustomWebhookTemplate IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateOutput `pulumi:"customWebhookTemplate"`
-	// Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
+	// Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call schedule's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
 	CustomWebhookTemplateAttributes IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesOutput `pulumi:"customWebhookTemplateAttributes"`
 	// How the `$METADATA` variables in the URL and `bodyTemplate` render. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type.
 	MetadataApiVersion pulumi.StringOutput `pulumi:"metadataApiVersion"`
@@ -220,7 +220,7 @@ func GetIncidentsOutgoingWebhookIntegration(ctx *pulumi.Context,
 type incidentsOutgoingWebhookIntegrationState struct {
 	// The saved request template, returned under 'included'. null when the webhook has no custom template.
 	CustomWebhookTemplate *IncidentsOutgoingWebhookIntegrationCustomWebhookTemplate `pulumi:"customWebhookTemplate"`
-	// Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
+	// Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call schedule's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
 	CustomWebhookTemplateAttributes *IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes `pulumi:"customWebhookTemplateAttributes"`
 	// How the `$METADATA` variables in the URL and `bodyTemplate` render. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type.
 	MetadataApiVersion *string `pulumi:"metadataApiVersion"`
@@ -253,7 +253,7 @@ type incidentsOutgoingWebhookIntegrationState struct {
 type IncidentsOutgoingWebhookIntegrationState struct {
 	// The saved request template, returned under 'included'. null when the webhook has no custom template.
 	CustomWebhookTemplate IncidentsOutgoingWebhookIntegrationCustomWebhookTemplatePtrInput
-	// Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
+	// Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call schedule's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
 	CustomWebhookTemplateAttributes IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesPtrInput
 	// How the `$METADATA` variables in the URL and `bodyTemplate` render. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type.
 	MetadataApiVersion pulumi.StringPtrInput
@@ -288,7 +288,7 @@ func (IncidentsOutgoingWebhookIntegrationState) ElementType() reflect.Type {
 }
 
 type incidentsOutgoingWebhookIntegrationArgs struct {
-	// Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
+	// Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call schedule's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
 	CustomWebhookTemplateAttributes *IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes `pulumi:"customWebhookTemplateAttributes"`
 	// How the `$METADATA` variables in the URL and `bodyTemplate` render. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type.
 	MetadataApiVersion *string `pulumi:"metadataApiVersion"`
@@ -316,7 +316,7 @@ type incidentsOutgoingWebhookIntegrationArgs struct {
 
 // The set of arguments for constructing a IncidentsOutgoingWebhookIntegration resource.
 type IncidentsOutgoingWebhookIntegrationArgs struct {
-	// Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
+	// Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call schedule's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
 	CustomWebhookTemplateAttributes IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesPtrInput
 	// How the `$METADATA` variables in the URL and `bodyTemplate` render. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type.
 	MetadataApiVersion pulumi.StringPtrInput
@@ -436,7 +436,7 @@ func (o IncidentsOutgoingWebhookIntegrationOutput) CustomWebhookTemplate() Incid
 	}).(IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateOutput)
 }
 
-// Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call calendar's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
+// Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call schedule's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
 func (o IncidentsOutgoingWebhookIntegrationOutput) CustomWebhookTemplateAttributes() IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesOutput {
 	return o.ApplyT(func(v *IncidentsOutgoingWebhookIntegration) IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesOutput {
 		return v.CustomWebhookTemplateAttributes

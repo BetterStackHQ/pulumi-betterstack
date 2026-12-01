@@ -234,7 +234,7 @@ class CatalogRelation(pulumi.CustomResource):
         import pulumi
         import pulumi_betterstack as betterstack
 
-        track_who_owns_each_service = betterstack.CatalogRelation("track_who_owns_each_service",
+        services = betterstack.CatalogRelation("services",
             name="Services",
             attributes=[
                 {
@@ -253,7 +253,7 @@ class CatalogRelation(pulumi.CustomResource):
         import pulumi
         import pulumi_betterstack as betterstack
 
-        match_alerts_by_service_and_environment_together = betterstack.CatalogRelation("match_alerts_by_service_and_environment_together",
+        service_environments = betterstack.CatalogRelation("service_environments",
             name="Service environments",
             description="Who owns each service in each environment",
             match_mode=betterstack.CatalogRelationMatchMode.ALL,
@@ -309,7 +309,7 @@ class CatalogRelation(pulumi.CustomResource):
         import pulumi
         import pulumi_betterstack as betterstack
 
-        track_who_owns_each_service = betterstack.CatalogRelation("track_who_owns_each_service",
+        services = betterstack.CatalogRelation("services",
             name="Services",
             attributes=[
                 {
@@ -328,7 +328,7 @@ class CatalogRelation(pulumi.CustomResource):
         import pulumi
         import pulumi_betterstack as betterstack
 
-        match_alerts_by_service_and_environment_together = betterstack.CatalogRelation("match_alerts_by_service_and_environment_together",
+        service_environments = betterstack.CatalogRelation("service_environments",
             name="Service environments",
             description="Who owns each service in each environment",
             match_mode=betterstack.CatalogRelationMatchMode.ALL,

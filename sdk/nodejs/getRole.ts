@@ -16,7 +16,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getRole({
- *     name: "On-call lead",
+ *     name: "Team lead",
  * });
  * ```
  *
@@ -59,7 +59,7 @@ export interface GetRoleResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getRole({
- *     name: "On-call lead",
+ *     name: "Team lead",
  * });
  * ```
  *

@@ -20,15 +20,17 @@ import javax.annotation.Nullable;
  * 
  * ## Example Usage
  * 
- * ### Create metadata
+ * ### Tag a monitor with the team that owns it
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.betterstack.pulumi.Monitor;
+ * import com.betterstack.pulumi.MonitorArgs;
  * import com.betterstack.pulumi.Metadata;
  * import com.betterstack.pulumi.MetadataArgs;
  * import com.betterstack.pulumi.inputs.MetadataValueArgs;
@@ -45,102 +47,88 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var example = new Metadata("example", MetadataArgs.builder()
- *             .key("Key 1")
- *             .values(            
- *                 MetadataValueArgs.builder()
- *                     .value("Value 1")
- *                     .build(),
- *                 MetadataValueArgs.builder()
- *                     .value("Value 2")
- *                     .build())
- *             .ownerId("2")
- *             .ownerType("Monitor")
+ *         var website = new Monitor("website", MonitorArgs.builder()
+ *             .url("https://uptime.betterstack.com")
+ *             .pronounceableName("Website")
  *             .build());
  * 
- *     }
- * }
- * }
- * </pre>
- * 
- * ### Typed values
- * 
- * <pre>
- * {@code
- * package generated_program;
- * 
- * import com.pulumi.Context;
- * import com.pulumi.Pulumi;
- * import com.pulumi.core.Output;
- * import com.betterstack.pulumi.Metadata;
- * import com.betterstack.pulumi.MetadataArgs;
- * import com.betterstack.pulumi.inputs.MetadataValueArgs;
- * import java.util.ArrayList;
- * import java.util.Arrays;
- * import java.util.Map;
- * import java.io.File;
- * import java.nio.file.Files;
- * import java.nio.file.Paths;
- * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
- *         Pulumi.run(App::stack);
- *     }}{@code
- * 
- *     public static void stack(Context ctx) }{{@code
- *         var typedValues = new Metadata("typedValues", MetadataArgs.builder()
- *             .key("Key 1")
- *             .values(            
- *                 MetadataValueArgs.builder()
- *                     .type("User")
- *                     .itemId("u123")
- *                     .build(),
- *                 MetadataValueArgs.builder()
- *                     .type("User")
- *                     .email("alice}{@literal @}{@code example.com")
- *                     .build())
- *             .ownerId("2")
+ *         var owner = new Metadata("owner", MetadataArgs.builder()
  *             .ownerType("Monitor")
- *             .build());
- * 
- *     }}{@code
- * }}{@code
- * }
- * </pre>
- * 
- * ### Merge values
- * 
- * <pre>
- * {@code
- * package generated_program;
- * 
- * import com.pulumi.Context;
- * import com.pulumi.Pulumi;
- * import com.pulumi.core.Output;
- * import com.betterstack.pulumi.Metadata;
- * import com.betterstack.pulumi.MetadataArgs;
- * import com.betterstack.pulumi.inputs.MetadataValueArgs;
- * import java.util.ArrayList;
- * import java.util.Arrays;
- * import java.util.Map;
- * import java.io.File;
- * import java.nio.file.Files;
- * import java.nio.file.Paths;
- * 
- * public class App {
- *     public static void main(String[] args) {
- *         Pulumi.run(App::stack);
- *     }
- * 
- *     public static void stack(Context ctx) {
- *         var mergeValues = new Metadata("mergeValues", MetadataArgs.builder()
- *             .key("Key 1")
+ *             .ownerId(website.id())
+ *             .key("Owner")
  *             .values(MetadataValueArgs.builder()
- *                 .value("Value 3")
+ *                 .type("String")
+ *                 .value("Platform team")
  *                 .build())
- *             .mode("merge")
- *             .ownerId("2")
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * ### Point a monitor at the escalation policy that owns it
+ * 
+ * <pre>
+ * {@code
+ * package myproject;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.betterstack.pulumi.BetterstackFunctions;
+ * import com.betterstack.pulumi.inputs.GetSeverityArgs;
+ * import com.betterstack.pulumi.EscalationPolicy;
+ * import com.betterstack.pulumi.EscalationPolicyArgs;
+ * import com.betterstack.pulumi.inputs.EscalationPolicyStepArgs;
+ * import com.betterstack.pulumi.inputs.EscalationPolicyStepStepMemberArgs;
+ * import com.betterstack.pulumi.Monitor;
+ * import com.betterstack.pulumi.MonitorArgs;
+ * import com.betterstack.pulumi.Metadata;
+ * import com.betterstack.pulumi.MetadataArgs;
+ * import com.betterstack.pulumi.inputs.MetadataValueArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         final var high = BetterstackFunctions.getSeverity(GetSeverityArgs.builder()
+ *             .name("High severity")
+ *             .build());
+ * 
+ *         var payments = new EscalationPolicy("payments", EscalationPolicyArgs.builder()
+ *             .name("Payments on-call")
+ *             .steps(EscalationPolicyStepArgs.builder()
+ *                 .type("escalation")
+ *                 .waitBefore(0)
+ *                 .severityId(high.id())
+ *                 .stepMembers(EscalationPolicyStepStepMemberArgs.builder()
+ *                     .type("current_on_call")
+ *                     .build())
+ *                 .build())
+ *             .build());
+ * 
+ *         var checkout = new Monitor("checkout", MonitorArgs.builder()
+ *             .url("https://uptime.betterstack.com")
+ *             .pronounceableName("Checkout")
+ *             .build());
+ * 
+ *         var escalation = new Metadata("escalation", MetadataArgs.builder()
  *             .ownerType("Monitor")
+ *             .ownerId(checkout.id())
+ *             .key("Escalation policy")
+ *             .values(MetadataValueArgs.builder()
+ *                 .type("EscalationPolicy")
+ *                 .itemId(payments.id())
+ *                 .build())
  *             .build());
  * 
  *     }
@@ -156,7 +144,7 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * Import an existing metadata by its ID. Get the ID from the matching get function, which finds it by `ownerType` or `ownerId`.
+ * Import an existing metadata by its ID. Get the ID from the matching get function, which finds it by `ownerType`, `ownerId` or `key`.
  * 
  * ```sh
  * $ pulumi import betterstack:index/metadata:Metadata example 12345

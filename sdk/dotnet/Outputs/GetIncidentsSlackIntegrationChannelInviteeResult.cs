@@ -14,7 +14,7 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class GetIncidentsSlackIntegrationChannelInviteeResult
     {
         /// <summary>
-        /// ID of the on-call calendar or Slack user group. A user is 'u123' or their e-mail, and is returned as 'u123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
+        /// ID of the on-call schedule or Slack user group. A user is 'u123' or their e-mail, and is returned as 'u123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
         /// </summary>
         public readonly string Id;
         /// <summary>

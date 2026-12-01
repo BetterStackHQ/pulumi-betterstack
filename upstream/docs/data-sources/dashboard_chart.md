@@ -14,7 +14,7 @@ A chart on a dashboard, backed by one or more queries.
 ```terraform
 data "betterstack_dashboard_chart" "example" {
   dashboard_id = "12345"
-  name         = "CPU Usage"
+  name         = "Errors"
 }
 ```
 

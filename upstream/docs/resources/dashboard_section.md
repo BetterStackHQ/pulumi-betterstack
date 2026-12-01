@@ -13,21 +13,29 @@ A full-width section divider that groups charts on a dashboard.
 
 ## Example Usage
 
-### Create a dashboard section
+### Add a section for errors
 
 ```terraform
-resource "betterstack_dashboard_section" "example" {
-  dashboard_id = "1234"
+resource "betterstack_dashboard" "app" {
+  name = "Production app"
+}
+
+resource "betterstack_dashboard_section" "errors" {
+  dashboard_id = betterstack_dashboard.app.id
   name         = "Errors"
   y            = 10
 }
 ```
 
-### Collapsed below the last chart
+### Collapse a section below the last chart
 
 ```terraform
-resource "betterstack_dashboard_section" "collapsed_below_the_last_chart" {
-  dashboard_id = "1234"
+resource "betterstack_dashboard" "app" {
+  name = "Production app"
+}
+
+resource "betterstack_dashboard_section" "background_jobs" {
+  dashboard_id = betterstack_dashboard.app.id
   name         = "Background jobs"
   collapsed    = true
 }

@@ -33,14 +33,14 @@ public final class OnCallScheduleArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The handle of a Slack user group that always holds whoever is on call, without the {@literal @}, or null when there&#39;s none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it&#39;s saved, and `slackGroups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can&#39;t already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+     * The handle of a Slack user group that always holds whoever is on call, without the {@literal @}, or null when there&#39;s none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it&#39;s saved, and `slackGroups` then shows why. Accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can&#39;t already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
      * 
      */
     @Import(name="slackGroupHandle")
     private @Nullable Output<String> slackGroupHandle;
 
     /**
-     * @return The handle of a Slack user group that always holds whoever is on call, without the {@literal @}, or null when there&#39;s none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it&#39;s saved, and `slackGroups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can&#39;t already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+     * @return The handle of a Slack user group that always holds whoever is on call, without the {@literal @}, or null when there&#39;s none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it&#39;s saved, and `slackGroups` then shows why. Accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can&#39;t already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
      * 
      */
     public Optional<Output<String>> slackGroupHandle() {
@@ -126,7 +126,7 @@ public final class OnCallScheduleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param slackGroupHandle The handle of a Slack user group that always holds whoever is on call, without the {@literal @}, or null when there&#39;s none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it&#39;s saved, and `slackGroups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can&#39;t already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+         * @param slackGroupHandle The handle of a Slack user group that always holds whoever is on call, without the {@literal @}, or null when there&#39;s none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it&#39;s saved, and `slackGroups` then shows why. Accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can&#39;t already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
          * 
          * @return builder
          * 
@@ -137,7 +137,7 @@ public final class OnCallScheduleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param slackGroupHandle The handle of a Slack user group that always holds whoever is on call, without the {@literal @}, or null when there&#39;s none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it&#39;s saved, and `slackGroups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can&#39;t already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+         * @param slackGroupHandle The handle of a Slack user group that always holds whoever is on call, without the {@literal @}, or null when there&#39;s none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it&#39;s saved, and `slackGroups` then shows why. Accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can&#39;t already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
          * 
          * @return builder
          * 

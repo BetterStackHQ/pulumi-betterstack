@@ -33,6 +33,12 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &CatalogRecord{}
 	case "betterstack:index/catalogRelation:CatalogRelation":
 		r = &CatalogRelation{}
+	case "betterstack:index/certificate:Certificate":
+		r = &Certificate{}
+	case "betterstack:index/clickHouse:ClickHouse":
+		r = &ClickHouse{}
+	case "betterstack:index/clickHouseScheduledSnapshot:ClickHouseScheduledSnapshot":
+		r = &ClickHouseScheduledSnapshot{}
 	case "betterstack:index/collector:Collector":
 		r = &Collector{}
 	case "betterstack:index/collectorTarget:CollectorTarget":
@@ -65,6 +71,10 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &ExplorationGroup{}
 	case "betterstack:index/extractedMetric:ExtractedMetric":
 		r = &ExtractedMetric{}
+	case "betterstack:index/firewall:Firewall":
+		r = &Firewall{}
+	case "betterstack:index/firewallRule:FirewallRule":
+		r = &FirewallRule{}
 	case "betterstack:index/heartbeat:Heartbeat":
 		r = &Heartbeat{}
 	case "betterstack:index/heartbeatGroup:HeartbeatGroup":
@@ -103,18 +113,70 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &IncidentsPrometheusIntegration{}
 	case "betterstack:index/incidentsSplunkOnCallIntegration:IncidentsSplunkOnCallIntegration":
 		r = &IncidentsSplunkOnCallIntegration{}
+	case "betterstack:index/kafka:Kafka":
+		r = &Kafka{}
+	case "betterstack:index/kafkaTopic:KafkaTopic":
+		r = &KafkaTopic{}
+	case "betterstack:index/kafkaUser:KafkaUser":
+		r = &KafkaUser{}
+	case "betterstack:index/kubernetesCluster:KubernetesCluster":
+		r = &KubernetesCluster{}
+	case "betterstack:index/kubernetesNodePool:KubernetesNodePool":
+		r = &KubernetesNodePool{}
+	case "betterstack:index/kubernetesScheduledSnapshot:KubernetesScheduledSnapshot":
+		r = &KubernetesScheduledSnapshot{}
+	case "betterstack:index/loadBalancer:LoadBalancer":
+		r = &LoadBalancer{}
+	case "betterstack:index/loadBalancerService:LoadBalancerService":
+		r = &LoadBalancerService{}
+	case "betterstack:index/loadBalancerTarget:LoadBalancerTarget":
+		r = &LoadBalancerTarget{}
 	case "betterstack:index/metadata:Metadata":
 		r = &Metadata{}
 	case "betterstack:index/monitor:Monitor":
 		r = &Monitor{}
 	case "betterstack:index/monitorGroup:MonitorGroup":
 		r = &MonitorGroup{}
+	case "betterstack:index/mySQL:MySQL":
+		r = &MySQL{}
+	case "betterstack:index/mySQLScheduledSnapshot:MySQLScheduledSnapshot":
+		r = &MySQLScheduledSnapshot{}
+	case "betterstack:index/network:Network":
+		r = &Network{}
+	case "betterstack:index/objectCache:ObjectCache":
+		r = &ObjectCache{}
+	case "betterstack:index/objectCacheBucket:ObjectCacheBucket":
+		r = &ObjectCacheBucket{}
 	case "betterstack:index/onCallRotation:OnCallRotation":
 		r = &OnCallRotation{}
 	case "betterstack:index/onCallSchedule:OnCallSchedule":
 		r = &OnCallSchedule{}
+	case "betterstack:index/otlp:Otlp":
+		r = &Otlp{}
+	case "betterstack:index/placementGroup:PlacementGroup":
+		r = &PlacementGroup{}
+	case "betterstack:index/postgres:Postgres":
+		r = &Postgres{}
+	case "betterstack:index/postgresDatabase:PostgresDatabase":
+		r = &PostgresDatabase{}
+	case "betterstack:index/postgresScheduledSnapshot:PostgresScheduledSnapshot":
+		r = &PostgresScheduledSnapshot{}
+	case "betterstack:index/postgresUser:PostgresUser":
+		r = &PostgresUser{}
 	case "betterstack:index/release:Release":
 		r = &Release{}
+	case "betterstack:index/reservedIp:ReservedIp":
+		r = &ReservedIp{}
+	case "betterstack:index/scheduledSnapshot:ScheduledSnapshot":
+		r = &ScheduledSnapshot{}
+	case "betterstack:index/scheduledVolumeSnapshot:ScheduledVolumeSnapshot":
+		r = &ScheduledVolumeSnapshot{}
+	case "betterstack:index/server:Server":
+		r = &Server{}
+	case "betterstack:index/serverPool:ServerPool":
+		r = &ServerPool{}
+	case "betterstack:index/serverPrivateIp:ServerPrivateIp":
+		r = &ServerPrivateIp{}
 	case "betterstack:index/severity:Severity":
 		r = &Severity{}
 	case "betterstack:index/severityGroup:SeverityGroup":
@@ -127,6 +189,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &SourceGcpProject{}
 	case "betterstack:index/sourceGroup:SourceGroup":
 		r = &SourceGroup{}
+	case "betterstack:index/sshKey:SshKey":
+		r = &SshKey{}
 	case "betterstack:index/statusPage:StatusPage":
 		r = &StatusPage{}
 	case "betterstack:index/statusPageGroup:StatusPageGroup":
@@ -135,6 +199,14 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Team{}
 	case "betterstack:index/teamMember:TeamMember":
 		r = &TeamMember{}
+	case "betterstack:index/valkey:Valkey":
+		r = &Valkey{}
+	case "betterstack:index/valkeyScheduledSnapshot:ValkeyScheduledSnapshot":
+		r = &ValkeyScheduledSnapshot{}
+	case "betterstack:index/volume:Volume":
+		r = &Volume{}
+	case "betterstack:index/webhook:Webhook":
+		r = &Webhook{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -194,6 +266,21 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"betterstack",
 		"index/catalogRelation",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/certificate",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/clickHouse",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/clickHouseScheduledSnapshot",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -274,6 +361,16 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"betterstack",
 		"index/extractedMetric",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/firewall",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/firewallRule",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -373,6 +470,51 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"betterstack",
+		"index/kafka",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/kafkaTopic",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/kafkaUser",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/kubernetesCluster",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/kubernetesNodePool",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/kubernetesScheduledSnapshot",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/loadBalancer",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/loadBalancerService",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/loadBalancerTarget",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
 		"index/metadata",
 		&module{version},
 	)
@@ -388,6 +530,31 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"betterstack",
+		"index/mySQL",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/mySQLScheduledSnapshot",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/network",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/objectCache",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/objectCacheBucket",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
 		"index/onCallRotation",
 		&module{version},
 	)
@@ -398,7 +565,67 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"betterstack",
+		"index/otlp",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/placementGroup",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/postgres",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/postgresDatabase",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/postgresScheduledSnapshot",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/postgresUser",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
 		"index/release",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/reservedIp",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/scheduledSnapshot",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/scheduledVolumeSnapshot",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/server",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/serverPool",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/serverPrivateIp",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -433,6 +660,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"betterstack",
+		"index/sshKey",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
 		"index/statusPage",
 		&module{version},
 	)
@@ -449,6 +681,26 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"betterstack",
 		"index/teamMember",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/valkey",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/valkeyScheduledSnapshot",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/volume",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"betterstack",
+		"index/webhook",
 		&module{version},
 	)
 	pulumi.RegisterResourcePackage(

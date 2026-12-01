@@ -20,11 +20,11 @@ import javax.annotation.Nullable;
  * 
  * ## Example Usage
  * 
- * ### Create a severity
+ * ### Call and text people for critical incidents
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -44,12 +44,10 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var example = new Severity("example", SeverityArgs.builder()
- *             .name("New severity")
- *             .sms(false)
+ *         var critical = new Severity("critical", SeverityArgs.builder()
+ *             .name("Critical")
  *             .call(true)
- *             .email(false)
- *             .push(true)
+ *             .sms(true)
  *             .build());
  * 
  *     }
@@ -57,11 +55,11 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * ### In a severity group
+ * ### Group severities
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -83,17 +81,14 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var example = new SeverityGroup("example", SeverityGroupArgs.builder()
+ *         var customerFacing = new SeverityGroup("customerFacing", SeverityGroupArgs.builder()
  *             .name("Customer-facing")
  *             .build());
  * 
- *         var inSeverityGroup = new Severity("inSeverityGroup", SeverityArgs.builder()
- *             .name("New severity")
- *             .sms(false)
+ *         var outage = new Severity("outage", SeverityArgs.builder()
+ *             .name("Customer-facing outage")
  *             .call(true)
- *             .email(false)
- *             .push(true)
- *             .severityGroupId(example.id())
+ *             .severityGroupId(customerFacing.id())
  *             .build());
  * 
  *     }

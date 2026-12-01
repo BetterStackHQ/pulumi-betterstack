@@ -282,6 +282,108 @@ export interface CatalogRelationAttribute {
     primary?: pulumi.Input<boolean | undefined>;
 }
 
+export interface ClickHouseEndpoint {
+    /**
+     * The hostname to connect to from your private networks. The hostname resolves to the instance's addresses in those networks.
+     */
+    hostname?: pulumi.Input<string | undefined>;
+    /**
+     * The ports the instance listens on.
+     */
+    ports?: pulumi.Input<inputs.ClickHouseEndpointPorts | undefined>;
+    /**
+     * The instance's addresses in the private networks attached to it.
+     */
+    privateIps?: pulumi.Input<pulumi.Input<inputs.ClickHouseEndpointPrivateIp>[] | undefined>;
+    /**
+     * The hostname to connect to from the internet, or null when `publicAccess` is false. The hostname resolves to the instance's public IP addresses.
+     */
+    publicHostname?: pulumi.Input<string | undefined>;
+    /**
+     * The instance's public IP addresses. Empty when `publicAccess` is false.
+     */
+    publicIps?: pulumi.Input<pulumi.Input<inputs.ClickHouseEndpointPublicIp>[] | undefined>;
+}
+
+export interface ClickHouseEndpointPorts {
+    /**
+     * The HTTP port, '8123'.
+     */
+    http?: pulumi.Input<number | undefined>;
+    /**
+     * The HTTPS port, '8443'.
+     */
+    https?: pulumi.Input<number | undefined>;
+    /**
+     * The native protocol port, '9000'.
+     */
+    native?: pulumi.Input<number | undefined>;
+    /**
+     * The native protocol port with TLS, '9440'.
+     */
+    nativeTls?: pulumi.Input<number | undefined>;
+}
+
+export interface ClickHouseEndpointPrivateIp {
+    /**
+     * The instance's IP address in that network.
+     */
+    ipAddress?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the private network.
+     */
+    networkId?: pulumi.Input<string | undefined>;
+}
+
+export interface ClickHouseEndpointPublicIp {
+    /**
+     * The public IP address.
+     */
+    ip?: pulumi.Input<string | undefined>;
+    /**
+     * The address type, 'ipv4' or 'ipv6'.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface ClickHouseMember {
+    /**
+     * When the member was created.
+     */
+    createdAt?: pulumi.Input<string | undefined>;
+    /**
+     * The disk space the member uses, in bytes.
+     */
+    diskUsedBytes?: pulumi.Input<number | undefined>;
+    /**
+     * The member's ID.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * The member's addresses in the attached private networks.
+     */
+    privateIps?: pulumi.Input<pulumi.Input<inputs.ClickHouseMemberPrivateIp>[] | undefined>;
+    /**
+     * The member's role, always 'primary'. Valid values: 'primary'.
+     */
+    role?: pulumi.Input<string | undefined>;
+    /**
+     * The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+     */
+    status?: pulumi.Input<string | undefined>;
+}
+
+export interface ClickHouseMemberPrivateIp {
+    /**
+     * The member's IP address in that network.
+     */
+    ipAddress?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the private network.
+     */
+    networkId?: pulumi.Input<string | undefined>;
+}
+
 export interface CollectorConfiguration {
     /**
      * How many events the collector's memory buffer holds before it moves them to disk. Defaults to 10000.
@@ -478,6 +580,81 @@ export interface CollectorServiceField {
      * The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
      */
     typeKey?: pulumi.Input<string | undefined>;
+}
+
+export interface CollectorTargetAnnotations {
+    /**
+     * Where the collector gets the API key. Present only for 'elasticsearch' targets.
+     */
+    apiKey?: pulumi.Input<inputs.CollectorTargetAnnotationsApiKey | undefined>;
+    /**
+     * The annotation keys that apply to the target, each with the Kubernetes object it's on. A key whose value isn't valid is listed too, and the collector ignores it.
+     */
+    keys?: pulumi.Input<pulumi.Input<inputs.CollectorTargetAnnotationsKey>[] | undefined>;
+    /**
+     * Where the collector gets the password.
+     */
+    password?: pulumi.Input<inputs.CollectorTargetAnnotationsPassword | undefined>;
+    /**
+     * The connection scheme the collector uses, from an annotation or the default 'http'. Present only for 'elasticsearch' targets. Valid values: 'http', 'https'.
+     */
+    scheme?: pulumi.Input<string | undefined>;
+    /**
+     * The SSL mode the collector uses, from an annotation or the default 'disable'. Present only for 'postgres', 'pgbouncer' and 'pgcat' targets. 'disable': Connects without SSL. 'require': Connects over SSL without verifying the server's certificate. `verify-ca`: Connects over SSL and checks that a trusted certificate authority signed the server's certificate.
+     */
+    sslMode?: pulumi.Input<string | undefined>;
+    /**
+     * The TLS mode the collector uses, from an annotation or the default false. Present only for 'mysql' targets. false: Connects without TLS. true: Connects over TLS and verifies the server's certificate. `skip-verify`: Connects over TLS without verifying the server's certificate. 'preferred': Uses TLS when the server supports it, without verifying the server's certificate.
+     */
+    tls?: pulumi.Input<string | undefined>;
+    /**
+     * Where the collector gets the username.
+     */
+    username?: pulumi.Input<inputs.CollectorTargetAnnotationsUsername | undefined>;
+}
+
+export interface CollectorTargetAnnotationsApiKey {
+    /**
+     * Where the value comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the value directly. 'secret': The value comes from a Kubernetes Secret.
+     */
+    source?: pulumi.Input<string | undefined>;
+}
+
+export interface CollectorTargetAnnotationsKey {
+    /**
+     * The annotation key, such as `betterstack.com/postgres-secret-name`.
+     */
+    key?: pulumi.Input<string | undefined>;
+    /**
+     * The kind of Kubernetes object the annotation is on, or null for an object of another kind. Valid values: `Deployment`, `StatefulSet`, `DaemonSet`, `Namespace`.
+     */
+    kind?: pulumi.Input<string | undefined>;
+    /**
+     * The name of the object. When `kind` is null, `name` holds the object's full reference, such as `shop/CronJob/backup`.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * The namespace of the object. Present only for a `Deployment`, `StatefulSet` or `DaemonSet`.
+     */
+    namespace?: pulumi.Input<string | undefined>;
+}
+
+export interface CollectorTargetAnnotationsPassword {
+    /**
+     * Where the password comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the password directly. 'secret': The password comes from a Kubernetes Secret.
+     */
+    source?: pulumi.Input<string | undefined>;
+}
+
+export interface CollectorTargetAnnotationsUsername {
+    /**
+     * Where the username comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the username directly. 'secret': The username comes from a Kubernetes Secret.
+     */
+    source?: pulumi.Input<string | undefined>;
+    /**
+     * The username when an annotation sets it directly, or null otherwise.
+     */
+    value?: pulumi.Input<string | undefined>;
 }
 
 export interface ConnectionCluster {
@@ -3069,6 +3246,33 @@ export interface ExplorationVariableStructuredValueFilter {
     sql?: pulumi.Input<string | undefined>;
 }
 
+export interface FirewallRuleSummary {
+    /**
+     * Which traffic the rule matches, 'inbound' or 'outbound'.
+     */
+    direction?: pulumi.Input<string | undefined>;
+    /**
+     * The rule's ID, a UUID.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * The addresses the rule applies to, in CIDR notation.
+     */
+    ipAddresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The first port of the range.
+     */
+    portFrom?: pulumi.Input<number | undefined>;
+    /**
+     * The last port of the range, or null when the rule matches only `portFrom`.
+     */
+    portTo?: pulumi.Input<number | undefined>;
+    /**
+     * The IP protocol the rule matches. 'any' matches every protocol.
+     */
+    protocol?: pulumi.Input<string | undefined>;
+}
+
 export interface HeartbeatMetadata {
     values?: pulumi.Input<pulumi.Input<inputs.HeartbeatMetadataValue>[] | undefined>;
 }
@@ -4321,6 +4525,420 @@ export interface IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateHeaders
     value?: pulumi.Input<string | undefined>;
 }
 
+export interface KafkaBroker {
+    diskUsedBytes?: pulumi.Input<number | undefined>;
+    hostname?: pulumi.Input<string | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    lastSeenAt?: pulumi.Input<string | undefined>;
+    nodeId?: pulumi.Input<string | undefined>;
+    privateIps?: pulumi.Input<pulumi.Input<inputs.KafkaBrokerPrivateIp>[] | undefined>;
+    /**
+     * Valid values: 'provisioning', 'starting', 'running', 'down'.
+     */
+    status?: pulumi.Input<string | undefined>;
+    underReplicatedPartitions?: pulumi.Input<number | undefined>;
+}
+
+export interface KafkaBrokerPrivateIp {
+    ipAddress?: pulumi.Input<string | undefined>;
+    networkId?: pulumi.Input<string | undefined>;
+}
+
+export interface KafkaEndpoint {
+    bootstrapServers?: pulumi.Input<string | undefined>;
+    brokers?: pulumi.Input<pulumi.Input<inputs.KafkaEndpointBroker>[] | undefined>;
+    hostname?: pulumi.Input<string | undefined>;
+    port?: pulumi.Input<number | undefined>;
+    publicBootstrapServers?: pulumi.Input<string | undefined>;
+    publicBrokers?: pulumi.Input<pulumi.Input<inputs.KafkaEndpointPublicBroker>[] | undefined>;
+    publicHostname?: pulumi.Input<string | undefined>;
+    publicPort?: pulumi.Input<number | undefined>;
+    saslMechanism?: pulumi.Input<string | undefined>;
+    securityProtocol?: pulumi.Input<string | undefined>;
+}
+
+export interface KafkaEndpointBroker {
+    hostname?: pulumi.Input<string | undefined>;
+    nodeId?: pulumi.Input<string | undefined>;
+}
+
+export interface KafkaEndpointPublicBroker {
+    hostname?: pulumi.Input<string | undefined>;
+    nodeId?: pulumi.Input<string | undefined>;
+}
+
+export interface KafkaTopicSummary {
+    budgetBytes?: pulumi.Input<number | undefined>;
+    /**
+     * Valid values: 'delete', 'compact', 'compact_delete'.
+     */
+    cleanupPolicy?: pulumi.Input<string | undefined>;
+    createdAt?: pulumi.Input<string | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    maxMessageBytes?: pulumi.Input<number | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    partitions?: pulumi.Input<number | undefined>;
+    replicationFactor?: pulumi.Input<number | undefined>;
+    retentionBytes?: pulumi.Input<number | undefined>;
+    retentionMs?: pulumi.Input<number | undefined>;
+    updatedAt?: pulumi.Input<string | undefined>;
+}
+
+export interface KafkaUserPrivilege {
+    /**
+     * What the user can do on the matching topics. 'consume': Read and describe the matching topics, and join consumer groups. 'produce': Write and describe the matching topics, and use transactions and the `enable.idempotence` producer setting. 'produce_consume': Both 'consume' and 'produce'.
+     */
+    permission: pulumi.Input<string>;
+    /**
+     * A topic name, or a prefix followed by a trailing `*`, made of letters, digits, dots, hyphens and underscores, up to 249 characters. `*` alone matches every topic.
+     */
+    topicPattern: pulumi.Input<string>;
+}
+
+export interface KafkaUserSummary {
+    createdAt?: pulumi.Input<string | undefined>;
+    defaultUser?: pulumi.Input<boolean | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    privileges?: pulumi.Input<pulumi.Input<inputs.KafkaUserSummaryPrivilege>[] | undefined>;
+    updatedAt?: pulumi.Input<string | undefined>;
+    username?: pulumi.Input<string | undefined>;
+}
+
+export interface KafkaUserSummaryPrivilege {
+    /**
+     * Valid values: 'consume', 'produce', 'produce_consume'.
+     */
+    permission?: pulumi.Input<string | undefined>;
+    topicPattern?: pulumi.Input<string | undefined>;
+}
+
+export interface KubernetesClusterEndpoint {
+    /**
+     * The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs.
+     */
+    apiAllowedCidrs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The host name of the Kubernetes API.
+     */
+    hostname?: pulumi.Input<string | undefined>;
+    /**
+     * The port of the Kubernetes API, always '6443'.
+     */
+    port?: pulumi.Input<number | undefined>;
+}
+
+export interface KubernetesClusterNodePool {
+    /**
+     * The node pool's ID, a UUID.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().
+     */
+    labels?: pulumi.Input<string | undefined>;
+    /**
+     * The node pool's name.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * How many workers the node pool should have.
+     */
+    nodeCount?: pulumi.Input<number | undefined>;
+    /**
+     * The node pool's workers.
+     */
+    nodes?: pulumi.Input<pulumi.Input<inputs.KubernetesClusterNodePoolNode>[] | undefined>;
+    /**
+     * How many workers of the node pool are 'ready'.
+     */
+    nodesReady?: pulumi.Input<number | undefined>;
+    /**
+     * How a change of size is going while the node pool is `scaling`, or null otherwise.
+     */
+    scaling?: pulumi.Input<inputs.KubernetesClusterNodePoolScaling | undefined>;
+    /**
+     * The server type of the workers.
+     */
+    serverType?: pulumi.Input<string | undefined>;
+    /**
+     * The node pool's state. A node pool that's 'active' can still have workers that aren't ready. Valid values: 'active', 'scaling', 'deleting', 'destroyed'.
+     */
+    status?: pulumi.Input<string | undefined>;
+    /**
+     * Why the node pool has fewer workers than `nodeCount`, or null.
+     */
+    statusMessage?: pulumi.Input<string | undefined>;
+    /**
+     * The Kubernetes taints of the workers.
+     */
+    taints?: pulumi.Input<pulumi.Input<inputs.KubernetesClusterNodePoolTaint>[] | undefined>;
+}
+
+export interface KubernetesClusterNodePoolNode {
+    /**
+     * The worker's ID.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * When we last saw the worker ready.
+     */
+    lastSeenAt?: pulumi.Input<string | undefined>;
+    /**
+     * The worker's name in Kubernetes.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the server that runs the worker, or null while the worker is 'queued'.
+     */
+    serverId?: pulumi.Input<string | undefined>;
+    /**
+     * The worker's state. Valid values: 'queued', 'provisioning', 'joining', 'ready', 'not_ready', 'draining', 'replacing', 'destroyed'.
+     */
+    status?: pulumi.Input<string | undefined>;
+    /**
+     * The Kubernetes version the worker reports.
+     */
+    version?: pulumi.Input<string | undefined>;
+}
+
+export interface KubernetesClusterNodePoolScaling {
+    /**
+     * When we expect the change to be done.
+     */
+    estimatedReadyAt?: pulumi.Input<string | undefined>;
+    /**
+     * The number of workers before the change.
+     */
+    from?: pulumi.Input<number | undefined>;
+    /**
+     * When the change started.
+     */
+    startedAt?: pulumi.Input<string | undefined>;
+    /**
+     * The `nodeCount` to reach.
+     */
+    to?: pulumi.Input<number | undefined>;
+}
+
+export interface KubernetesClusterNodePoolTaint {
+    /**
+     * What the taint does to pods that don't tolerate it, as in Kubernetes. Valid values: `NoSchedule`, `PreferNoSchedule`, `NoExecute`.
+     */
+    effect?: pulumi.Input<string | undefined>;
+    /**
+     * The taint's key.
+     */
+    key?: pulumi.Input<string | undefined>;
+    /**
+     * The taint's value, or null when the taint has none.
+     */
+    value?: pulumi.Input<string | undefined>;
+}
+
+export interface KubernetesNodePoolNode {
+    /**
+     * The worker's ID. Use it to recycle the worker.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * When we last saw the worker ready.
+     */
+    lastSeenAt?: pulumi.Input<string | undefined>;
+    /**
+     * The worker's name in Kubernetes.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the server that runs the worker, or null while the worker is 'queued'.
+     */
+    serverId?: pulumi.Input<string | undefined>;
+    /**
+     * The worker's state. 'queued': We'll create the worker. 'provisioning': We're creating the worker's server. 'joining': The worker is joining the cluster. 'ready': The worker is ready in Kubernetes. 'not_ready': The worker joined, but Kubernetes reports it as not ready. 'draining': We're moving pods off the worker before we remove it. 'replacing': We're creating a new worker to replace this one. 'destroyed': The worker is removed.
+     */
+    status?: pulumi.Input<string | undefined>;
+    /**
+     * The Kubernetes version the worker reports.
+     */
+    version?: pulumi.Input<string | undefined>;
+}
+
+export interface KubernetesNodePoolScaling {
+    /**
+     * When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+     */
+    estimatedReadyAt?: pulumi.Input<string | undefined>;
+    /**
+     * The number of workers before the change.
+     */
+    from?: pulumi.Input<number | undefined>;
+    /**
+     * When the change started.
+     */
+    startedAt?: pulumi.Input<string | undefined>;
+    /**
+     * The `nodeCount` to reach.
+     */
+    to?: pulumi.Input<number | undefined>;
+}
+
+export interface KubernetesNodePoolTaint {
+    /**
+     * What the taint does to pods that don't tolerate it, as in Kubernetes. Valid values: `NoSchedule`, `PreferNoSchedule`, `NoExecute`.
+     */
+    effect: pulumi.Input<string>;
+    /**
+     * The taint's key.
+     */
+    key: pulumi.Input<string>;
+    /**
+     * The taint's value, or null when the taint has none.
+     */
+    value?: pulumi.Input<string | undefined>;
+}
+
+export interface LoadBalancerPrivateIp {
+    ipAddress?: pulumi.Input<string | undefined>;
+    networkId?: pulumi.Input<string | undefined>;
+}
+
+export interface LoadBalancerPublicIp {
+    ip?: pulumi.Input<string | undefined>;
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface LoadBalancerServiceHealthCheck {
+    /**
+     * The hostname we send in the `Host` header of an HTTP check.
+     */
+    domain?: pulumi.Input<string | undefined>;
+    /**
+     * How often we check each target, 2–3600 seconds.
+     */
+    intervalSeconds?: pulumi.Input<number | undefined>;
+    /**
+     * The path an HTTP check requests, starting with `/`, with no spaces or quotes.
+     */
+    path?: pulumi.Input<string | undefined>;
+    /**
+     * The port we check, 1–65535. Without it, we check `destinationPort`.
+     */
+    port?: pulumi.Input<number | undefined>;
+    /**
+     * How we check the targets. 'tcp': Checks that the target accepts a TCP connection. The default for 'tcp' and 'udp' services. 'http': Sends an HTTP request to the target. The default for 'http' and 'https' services. On a 'tcp' or 'udp' service, an 'http' check needs its own `port`, different from `destinationPort`.
+     */
+    protocol?: pulumi.Input<string | undefined>;
+    /**
+     * Text the response must contain, at most 255 characters with no line breaks or quotes.
+     */
+    response?: pulumi.Input<string | undefined>;
+    /**
+     * How many checks in a row must fail before a target is down, 1–10.
+     */
+    retries?: pulumi.Input<number | undefined>;
+    /**
+     * The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+     */
+    statusCodes?: pulumi.Input<string | undefined>;
+    /**
+     * The check timeout in seconds, 1–60.
+     */
+    timeoutSeconds?: pulumi.Input<number | undefined>;
+    /**
+     * Whether checks connect with TLS.
+     */
+    tls?: pulumi.Input<boolean | undefined>;
+}
+
+export interface LoadBalancerServiceSummary {
+    certificateIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    createdAt?: pulumi.Input<string | undefined>;
+    destinationPort?: pulumi.Input<number | undefined>;
+    healthCheck?: pulumi.Input<inputs.LoadBalancerServiceSummaryHealthCheck | undefined>;
+    httpTimeoutSeconds?: pulumi.Input<number | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    listenPort?: pulumi.Input<number | undefined>;
+    /**
+     * Valid values: 'tcp', 'http', 'https', 'udp'.
+     */
+    protocol?: pulumi.Input<string | undefined>;
+    /**
+     * Valid values: 'disabled', 'v1', 'v2'.
+     */
+    proxyProtocol?: pulumi.Input<string | undefined>;
+    redirectHttp?: pulumi.Input<boolean | undefined>;
+    stickyCookieLifetimeSeconds?: pulumi.Input<number | undefined>;
+    stickyCookieName?: pulumi.Input<string | undefined>;
+    stickySessions?: pulumi.Input<boolean | undefined>;
+    targetHealths?: pulumi.Input<pulumi.Input<inputs.LoadBalancerServiceSummaryTargetHealth>[] | undefined>;
+    updatedAt?: pulumi.Input<string | undefined>;
+}
+
+export interface LoadBalancerServiceSummaryHealthCheck {
+    domain?: pulumi.Input<string | undefined>;
+    intervalSeconds?: pulumi.Input<number | undefined>;
+    path?: pulumi.Input<string | undefined>;
+    port?: pulumi.Input<number | undefined>;
+    /**
+     * Valid values: 'tcp', 'http'.
+     */
+    protocol?: pulumi.Input<string | undefined>;
+    response?: pulumi.Input<string | undefined>;
+    retries?: pulumi.Input<number | undefined>;
+    statusCodes?: pulumi.Input<string | undefined>;
+    timeoutSeconds?: pulumi.Input<number | undefined>;
+    tls?: pulumi.Input<boolean | undefined>;
+}
+
+export interface LoadBalancerServiceSummaryTargetHealth {
+    serverId?: pulumi.Input<string | undefined>;
+    serviceId?: pulumi.Input<string | undefined>;
+    /**
+     * Valid values: 'up', 'down', 'unknown'.
+     */
+    state?: pulumi.Input<string | undefined>;
+    stateChangedAt?: pulumi.Input<string | undefined>;
+    statusMessage?: pulumi.Input<string | undefined>;
+}
+
+export interface LoadBalancerServiceTargetHealth {
+    /**
+     * The ID of the target server.
+     */
+    serverId?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the service.
+     */
+    serviceId?: pulumi.Input<string | undefined>;
+    /**
+     * Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
+     */
+    state?: pulumi.Input<string | undefined>;
+    /**
+     * When `state` last changed, or null.
+     */
+    stateChangedAt?: pulumi.Input<string | undefined>;
+    /**
+     * Why the target is down, or null.
+     */
+    statusMessage?: pulumi.Input<string | undefined>;
+}
+
+export interface LoadBalancerTargetSummary {
+    createdAt?: pulumi.Input<string | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Written as JSON, with jsonencode().
+     */
+    selector?: pulumi.Input<string | undefined>;
+    serverId?: pulumi.Input<string | undefined>;
+    /**
+     * Valid values: 'server', 'label_selector'.
+     */
+    type?: pulumi.Input<string | undefined>;
+    updatedAt?: pulumi.Input<string | undefined>;
+    usePrivateIp?: pulumi.Input<boolean | undefined>;
+}
+
 export interface MetadataValue {
     /**
      * Referenced user's e-mail, returned for a User. A user can also be found by e-mail.
@@ -4384,6 +5002,109 @@ export interface MonitorRequestHeader {
      * The header value, like `application/json`.
      */
     value?: pulumi.Input<string | undefined>;
+}
+
+export interface MySQLEndpoint {
+    /**
+     * The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+     */
+    hostname?: pulumi.Input<string | undefined>;
+    /**
+     * The port to connect to, '3306'.
+     */
+    port?: pulumi.Input<number | undefined>;
+    /**
+     * The primary's addresses in your networks.
+     */
+    privateIps?: pulumi.Input<pulumi.Input<inputs.MySQLEndpointPrivateIp>[] | undefined>;
+    /**
+     * The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary's public addresses.
+     */
+    publicHostname?: pulumi.Input<string | undefined>;
+    /**
+     * The primary's public addresses, empty when `publicAccess` is off.
+     */
+    publicIps?: pulumi.Input<pulumi.Input<inputs.MySQLEndpointPublicIp>[] | undefined>;
+}
+
+export interface MySQLEndpointPrivateIp {
+    /**
+     * The address in that network.
+     */
+    ipAddress?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the network.
+     */
+    networkId?: pulumi.Input<string | undefined>;
+}
+
+export interface MySQLEndpointPublicIp {
+    /**
+     * The public address.
+     */
+    ip?: pulumi.Input<string | undefined>;
+    /**
+     * Whether it's an 'ipv4' or 'ipv6' address.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface MySQLMember {
+    createdAt?: pulumi.Input<string | undefined>;
+    diskUsedBytes?: pulumi.Input<number | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    privateIps?: pulumi.Input<pulumi.Input<inputs.MySQLMemberPrivateIp>[] | undefined>;
+    replicationLagSeconds?: pulumi.Input<number | undefined>;
+    /**
+     * Valid values: 'primary', 'replica'.
+     */
+    role?: pulumi.Input<string | undefined>;
+    /**
+     * Valid values: 'provisioning', 'syncing', 'running', 'down'.
+     */
+    status?: pulumi.Input<string | undefined>;
+}
+
+export interface MySQLMemberPrivateIp {
+    ipAddress?: pulumi.Input<string | undefined>;
+    networkId?: pulumi.Input<string | undefined>;
+}
+
+export interface ObjectCacheBucketSummary {
+    /**
+     * The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to 'origin_bucket'.
+     */
+    name?: pulumi.Input<string | undefined>;
+    originAccessKeyId: pulumi.Input<string>;
+    originBucket: pulumi.Input<string>;
+    /**
+     * The URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can't have a path, a query or a username.
+     */
+    originEndpoint: pulumi.Input<string>;
+    originForcePathStyle?: pulumi.Input<boolean | undefined>;
+    /**
+     * The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+     */
+    originPrefix?: pulumi.Input<string | undefined>;
+    originRegion?: pulumi.Input<string | undefined>;
+    originSecretAccessKey: pulumi.Input<string>;
+}
+
+export interface ObjectCacheEndpoints {
+    privates?: pulumi.Input<pulumi.Input<inputs.ObjectCacheEndpointsPrivate>[] | undefined>;
+    public?: pulumi.Input<inputs.ObjectCacheEndpointsPublic | undefined>;
+}
+
+export interface ObjectCacheEndpointsPrivate {
+    ipAddress?: pulumi.Input<string | undefined>;
+    networkId?: pulumi.Input<string | undefined>;
+    url?: pulumi.Input<string | undefined>;
+}
+
+export interface ObjectCacheEndpointsPublic {
+    hostname?: pulumi.Input<string | undefined>;
+    records?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    url?: pulumi.Input<string | undefined>;
 }
 
 export interface OnCallRotationWorkingHour {
@@ -4518,6 +5239,242 @@ export interface OnCallScheduleSlackGroupUnconnectedUser {
      * The user's last name, or null when it isn't set.
      */
     lastName?: pulumi.Input<string | undefined>;
+}
+
+export interface PostgresEndpoint {
+    /**
+     * The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+     */
+    hostname?: pulumi.Input<string | undefined>;
+    /**
+     * The port for connections through PgBouncer, '6432'.
+     */
+    pooledPort?: pulumi.Input<number | undefined>;
+    /**
+     * The port for direct connections, '5432'.
+     */
+    port?: pulumi.Input<number | undefined>;
+    /**
+     * The primary's addresses in your networks.
+     */
+    privateIps?: pulumi.Input<pulumi.Input<inputs.PostgresEndpointPrivateIp>[] | undefined>;
+    /**
+     * The hostname to connect to from the internet, which resolves to the primary's public addresses. `publicHostname` is null when `publicAccess` is off.
+     */
+    publicHostname?: pulumi.Input<string | undefined>;
+    /**
+     * The public addresses, when `publicAccess` is on.
+     */
+    publicIps?: pulumi.Input<pulumi.Input<inputs.PostgresEndpointPublicIp>[] | undefined>;
+}
+
+export interface PostgresEndpointPrivateIp {
+    /**
+     * The address in that network.
+     */
+    ipAddress?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the network.
+     */
+    networkId?: pulumi.Input<string | undefined>;
+}
+
+export interface PostgresEndpointPublicIp {
+    /**
+     * The public address.
+     */
+    ip?: pulumi.Input<string | undefined>;
+    /**
+     * Whether it's an 'ipv4' or 'ipv6' address.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface PostgresMember {
+    /**
+     * When the member was created.
+     */
+    createdAt?: pulumi.Input<string | undefined>;
+    /**
+     * The disk space the member uses, in bytes.
+     */
+    diskUsedBytes?: pulumi.Input<number | undefined>;
+    /**
+     * The member's ID.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * The member's addresses in your networks.
+     */
+    privateIps?: pulumi.Input<pulumi.Input<inputs.PostgresMemberPrivateIp>[] | undefined>;
+    /**
+     * How far the replica is behind the primary, in seconds, or null on the primary.
+     */
+    replicationLagSeconds?: pulumi.Input<number | undefined>;
+    /**
+     * Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
+     */
+    role?: pulumi.Input<string | undefined>;
+    /**
+     * The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+     */
+    status?: pulumi.Input<string | undefined>;
+}
+
+export interface PostgresMemberPrivateIp {
+    /**
+     * The address in that network.
+     */
+    ipAddress?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the network.
+     */
+    networkId?: pulumi.Input<string | undefined>;
+}
+
+export interface PostgresUserSummary {
+    createdAt?: pulumi.Input<string | undefined>;
+    defaultUser?: pulumi.Input<boolean | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    privileges?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    username?: pulumi.Input<string | undefined>;
+}
+
+export interface ReservedIpServer {
+    /**
+     * The server's ID.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * The server's name.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * The server's status, such as 'running'.
+     */
+    status?: pulumi.Input<string | undefined>;
+}
+
+export interface ServerCloudflareRecord {
+    /**
+     * The record's name.
+     */
+    aRecord?: pulumi.Input<string | undefined>;
+    /**
+     * The Cloudflare zone of the record.
+     */
+    domain?: pulumi.Input<string | undefined>;
+    /**
+     * The record's ID.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Whether Cloudflare proxies the record.
+     */
+    proxied?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether we've created the record, 'pending', 'created' or 'failed'.
+     */
+    status?: pulumi.Input<string | undefined>;
+    /**
+     * The record's TTL in seconds. '1' means automatic.
+     */
+    ttl?: pulumi.Input<number | undefined>;
+    /**
+     * The record type, `A`, `AAAA` or `CNAME`.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface ServerConnectionTracking {
+    /**
+     * The most connections the server can have at once, 60,000 per vCPU of its type.
+     */
+    budget?: pulumi.Input<number | undefined>;
+    /**
+     * How many connections the server had at the last count, or null before the first count.
+     */
+    entries?: pulumi.Input<number | undefined>;
+    /**
+     * When we last counted the connections. We count once a minute.
+     */
+    measuredAt?: pulumi.Input<string | undefined>;
+    /**
+     * Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget.
+     */
+    overBudget?: pulumi.Input<boolean | undefined>;
+}
+
+export interface ServerIpAddress {
+    /**
+     * The ID of the address on the server.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * The address.
+     */
+    ip?: pulumi.Input<string | undefined>;
+    /**
+     * The reverse DNS name, or null.
+     */
+    ptrRecord?: pulumi.Input<string | undefined>;
+    /**
+     * Whether it's a reserved IP.
+     */
+    reservedIp?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether it's an 'ipv4' or 'ipv6' address.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface ServerLock {
+    /**
+     * More about the lock, or null.
+     */
+    details?: pulumi.Input<string | undefined>;
+    /**
+     * When we locked the server.
+     */
+    lockedAt?: pulumi.Input<string | undefined>;
+    /**
+     * Why we locked the server. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+     */
+    reason?: pulumi.Input<string | undefined>;
+}
+
+export interface ServerPoolDefaults {
+    /**
+     * The IDs of the firewalls to attach.
+     */
+    firewallIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Tags as string pairs. Written as JSON, with jsonencode().
+     */
+    metadata?: pulumi.Input<string | undefined>;
+    /**
+     * The IDs of the private networks to join.
+     */
+    networkIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The slugs of the SSH keys to add.
+     */
+    sshKeys?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface ServerPrivateIpItem {
+    /**
+     * The ID of the address on the server.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * The address in that network.
+     */
+    ip?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the network.
+     */
+    networkId?: pulumi.Input<string | undefined>;
 }
 
 export interface SourceCustomBucket {
@@ -4671,7 +5628,7 @@ export interface StatusPageSectionResource {
      */
     resourceId?: pulumi.Input<string | undefined>;
     /**
-     * Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
+     * Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that creates incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
      */
     resourceType?: pulumi.Input<string | undefined>;
     /**
@@ -4780,4 +5737,106 @@ export interface StatusPageSectionResourceMarkAsDownMetadataRuleValue {
      * The plain value, when `type` is `String`.
      */
     value?: pulumi.Input<string | undefined>;
+}
+
+export interface ValkeyEndpoint {
+    /**
+     * The hostname to connect to from your private networks. Always points at the current primary's addresses in those networks.
+     */
+    hostname?: pulumi.Input<string | undefined>;
+    /**
+     * The port without TLS on private networks, '6379'.
+     */
+    port?: pulumi.Input<number | undefined>;
+    /**
+     * The primary's addresses in the attached private networks.
+     */
+    privateIps?: pulumi.Input<pulumi.Input<inputs.ValkeyEndpointPrivateIp>[] | undefined>;
+    /**
+     * The hostname to connect to from the internet, on the public TLS endpoint, or null when `publicAccess` is off. Always points at the current primary's public IP addresses.
+     */
+    publicHostname?: pulumi.Input<string | undefined>;
+    /**
+     * The primary's public IP addresses, empty when `publicAccess` is off.
+     */
+    publicIps?: pulumi.Input<pulumi.Input<inputs.ValkeyEndpointPublicIp>[] | undefined>;
+    /**
+     * The public TLS port, '6380', or null when `publicAccess` is off.
+     */
+    tlsPort?: pulumi.Input<number | undefined>;
+}
+
+export interface ValkeyEndpointPrivateIp {
+    /**
+     * The primary's IP address in that network.
+     */
+    ipAddress?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the private network.
+     */
+    networkId?: pulumi.Input<string | undefined>;
+}
+
+export interface ValkeyEndpointPublicIp {
+    /**
+     * The public IP address.
+     */
+    ip?: pulumi.Input<string | undefined>;
+    /**
+     * The address type, 'ipv4' or 'ipv6'.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface ValkeyMember {
+    /**
+     * When the member was created.
+     */
+    createdAt?: pulumi.Input<string | undefined>;
+    /**
+     * The member's ID.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * The member's addresses in the attached private networks.
+     */
+    privateIps?: pulumi.Input<pulumi.Input<inputs.ValkeyMemberPrivateIp>[] | undefined>;
+    /**
+     * How far the replica is behind the primary, in bytes, or null for the primary.
+     */
+    replicationLagBytes?: pulumi.Input<number | undefined>;
+    /**
+     * The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
+     */
+    role?: pulumi.Input<string | undefined>;
+    /**
+     * The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+     */
+    status?: pulumi.Input<string | undefined>;
+}
+
+export interface ValkeyMemberPrivateIp {
+    /**
+     * The member's IP address in that network.
+     */
+    ipAddress?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the private network.
+     */
+    networkId?: pulumi.Input<string | undefined>;
+}
+
+export interface VolumeLock {
+    /**
+     * More about the lock, or null.
+     */
+    details?: pulumi.Input<string | undefined>;
+    /**
+     * When we locked the volume.
+     */
+    lockedAt?: pulumi.Input<string | undefined>;
+    /**
+     * Why we locked the volume. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+     */
+    reason?: pulumi.Input<string | undefined>;
 }

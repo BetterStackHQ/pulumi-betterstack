@@ -13,26 +13,42 @@ A dashboard of charts visualizing logs, metrics, and traces.
 
 ## Example Usage
 
-### Create a dashboard
+### Put a dashboard in a group, with variables
 
 ```terraform
-resource "betterstack_dashboard" "example" {
+resource "betterstack_dashboard_group" "services" {
+  name = "Services"
+}
+
+resource "betterstack_dashboard" "checkout" {
   name               = "Checkout service"
-  dashboard_group_id = "789"
+  dashboard_group_id = betterstack_dashboard_group.services.id
   refresh_interval   = 60
   date_range_from    = "now-1h"
   date_range_to      = "now"
-  variables          = [{ name = "environment", variable_type = "string", values = ["production"], default_values = ["production"] }, { name = "service", variable_type = "select_with_sql", sql_definition = "JSONExtractString(raw, 'service')", allow_multiple_values = true }]
+  variables = [
+    { name = "environment", variable_type = "string", values = ["production"], default_values = ["production"] },
+    { name = "service", variable_type = "select_with_sql", sql_definition = "JSONExtractString(raw, 'service')", allow_multiple_values = true },
+  ]
 }
 ```
 
-### From the PostgreSQL template for a source
+### Set up the PostgreSQL template for a source
 
 ```terraform
-resource "betterstack_dashboard" "from_the_postgresql_template_for_a_source" {
+resource "betterstack_source" "orders_db" {
+  name     = "Orders database"
+  platform = "postgresql"
+}
+
+data "betterstack_dashboard_template" "postgresql" {
+  name = "PostgreSQL"
+}
+
+resource "betterstack_dashboard" "orders_db" {
   name                = "Orders database"
-  template_id         = "612064"
-  source_id           = "67"
+  template_id         = data.betterstack_dashboard_template.postgresql.id
+  source_id           = betterstack_source.orders_db.id
   resource_group_name = "Databases"
 }
 ```
@@ -51,7 +67,15 @@ resource "betterstack_dashboard" "from_the_postgresql_template_for_a_source" {
 - `date_range_to` (String) Default range end, for example now. Defaults to `now`.
 - `source_eligibility_sql` (String, Computed) SQL that decides which sources this dashboard's charts can read. Returned when you get one dashboard.
 - `team_id` (String) Team that owns the dashboard, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
-- `variables` (Attributes List, Computed) The dashboard's variables, which chart queries use by name, such as `{{source}}`. Returned when you get one dashboard. See [Query variables](https://betterstack.com/docs/logs/dashboards/variables/). Every dashboard has the built-in `time`, `start_time`, `end_time` and `source` variables, which are added when you leave them out and keep their own type. An update replaces all variables, so a variable you leave out is removed, except the built-in ones. For a variable that already exists, any of `variable_type`, `default_values`, `sql_definition`, `structured_value` and `allow_multiple_values` you leave out keeps its value, and `null` clears any of them except `variable_type`. A variable's `values` aren't kept between updates, so send them again. A `source` variable keeps its sources when you leave out both `values` and `structured_value`. Changing `variable_type` clears the old `default_values`, `sql_definition` and `structured_value`. `sql_definition` is accepted only on `select_with_sql` and `multi_select_with_sql` variables. When a variable is saved with empty `values`, a `select_value` variable gets the first of its `default_values`, and a `string`, `number`, `boolean` or `sql_expression` variable gets all of them. A `select_with_sql` variable whose `sql_definition` is new or changed gets the first option its SQL returns. An ISO 8601 date in a `date` or `datetime` variable is saved in `values` as a Unix timestamp in microseconds. A new or changed `sql_definition` or filter `sql` runs against the selected source, and the change is refused when the query fails. (see [below for nested schema](#nestedatt--variables))
+- `variables` (Attributes List, Computed) The dashboard's variables, which chart queries use by name, such as `{{source}}`. Returned when you get one dashboard. See [Query variables](https://betterstack.com/docs/logs/dashboards/variables/). (see [below for nested schema](#nestedatt--variables))
+  - Built-in variables: Every dashboard has the built-in `time`, `start_time`, `end_time` and `source` variables, which are added when you leave them out and keep their own type.
+  - Updating: An update replaces all variables, so a variable you leave out is removed, except the built-in ones.
+  - Fields you leave out: For a variable that already exists, any of `variable_type`, `default_values`, `sql_definition`, `structured_value` and `allow_multiple_values` you leave out keeps its value, and `null` clears any of them except `variable_type`.
+  - `values`: A variable's `values` aren't kept between updates, so send them again. A `source` variable keeps its sources when you leave out both `values` and `structured_value`.
+  - Empty `values`: A `select_value` variable gets the first of its `default_values`, and a `string`, `number`, `boolean` or `sql_expression` variable gets all of them. A `select_with_sql` variable whose `sql_definition` is new or changed gets the first option its SQL returns.
+  - Changing `variable_type`: The old `default_values`, `sql_definition` and `structured_value` are cleared.
+  - `sql_definition`: Only `select_with_sql` and `multi_select_with_sql` variables accept a `sql_definition`. A new or changed `sql_definition` or filter `sql` runs against the selected source, and the change is refused when the query fails.
+  - Dates: An ISO 8601 date in a `date` or `datetime` variable is saved in `values` as a Unix timestamp in microseconds.
 - `template_id` (String, Forces replacement) ID of the dashboard template to create the dashboard from, as [List dashboard templates](https://betterstack.com/docs/logs/api/dashboards/templates/) lists it. The dashboard starts with the template's charts, sections, alerts, variables and settings. With `template_id`, creating a dashboard accepts `name`, `product`, `source_id`, either `dashboard_group_id` or `resource_group_name`, and `refresh_interval`, `date_range_from`, `date_range_to` and `source_eligibility_sql`, which replace the template's. `variables` isn't accepted with a template. Better Stack never returns it, so Terraform keeps the value you set.
 - `source_id` (String, Forces replacement) ID of the source or application to set the new dashboard up for, as [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/) or [List applications](https://betterstack.com/docs/errors/api/applications/list/) lists it. For a `rum` dashboard, `source_id` is an application's ID. With `source_id`, creating a dashboard accepts `name`, `product`, `template_id`, either `dashboard_group_id` or `resource_group_name`, and `refresh_interval`, `date_range_from`, `date_range_to` and `source_eligibility_sql`. `variables` isn't accepted with `source_id`. Better Stack never returns it, so Terraform keeps the value you set.
 - `product` (String, Forces replacement) The product the dashboard belongs to. Defaults to `telemetry`, and it can't be changed after create.

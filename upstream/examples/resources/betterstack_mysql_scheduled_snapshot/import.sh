@@ -1,0 +1,1 @@
+terraform import betterstack_mysql_scheduled_snapshot.example <mysql_id>/12345

@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetMonitor(ctx, &betterstack.LookupMonitorArgs{
-//				Url: pulumi.StringRef("https://uptime.betterstack.com"),
+//				PronounceableName: pulumi.StringRef("Uptime homepage"),
 //			}, nil)
 //			if err != nil {
 //				return err

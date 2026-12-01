@@ -138,7 +138,7 @@ namespace Pulumi.BetterStack
         public Output<bool> CriticalAlert { get; private set; } = null!;
 
         /// <summary>
-        /// Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        /// Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         /// </summary>
         [Output("deletionProtection")]
         public Output<bool> DeletionProtection { get; private set; } = null!;
@@ -345,7 +345,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? CriticalAlert { get; set; }
 
         /// <summary>
-        /// Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        /// Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         /// </summary>
         [Input("deletionProtection")]
         public Input<bool>? DeletionProtection { get; set; }
@@ -497,7 +497,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? CriticalAlert { get; set; }
 
         /// <summary>
-        /// Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        /// Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         /// </summary>
         [Input("deletionProtection")]
         public Input<bool>? DeletionProtection { get; set; }

@@ -234,14 +234,14 @@ public final class CollectorTargetArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The username used to connect, or null when not set. Accepted and returned only for &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39; and &#39;elasticsearch&#39;. Applies only when `kind` is &#39;postgres&#39; or &#39;pgbouncer&#39; or &#39;mysql&#39; or &#39;redis&#39; or &#39;mongodb&#39; or &#39;memcached&#39; or &#39;elasticsearch&#39;.
+     * The username for the connection, or null when not set. While Kubernetes annotations control the target, the collector gets the username as `annotations` shows instead. Accepted and returned only for &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39; and &#39;elasticsearch&#39;. Applies only when `kind` is &#39;postgres&#39; or &#39;pgbouncer&#39; or &#39;mysql&#39; or &#39;redis&#39; or &#39;mongodb&#39; or &#39;memcached&#39; or &#39;elasticsearch&#39;.
      * 
      */
     @Import(name="username")
     private @Nullable Output<String> username;
 
     /**
-     * @return The username used to connect, or null when not set. Accepted and returned only for &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39; and &#39;elasticsearch&#39;. Applies only when `kind` is &#39;postgres&#39; or &#39;pgbouncer&#39; or &#39;mysql&#39; or &#39;redis&#39; or &#39;mongodb&#39; or &#39;memcached&#39; or &#39;elasticsearch&#39;.
+     * @return The username for the connection, or null when not set. While Kubernetes annotations control the target, the collector gets the username as `annotations` shows instead. Accepted and returned only for &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39; and &#39;elasticsearch&#39;. Applies only when `kind` is &#39;postgres&#39; or &#39;pgbouncer&#39; or &#39;mysql&#39; or &#39;redis&#39; or &#39;mongodb&#39; or &#39;memcached&#39; or &#39;elasticsearch&#39;.
      * 
      */
     public Optional<Output<String>> username() {
@@ -661,7 +661,7 @@ public final class CollectorTargetArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param username The username used to connect, or null when not set. Accepted and returned only for &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39; and &#39;elasticsearch&#39;. Applies only when `kind` is &#39;postgres&#39; or &#39;pgbouncer&#39; or &#39;mysql&#39; or &#39;redis&#39; or &#39;mongodb&#39; or &#39;memcached&#39; or &#39;elasticsearch&#39;.
+         * @param username The username for the connection, or null when not set. While Kubernetes annotations control the target, the collector gets the username as `annotations` shows instead. Accepted and returned only for &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39; and &#39;elasticsearch&#39;. Applies only when `kind` is &#39;postgres&#39; or &#39;pgbouncer&#39; or &#39;mysql&#39; or &#39;redis&#39; or &#39;mongodb&#39; or &#39;memcached&#39; or &#39;elasticsearch&#39;.
          * 
          * @return builder
          * 
@@ -672,7 +672,7 @@ public final class CollectorTargetArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param username The username used to connect, or null when not set. Accepted and returned only for &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39; and &#39;elasticsearch&#39;. Applies only when `kind` is &#39;postgres&#39; or &#39;pgbouncer&#39; or &#39;mysql&#39; or &#39;redis&#39; or &#39;mongodb&#39; or &#39;memcached&#39; or &#39;elasticsearch&#39;.
+         * @param username The username for the connection, or null when not set. While Kubernetes annotations control the target, the collector gets the username as `annotations` shows instead. Accepted and returned only for &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39; and &#39;elasticsearch&#39;. Applies only when `kind` is &#39;postgres&#39; or &#39;pgbouncer&#39; or &#39;mysql&#39; or &#39;redis&#39; or &#39;mongodb&#39; or &#39;memcached&#39; or &#39;elasticsearch&#39;.
          * 
          * @return builder
          * 

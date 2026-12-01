@@ -102,6 +102,16 @@ namespace Pulumi.BetterStack
             set => _apiToken.Set(value);
         }
 
+        private static readonly __Value<string?> _availabilityZone = new __Value<string?>(() => __config.Get("availabilityZone"));
+        /// <summary>
+        /// The zone, such as us-west-2a. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
+        /// </summary>
+        public static string? AvailabilityZone
+        {
+            get => _availabilityZone.Get();
+            set => _availabilityZone.Set(value);
+        }
+
         private static readonly __Value<string?> _endpoint = new __Value<string?>(() => __config.Get("endpoint"));
         /// <summary>
         /// The API base URL to use instead of Better Stack's, such as a test server.

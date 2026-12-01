@@ -14,7 +14,7 @@ namespace Pulumi.BetterStack
     /// 
     /// ## Example Usage
     /// 
-    /// ### Create a dashboard section
+    /// ### Add a section for errors
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -24,9 +24,14 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var example = new BetterStack.DashboardSection("example", new()
+    ///     var app = new BetterStack.Dashboard("app", new()
     ///     {
-    ///         DashboardId = "1234",
+    ///         Name = "Production app",
+    ///     });
+    /// 
+    ///     var errors = new BetterStack.DashboardSection("errors", new()
+    ///     {
+    ///         DashboardId = app.Id,
     ///         Name = "Errors",
     ///         Y = 10,
     ///     });
@@ -34,7 +39,7 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// ### Collapsed below the last chart
+    /// ### Collapse a section below the last chart
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -44,9 +49,14 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var collapsedBelowTheLastChart = new BetterStack.DashboardSection("collapsed_below_the_last_chart", new()
+    ///     var app = new BetterStack.Dashboard("app", new()
     ///     {
-    ///         DashboardId = "1234",
+    ///         Name = "Production app",
+    ///     });
+    /// 
+    ///     var backgroundJobs = new BetterStack.DashboardSection("background_jobs", new()
+    ///     {
+    ///         DashboardId = app.Id,
     ///         Name = "Background jobs",
     ///         Collapsed = true,
     ///     });

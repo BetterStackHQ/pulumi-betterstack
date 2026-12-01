@@ -1,0 +1,1 @@
+terraform import betterstack_load_balancer_target.example <load_balancer_id>/12345

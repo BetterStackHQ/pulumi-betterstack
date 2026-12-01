@@ -1035,6 +1035,70 @@ func (keepTimeZoneName) PlanModifyString(ctx context.Context, req planmodifier.S
 	}
 }
 
+// keepFilledString and keepFilledInt64 plan an attribute the API sets by itself, which a plain
+// optional attribute would plan null on the next apply, its update sending that null and undoing
+// the value. With fillers (a dashboard's group, set by the resource_group_name it was created with),
+// the value in state stays while one of them is configured, and otherwise the attribute plans as any
+// optional one: null clears it. Without (a monitor's expiration settings, copied from the other
+// monitors of its domain), it stays until a configuration that set it removes it, which clears it.
+type keepFilledString struct{ fillers []string }
+
+func (keepFilledString) Description(context.Context) string { return keepFilledDescription }
+
+func (m keepFilledString) MarkdownDescription(ctx context.Context) string { return m.Description(ctx) }
+
+func (m keepFilledString) PlanModifyString(ctx context.Context, req planmodifier.StringRequest, resp *planmodifier.StringResponse) {
+	if req.State.Raw.IsNull() || req.Plan.Raw.IsNull() || !req.ConfigValue.IsNull() {
+		return
+	}
+	var private privateGetter
+	if req.Private != nil {
+		private = req.Private
+	}
+	if keepFilled(ctx, req.Config, private, req.Path, m.fillers) {
+		resp.PlanValue = req.StateValue
+	} else {
+		resp.PlanValue = types.StringNull()
+	}
+}
+
+type keepFilledInt64 struct{ fillers []string }
+
+func (keepFilledInt64) Description(context.Context) string { return keepFilledDescription }
+
+func (m keepFilledInt64) MarkdownDescription(ctx context.Context) string { return m.Description(ctx) }
+
+func (m keepFilledInt64) PlanModifyInt64(ctx context.Context, req planmodifier.Int64Request, resp *planmodifier.Int64Response) {
+	if req.State.Raw.IsNull() || req.Plan.Raw.IsNull() || !req.ConfigValue.IsNull() {
+		return
+	}
+	var private privateGetter
+	if req.Private != nil {
+		private = req.Private
+	}
+	if keepFilled(ctx, req.Config, private, req.Path, m.fillers) {
+		resp.PlanValue = req.StateValue
+	} else {
+		resp.PlanValue = types.Int64Null()
+	}
+}
+
+const keepFilledDescription = "Keeps the value the API set by itself until the configuration removes it."
+
+// keepFilled reports whether an unconfigured attribute keeps its value in state.
+func keepFilled(ctx context.Context, config tfsdk.Config, private privateGetter, p path.Path, fillers []string) bool {
+	if len(fillers) > 0 {
+		for _, name := range fillers {
+			var v attr.Value
+			if d := config.GetAttribute(ctx, path.Root(name), &v); !d.HasError() && v != nil && !v.IsNull() {
+				return true
+			}
+		}
+		return false
+	}
+	return !configuredBefore(ctx, private, p.String())
+}
+
 // keepVRLProgram plans the program in state when the configuration holds the same program without
 // the closing "." line the app appends, or with other surrounding whitespace (a heredoc's last newline),
 // as after a migration from the logtail provider, where state holds what the app stored.
@@ -1503,7 +1567,7 @@ func protectedLabel(ctx context.Context, state tfsdk.State, noun string) (label 
 // destroy, a removed resource or a replacement: one sentence, in the words of each tool's users.
 func protectedMessage(label string) string {
 	if pulumiNames != nil {
-		return "This update destroys " + label + " which is an irreversible action. Set deletionProtection: false and run pulumi up to allow destroying it."
+		return "This update destroys " + label + " which is an irreversible action. Set deletionProtection to false (DeletionProtection in Go and C#, deletion_protection in Python) and run pulumi up to allow destroying it."
 	}
 	return "This plan destroys " + label + " which is an irreversible action. Set deletion_protection = false and apply to allow destroying it."
 }
@@ -1928,6 +1992,142 @@ func rememberConfigured(ctx context.Context, config tfsdk.Config, private privat
 		return
 	}
 	diags.Append(private.SetKey(ctx, configuredKey, raw)...)
+}
+
+// answeredKey holds, per list, item id and field, what the last write sent and what the API answered
+// it with, for item fields the API stores in its own form (kept_as_written).
+const answeredKey = "answered"
+
+// writtenAnswer is one field's value as a write sent it and as the API answered it.
+type writtenAnswer struct {
+	Written string `json:"written"`
+	Answer  string `json:"answer"`
+}
+
+type privateStore interface {
+	privateGetter
+	privateSetter
+}
+
+// readAnswers is the record rememberAnswers keeps, empty when there is none.
+func readAnswers(ctx context.Context, private privateGetter) map[string]map[string]map[string]writtenAnswer {
+	answers := map[string]map[string]map[string]writtenAnswer{}
+	if private == nil {
+		return answers
+	}
+	if raw, d := private.GetKey(ctx, answeredKey); !d.HasError() && len(raw) > 0 {
+		_ = json.Unmarshal(raw, &answers)
+	}
+	return answers
+}
+
+// rememberAnswers records, for each item of the lists named in kept, each named field where the API's
+// answer to this write differs from the value written (state, before any read). A list the answer
+// doesn't hold keeps its earlier record, since the write didn't change it.
+func rememberAnswers(ctx context.Context, private privateStore, state tftypes.Value, out map[string]interface{}, kept map[string][]string, diags *diag.Diagnostics) {
+	if diags.HasError() || private == nil {
+		return
+	}
+	written := map[string]interface{}{}
+	if v, err := tftypesToAPI(state); err == nil {
+		written, _ = v.(map[string]interface{})
+	}
+	answers := readAnswers(ctx, private)
+	for list, fields := range kept {
+		read, answered := out[list].([]interface{})
+		if !answered {
+			continue
+		}
+		sent := map[string]map[string]interface{}{}
+		items, _ := written[list].([]interface{})
+		for _, item := range items {
+			if object, ok := item.(map[string]interface{}); ok {
+				if id := stringifyScalar(object["id"]); id != "" {
+					sent[id] = object
+				}
+			}
+		}
+		record := map[string]map[string]writtenAnswer{}
+		for _, item := range read {
+			object, ok := item.(map[string]interface{})
+			id := stringifyScalar(object["id"])
+			if !ok || id == "" || sent[id] == nil {
+				continue
+			}
+			for _, field := range fields {
+				answer, isString := object[field].(string)
+				if value, wrote := sent[id][field].(string); isString && wrote && value != answer {
+					if record[id] == nil {
+						record[id] = map[string]writtenAnswer{}
+					}
+					record[id][field] = writtenAnswer{Written: value, Answer: answer}
+				}
+			}
+		}
+		answers[list] = record
+	}
+	raw, err := json.Marshal(answers)
+	if err != nil {
+		return
+	}
+	diags.Append(private.SetKey(ctx, answeredKey, raw)...)
+}
+
+// keepAsWritten puts back, into a state just read, the value written for each item field whose read
+// is still the API's answer to that write (rememberAnswers): the API stores such a value in its own
+// form, so the read alone would plan the write again on every plan. A read that differs from the
+// answer (the item changed in the web app) stays as read and plans a change.
+func keepAsWritten(ctx context.Context, private privateGetter, current tftypes.Value, kept map[string][]string) tftypes.Value {
+	if current.IsNull() || !current.IsKnown() {
+		return current
+	}
+	answers := readAnswers(ctx, private)
+	var after map[string]tftypes.Value
+	if len(answers) == 0 || current.As(&after) != nil {
+		return current
+	}
+	for list := range kept {
+		now, hasList := after[list]
+		if !hasList || !now.IsKnown() || len(answers[list]) == 0 {
+			continue
+		}
+		var items []tftypes.Value
+		if now.As(&items) != nil {
+			continue
+		}
+		changed := false
+		for i, item := range items {
+			var attrs map[string]tftypes.Value
+			if item.As(&attrs) != nil || attrs == nil {
+				continue
+			}
+			for field, recorded := range answers[list][itemID(attrs)] {
+				value, present := attrs[field]
+				if !present || !value.IsKnown() || value.IsNull() {
+					continue
+				}
+				var read string
+				if value.As(&read) == nil && read == recorded.Answer {
+					attrs[field] = tftypes.NewValue(value.Type(), recorded.Written)
+					changed = true
+				}
+			}
+			items[i] = tftypes.NewValue(item.Type(), attrs)
+		}
+		if changed {
+			after[list] = tftypes.NewValue(now.Type(), items)
+		}
+	}
+	return tftypes.NewValue(current.Type(), after)
+}
+
+// itemID is a list item's known string "id", or "" when it has none.
+func itemID(attrs map[string]tftypes.Value) string {
+	var id string
+	if v, ok := attrs["id"]; !ok || !v.IsKnown() || v.IsNull() || v.As(&id) != nil {
+		return ""
+	}
+	return id
 }
 
 // warnKeptOnRemoval warns, for each of names the last apply configured and this configuration no

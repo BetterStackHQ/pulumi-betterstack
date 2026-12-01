@@ -48,11 +48,11 @@ export interface GetOnCallRotationArgs {
  */
 export interface GetOnCallRotationResult {
     /**
-     * When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now.
+     * The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now.
      */
     readonly applyFrom: string;
     /**
-     * Time zone that `applyFrom` is read in when it has no UTC offset. Defaults to UTC.
+     * Time zone for `applyFrom`. Ignored when `applyFrom` has a UTC offset.
      */
     readonly applyFromTimezone: string;
     /**

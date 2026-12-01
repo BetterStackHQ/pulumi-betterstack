@@ -16,7 +16,7 @@ import (
 //
 // ## Example Usage
 //
-// ### Create a severity
+// ### Call and text people for critical incidents
 //
 // ```go
 // package main
@@ -30,12 +30,10 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewSeverity(ctx, "example", &betterstack.SeverityArgs{
-//				Name:  pulumi.String("New severity"),
-//				Sms:   pulumi.Bool(false),
-//				Call:  pulumi.Bool(true),
-//				Email: pulumi.Bool(false),
-//				Push:  pulumi.Bool(true),
+//			_, err := betterstack.NewSeverity(ctx, "critical", &betterstack.SeverityArgs{
+//				Name: pulumi.String("Critical"),
+//				Call: pulumi.Bool(true),
+//				Sms:  pulumi.Bool(true),
 //			})
 //			if err != nil {
 //				return err
@@ -46,7 +44,7 @@ import (
 //
 // ```
 //
-// ### In a severity group
+// ### Group severities
 //
 // ```go
 // package main
@@ -60,19 +58,16 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			example, err := betterstack.NewSeverityGroup(ctx, "example", &betterstack.SeverityGroupArgs{
+//			customerFacing, err := betterstack.NewSeverityGroup(ctx, "customer_facing", &betterstack.SeverityGroupArgs{
 //				Name: pulumi.String("Customer-facing"),
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			_, err = betterstack.NewSeverity(ctx, "in_severity_group", &betterstack.SeverityArgs{
-//				Name:            pulumi.String("New severity"),
-//				Sms:             pulumi.Bool(false),
+//			_, err = betterstack.NewSeverity(ctx, "outage", &betterstack.SeverityArgs{
+//				Name:            pulumi.String("Customer-facing outage"),
 //				Call:            pulumi.Bool(true),
-//				Email:           pulumi.Bool(false),
-//				Push:            pulumi.Bool(true),
-//				SeverityGroupId: example.ID(),
+//				SeverityGroupId: customerFacing.ID(),
 //			})
 //			if err != nil {
 //				return err

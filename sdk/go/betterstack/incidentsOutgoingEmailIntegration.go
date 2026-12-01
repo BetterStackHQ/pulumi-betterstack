@@ -16,7 +16,7 @@ import (
 //
 // ## Example Usage
 //
-// ### E-mail a client's team with a custom subject
+// ### Custom subject
 //
 // ```go
 // package main
@@ -30,7 +30,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewIncidentsOutgoingEmailIntegration(ctx, "e_mail_a_client_s_team_with_a_custom_subject", &betterstack.IncidentsOutgoingEmailIntegrationArgs{
+//			_, err := betterstack.NewIncidentsOutgoingEmailIntegration(ctx, "custom_subject", &betterstack.IncidentsOutgoingEmailIntegrationArgs{
 //				Name: pulumi.String("Client distribution list"),
 //				Recipients: betterstack.IncidentsOutgoingEmailIntegrationRecipientArray{
 //					&betterstack.IncidentsOutgoingEmailIntegrationRecipientArgs{
@@ -58,7 +58,7 @@ import (
 //
 // ```
 //
-// ### E-mail executives only when incidents start and are resolved
+// ### Only start and resolve
 //
 // ```go
 // package main
@@ -72,7 +72,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewIncidentsOutgoingEmailIntegration(ctx, "e_mail_executives_only_when_incidents_start_and_are_resolved", &betterstack.IncidentsOutgoingEmailIntegrationArgs{
+//			_, err := betterstack.NewIncidentsOutgoingEmailIntegration(ctx, "only_start_and_resolve", &betterstack.IncidentsOutgoingEmailIntegrationArgs{
 //				Name: pulumi.String("Executive updates"),
 //				Recipients: betterstack.IncidentsOutgoingEmailIntegrationRecipientArray{
 //					&betterstack.IncidentsOutgoingEmailIntegrationRecipientArgs{

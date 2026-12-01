@@ -442,32 +442,32 @@ class DashboardChart(pulumi.CustomResource):
 
         ## Example Usage
 
-        ### Create a dashboard chart
+        ### Chart errors over time
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        example = betterstack.DashboardChart("example",
-            dashboard_id="1234",
+        app = betterstack.Dashboard("app", name="Production app")
+        errors = betterstack.DashboardChart("errors",
+            dashboard_id=app.id,
             chart_type=betterstack.DashboardChartChartType.LINE_CHART,
-            name="Log volume",
-            x=0,
-            y=4,
+            name="Errors",
             queries=[{
                 "query_type": "sql_expression",
-                "sql_query": "SELECT {{time}} as time, count(*) as value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} GROUP BY time",
+                "sql_query": "SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time",
             }])
         ```
 
-        ### Error count, red above 100
+        ### Show the error count in red above 100
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        error_count_red_above100 = betterstack.DashboardChart("error_count_red_above_100",
-            dashboard_id="1234",
+        app = betterstack.Dashboard("app", name="Production app")
+        error_count = betterstack.DashboardChart("error_count",
+            dashboard_id=app.id,
             chart_type=betterstack.DashboardChartChartType.NUMBER_CHART,
             name="Errors",
             w=3,
@@ -482,14 +482,15 @@ class DashboardChart(pulumi.CustomResource):
             }])
         ```
 
-        ### Runbook link as text
+        ### Link a runbook in a text chart
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        runbook_link_as_text = betterstack.DashboardChart("runbook_link_as_text",
-            dashboard_id="1234",
+        app = betterstack.Dashboard("app", name="Production app")
+        runbook = betterstack.DashboardChart("runbook",
+            dashboard_id=app.id,
             chart_type=betterstack.DashboardChartChartType.STATIC_TEXT_CHART,
             name="Runbook",
             x=0,
@@ -539,32 +540,32 @@ class DashboardChart(pulumi.CustomResource):
 
         ## Example Usage
 
-        ### Create a dashboard chart
+        ### Chart errors over time
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        example = betterstack.DashboardChart("example",
-            dashboard_id="1234",
+        app = betterstack.Dashboard("app", name="Production app")
+        errors = betterstack.DashboardChart("errors",
+            dashboard_id=app.id,
             chart_type=betterstack.DashboardChartChartType.LINE_CHART,
-            name="Log volume",
-            x=0,
-            y=4,
+            name="Errors",
             queries=[{
                 "query_type": "sql_expression",
-                "sql_query": "SELECT {{time}} as time, count(*) as value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} GROUP BY time",
+                "sql_query": "SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time",
             }])
         ```
 
-        ### Error count, red above 100
+        ### Show the error count in red above 100
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        error_count_red_above100 = betterstack.DashboardChart("error_count_red_above_100",
-            dashboard_id="1234",
+        app = betterstack.Dashboard("app", name="Production app")
+        error_count = betterstack.DashboardChart("error_count",
+            dashboard_id=app.id,
             chart_type=betterstack.DashboardChartChartType.NUMBER_CHART,
             name="Errors",
             w=3,
@@ -579,14 +580,15 @@ class DashboardChart(pulumi.CustomResource):
             }])
         ```
 
-        ### Runbook link as text
+        ### Link a runbook in a text chart
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        runbook_link_as_text = betterstack.DashboardChart("runbook_link_as_text",
-            dashboard_id="1234",
+        app = betterstack.Dashboard("app", name="Production app")
+        runbook = betterstack.DashboardChart("runbook",
+            dashboard_id=app.id,
             chart_type=betterstack.DashboardChartChartType.STATIC_TEXT_CHART,
             name="Runbook",
             x=0,

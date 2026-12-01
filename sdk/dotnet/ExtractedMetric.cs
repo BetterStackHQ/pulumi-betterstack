@@ -14,7 +14,7 @@ namespace Pulumi.BetterStack
     /// 
     /// ## Example Usage
     /// 
-    /// ### Create a metric
+    /// ### Chart request durations from your logs
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -24,9 +24,15 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var example = new BetterStack.ExtractedMetric("example", new()
+    ///     var app = new BetterStack.Source("app", new()
     ///     {
-    ///         SourceId = "123",
+    ///         Name = "Production app",
+    ///         Platform = BetterStack.SourcePlatform.Ubuntu,
+    ///     });
+    /// 
+    ///     var duration = new BetterStack.ExtractedMetric("duration", new()
+    ///     {
+    ///         SourceId = app.Id,
     ///         Name = "duration_ms",
     ///         SqlExpression = "JSONExtract(raw, 'message_json', 'duration_ms', 'Nullable(Float64)')",
     ///         Aggregations = new[]
@@ -41,7 +47,7 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// ### Create a label
+    /// ### Extract a label to filter by
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -51,11 +57,17 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var example = new BetterStack.ExtractedMetric("example", new()
+    ///     var app = new BetterStack.Source("app", new()
     ///     {
-    ///         SourceId = "123",
+    ///         Name = "Production app",
+    ///         Platform = BetterStack.SourcePlatform.Ubuntu,
+    ///     });
+    /// 
+    ///     var logType = new BetterStack.ExtractedMetric("log_type", new()
+    ///     {
+    ///         SourceId = app.Id,
     ///         Name = "log_type",
-    ///         SqlExpression = "JSONExtractString(raw, 'message_json', 'log_type')",
+    ///         SqlExpression = "JSONExtract(raw, 'message_json', 'log_type', 'Nullable(String)')",
     ///     });
     /// 
     /// });

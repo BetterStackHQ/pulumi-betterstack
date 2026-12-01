@@ -12,33 +12,33 @@ import * as utilities from "./utilities";
  *
  * ## Example Usage
  *
- * ### Create a dashboard chart
+ * ### Chart errors over time
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as betterstack from "@better_stack/pulumi";
  *
- * const example = new betterstack.DashboardChart("example", {
- *     dashboardId: "1234",
+ * const app = new betterstack.Dashboard("app", {name: "Production app"});
+ * const errors = new betterstack.DashboardChart("errors", {
+ *     dashboardId: app.id,
  *     chartType: betterstack.DashboardChartChartType.LineChart,
- *     name: "Log volume",
- *     x: 0,
- *     y: 4,
+ *     name: "Errors",
  *     queries: [{
  *         queryType: "sql_expression",
- *         sqlQuery: "SELECT {{time}} as time, count(*) as value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} GROUP BY time",
+ *         sqlQuery: "SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time",
  *     }],
  * });
  * ```
  *
- * ### Error count, red above 100
+ * ### Show the error count in red above 100
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as betterstack from "@better_stack/pulumi";
  *
- * const errorCountRedAbove100 = new betterstack.DashboardChart("error_count_red_above_100", {
- *     dashboardId: "1234",
+ * const app = new betterstack.Dashboard("app", {name: "Production app"});
+ * const errorCount = new betterstack.DashboardChart("error_count", {
+ *     dashboardId: app.id,
  *     chartType: betterstack.DashboardChartChartType.NumberChart,
  *     name: "Errors",
  *     w: 3,
@@ -54,14 +54,15 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
- * ### Runbook link as text
+ * ### Link a runbook in a text chart
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as betterstack from "@better_stack/pulumi";
  *
- * const runbookLinkAsText = new betterstack.DashboardChart("runbook_link_as_text", {
- *     dashboardId: "1234",
+ * const app = new betterstack.Dashboard("app", {name: "Production app"});
+ * const runbook = new betterstack.DashboardChart("runbook", {
+ *     dashboardId: app.id,
  *     chartType: betterstack.DashboardChartChartType.StaticTextChart,
  *     name: "Runbook",
  *     x: 0,

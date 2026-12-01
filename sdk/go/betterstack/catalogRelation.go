@@ -30,7 +30,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewCatalogRelation(ctx, "track_who_owns_each_service", &betterstack.CatalogRelationArgs{
+//			_, err := betterstack.NewCatalogRelation(ctx, "services", &betterstack.CatalogRelationArgs{
 //				Name: pulumi.String("Services"),
 //				Attributes: betterstack.CatalogRelationAttributeArray{
 //					&betterstack.CatalogRelationAttributeArgs{
@@ -65,7 +65,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewCatalogRelation(ctx, "match_alerts_by_service_and_environment_together", &betterstack.CatalogRelationArgs{
+//			_, err := betterstack.NewCatalogRelation(ctx, "service_environments", &betterstack.CatalogRelationArgs{
 //				Name:        pulumi.String("Service environments"),
 //				Description: pulumi.String("Who owns each service in each environment"),
 //				MatchMode:   pulumi.String(betterstack.CatalogRelationMatchModeAll),

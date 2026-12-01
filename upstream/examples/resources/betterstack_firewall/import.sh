@@ -1,0 +1,1 @@
+terraform import betterstack_firewall.example 12345

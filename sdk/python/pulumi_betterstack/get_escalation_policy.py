@@ -141,7 +141,7 @@ def get_escalation_policy(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_escalation_policy(name="Standard Escalation Policy")
+    example = betterstack.get_escalation_policy(name="On-call, then the whole team")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -177,7 +177,7 @@ def get_escalation_policy_output(id: pulumi.Input[Optional[Optional[_builtins.st
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_escalation_policy(name="Standard Escalation Policy")
+    example = betterstack.get_escalation_policy(name="On-call, then the whole team")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

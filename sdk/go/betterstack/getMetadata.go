@@ -29,6 +29,8 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetMetadata(ctx, &betterstack.LookupMetadataArgs{
 //				OwnerType: pulumi.StringRef("Monitor"),
+//				OwnerId:   pulumi.StringRef("2"),
+//				Key:       pulumi.StringRef("Owner"),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -53,6 +55,7 @@ func LookupMetadata(ctx *pulumi.Context, args *LookupMetadataArgs, opts ...pulum
 // A collection of arguments for invoking getMetadata.
 type LookupMetadataArgs struct {
 	Id        *string `pulumi:"id"`
+	Key       *string `pulumi:"key"`
 	OwnerId   *string `pulumi:"ownerId"`
 	OwnerType *string `pulumi:"ownerType"`
 	TeamId    *string `pulumi:"teamId"`
@@ -78,6 +81,7 @@ func LookupMetadataOutput(ctx *pulumi.Context, args LookupMetadataOutputArgs, op
 // A collection of arguments for invoking getMetadata.
 type LookupMetadataOutputArgs struct {
 	Id        pulumi.StringPtrInput `pulumi:"id"`
+	Key       pulumi.StringPtrInput `pulumi:"key"`
 	OwnerId   pulumi.StringPtrInput `pulumi:"ownerId"`
 	OwnerType pulumi.StringPtrInput `pulumi:"ownerType"`
 	TeamId    pulumi.StringPtrInput `pulumi:"teamId"`

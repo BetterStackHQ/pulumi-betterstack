@@ -1,3 +1,3 @@
 data "betterstack_application" "example" {
-  name = "example"
+  name = "new-web-app"
 }

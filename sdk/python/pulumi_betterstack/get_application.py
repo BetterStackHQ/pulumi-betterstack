@@ -375,7 +375,7 @@ def get_application(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_application(name="example")
+    example = betterstack.get_application(name="new-web-app")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -441,7 +441,7 @@ def get_application_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] =
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_application(name="example")
+    example = betterstack.get_application(name="new-web-app")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

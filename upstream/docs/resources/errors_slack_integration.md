@@ -10,7 +10,7 @@ description: |-
 An Error tracking Slack integration. The integration sets the Slack channel that gets error notifications, which errors reach the channel and how updates are posted.
 
 This resource takes over an object that already exists in Better Stack, named by its `id`, and
-applies the arguments you set to it. It never creates one.
+applies the arguments you set to it. The resource never creates one.
 
 Destroying this resource only removes it from Terraform state. Nothing changes in Better Stack.
 

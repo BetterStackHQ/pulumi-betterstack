@@ -1,0 +1,1 @@
+terraform import betterstack_valkey_scheduled_snapshot.example <valkey_id>/12345

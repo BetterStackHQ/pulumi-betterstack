@@ -16,7 +16,7 @@ import (
 //
 // ## Example Usage
 //
-// ### Create metadata
+// ### Tag a monitor with the team that owns it
 //
 // ```go
 // package main
@@ -30,18 +30,23 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewMetadata(ctx, "example", &betterstack.MetadataArgs{
-//				Key: pulumi.String("Key 1"),
+//			website, err := betterstack.NewMonitor(ctx, "website", &betterstack.MonitorArgs{
+//				Url:               pulumi.String("https://uptime.betterstack.com"),
+//				PronounceableName: pulumi.String("Website"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = betterstack.NewMetadata(ctx, "owner", &betterstack.MetadataArgs{
+//				OwnerType: pulumi.String("Monitor"),
+//				OwnerId:   website.ID(),
+//				Key:       pulumi.String("Owner"),
 //				Values: betterstack.MetadataValueArray{
 //					&betterstack.MetadataValueArgs{
-//						Value: pulumi.String("Value 1"),
-//					},
-//					&betterstack.MetadataValueArgs{
-//						Value: pulumi.String("Value 2"),
+//						Type:  pulumi.String("String"),
+//						Value: pulumi.String("Platform team"),
 //					},
 //				},
-//				OwnerId:   pulumi.String("2"),
-//				OwnerType: pulumi.String("Monitor"),
 //			})
 //			if err != nil {
 //				return err
@@ -52,7 +57,7 @@ import (
 //
 // ```
 //
-// ### Typed values
+// ### Point a monitor at the escalation policy that owns it
 //
 // ```go
 // package main
@@ -66,54 +71,47 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewMetadata(ctx, "typed_values", &betterstack.MetadataArgs{
-//				Key: pulumi.String("Key 1"),
-//				Values: betterstack.MetadataValueArray{
-//					&betterstack.MetadataValueArgs{
-//						Type:   pulumi.String("User"),
-//						ItemId: pulumi.String("u123"),
-//					},
-//					&betterstack.MetadataValueArgs{
-//						Type:  pulumi.String("User"),
-//						Email: pulumi.String("alice@example.com"),
+//			high, err := betterstack.GetSeverity(ctx, &betterstack.LookupSeverityArgs{
+//				Name: pulumi.StringRef("High severity"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			payments, err := betterstack.NewEscalationPolicy(ctx, "payments", &betterstack.EscalationPolicyArgs{
+//				Name: pulumi.String("Payments on-call"),
+//				Steps: betterstack.EscalationPolicyStepArray{
+//					&betterstack.EscalationPolicyStepArgs{
+//						Type:       pulumi.String("escalation"),
+//						WaitBefore: pulumi.Int(0),
+//						SeverityId: pulumi.String(high.Id),
+//						StepMembers: betterstack.EscalationPolicyStepStepMemberArray{
+//							&betterstack.EscalationPolicyStepStepMemberArgs{
+//								Type: pulumi.String("current_on_call"),
+//							},
+//						},
 //					},
 //				},
-//				OwnerId:   pulumi.String("2"),
-//				OwnerType: pulumi.String("Monitor"),
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ### Merge values
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack"
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewMetadata(ctx, "merge_values", &betterstack.MetadataArgs{
-//				Key: pulumi.String("Key 1"),
+//			checkout, err := betterstack.NewMonitor(ctx, "checkout", &betterstack.MonitorArgs{
+//				Url:               pulumi.String("https://uptime.betterstack.com"),
+//				PronounceableName: pulumi.String("Checkout"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = betterstack.NewMetadata(ctx, "escalation", &betterstack.MetadataArgs{
+//				OwnerType: pulumi.String("Monitor"),
+//				OwnerId:   checkout.ID(),
+//				Key:       pulumi.String("Escalation policy"),
 //				Values: betterstack.MetadataValueArray{
 //					&betterstack.MetadataValueArgs{
-//						Value: pulumi.String("Value 3"),
+//						Type:   pulumi.String("EscalationPolicy"),
+//						ItemId: payments.ID(),
 //					},
 //				},
-//				Mode:      pulumi.String(betterstack.MetadataModeMerge),
-//				OwnerId:   pulumi.String("2"),
-//				OwnerType: pulumi.String("Monitor"),
 //			})
 //			if err != nil {
 //				return err
@@ -132,7 +130,7 @@ import (
 //
 // ## Import
 //
-// Import an existing metadata by its ID. Get the ID from the matching get function, which finds it by `ownerType` or `ownerId`.
+// Import an existing metadata by its ID. Get the ID from the matching get function, which finds it by `ownerType`, `ownerId` or `key`.
 //
 // ```sh
 // $ pulumi import betterstack:index/metadata:Metadata example 12345

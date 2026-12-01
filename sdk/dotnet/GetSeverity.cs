@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetSeverity.Invoke(new()
         ///     {
-        ///         Name = "Low Severity",
+        ///         Name = "Critical",
         ///     });
         /// 
         /// });
@@ -52,7 +52,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetSeverity.Invoke(new()
         ///     {
-        ///         Name = "Low Severity",
+        ///         Name = "Critical",
         ///     });
         /// 
         /// });
@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetSeverity.Invoke(new()
         ///     {
-        ///         Name = "Low Severity",
+        ///         Name = "Critical",
         ///     });
         /// 
         /// });

@@ -10,7 +10,7 @@ description: |-
 A Jira integration creates Jira issues for your incidents and keeps them in sync.
 
 This resource takes over an object that already exists in Better Stack, named by its `id`, and
-applies the arguments you set to it. It never creates one.
+applies the arguments you set to it. The resource never creates one.
 
 Destroying this resource only removes it from Terraform state. Nothing changes in Better Stack.
 

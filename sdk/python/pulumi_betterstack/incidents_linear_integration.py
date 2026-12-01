@@ -459,7 +459,7 @@ class IncidentsLinearIntegration(pulumi.CustomResource):
         A Linear integration creates Linear issues for your incidents.
 
         This resource takes over an object that already exists in Better Stack, named by its `id`, and
-        applies the arguments you set to it. It never creates one.
+        applies the arguments you set to it. The resource never creates one.
 
         Destroying this resource only removes it from the Pulumi state. Nothing changes in Better Stack.
 
@@ -506,7 +506,7 @@ class IncidentsLinearIntegration(pulumi.CustomResource):
         A Linear integration creates Linear issues for your incidents.
 
         This resource takes over an object that already exists in Better Stack, named by its `id`, and
-        applies the arguments you set to it. It never creates one.
+        applies the arguments you set to it. The resource never creates one.
 
         Destroying this resource only removes it from the Pulumi state. Nothing changes in Better Stack.
 

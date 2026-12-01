@@ -51,7 +51,7 @@ import * as utilities from "./utilities";
  *
  * ## Import
  *
- * Import an existing team member by its ID. Its ID is its e-mail address, such as `alice@example.com`.
+ * Import an existing team member by its ID. The ID is the e-mail address, such as `alice@example.com`.
  *
  * ```sh
  * $ pulumi import betterstack:index/teamMember:TeamMember example alice@example.com
@@ -90,7 +90,7 @@ export class TeamMember extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
     /**
-     * Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+     * Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      */
     declare public readonly deletionProtection: pulumi.Output<boolean>;
     /**
@@ -179,7 +179,7 @@ export interface TeamMemberState {
      */
     createdAt?: pulumi.Input<string | undefined>;
     /**
-     * Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+     * Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
@@ -221,7 +221,7 @@ export interface TeamMemberState {
  */
 export interface TeamMemberArgs {
     /**
-     * Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+     * Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**

@@ -13,7 +13,9 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
 from ._enums import *
+from ._inputs import *
 
 __all__ = ['CollectorTargetArgs', 'CollectorTarget']
 
@@ -52,7 +54,7 @@ class CollectorTargetArgs:
         :param pulumi.Input[Union[_builtins.str, 'CollectorTargetSslMode']] ssl_mode: The SSL mode for the connection. Required for 'postgres' and 'pgbouncer', and accepted and returned only for those. Applies only when `kind` is 'postgres' or 'pgbouncer'. 'disable': Connects without SSL. 'require': Connects over SSL without verifying the server's certificate. `verify-ca`: Connects over SSL and checks that a trusted certificate authority signed the server's certificate.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the collector's source, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[Union[_builtins.str, 'CollectorTargetTls']] tls: The TLS mode for the connection. Required for 'mysql', and accepted and returned only for it. Applies only when `kind` is 'mysql'. false: Connects without TLS. true: Connects over TLS and verifies the server's certificate. `skip-verify`: Connects over TLS without verifying the server's certificate. 'preferred': Uses TLS when the server supports it, without verifying the server's certificate.
-        :param pulumi.Input[_builtins.str] username: The username used to connect, or null when not set. Accepted and returned only for 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached' and 'elasticsearch'. Applies only when `kind` is 'postgres' or 'pgbouncer' or 'mysql' or 'redis' or 'mongodb' or 'memcached' or 'elasticsearch'.
+        :param pulumi.Input[_builtins.str] username: The username for the connection, or null when not set. While Kubernetes annotations control the target, the collector gets the username as `annotations` shows instead. Accepted and returned only for 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached' and 'elasticsearch'. Applies only when `kind` is 'postgres' or 'pgbouncer' or 'mysql' or 'redis' or 'mongodb' or 'memcached' or 'elasticsearch'.
         """
         pulumi.set(__self__, "collector_id", collector_id)
         pulumi.set(__self__, "host", host)
@@ -254,7 +256,7 @@ class CollectorTargetArgs:
     @pulumi.getter
     def username(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The username used to connect, or null when not set. Accepted and returned only for 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached' and 'elasticsearch'. Applies only when `kind` is 'postgres' or 'pgbouncer' or 'mysql' or 'redis' or 'mongodb' or 'memcached' or 'elasticsearch'.
+        The username for the connection, or null when not set. While Kubernetes annotations control the target, the collector gets the username as `annotations` shows instead. Accepted and returned only for 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached' and 'elasticsearch'. Applies only when `kind` is 'postgres' or 'pgbouncer' or 'mysql' or 'redis' or 'mongodb' or 'memcached' or 'elasticsearch'.
         """
         return pulumi.get(self, "username")
 
@@ -266,6 +268,7 @@ class CollectorTargetArgs:
 @pulumi.input_type
 class _CollectorTargetState:
     def __init__(__self__, *,
+                 annotations: pulumi.Input[Optional['CollectorTargetAnnotationsArgs']] = None,
                  api_key: pulumi.Input[Optional[_builtins.str]] = None,
                  collector_id: pulumi.Input[Optional[_builtins.str]] = None,
                  container: pulumi.Input[Optional[_builtins.str]] = None,
@@ -288,6 +291,7 @@ class _CollectorTargetState:
         """
         Input properties used for looking up and filtering CollectorTarget resources.
 
+        :param pulumi.Input['CollectorTargetAnnotationsArgs'] annotations: Where the collector gets the target's credentials and connection settings while Kubernetes annotations control the target, or null when no annotations control it. While annotations control a target, the collector ignores the credentials and connection settings stored on the target. The target's `username`, `ssl_mode`, `tls` and `scheme` keep the values you stored.
         :param pulumi.Input[_builtins.str] api_key: API key for 'elasticsearch' targets. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] collector_id: The ID of the parent this collector belongs to. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] container: Detected container.
@@ -302,12 +306,14 @@ class _CollectorTargetState:
         :param pulumi.Input[Union[_builtins.str, 'CollectorTargetScheme']] scheme: The connection scheme. Accepted and returned only for 'elasticsearch'. Defaults to 'http'. Valid values: 'http', 'https'. Applies only when `kind` is 'elasticsearch'.
         :param pulumi.Input[_builtins.str] service: The service name. Required for 'nginx', 'apache', 'kafka', 'prometheus' and 'traefik' targets, and accepted and returned only for those. Applies only when `kind` is 'nginx' or 'apache' or 'kafka' or 'prometheus' or 'traefik'.
         :param pulumi.Input[Union[_builtins.str, 'CollectorTargetSslMode']] ssl_mode: The SSL mode for the connection. Required for 'postgres' and 'pgbouncer', and accepted and returned only for those. Applies only when `kind` is 'postgres' or 'pgbouncer'. 'disable': Connects without SSL. 'require': Connects over SSL without verifying the server's certificate. `verify-ca`: Connects over SSL and checks that a trusted certificate authority signed the server's certificate.
-        :param pulumi.Input[_builtins.str] status: The connection status. An update that includes `host`, `port`, `service`, `listen_ip`, `endpoint`, `scheme`, `username`, `password`, `api_key`, `ssl_mode` or `tls` sets it back to 'pending'. 'pending': The collector hasn't reported on the target yet. 'up': The collector collects metrics from the target. 'unreachable': The collector can't connect to the target or hasn't seen it lately. 'down': The collector reaches the target, but its check fails. 'invalid_credentials': The target rejects the credentials. 'configuration_required': Metrics are collected, but the database needs more setup, such as the 'pg_stat_statements' extension. 'disabled': The target is paused and the collector doesn't check it. 'removed': The collector no longer finds the target.
+        :param pulumi.Input[_builtins.str] status: The connection status. An update that includes `host`, `port`, `service`, `listen_ip`, `endpoint`, `scheme`, `username`, `password`, `api_key`, `ssl_mode` or `tls` sets it back to 'pending'. 'pending': The collector hasn't reported on the target yet. 'up': The collector collects metrics from the target. 'unreachable': The collector can't connect to the target or hasn't seen it lately. 'down': The collector reaches the target, but its check fails. 'invalid_credentials': The target rejects the credentials. 'configuration_required': The database needs more setup, such as the 'pg_stat_statements' extension. A target that Kubernetes annotations control also gets this status while the collector can't read one of its credentials. 'disabled': The target is paused and the collector doesn't check it. 'removed': The collector no longer finds the target.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the collector's source, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[Union[_builtins.str, 'CollectorTargetTls']] tls: The TLS mode for the connection. Required for 'mysql', and accepted and returned only for it. Applies only when `kind` is 'mysql'. false: Connects without TLS. true: Connects over TLS and verifies the server's certificate. `skip-verify`: Connects over TLS without verifying the server's certificate. 'preferred': Uses TLS when the server supports it, without verifying the server's certificate.
         :param pulumi.Input[_builtins.str] updated_at: When the target was last updated.
-        :param pulumi.Input[_builtins.str] username: The username used to connect, or null when not set. Accepted and returned only for 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached' and 'elasticsearch'. Applies only when `kind` is 'postgres' or 'pgbouncer' or 'mysql' or 'redis' or 'mongodb' or 'memcached' or 'elasticsearch'.
+        :param pulumi.Input[_builtins.str] username: The username for the connection, or null when not set. While Kubernetes annotations control the target, the collector gets the username as `annotations` shows instead. Accepted and returned only for 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached' and 'elasticsearch'. Applies only when `kind` is 'postgres' or 'pgbouncer' or 'mysql' or 'redis' or 'mongodb' or 'memcached' or 'elasticsearch'.
         """
+        if annotations is not None:
+            pulumi.set(__self__, "annotations", annotations)
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
         if collector_id is not None:
@@ -346,6 +352,18 @@ class _CollectorTargetState:
             pulumi.set(__self__, "updated_at", updated_at)
         if username is not None:
             pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter
+    def annotations(self) -> pulumi.Input[Optional['CollectorTargetAnnotationsArgs']]:
+        """
+        Where the collector gets the target's credentials and connection settings while Kubernetes annotations control the target, or null when no annotations control it. While annotations control a target, the collector ignores the credentials and connection settings stored on the target. The target's `username`, `ssl_mode`, `tls` and `scheme` keep the values you stored.
+        """
+        return pulumi.get(self, "annotations")
+
+    @annotations.setter
+    def annotations(self, value: pulumi.Input[Optional['CollectorTargetAnnotationsArgs']]):
+        pulumi.set(self, "annotations", value)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
@@ -519,7 +537,7 @@ class _CollectorTargetState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The connection status. An update that includes `host`, `port`, `service`, `listen_ip`, `endpoint`, `scheme`, `username`, `password`, `api_key`, `ssl_mode` or `tls` sets it back to 'pending'. 'pending': The collector hasn't reported on the target yet. 'up': The collector collects metrics from the target. 'unreachable': The collector can't connect to the target or hasn't seen it lately. 'down': The collector reaches the target, but its check fails. 'invalid_credentials': The target rejects the credentials. 'configuration_required': Metrics are collected, but the database needs more setup, such as the 'pg_stat_statements' extension. 'disabled': The target is paused and the collector doesn't check it. 'removed': The collector no longer finds the target.
+        The connection status. An update that includes `host`, `port`, `service`, `listen_ip`, `endpoint`, `scheme`, `username`, `password`, `api_key`, `ssl_mode` or `tls` sets it back to 'pending'. 'pending': The collector hasn't reported on the target yet. 'up': The collector collects metrics from the target. 'unreachable': The collector can't connect to the target or hasn't seen it lately. 'down': The collector reaches the target, but its check fails. 'invalid_credentials': The target rejects the credentials. 'configuration_required': The database needs more setup, such as the 'pg_stat_statements' extension. A target that Kubernetes annotations control also gets this status while the collector can't read one of its credentials. 'disabled': The target is paused and the collector doesn't check it. 'removed': The collector no longer finds the target.
         """
         return pulumi.get(self, "status")
 
@@ -567,7 +585,7 @@ class _CollectorTargetState:
     @pulumi.getter
     def username(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The username used to connect, or null when not set. Accepted and returned only for 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached' and 'elasticsearch'. Applies only when `kind` is 'postgres' or 'pgbouncer' or 'mysql' or 'redis' or 'mongodb' or 'memcached' or 'elasticsearch'.
+        The username for the connection, or null when not set. While Kubernetes annotations control the target, the collector gets the username as `annotations` shows instead. Accepted and returned only for 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached' and 'elasticsearch'. Applies only when `kind` is 'postgres' or 'pgbouncer' or 'mysql' or 'redis' or 'mongodb' or 'memcached' or 'elasticsearch'.
         """
         return pulumi.get(self, "username")
 
@@ -603,45 +621,51 @@ class CollectorTarget(pulumi.CustomResource):
 
         ## Example Usage
 
-        ### Postgres
+        ### Monitor a PostgreSQL database
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
+        production = betterstack.Collector("production",
+            name="Production Kubernetes",
+            platform=betterstack.CollectorPlatform.KUBERNETES)
         postgres = betterstack.CollectorTarget("postgres",
-            collector_id="1234",
+            collector_id=production.id,
             kind=betterstack.CollectorTargetKind.POSTGRES,
             host="db.example.com",
             port=5432,
-            username="monitor",
-            password="secret",
             ssl_mode=betterstack.CollectorTargetSslMode.REQUIRE)
         ```
 
-        ### Elasticsearch
+        ### Monitor Elasticsearch over HTTPS
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
+        production = betterstack.Collector("production",
+            name="Production Kubernetes",
+            platform=betterstack.CollectorPlatform.KUBERNETES)
         elasticsearch = betterstack.CollectorTarget("elasticsearch",
-            collector_id="1234",
+            collector_id=production.id,
             kind=betterstack.CollectorTargetKind.ELASTICSEARCH,
             host="search.example.com",
             port=9200,
-            scheme=betterstack.CollectorTargetScheme.HTTPS,
-            api_key="secret")
+            scheme=betterstack.CollectorTargetScheme.HTTPS)
         ```
 
-        ### Nginx
+        ### Monitor an Nginx service
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
+        production = betterstack.Collector("production",
+            name="Production Kubernetes",
+            platform=betterstack.CollectorPlatform.KUBERNETES)
         nginx = betterstack.CollectorTarget("nginx",
-            collector_id="1234",
+            collector_id=production.id,
             kind=betterstack.CollectorTargetKind.NGINX,
             host="web-1",
             service="edge-nginx",
@@ -650,8 +674,6 @@ class CollectorTarget(pulumi.CustomResource):
         ```
 
         This object lives under a parent collection, so its parent is part of its address.
-
-        > With an OAuth token, the user needs the sources permission.
 
         ## Import
 
@@ -678,7 +700,7 @@ class CollectorTarget(pulumi.CustomResource):
         :param pulumi.Input[Union[_builtins.str, 'CollectorTargetSslMode']] ssl_mode: The SSL mode for the connection. Required for 'postgres' and 'pgbouncer', and accepted and returned only for those. Applies only when `kind` is 'postgres' or 'pgbouncer'. 'disable': Connects without SSL. 'require': Connects over SSL without verifying the server's certificate. `verify-ca`: Connects over SSL and checks that a trusted certificate authority signed the server's certificate.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the collector's source, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[Union[_builtins.str, 'CollectorTargetTls']] tls: The TLS mode for the connection. Required for 'mysql', and accepted and returned only for it. Applies only when `kind` is 'mysql'. false: Connects without TLS. true: Connects over TLS and verifies the server's certificate. `skip-verify`: Connects over TLS without verifying the server's certificate. 'preferred': Uses TLS when the server supports it, without verifying the server's certificate.
-        :param pulumi.Input[_builtins.str] username: The username used to connect, or null when not set. Accepted and returned only for 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached' and 'elasticsearch'. Applies only when `kind` is 'postgres' or 'pgbouncer' or 'mysql' or 'redis' or 'mongodb' or 'memcached' or 'elasticsearch'.
+        :param pulumi.Input[_builtins.str] username: The username for the connection, or null when not set. While Kubernetes annotations control the target, the collector gets the username as `annotations` shows instead. Accepted and returned only for 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached' and 'elasticsearch'. Applies only when `kind` is 'postgres' or 'pgbouncer' or 'mysql' or 'redis' or 'mongodb' or 'memcached' or 'elasticsearch'.
         """
         ...
     @overload
@@ -691,45 +713,51 @@ class CollectorTarget(pulumi.CustomResource):
 
         ## Example Usage
 
-        ### Postgres
+        ### Monitor a PostgreSQL database
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
+        production = betterstack.Collector("production",
+            name="Production Kubernetes",
+            platform=betterstack.CollectorPlatform.KUBERNETES)
         postgres = betterstack.CollectorTarget("postgres",
-            collector_id="1234",
+            collector_id=production.id,
             kind=betterstack.CollectorTargetKind.POSTGRES,
             host="db.example.com",
             port=5432,
-            username="monitor",
-            password="secret",
             ssl_mode=betterstack.CollectorTargetSslMode.REQUIRE)
         ```
 
-        ### Elasticsearch
+        ### Monitor Elasticsearch over HTTPS
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
+        production = betterstack.Collector("production",
+            name="Production Kubernetes",
+            platform=betterstack.CollectorPlatform.KUBERNETES)
         elasticsearch = betterstack.CollectorTarget("elasticsearch",
-            collector_id="1234",
+            collector_id=production.id,
             kind=betterstack.CollectorTargetKind.ELASTICSEARCH,
             host="search.example.com",
             port=9200,
-            scheme=betterstack.CollectorTargetScheme.HTTPS,
-            api_key="secret")
+            scheme=betterstack.CollectorTargetScheme.HTTPS)
         ```
 
-        ### Nginx
+        ### Monitor an Nginx service
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
+        production = betterstack.Collector("production",
+            name="Production Kubernetes",
+            platform=betterstack.CollectorPlatform.KUBERNETES)
         nginx = betterstack.CollectorTarget("nginx",
-            collector_id="1234",
+            collector_id=production.id,
             kind=betterstack.CollectorTargetKind.NGINX,
             host="web-1",
             service="edge-nginx",
@@ -738,8 +766,6 @@ class CollectorTarget(pulumi.CustomResource):
         ```
 
         This object lives under a parent collection, so its parent is part of its address.
-
-        > With an OAuth token, the user needs the sources permission.
 
         ## Import
 
@@ -810,6 +836,7 @@ class CollectorTarget(pulumi.CustomResource):
             __props__.__dict__["team_id"] = team_id
             __props__.__dict__["tls"] = tls
             __props__.__dict__["username"] = username
+            __props__.__dict__["annotations"] = None
             __props__.__dict__["container"] = None
             __props__.__dict__["created_at"] = None
             __props__.__dict__["status"] = None
@@ -826,6 +853,7 @@ class CollectorTarget(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            annotations: pulumi.Input[Optional[Union['CollectorTargetAnnotationsArgs', 'CollectorTargetAnnotationsArgsDict', 'outputs.CollectorTargetAnnotations']]] = None,
             api_key: pulumi.Input[Optional[_builtins.str]] = None,
             collector_id: pulumi.Input[Optional[_builtins.str]] = None,
             container: pulumi.Input[Optional[_builtins.str]] = None,
@@ -852,6 +880,7 @@ class CollectorTarget(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Union['CollectorTargetAnnotationsArgs', 'CollectorTargetAnnotationsArgsDict', 'outputs.CollectorTargetAnnotations']] annotations: Where the collector gets the target's credentials and connection settings while Kubernetes annotations control the target, or null when no annotations control it. While annotations control a target, the collector ignores the credentials and connection settings stored on the target. The target's `username`, `ssl_mode`, `tls` and `scheme` keep the values you stored.
         :param pulumi.Input[_builtins.str] api_key: API key for 'elasticsearch' targets. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] collector_id: The ID of the parent this collector belongs to. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] container: Detected container.
@@ -866,16 +895,17 @@ class CollectorTarget(pulumi.CustomResource):
         :param pulumi.Input[Union[_builtins.str, 'CollectorTargetScheme']] scheme: The connection scheme. Accepted and returned only for 'elasticsearch'. Defaults to 'http'. Valid values: 'http', 'https'. Applies only when `kind` is 'elasticsearch'.
         :param pulumi.Input[_builtins.str] service: The service name. Required for 'nginx', 'apache', 'kafka', 'prometheus' and 'traefik' targets, and accepted and returned only for those. Applies only when `kind` is 'nginx' or 'apache' or 'kafka' or 'prometheus' or 'traefik'.
         :param pulumi.Input[Union[_builtins.str, 'CollectorTargetSslMode']] ssl_mode: The SSL mode for the connection. Required for 'postgres' and 'pgbouncer', and accepted and returned only for those. Applies only when `kind` is 'postgres' or 'pgbouncer'. 'disable': Connects without SSL. 'require': Connects over SSL without verifying the server's certificate. `verify-ca`: Connects over SSL and checks that a trusted certificate authority signed the server's certificate.
-        :param pulumi.Input[_builtins.str] status: The connection status. An update that includes `host`, `port`, `service`, `listen_ip`, `endpoint`, `scheme`, `username`, `password`, `api_key`, `ssl_mode` or `tls` sets it back to 'pending'. 'pending': The collector hasn't reported on the target yet. 'up': The collector collects metrics from the target. 'unreachable': The collector can't connect to the target or hasn't seen it lately. 'down': The collector reaches the target, but its check fails. 'invalid_credentials': The target rejects the credentials. 'configuration_required': Metrics are collected, but the database needs more setup, such as the 'pg_stat_statements' extension. 'disabled': The target is paused and the collector doesn't check it. 'removed': The collector no longer finds the target.
+        :param pulumi.Input[_builtins.str] status: The connection status. An update that includes `host`, `port`, `service`, `listen_ip`, `endpoint`, `scheme`, `username`, `password`, `api_key`, `ssl_mode` or `tls` sets it back to 'pending'. 'pending': The collector hasn't reported on the target yet. 'up': The collector collects metrics from the target. 'unreachable': The collector can't connect to the target or hasn't seen it lately. 'down': The collector reaches the target, but its check fails. 'invalid_credentials': The target rejects the credentials. 'configuration_required': The database needs more setup, such as the 'pg_stat_statements' extension. A target that Kubernetes annotations control also gets this status while the collector can't read one of its credentials. 'disabled': The target is paused and the collector doesn't check it. 'removed': The collector no longer finds the target.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the collector's source, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[Union[_builtins.str, 'CollectorTargetTls']] tls: The TLS mode for the connection. Required for 'mysql', and accepted and returned only for it. Applies only when `kind` is 'mysql'. false: Connects without TLS. true: Connects over TLS and verifies the server's certificate. `skip-verify`: Connects over TLS without verifying the server's certificate. 'preferred': Uses TLS when the server supports it, without verifying the server's certificate.
         :param pulumi.Input[_builtins.str] updated_at: When the target was last updated.
-        :param pulumi.Input[_builtins.str] username: The username used to connect, or null when not set. Accepted and returned only for 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached' and 'elasticsearch'. Applies only when `kind` is 'postgres' or 'pgbouncer' or 'mysql' or 'redis' or 'mongodb' or 'memcached' or 'elasticsearch'.
+        :param pulumi.Input[_builtins.str] username: The username for the connection, or null when not set. While Kubernetes annotations control the target, the collector gets the username as `annotations` shows instead. Accepted and returned only for 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached' and 'elasticsearch'. Applies only when `kind` is 'postgres' or 'pgbouncer' or 'mysql' or 'redis' or 'mongodb' or 'memcached' or 'elasticsearch'.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _CollectorTargetState.__new__(_CollectorTargetState)
 
+        __props__.__dict__["annotations"] = annotations
         __props__.__dict__["api_key"] = api_key
         __props__.__dict__["collector_id"] = collector_id
         __props__.__dict__["container"] = container
@@ -896,6 +926,14 @@ class CollectorTarget(pulumi.CustomResource):
         __props__.__dict__["updated_at"] = updated_at
         __props__.__dict__["username"] = username
         return CollectorTarget(resource_name, opts=opts, __props__=__props__)
+
+    @_builtins.property
+    @pulumi.getter
+    def annotations(self) -> pulumi.Output['outputs.CollectorTargetAnnotations']:
+        """
+        Where the collector gets the target's credentials and connection settings while Kubernetes annotations control the target, or null when no annotations control it. While annotations control a target, the collector ignores the credentials and connection settings stored on the target. The target's `username`, `ssl_mode`, `tls` and `scheme` keep the values you stored.
+        """
+        return pulumi.get(self, "annotations")
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
@@ -1013,7 +1051,7 @@ class CollectorTarget(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The connection status. An update that includes `host`, `port`, `service`, `listen_ip`, `endpoint`, `scheme`, `username`, `password`, `api_key`, `ssl_mode` or `tls` sets it back to 'pending'. 'pending': The collector hasn't reported on the target yet. 'up': The collector collects metrics from the target. 'unreachable': The collector can't connect to the target or hasn't seen it lately. 'down': The collector reaches the target, but its check fails. 'invalid_credentials': The target rejects the credentials. 'configuration_required': Metrics are collected, but the database needs more setup, such as the 'pg_stat_statements' extension. 'disabled': The target is paused and the collector doesn't check it. 'removed': The collector no longer finds the target.
+        The connection status. An update that includes `host`, `port`, `service`, `listen_ip`, `endpoint`, `scheme`, `username`, `password`, `api_key`, `ssl_mode` or `tls` sets it back to 'pending'. 'pending': The collector hasn't reported on the target yet. 'up': The collector collects metrics from the target. 'unreachable': The collector can't connect to the target or hasn't seen it lately. 'down': The collector reaches the target, but its check fails. 'invalid_credentials': The target rejects the credentials. 'configuration_required': The database needs more setup, such as the 'pg_stat_statements' extension. A target that Kubernetes annotations control also gets this status while the collector can't read one of its credentials. 'disabled': The target is paused and the collector doesn't check it. 'removed': The collector no longer finds the target.
         """
         return pulumi.get(self, "status")
 
@@ -1045,7 +1083,7 @@ class CollectorTarget(pulumi.CustomResource):
     @pulumi.getter
     def username(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The username used to connect, or null when not set. Accepted and returned only for 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached' and 'elasticsearch'. Applies only when `kind` is 'postgres' or 'pgbouncer' or 'mysql' or 'redis' or 'mongodb' or 'memcached' or 'elasticsearch'.
+        The username for the connection, or null when not set. While Kubernetes annotations control the target, the collector gets the username as `annotations` shows instead. Accepted and returned only for 'postgres', 'pgbouncer', 'mysql', 'redis', 'mongodb', 'memcached' and 'elasticsearch'. Applies only when `kind` is 'postgres' or 'pgbouncer' or 'mysql' or 'redis' or 'mongodb' or 'memcached' or 'elasticsearch'.
         """
         return pulumi.get(self, "username")
 

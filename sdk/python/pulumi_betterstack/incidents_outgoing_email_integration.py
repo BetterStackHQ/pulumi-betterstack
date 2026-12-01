@@ -409,13 +409,13 @@ class IncidentsOutgoingEmailIntegration(pulumi.CustomResource):
 
         ## Example Usage
 
-        ### E-mail a client's team with a custom subject
+        ### Custom subject
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        e_mail_a_client_s_team_with_a_custom_subject = betterstack.IncidentsOutgoingEmailIntegration("e_mail_a_client_s_team_with_a_custom_subject",
+        custom_subject = betterstack.IncidentsOutgoingEmailIntegration("custom_subject",
             name="Client distribution list",
             recipients=[
                 {
@@ -433,13 +433,13 @@ class IncidentsOutgoingEmailIntegration(pulumi.CustomResource):
             }])
         ```
 
-        ### E-mail executives only when incidents start and are resolved
+        ### Only start and resolve
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        e_mail_executives_only_when_incidents_start_and_are_resolved = betterstack.IncidentsOutgoingEmailIntegration("e_mail_executives_only_when_incidents_start_and_are_resolved",
+        only_start_and_resolve = betterstack.IncidentsOutgoingEmailIntegration("only_start_and_resolve",
             name="Executive updates",
             recipients=[
                 {
@@ -498,13 +498,13 @@ class IncidentsOutgoingEmailIntegration(pulumi.CustomResource):
 
         ## Example Usage
 
-        ### E-mail a client's team with a custom subject
+        ### Custom subject
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        e_mail_a_client_s_team_with_a_custom_subject = betterstack.IncidentsOutgoingEmailIntegration("e_mail_a_client_s_team_with_a_custom_subject",
+        custom_subject = betterstack.IncidentsOutgoingEmailIntegration("custom_subject",
             name="Client distribution list",
             recipients=[
                 {
@@ -522,13 +522,13 @@ class IncidentsOutgoingEmailIntegration(pulumi.CustomResource):
             }])
         ```
 
-        ### E-mail executives only when incidents start and are resolved
+        ### Only start and resolve
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        e_mail_executives_only_when_incidents_start_and_are_resolved = betterstack.IncidentsOutgoingEmailIntegration("e_mail_executives_only_when_incidents_start_and_are_resolved",
+        only_start_and_resolve = betterstack.IncidentsOutgoingEmailIntegration("only_start_and_resolve",
             name="Executive updates",
             recipients=[
                 {

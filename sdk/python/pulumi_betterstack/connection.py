@@ -440,8 +440,6 @@ class Connection(pulumi.CustomResource):
 
         > Error tracking has its own connections, separate from these.
 
-        > With an OAuth token, the user sees and can grant only the teams where their role has the 'sql_api' permission. Deleting a connection needs that permission in every team it reaches.
-
         ## Import
 
         Import an existing connection by its ID.
@@ -505,8 +503,6 @@ class Connection(pulumi.CustomResource):
         ```
 
         > Error tracking has its own connections, separate from these.
-
-        > With an OAuth token, the user sees and can grant only the teams where their role has the 'sql_api' permission. Deleting a connection needs that permission in every team it reaches.
 
         ## Import
 

@@ -40,6 +40,18 @@ __all__ = [
     'CatalogRecordAttributeValueArgsDict',
     'CatalogRelationAttributeArgs',
     'CatalogRelationAttributeArgsDict',
+    'ClickHouseEndpointArgs',
+    'ClickHouseEndpointArgsDict',
+    'ClickHouseEndpointPortsArgs',
+    'ClickHouseEndpointPortsArgsDict',
+    'ClickHouseEndpointPrivateIpArgs',
+    'ClickHouseEndpointPrivateIpArgsDict',
+    'ClickHouseEndpointPublicIpArgs',
+    'ClickHouseEndpointPublicIpArgsDict',
+    'ClickHouseMemberArgs',
+    'ClickHouseMemberArgsDict',
+    'ClickHouseMemberPrivateIpArgs',
+    'ClickHouseMemberPrivateIpArgsDict',
     'CollectorConfigurationArgs',
     'CollectorConfigurationArgsDict',
     'CollectorConfigurationComponentsArgs',
@@ -52,6 +64,16 @@ __all__ = [
     'CollectorCustomBucketArgsDict',
     'CollectorServiceFieldArgs',
     'CollectorServiceFieldArgsDict',
+    'CollectorTargetAnnotationsArgs',
+    'CollectorTargetAnnotationsArgsDict',
+    'CollectorTargetAnnotationsApiKeyArgs',
+    'CollectorTargetAnnotationsApiKeyArgsDict',
+    'CollectorTargetAnnotationsKeyArgs',
+    'CollectorTargetAnnotationsKeyArgsDict',
+    'CollectorTargetAnnotationsPasswordArgs',
+    'CollectorTargetAnnotationsPasswordArgsDict',
+    'CollectorTargetAnnotationsUsernameArgs',
+    'CollectorTargetAnnotationsUsernameArgsDict',
     'ConnectionClusterArgs',
     'ConnectionClusterArgsDict',
     'ConnectionCreatedByArgs',
@@ -186,6 +208,8 @@ __all__ = [
     'ExplorationVariableStructuredValueArgsDict',
     'ExplorationVariableStructuredValueFilterArgs',
     'ExplorationVariableStructuredValueFilterArgsDict',
+    'FirewallRuleSummaryArgs',
+    'FirewallRuleSummaryArgsDict',
     'HeartbeatMetadataArgs',
     'HeartbeatMetadataArgsDict',
     'HeartbeatMetadataValueArgs',
@@ -282,6 +306,56 @@ __all__ = [
     'IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesHeadersTemplateArgsDict',
     'IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateHeadersTemplateArgs',
     'IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateHeadersTemplateArgsDict',
+    'KafkaBrokerArgs',
+    'KafkaBrokerArgsDict',
+    'KafkaBrokerPrivateIpArgs',
+    'KafkaBrokerPrivateIpArgsDict',
+    'KafkaEndpointArgs',
+    'KafkaEndpointArgsDict',
+    'KafkaEndpointBrokerArgs',
+    'KafkaEndpointBrokerArgsDict',
+    'KafkaEndpointPublicBrokerArgs',
+    'KafkaEndpointPublicBrokerArgsDict',
+    'KafkaTopicSummaryArgs',
+    'KafkaTopicSummaryArgsDict',
+    'KafkaUserPrivilegeArgs',
+    'KafkaUserPrivilegeArgsDict',
+    'KafkaUserSummaryArgs',
+    'KafkaUserSummaryArgsDict',
+    'KafkaUserSummaryPrivilegeArgs',
+    'KafkaUserSummaryPrivilegeArgsDict',
+    'KubernetesClusterEndpointArgs',
+    'KubernetesClusterEndpointArgsDict',
+    'KubernetesClusterNodePoolArgs',
+    'KubernetesClusterNodePoolArgsDict',
+    'KubernetesClusterNodePoolNodeArgs',
+    'KubernetesClusterNodePoolNodeArgsDict',
+    'KubernetesClusterNodePoolScalingArgs',
+    'KubernetesClusterNodePoolScalingArgsDict',
+    'KubernetesClusterNodePoolTaintArgs',
+    'KubernetesClusterNodePoolTaintArgsDict',
+    'KubernetesNodePoolNodeArgs',
+    'KubernetesNodePoolNodeArgsDict',
+    'KubernetesNodePoolScalingArgs',
+    'KubernetesNodePoolScalingArgsDict',
+    'KubernetesNodePoolTaintArgs',
+    'KubernetesNodePoolTaintArgsDict',
+    'LoadBalancerPrivateIpArgs',
+    'LoadBalancerPrivateIpArgsDict',
+    'LoadBalancerPublicIpArgs',
+    'LoadBalancerPublicIpArgsDict',
+    'LoadBalancerServiceHealthCheckArgs',
+    'LoadBalancerServiceHealthCheckArgsDict',
+    'LoadBalancerServiceSummaryArgs',
+    'LoadBalancerServiceSummaryArgsDict',
+    'LoadBalancerServiceSummaryHealthCheckArgs',
+    'LoadBalancerServiceSummaryHealthCheckArgsDict',
+    'LoadBalancerServiceSummaryTargetHealthArgs',
+    'LoadBalancerServiceSummaryTargetHealthArgsDict',
+    'LoadBalancerServiceTargetHealthArgs',
+    'LoadBalancerServiceTargetHealthArgsDict',
+    'LoadBalancerTargetSummaryArgs',
+    'LoadBalancerTargetSummaryArgsDict',
     'MetadataValueArgs',
     'MetadataValueArgsDict',
     'MonitorMetadataArgs',
@@ -290,6 +364,24 @@ __all__ = [
     'MonitorMetadataValueArgsDict',
     'MonitorRequestHeaderArgs',
     'MonitorRequestHeaderArgsDict',
+    'MySQLEndpointArgs',
+    'MySQLEndpointArgsDict',
+    'MySQLEndpointPrivateIpArgs',
+    'MySQLEndpointPrivateIpArgsDict',
+    'MySQLEndpointPublicIpArgs',
+    'MySQLEndpointPublicIpArgsDict',
+    'MySQLMemberArgs',
+    'MySQLMemberArgsDict',
+    'MySQLMemberPrivateIpArgs',
+    'MySQLMemberPrivateIpArgsDict',
+    'ObjectCacheBucketSummaryArgs',
+    'ObjectCacheBucketSummaryArgsDict',
+    'ObjectCacheEndpointsArgs',
+    'ObjectCacheEndpointsArgsDict',
+    'ObjectCacheEndpointsPrivateArgs',
+    'ObjectCacheEndpointsPrivateArgsDict',
+    'ObjectCacheEndpointsPublicArgs',
+    'ObjectCacheEndpointsPublicArgsDict',
     'OnCallRotationWorkingHourArgs',
     'OnCallRotationWorkingHourArgsDict',
     'OnCallScheduleOnCallUserArgs',
@@ -302,6 +394,32 @@ __all__ = [
     'OnCallScheduleSlackGroupArgsDict',
     'OnCallScheduleSlackGroupUnconnectedUserArgs',
     'OnCallScheduleSlackGroupUnconnectedUserArgsDict',
+    'PostgresEndpointArgs',
+    'PostgresEndpointArgsDict',
+    'PostgresEndpointPrivateIpArgs',
+    'PostgresEndpointPrivateIpArgsDict',
+    'PostgresEndpointPublicIpArgs',
+    'PostgresEndpointPublicIpArgsDict',
+    'PostgresMemberArgs',
+    'PostgresMemberArgsDict',
+    'PostgresMemberPrivateIpArgs',
+    'PostgresMemberPrivateIpArgsDict',
+    'PostgresUserSummaryArgs',
+    'PostgresUserSummaryArgsDict',
+    'ReservedIpServerArgs',
+    'ReservedIpServerArgsDict',
+    'ServerCloudflareRecordArgs',
+    'ServerCloudflareRecordArgsDict',
+    'ServerConnectionTrackingArgs',
+    'ServerConnectionTrackingArgsDict',
+    'ServerIpAddressArgs',
+    'ServerIpAddressArgsDict',
+    'ServerLockArgs',
+    'ServerLockArgsDict',
+    'ServerPoolDefaultsArgs',
+    'ServerPoolDefaultsArgsDict',
+    'ServerPrivateIpItemArgs',
+    'ServerPrivateIpItemArgsDict',
     'SourceCustomBucketArgs',
     'SourceCustomBucketArgsDict',
     'SourceGcpMetricsFilterArgs',
@@ -330,6 +448,18 @@ __all__ = [
     'StatusPageSectionResourceMarkAsDownMetadataRuleArgsDict',
     'StatusPageSectionResourceMarkAsDownMetadataRuleValueArgs',
     'StatusPageSectionResourceMarkAsDownMetadataRuleValueArgsDict',
+    'ValkeyEndpointArgs',
+    'ValkeyEndpointArgsDict',
+    'ValkeyEndpointPrivateIpArgs',
+    'ValkeyEndpointPrivateIpArgsDict',
+    'ValkeyEndpointPublicIpArgs',
+    'ValkeyEndpointPublicIpArgsDict',
+    'ValkeyMemberArgs',
+    'ValkeyMemberArgsDict',
+    'ValkeyMemberPrivateIpArgs',
+    'ValkeyMemberPrivateIpArgsDict',
+    'VolumeLockArgs',
+    'VolumeLockArgsDict',
 ]
 
 class AlertAdditionalConditionArgsDict(TypedDict):
@@ -1637,6 +1767,480 @@ class CatalogRelationAttributeArgs:
         pulumi.set(self, "primary", value)
 
 
+class ClickHouseEndpointArgsDict(TypedDict):
+    hostname: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The hostname to connect to from your private networks. The hostname resolves to the instance's addresses in those networks.
+    """
+    ports: NotRequired[pulumi.Input[Optional['ClickHouseEndpointPortsArgsDict']]]
+    """
+    The ports the instance listens on.
+    """
+    private_ips: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ClickHouseEndpointPrivateIpArgsDict']]]]]
+    """
+    The instance's addresses in the private networks attached to it.
+    """
+    public_hostname: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The hostname to connect to from the internet, or null when `public_access` is false. The hostname resolves to the instance's public IP addresses.
+    """
+    public_ips: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ClickHouseEndpointPublicIpArgsDict']]]]]
+    """
+    The instance's public IP addresses. Empty when `public_access` is false.
+    """
+
+@pulumi.input_type
+class ClickHouseEndpointArgs:
+    def __init__(__self__, *,
+                 hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 ports: pulumi.Input[Optional['ClickHouseEndpointPortsArgs']] = None,
+                 private_ips: pulumi.Input[Optional[Sequence[pulumi.Input['ClickHouseEndpointPrivateIpArgs']]]] = None,
+                 public_hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 public_ips: pulumi.Input[Optional[Sequence[pulumi.Input['ClickHouseEndpointPublicIpArgs']]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] hostname: The hostname to connect to from your private networks. The hostname resolves to the instance's addresses in those networks.
+        :param pulumi.Input['ClickHouseEndpointPortsArgs'] ports: The ports the instance listens on.
+        :param pulumi.Input[Sequence[pulumi.Input['ClickHouseEndpointPrivateIpArgs']]] private_ips: The instance's addresses in the private networks attached to it.
+        :param pulumi.Input[_builtins.str] public_hostname: The hostname to connect to from the internet, or null when `public_access` is false. The hostname resolves to the instance's public IP addresses.
+        :param pulumi.Input[Sequence[pulumi.Input['ClickHouseEndpointPublicIpArgs']]] public_ips: The instance's public IP addresses. Empty when `public_access` is false.
+        """
+        if hostname is not None:
+            pulumi.set(__self__, "hostname", hostname)
+        if ports is not None:
+            pulumi.set(__self__, "ports", ports)
+        if private_ips is not None:
+            pulumi.set(__self__, "private_ips", private_ips)
+        if public_hostname is not None:
+            pulumi.set(__self__, "public_hostname", public_hostname)
+        if public_ips is not None:
+            pulumi.set(__self__, "public_ips", public_ips)
+
+    @_builtins.property
+    @pulumi.getter
+    def hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The hostname to connect to from your private networks. The hostname resolves to the instance's addresses in those networks.
+        """
+        return pulumi.get(self, "hostname")
+
+    @hostname.setter
+    def hostname(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "hostname", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def ports(self) -> pulumi.Input[Optional['ClickHouseEndpointPortsArgs']]:
+        """
+        The ports the instance listens on.
+        """
+        return pulumi.get(self, "ports")
+
+    @ports.setter
+    def ports(self, value: pulumi.Input[Optional['ClickHouseEndpointPortsArgs']]):
+        pulumi.set(self, "ports", value)
+
+    @_builtins.property
+    @pulumi.getter(name="privateIps")
+    def private_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ClickHouseEndpointPrivateIpArgs']]]]:
+        """
+        The instance's addresses in the private networks attached to it.
+        """
+        return pulumi.get(self, "private_ips")
+
+    @private_ips.setter
+    def private_ips(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ClickHouseEndpointPrivateIpArgs']]]]):
+        pulumi.set(self, "private_ips", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publicHostname")
+    def public_hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The hostname to connect to from the internet, or null when `public_access` is false. The hostname resolves to the instance's public IP addresses.
+        """
+        return pulumi.get(self, "public_hostname")
+
+    @public_hostname.setter
+    def public_hostname(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "public_hostname", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publicIps")
+    def public_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ClickHouseEndpointPublicIpArgs']]]]:
+        """
+        The instance's public IP addresses. Empty when `public_access` is false.
+        """
+        return pulumi.get(self, "public_ips")
+
+    @public_ips.setter
+    def public_ips(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ClickHouseEndpointPublicIpArgs']]]]):
+        pulumi.set(self, "public_ips", value)
+
+
+class ClickHouseEndpointPortsArgsDict(TypedDict):
+    http: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The HTTP port, '8123'.
+    """
+    https: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The HTTPS port, '8443'.
+    """
+    native: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The native protocol port, '9000'.
+    """
+    native_tls: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The native protocol port with TLS, '9440'.
+    """
+
+@pulumi.input_type
+class ClickHouseEndpointPortsArgs:
+    def __init__(__self__, *,
+                 http: pulumi.Input[Optional[_builtins.int]] = None,
+                 https: pulumi.Input[Optional[_builtins.int]] = None,
+                 native: pulumi.Input[Optional[_builtins.int]] = None,
+                 native_tls: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.int] http: The HTTP port, '8123'.
+        :param pulumi.Input[_builtins.int] https: The HTTPS port, '8443'.
+        :param pulumi.Input[_builtins.int] native: The native protocol port, '9000'.
+        :param pulumi.Input[_builtins.int] native_tls: The native protocol port with TLS, '9440'.
+        """
+        if http is not None:
+            pulumi.set(__self__, "http", http)
+        if https is not None:
+            pulumi.set(__self__, "https", https)
+        if native is not None:
+            pulumi.set(__self__, "native", native)
+        if native_tls is not None:
+            pulumi.set(__self__, "native_tls", native_tls)
+
+    @_builtins.property
+    @pulumi.getter
+    def http(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The HTTP port, '8123'.
+        """
+        return pulumi.get(self, "http")
+
+    @http.setter
+    def http(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "http", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def https(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The HTTPS port, '8443'.
+        """
+        return pulumi.get(self, "https")
+
+    @https.setter
+    def https(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "https", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def native(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The native protocol port, '9000'.
+        """
+        return pulumi.get(self, "native")
+
+    @native.setter
+    def native(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "native", value)
+
+    @_builtins.property
+    @pulumi.getter(name="nativeTls")
+    def native_tls(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The native protocol port with TLS, '9440'.
+        """
+        return pulumi.get(self, "native_tls")
+
+    @native_tls.setter
+    def native_tls(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "native_tls", value)
+
+
+class ClickHouseEndpointPrivateIpArgsDict(TypedDict):
+    ip_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The instance's IP address in that network.
+    """
+    network_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ID of the private network.
+    """
+
+@pulumi.input_type
+class ClickHouseEndpointPrivateIpArgs:
+    def __init__(__self__, *,
+                 ip_address: pulumi.Input[Optional[_builtins.str]] = None,
+                 network_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] ip_address: The instance's IP address in that network.
+        :param pulumi.Input[_builtins.str] network_id: The ID of the private network.
+        """
+        if ip_address is not None:
+            pulumi.set(__self__, "ip_address", ip_address)
+        if network_id is not None:
+            pulumi.set(__self__, "network_id", network_id)
+
+    @_builtins.property
+    @pulumi.getter(name="ipAddress")
+    def ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The instance's IP address in that network.
+        """
+        return pulumi.get(self, "ip_address")
+
+    @ip_address.setter
+    def ip_address(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ip_address", value)
+
+    @_builtins.property
+    @pulumi.getter(name="networkId")
+    def network_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the private network.
+        """
+        return pulumi.get(self, "network_id")
+
+    @network_id.setter
+    def network_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "network_id", value)
+
+
+class ClickHouseEndpointPublicIpArgsDict(TypedDict):
+    ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The public IP address.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The address type, 'ipv4' or 'ipv6'.
+    """
+
+@pulumi.input_type
+class ClickHouseEndpointPublicIpArgs:
+    def __init__(__self__, *,
+                 ip: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] ip: The public IP address.
+        :param pulumi.Input[_builtins.str] type: The address type, 'ipv4' or 'ipv6'.
+        """
+        if ip is not None:
+            pulumi.set(__self__, "ip", ip)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def ip(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The public IP address.
+        """
+        return pulumi.get(self, "ip")
+
+    @ip.setter
+    def ip(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ip", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The address type, 'ipv4' or 'ipv6'.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class ClickHouseMemberArgsDict(TypedDict):
+    created_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    When the member was created.
+    """
+    disk_used_bytes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The disk space the member uses, in bytes.
+    """
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The member's ID.
+    """
+    private_ips: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ClickHouseMemberPrivateIpArgsDict']]]]]
+    """
+    The member's addresses in the attached private networks.
+    """
+    role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The member's role, always 'primary'. Valid values: 'primary'.
+    """
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+    """
+
+@pulumi.input_type
+class ClickHouseMemberArgs:
+    def __init__(__self__, *,
+                 created_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 disk_used_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 private_ips: pulumi.Input[Optional[Sequence[pulumi.Input['ClickHouseMemberPrivateIpArgs']]]] = None,
+                 role: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] created_at: When the member was created.
+        :param pulumi.Input[_builtins.int] disk_used_bytes: The disk space the member uses, in bytes.
+        :param pulumi.Input[_builtins.str] id: The member's ID.
+        :param pulumi.Input[Sequence[pulumi.Input['ClickHouseMemberPrivateIpArgs']]] private_ips: The member's addresses in the attached private networks.
+        :param pulumi.Input[_builtins.str] role: The member's role, always 'primary'. Valid values: 'primary'.
+        :param pulumi.Input[_builtins.str] status: The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+        """
+        if created_at is not None:
+            pulumi.set(__self__, "created_at", created_at)
+        if disk_used_bytes is not None:
+            pulumi.set(__self__, "disk_used_bytes", disk_used_bytes)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if private_ips is not None:
+            pulumi.set(__self__, "private_ips", private_ips)
+        if role is not None:
+            pulumi.set(__self__, "role", role)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        When the member was created.
+        """
+        return pulumi.get(self, "created_at")
+
+    @created_at.setter
+    def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="diskUsedBytes")
+    def disk_used_bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The disk space the member uses, in bytes.
+        """
+        return pulumi.get(self, "disk_used_bytes")
+
+    @disk_used_bytes.setter
+    def disk_used_bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "disk_used_bytes", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The member's ID.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="privateIps")
+    def private_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ClickHouseMemberPrivateIpArgs']]]]:
+        """
+        The member's addresses in the attached private networks.
+        """
+        return pulumi.get(self, "private_ips")
+
+    @private_ips.setter
+    def private_ips(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ClickHouseMemberPrivateIpArgs']]]]):
+        pulumi.set(self, "private_ips", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The member's role, always 'primary'. Valid values: 'primary'.
+        """
+        return pulumi.get(self, "role")
+
+    @role.setter
+    def role(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "role", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status", value)
+
+
+class ClickHouseMemberPrivateIpArgsDict(TypedDict):
+    ip_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The member's IP address in that network.
+    """
+    network_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ID of the private network.
+    """
+
+@pulumi.input_type
+class ClickHouseMemberPrivateIpArgs:
+    def __init__(__self__, *,
+                 ip_address: pulumi.Input[Optional[_builtins.str]] = None,
+                 network_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] ip_address: The member's IP address in that network.
+        :param pulumi.Input[_builtins.str] network_id: The ID of the private network.
+        """
+        if ip_address is not None:
+            pulumi.set(__self__, "ip_address", ip_address)
+        if network_id is not None:
+            pulumi.set(__self__, "network_id", network_id)
+
+    @_builtins.property
+    @pulumi.getter(name="ipAddress")
+    def ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The member's IP address in that network.
+        """
+        return pulumi.get(self, "ip_address")
+
+    @ip_address.setter
+    def ip_address(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ip_address", value)
+
+    @_builtins.property
+    @pulumi.getter(name="networkId")
+    def network_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the private network.
+        """
+        return pulumi.get(self, "network_id")
+
+    @network_id.setter
+    def network_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "network_id", value)
+
+
 class CollectorConfigurationArgsDict(TypedDict):
     buffer_max_events: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -2589,6 +3193,351 @@ class CollectorServiceFieldArgs:
     @type_key.setter
     def type_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type_key", value)
+
+
+class CollectorTargetAnnotationsArgsDict(TypedDict):
+    api_key: NotRequired[pulumi.Input[Optional['CollectorTargetAnnotationsApiKeyArgsDict']]]
+    """
+    Where the collector gets the API key. Present only for 'elasticsearch' targets.
+    """
+    keys: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['CollectorTargetAnnotationsKeyArgsDict']]]]]
+    """
+    The annotation keys that apply to the target, each with the Kubernetes object it's on. A key whose value isn't valid is listed too, and the collector ignores it.
+    """
+    password: NotRequired[pulumi.Input[Optional['CollectorTargetAnnotationsPasswordArgsDict']]]
+    """
+    Where the collector gets the password.
+    """
+    scheme: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The connection scheme the collector uses, from an annotation or the default 'http'. Present only for 'elasticsearch' targets. Valid values: 'http', 'https'.
+    """
+    ssl_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The SSL mode the collector uses, from an annotation or the default 'disable'. Present only for 'postgres', 'pgbouncer' and 'pgcat' targets. 'disable': Connects without SSL. 'require': Connects over SSL without verifying the server's certificate. `verify-ca`: Connects over SSL and checks that a trusted certificate authority signed the server's certificate.
+    """
+    tls: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The TLS mode the collector uses, from an annotation or the default false. Present only for 'mysql' targets. false: Connects without TLS. true: Connects over TLS and verifies the server's certificate. `skip-verify`: Connects over TLS without verifying the server's certificate. 'preferred': Uses TLS when the server supports it, without verifying the server's certificate.
+    """
+    username: NotRequired[pulumi.Input[Optional['CollectorTargetAnnotationsUsernameArgsDict']]]
+    """
+    Where the collector gets the username.
+    """
+
+@pulumi.input_type
+class CollectorTargetAnnotationsArgs:
+    def __init__(__self__, *,
+                 api_key: pulumi.Input[Optional['CollectorTargetAnnotationsApiKeyArgs']] = None,
+                 keys: pulumi.Input[Optional[Sequence[pulumi.Input['CollectorTargetAnnotationsKeyArgs']]]] = None,
+                 password: pulumi.Input[Optional['CollectorTargetAnnotationsPasswordArgs']] = None,
+                 scheme: pulumi.Input[Optional[_builtins.str]] = None,
+                 ssl_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 tls: pulumi.Input[Optional[_builtins.str]] = None,
+                 username: pulumi.Input[Optional['CollectorTargetAnnotationsUsernameArgs']] = None):
+        """
+        :param pulumi.Input['CollectorTargetAnnotationsApiKeyArgs'] api_key: Where the collector gets the API key. Present only for 'elasticsearch' targets.
+        :param pulumi.Input[Sequence[pulumi.Input['CollectorTargetAnnotationsKeyArgs']]] keys: The annotation keys that apply to the target, each with the Kubernetes object it's on. A key whose value isn't valid is listed too, and the collector ignores it.
+        :param pulumi.Input['CollectorTargetAnnotationsPasswordArgs'] password: Where the collector gets the password.
+        :param pulumi.Input[_builtins.str] scheme: The connection scheme the collector uses, from an annotation or the default 'http'. Present only for 'elasticsearch' targets. Valid values: 'http', 'https'.
+        :param pulumi.Input[_builtins.str] ssl_mode: The SSL mode the collector uses, from an annotation or the default 'disable'. Present only for 'postgres', 'pgbouncer' and 'pgcat' targets. 'disable': Connects without SSL. 'require': Connects over SSL without verifying the server's certificate. `verify-ca`: Connects over SSL and checks that a trusted certificate authority signed the server's certificate.
+        :param pulumi.Input[_builtins.str] tls: The TLS mode the collector uses, from an annotation or the default false. Present only for 'mysql' targets. false: Connects without TLS. true: Connects over TLS and verifies the server's certificate. `skip-verify`: Connects over TLS without verifying the server's certificate. 'preferred': Uses TLS when the server supports it, without verifying the server's certificate.
+        :param pulumi.Input['CollectorTargetAnnotationsUsernameArgs'] username: Where the collector gets the username.
+        """
+        if api_key is not None:
+            pulumi.set(__self__, "api_key", api_key)
+        if keys is not None:
+            pulumi.set(__self__, "keys", keys)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if scheme is not None:
+            pulumi.set(__self__, "scheme", scheme)
+        if ssl_mode is not None:
+            pulumi.set(__self__, "ssl_mode", ssl_mode)
+        if tls is not None:
+            pulumi.set(__self__, "tls", tls)
+        if username is not None:
+            pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKey")
+    def api_key(self) -> pulumi.Input[Optional['CollectorTargetAnnotationsApiKeyArgs']]:
+        """
+        Where the collector gets the API key. Present only for 'elasticsearch' targets.
+        """
+        return pulumi.get(self, "api_key")
+
+    @api_key.setter
+    def api_key(self, value: pulumi.Input[Optional['CollectorTargetAnnotationsApiKeyArgs']]):
+        pulumi.set(self, "api_key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def keys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['CollectorTargetAnnotationsKeyArgs']]]]:
+        """
+        The annotation keys that apply to the target, each with the Kubernetes object it's on. A key whose value isn't valid is listed too, and the collector ignores it.
+        """
+        return pulumi.get(self, "keys")
+
+    @keys.setter
+    def keys(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['CollectorTargetAnnotationsKeyArgs']]]]):
+        pulumi.set(self, "keys", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> pulumi.Input[Optional['CollectorTargetAnnotationsPasswordArgs']]:
+        """
+        Where the collector gets the password.
+        """
+        return pulumi.get(self, "password")
+
+    @password.setter
+    def password(self, value: pulumi.Input[Optional['CollectorTargetAnnotationsPasswordArgs']]):
+        pulumi.set(self, "password", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scheme(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The connection scheme the collector uses, from an annotation or the default 'http'. Present only for 'elasticsearch' targets. Valid values: 'http', 'https'.
+        """
+        return pulumi.get(self, "scheme")
+
+    @scheme.setter
+    def scheme(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "scheme", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sslMode")
+    def ssl_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The SSL mode the collector uses, from an annotation or the default 'disable'. Present only for 'postgres', 'pgbouncer' and 'pgcat' targets. 'disable': Connects without SSL. 'require': Connects over SSL without verifying the server's certificate. `verify-ca`: Connects over SSL and checks that a trusted certificate authority signed the server's certificate.
+        """
+        return pulumi.get(self, "ssl_mode")
+
+    @ssl_mode.setter
+    def ssl_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ssl_mode", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def tls(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The TLS mode the collector uses, from an annotation or the default false. Present only for 'mysql' targets. false: Connects without TLS. true: Connects over TLS and verifies the server's certificate. `skip-verify`: Connects over TLS without verifying the server's certificate. 'preferred': Uses TLS when the server supports it, without verifying the server's certificate.
+        """
+        return pulumi.get(self, "tls")
+
+    @tls.setter
+    def tls(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "tls", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> pulumi.Input[Optional['CollectorTargetAnnotationsUsernameArgs']]:
+        """
+        Where the collector gets the username.
+        """
+        return pulumi.get(self, "username")
+
+    @username.setter
+    def username(self, value: pulumi.Input[Optional['CollectorTargetAnnotationsUsernameArgs']]):
+        pulumi.set(self, "username", value)
+
+
+class CollectorTargetAnnotationsApiKeyArgsDict(TypedDict):
+    source: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Where the value comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the value directly. 'secret': The value comes from a Kubernetes Secret.
+    """
+
+@pulumi.input_type
+class CollectorTargetAnnotationsApiKeyArgs:
+    def __init__(__self__, *,
+                 source: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] source: Where the value comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the value directly. 'secret': The value comes from a Kubernetes Secret.
+        """
+        if source is not None:
+            pulumi.set(__self__, "source", source)
+
+    @_builtins.property
+    @pulumi.getter
+    def source(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Where the value comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the value directly. 'secret': The value comes from a Kubernetes Secret.
+        """
+        return pulumi.get(self, "source")
+
+    @source.setter
+    def source(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "source", value)
+
+
+class CollectorTargetAnnotationsKeyArgsDict(TypedDict):
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The annotation key, such as `betterstack.com/postgres-secret-name`.
+    """
+    kind: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The kind of Kubernetes object the annotation is on, or null for an object of another kind. Valid values: `Deployment`, `StatefulSet`, `DaemonSet`, `Namespace`.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The name of the object. When `kind` is null, `name` holds the object's full reference, such as `shop/CronJob/backup`.
+    """
+    namespace: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The namespace of the object. Present only for a `Deployment`, `StatefulSet` or `DaemonSet`.
+    """
+
+@pulumi.input_type
+class CollectorTargetAnnotationsKeyArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 kind: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 namespace: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] key: The annotation key, such as `betterstack.com/postgres-secret-name`.
+        :param pulumi.Input[_builtins.str] kind: The kind of Kubernetes object the annotation is on, or null for an object of another kind. Valid values: `Deployment`, `StatefulSet`, `DaemonSet`, `Namespace`.
+        :param pulumi.Input[_builtins.str] name: The name of the object. When `kind` is null, `name` holds the object's full reference, such as `shop/CronJob/backup`.
+        :param pulumi.Input[_builtins.str] namespace: The namespace of the object. Present only for a `Deployment`, `StatefulSet` or `DaemonSet`.
+        """
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if kind is not None:
+            pulumi.set(__self__, "kind", kind)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if namespace is not None:
+            pulumi.set(__self__, "namespace", namespace)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The annotation key, such as `betterstack.com/postgres-secret-name`.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def kind(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The kind of Kubernetes object the annotation is on, or null for an object of another kind. Valid values: `Deployment`, `StatefulSet`, `DaemonSet`, `Namespace`.
+        """
+        return pulumi.get(self, "kind")
+
+    @kind.setter
+    def kind(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "kind", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of the object. When `kind` is null, `name` holds the object's full reference, such as `shop/CronJob/backup`.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def namespace(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The namespace of the object. Present only for a `Deployment`, `StatefulSet` or `DaemonSet`.
+        """
+        return pulumi.get(self, "namespace")
+
+    @namespace.setter
+    def namespace(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "namespace", value)
+
+
+class CollectorTargetAnnotationsPasswordArgsDict(TypedDict):
+    source: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Where the password comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the password directly. 'secret': The password comes from a Kubernetes Secret.
+    """
+
+@pulumi.input_type
+class CollectorTargetAnnotationsPasswordArgs:
+    def __init__(__self__, *,
+                 source: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] source: Where the password comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the password directly. 'secret': The password comes from a Kubernetes Secret.
+        """
+        if source is not None:
+            pulumi.set(__self__, "source", source)
+
+    @_builtins.property
+    @pulumi.getter
+    def source(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Where the password comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the password directly. 'secret': The password comes from a Kubernetes Secret.
+        """
+        return pulumi.get(self, "source")
+
+    @source.setter
+    def source(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "source", value)
+
+
+class CollectorTargetAnnotationsUsernameArgsDict(TypedDict):
+    source: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Where the username comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the username directly. 'secret': The username comes from a Kubernetes Secret.
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The username when an annotation sets it directly, or null otherwise.
+    """
+
+@pulumi.input_type
+class CollectorTargetAnnotationsUsernameArgs:
+    def __init__(__self__, *,
+                 source: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] source: Where the username comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the username directly. 'secret': The username comes from a Kubernetes Secret.
+        :param pulumi.Input[_builtins.str] value: The username when an annotation sets it directly, or null otherwise.
+        """
+        if source is not None:
+            pulumi.set(__self__, "source", source)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def source(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Where the username comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the username directly. 'secret': The username comes from a Kubernetes Secret.
+        """
+        return pulumi.get(self, "source")
+
+    @source.setter
+    def source(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "source", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The username when an annotation sets it directly, or null otherwise.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
 
 
 class ConnectionClusterArgsDict(TypedDict):
@@ -15131,6 +16080,135 @@ class ExplorationVariableStructuredValueFilterArgs:
         pulumi.set(self, "sql", value)
 
 
+class FirewallRuleSummaryArgsDict(TypedDict):
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Which traffic the rule matches, 'inbound' or 'outbound'.
+    """
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The rule's ID, a UUID.
+    """
+    ip_addresses: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The addresses the rule applies to, in CIDR notation.
+    """
+    port_from: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The first port of the range.
+    """
+    port_to: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The last port of the range, or null when the rule matches only `port_from`.
+    """
+    protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The IP protocol the rule matches. 'any' matches every protocol.
+    """
+
+@pulumi.input_type
+class FirewallRuleSummaryArgs:
+    def __init__(__self__, *,
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 port_from: pulumi.Input[Optional[_builtins.int]] = None,
+                 port_to: pulumi.Input[Optional[_builtins.int]] = None,
+                 protocol: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] direction: Which traffic the rule matches, 'inbound' or 'outbound'.
+        :param pulumi.Input[_builtins.str] id: The rule's ID, a UUID.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_addresses: The addresses the rule applies to, in CIDR notation.
+        :param pulumi.Input[_builtins.int] port_from: The first port of the range.
+        :param pulumi.Input[_builtins.int] port_to: The last port of the range, or null when the rule matches only `port_from`.
+        :param pulumi.Input[_builtins.str] protocol: The IP protocol the rule matches. 'any' matches every protocol.
+        """
+        if direction is not None:
+            pulumi.set(__self__, "direction", direction)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if ip_addresses is not None:
+            pulumi.set(__self__, "ip_addresses", ip_addresses)
+        if port_from is not None:
+            pulumi.set(__self__, "port_from", port_from)
+        if port_to is not None:
+            pulumi.set(__self__, "port_to", port_to)
+        if protocol is not None:
+            pulumi.set(__self__, "protocol", protocol)
+
+    @_builtins.property
+    @pulumi.getter
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Which traffic the rule matches, 'inbound' or 'outbound'.
+        """
+        return pulumi.get(self, "direction")
+
+    @direction.setter
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "direction", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The rule's ID, a UUID.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ipAddresses")
+    def ip_addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The addresses the rule applies to, in CIDR notation.
+        """
+        return pulumi.get(self, "ip_addresses")
+
+    @ip_addresses.setter
+    def ip_addresses(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "ip_addresses", value)
+
+    @_builtins.property
+    @pulumi.getter(name="portFrom")
+    def port_from(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The first port of the range.
+        """
+        return pulumi.get(self, "port_from")
+
+    @port_from.setter
+    def port_from(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "port_from", value)
+
+    @_builtins.property
+    @pulumi.getter(name="portTo")
+    def port_to(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The last port of the range, or null when the rule matches only `port_from`.
+        """
+        return pulumi.get(self, "port_to")
+
+    @port_to.setter
+    def port_to(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "port_to", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The IP protocol the rule matches. 'any' matches every protocol.
+        """
+        return pulumi.get(self, "protocol")
+
+    @protocol.setter
+    def protocol(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "protocol", value)
+
+
 class HeartbeatMetadataArgsDict(TypedDict):
     values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['HeartbeatMetadataValueArgsDict']]]]]
 
@@ -21049,6 +22127,2508 @@ class IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateHeadersTemplateArg
         pulumi.set(self, "value", value)
 
 
+class KafkaBrokerArgsDict(TypedDict):
+    disk_used_bytes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    hostname: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    last_seen_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    node_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    private_ips: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['KafkaBrokerPrivateIpArgsDict']]]]]
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Valid values: 'provisioning', 'starting', 'running', 'down'.
+    """
+    under_replicated_partitions: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+
+@pulumi.input_type
+class KafkaBrokerArgs:
+    def __init__(__self__, *,
+                 disk_used_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+                 hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 last_seen_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 node_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 private_ips: pulumi.Input[Optional[Sequence[pulumi.Input['KafkaBrokerPrivateIpArgs']]]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 under_replicated_partitions: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.str] status: Valid values: 'provisioning', 'starting', 'running', 'down'.
+        """
+        if disk_used_bytes is not None:
+            pulumi.set(__self__, "disk_used_bytes", disk_used_bytes)
+        if hostname is not None:
+            pulumi.set(__self__, "hostname", hostname)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if last_seen_at is not None:
+            pulumi.set(__self__, "last_seen_at", last_seen_at)
+        if node_id is not None:
+            pulumi.set(__self__, "node_id", node_id)
+        if private_ips is not None:
+            pulumi.set(__self__, "private_ips", private_ips)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if under_replicated_partitions is not None:
+            pulumi.set(__self__, "under_replicated_partitions", under_replicated_partitions)
+
+    @_builtins.property
+    @pulumi.getter(name="diskUsedBytes")
+    def disk_used_bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "disk_used_bytes")
+
+    @disk_used_bytes.setter
+    def disk_used_bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "disk_used_bytes", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "hostname")
+
+    @hostname.setter
+    def hostname(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "hostname", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastSeenAt")
+    def last_seen_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "last_seen_at")
+
+    @last_seen_at.setter
+    def last_seen_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "last_seen_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="nodeId")
+    def node_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "node_id")
+
+    @node_id.setter
+    def node_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "node_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="privateIps")
+    def private_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['KafkaBrokerPrivateIpArgs']]]]:
+        return pulumi.get(self, "private_ips")
+
+    @private_ips.setter
+    def private_ips(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['KafkaBrokerPrivateIpArgs']]]]):
+        pulumi.set(self, "private_ips", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Valid values: 'provisioning', 'starting', 'running', 'down'.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="underReplicatedPartitions")
+    def under_replicated_partitions(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "under_replicated_partitions")
+
+    @under_replicated_partitions.setter
+    def under_replicated_partitions(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "under_replicated_partitions", value)
+
+
+class KafkaBrokerPrivateIpArgsDict(TypedDict):
+    ip_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    network_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class KafkaBrokerPrivateIpArgs:
+    def __init__(__self__, *,
+                 ip_address: pulumi.Input[Optional[_builtins.str]] = None,
+                 network_id: pulumi.Input[Optional[_builtins.str]] = None):
+        if ip_address is not None:
+            pulumi.set(__self__, "ip_address", ip_address)
+        if network_id is not None:
+            pulumi.set(__self__, "network_id", network_id)
+
+    @_builtins.property
+    @pulumi.getter(name="ipAddress")
+    def ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "ip_address")
+
+    @ip_address.setter
+    def ip_address(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ip_address", value)
+
+    @_builtins.property
+    @pulumi.getter(name="networkId")
+    def network_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "network_id")
+
+    @network_id.setter
+    def network_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "network_id", value)
+
+
+class KafkaEndpointArgsDict(TypedDict):
+    bootstrap_servers: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    brokers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['KafkaEndpointBrokerArgsDict']]]]]
+    hostname: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    public_bootstrap_servers: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    public_brokers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['KafkaEndpointPublicBrokerArgsDict']]]]]
+    public_hostname: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    public_port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    sasl_mechanism: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    security_protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class KafkaEndpointArgs:
+    def __init__(__self__, *,
+                 bootstrap_servers: pulumi.Input[Optional[_builtins.str]] = None,
+                 brokers: pulumi.Input[Optional[Sequence[pulumi.Input['KafkaEndpointBrokerArgs']]]] = None,
+                 hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 port: pulumi.Input[Optional[_builtins.int]] = None,
+                 public_bootstrap_servers: pulumi.Input[Optional[_builtins.str]] = None,
+                 public_brokers: pulumi.Input[Optional[Sequence[pulumi.Input['KafkaEndpointPublicBrokerArgs']]]] = None,
+                 public_hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 public_port: pulumi.Input[Optional[_builtins.int]] = None,
+                 sasl_mechanism: pulumi.Input[Optional[_builtins.str]] = None,
+                 security_protocol: pulumi.Input[Optional[_builtins.str]] = None):
+        if bootstrap_servers is not None:
+            pulumi.set(__self__, "bootstrap_servers", bootstrap_servers)
+        if brokers is not None:
+            pulumi.set(__self__, "brokers", brokers)
+        if hostname is not None:
+            pulumi.set(__self__, "hostname", hostname)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if public_bootstrap_servers is not None:
+            pulumi.set(__self__, "public_bootstrap_servers", public_bootstrap_servers)
+        if public_brokers is not None:
+            pulumi.set(__self__, "public_brokers", public_brokers)
+        if public_hostname is not None:
+            pulumi.set(__self__, "public_hostname", public_hostname)
+        if public_port is not None:
+            pulumi.set(__self__, "public_port", public_port)
+        if sasl_mechanism is not None:
+            pulumi.set(__self__, "sasl_mechanism", sasl_mechanism)
+        if security_protocol is not None:
+            pulumi.set(__self__, "security_protocol", security_protocol)
+
+    @_builtins.property
+    @pulumi.getter(name="bootstrapServers")
+    def bootstrap_servers(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "bootstrap_servers")
+
+    @bootstrap_servers.setter
+    def bootstrap_servers(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "bootstrap_servers", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def brokers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['KafkaEndpointBrokerArgs']]]]:
+        return pulumi.get(self, "brokers")
+
+    @brokers.setter
+    def brokers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['KafkaEndpointBrokerArgs']]]]):
+        pulumi.set(self, "brokers", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "hostname")
+
+    @hostname.setter
+    def hostname(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "hostname", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "port")
+
+    @port.setter
+    def port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "port", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publicBootstrapServers")
+    def public_bootstrap_servers(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "public_bootstrap_servers")
+
+    @public_bootstrap_servers.setter
+    def public_bootstrap_servers(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "public_bootstrap_servers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publicBrokers")
+    def public_brokers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['KafkaEndpointPublicBrokerArgs']]]]:
+        return pulumi.get(self, "public_brokers")
+
+    @public_brokers.setter
+    def public_brokers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['KafkaEndpointPublicBrokerArgs']]]]):
+        pulumi.set(self, "public_brokers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publicHostname")
+    def public_hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "public_hostname")
+
+    @public_hostname.setter
+    def public_hostname(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "public_hostname", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publicPort")
+    def public_port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "public_port")
+
+    @public_port.setter
+    def public_port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "public_port", value)
+
+    @_builtins.property
+    @pulumi.getter(name="saslMechanism")
+    def sasl_mechanism(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "sasl_mechanism")
+
+    @sasl_mechanism.setter
+    def sasl_mechanism(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "sasl_mechanism", value)
+
+    @_builtins.property
+    @pulumi.getter(name="securityProtocol")
+    def security_protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "security_protocol")
+
+    @security_protocol.setter
+    def security_protocol(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "security_protocol", value)
+
+
+class KafkaEndpointBrokerArgsDict(TypedDict):
+    hostname: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    node_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class KafkaEndpointBrokerArgs:
+    def __init__(__self__, *,
+                 hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 node_id: pulumi.Input[Optional[_builtins.str]] = None):
+        if hostname is not None:
+            pulumi.set(__self__, "hostname", hostname)
+        if node_id is not None:
+            pulumi.set(__self__, "node_id", node_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "hostname")
+
+    @hostname.setter
+    def hostname(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "hostname", value)
+
+    @_builtins.property
+    @pulumi.getter(name="nodeId")
+    def node_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "node_id")
+
+    @node_id.setter
+    def node_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "node_id", value)
+
+
+class KafkaEndpointPublicBrokerArgsDict(TypedDict):
+    hostname: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    node_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class KafkaEndpointPublicBrokerArgs:
+    def __init__(__self__, *,
+                 hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 node_id: pulumi.Input[Optional[_builtins.str]] = None):
+        if hostname is not None:
+            pulumi.set(__self__, "hostname", hostname)
+        if node_id is not None:
+            pulumi.set(__self__, "node_id", node_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "hostname")
+
+    @hostname.setter
+    def hostname(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "hostname", value)
+
+    @_builtins.property
+    @pulumi.getter(name="nodeId")
+    def node_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "node_id")
+
+    @node_id.setter
+    def node_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "node_id", value)
+
+
+class KafkaTopicSummaryArgsDict(TypedDict):
+    budget_bytes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    cleanup_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Valid values: 'delete', 'compact', 'compact_delete'.
+    """
+    created_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    max_message_bytes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    partitions: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    replication_factor: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    retention_bytes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    retention_ms: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    updated_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class KafkaTopicSummaryArgs:
+    def __init__(__self__, *,
+                 budget_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+                 cleanup_policy: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 max_message_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 partitions: pulumi.Input[Optional[_builtins.int]] = None,
+                 replication_factor: pulumi.Input[Optional[_builtins.int]] = None,
+                 retention_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+                 retention_ms: pulumi.Input[Optional[_builtins.int]] = None,
+                 updated_at: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] cleanup_policy: Valid values: 'delete', 'compact', 'compact_delete'.
+        """
+        if budget_bytes is not None:
+            pulumi.set(__self__, "budget_bytes", budget_bytes)
+        if cleanup_policy is not None:
+            pulumi.set(__self__, "cleanup_policy", cleanup_policy)
+        if created_at is not None:
+            pulumi.set(__self__, "created_at", created_at)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if max_message_bytes is not None:
+            pulumi.set(__self__, "max_message_bytes", max_message_bytes)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if partitions is not None:
+            pulumi.set(__self__, "partitions", partitions)
+        if replication_factor is not None:
+            pulumi.set(__self__, "replication_factor", replication_factor)
+        if retention_bytes is not None:
+            pulumi.set(__self__, "retention_bytes", retention_bytes)
+        if retention_ms is not None:
+            pulumi.set(__self__, "retention_ms", retention_ms)
+        if updated_at is not None:
+            pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter(name="budgetBytes")
+    def budget_bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "budget_bytes")
+
+    @budget_bytes.setter
+    def budget_bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "budget_bytes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cleanupPolicy")
+    def cleanup_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Valid values: 'delete', 'compact', 'compact_delete'.
+        """
+        return pulumi.get(self, "cleanup_policy")
+
+    @cleanup_policy.setter
+    def cleanup_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cleanup_policy", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_at")
+
+    @created_at.setter
+    def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_at", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxMessageBytes")
+    def max_message_bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "max_message_bytes")
+
+    @max_message_bytes.setter
+    def max_message_bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_message_bytes", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def partitions(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "partitions")
+
+    @partitions.setter
+    def partitions(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "partitions", value)
+
+    @_builtins.property
+    @pulumi.getter(name="replicationFactor")
+    def replication_factor(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "replication_factor")
+
+    @replication_factor.setter
+    def replication_factor(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "replication_factor", value)
+
+    @_builtins.property
+    @pulumi.getter(name="retentionBytes")
+    def retention_bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "retention_bytes")
+
+    @retention_bytes.setter
+    def retention_bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "retention_bytes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="retentionMs")
+    def retention_ms(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "retention_ms")
+
+    @retention_ms.setter
+    def retention_ms(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "retention_ms", value)
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "updated_at")
+
+    @updated_at.setter
+    def updated_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "updated_at", value)
+
+
+class KafkaUserPrivilegeArgsDict(TypedDict):
+    permission: pulumi.Input[_builtins.str]
+    """
+    What the user can do on the matching topics. 'consume': Read and describe the matching topics, and join consumer groups. 'produce': Write and describe the matching topics, and use transactions and the `enable.idempotence` producer setting. 'produce_consume': Both 'consume' and 'produce'.
+    """
+    topic_pattern: pulumi.Input[_builtins.str]
+    """
+    A topic name, or a prefix followed by a trailing `*`, made of letters, digits, dots, hyphens and underscores, up to 249 characters. `*` alone matches every topic.
+    """
+
+@pulumi.input_type
+class KafkaUserPrivilegeArgs:
+    def __init__(__self__, *,
+                 permission: pulumi.Input[_builtins.str],
+                 topic_pattern: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] permission: What the user can do on the matching topics. 'consume': Read and describe the matching topics, and join consumer groups. 'produce': Write and describe the matching topics, and use transactions and the `enable.idempotence` producer setting. 'produce_consume': Both 'consume' and 'produce'.
+        :param pulumi.Input[_builtins.str] topic_pattern: A topic name, or a prefix followed by a trailing `*`, made of letters, digits, dots, hyphens and underscores, up to 249 characters. `*` alone matches every topic.
+        """
+        pulumi.set(__self__, "permission", permission)
+        pulumi.set(__self__, "topic_pattern", topic_pattern)
+
+    @_builtins.property
+    @pulumi.getter
+    def permission(self) -> pulumi.Input[_builtins.str]:
+        """
+        What the user can do on the matching topics. 'consume': Read and describe the matching topics, and join consumer groups. 'produce': Write and describe the matching topics, and use transactions and the `enable.idempotence` producer setting. 'produce_consume': Both 'consume' and 'produce'.
+        """
+        return pulumi.get(self, "permission")
+
+    @permission.setter
+    def permission(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "permission", value)
+
+    @_builtins.property
+    @pulumi.getter(name="topicPattern")
+    def topic_pattern(self) -> pulumi.Input[_builtins.str]:
+        """
+        A topic name, or a prefix followed by a trailing `*`, made of letters, digits, dots, hyphens and underscores, up to 249 characters. `*` alone matches every topic.
+        """
+        return pulumi.get(self, "topic_pattern")
+
+    @topic_pattern.setter
+    def topic_pattern(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "topic_pattern", value)
+
+
+class KafkaUserSummaryArgsDict(TypedDict):
+    created_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    default_user: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    privileges: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['KafkaUserSummaryPrivilegeArgsDict']]]]]
+    updated_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    username: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class KafkaUserSummaryArgs:
+    def __init__(__self__, *,
+                 created_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_user: pulumi.Input[Optional[_builtins.bool]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 privileges: pulumi.Input[Optional[Sequence[pulumi.Input['KafkaUserSummaryPrivilegeArgs']]]] = None,
+                 updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 username: pulumi.Input[Optional[_builtins.str]] = None):
+        if created_at is not None:
+            pulumi.set(__self__, "created_at", created_at)
+        if default_user is not None:
+            pulumi.set(__self__, "default_user", default_user)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if privileges is not None:
+            pulumi.set(__self__, "privileges", privileges)
+        if updated_at is not None:
+            pulumi.set(__self__, "updated_at", updated_at)
+        if username is not None:
+            pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_at")
+
+    @created_at.setter
+    def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultUser")
+    def default_user(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "default_user")
+
+    @default_user.setter
+    def default_user(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "default_user", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def privileges(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['KafkaUserSummaryPrivilegeArgs']]]]:
+        return pulumi.get(self, "privileges")
+
+    @privileges.setter
+    def privileges(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['KafkaUserSummaryPrivilegeArgs']]]]):
+        pulumi.set(self, "privileges", value)
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "updated_at")
+
+    @updated_at.setter
+    def updated_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "updated_at", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "username")
+
+    @username.setter
+    def username(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "username", value)
+
+
+class KafkaUserSummaryPrivilegeArgsDict(TypedDict):
+    permission: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Valid values: 'consume', 'produce', 'produce_consume'.
+    """
+    topic_pattern: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class KafkaUserSummaryPrivilegeArgs:
+    def __init__(__self__, *,
+                 permission: pulumi.Input[Optional[_builtins.str]] = None,
+                 topic_pattern: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] permission: Valid values: 'consume', 'produce', 'produce_consume'.
+        """
+        if permission is not None:
+            pulumi.set(__self__, "permission", permission)
+        if topic_pattern is not None:
+            pulumi.set(__self__, "topic_pattern", topic_pattern)
+
+    @_builtins.property
+    @pulumi.getter
+    def permission(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Valid values: 'consume', 'produce', 'produce_consume'.
+        """
+        return pulumi.get(self, "permission")
+
+    @permission.setter
+    def permission(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "permission", value)
+
+    @_builtins.property
+    @pulumi.getter(name="topicPattern")
+    def topic_pattern(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "topic_pattern")
+
+    @topic_pattern.setter
+    def topic_pattern(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "topic_pattern", value)
+
+
+class KubernetesClusterEndpointArgsDict(TypedDict):
+    api_allowed_cidrs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs.
+    """
+    hostname: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The host name of the Kubernetes API.
+    """
+    port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The port of the Kubernetes API, always '6443'.
+    """
+
+@pulumi.input_type
+class KubernetesClusterEndpointArgs:
+    def __init__(__self__, *,
+                 api_allowed_cidrs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 port: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] api_allowed_cidrs: The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs.
+        :param pulumi.Input[_builtins.str] hostname: The host name of the Kubernetes API.
+        :param pulumi.Input[_builtins.int] port: The port of the Kubernetes API, always '6443'.
+        """
+        if api_allowed_cidrs is not None:
+            pulumi.set(__self__, "api_allowed_cidrs", api_allowed_cidrs)
+        if hostname is not None:
+            pulumi.set(__self__, "hostname", hostname)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+
+    @_builtins.property
+    @pulumi.getter(name="apiAllowedCidrs")
+    def api_allowed_cidrs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs.
+        """
+        return pulumi.get(self, "api_allowed_cidrs")
+
+    @api_allowed_cidrs.setter
+    def api_allowed_cidrs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "api_allowed_cidrs", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The host name of the Kubernetes API.
+        """
+        return pulumi.get(self, "hostname")
+
+    @hostname.setter
+    def hostname(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "hostname", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The port of the Kubernetes API, always '6443'.
+        """
+        return pulumi.get(self, "port")
+
+    @port.setter
+    def port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "port", value)
+
+
+class KubernetesClusterNodePoolArgsDict(TypedDict):
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The node pool's ID, a UUID.
+    """
+    labels: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The node pool's name.
+    """
+    node_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    How many workers the node pool should have.
+    """
+    nodes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesClusterNodePoolNodeArgsDict']]]]]
+    """
+    The node pool's workers.
+    """
+    nodes_ready: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    How many workers of the node pool are 'ready'.
+    """
+    scaling: NotRequired[pulumi.Input[Optional['KubernetesClusterNodePoolScalingArgsDict']]]
+    """
+    How a change of size is going while the node pool is `scaling`, or null otherwise.
+    """
+    server_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The server type of the workers.
+    """
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The node pool's state. A node pool that's 'active' can still have workers that aren't ready. Valid values: 'active', 'scaling', 'deleting', 'destroyed'.
+    """
+    status_message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Why the node pool has fewer workers than `node_count`, or null.
+    """
+    taints: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesClusterNodePoolTaintArgsDict']]]]]
+    """
+    The Kubernetes taints of the workers.
+    """
+
+@pulumi.input_type
+class KubernetesClusterNodePoolArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 labels: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 node_count: pulumi.Input[Optional[_builtins.int]] = None,
+                 nodes: pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesClusterNodePoolNodeArgs']]]] = None,
+                 nodes_ready: pulumi.Input[Optional[_builtins.int]] = None,
+                 scaling: pulumi.Input[Optional['KubernetesClusterNodePoolScalingArgs']] = None,
+                 server_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 status_message: pulumi.Input[Optional[_builtins.str]] = None,
+                 taints: pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesClusterNodePoolTaintArgs']]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: The node pool's ID, a UUID.
+        :param pulumi.Input[_builtins.str] labels: The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().
+        :param pulumi.Input[_builtins.str] name: The node pool's name.
+        :param pulumi.Input[_builtins.int] node_count: How many workers the node pool should have.
+        :param pulumi.Input[Sequence[pulumi.Input['KubernetesClusterNodePoolNodeArgs']]] nodes: The node pool's workers.
+        :param pulumi.Input[_builtins.int] nodes_ready: How many workers of the node pool are 'ready'.
+        :param pulumi.Input['KubernetesClusterNodePoolScalingArgs'] scaling: How a change of size is going while the node pool is `scaling`, or null otherwise.
+        :param pulumi.Input[_builtins.str] server_type: The server type of the workers.
+        :param pulumi.Input[_builtins.str] status: The node pool's state. A node pool that's 'active' can still have workers that aren't ready. Valid values: 'active', 'scaling', 'deleting', 'destroyed'.
+        :param pulumi.Input[_builtins.str] status_message: Why the node pool has fewer workers than `node_count`, or null.
+        :param pulumi.Input[Sequence[pulumi.Input['KubernetesClusterNodePoolTaintArgs']]] taints: The Kubernetes taints of the workers.
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if labels is not None:
+            pulumi.set(__self__, "labels", labels)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if node_count is not None:
+            pulumi.set(__self__, "node_count", node_count)
+        if nodes is not None:
+            pulumi.set(__self__, "nodes", nodes)
+        if nodes_ready is not None:
+            pulumi.set(__self__, "nodes_ready", nodes_ready)
+        if scaling is not None:
+            pulumi.set(__self__, "scaling", scaling)
+        if server_type is not None:
+            pulumi.set(__self__, "server_type", server_type)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if status_message is not None:
+            pulumi.set(__self__, "status_message", status_message)
+        if taints is not None:
+            pulumi.set(__self__, "taints", taints)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The node pool's ID, a UUID.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def labels(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().
+        """
+        return pulumi.get(self, "labels")
+
+    @labels.setter
+    def labels(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "labels", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The node pool's name.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="nodeCount")
+    def node_count(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        How many workers the node pool should have.
+        """
+        return pulumi.get(self, "node_count")
+
+    @node_count.setter
+    def node_count(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "node_count", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def nodes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesClusterNodePoolNodeArgs']]]]:
+        """
+        The node pool's workers.
+        """
+        return pulumi.get(self, "nodes")
+
+    @nodes.setter
+    def nodes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesClusterNodePoolNodeArgs']]]]):
+        pulumi.set(self, "nodes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="nodesReady")
+    def nodes_ready(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        How many workers of the node pool are 'ready'.
+        """
+        return pulumi.get(self, "nodes_ready")
+
+    @nodes_ready.setter
+    def nodes_ready(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "nodes_ready", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scaling(self) -> pulumi.Input[Optional['KubernetesClusterNodePoolScalingArgs']]:
+        """
+        How a change of size is going while the node pool is `scaling`, or null otherwise.
+        """
+        return pulumi.get(self, "scaling")
+
+    @scaling.setter
+    def scaling(self, value: pulumi.Input[Optional['KubernetesClusterNodePoolScalingArgs']]):
+        pulumi.set(self, "scaling", value)
+
+    @_builtins.property
+    @pulumi.getter(name="serverType")
+    def server_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The server type of the workers.
+        """
+        return pulumi.get(self, "server_type")
+
+    @server_type.setter
+    def server_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "server_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The node pool's state. A node pool that's 'active' can still have workers that aren't ready. Valid values: 'active', 'scaling', 'deleting', 'destroyed'.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="statusMessage")
+    def status_message(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Why the node pool has fewer workers than `node_count`, or null.
+        """
+        return pulumi.get(self, "status_message")
+
+    @status_message.setter
+    def status_message(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status_message", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def taints(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesClusterNodePoolTaintArgs']]]]:
+        """
+        The Kubernetes taints of the workers.
+        """
+        return pulumi.get(self, "taints")
+
+    @taints.setter
+    def taints(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesClusterNodePoolTaintArgs']]]]):
+        pulumi.set(self, "taints", value)
+
+
+class KubernetesClusterNodePoolNodeArgsDict(TypedDict):
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The worker's ID.
+    """
+    last_seen_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    When we last saw the worker ready.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The worker's name in Kubernetes.
+    """
+    server_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ID of the server that runs the worker, or null while the worker is 'queued'.
+    """
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The worker's state. Valid values: 'queued', 'provisioning', 'joining', 'ready', 'not_ready', 'draining', 'replacing', 'destroyed'.
+    """
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The Kubernetes version the worker reports.
+    """
+
+@pulumi.input_type
+class KubernetesClusterNodePoolNodeArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 last_seen_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 server_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: The worker's ID.
+        :param pulumi.Input[_builtins.str] last_seen_at: When we last saw the worker ready.
+        :param pulumi.Input[_builtins.str] name: The worker's name in Kubernetes.
+        :param pulumi.Input[_builtins.str] server_id: The ID of the server that runs the worker, or null while the worker is 'queued'.
+        :param pulumi.Input[_builtins.str] status: The worker's state. Valid values: 'queued', 'provisioning', 'joining', 'ready', 'not_ready', 'draining', 'replacing', 'destroyed'.
+        :param pulumi.Input[_builtins.str] version: The Kubernetes version the worker reports.
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if last_seen_at is not None:
+            pulumi.set(__self__, "last_seen_at", last_seen_at)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if server_id is not None:
+            pulumi.set(__self__, "server_id", server_id)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if version is not None:
+            pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The worker's ID.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastSeenAt")
+    def last_seen_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        When we last saw the worker ready.
+        """
+        return pulumi.get(self, "last_seen_at")
+
+    @last_seen_at.setter
+    def last_seen_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "last_seen_at", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The worker's name in Kubernetes.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="serverId")
+    def server_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the server that runs the worker, or null while the worker is 'queued'.
+        """
+        return pulumi.get(self, "server_id")
+
+    @server_id.setter
+    def server_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "server_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The worker's state. Valid values: 'queued', 'provisioning', 'joining', 'ready', 'not_ready', 'draining', 'replacing', 'destroyed'.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Kubernetes version the worker reports.
+        """
+        return pulumi.get(self, "version")
+
+    @version.setter
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "version", value)
+
+
+class KubernetesClusterNodePoolScalingArgsDict(TypedDict):
+    estimated_ready_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    When we expect the change to be done.
+    """
+    from_: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The number of workers before the change.
+    """
+    started_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    When the change started.
+    """
+    to: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The `node_count` to reach.
+    """
+
+@pulumi.input_type
+class KubernetesClusterNodePoolScalingArgs:
+    def __init__(__self__, *,
+                 estimated_ready_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 from_: pulumi.Input[Optional[_builtins.int]] = None,
+                 started_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 to: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.str] estimated_ready_at: When we expect the change to be done.
+        :param pulumi.Input[_builtins.int] from_: The number of workers before the change.
+        :param pulumi.Input[_builtins.str] started_at: When the change started.
+        :param pulumi.Input[_builtins.int] to: The `node_count` to reach.
+        """
+        if estimated_ready_at is not None:
+            pulumi.set(__self__, "estimated_ready_at", estimated_ready_at)
+        if from_ is not None:
+            pulumi.set(__self__, "from_", from_)
+        if started_at is not None:
+            pulumi.set(__self__, "started_at", started_at)
+        if to is not None:
+            pulumi.set(__self__, "to", to)
+
+    @_builtins.property
+    @pulumi.getter(name="estimatedReadyAt")
+    def estimated_ready_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        When we expect the change to be done.
+        """
+        return pulumi.get(self, "estimated_ready_at")
+
+    @estimated_ready_at.setter
+    def estimated_ready_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "estimated_ready_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="from")
+    def from_(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The number of workers before the change.
+        """
+        return pulumi.get(self, "from_")
+
+    @from_.setter
+    def from_(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "from_", value)
+
+    @_builtins.property
+    @pulumi.getter(name="startedAt")
+    def started_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        When the change started.
+        """
+        return pulumi.get(self, "started_at")
+
+    @started_at.setter
+    def started_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "started_at", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def to(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The `node_count` to reach.
+        """
+        return pulumi.get(self, "to")
+
+    @to.setter
+    def to(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "to", value)
+
+
+class KubernetesClusterNodePoolTaintArgsDict(TypedDict):
+    effect: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    What the taint does to pods that don't tolerate it, as in Kubernetes. Valid values: `NoSchedule`, `PreferNoSchedule`, `NoExecute`.
+    """
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The taint's key.
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The taint's value, or null when the taint has none.
+    """
+
+@pulumi.input_type
+class KubernetesClusterNodePoolTaintArgs:
+    def __init__(__self__, *,
+                 effect: pulumi.Input[Optional[_builtins.str]] = None,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] effect: What the taint does to pods that don't tolerate it, as in Kubernetes. Valid values: `NoSchedule`, `PreferNoSchedule`, `NoExecute`.
+        :param pulumi.Input[_builtins.str] key: The taint's key.
+        :param pulumi.Input[_builtins.str] value: The taint's value, or null when the taint has none.
+        """
+        if effect is not None:
+            pulumi.set(__self__, "effect", effect)
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def effect(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        What the taint does to pods that don't tolerate it, as in Kubernetes. Valid values: `NoSchedule`, `PreferNoSchedule`, `NoExecute`.
+        """
+        return pulumi.get(self, "effect")
+
+    @effect.setter
+    def effect(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "effect", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The taint's key.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The taint's value, or null when the taint has none.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class KubernetesNodePoolNodeArgsDict(TypedDict):
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The worker's ID. Use it to recycle the worker.
+    """
+    last_seen_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    When we last saw the worker ready.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The worker's name in Kubernetes.
+    """
+    server_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ID of the server that runs the worker, or null while the worker is 'queued'.
+    """
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The worker's state. 'queued': We'll create the worker. 'provisioning': We're creating the worker's server. 'joining': The worker is joining the cluster. 'ready': The worker is ready in Kubernetes. 'not_ready': The worker joined, but Kubernetes reports it as not ready. 'draining': We're moving pods off the worker before we remove it. 'replacing': We're creating a new worker to replace this one. 'destroyed': The worker is removed.
+    """
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The Kubernetes version the worker reports.
+    """
+
+@pulumi.input_type
+class KubernetesNodePoolNodeArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 last_seen_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 server_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: The worker's ID. Use it to recycle the worker.
+        :param pulumi.Input[_builtins.str] last_seen_at: When we last saw the worker ready.
+        :param pulumi.Input[_builtins.str] name: The worker's name in Kubernetes.
+        :param pulumi.Input[_builtins.str] server_id: The ID of the server that runs the worker, or null while the worker is 'queued'.
+        :param pulumi.Input[_builtins.str] status: The worker's state. 'queued': We'll create the worker. 'provisioning': We're creating the worker's server. 'joining': The worker is joining the cluster. 'ready': The worker is ready in Kubernetes. 'not_ready': The worker joined, but Kubernetes reports it as not ready. 'draining': We're moving pods off the worker before we remove it. 'replacing': We're creating a new worker to replace this one. 'destroyed': The worker is removed.
+        :param pulumi.Input[_builtins.str] version: The Kubernetes version the worker reports.
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if last_seen_at is not None:
+            pulumi.set(__self__, "last_seen_at", last_seen_at)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if server_id is not None:
+            pulumi.set(__self__, "server_id", server_id)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if version is not None:
+            pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The worker's ID. Use it to recycle the worker.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastSeenAt")
+    def last_seen_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        When we last saw the worker ready.
+        """
+        return pulumi.get(self, "last_seen_at")
+
+    @last_seen_at.setter
+    def last_seen_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "last_seen_at", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The worker's name in Kubernetes.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="serverId")
+    def server_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the server that runs the worker, or null while the worker is 'queued'.
+        """
+        return pulumi.get(self, "server_id")
+
+    @server_id.setter
+    def server_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "server_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The worker's state. 'queued': We'll create the worker. 'provisioning': We're creating the worker's server. 'joining': The worker is joining the cluster. 'ready': The worker is ready in Kubernetes. 'not_ready': The worker joined, but Kubernetes reports it as not ready. 'draining': We're moving pods off the worker before we remove it. 'replacing': We're creating a new worker to replace this one. 'destroyed': The worker is removed.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Kubernetes version the worker reports.
+        """
+        return pulumi.get(self, "version")
+
+    @version.setter
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "version", value)
+
+
+class KubernetesNodePoolScalingArgsDict(TypedDict):
+    estimated_ready_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+    """
+    from_: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The number of workers before the change.
+    """
+    started_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    When the change started.
+    """
+    to: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The `node_count` to reach.
+    """
+
+@pulumi.input_type
+class KubernetesNodePoolScalingArgs:
+    def __init__(__self__, *,
+                 estimated_ready_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 from_: pulumi.Input[Optional[_builtins.int]] = None,
+                 started_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 to: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.str] estimated_ready_at: When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+        :param pulumi.Input[_builtins.int] from_: The number of workers before the change.
+        :param pulumi.Input[_builtins.str] started_at: When the change started.
+        :param pulumi.Input[_builtins.int] to: The `node_count` to reach.
+        """
+        if estimated_ready_at is not None:
+            pulumi.set(__self__, "estimated_ready_at", estimated_ready_at)
+        if from_ is not None:
+            pulumi.set(__self__, "from_", from_)
+        if started_at is not None:
+            pulumi.set(__self__, "started_at", started_at)
+        if to is not None:
+            pulumi.set(__self__, "to", to)
+
+    @_builtins.property
+    @pulumi.getter(name="estimatedReadyAt")
+    def estimated_ready_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+        """
+        return pulumi.get(self, "estimated_ready_at")
+
+    @estimated_ready_at.setter
+    def estimated_ready_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "estimated_ready_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="from")
+    def from_(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The number of workers before the change.
+        """
+        return pulumi.get(self, "from_")
+
+    @from_.setter
+    def from_(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "from_", value)
+
+    @_builtins.property
+    @pulumi.getter(name="startedAt")
+    def started_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        When the change started.
+        """
+        return pulumi.get(self, "started_at")
+
+    @started_at.setter
+    def started_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "started_at", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def to(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The `node_count` to reach.
+        """
+        return pulumi.get(self, "to")
+
+    @to.setter
+    def to(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "to", value)
+
+
+class KubernetesNodePoolTaintArgsDict(TypedDict):
+    effect: pulumi.Input[_builtins.str]
+    """
+    What the taint does to pods that don't tolerate it, as in Kubernetes. Valid values: `NoSchedule`, `PreferNoSchedule`, `NoExecute`.
+    """
+    key: pulumi.Input[_builtins.str]
+    """
+    The taint's key.
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The taint's value, or null when the taint has none.
+    """
+
+@pulumi.input_type
+class KubernetesNodePoolTaintArgs:
+    def __init__(__self__, *,
+                 effect: pulumi.Input[_builtins.str],
+                 key: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] effect: What the taint does to pods that don't tolerate it, as in Kubernetes. Valid values: `NoSchedule`, `PreferNoSchedule`, `NoExecute`.
+        :param pulumi.Input[_builtins.str] key: The taint's key.
+        :param pulumi.Input[_builtins.str] value: The taint's value, or null when the taint has none.
+        """
+        pulumi.set(__self__, "effect", effect)
+        pulumi.set(__self__, "key", key)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def effect(self) -> pulumi.Input[_builtins.str]:
+        """
+        What the taint does to pods that don't tolerate it, as in Kubernetes. Valid values: `NoSchedule`, `PreferNoSchedule`, `NoExecute`.
+        """
+        return pulumi.get(self, "effect")
+
+    @effect.setter
+    def effect(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "effect", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[_builtins.str]:
+        """
+        The taint's key.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The taint's value, or null when the taint has none.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class LoadBalancerPrivateIpArgsDict(TypedDict):
+    ip_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    network_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class LoadBalancerPrivateIpArgs:
+    def __init__(__self__, *,
+                 ip_address: pulumi.Input[Optional[_builtins.str]] = None,
+                 network_id: pulumi.Input[Optional[_builtins.str]] = None):
+        if ip_address is not None:
+            pulumi.set(__self__, "ip_address", ip_address)
+        if network_id is not None:
+            pulumi.set(__self__, "network_id", network_id)
+
+    @_builtins.property
+    @pulumi.getter(name="ipAddress")
+    def ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "ip_address")
+
+    @ip_address.setter
+    def ip_address(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ip_address", value)
+
+    @_builtins.property
+    @pulumi.getter(name="networkId")
+    def network_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "network_id")
+
+    @network_id.setter
+    def network_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "network_id", value)
+
+
+class LoadBalancerPublicIpArgsDict(TypedDict):
+    ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class LoadBalancerPublicIpArgs:
+    def __init__(__self__, *,
+                 ip: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        if ip is not None:
+            pulumi.set(__self__, "ip", ip)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def ip(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "ip")
+
+    @ip.setter
+    def ip(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ip", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class LoadBalancerServiceHealthCheckArgsDict(TypedDict):
+    domain: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The hostname we send in the `Host` header of an HTTP check.
+    """
+    interval_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    How often we check each target, 2–3600 seconds.
+    """
+    path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The path an HTTP check requests, starting with `/`, with no spaces or quotes.
+    """
+    port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The port we check, 1–65535. Without it, we check `destination_port`.
+    """
+    protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    How we check the targets. 'tcp': Checks that the target accepts a TCP connection. The default for 'tcp' and 'udp' services. 'http': Sends an HTTP request to the target. The default for 'http' and 'https' services. On a 'tcp' or 'udp' service, an 'http' check needs its own `port`, different from `destination_port`.
+    """
+    response: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Text the response must contain, at most 255 characters with no line breaks or quotes.
+    """
+    retries: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    How many checks in a row must fail before a target is down, 1–10.
+    """
+    status_codes: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+    """
+    timeout_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The check timeout in seconds, 1–60.
+    """
+    tls: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether checks connect with TLS.
+    """
+
+@pulumi.input_type
+class LoadBalancerServiceHealthCheckArgs:
+    def __init__(__self__, *,
+                 domain: pulumi.Input[Optional[_builtins.str]] = None,
+                 interval_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 path: pulumi.Input[Optional[_builtins.str]] = None,
+                 port: pulumi.Input[Optional[_builtins.int]] = None,
+                 protocol: pulumi.Input[Optional[_builtins.str]] = None,
+                 response: pulumi.Input[Optional[_builtins.str]] = None,
+                 retries: pulumi.Input[Optional[_builtins.int]] = None,
+                 status_codes: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeout_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 tls: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.str] domain: The hostname we send in the `Host` header of an HTTP check.
+        :param pulumi.Input[_builtins.int] interval_seconds: How often we check each target, 2–3600 seconds.
+        :param pulumi.Input[_builtins.str] path: The path an HTTP check requests, starting with `/`, with no spaces or quotes.
+        :param pulumi.Input[_builtins.int] port: The port we check, 1–65535. Without it, we check `destination_port`.
+        :param pulumi.Input[_builtins.str] protocol: How we check the targets. 'tcp': Checks that the target accepts a TCP connection. The default for 'tcp' and 'udp' services. 'http': Sends an HTTP request to the target. The default for 'http' and 'https' services. On a 'tcp' or 'udp' service, an 'http' check needs its own `port`, different from `destination_port`.
+        :param pulumi.Input[_builtins.str] response: Text the response must contain, at most 255 characters with no line breaks or quotes.
+        :param pulumi.Input[_builtins.int] retries: How many checks in a row must fail before a target is down, 1–10.
+        :param pulumi.Input[_builtins.str] status_codes: The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+        :param pulumi.Input[_builtins.int] timeout_seconds: The check timeout in seconds, 1–60.
+        :param pulumi.Input[_builtins.bool] tls: Whether checks connect with TLS.
+        """
+        if domain is not None:
+            pulumi.set(__self__, "domain", domain)
+        if interval_seconds is not None:
+            pulumi.set(__self__, "interval_seconds", interval_seconds)
+        if path is not None:
+            pulumi.set(__self__, "path", path)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if protocol is not None:
+            pulumi.set(__self__, "protocol", protocol)
+        if response is not None:
+            pulumi.set(__self__, "response", response)
+        if retries is not None:
+            pulumi.set(__self__, "retries", retries)
+        if status_codes is not None:
+            pulumi.set(__self__, "status_codes", status_codes)
+        if timeout_seconds is not None:
+            pulumi.set(__self__, "timeout_seconds", timeout_seconds)
+        if tls is not None:
+            pulumi.set(__self__, "tls", tls)
+
+    @_builtins.property
+    @pulumi.getter
+    def domain(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The hostname we send in the `Host` header of an HTTP check.
+        """
+        return pulumi.get(self, "domain")
+
+    @domain.setter
+    def domain(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "domain", value)
+
+    @_builtins.property
+    @pulumi.getter(name="intervalSeconds")
+    def interval_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        How often we check each target, 2–3600 seconds.
+        """
+        return pulumi.get(self, "interval_seconds")
+
+    @interval_seconds.setter
+    def interval_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "interval_seconds", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The path an HTTP check requests, starting with `/`, with no spaces or quotes.
+        """
+        return pulumi.get(self, "path")
+
+    @path.setter
+    def path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "path", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The port we check, 1–65535. Without it, we check `destination_port`.
+        """
+        return pulumi.get(self, "port")
+
+    @port.setter
+    def port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "port", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        How we check the targets. 'tcp': Checks that the target accepts a TCP connection. The default for 'tcp' and 'udp' services. 'http': Sends an HTTP request to the target. The default for 'http' and 'https' services. On a 'tcp' or 'udp' service, an 'http' check needs its own `port`, different from `destination_port`.
+        """
+        return pulumi.get(self, "protocol")
+
+    @protocol.setter
+    def protocol(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "protocol", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def response(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Text the response must contain, at most 255 characters with no line breaks or quotes.
+        """
+        return pulumi.get(self, "response")
+
+    @response.setter
+    def response(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "response", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def retries(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        How many checks in a row must fail before a target is down, 1–10.
+        """
+        return pulumi.get(self, "retries")
+
+    @retries.setter
+    def retries(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "retries", value)
+
+    @_builtins.property
+    @pulumi.getter(name="statusCodes")
+    def status_codes(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+        """
+        return pulumi.get(self, "status_codes")
+
+    @status_codes.setter
+    def status_codes(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status_codes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="timeoutSeconds")
+    def timeout_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The check timeout in seconds, 1–60.
+        """
+        return pulumi.get(self, "timeout_seconds")
+
+    @timeout_seconds.setter
+    def timeout_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "timeout_seconds", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def tls(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether checks connect with TLS.
+        """
+        return pulumi.get(self, "tls")
+
+    @tls.setter
+    def tls(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "tls", value)
+
+
+class LoadBalancerServiceSummaryArgsDict(TypedDict):
+    certificate_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    created_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    destination_port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    health_check: NotRequired[pulumi.Input[Optional['LoadBalancerServiceSummaryHealthCheckArgsDict']]]
+    http_timeout_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    listen_port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Valid values: 'tcp', 'http', 'https', 'udp'.
+    """
+    proxy_protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Valid values: 'disabled', 'v1', 'v2'.
+    """
+    redirect_http: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    sticky_cookie_lifetime_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    sticky_cookie_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    sticky_sessions: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    target_healths: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['LoadBalancerServiceSummaryTargetHealthArgsDict']]]]]
+    updated_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class LoadBalancerServiceSummaryArgs:
+    def __init__(__self__, *,
+                 certificate_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 created_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 destination_port: pulumi.Input[Optional[_builtins.int]] = None,
+                 health_check: pulumi.Input[Optional['LoadBalancerServiceSummaryHealthCheckArgs']] = None,
+                 http_timeout_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 listen_port: pulumi.Input[Optional[_builtins.int]] = None,
+                 protocol: pulumi.Input[Optional[_builtins.str]] = None,
+                 proxy_protocol: pulumi.Input[Optional[_builtins.str]] = None,
+                 redirect_http: pulumi.Input[Optional[_builtins.bool]] = None,
+                 sticky_cookie_lifetime_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 sticky_cookie_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 sticky_sessions: pulumi.Input[Optional[_builtins.bool]] = None,
+                 target_healths: pulumi.Input[Optional[Sequence[pulumi.Input['LoadBalancerServiceSummaryTargetHealthArgs']]]] = None,
+                 updated_at: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] protocol: Valid values: 'tcp', 'http', 'https', 'udp'.
+        :param pulumi.Input[_builtins.str] proxy_protocol: Valid values: 'disabled', 'v1', 'v2'.
+        """
+        if certificate_ids is not None:
+            pulumi.set(__self__, "certificate_ids", certificate_ids)
+        if created_at is not None:
+            pulumi.set(__self__, "created_at", created_at)
+        if destination_port is not None:
+            pulumi.set(__self__, "destination_port", destination_port)
+        if health_check is not None:
+            pulumi.set(__self__, "health_check", health_check)
+        if http_timeout_seconds is not None:
+            pulumi.set(__self__, "http_timeout_seconds", http_timeout_seconds)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if listen_port is not None:
+            pulumi.set(__self__, "listen_port", listen_port)
+        if protocol is not None:
+            pulumi.set(__self__, "protocol", protocol)
+        if proxy_protocol is not None:
+            pulumi.set(__self__, "proxy_protocol", proxy_protocol)
+        if redirect_http is not None:
+            pulumi.set(__self__, "redirect_http", redirect_http)
+        if sticky_cookie_lifetime_seconds is not None:
+            pulumi.set(__self__, "sticky_cookie_lifetime_seconds", sticky_cookie_lifetime_seconds)
+        if sticky_cookie_name is not None:
+            pulumi.set(__self__, "sticky_cookie_name", sticky_cookie_name)
+        if sticky_sessions is not None:
+            pulumi.set(__self__, "sticky_sessions", sticky_sessions)
+        if target_healths is not None:
+            pulumi.set(__self__, "target_healths", target_healths)
+        if updated_at is not None:
+            pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter(name="certificateIds")
+    def certificate_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "certificate_ids")
+
+    @certificate_ids.setter
+    def certificate_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "certificate_ids", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_at")
+
+    @created_at.setter
+    def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="destinationPort")
+    def destination_port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "destination_port")
+
+    @destination_port.setter
+    def destination_port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "destination_port", value)
+
+    @_builtins.property
+    @pulumi.getter(name="healthCheck")
+    def health_check(self) -> pulumi.Input[Optional['LoadBalancerServiceSummaryHealthCheckArgs']]:
+        return pulumi.get(self, "health_check")
+
+    @health_check.setter
+    def health_check(self, value: pulumi.Input[Optional['LoadBalancerServiceSummaryHealthCheckArgs']]):
+        pulumi.set(self, "health_check", value)
+
+    @_builtins.property
+    @pulumi.getter(name="httpTimeoutSeconds")
+    def http_timeout_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "http_timeout_seconds")
+
+    @http_timeout_seconds.setter
+    def http_timeout_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "http_timeout_seconds", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="listenPort")
+    def listen_port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "listen_port")
+
+    @listen_port.setter
+    def listen_port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "listen_port", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Valid values: 'tcp', 'http', 'https', 'udp'.
+        """
+        return pulumi.get(self, "protocol")
+
+    @protocol.setter
+    def protocol(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "protocol", value)
+
+    @_builtins.property
+    @pulumi.getter(name="proxyProtocol")
+    def proxy_protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Valid values: 'disabled', 'v1', 'v2'.
+        """
+        return pulumi.get(self, "proxy_protocol")
+
+    @proxy_protocol.setter
+    def proxy_protocol(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "proxy_protocol", value)
+
+    @_builtins.property
+    @pulumi.getter(name="redirectHttp")
+    def redirect_http(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "redirect_http")
+
+    @redirect_http.setter
+    def redirect_http(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "redirect_http", value)
+
+    @_builtins.property
+    @pulumi.getter(name="stickyCookieLifetimeSeconds")
+    def sticky_cookie_lifetime_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "sticky_cookie_lifetime_seconds")
+
+    @sticky_cookie_lifetime_seconds.setter
+    def sticky_cookie_lifetime_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "sticky_cookie_lifetime_seconds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="stickyCookieName")
+    def sticky_cookie_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "sticky_cookie_name")
+
+    @sticky_cookie_name.setter
+    def sticky_cookie_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "sticky_cookie_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="stickySessions")
+    def sticky_sessions(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "sticky_sessions")
+
+    @sticky_sessions.setter
+    def sticky_sessions(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "sticky_sessions", value)
+
+    @_builtins.property
+    @pulumi.getter(name="targetHealths")
+    def target_healths(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['LoadBalancerServiceSummaryTargetHealthArgs']]]]:
+        return pulumi.get(self, "target_healths")
+
+    @target_healths.setter
+    def target_healths(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['LoadBalancerServiceSummaryTargetHealthArgs']]]]):
+        pulumi.set(self, "target_healths", value)
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "updated_at")
+
+    @updated_at.setter
+    def updated_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "updated_at", value)
+
+
+class LoadBalancerServiceSummaryHealthCheckArgsDict(TypedDict):
+    domain: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    interval_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Valid values: 'tcp', 'http'.
+    """
+    response: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    retries: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    status_codes: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    timeout_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    tls: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+
+@pulumi.input_type
+class LoadBalancerServiceSummaryHealthCheckArgs:
+    def __init__(__self__, *,
+                 domain: pulumi.Input[Optional[_builtins.str]] = None,
+                 interval_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 path: pulumi.Input[Optional[_builtins.str]] = None,
+                 port: pulumi.Input[Optional[_builtins.int]] = None,
+                 protocol: pulumi.Input[Optional[_builtins.str]] = None,
+                 response: pulumi.Input[Optional[_builtins.str]] = None,
+                 retries: pulumi.Input[Optional[_builtins.int]] = None,
+                 status_codes: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeout_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 tls: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.str] protocol: Valid values: 'tcp', 'http'.
+        """
+        if domain is not None:
+            pulumi.set(__self__, "domain", domain)
+        if interval_seconds is not None:
+            pulumi.set(__self__, "interval_seconds", interval_seconds)
+        if path is not None:
+            pulumi.set(__self__, "path", path)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if protocol is not None:
+            pulumi.set(__self__, "protocol", protocol)
+        if response is not None:
+            pulumi.set(__self__, "response", response)
+        if retries is not None:
+            pulumi.set(__self__, "retries", retries)
+        if status_codes is not None:
+            pulumi.set(__self__, "status_codes", status_codes)
+        if timeout_seconds is not None:
+            pulumi.set(__self__, "timeout_seconds", timeout_seconds)
+        if tls is not None:
+            pulumi.set(__self__, "tls", tls)
+
+    @_builtins.property
+    @pulumi.getter
+    def domain(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "domain")
+
+    @domain.setter
+    def domain(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "domain", value)
+
+    @_builtins.property
+    @pulumi.getter(name="intervalSeconds")
+    def interval_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "interval_seconds")
+
+    @interval_seconds.setter
+    def interval_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "interval_seconds", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "path")
+
+    @path.setter
+    def path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "path", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "port")
+
+    @port.setter
+    def port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "port", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Valid values: 'tcp', 'http'.
+        """
+        return pulumi.get(self, "protocol")
+
+    @protocol.setter
+    def protocol(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "protocol", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def response(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "response")
+
+    @response.setter
+    def response(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "response", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def retries(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "retries")
+
+    @retries.setter
+    def retries(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "retries", value)
+
+    @_builtins.property
+    @pulumi.getter(name="statusCodes")
+    def status_codes(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "status_codes")
+
+    @status_codes.setter
+    def status_codes(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status_codes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="timeoutSeconds")
+    def timeout_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "timeout_seconds")
+
+    @timeout_seconds.setter
+    def timeout_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "timeout_seconds", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def tls(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "tls")
+
+    @tls.setter
+    def tls(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "tls", value)
+
+
+class LoadBalancerServiceSummaryTargetHealthArgsDict(TypedDict):
+    server_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    service_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    state: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Valid values: 'up', 'down', 'unknown'.
+    """
+    state_changed_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    status_message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class LoadBalancerServiceSummaryTargetHealthArgs:
+    def __init__(__self__, *,
+                 server_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 service_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 state: pulumi.Input[Optional[_builtins.str]] = None,
+                 state_changed_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 status_message: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] state: Valid values: 'up', 'down', 'unknown'.
+        """
+        if server_id is not None:
+            pulumi.set(__self__, "server_id", server_id)
+        if service_id is not None:
+            pulumi.set(__self__, "service_id", service_id)
+        if state is not None:
+            pulumi.set(__self__, "state", state)
+        if state_changed_at is not None:
+            pulumi.set(__self__, "state_changed_at", state_changed_at)
+        if status_message is not None:
+            pulumi.set(__self__, "status_message", status_message)
+
+    @_builtins.property
+    @pulumi.getter(name="serverId")
+    def server_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "server_id")
+
+    @server_id.setter
+    def server_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "server_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceId")
+    def service_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "service_id")
+
+    @service_id.setter
+    def service_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "service_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def state(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Valid values: 'up', 'down', 'unknown'.
+        """
+        return pulumi.get(self, "state")
+
+    @state.setter
+    def state(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "state", value)
+
+    @_builtins.property
+    @pulumi.getter(name="stateChangedAt")
+    def state_changed_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "state_changed_at")
+
+    @state_changed_at.setter
+    def state_changed_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "state_changed_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="statusMessage")
+    def status_message(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "status_message")
+
+    @status_message.setter
+    def status_message(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status_message", value)
+
+
+class LoadBalancerServiceTargetHealthArgsDict(TypedDict):
+    server_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ID of the target server.
+    """
+    service_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ID of the service.
+    """
+    state: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
+    """
+    state_changed_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    When `state` last changed, or null.
+    """
+    status_message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Why the target is down, or null.
+    """
+
+@pulumi.input_type
+class LoadBalancerServiceTargetHealthArgs:
+    def __init__(__self__, *,
+                 server_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 service_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 state: pulumi.Input[Optional[_builtins.str]] = None,
+                 state_changed_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 status_message: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] server_id: The ID of the target server.
+        :param pulumi.Input[_builtins.str] service_id: The ID of the service.
+        :param pulumi.Input[_builtins.str] state: Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
+        :param pulumi.Input[_builtins.str] state_changed_at: When `state` last changed, or null.
+        :param pulumi.Input[_builtins.str] status_message: Why the target is down, or null.
+        """
+        if server_id is not None:
+            pulumi.set(__self__, "server_id", server_id)
+        if service_id is not None:
+            pulumi.set(__self__, "service_id", service_id)
+        if state is not None:
+            pulumi.set(__self__, "state", state)
+        if state_changed_at is not None:
+            pulumi.set(__self__, "state_changed_at", state_changed_at)
+        if status_message is not None:
+            pulumi.set(__self__, "status_message", status_message)
+
+    @_builtins.property
+    @pulumi.getter(name="serverId")
+    def server_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the target server.
+        """
+        return pulumi.get(self, "server_id")
+
+    @server_id.setter
+    def server_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "server_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceId")
+    def service_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the service.
+        """
+        return pulumi.get(self, "service_id")
+
+    @service_id.setter
+    def service_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "service_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def state(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
+        """
+        return pulumi.get(self, "state")
+
+    @state.setter
+    def state(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "state", value)
+
+    @_builtins.property
+    @pulumi.getter(name="stateChangedAt")
+    def state_changed_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        When `state` last changed, or null.
+        """
+        return pulumi.get(self, "state_changed_at")
+
+    @state_changed_at.setter
+    def state_changed_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "state_changed_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="statusMessage")
+    def status_message(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Why the target is down, or null.
+        """
+        return pulumi.get(self, "status_message")
+
+    @status_message.setter
+    def status_message(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status_message", value)
+
+
+class LoadBalancerTargetSummaryArgsDict(TypedDict):
+    created_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    selector: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Written as JSON, with jsonencode().
+    """
+    server_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Valid values: 'server', 'label_selector'.
+    """
+    updated_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    use_private_ip: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+
+@pulumi.input_type
+class LoadBalancerTargetSummaryArgs:
+    def __init__(__self__, *,
+                 created_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 selector: pulumi.Input[Optional[_builtins.str]] = None,
+                 server_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
+                 updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 use_private_ip: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.str] selector: Written as JSON, with jsonencode().
+        :param pulumi.Input[_builtins.str] type: Valid values: 'server', 'label_selector'.
+        """
+        if created_at is not None:
+            pulumi.set(__self__, "created_at", created_at)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if selector is not None:
+            pulumi.set(__self__, "selector", selector)
+        if server_id is not None:
+            pulumi.set(__self__, "server_id", server_id)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+        if updated_at is not None:
+            pulumi.set(__self__, "updated_at", updated_at)
+        if use_private_ip is not None:
+            pulumi.set(__self__, "use_private_ip", use_private_ip)
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_at")
+
+    @created_at.setter
+    def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_at", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def selector(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Written as JSON, with jsonencode().
+        """
+        return pulumi.get(self, "selector")
+
+    @selector.setter
+    def selector(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "selector", value)
+
+    @_builtins.property
+    @pulumi.getter(name="serverId")
+    def server_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "server_id")
+
+    @server_id.setter
+    def server_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "server_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Valid values: 'server', 'label_selector'.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "updated_at")
+
+    @updated_at.setter
+    def updated_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "updated_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="usePrivateIp")
+    def use_private_ip(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "use_private_ip")
+
+    @use_private_ip.setter
+    def use_private_ip(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "use_private_ip", value)
+
+
 class MetadataValueArgsDict(TypedDict):
     email: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -21354,6 +24934,615 @@ class MonitorRequestHeaderArgs:
     @value.setter
     def value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "value", value)
+
+
+class MySQLEndpointArgsDict(TypedDict):
+    hostname: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+    """
+    port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The port to connect to, '3306'.
+    """
+    private_ips: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['MySQLEndpointPrivateIpArgsDict']]]]]
+    """
+    The primary's addresses in your networks.
+    """
+    public_hostname: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The hostname to connect to from the internet, or null when `public_access` is off. Resolves to the primary's public addresses.
+    """
+    public_ips: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['MySQLEndpointPublicIpArgsDict']]]]]
+    """
+    The primary's public addresses, empty when `public_access` is off.
+    """
+
+@pulumi.input_type
+class MySQLEndpointArgs:
+    def __init__(__self__, *,
+                 hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 port: pulumi.Input[Optional[_builtins.int]] = None,
+                 private_ips: pulumi.Input[Optional[Sequence[pulumi.Input['MySQLEndpointPrivateIpArgs']]]] = None,
+                 public_hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 public_ips: pulumi.Input[Optional[Sequence[pulumi.Input['MySQLEndpointPublicIpArgs']]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] hostname: The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+        :param pulumi.Input[_builtins.int] port: The port to connect to, '3306'.
+        :param pulumi.Input[Sequence[pulumi.Input['MySQLEndpointPrivateIpArgs']]] private_ips: The primary's addresses in your networks.
+        :param pulumi.Input[_builtins.str] public_hostname: The hostname to connect to from the internet, or null when `public_access` is off. Resolves to the primary's public addresses.
+        :param pulumi.Input[Sequence[pulumi.Input['MySQLEndpointPublicIpArgs']]] public_ips: The primary's public addresses, empty when `public_access` is off.
+        """
+        if hostname is not None:
+            pulumi.set(__self__, "hostname", hostname)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if private_ips is not None:
+            pulumi.set(__self__, "private_ips", private_ips)
+        if public_hostname is not None:
+            pulumi.set(__self__, "public_hostname", public_hostname)
+        if public_ips is not None:
+            pulumi.set(__self__, "public_ips", public_ips)
+
+    @_builtins.property
+    @pulumi.getter
+    def hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+        """
+        return pulumi.get(self, "hostname")
+
+    @hostname.setter
+    def hostname(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "hostname", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The port to connect to, '3306'.
+        """
+        return pulumi.get(self, "port")
+
+    @port.setter
+    def port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "port", value)
+
+    @_builtins.property
+    @pulumi.getter(name="privateIps")
+    def private_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['MySQLEndpointPrivateIpArgs']]]]:
+        """
+        The primary's addresses in your networks.
+        """
+        return pulumi.get(self, "private_ips")
+
+    @private_ips.setter
+    def private_ips(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['MySQLEndpointPrivateIpArgs']]]]):
+        pulumi.set(self, "private_ips", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publicHostname")
+    def public_hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The hostname to connect to from the internet, or null when `public_access` is off. Resolves to the primary's public addresses.
+        """
+        return pulumi.get(self, "public_hostname")
+
+    @public_hostname.setter
+    def public_hostname(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "public_hostname", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publicIps")
+    def public_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['MySQLEndpointPublicIpArgs']]]]:
+        """
+        The primary's public addresses, empty when `public_access` is off.
+        """
+        return pulumi.get(self, "public_ips")
+
+    @public_ips.setter
+    def public_ips(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['MySQLEndpointPublicIpArgs']]]]):
+        pulumi.set(self, "public_ips", value)
+
+
+class MySQLEndpointPrivateIpArgsDict(TypedDict):
+    ip_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The address in that network.
+    """
+    network_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ID of the network.
+    """
+
+@pulumi.input_type
+class MySQLEndpointPrivateIpArgs:
+    def __init__(__self__, *,
+                 ip_address: pulumi.Input[Optional[_builtins.str]] = None,
+                 network_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] ip_address: The address in that network.
+        :param pulumi.Input[_builtins.str] network_id: The ID of the network.
+        """
+        if ip_address is not None:
+            pulumi.set(__self__, "ip_address", ip_address)
+        if network_id is not None:
+            pulumi.set(__self__, "network_id", network_id)
+
+    @_builtins.property
+    @pulumi.getter(name="ipAddress")
+    def ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The address in that network.
+        """
+        return pulumi.get(self, "ip_address")
+
+    @ip_address.setter
+    def ip_address(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ip_address", value)
+
+    @_builtins.property
+    @pulumi.getter(name="networkId")
+    def network_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the network.
+        """
+        return pulumi.get(self, "network_id")
+
+    @network_id.setter
+    def network_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "network_id", value)
+
+
+class MySQLEndpointPublicIpArgsDict(TypedDict):
+    ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The public address.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Whether it's an 'ipv4' or 'ipv6' address.
+    """
+
+@pulumi.input_type
+class MySQLEndpointPublicIpArgs:
+    def __init__(__self__, *,
+                 ip: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] ip: The public address.
+        :param pulumi.Input[_builtins.str] type: Whether it's an 'ipv4' or 'ipv6' address.
+        """
+        if ip is not None:
+            pulumi.set(__self__, "ip", ip)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def ip(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The public address.
+        """
+        return pulumi.get(self, "ip")
+
+    @ip.setter
+    def ip(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ip", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Whether it's an 'ipv4' or 'ipv6' address.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class MySQLMemberArgsDict(TypedDict):
+    created_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    disk_used_bytes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    private_ips: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['MySQLMemberPrivateIpArgsDict']]]]]
+    replication_lag_seconds: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Valid values: 'primary', 'replica'.
+    """
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Valid values: 'provisioning', 'syncing', 'running', 'down'.
+    """
+
+@pulumi.input_type
+class MySQLMemberArgs:
+    def __init__(__self__, *,
+                 created_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 disk_used_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 private_ips: pulumi.Input[Optional[Sequence[pulumi.Input['MySQLMemberPrivateIpArgs']]]] = None,
+                 replication_lag_seconds: pulumi.Input[Optional[_builtins.float]] = None,
+                 role: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] role: Valid values: 'primary', 'replica'.
+        :param pulumi.Input[_builtins.str] status: Valid values: 'provisioning', 'syncing', 'running', 'down'.
+        """
+        if created_at is not None:
+            pulumi.set(__self__, "created_at", created_at)
+        if disk_used_bytes is not None:
+            pulumi.set(__self__, "disk_used_bytes", disk_used_bytes)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if private_ips is not None:
+            pulumi.set(__self__, "private_ips", private_ips)
+        if replication_lag_seconds is not None:
+            pulumi.set(__self__, "replication_lag_seconds", replication_lag_seconds)
+        if role is not None:
+            pulumi.set(__self__, "role", role)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_at")
+
+    @created_at.setter
+    def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="diskUsedBytes")
+    def disk_used_bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "disk_used_bytes")
+
+    @disk_used_bytes.setter
+    def disk_used_bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "disk_used_bytes", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="privateIps")
+    def private_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['MySQLMemberPrivateIpArgs']]]]:
+        return pulumi.get(self, "private_ips")
+
+    @private_ips.setter
+    def private_ips(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['MySQLMemberPrivateIpArgs']]]]):
+        pulumi.set(self, "private_ips", value)
+
+    @_builtins.property
+    @pulumi.getter(name="replicationLagSeconds")
+    def replication_lag_seconds(self) -> pulumi.Input[Optional[_builtins.float]]:
+        return pulumi.get(self, "replication_lag_seconds")
+
+    @replication_lag_seconds.setter
+    def replication_lag_seconds(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "replication_lag_seconds", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Valid values: 'primary', 'replica'.
+        """
+        return pulumi.get(self, "role")
+
+    @role.setter
+    def role(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "role", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Valid values: 'provisioning', 'syncing', 'running', 'down'.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status", value)
+
+
+class MySQLMemberPrivateIpArgsDict(TypedDict):
+    ip_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    network_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class MySQLMemberPrivateIpArgs:
+    def __init__(__self__, *,
+                 ip_address: pulumi.Input[Optional[_builtins.str]] = None,
+                 network_id: pulumi.Input[Optional[_builtins.str]] = None):
+        if ip_address is not None:
+            pulumi.set(__self__, "ip_address", ip_address)
+        if network_id is not None:
+            pulumi.set(__self__, "network_id", network_id)
+
+    @_builtins.property
+    @pulumi.getter(name="ipAddress")
+    def ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "ip_address")
+
+    @ip_address.setter
+    def ip_address(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ip_address", value)
+
+    @_builtins.property
+    @pulumi.getter(name="networkId")
+    def network_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "network_id")
+
+    @network_id.setter
+    def network_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "network_id", value)
+
+
+class ObjectCacheBucketSummaryArgsDict(TypedDict):
+    origin_access_key_id: pulumi.Input[_builtins.str]
+    origin_bucket: pulumi.Input[_builtins.str]
+    origin_endpoint: pulumi.Input[_builtins.str]
+    """
+    The URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can't have a path, a query or a username.
+    """
+    origin_secret_access_key: pulumi.Input[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to 'origin_bucket'.
+    """
+    origin_force_path_style: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    origin_prefix: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+    """
+    origin_region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class ObjectCacheBucketSummaryArgs:
+    def __init__(__self__, *,
+                 origin_access_key_id: pulumi.Input[_builtins.str],
+                 origin_bucket: pulumi.Input[_builtins.str],
+                 origin_endpoint: pulumi.Input[_builtins.str],
+                 origin_secret_access_key: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 origin_force_path_style: pulumi.Input[Optional[_builtins.bool]] = None,
+                 origin_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 origin_region: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] origin_endpoint: The URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can't have a path, a query or a username.
+        :param pulumi.Input[_builtins.str] name: The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to 'origin_bucket'.
+        :param pulumi.Input[_builtins.str] origin_prefix: The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+        """
+        pulumi.set(__self__, "origin_access_key_id", origin_access_key_id)
+        pulumi.set(__self__, "origin_bucket", origin_bucket)
+        pulumi.set(__self__, "origin_endpoint", origin_endpoint)
+        pulumi.set(__self__, "origin_secret_access_key", origin_secret_access_key)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if origin_force_path_style is not None:
+            pulumi.set(__self__, "origin_force_path_style", origin_force_path_style)
+        if origin_prefix is not None:
+            pulumi.set(__self__, "origin_prefix", origin_prefix)
+        if origin_region is not None:
+            pulumi.set(__self__, "origin_region", origin_region)
+
+    @_builtins.property
+    @pulumi.getter(name="originAccessKeyId")
+    def origin_access_key_id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "origin_access_key_id")
+
+    @origin_access_key_id.setter
+    def origin_access_key_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "origin_access_key_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="originBucket")
+    def origin_bucket(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "origin_bucket")
+
+    @origin_bucket.setter
+    def origin_bucket(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "origin_bucket", value)
+
+    @_builtins.property
+    @pulumi.getter(name="originEndpoint")
+    def origin_endpoint(self) -> pulumi.Input[_builtins.str]:
+        """
+        The URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can't have a path, a query or a username.
+        """
+        return pulumi.get(self, "origin_endpoint")
+
+    @origin_endpoint.setter
+    def origin_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "origin_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="originSecretAccessKey")
+    def origin_secret_access_key(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "origin_secret_access_key")
+
+    @origin_secret_access_key.setter
+    def origin_secret_access_key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "origin_secret_access_key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to 'origin_bucket'.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="originForcePathStyle")
+    def origin_force_path_style(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "origin_force_path_style")
+
+    @origin_force_path_style.setter
+    def origin_force_path_style(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "origin_force_path_style", value)
+
+    @_builtins.property
+    @pulumi.getter(name="originPrefix")
+    def origin_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+        """
+        return pulumi.get(self, "origin_prefix")
+
+    @origin_prefix.setter
+    def origin_prefix(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "origin_prefix", value)
+
+    @_builtins.property
+    @pulumi.getter(name="originRegion")
+    def origin_region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "origin_region")
+
+    @origin_region.setter
+    def origin_region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "origin_region", value)
+
+
+class ObjectCacheEndpointsArgsDict(TypedDict):
+    privates: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ObjectCacheEndpointsPrivateArgsDict']]]]]
+    public: NotRequired[pulumi.Input[Optional['ObjectCacheEndpointsPublicArgsDict']]]
+
+@pulumi.input_type
+class ObjectCacheEndpointsArgs:
+    def __init__(__self__, *,
+                 privates: pulumi.Input[Optional[Sequence[pulumi.Input['ObjectCacheEndpointsPrivateArgs']]]] = None,
+                 public: pulumi.Input[Optional['ObjectCacheEndpointsPublicArgs']] = None):
+        if privates is not None:
+            pulumi.set(__self__, "privates", privates)
+        if public is not None:
+            pulumi.set(__self__, "public", public)
+
+    @_builtins.property
+    @pulumi.getter
+    def privates(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ObjectCacheEndpointsPrivateArgs']]]]:
+        return pulumi.get(self, "privates")
+
+    @privates.setter
+    def privates(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ObjectCacheEndpointsPrivateArgs']]]]):
+        pulumi.set(self, "privates", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def public(self) -> pulumi.Input[Optional['ObjectCacheEndpointsPublicArgs']]:
+        return pulumi.get(self, "public")
+
+    @public.setter
+    def public(self, value: pulumi.Input[Optional['ObjectCacheEndpointsPublicArgs']]):
+        pulumi.set(self, "public", value)
+
+
+class ObjectCacheEndpointsPrivateArgsDict(TypedDict):
+    ip_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    network_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class ObjectCacheEndpointsPrivateArgs:
+    def __init__(__self__, *,
+                 ip_address: pulumi.Input[Optional[_builtins.str]] = None,
+                 network_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None):
+        if ip_address is not None:
+            pulumi.set(__self__, "ip_address", ip_address)
+        if network_id is not None:
+            pulumi.set(__self__, "network_id", network_id)
+        if url is not None:
+            pulumi.set(__self__, "url", url)
+
+    @_builtins.property
+    @pulumi.getter(name="ipAddress")
+    def ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "ip_address")
+
+    @ip_address.setter
+    def ip_address(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ip_address", value)
+
+    @_builtins.property
+    @pulumi.getter(name="networkId")
+    def network_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "network_id")
+
+    @network_id.setter
+    def network_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "network_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "url")
+
+    @url.setter
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "url", value)
+
+
+class ObjectCacheEndpointsPublicArgsDict(TypedDict):
+    hostname: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    records: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class ObjectCacheEndpointsPublicArgs:
+    def __init__(__self__, *,
+                 hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 records: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None):
+        if hostname is not None:
+            pulumi.set(__self__, "hostname", hostname)
+        if records is not None:
+            pulumi.set(__self__, "records", records)
+        if url is not None:
+            pulumi.set(__self__, "url", url)
+
+    @_builtins.property
+    @pulumi.getter
+    def hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "hostname")
+
+    @hostname.setter
+    def hostname(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "hostname", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def records(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "records")
+
+    @records.setter
+    def records(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "records", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "url")
+
+    @url.setter
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "url", value)
 
 
 class OnCallRotationWorkingHourArgsDict(TypedDict):
@@ -21987,6 +26176,1146 @@ class OnCallScheduleSlackGroupUnconnectedUserArgs:
         pulumi.set(self, "last_name", value)
 
 
+class PostgresEndpointArgsDict(TypedDict):
+    hostname: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+    """
+    pooled_port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The port for connections through PgBouncer, '6432'.
+    """
+    port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The port for direct connections, '5432'.
+    """
+    private_ips: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['PostgresEndpointPrivateIpArgsDict']]]]]
+    """
+    The primary's addresses in your networks.
+    """
+    public_hostname: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The hostname to connect to from the internet, which resolves to the primary's public addresses. `public_hostname` is null when `public_access` is off.
+    """
+    public_ips: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['PostgresEndpointPublicIpArgsDict']]]]]
+    """
+    The public addresses, when `public_access` is on.
+    """
+
+@pulumi.input_type
+class PostgresEndpointArgs:
+    def __init__(__self__, *,
+                 hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 pooled_port: pulumi.Input[Optional[_builtins.int]] = None,
+                 port: pulumi.Input[Optional[_builtins.int]] = None,
+                 private_ips: pulumi.Input[Optional[Sequence[pulumi.Input['PostgresEndpointPrivateIpArgs']]]] = None,
+                 public_hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 public_ips: pulumi.Input[Optional[Sequence[pulumi.Input['PostgresEndpointPublicIpArgs']]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] hostname: The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+        :param pulumi.Input[_builtins.int] pooled_port: The port for connections through PgBouncer, '6432'.
+        :param pulumi.Input[_builtins.int] port: The port for direct connections, '5432'.
+        :param pulumi.Input[Sequence[pulumi.Input['PostgresEndpointPrivateIpArgs']]] private_ips: The primary's addresses in your networks.
+        :param pulumi.Input[_builtins.str] public_hostname: The hostname to connect to from the internet, which resolves to the primary's public addresses. `public_hostname` is null when `public_access` is off.
+        :param pulumi.Input[Sequence[pulumi.Input['PostgresEndpointPublicIpArgs']]] public_ips: The public addresses, when `public_access` is on.
+        """
+        if hostname is not None:
+            pulumi.set(__self__, "hostname", hostname)
+        if pooled_port is not None:
+            pulumi.set(__self__, "pooled_port", pooled_port)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if private_ips is not None:
+            pulumi.set(__self__, "private_ips", private_ips)
+        if public_hostname is not None:
+            pulumi.set(__self__, "public_hostname", public_hostname)
+        if public_ips is not None:
+            pulumi.set(__self__, "public_ips", public_ips)
+
+    @_builtins.property
+    @pulumi.getter
+    def hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+        """
+        return pulumi.get(self, "hostname")
+
+    @hostname.setter
+    def hostname(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "hostname", value)
+
+    @_builtins.property
+    @pulumi.getter(name="pooledPort")
+    def pooled_port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The port for connections through PgBouncer, '6432'.
+        """
+        return pulumi.get(self, "pooled_port")
+
+    @pooled_port.setter
+    def pooled_port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "pooled_port", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The port for direct connections, '5432'.
+        """
+        return pulumi.get(self, "port")
+
+    @port.setter
+    def port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "port", value)
+
+    @_builtins.property
+    @pulumi.getter(name="privateIps")
+    def private_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PostgresEndpointPrivateIpArgs']]]]:
+        """
+        The primary's addresses in your networks.
+        """
+        return pulumi.get(self, "private_ips")
+
+    @private_ips.setter
+    def private_ips(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['PostgresEndpointPrivateIpArgs']]]]):
+        pulumi.set(self, "private_ips", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publicHostname")
+    def public_hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The hostname to connect to from the internet, which resolves to the primary's public addresses. `public_hostname` is null when `public_access` is off.
+        """
+        return pulumi.get(self, "public_hostname")
+
+    @public_hostname.setter
+    def public_hostname(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "public_hostname", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publicIps")
+    def public_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PostgresEndpointPublicIpArgs']]]]:
+        """
+        The public addresses, when `public_access` is on.
+        """
+        return pulumi.get(self, "public_ips")
+
+    @public_ips.setter
+    def public_ips(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['PostgresEndpointPublicIpArgs']]]]):
+        pulumi.set(self, "public_ips", value)
+
+
+class PostgresEndpointPrivateIpArgsDict(TypedDict):
+    ip_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The address in that network.
+    """
+    network_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ID of the network.
+    """
+
+@pulumi.input_type
+class PostgresEndpointPrivateIpArgs:
+    def __init__(__self__, *,
+                 ip_address: pulumi.Input[Optional[_builtins.str]] = None,
+                 network_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] ip_address: The address in that network.
+        :param pulumi.Input[_builtins.str] network_id: The ID of the network.
+        """
+        if ip_address is not None:
+            pulumi.set(__self__, "ip_address", ip_address)
+        if network_id is not None:
+            pulumi.set(__self__, "network_id", network_id)
+
+    @_builtins.property
+    @pulumi.getter(name="ipAddress")
+    def ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The address in that network.
+        """
+        return pulumi.get(self, "ip_address")
+
+    @ip_address.setter
+    def ip_address(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ip_address", value)
+
+    @_builtins.property
+    @pulumi.getter(name="networkId")
+    def network_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the network.
+        """
+        return pulumi.get(self, "network_id")
+
+    @network_id.setter
+    def network_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "network_id", value)
+
+
+class PostgresEndpointPublicIpArgsDict(TypedDict):
+    ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The public address.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Whether it's an 'ipv4' or 'ipv6' address.
+    """
+
+@pulumi.input_type
+class PostgresEndpointPublicIpArgs:
+    def __init__(__self__, *,
+                 ip: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] ip: The public address.
+        :param pulumi.Input[_builtins.str] type: Whether it's an 'ipv4' or 'ipv6' address.
+        """
+        if ip is not None:
+            pulumi.set(__self__, "ip", ip)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def ip(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The public address.
+        """
+        return pulumi.get(self, "ip")
+
+    @ip.setter
+    def ip(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ip", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Whether it's an 'ipv4' or 'ipv6' address.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class PostgresMemberArgsDict(TypedDict):
+    created_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    When the member was created.
+    """
+    disk_used_bytes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The disk space the member uses, in bytes.
+    """
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The member's ID.
+    """
+    private_ips: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['PostgresMemberPrivateIpArgsDict']]]]]
+    """
+    The member's addresses in your networks.
+    """
+    replication_lag_seconds: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    """
+    How far the replica is behind the primary, in seconds, or null on the primary.
+    """
+    role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
+    """
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+    """
+
+@pulumi.input_type
+class PostgresMemberArgs:
+    def __init__(__self__, *,
+                 created_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 disk_used_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 private_ips: pulumi.Input[Optional[Sequence[pulumi.Input['PostgresMemberPrivateIpArgs']]]] = None,
+                 replication_lag_seconds: pulumi.Input[Optional[_builtins.float]] = None,
+                 role: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] created_at: When the member was created.
+        :param pulumi.Input[_builtins.int] disk_used_bytes: The disk space the member uses, in bytes.
+        :param pulumi.Input[_builtins.str] id: The member's ID.
+        :param pulumi.Input[Sequence[pulumi.Input['PostgresMemberPrivateIpArgs']]] private_ips: The member's addresses in your networks.
+        :param pulumi.Input[_builtins.float] replication_lag_seconds: How far the replica is behind the primary, in seconds, or null on the primary.
+        :param pulumi.Input[_builtins.str] role: Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
+        :param pulumi.Input[_builtins.str] status: The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+        """
+        if created_at is not None:
+            pulumi.set(__self__, "created_at", created_at)
+        if disk_used_bytes is not None:
+            pulumi.set(__self__, "disk_used_bytes", disk_used_bytes)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if private_ips is not None:
+            pulumi.set(__self__, "private_ips", private_ips)
+        if replication_lag_seconds is not None:
+            pulumi.set(__self__, "replication_lag_seconds", replication_lag_seconds)
+        if role is not None:
+            pulumi.set(__self__, "role", role)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        When the member was created.
+        """
+        return pulumi.get(self, "created_at")
+
+    @created_at.setter
+    def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="diskUsedBytes")
+    def disk_used_bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The disk space the member uses, in bytes.
+        """
+        return pulumi.get(self, "disk_used_bytes")
+
+    @disk_used_bytes.setter
+    def disk_used_bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "disk_used_bytes", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The member's ID.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="privateIps")
+    def private_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PostgresMemberPrivateIpArgs']]]]:
+        """
+        The member's addresses in your networks.
+        """
+        return pulumi.get(self, "private_ips")
+
+    @private_ips.setter
+    def private_ips(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['PostgresMemberPrivateIpArgs']]]]):
+        pulumi.set(self, "private_ips", value)
+
+    @_builtins.property
+    @pulumi.getter(name="replicationLagSeconds")
+    def replication_lag_seconds(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        How far the replica is behind the primary, in seconds, or null on the primary.
+        """
+        return pulumi.get(self, "replication_lag_seconds")
+
+    @replication_lag_seconds.setter
+    def replication_lag_seconds(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "replication_lag_seconds", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
+        """
+        return pulumi.get(self, "role")
+
+    @role.setter
+    def role(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "role", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status", value)
+
+
+class PostgresMemberPrivateIpArgsDict(TypedDict):
+    ip_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The address in that network.
+    """
+    network_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ID of the network.
+    """
+
+@pulumi.input_type
+class PostgresMemberPrivateIpArgs:
+    def __init__(__self__, *,
+                 ip_address: pulumi.Input[Optional[_builtins.str]] = None,
+                 network_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] ip_address: The address in that network.
+        :param pulumi.Input[_builtins.str] network_id: The ID of the network.
+        """
+        if ip_address is not None:
+            pulumi.set(__self__, "ip_address", ip_address)
+        if network_id is not None:
+            pulumi.set(__self__, "network_id", network_id)
+
+    @_builtins.property
+    @pulumi.getter(name="ipAddress")
+    def ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The address in that network.
+        """
+        return pulumi.get(self, "ip_address")
+
+    @ip_address.setter
+    def ip_address(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ip_address", value)
+
+    @_builtins.property
+    @pulumi.getter(name="networkId")
+    def network_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the network.
+        """
+        return pulumi.get(self, "network_id")
+
+    @network_id.setter
+    def network_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "network_id", value)
+
+
+class PostgresUserSummaryArgsDict(TypedDict):
+    created_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    default_user: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    privileges: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    username: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class PostgresUserSummaryArgs:
+    def __init__(__self__, *,
+                 created_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_user: pulumi.Input[Optional[_builtins.bool]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 privileges: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 username: pulumi.Input[Optional[_builtins.str]] = None):
+        if created_at is not None:
+            pulumi.set(__self__, "created_at", created_at)
+        if default_user is not None:
+            pulumi.set(__self__, "default_user", default_user)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if privileges is not None:
+            pulumi.set(__self__, "privileges", privileges)
+        if username is not None:
+            pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_at")
+
+    @created_at.setter
+    def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultUser")
+    def default_user(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "default_user")
+
+    @default_user.setter
+    def default_user(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "default_user", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def privileges(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "privileges")
+
+    @privileges.setter
+    def privileges(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "privileges", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "username")
+
+    @username.setter
+    def username(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "username", value)
+
+
+class ReservedIpServerArgsDict(TypedDict):
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The server's ID.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The server's name.
+    """
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The server's status, such as 'running'.
+    """
+
+@pulumi.input_type
+class ReservedIpServerArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: The server's ID.
+        :param pulumi.Input[_builtins.str] name: The server's name.
+        :param pulumi.Input[_builtins.str] status: The server's status, such as 'running'.
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The server's ID.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The server's name.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The server's status, such as 'running'.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status", value)
+
+
+class ServerCloudflareRecordArgsDict(TypedDict):
+    a_record: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The record's name.
+    """
+    domain: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The Cloudflare zone of the record.
+    """
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The record's ID.
+    """
+    proxied: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether Cloudflare proxies the record.
+    """
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Whether we've created the record, 'pending', 'created' or 'failed'.
+    """
+    ttl: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The record's TTL in seconds. '1' means automatic.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The record type, `A`, `AAAA` or `CNAME`.
+    """
+
+@pulumi.input_type
+class ServerCloudflareRecordArgs:
+    def __init__(__self__, *,
+                 a_record: pulumi.Input[Optional[_builtins.str]] = None,
+                 domain: pulumi.Input[Optional[_builtins.str]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 proxied: pulumi.Input[Optional[_builtins.bool]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 ttl: pulumi.Input[Optional[_builtins.int]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] a_record: The record's name.
+        :param pulumi.Input[_builtins.str] domain: The Cloudflare zone of the record.
+        :param pulumi.Input[_builtins.str] id: The record's ID.
+        :param pulumi.Input[_builtins.bool] proxied: Whether Cloudflare proxies the record.
+        :param pulumi.Input[_builtins.str] status: Whether we've created the record, 'pending', 'created' or 'failed'.
+        :param pulumi.Input[_builtins.int] ttl: The record's TTL in seconds. '1' means automatic.
+        :param pulumi.Input[_builtins.str] type: The record type, `A`, `AAAA` or `CNAME`.
+        """
+        if a_record is not None:
+            pulumi.set(__self__, "a_record", a_record)
+        if domain is not None:
+            pulumi.set(__self__, "domain", domain)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if proxied is not None:
+            pulumi.set(__self__, "proxied", proxied)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if ttl is not None:
+            pulumi.set(__self__, "ttl", ttl)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="aRecord")
+    def a_record(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The record's name.
+        """
+        return pulumi.get(self, "a_record")
+
+    @a_record.setter
+    def a_record(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "a_record", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def domain(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Cloudflare zone of the record.
+        """
+        return pulumi.get(self, "domain")
+
+    @domain.setter
+    def domain(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "domain", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The record's ID.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def proxied(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether Cloudflare proxies the record.
+        """
+        return pulumi.get(self, "proxied")
+
+    @proxied.setter
+    def proxied(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "proxied", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Whether we've created the record, 'pending', 'created' or 'failed'.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def ttl(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The record's TTL in seconds. '1' means automatic.
+        """
+        return pulumi.get(self, "ttl")
+
+    @ttl.setter
+    def ttl(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "ttl", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The record type, `A`, `AAAA` or `CNAME`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class ServerConnectionTrackingArgsDict(TypedDict):
+    budget: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The most connections the server can have at once, 60,000 per vCPU of its type.
+    """
+    entries: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    How many connections the server had at the last count, or null before the first count.
+    """
+    measured_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    When we last counted the connections. We count once a minute.
+    """
+    over_budget: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget.
+    """
+
+@pulumi.input_type
+class ServerConnectionTrackingArgs:
+    def __init__(__self__, *,
+                 budget: pulumi.Input[Optional[_builtins.int]] = None,
+                 entries: pulumi.Input[Optional[_builtins.int]] = None,
+                 measured_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 over_budget: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.int] budget: The most connections the server can have at once, 60,000 per vCPU of its type.
+        :param pulumi.Input[_builtins.int] entries: How many connections the server had at the last count, or null before the first count.
+        :param pulumi.Input[_builtins.str] measured_at: When we last counted the connections. We count once a minute.
+        :param pulumi.Input[_builtins.bool] over_budget: Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget.
+        """
+        if budget is not None:
+            pulumi.set(__self__, "budget", budget)
+        if entries is not None:
+            pulumi.set(__self__, "entries", entries)
+        if measured_at is not None:
+            pulumi.set(__self__, "measured_at", measured_at)
+        if over_budget is not None:
+            pulumi.set(__self__, "over_budget", over_budget)
+
+    @_builtins.property
+    @pulumi.getter
+    def budget(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The most connections the server can have at once, 60,000 per vCPU of its type.
+        """
+        return pulumi.get(self, "budget")
+
+    @budget.setter
+    def budget(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "budget", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def entries(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        How many connections the server had at the last count, or null before the first count.
+        """
+        return pulumi.get(self, "entries")
+
+    @entries.setter
+    def entries(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "entries", value)
+
+    @_builtins.property
+    @pulumi.getter(name="measuredAt")
+    def measured_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        When we last counted the connections. We count once a minute.
+        """
+        return pulumi.get(self, "measured_at")
+
+    @measured_at.setter
+    def measured_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "measured_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="overBudget")
+    def over_budget(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget.
+        """
+        return pulumi.get(self, "over_budget")
+
+    @over_budget.setter
+    def over_budget(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "over_budget", value)
+
+
+class ServerIpAddressArgsDict(TypedDict):
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ID of the address on the server.
+    """
+    ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The address.
+    """
+    ptr_record: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The reverse DNS name, or null.
+    """
+    reserved_ip: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether it's a reserved IP.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Whether it's an 'ipv4' or 'ipv6' address.
+    """
+
+@pulumi.input_type
+class ServerIpAddressArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 ip: pulumi.Input[Optional[_builtins.str]] = None,
+                 ptr_record: pulumi.Input[Optional[_builtins.str]] = None,
+                 reserved_ip: pulumi.Input[Optional[_builtins.bool]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: The ID of the address on the server.
+        :param pulumi.Input[_builtins.str] ip: The address.
+        :param pulumi.Input[_builtins.str] ptr_record: The reverse DNS name, or null.
+        :param pulumi.Input[_builtins.bool] reserved_ip: Whether it's a reserved IP.
+        :param pulumi.Input[_builtins.str] type: Whether it's an 'ipv4' or 'ipv6' address.
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if ip is not None:
+            pulumi.set(__self__, "ip", ip)
+        if ptr_record is not None:
+            pulumi.set(__self__, "ptr_record", ptr_record)
+        if reserved_ip is not None:
+            pulumi.set(__self__, "reserved_ip", reserved_ip)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the address on the server.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def ip(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The address.
+        """
+        return pulumi.get(self, "ip")
+
+    @ip.setter
+    def ip(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ip", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ptrRecord")
+    def ptr_record(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The reverse DNS name, or null.
+        """
+        return pulumi.get(self, "ptr_record")
+
+    @ptr_record.setter
+    def ptr_record(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ptr_record", value)
+
+    @_builtins.property
+    @pulumi.getter(name="reservedIp")
+    def reserved_ip(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether it's a reserved IP.
+        """
+        return pulumi.get(self, "reserved_ip")
+
+    @reserved_ip.setter
+    def reserved_ip(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "reserved_ip", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Whether it's an 'ipv4' or 'ipv6' address.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class ServerLockArgsDict(TypedDict):
+    details: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    More about the lock, or null.
+    """
+    locked_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    When we locked the server.
+    """
+    reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Why we locked the server. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+    """
+
+@pulumi.input_type
+class ServerLockArgs:
+    def __init__(__self__, *,
+                 details: pulumi.Input[Optional[_builtins.str]] = None,
+                 locked_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 reason: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] details: More about the lock, or null.
+        :param pulumi.Input[_builtins.str] locked_at: When we locked the server.
+        :param pulumi.Input[_builtins.str] reason: Why we locked the server. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+        """
+        if details is not None:
+            pulumi.set(__self__, "details", details)
+        if locked_at is not None:
+            pulumi.set(__self__, "locked_at", locked_at)
+        if reason is not None:
+            pulumi.set(__self__, "reason", reason)
+
+    @_builtins.property
+    @pulumi.getter
+    def details(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        More about the lock, or null.
+        """
+        return pulumi.get(self, "details")
+
+    @details.setter
+    def details(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "details", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lockedAt")
+    def locked_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        When we locked the server.
+        """
+        return pulumi.get(self, "locked_at")
+
+    @locked_at.setter
+    def locked_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "locked_at", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def reason(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Why we locked the server. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+        """
+        return pulumi.get(self, "reason")
+
+    @reason.setter
+    def reason(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "reason", value)
+
+
+class ServerPoolDefaultsArgsDict(TypedDict):
+    firewall_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The IDs of the firewalls to attach.
+    """
+    metadata: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Tags as string pairs. Written as JSON, with jsonencode().
+    """
+    network_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The IDs of the private networks to join.
+    """
+    ssh_keys: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The slugs of the SSH keys to add.
+    """
+
+@pulumi.input_type
+class ServerPoolDefaultsArgs:
+    def __init__(__self__, *,
+                 firewall_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 metadata: pulumi.Input[Optional[_builtins.str]] = None,
+                 network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 ssh_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The IDs of the firewalls to attach.
+        :param pulumi.Input[_builtins.str] metadata: Tags as string pairs. Written as JSON, with jsonencode().
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks to join.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ssh_keys: The slugs of the SSH keys to add.
+        """
+        if firewall_ids is not None:
+            pulumi.set(__self__, "firewall_ids", firewall_ids)
+        if metadata is not None:
+            pulumi.set(__self__, "metadata", metadata)
+        if network_ids is not None:
+            pulumi.set(__self__, "network_ids", network_ids)
+        if ssh_keys is not None:
+            pulumi.set(__self__, "ssh_keys", ssh_keys)
+
+    @_builtins.property
+    @pulumi.getter(name="firewallIds")
+    def firewall_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The IDs of the firewalls to attach.
+        """
+        return pulumi.get(self, "firewall_ids")
+
+    @firewall_ids.setter
+    def firewall_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "firewall_ids", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def metadata(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Tags as string pairs. Written as JSON, with jsonencode().
+        """
+        return pulumi.get(self, "metadata")
+
+    @metadata.setter
+    def metadata(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "metadata", value)
+
+    @_builtins.property
+    @pulumi.getter(name="networkIds")
+    def network_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The IDs of the private networks to join.
+        """
+        return pulumi.get(self, "network_ids")
+
+    @network_ids.setter
+    def network_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "network_ids", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sshKeys")
+    def ssh_keys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The slugs of the SSH keys to add.
+        """
+        return pulumi.get(self, "ssh_keys")
+
+    @ssh_keys.setter
+    def ssh_keys(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "ssh_keys", value)
+
+
+class ServerPrivateIpItemArgsDict(TypedDict):
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ID of the address on the server.
+    """
+    ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The address in that network.
+    """
+    network_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ID of the network.
+    """
+
+@pulumi.input_type
+class ServerPrivateIpItemArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 ip: pulumi.Input[Optional[_builtins.str]] = None,
+                 network_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: The ID of the address on the server.
+        :param pulumi.Input[_builtins.str] ip: The address in that network.
+        :param pulumi.Input[_builtins.str] network_id: The ID of the network.
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if ip is not None:
+            pulumi.set(__self__, "ip", ip)
+        if network_id is not None:
+            pulumi.set(__self__, "network_id", network_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the address on the server.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def ip(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The address in that network.
+        """
+        return pulumi.get(self, "ip")
+
+    @ip.setter
+    def ip(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ip", value)
+
+    @_builtins.property
+    @pulumi.getter(name="networkId")
+    def network_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the network.
+        """
+        return pulumi.get(self, "network_id")
+
+    @network_id.setter
+    def network_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "network_id", value)
+
+
 class SourceCustomBucketArgsDict(TypedDict):
     access_key_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -22533,7 +27862,7 @@ class StatusPageSectionResourceArgsDict(TypedDict):
     """
     resource_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resource_id`. `LogsChart`: Shows a dashboard chart, given in `chart_id`. `CatalogReference`: Shows a catalog value, given in `catalog_reference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
+    Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that creates incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resource_id`. `LogsChart`: Shows a dashboard chart, given in `chart_id`. `CatalogReference`: Shows a catalog value, given in `catalog_reference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
     """
     widget_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -22566,7 +27895,7 @@ class StatusPageSectionResourceArgs:
         :param pulumi.Input['StatusPageSectionResourceMarkAsDownMetadataRuleArgs'] mark_as_down_metadata_rule: Metadata rule used when `mark_as_down_for` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
         :param pulumi.Input[_builtins.str] public_name: Name shown publicly. Required for a new resource.
         :param pulumi.Input[_builtins.str] resource_id: ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalog_reference` names a catalog value or whose `chart_id` names a dashboard chart.
-        :param pulumi.Input[_builtins.str] resource_type: Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resource_id`. `LogsChart`: Shows a dashboard chart, given in `chart_id`. `CatalogReference`: Shows a catalog value, given in `catalog_reference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
+        :param pulumi.Input[_builtins.str] resource_type: Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that creates incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resource_id`. `LogsChart`: Shows a dashboard chart, given in `chart_id`. `CatalogReference`: Shows a catalog value, given in `catalog_reference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
         :param pulumi.Input[_builtins.str] widget_type: How the resource is shown on the page. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
         """
         if catalog_reference is not None:
@@ -22718,7 +28047,7 @@ class StatusPageSectionResourceArgs:
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resource_id`. `LogsChart`: Shows a dashboard chart, given in `chart_id`. `CatalogReference`: Shows a catalog value, given in `catalog_reference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
+        Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that creates incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resource_id`. `LogsChart`: Shows a dashboard chart, given in `chart_id`. `CatalogReference`: Shows a catalog value, given in `catalog_reference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
         """
         return pulumi.get(self, "resource_type")
 
@@ -23211,5 +28540,479 @@ class StatusPageSectionResourceMarkAsDownMetadataRuleValueArgs:
     @value.setter
     def value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "value", value)
+
+
+class ValkeyEndpointArgsDict(TypedDict):
+    hostname: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The hostname to connect to from your private networks. Always points at the current primary's addresses in those networks.
+    """
+    port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The port without TLS on private networks, '6379'.
+    """
+    private_ips: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ValkeyEndpointPrivateIpArgsDict']]]]]
+    """
+    The primary's addresses in the attached private networks.
+    """
+    public_hostname: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The hostname to connect to from the internet, on the public TLS endpoint, or null when `public_access` is off. Always points at the current primary's public IP addresses.
+    """
+    public_ips: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ValkeyEndpointPublicIpArgsDict']]]]]
+    """
+    The primary's public IP addresses, empty when `public_access` is off.
+    """
+    tls_port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The public TLS port, '6380', or null when `public_access` is off.
+    """
+
+@pulumi.input_type
+class ValkeyEndpointArgs:
+    def __init__(__self__, *,
+                 hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 port: pulumi.Input[Optional[_builtins.int]] = None,
+                 private_ips: pulumi.Input[Optional[Sequence[pulumi.Input['ValkeyEndpointPrivateIpArgs']]]] = None,
+                 public_hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 public_ips: pulumi.Input[Optional[Sequence[pulumi.Input['ValkeyEndpointPublicIpArgs']]]] = None,
+                 tls_port: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.str] hostname: The hostname to connect to from your private networks. Always points at the current primary's addresses in those networks.
+        :param pulumi.Input[_builtins.int] port: The port without TLS on private networks, '6379'.
+        :param pulumi.Input[Sequence[pulumi.Input['ValkeyEndpointPrivateIpArgs']]] private_ips: The primary's addresses in the attached private networks.
+        :param pulumi.Input[_builtins.str] public_hostname: The hostname to connect to from the internet, on the public TLS endpoint, or null when `public_access` is off. Always points at the current primary's public IP addresses.
+        :param pulumi.Input[Sequence[pulumi.Input['ValkeyEndpointPublicIpArgs']]] public_ips: The primary's public IP addresses, empty when `public_access` is off.
+        :param pulumi.Input[_builtins.int] tls_port: The public TLS port, '6380', or null when `public_access` is off.
+        """
+        if hostname is not None:
+            pulumi.set(__self__, "hostname", hostname)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if private_ips is not None:
+            pulumi.set(__self__, "private_ips", private_ips)
+        if public_hostname is not None:
+            pulumi.set(__self__, "public_hostname", public_hostname)
+        if public_ips is not None:
+            pulumi.set(__self__, "public_ips", public_ips)
+        if tls_port is not None:
+            pulumi.set(__self__, "tls_port", tls_port)
+
+    @_builtins.property
+    @pulumi.getter
+    def hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The hostname to connect to from your private networks. Always points at the current primary's addresses in those networks.
+        """
+        return pulumi.get(self, "hostname")
+
+    @hostname.setter
+    def hostname(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "hostname", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The port without TLS on private networks, '6379'.
+        """
+        return pulumi.get(self, "port")
+
+    @port.setter
+    def port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "port", value)
+
+    @_builtins.property
+    @pulumi.getter(name="privateIps")
+    def private_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ValkeyEndpointPrivateIpArgs']]]]:
+        """
+        The primary's addresses in the attached private networks.
+        """
+        return pulumi.get(self, "private_ips")
+
+    @private_ips.setter
+    def private_ips(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ValkeyEndpointPrivateIpArgs']]]]):
+        pulumi.set(self, "private_ips", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publicHostname")
+    def public_hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The hostname to connect to from the internet, on the public TLS endpoint, or null when `public_access` is off. Always points at the current primary's public IP addresses.
+        """
+        return pulumi.get(self, "public_hostname")
+
+    @public_hostname.setter
+    def public_hostname(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "public_hostname", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publicIps")
+    def public_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ValkeyEndpointPublicIpArgs']]]]:
+        """
+        The primary's public IP addresses, empty when `public_access` is off.
+        """
+        return pulumi.get(self, "public_ips")
+
+    @public_ips.setter
+    def public_ips(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ValkeyEndpointPublicIpArgs']]]]):
+        pulumi.set(self, "public_ips", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tlsPort")
+    def tls_port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The public TLS port, '6380', or null when `public_access` is off.
+        """
+        return pulumi.get(self, "tls_port")
+
+    @tls_port.setter
+    def tls_port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "tls_port", value)
+
+
+class ValkeyEndpointPrivateIpArgsDict(TypedDict):
+    ip_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The primary's IP address in that network.
+    """
+    network_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ID of the private network.
+    """
+
+@pulumi.input_type
+class ValkeyEndpointPrivateIpArgs:
+    def __init__(__self__, *,
+                 ip_address: pulumi.Input[Optional[_builtins.str]] = None,
+                 network_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] ip_address: The primary's IP address in that network.
+        :param pulumi.Input[_builtins.str] network_id: The ID of the private network.
+        """
+        if ip_address is not None:
+            pulumi.set(__self__, "ip_address", ip_address)
+        if network_id is not None:
+            pulumi.set(__self__, "network_id", network_id)
+
+    @_builtins.property
+    @pulumi.getter(name="ipAddress")
+    def ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The primary's IP address in that network.
+        """
+        return pulumi.get(self, "ip_address")
+
+    @ip_address.setter
+    def ip_address(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ip_address", value)
+
+    @_builtins.property
+    @pulumi.getter(name="networkId")
+    def network_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the private network.
+        """
+        return pulumi.get(self, "network_id")
+
+    @network_id.setter
+    def network_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "network_id", value)
+
+
+class ValkeyEndpointPublicIpArgsDict(TypedDict):
+    ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The public IP address.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The address type, 'ipv4' or 'ipv6'.
+    """
+
+@pulumi.input_type
+class ValkeyEndpointPublicIpArgs:
+    def __init__(__self__, *,
+                 ip: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] ip: The public IP address.
+        :param pulumi.Input[_builtins.str] type: The address type, 'ipv4' or 'ipv6'.
+        """
+        if ip is not None:
+            pulumi.set(__self__, "ip", ip)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def ip(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The public IP address.
+        """
+        return pulumi.get(self, "ip")
+
+    @ip.setter
+    def ip(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ip", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The address type, 'ipv4' or 'ipv6'.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class ValkeyMemberArgsDict(TypedDict):
+    created_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    When the member was created.
+    """
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The member's ID.
+    """
+    private_ips: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ValkeyMemberPrivateIpArgsDict']]]]]
+    """
+    The member's addresses in the attached private networks.
+    """
+    replication_lag_bytes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    How far the replica is behind the primary, in bytes, or null for the primary.
+    """
+    role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
+    """
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+    """
+
+@pulumi.input_type
+class ValkeyMemberArgs:
+    def __init__(__self__, *,
+                 created_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 private_ips: pulumi.Input[Optional[Sequence[pulumi.Input['ValkeyMemberPrivateIpArgs']]]] = None,
+                 replication_lag_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+                 role: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] created_at: When the member was created.
+        :param pulumi.Input[_builtins.str] id: The member's ID.
+        :param pulumi.Input[Sequence[pulumi.Input['ValkeyMemberPrivateIpArgs']]] private_ips: The member's addresses in the attached private networks.
+        :param pulumi.Input[_builtins.int] replication_lag_bytes: How far the replica is behind the primary, in bytes, or null for the primary.
+        :param pulumi.Input[_builtins.str] role: The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
+        :param pulumi.Input[_builtins.str] status: The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+        """
+        if created_at is not None:
+            pulumi.set(__self__, "created_at", created_at)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if private_ips is not None:
+            pulumi.set(__self__, "private_ips", private_ips)
+        if replication_lag_bytes is not None:
+            pulumi.set(__self__, "replication_lag_bytes", replication_lag_bytes)
+        if role is not None:
+            pulumi.set(__self__, "role", role)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        When the member was created.
+        """
+        return pulumi.get(self, "created_at")
+
+    @created_at.setter
+    def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_at", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The member's ID.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="privateIps")
+    def private_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ValkeyMemberPrivateIpArgs']]]]:
+        """
+        The member's addresses in the attached private networks.
+        """
+        return pulumi.get(self, "private_ips")
+
+    @private_ips.setter
+    def private_ips(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ValkeyMemberPrivateIpArgs']]]]):
+        pulumi.set(self, "private_ips", value)
+
+    @_builtins.property
+    @pulumi.getter(name="replicationLagBytes")
+    def replication_lag_bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        How far the replica is behind the primary, in bytes, or null for the primary.
+        """
+        return pulumi.get(self, "replication_lag_bytes")
+
+    @replication_lag_bytes.setter
+    def replication_lag_bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "replication_lag_bytes", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
+        """
+        return pulumi.get(self, "role")
+
+    @role.setter
+    def role(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "role", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status", value)
+
+
+class ValkeyMemberPrivateIpArgsDict(TypedDict):
+    ip_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The member's IP address in that network.
+    """
+    network_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ID of the private network.
+    """
+
+@pulumi.input_type
+class ValkeyMemberPrivateIpArgs:
+    def __init__(__self__, *,
+                 ip_address: pulumi.Input[Optional[_builtins.str]] = None,
+                 network_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] ip_address: The member's IP address in that network.
+        :param pulumi.Input[_builtins.str] network_id: The ID of the private network.
+        """
+        if ip_address is not None:
+            pulumi.set(__self__, "ip_address", ip_address)
+        if network_id is not None:
+            pulumi.set(__self__, "network_id", network_id)
+
+    @_builtins.property
+    @pulumi.getter(name="ipAddress")
+    def ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The member's IP address in that network.
+        """
+        return pulumi.get(self, "ip_address")
+
+    @ip_address.setter
+    def ip_address(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ip_address", value)
+
+    @_builtins.property
+    @pulumi.getter(name="networkId")
+    def network_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the private network.
+        """
+        return pulumi.get(self, "network_id")
+
+    @network_id.setter
+    def network_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "network_id", value)
+
+
+class VolumeLockArgsDict(TypedDict):
+    details: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    More about the lock, or null.
+    """
+    locked_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    When we locked the volume.
+    """
+    reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Why we locked the volume. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+    """
+
+@pulumi.input_type
+class VolumeLockArgs:
+    def __init__(__self__, *,
+                 details: pulumi.Input[Optional[_builtins.str]] = None,
+                 locked_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 reason: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] details: More about the lock, or null.
+        :param pulumi.Input[_builtins.str] locked_at: When we locked the volume.
+        :param pulumi.Input[_builtins.str] reason: Why we locked the volume. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+        """
+        if details is not None:
+            pulumi.set(__self__, "details", details)
+        if locked_at is not None:
+            pulumi.set(__self__, "locked_at", locked_at)
+        if reason is not None:
+            pulumi.set(__self__, "reason", reason)
+
+    @_builtins.property
+    @pulumi.getter
+    def details(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        More about the lock, or null.
+        """
+        return pulumi.get(self, "details")
+
+    @details.setter
+    def details(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "details", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lockedAt")
+    def locked_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        When we locked the volume.
+        """
+        return pulumi.get(self, "locked_at")
+
+    @locked_at.setter
+    def locked_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "locked_at", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def reason(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Why we locked the volume. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+        """
+        return pulumi.get(self, "reason")
+
+    @reason.setter
+    def reason(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "reason", value)
 
 

@@ -24,16 +24,32 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var nameTheTeamThatOwnsAService = new BetterStack.CatalogRecord("name_the_team_that_owns_a_service", new()
+    ///     var services = new BetterStack.CatalogRelation("services", new()
     ///     {
-    ///         CatalogRelationId = "67",
+    ///         Name = "Services",
+    ///         Attributes = new[]
+    ///         {
+    ///             new BetterStack.Inputs.CatalogRelationAttributeArgs
+    ///             {
+    ///                 Name = "Service",
+    ///                 Primary = true,
+    ///             },
+    ///             new BetterStack.Inputs.CatalogRelationAttributeArgs
+    ///             {
+    ///                 Name = "Owner",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var checkout = new BetterStack.CatalogRecord("checkout", new()
+    ///     {
+    ///         CatalogRelationId = services.Id,
     ///         Attributes = new[]
     ///         {
     ///             new BetterStack.Inputs.CatalogRecordAttributeArgs
     ///             {
     ///                 Attribute = new BetterStack.Inputs.CatalogRecordAttributeAttributeArgs
     ///                 {
-    ///                     Id = "56",
     ///                     Name = "Service",
     ///                 },
     ///                 Values = new[]
@@ -49,15 +65,14 @@ namespace Pulumi.BetterStack
     ///             {
     ///                 Attribute = new BetterStack.Inputs.CatalogRecordAttributeAttributeArgs
     ///                 {
-    ///                     Id = "57",
     ///                     Name = "Owner",
     ///                 },
     ///                 Values = new[]
     ///                 {
     ///                     new BetterStack.Inputs.CatalogRecordAttributeValueArgs
     ///                     {
-    ///                         Type = "Team",
-    ///                         ItemId = "t123",
+    ///                         Type = "String",
+    ///                         Value = "Payments team",
     ///                     },
     ///                 },
     ///             },
@@ -67,7 +82,7 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// ### Route a service to its escalation policy and tech lead
+    /// ### Route a service to its escalation policy
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -77,16 +92,58 @@ namespace Pulumi.BetterStack
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var routeAServiceToItsEscalationPolicyAndTechLead = new BetterStack.CatalogRecord("route_a_service_to_its_escalation_policy_and_tech_lead", new()
+    ///     var high = BetterStack.GetSeverity.Invoke(new()
     ///     {
-    ///         CatalogRelationId = "67",
+    ///         Name = "High severity",
+    ///     });
+    /// 
+    ///     var payments = new BetterStack.EscalationPolicy("payments", new()
+    ///     {
+    ///         Name = "Payments on-call",
+    ///         Steps = new[]
+    ///         {
+    ///             new BetterStack.Inputs.EscalationPolicyStepArgs
+    ///             {
+    ///                 Type = "escalation",
+    ///                 WaitBefore = 0,
+    ///                 SeverityId = high.Apply(getSeverityResult =&gt; getSeverityResult.Id),
+    ///                 StepMembers = new[]
+    ///                 {
+    ///                     new BetterStack.Inputs.EscalationPolicyStepStepMemberArgs
+    ///                     {
+    ///                         Type = "current_on_call",
+    ///                     },
+    ///                 },
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var routing = new BetterStack.CatalogRelation("routing", new()
+    ///     {
+    ///         Name = "Service routing",
+    ///         Attributes = new[]
+    ///         {
+    ///             new BetterStack.Inputs.CatalogRelationAttributeArgs
+    ///             {
+    ///                 Name = "Service",
+    ///                 Primary = true,
+    ///             },
+    ///             new BetterStack.Inputs.CatalogRelationAttributeArgs
+    ///             {
+    ///                 Name = "Escalation policy",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var paymentsCatalogRecord = new BetterStack.CatalogRecord("payments", new()
+    ///     {
+    ///         CatalogRelationId = routing.Id,
     ///         Attributes = new[]
     ///         {
     ///             new BetterStack.Inputs.CatalogRecordAttributeArgs
     ///             {
     ///                 Attribute = new BetterStack.Inputs.CatalogRecordAttributeAttributeArgs
     ///                 {
-    ///                     Id = "56",
     ///                     Name = "Service",
     ///                 },
     ///                 Values = new[]
@@ -102,7 +159,6 @@ namespace Pulumi.BetterStack
     ///             {
     ///                 Attribute = new BetterStack.Inputs.CatalogRecordAttributeAttributeArgs
     ///                 {
-    ///                     Id = "58",
     ///                     Name = "Escalation policy",
     ///                 },
     ///                 Values = new[]
@@ -110,23 +166,7 @@ namespace Pulumi.BetterStack
     ///                     new BetterStack.Inputs.CatalogRecordAttributeValueArgs
     ///                     {
     ///                         Type = "EscalationPolicy",
-    ///                         Name = "Payments on-call",
-    ///                     },
-    ///                 },
-    ///             },
-    ///             new BetterStack.Inputs.CatalogRecordAttributeArgs
-    ///             {
-    ///                 Attribute = new BetterStack.Inputs.CatalogRecordAttributeAttributeArgs
-    ///                 {
-    ///                     Id = "59",
-    ///                     Name = "Tech lead",
-    ///                 },
-    ///                 Values = new[]
-    ///                 {
-    ///                     new BetterStack.Inputs.CatalogRecordAttributeValueArgs
-    ///                     {
-    ///                         Type = "User",
-    ///                         Email = "jane.cooper@example.com",
+    ///                         ItemId = payments.Id,
     ///                     },
     ///                 },
     ///             },
@@ -137,8 +177,6 @@ namespace Pulumi.BetterStack
     /// ```
     /// 
     /// This object lives under a parent collection, so its parent is part of its address.
-    /// 
-    /// &gt; The API also serves this object under `/api/v4/catalog/relations/{catalog_relation_id}/records/batch`. One resource maps to one endpoint family; use pulumi import or the matching get function for objects created elsewhere.
     /// 
     /// &gt; A value is `{type: "String", value: "..."}` or a reference to an item in the organization. Write a reference as `{type: &lt;ItemType&gt;, item_id: &lt;id&gt;}`, or look the item up with `{type:, name:}` or `{type: "User", email:}`. Responses always return `{type:, item_id:, name:}`, plus `Email` for a User. A reference's type is one of `User`, `Team`, `EscalationPolicy`, `OnCallSchedule`, `Monitor`, `SlackIntegration`, `LinearIntegration`, `JiraIntegration`, `MicrosoftTeamsIntegration`, `ZapierZap`, `OutgoingWebhook`, `PagerDutyIntegration` or `Source`. In requests and responses, a user's `ItemId` is 'u123' or their e-mail, and a team's is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
     /// 

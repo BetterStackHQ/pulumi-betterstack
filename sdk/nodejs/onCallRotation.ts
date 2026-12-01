@@ -12,13 +12,13 @@ import * as utilities from "./utilities";
  *
  * ## Example Usage
  *
- * ### Hand over daily, paging only in Prague business hours
+ * ### Hand over daily
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as betterstack from "@better_stack/pulumi";
  *
- * const handOverDailyPagingOnlyInPragueBusinessHours = new betterstack.OnCallRotation("hand_over_daily_paging_only_in_prague_business_hours", {
+ * const handOverDaily = new betterstack.OnCallRotation("hand_over_daily", {
  *     scheduleId: "default",
  *     users: [
  *         "bob@example.com",
@@ -59,13 +59,13 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
- * ### Hand over weekly, paging around the clock
+ * ### Hand over weekly
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as betterstack from "@better_stack/pulumi";
  *
- * const handOverWeeklyPagingAroundTheClock = new betterstack.OnCallRotation("hand_over_weekly_paging_around_the_clock", {
+ * const handOverWeekly = new betterstack.OnCallRotation("hand_over_weekly", {
  *     scheduleId: "default",
  *     users: [
  *         "alice@example.com",
@@ -79,13 +79,13 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
- * ### Switch to 12-hour shifts from a later date
+ * ### Switch to 12-hour shifts
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as betterstack from "@better_stack/pulumi";
  *
- * const switchTo12HourShiftsFromALaterDate = new betterstack.OnCallRotation("switch_to_12_hour_shifts_from_a_later_date", {
+ * const switchTo12HourShifts = new betterstack.OnCallRotation("switch_to_12_hour_shifts", {
  *     scheduleId: "default",
  *     users: [
  *         "alice@example.com",
@@ -137,11 +137,11 @@ export class OnCallRotation extends pulumi.CustomResource {
     }
 
     /**
-     * When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     declare public readonly applyFrom: pulumi.Output<string>;
     /**
-     * Time zone that `applyFrom` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
+     * Time zone for `applyFrom`. Ignored when `applyFrom` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     declare public readonly applyFromTimezone: pulumi.Output<string>;
     /**
@@ -149,7 +149,7 @@ export class OnCallRotation extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly effectiveTimezone: pulumi.Output<string>;
     /**
-     * When the rotation schedule ends. Must be after `startRotationsAt`. Leave it out to keep the rotation running.
+     * When the rotation schedule ends. Must be after `startRotationsAt`. Shifts after it are removed. Leave it out to keep the rotation running.
      */
     declare public readonly endRotationsAt: pulumi.Output<string>;
     /**
@@ -250,11 +250,11 @@ export class OnCallRotation extends pulumi.CustomResource {
  */
 export interface OnCallRotationState {
     /**
-     * When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     applyFrom?: pulumi.Input<string | undefined>;
     /**
-     * Time zone that `applyFrom` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
+     * Time zone for `applyFrom`. Ignored when `applyFrom` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     applyFromTimezone?: pulumi.Input<string | undefined>;
     /**
@@ -262,7 +262,7 @@ export interface OnCallRotationState {
      */
     effectiveTimezone?: pulumi.Input<string | undefined>;
     /**
-     * When the rotation schedule ends. Must be after `startRotationsAt`. Leave it out to keep the rotation running.
+     * When the rotation schedule ends. Must be after `startRotationsAt`. Shifts after it are removed. Leave it out to keep the rotation running.
      */
     endRotationsAt?: pulumi.Input<string | undefined>;
     /**
@@ -304,15 +304,15 @@ export interface OnCallRotationState {
  */
 export interface OnCallRotationArgs {
     /**
-     * When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     applyFrom?: pulumi.Input<string | undefined>;
     /**
-     * Time zone that `applyFrom` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
+     * Time zone for `applyFrom`. Ignored when `applyFrom` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     applyFromTimezone?: pulumi.Input<string | undefined>;
     /**
-     * When the rotation schedule ends. Must be after `startRotationsAt`. Leave it out to keep the rotation running.
+     * When the rotation schedule ends. Must be after `startRotationsAt`. Shifts after it are removed. Leave it out to keep the rotation running.
      */
     endRotationsAt?: pulumi.Input<string | undefined>;
     /**

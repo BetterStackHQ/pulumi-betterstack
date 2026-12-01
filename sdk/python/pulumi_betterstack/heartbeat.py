@@ -50,7 +50,7 @@ class HeartbeatArgs:
         :param pulumi.Input[_builtins.int] period: How often the heartbeat expects a request, in seconds. At least '30' and less than a year.
         :param pulumi.Input[_builtins.bool] call: Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input[_builtins.bool] critical_alert: Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.bool] email: Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
         :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly. Get the ID via [List escalation policies](https://betterstack.com/docs/uptime/api/list-all-escalation-policies/).
         :param pulumi.Input[_builtins.str] heartbeat_group_id: ID of the heartbeat group this heartbeat belongs to.
@@ -171,7 +171,7 @@ class HeartbeatArgs:
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -396,7 +396,7 @@ class _HeartbeatState:
         :param pulumi.Input[_builtins.bool] call: Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input[_builtins.str] created_at: When the heartbeat was created.
         :param pulumi.Input[_builtins.bool] critical_alert: Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.bool] email: Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
         :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly. Get the ID via [List escalation policies](https://betterstack.com/docs/uptime/api/list-all-escalation-policies/).
         :param pulumi.Input[_builtins.int] grace: How late a request can arrive after `period`, in seconds, before it counts as missed. At least '0' and less than a year.
@@ -516,7 +516,7 @@ class _HeartbeatState:
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -906,7 +906,7 @@ class Heartbeat(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] call: Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input[_builtins.bool] critical_alert: Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.bool] email: Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
         :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly. Get the ID via [List escalation policies](https://betterstack.com/docs/uptime/api/list-all-escalation-policies/).
         :param pulumi.Input[_builtins.int] grace: How late a request can arrive after `period`, in seconds, before it counts as missed. At least '0' and less than a year.
@@ -1132,7 +1132,7 @@ class Heartbeat(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] call: Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input[_builtins.str] created_at: When the heartbeat was created.
         :param pulumi.Input[_builtins.bool] critical_alert: Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.bool] email: Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
         :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly. Get the ID via [List escalation policies](https://betterstack.com/docs/uptime/api/list-all-escalation-policies/).
         :param pulumi.Input[_builtins.int] grace: How late a request can arrive after `period`, in seconds, before it counts as missed. At least '0' and less than a year.
@@ -1218,7 +1218,7 @@ class Heartbeat(pulumi.CustomResource):
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        Whether destroying or replacing this heartbeat is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         """
         return pulumi.get(self, "deletion_protection")
 

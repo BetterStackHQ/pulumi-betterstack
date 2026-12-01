@@ -11,19 +11,19 @@ An on-call schedule says who on your team is on call and when. A schedule has a 
 
 ## Example Usage
 
-### Tag who is on call with a new Slack user group
+### New Slack user group
 
 ```terraform
-resource "betterstack_on_call_schedule" "tag_who_is_on_call_with_a_new_slack_user_group" {
+resource "betterstack_on_call_schedule" "new_slack_user_group" {
   name               = "Backend on-call"
   slack_group_handle = "backend-oncall"
 }
 ```
 
-### Tag who is on call with an existing Slack user group
+### Existing Slack user group
 
 ```terraform
-resource "betterstack_on_call_schedule" "tag_who_is_on_call_with_an_existing_slack_user_group" {
+resource "betterstack_on_call_schedule" "existing_slack_user_group" {
   name                     = "Platform on-call"
   slack_group_handle       = "platform-team"
   use_existing_slack_group = true
@@ -38,7 +38,7 @@ resource "betterstack_on_call_schedule" "tag_who_is_on_call_with_an_existing_sla
 
 ### Optional
 
-- `slack_group_handle` (String) The handle of a Slack user group that always holds whoever is on call, without the @, or `null` when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slack_groups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+- `slack_group_handle` (String) The handle of a Slack user group that always holds whoever is on call, without the @, or `null` when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slack_groups` then shows why. Accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
 - `team_id` (String) Team that owns the schedule, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 - `use_existing_slack_group` (Boolean) Whether `slack_group_handle` names a user group that already exists in your connected Slack workspace, instead of a new group we create. An existing group keeps its other members. A handle that one of your Slack user groups already uses is refused unless this is `true`, and a handle no group uses is refused when it's `true`. Sent without `slack_group_handle`, the setting applies to the current handle. Defaults to `false`.
 

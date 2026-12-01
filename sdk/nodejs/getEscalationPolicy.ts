@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getEscalationPolicy({
- *     name: "Standard Escalation Policy",
+ *     name: "On-call, then the whole team",
  * });
  * ```
  *
@@ -67,7 +67,7 @@ export interface GetEscalationPolicyResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getEscalationPolicy({
- *     name: "Standard Escalation Policy",
+ *     name: "On-call, then the whole team",
  * });
  * ```
  *

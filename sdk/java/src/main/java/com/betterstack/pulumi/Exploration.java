@@ -23,11 +23,11 @@ import javax.annotation.Nullable;
  * 
  * ## Example Usage
  * 
- * ### Create an exploration
+ * ### Chart the error rate
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -35,9 +35,7 @@ import javax.annotation.Nullable;
  * import com.betterstack.pulumi.Exploration;
  * import com.betterstack.pulumi.ExplorationArgs;
  * import com.betterstack.pulumi.inputs.ExplorationChartArgs;
- * import com.betterstack.pulumi.inputs.ExplorationChartSettingsArgs;
  * import com.betterstack.pulumi.inputs.ExplorationQueryArgs;
- * import com.betterstack.pulumi.inputs.ExplorationVariableArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -51,45 +49,15 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var example = new Exploration("example", ExplorationArgs.builder()
+ *         var errors = new Exploration("errors", ExplorationArgs.builder()
  *             .name("Error Rate Analysis")
- *             .dateRangeFrom("now-3h")
- *             .dateRangeTo("now")
  *             .chart(ExplorationChartArgs.builder()
  *                 .chartType("line_chart")
- *                 .description("Shows error rates across all services")
- *                 .settings(ExplorationChartSettingsArgs.builder()
- *                     .unit("auto")
- *                     .decimalPlaces(0)
- *                     .legend("shown_below")
- *                     .stacking("dont_stack")
- *                     .build())
  *                 .build())
  *             .queries(ExplorationQueryArgs.builder()
- *                 .name("Main Query")
  *                 .queryType("sql_expression")
- *                 .sqlQuery("""
- * SELECT {{time}} AS time, count(*) AS value
- * FROM {{source}}
- * WHERE dt BETWEEN {{start_time}} AND {{end_time}}
- *   [[ AND match(JSONExtractString(raw, 'level'), {{level}}) ]]
- * GROUP BY time                """)
- *                 .sourceVariable("source")
+ *                 .sqlQuery("SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time")
  *                 .build())
- *             .variables(            
- *                 ExplorationVariableArgs.builder()
- *                     .name("source")
- *                     .variableType("source")
- *                     .values("123")
- *                     .build(),
- *                 ExplorationVariableArgs.builder()
- *                     .name("level")
- *                     .variableType("select_with_sql")
- *                     .values()
- *                     .defaultValues()
- *                     .sqlDefinition("JSONExtractString(raw, 'level')")
- *                     .allowMultipleValues(true)
- *                     .build())
  *             .build());
  * 
  *     }
@@ -97,11 +65,11 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * ### In an exploration group
+ * ### Keep an exploration in a group
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -111,9 +79,7 @@ import javax.annotation.Nullable;
  * import com.betterstack.pulumi.Exploration;
  * import com.betterstack.pulumi.ExplorationArgs;
  * import com.betterstack.pulumi.inputs.ExplorationChartArgs;
- * import com.betterstack.pulumi.inputs.ExplorationChartSettingsArgs;
  * import com.betterstack.pulumi.inputs.ExplorationQueryArgs;
- * import com.betterstack.pulumi.inputs.ExplorationVariableArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -127,50 +93,20 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var example = new ExplorationGroup("example", ExplorationGroupArgs.builder()
+ *         var production = new ExplorationGroup("production", ExplorationGroupArgs.builder()
  *             .name("Production Monitoring")
  *             .build());
  * 
- *         var inExplorationGroup = new Exploration("inExplorationGroup", ExplorationArgs.builder()
+ *         var groupedErrors = new Exploration("groupedErrors", ExplorationArgs.builder()
  *             .name("Error Rate Analysis")
- *             .dateRangeFrom("now-3h")
- *             .dateRangeTo("now")
+ *             .explorationGroupId(production.id())
  *             .chart(ExplorationChartArgs.builder()
  *                 .chartType("line_chart")
- *                 .description("Shows error rates across all services")
- *                 .settings(ExplorationChartSettingsArgs.builder()
- *                     .unit("auto")
- *                     .decimalPlaces(0)
- *                     .legend("shown_below")
- *                     .stacking("dont_stack")
- *                     .build())
  *                 .build())
  *             .queries(ExplorationQueryArgs.builder()
- *                 .name("Main Query")
  *                 .queryType("sql_expression")
- *                 .sqlQuery("""
- * SELECT {{time}} AS time, count(*) AS value
- * FROM {{source}}
- * WHERE dt BETWEEN {{start_time}} AND {{end_time}}
- *   [[ AND match(JSONExtractString(raw, 'level'), {{level}}) ]]
- * GROUP BY time                """)
- *                 .sourceVariable("source")
+ *                 .sqlQuery("SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time")
  *                 .build())
- *             .variables(            
- *                 ExplorationVariableArgs.builder()
- *                     .name("source")
- *                     .variableType("source")
- *                     .values("123")
- *                     .build(),
- *                 ExplorationVariableArgs.builder()
- *                     .name("level")
- *                     .variableType("select_with_sql")
- *                     .values()
- *                     .defaultValues()
- *                     .sqlDefinition("JSONExtractString(raw, 'level')")
- *                     .allowMultipleValues(true)
- *                     .build())
- *             .explorationGroupId(example.id())
  *             .build());
  * 
  *     }
@@ -292,14 +228,14 @@ public class Exploration extends com.pulumi.resources.CustomResource {
         return this.product;
     }
     /**
-     * The chart&#39;s queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A &#39;sql_expression&#39; query uses `sqlQuery` and `sourceVariable`. A &#39;tail_query&#39; uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than &#39;line_chart&#39;, is refused.
+     * The chart&#39;s queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A &#39;sql_expression&#39; query uses `sqlQuery` and `sourceVariable`. A &#39;tail_query&#39; uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than &#39;line_chart&#39;, is refused.
      * 
      */
     @Export(name="queries", refs={List.class,ExplorationQuery.class}, tree="[0,1]")
     private Output<List<ExplorationQuery>> queries;
 
     /**
-     * @return The chart&#39;s queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A &#39;sql_expression&#39; query uses `sqlQuery` and `sourceVariable`. A &#39;tail_query&#39; uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than &#39;line_chart&#39;, is refused.
+     * @return The chart&#39;s queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A &#39;sql_expression&#39; query uses `sqlQuery` and `sourceVariable`. A &#39;tail_query&#39; uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than &#39;line_chart&#39;, is refused.
      * 
      */
     public Output<List<ExplorationQuery>> queries() {

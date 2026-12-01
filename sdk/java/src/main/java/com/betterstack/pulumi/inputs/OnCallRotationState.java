@@ -21,14 +21,14 @@ public final class OnCallRotationState extends com.pulumi.resources.ResourceArgs
     public static final OnCallRotationState Empty = new OnCallRotationState();
 
     /**
-     * When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Import(name="applyFrom")
     private @Nullable Output<String> applyFrom;
 
     /**
-     * @return When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Optional<Output<String>> applyFrom() {
@@ -36,14 +36,14 @@ public final class OnCallRotationState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Time zone that `applyFrom` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
+     * Time zone for `applyFrom`. Ignored when `applyFrom` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Import(name="applyFromTimezone")
     private @Nullable Output<String> applyFromTimezone;
 
     /**
-     * @return Time zone that `applyFrom` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return Time zone for `applyFrom`. Ignored when `applyFrom` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Optional<Output<String>> applyFromTimezone() {
@@ -66,14 +66,14 @@ public final class OnCallRotationState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * When the rotation schedule ends. Must be after `startRotationsAt`. Leave it out to keep the rotation running.
+     * When the rotation schedule ends. Must be after `startRotationsAt`. Shifts after it are removed. Leave it out to keep the rotation running.
      * 
      */
     @Import(name="endRotationsAt")
     private @Nullable Output<String> endRotationsAt;
 
     /**
-     * @return When the rotation schedule ends. Must be after `startRotationsAt`. Leave it out to keep the rotation running.
+     * @return When the rotation schedule ends. Must be after `startRotationsAt`. Shifts after it are removed. Leave it out to keep the rotation running.
      * 
      */
     public Optional<Output<String>> endRotationsAt() {
@@ -236,7 +236,7 @@ public final class OnCallRotationState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param applyFrom When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param applyFrom The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -247,7 +247,7 @@ public final class OnCallRotationState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param applyFrom When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param applyFrom The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -257,7 +257,7 @@ public final class OnCallRotationState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param applyFromTimezone Time zone that `applyFrom` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param applyFromTimezone Time zone for `applyFrom`. Ignored when `applyFrom` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -268,7 +268,7 @@ public final class OnCallRotationState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param applyFromTimezone Time zone that `applyFrom` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param applyFromTimezone Time zone for `applyFrom`. Ignored when `applyFrom` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -299,7 +299,7 @@ public final class OnCallRotationState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param endRotationsAt When the rotation schedule ends. Must be after `startRotationsAt`. Leave it out to keep the rotation running.
+         * @param endRotationsAt When the rotation schedule ends. Must be after `startRotationsAt`. Shifts after it are removed. Leave it out to keep the rotation running.
          * 
          * @return builder
          * 
@@ -310,7 +310,7 @@ public final class OnCallRotationState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param endRotationsAt When the rotation schedule ends. Must be after `startRotationsAt`. Leave it out to keep the rotation running.
+         * @param endRotationsAt When the rotation schedule ends. Must be after `startRotationsAt`. Shifts after it are removed. Leave it out to keep the rotation running.
          * 
          * @return builder
          * 

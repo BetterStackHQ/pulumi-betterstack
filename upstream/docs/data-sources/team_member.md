@@ -13,7 +13,7 @@ A member of a team, or a pending invitation to join it, with the member's role o
 
 ```terraform
 data "betterstack_team_member" "example" {
-  email = "alice@example.com"
+  email = "new.user@example.com"
 }
 ```
 
@@ -40,4 +40,4 @@ data "betterstack_team_member" "example" {
 - `mobile_app_platforms` (List of String) The platforms the member's mobile apps receive push notifications on, `ios` and `android`, or empty when none. Absent on a pending invitation.
 - `invited_at` (String (RFC 3339)) When the invitation was created. Present only on a pending invitation.
 - `created_at` (String (RFC 3339)) When the user account was created. Absent on a pending invitation.
-- `deletion_protection` (Boolean) Whether destroying or replacing this team member is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+- `deletion_protection` (Boolean) Whether destroying or replacing this team member is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.

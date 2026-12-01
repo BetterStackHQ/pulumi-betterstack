@@ -98,7 +98,7 @@ export class Team extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
     /**
-     * Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+     * Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      */
     declare public readonly deletionProtection: pulumi.Output<boolean>;
     /**
@@ -217,7 +217,7 @@ export interface TeamState {
      */
     createdAt?: pulumi.Input<string | undefined>;
     /**
-     * Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+     * Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
@@ -279,7 +279,7 @@ export interface TeamState {
  */
 export interface TeamArgs {
     /**
-     * Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+     * Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**

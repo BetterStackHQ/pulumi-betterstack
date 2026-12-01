@@ -72,15 +72,15 @@ class MonitorArgs:
         :param pulumi.Input[_builtins.str] auth_password: HTTP basic-auth password. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] auth_username: HTTP basic-auth username. null when none is set.
         :param pulumi.Input[_builtins.bool] call: Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[_builtins.int] check_frequency: How often to check, in seconds. Must be at least the `request_timeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitor_type`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
+        :param pulumi.Input[_builtins.int] check_frequency: How often to check, in seconds. Must be at least the `request_timeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitor_type`. Defaults to '180'. 'playwright': accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
         :param pulumi.Input[_builtins.int] confirmation_period: How long to wait after a failure before starting an incident, in seconds, from '0' to '86400'. Defaults to '0'.
         :param pulumi.Input[_builtins.bool] critical_alert: Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.int] domain_expiration: How many days before the domain expires we alert you. null turns the check off and is the default. Monitors of the same domain share this setting, subdomains included. For example, monitors of `example.com` and `www.example.com` share it. A value set on one monitor is copied to all of them, so set the same value on each. Valid values: '1', '2', '3', '7', '14', '30', '60'.
         :param pulumi.Input[_builtins.bool] email: Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] environment_variables: Environment variables the 'playwright' scenario can use, as name and value pairs like `{"PASSWORD": "passw0rd"}`. Better Stack returns only the names, so Pulumi keeps the values you set. A name added or removed outside Pulumi shows in the preview.
         :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] expected_status_codes: HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `follow_redirects` and `remember_cookies` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] expected_status_codes: HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `follow_redirects` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
         :param pulumi.Input[_builtins.str] expiration_escalation_policy_id: ID of the escalation policy for alerts about expiring SSL certificates and domains. Monitors of the same domain share this setting, subdomains included. For example, monitors of `example.com` and `www.example.com` share it. A value set on one monitor is copied to all of them, so set the same value on each.
         :param pulumi.Input[_builtins.bool] follow_redirects: Whether we follow HTTP redirects. Defaults to true.
         :param pulumi.Input[_builtins.str] http_method: The HTTP method of the request. Accepts 'get', 'head', 'post', 'put', 'patch' or 'options'. Responses return the method in lowercase. 'head' can't be used with 'keyword' or 'keyword_absence' monitors. Defaults to 'get'.
@@ -104,7 +104,7 @@ class MonitorArgs:
         :param pulumi.Input[_builtins.bool] remember_cookies: Whether we keep cookies when redirecting. Defaults to true.
         :param pulumi.Input[_builtins.str] request_body: The body of the request. A 'dns' monitor requires it. Set it to the domain to query. A 'udp' monitor sends it as its content. Must be empty for 'get', 'head' and 'options' requests.
         :param pulumi.Input[Sequence[pulumi.Input['MonitorRequestHeaderArgs']]] request_headers: Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
-        :param pulumi.Input[_builtins.int] request_timeout: How long a check waits before it times out. The unit and accepted values depend on `monitor_type`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
+        :param pulumi.Input[_builtins.int] request_timeout: How long a check waits before it times out. The unit and accepted values depend on `monitor_type`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': in seconds, accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': in milliseconds, accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': in seconds, accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
         :param pulumi.Input[_builtins.str] required_keyword: The keyword to look for. Required for 'keyword', 'keyword_absence' and 'udp' monitors.
         :param pulumi.Input[_builtins.str] scenario_name: The name of a 'playwright' monitor's scenario. Required for 'playwright' monitors, and returned only for them. At least one of `url` or `scenario_name` must be configured.
         :param pulumi.Input[_builtins.bool] sms: Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
@@ -243,7 +243,7 @@ class MonitorArgs:
     @pulumi.getter(name="checkFrequency")
     def check_frequency(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How often to check, in seconds. Must be at least the `request_timeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitor_type`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
+        How often to check, in seconds. Must be at least the `request_timeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitor_type`. Defaults to '180'. 'playwright': accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
         """
         return pulumi.get(self, "check_frequency")
 
@@ -279,7 +279,7 @@ class MonitorArgs:
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -339,7 +339,7 @@ class MonitorArgs:
     @pulumi.getter(name="expectedStatusCodes")
     def expected_status_codes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
         """
-        HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `follow_redirects` and `remember_cookies` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
+        HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `follow_redirects` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
         """
         return pulumi.get(self, "expected_status_codes")
 
@@ -627,7 +627,7 @@ class MonitorArgs:
     @pulumi.getter(name="requestTimeout")
     def request_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How long a check waits before it times out. The unit and accepted values depend on `monitor_type`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
+        How long a check waits before it times out. The unit and accepted values depend on `monitor_type`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': in seconds, accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': in milliseconds, accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': in seconds, accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
         """
         return pulumi.get(self, "request_timeout")
 
@@ -794,19 +794,19 @@ class _MonitorState:
         :param pulumi.Input[_builtins.str] auth_password: HTTP basic-auth password. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] auth_username: HTTP basic-auth username. null when none is set.
         :param pulumi.Input[_builtins.bool] call: Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[_builtins.int] check_frequency: How often to check, in seconds. Must be at least the `request_timeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitor_type`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
+        :param pulumi.Input[_builtins.int] check_frequency: How often to check, in seconds. Must be at least the `request_timeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitor_type`. Defaults to '180'. 'playwright': accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
         :param pulumi.Input[_builtins.str] checks_version: Version of the checks engine. Always 'v2'.
         :param pulumi.Input[_builtins.int] confirmation_period: How long to wait after a failure before starting an incident, in seconds, from '0' to '86400'. Defaults to '0'.
         :param pulumi.Input[_builtins.str] created_at: When the monitor was created.
         :param pulumi.Input[_builtins.bool] critical_alert: Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.int] domain_expiration: How many days before the domain expires we alert you. null turns the check off and is the default. Monitors of the same domain share this setting, subdomains included. For example, monitors of `example.com` and `www.example.com` share it. A value set on one monitor is copied to all of them, so set the same value on each. Valid values: '1', '2', '3', '7', '14', '30', '60'.
         :param pulumi.Input[_builtins.int] effective_check_frequency: How often the monitor actually checks, in seconds. `effective_check_frequency_reason` says why it differs from `check_frequency`.
         :param pulumi.Input[_builtins.str] effective_check_frequency_reason: Why `effective_check_frequency` differs from `check_frequency`. null when they're the same. 'slowed_down': We check less often after repeated '429' responses or timeouts. 'plan_minimum': Your plan's shortest interval between checks is longer than `check_frequency`, which was saved before the plan changed. `request_timeout`: The monitor's `request_timeout` is longer than `check_frequency`.
         :param pulumi.Input[_builtins.bool] email: Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] environment_variables: Environment variables the 'playwright' scenario can use, as name and value pairs like `{"PASSWORD": "passw0rd"}`. Better Stack returns only the names, so Pulumi keeps the values you set. A name added or removed outside Pulumi shows in the preview.
         :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] expected_status_codes: HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `follow_redirects` and `remember_cookies` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] expected_status_codes: HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `follow_redirects` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
         :param pulumi.Input[_builtins.str] expiration_escalation_policy_id: ID of the escalation policy for alerts about expiring SSL certificates and domains. Monitors of the same domain share this setting, subdomains included. For example, monitors of `example.com` and `www.example.com` share it. A value set on one monitor is copied to all of them, so set the same value on each.
         :param pulumi.Input[_builtins.bool] follow_redirects: Whether we follow HTTP redirects. Defaults to true.
         :param pulumi.Input[_builtins.str] http_method: The HTTP method of the request. Accepts 'get', 'head', 'post', 'put', 'patch' or 'options'. Responses return the method in lowercase. 'head' can't be used with 'keyword' or 'keyword_absence' monitors. Defaults to 'get'.
@@ -832,7 +832,7 @@ class _MonitorState:
         :param pulumi.Input[_builtins.bool] remember_cookies: Whether we keep cookies when redirecting. Defaults to true.
         :param pulumi.Input[_builtins.str] request_body: The body of the request. A 'dns' monitor requires it. Set it to the domain to query. A 'udp' monitor sends it as its content. Must be empty for 'get', 'head' and 'options' requests.
         :param pulumi.Input[Sequence[pulumi.Input['MonitorRequestHeaderArgs']]] request_headers: Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
-        :param pulumi.Input[_builtins.int] request_timeout: How long a check waits before it times out. The unit and accepted values depend on `monitor_type`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
+        :param pulumi.Input[_builtins.int] request_timeout: How long a check waits before it times out. The unit and accepted values depend on `monitor_type`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': in seconds, accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': in milliseconds, accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': in seconds, accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
         :param pulumi.Input[_builtins.str] required_keyword: The keyword to look for. Required for 'keyword', 'keyword_absence' and 'udp' monitors.
         :param pulumi.Input[_builtins.str] scenario_name: The name of a 'playwright' monitor's scenario. Required for 'playwright' monitors, and returned only for them. At least one of `url` or `scenario_name` must be configured.
         :param pulumi.Input[_builtins.bool] sms: Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
@@ -992,7 +992,7 @@ class _MonitorState:
     @pulumi.getter(name="checkFrequency")
     def check_frequency(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How often to check, in seconds. Must be at least the `request_timeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitor_type`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
+        How often to check, in seconds. Must be at least the `request_timeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitor_type`. Defaults to '180'. 'playwright': accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
         """
         return pulumi.get(self, "check_frequency")
 
@@ -1052,7 +1052,7 @@ class _MonitorState:
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -1136,7 +1136,7 @@ class _MonitorState:
     @pulumi.getter(name="expectedStatusCodes")
     def expected_status_codes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
         """
-        HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `follow_redirects` and `remember_cookies` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
+        HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `follow_redirects` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
         """
         return pulumi.get(self, "expected_status_codes")
 
@@ -1448,7 +1448,7 @@ class _MonitorState:
     @pulumi.getter(name="requestTimeout")
     def request_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How long a check waits before it times out. The unit and accepted values depend on `monitor_type`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
+        How long a check waits before it times out. The unit and accepted values depend on `monitor_type`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': in seconds, accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': in milliseconds, accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': in seconds, accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
         """
         return pulumi.get(self, "request_timeout")
 
@@ -1732,15 +1732,15 @@ class Monitor(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] auth_password: HTTP basic-auth password. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] auth_username: HTTP basic-auth username. null when none is set.
         :param pulumi.Input[_builtins.bool] call: Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[_builtins.int] check_frequency: How often to check, in seconds. Must be at least the `request_timeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitor_type`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
+        :param pulumi.Input[_builtins.int] check_frequency: How often to check, in seconds. Must be at least the `request_timeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitor_type`. Defaults to '180'. 'playwright': accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
         :param pulumi.Input[_builtins.int] confirmation_period: How long to wait after a failure before starting an incident, in seconds, from '0' to '86400'. Defaults to '0'.
         :param pulumi.Input[_builtins.bool] critical_alert: Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.int] domain_expiration: How many days before the domain expires we alert you. null turns the check off and is the default. Monitors of the same domain share this setting, subdomains included. For example, monitors of `example.com` and `www.example.com` share it. A value set on one monitor is copied to all of them, so set the same value on each. Valid values: '1', '2', '3', '7', '14', '30', '60'.
         :param pulumi.Input[_builtins.bool] email: Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] environment_variables: Environment variables the 'playwright' scenario can use, as name and value pairs like `{"PASSWORD": "passw0rd"}`. Better Stack returns only the names, so Pulumi keeps the values you set. A name added or removed outside Pulumi shows in the preview.
         :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] expected_status_codes: HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `follow_redirects` and `remember_cookies` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] expected_status_codes: HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `follow_redirects` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
         :param pulumi.Input[_builtins.str] expiration_escalation_policy_id: ID of the escalation policy for alerts about expiring SSL certificates and domains. Monitors of the same domain share this setting, subdomains included. For example, monitors of `example.com` and `www.example.com` share it. A value set on one monitor is copied to all of them, so set the same value on each.
         :param pulumi.Input[_builtins.bool] follow_redirects: Whether we follow HTTP redirects. Defaults to true.
         :param pulumi.Input[_builtins.str] http_method: The HTTP method of the request. Accepts 'get', 'head', 'post', 'put', 'patch' or 'options'. Responses return the method in lowercase. 'head' can't be used with 'keyword' or 'keyword_absence' monitors. Defaults to 'get'.
@@ -1764,7 +1764,7 @@ class Monitor(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] remember_cookies: Whether we keep cookies when redirecting. Defaults to true.
         :param pulumi.Input[_builtins.str] request_body: The body of the request. A 'dns' monitor requires it. Set it to the domain to query. A 'udp' monitor sends it as its content. Must be empty for 'get', 'head' and 'options' requests.
         :param pulumi.Input[Sequence[pulumi.Input[Union['MonitorRequestHeaderArgs', 'MonitorRequestHeaderArgsDict', 'outputs.MonitorRequestHeader']]]] request_headers: Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
-        :param pulumi.Input[_builtins.int] request_timeout: How long a check waits before it times out. The unit and accepted values depend on `monitor_type`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
+        :param pulumi.Input[_builtins.int] request_timeout: How long a check waits before it times out. The unit and accepted values depend on `monitor_type`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': in seconds, accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': in milliseconds, accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': in seconds, accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
         :param pulumi.Input[_builtins.str] required_keyword: The keyword to look for. Required for 'keyword', 'keyword_absence' and 'udp' monitors.
         :param pulumi.Input[_builtins.str] scenario_name: The name of a 'playwright' monitor's scenario. Required for 'playwright' monitors, and returned only for them. At least one of `url` or `scenario_name` must be configured.
         :param pulumi.Input[_builtins.bool] sms: Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
@@ -2063,19 +2063,19 @@ class Monitor(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] auth_password: HTTP basic-auth password. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] auth_username: HTTP basic-auth username. null when none is set.
         :param pulumi.Input[_builtins.bool] call: Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[_builtins.int] check_frequency: How often to check, in seconds. Must be at least the `request_timeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitor_type`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
+        :param pulumi.Input[_builtins.int] check_frequency: How often to check, in seconds. Must be at least the `request_timeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitor_type`. Defaults to '180'. 'playwright': accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
         :param pulumi.Input[_builtins.str] checks_version: Version of the checks engine. Always 'v2'.
         :param pulumi.Input[_builtins.int] confirmation_period: How long to wait after a failure before starting an incident, in seconds, from '0' to '86400'. Defaults to '0'.
         :param pulumi.Input[_builtins.str] created_at: When the monitor was created.
         :param pulumi.Input[_builtins.bool] critical_alert: Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.int] domain_expiration: How many days before the domain expires we alert you. null turns the check off and is the default. Monitors of the same domain share this setting, subdomains included. For example, monitors of `example.com` and `www.example.com` share it. A value set on one monitor is copied to all of them, so set the same value on each. Valid values: '1', '2', '3', '7', '14', '30', '60'.
         :param pulumi.Input[_builtins.int] effective_check_frequency: How often the monitor actually checks, in seconds. `effective_check_frequency_reason` says why it differs from `check_frequency`.
         :param pulumi.Input[_builtins.str] effective_check_frequency_reason: Why `effective_check_frequency` differs from `check_frequency`. null when they're the same. 'slowed_down': We check less often after repeated '429' responses or timeouts. 'plan_minimum': Your plan's shortest interval between checks is longer than `check_frequency`, which was saved before the plan changed. `request_timeout`: The monitor's `request_timeout` is longer than `check_frequency`.
         :param pulumi.Input[_builtins.bool] email: Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] environment_variables: Environment variables the 'playwright' scenario can use, as name and value pairs like `{"PASSWORD": "passw0rd"}`. Better Stack returns only the names, so Pulumi keeps the values you set. A name added or removed outside Pulumi shows in the preview.
         :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] expected_status_codes: HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `follow_redirects` and `remember_cookies` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] expected_status_codes: HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `follow_redirects` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
         :param pulumi.Input[_builtins.str] expiration_escalation_policy_id: ID of the escalation policy for alerts about expiring SSL certificates and domains. Monitors of the same domain share this setting, subdomains included. For example, monitors of `example.com` and `www.example.com` share it. A value set on one monitor is copied to all of them, so set the same value on each.
         :param pulumi.Input[_builtins.bool] follow_redirects: Whether we follow HTTP redirects. Defaults to true.
         :param pulumi.Input[_builtins.str] http_method: The HTTP method of the request. Accepts 'get', 'head', 'post', 'put', 'patch' or 'options'. Responses return the method in lowercase. 'head' can't be used with 'keyword' or 'keyword_absence' monitors. Defaults to 'get'.
@@ -2101,7 +2101,7 @@ class Monitor(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] remember_cookies: Whether we keep cookies when redirecting. Defaults to true.
         :param pulumi.Input[_builtins.str] request_body: The body of the request. A 'dns' monitor requires it. Set it to the domain to query. A 'udp' monitor sends it as its content. Must be empty for 'get', 'head' and 'options' requests.
         :param pulumi.Input[Sequence[pulumi.Input[Union['MonitorRequestHeaderArgs', 'MonitorRequestHeaderArgsDict', 'outputs.MonitorRequestHeader']]]] request_headers: Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
-        :param pulumi.Input[_builtins.int] request_timeout: How long a check waits before it times out. The unit and accepted values depend on `monitor_type`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
+        :param pulumi.Input[_builtins.int] request_timeout: How long a check waits before it times out. The unit and accepted values depend on `monitor_type`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': in seconds, accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': in milliseconds, accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': in seconds, accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
         :param pulumi.Input[_builtins.str] required_keyword: The keyword to look for. Required for 'keyword', 'keyword_absence' and 'udp' monitors.
         :param pulumi.Input[_builtins.str] scenario_name: The name of a 'playwright' monitor's scenario. Required for 'playwright' monitors, and returned only for them. At least one of `url` or `scenario_name` must be configured.
         :param pulumi.Input[_builtins.bool] sms: Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
@@ -2201,7 +2201,7 @@ class Monitor(pulumi.CustomResource):
     @pulumi.getter(name="checkFrequency")
     def check_frequency(self) -> pulumi.Output[_builtins.int]:
         """
-        How often to check, in seconds. Must be at least the `request_timeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitor_type`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
+        How often to check, in seconds. Must be at least the `request_timeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitor_type`. Defaults to '180'. 'playwright': accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
         """
         return pulumi.get(self, "check_frequency")
 
@@ -2241,13 +2241,13 @@ class Monitor(pulumi.CustomResource):
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         """
         return pulumi.get(self, "deletion_protection")
 
     @_builtins.property
     @pulumi.getter(name="domainExpiration")
-    def domain_expiration(self) -> pulumi.Output[Optional[_builtins.int]]:
+    def domain_expiration(self) -> pulumi.Output[_builtins.int]:
         """
         How many days before the domain expires we alert you. null turns the check off and is the default. Monitors of the same domain share this setting, subdomains included. For example, monitors of `example.com` and `www.example.com` share it. A value set on one monitor is copied to all of them, so set the same value on each. Valid values: '1', '2', '3', '7', '14', '30', '60'.
         """
@@ -2297,13 +2297,13 @@ class Monitor(pulumi.CustomResource):
     @pulumi.getter(name="expectedStatusCodes")
     def expected_status_codes(self) -> pulumi.Output[Sequence[_builtins.int]]:
         """
-        HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `follow_redirects` and `remember_cookies` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
+        HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `follow_redirects` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
         """
         return pulumi.get(self, "expected_status_codes")
 
     @_builtins.property
     @pulumi.getter(name="expirationEscalationPolicyId")
-    def expiration_escalation_policy_id(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def expiration_escalation_policy_id(self) -> pulumi.Output[_builtins.str]:
         """
         ID of the escalation policy for alerts about expiring SSL certificates and domains. Monitors of the same domain share this setting, subdomains included. For example, monitors of `example.com` and `www.example.com` share it. A value set on one monitor is copied to all of them, so set the same value on each.
         """
@@ -2505,7 +2505,7 @@ class Monitor(pulumi.CustomResource):
     @pulumi.getter(name="requestTimeout")
     def request_timeout(self) -> pulumi.Output[_builtins.int]:
         """
-        How long a check waits before it times out. The unit and accepted values depend on `monitor_type`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
+        How long a check waits before it times out. The unit and accepted values depend on `monitor_type`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': in seconds, accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': in milliseconds, accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': in seconds, accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
         """
         return pulumi.get(self, "request_timeout")
 
@@ -2535,7 +2535,7 @@ class Monitor(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="sslExpiration")
-    def ssl_expiration(self) -> pulumi.Output[Optional[_builtins.int]]:
+    def ssl_expiration(self) -> pulumi.Output[_builtins.int]:
         """
         How many days before the SSL certificate expires we alert you. null turns the check off and is the default. Monitors of exactly the same domain share this setting, not its subdomains. For example, monitors of `example.com/a` and `example.com/b` share it, while `www.example.com` has its own. A value set on one monitor is copied to all of them, so set the same value on each. Valid values: '1', '2', '3', '7', '14', '30', '60'.
         """

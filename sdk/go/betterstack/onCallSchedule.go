@@ -16,7 +16,7 @@ import (
 //
 // ## Example Usage
 //
-// ### Tag who is on call with a new Slack user group
+// ### New Slack user group
 //
 // ```go
 // package main
@@ -30,7 +30,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewOnCallSchedule(ctx, "tag_who_is_on_call_with_a_new_slack_user_group", &betterstack.OnCallScheduleArgs{
+//			_, err := betterstack.NewOnCallSchedule(ctx, "new_slack_user_group", &betterstack.OnCallScheduleArgs{
 //				Name:             pulumi.String("Backend on-call"),
 //				SlackGroupHandle: pulumi.String("backend-oncall"),
 //			})
@@ -43,7 +43,7 @@ import (
 //
 // ```
 //
-// ### Tag who is on call with an existing Slack user group
+// ### Existing Slack user group
 //
 // ```go
 // package main
@@ -57,7 +57,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewOnCallSchedule(ctx, "tag_who_is_on_call_with_an_existing_slack_user_group", &betterstack.OnCallScheduleArgs{
+//			_, err := betterstack.NewOnCallSchedule(ctx, "existing_slack_user_group", &betterstack.OnCallScheduleArgs{
 //				Name:                  pulumi.String("Platform on-call"),
 //				SlackGroupHandle:      pulumi.String("platform-team"),
 //				UseExistingSlackGroup: pulumi.Bool(true),
@@ -89,7 +89,7 @@ type OnCallSchedule struct {
 	OnCallUsers OnCallScheduleOnCallUserArrayOutput `pulumi:"onCallUsers"`
 	// Who is on call from 'from' to 'to', oldest first. Each entry is one part of a shift and the people on call during it. Where an override covers part of a shift, the override's entry replaces that part. Without 'from' and 'to', `shifts` holds only the shift running now. Returned when you get or list schedules.
 	Shifts OnCallScheduleShiftArrayOutput `pulumi:"shifts"`
-	// The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slackGroups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+	// The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slackGroups` then shows why. Accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
 	SlackGroupHandle pulumi.StringPtrOutput `pulumi:"slackGroupHandle"`
 	// The state of the handle's user group in each connected Slack workspace.
 	SlackGroups OnCallScheduleSlackGroupArrayOutput `pulumi:"slackGroups"`
@@ -142,7 +142,7 @@ type onCallScheduleState struct {
 	OnCallUsers []OnCallScheduleOnCallUser `pulumi:"onCallUsers"`
 	// Who is on call from 'from' to 'to', oldest first. Each entry is one part of a shift and the people on call during it. Where an override covers part of a shift, the override's entry replaces that part. Without 'from' and 'to', `shifts` holds only the shift running now. Returned when you get or list schedules.
 	Shifts []OnCallScheduleShift `pulumi:"shifts"`
-	// The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slackGroups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+	// The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slackGroups` then shows why. Accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
 	SlackGroupHandle *string `pulumi:"slackGroupHandle"`
 	// The state of the handle's user group in each connected Slack workspace.
 	SlackGroups []OnCallScheduleSlackGroup `pulumi:"slackGroups"`
@@ -163,7 +163,7 @@ type OnCallScheduleState struct {
 	OnCallUsers OnCallScheduleOnCallUserArrayInput
 	// Who is on call from 'from' to 'to', oldest first. Each entry is one part of a shift and the people on call during it. Where an override covers part of a shift, the override's entry replaces that part. Without 'from' and 'to', `shifts` holds only the shift running now. Returned when you get or list schedules.
 	Shifts OnCallScheduleShiftArrayInput
-	// The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slackGroups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+	// The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slackGroups` then shows why. Accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
 	SlackGroupHandle pulumi.StringPtrInput
 	// The state of the handle's user group in each connected Slack workspace.
 	SlackGroups OnCallScheduleSlackGroupArrayInput
@@ -182,7 +182,7 @@ func (OnCallScheduleState) ElementType() reflect.Type {
 type onCallScheduleArgs struct {
 	// Schedule name. null only on a primary schedule without a name of its own. Required on create.
 	Name string `pulumi:"name"`
-	// The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slackGroups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+	// The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slackGroups` then shows why. Accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
 	SlackGroupHandle *string `pulumi:"slackGroupHandle"`
 	// Team that owns the schedule, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
@@ -194,7 +194,7 @@ type onCallScheduleArgs struct {
 type OnCallScheduleArgs struct {
 	// Schedule name. null only on a primary schedule without a name of its own. Required on create.
 	Name pulumi.StringInput
-	// The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slackGroups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+	// The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slackGroups` then shows why. Accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
 	SlackGroupHandle pulumi.StringPtrInput
 	// Team that owns the schedule, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
@@ -309,7 +309,7 @@ func (o OnCallScheduleOutput) Shifts() OnCallScheduleShiftArrayOutput {
 	return o.ApplyT(func(v *OnCallSchedule) OnCallScheduleShiftArrayOutput { return v.Shifts }).(OnCallScheduleShiftArrayOutput)
 }
 
-// The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slackGroups` then shows why. It accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
+// The handle of a Slack user group that always holds whoever is on call, without the @, or null when there's none. A handle for a new group can have up to 80 characters. Slack can still refuse a handle after it's saved, and `slackGroups` then shows why. Accepts lowercase letters, digits, `.`, `_` and `-`, or letters outside ASCII. An on-call schedule in another team can't already use it. Remove the argument or set it to an empty string to stop tagging who is on call.
 func (o OnCallScheduleOutput) SlackGroupHandle() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OnCallSchedule) pulumi.StringPtrOutput { return v.SlackGroupHandle }).(pulumi.StringPtrOutput)
 }

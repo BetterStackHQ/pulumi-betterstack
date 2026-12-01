@@ -1354,8 +1354,6 @@ class Alert(pulumi.CustomResource):
 
         > The `escalation_target` attribute holds the ID of an escalation policy in Incidents.
 
-        > With an OAuth token, the user needs the dashboards permission, and the alert's resource group can also deny access.
-
         ## Import
 
         Import an existing alert by its ID. Get the ID from the matching get function, which finds it by `dashboard_id`, `chart_id`, `exploration_id` or `name`.
@@ -1453,8 +1451,6 @@ class Alert(pulumi.CustomResource):
         > To pause an alert, update it with `paused: true`.
 
         > The `escalation_target` attribute holds the ID of an escalation policy in Incidents.
-
-        > With an OAuth token, the user needs the dashboards permission, and the alert's resource group can also deny access.
 
         ## Import
 

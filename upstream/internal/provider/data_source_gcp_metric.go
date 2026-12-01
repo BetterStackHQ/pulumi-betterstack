@@ -170,6 +170,18 @@ func (d *GcpMetricDataSource) Read(ctx context.Context, req datasource.ReadReque
 			resp.Diagnostics.AddError("gcp_metric not found", "no gcp_metric matched the lookup attributes")
 			return
 		}
+		// A list can return one record more than once (a dashboard template under each of its
+		// categories): matches that share one ID are one record.
+		if len(matches) > 1 {
+			unique := matches[:1]
+			for _, m := range matches[1:] {
+				if stringifyScalar(m["id"]) != stringifyScalar(unique[0]["id"]) {
+					unique = matches
+					break
+				}
+			}
+			matches = unique
+		}
 		if len(matches) > 1 {
 			resp.Diagnostics.AddError("gcp_metric lookup is ambiguous", fmt.Sprintf("%d gcp_metric records matched; look up by id instead", len(matches)))
 			return

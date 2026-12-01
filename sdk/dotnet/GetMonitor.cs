@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetMonitor.Invoke(new()
         ///     {
-        ///         Url = "https://uptime.betterstack.com",
+        ///         PronounceableName = "Uptime homepage",
         ///     });
         /// 
         /// });
@@ -52,7 +52,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetMonitor.Invoke(new()
         ///     {
-        ///         Url = "https://uptime.betterstack.com",
+        ///         PronounceableName = "Uptime homepage",
         ///     });
         /// 
         /// });
@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetMonitor.Invoke(new()
         ///     {
-        ///         Url = "https://uptime.betterstack.com",
+        ///         PronounceableName = "Uptime homepage",
         ///     });
         /// 
         /// });

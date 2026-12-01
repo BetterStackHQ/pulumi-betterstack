@@ -151,7 +151,7 @@ type Monitor struct {
 	AuthUsername pulumi.StringOutput `pulumi:"authUsername"`
 	// Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Call pulumi.BoolOutput `pulumi:"call"`
-	// How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
+	// How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to '180'. 'playwright': accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
 	CheckFrequency pulumi.IntOutput `pulumi:"checkFrequency"`
 	// Version of the checks engine. Always 'v2'.
 	ChecksVersion pulumi.StringOutput `pulumi:"checksVersion"`
@@ -161,10 +161,10 @@ type Monitor struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
 	CriticalAlert pulumi.BoolOutput `pulumi:"criticalAlert"`
-	// Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
 	// How many days before the domain expires we alert you. null turns the check off and is the default. Monitors of the same domain share this setting, subdomains included. For example, monitors of `example.com` and `www.example.com` share it. A value set on one monitor is copied to all of them, so set the same value on each. Valid values: '1', '2', '3', '7', '14', '30', '60'.
-	DomainExpiration pulumi.IntPtrOutput `pulumi:"domainExpiration"`
+	DomainExpiration pulumi.IntOutput `pulumi:"domainExpiration"`
 	// How often the monitor actually checks, in seconds. `effectiveCheckFrequencyReason` says why it differs from `checkFrequency`.
 	EffectiveCheckFrequency pulumi.IntOutput `pulumi:"effectiveCheckFrequency"`
 	// Why `effectiveCheckFrequency` differs from `checkFrequency`. null when they're the same. 'slowed_down': We check less often after repeated '429' responses or timeouts. 'plan_minimum': Your plan's shortest interval between checks is longer than `checkFrequency`, which was saved before the plan changed. `requestTimeout`: The monitor's `requestTimeout` is longer than `checkFrequency`.
@@ -175,10 +175,10 @@ type Monitor struct {
 	EnvironmentVariables pulumi.StringMapOutput `pulumi:"environmentVariables"`
 	// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
 	EscalationPolicyId pulumi.StringPtrOutput `pulumi:"escalationPolicyId"`
-	// HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `followRedirects` and `rememberCookies` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
+	// HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `followRedirects` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
 	ExpectedStatusCodes pulumi.IntArrayOutput `pulumi:"expectedStatusCodes"`
 	// ID of the escalation policy for alerts about expiring SSL certificates and domains. Monitors of the same domain share this setting, subdomains included. For example, monitors of `example.com` and `www.example.com` share it. A value set on one monitor is copied to all of them, so set the same value on each.
-	ExpirationEscalationPolicyId pulumi.StringPtrOutput `pulumi:"expirationEscalationPolicyId"`
+	ExpirationEscalationPolicyId pulumi.StringOutput `pulumi:"expirationEscalationPolicyId"`
 	// Whether we follow HTTP redirects. Defaults to true.
 	FollowRedirects pulumi.BoolOutput `pulumi:"followRedirects"`
 	// The HTTP method of the request. Accepts 'get', 'head', 'post', 'put', 'patch' or 'options'. Responses return the method in lowercase. 'head' can't be used with 'keyword' or 'keyword_absence' monitors. Defaults to 'get'.
@@ -227,7 +227,7 @@ type Monitor struct {
 	RequestBody pulumi.StringPtrOutput `pulumi:"requestBody"`
 	// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
 	RequestHeaders MonitorRequestHeaderArrayOutput `pulumi:"requestHeaders"`
-	// How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
+	// How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': in seconds, accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': in milliseconds, accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': in seconds, accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
 	RequestTimeout pulumi.IntOutput `pulumi:"requestTimeout"`
 	// The keyword to look for. Required for 'keyword', 'keyword_absence' and 'udp' monitors.
 	RequiredKeyword pulumi.StringPtrOutput `pulumi:"requiredKeyword"`
@@ -236,7 +236,7 @@ type Monitor struct {
 	// Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Sms pulumi.BoolOutput `pulumi:"sms"`
 	// How many days before the SSL certificate expires we alert you. null turns the check off and is the default. Monitors of exactly the same domain share this setting, not its subdomains. For example, monitors of `example.com/a` and `example.com/b` share it, while `www.example.com` has its own. A value set on one monitor is copied to all of them, so set the same value on each. Valid values: '1', '2', '3', '7', '14', '30', '60'.
-	SslExpiration pulumi.IntPtrOutput `pulumi:"sslExpiration"`
+	SslExpiration pulumi.IntOutput `pulumi:"sslExpiration"`
 	// The monitor's current status. 'up': Checks pass. 'down': Checks fail. 'validating': The service seems back up, but the `recoveryPeriod` hasn't passed yet. `paused`: The monitor is paused. 'pending': The monitor waits for its first check. 'maintenance': The monitor is in a maintenance window.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Team that owns this monitor, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
@@ -304,7 +304,7 @@ type monitorState struct {
 	AuthUsername *string `pulumi:"authUsername"`
 	// Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Call *bool `pulumi:"call"`
-	// How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
+	// How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to '180'. 'playwright': accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
 	CheckFrequency *int `pulumi:"checkFrequency"`
 	// Version of the checks engine. Always 'v2'.
 	ChecksVersion *string `pulumi:"checksVersion"`
@@ -314,7 +314,7 @@ type monitorState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
 	CriticalAlert *bool `pulumi:"criticalAlert"`
-	// Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// How many days before the domain expires we alert you. null turns the check off and is the default. Monitors of the same domain share this setting, subdomains included. For example, monitors of `example.com` and `www.example.com` share it. A value set on one monitor is copied to all of them, so set the same value on each. Valid values: '1', '2', '3', '7', '14', '30', '60'.
 	DomainExpiration *int `pulumi:"domainExpiration"`
@@ -328,7 +328,7 @@ type monitorState struct {
 	EnvironmentVariables map[string]string `pulumi:"environmentVariables"`
 	// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
 	EscalationPolicyId *string `pulumi:"escalationPolicyId"`
-	// HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `followRedirects` and `rememberCookies` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
+	// HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `followRedirects` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
 	ExpectedStatusCodes []int `pulumi:"expectedStatusCodes"`
 	// ID of the escalation policy for alerts about expiring SSL certificates and domains. Monitors of the same domain share this setting, subdomains included. For example, monitors of `example.com` and `www.example.com` share it. A value set on one monitor is copied to all of them, so set the same value on each.
 	ExpirationEscalationPolicyId *string `pulumi:"expirationEscalationPolicyId"`
@@ -380,7 +380,7 @@ type monitorState struct {
 	RequestBody *string `pulumi:"requestBody"`
 	// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
 	RequestHeaders []MonitorRequestHeader `pulumi:"requestHeaders"`
-	// How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
+	// How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': in seconds, accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': in milliseconds, accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': in seconds, accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
 	RequestTimeout *int `pulumi:"requestTimeout"`
 	// The keyword to look for. Required for 'keyword', 'keyword_absence' and 'udp' monitors.
 	RequiredKeyword *string `pulumi:"requiredKeyword"`
@@ -413,7 +413,7 @@ type MonitorState struct {
 	AuthUsername pulumi.StringPtrInput
 	// Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Call pulumi.BoolPtrInput
-	// How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
+	// How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to '180'. 'playwright': accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
 	CheckFrequency pulumi.IntPtrInput
 	// Version of the checks engine. Always 'v2'.
 	ChecksVersion pulumi.StringPtrInput
@@ -423,7 +423,7 @@ type MonitorState struct {
 	CreatedAt pulumi.StringPtrInput
 	// Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
 	CriticalAlert pulumi.BoolPtrInput
-	// Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
 	// How many days before the domain expires we alert you. null turns the check off and is the default. Monitors of the same domain share this setting, subdomains included. For example, monitors of `example.com` and `www.example.com` share it. A value set on one monitor is copied to all of them, so set the same value on each. Valid values: '1', '2', '3', '7', '14', '30', '60'.
 	DomainExpiration pulumi.IntPtrInput
@@ -437,7 +437,7 @@ type MonitorState struct {
 	EnvironmentVariables pulumi.StringMapInput
 	// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
 	EscalationPolicyId pulumi.StringPtrInput
-	// HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `followRedirects` and `rememberCookies` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
+	// HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `followRedirects` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
 	ExpectedStatusCodes pulumi.IntArrayInput
 	// ID of the escalation policy for alerts about expiring SSL certificates and domains. Monitors of the same domain share this setting, subdomains included. For example, monitors of `example.com` and `www.example.com` share it. A value set on one monitor is copied to all of them, so set the same value on each.
 	ExpirationEscalationPolicyId pulumi.StringPtrInput
@@ -489,7 +489,7 @@ type MonitorState struct {
 	RequestBody pulumi.StringPtrInput
 	// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
 	RequestHeaders MonitorRequestHeaderArrayInput
-	// How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
+	// How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': in seconds, accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': in milliseconds, accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': in seconds, accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
 	RequestTimeout pulumi.IntPtrInput
 	// The keyword to look for. Required for 'keyword', 'keyword_absence' and 'udp' monitors.
 	RequiredKeyword pulumi.StringPtrInput
@@ -526,13 +526,13 @@ type monitorArgs struct {
 	AuthUsername *string `pulumi:"authUsername"`
 	// Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Call *bool `pulumi:"call"`
-	// How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
+	// How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to '180'. 'playwright': accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
 	CheckFrequency *int `pulumi:"checkFrequency"`
 	// How long to wait after a failure before starting an incident, in seconds, from '0' to '86400'. Defaults to '0'.
 	ConfirmationPeriod *int `pulumi:"confirmationPeriod"`
 	// Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
 	CriticalAlert *bool `pulumi:"criticalAlert"`
-	// Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// How many days before the domain expires we alert you. null turns the check off and is the default. Monitors of the same domain share this setting, subdomains included. For example, monitors of `example.com` and `www.example.com` share it. A value set on one monitor is copied to all of them, so set the same value on each. Valid values: '1', '2', '3', '7', '14', '30', '60'.
 	DomainExpiration *int `pulumi:"domainExpiration"`
@@ -542,7 +542,7 @@ type monitorArgs struct {
 	EnvironmentVariables map[string]string `pulumi:"environmentVariables"`
 	// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
 	EscalationPolicyId *string `pulumi:"escalationPolicyId"`
-	// HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `followRedirects` and `rememberCookies` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
+	// HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `followRedirects` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
 	ExpectedStatusCodes []int `pulumi:"expectedStatusCodes"`
 	// ID of the escalation policy for alerts about expiring SSL certificates and domains. Monitors of the same domain share this setting, subdomains included. For example, monitors of `example.com` and `www.example.com` share it. A value set on one monitor is copied to all of them, so set the same value on each.
 	ExpirationEscalationPolicyId *string `pulumi:"expirationEscalationPolicyId"`
@@ -590,7 +590,7 @@ type monitorArgs struct {
 	RequestBody *string `pulumi:"requestBody"`
 	// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
 	RequestHeaders []MonitorRequestHeader `pulumi:"requestHeaders"`
-	// How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
+	// How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': in seconds, accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': in milliseconds, accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': in seconds, accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
 	RequestTimeout *int `pulumi:"requestTimeout"`
 	// The keyword to look for. Required for 'keyword', 'keyword_absence' and 'udp' monitors.
 	RequiredKeyword *string `pulumi:"requiredKeyword"`
@@ -618,13 +618,13 @@ type MonitorArgs struct {
 	AuthUsername pulumi.StringPtrInput
 	// Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Call pulumi.BoolPtrInput
-	// How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
+	// How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to '180'. 'playwright': accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
 	CheckFrequency pulumi.IntPtrInput
 	// How long to wait after a failure before starting an incident, in seconds, from '0' to '86400'. Defaults to '0'.
 	ConfirmationPeriod pulumi.IntPtrInput
 	// Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
 	CriticalAlert pulumi.BoolPtrInput
-	// Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
 	// How many days before the domain expires we alert you. null turns the check off and is the default. Monitors of the same domain share this setting, subdomains included. For example, monitors of `example.com` and `www.example.com` share it. A value set on one monitor is copied to all of them, so set the same value on each. Valid values: '1', '2', '3', '7', '14', '30', '60'.
 	DomainExpiration pulumi.IntPtrInput
@@ -634,7 +634,7 @@ type MonitorArgs struct {
 	EnvironmentVariables pulumi.StringMapInput
 	// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
 	EscalationPolicyId pulumi.StringPtrInput
-	// HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `followRedirects` and `rememberCookies` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
+	// HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `followRedirects` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
 	ExpectedStatusCodes pulumi.IntArrayInput
 	// ID of the escalation policy for alerts about expiring SSL certificates and domains. Monitors of the same domain share this setting, subdomains included. For example, monitors of `example.com` and `www.example.com` share it. A value set on one monitor is copied to all of them, so set the same value on each.
 	ExpirationEscalationPolicyId pulumi.StringPtrInput
@@ -682,7 +682,7 @@ type MonitorArgs struct {
 	RequestBody pulumi.StringPtrInput
 	// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
 	RequestHeaders MonitorRequestHeaderArrayInput
-	// How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
+	// How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': in seconds, accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': in milliseconds, accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': in seconds, accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
 	RequestTimeout pulumi.IntPtrInput
 	// The keyword to look for. Required for 'keyword', 'keyword_absence' and 'udp' monitors.
 	RequiredKeyword pulumi.StringPtrInput
@@ -804,7 +804,7 @@ func (o MonitorOutput) Call() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.BoolOutput { return v.Call }).(pulumi.BoolOutput)
 }
 
-// How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
+// How often to check, in seconds. Must be at least the `requestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `monitorType`. Defaults to '180'. 'playwright': accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
 func (o MonitorOutput) CheckFrequency() pulumi.IntOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.IntOutput { return v.CheckFrequency }).(pulumi.IntOutput)
 }
@@ -829,14 +829,14 @@ func (o MonitorOutput) CriticalAlert() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.BoolOutput { return v.CriticalAlert }).(pulumi.BoolOutput)
 }
 
-// Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+// Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 func (o MonitorOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.BoolOutput { return v.DeletionProtection }).(pulumi.BoolOutput)
 }
 
 // How many days before the domain expires we alert you. null turns the check off and is the default. Monitors of the same domain share this setting, subdomains included. For example, monitors of `example.com` and `www.example.com` share it. A value set on one monitor is copied to all of them, so set the same value on each. Valid values: '1', '2', '3', '7', '14', '30', '60'.
-func (o MonitorOutput) DomainExpiration() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *Monitor) pulumi.IntPtrOutput { return v.DomainExpiration }).(pulumi.IntPtrOutput)
+func (o MonitorOutput) DomainExpiration() pulumi.IntOutput {
+	return o.ApplyT(func(v *Monitor) pulumi.IntOutput { return v.DomainExpiration }).(pulumi.IntOutput)
 }
 
 // How often the monitor actually checks, in seconds. `effectiveCheckFrequencyReason` says why it differs from `checkFrequency`.
@@ -864,14 +864,14 @@ func (o MonitorOutput) EscalationPolicyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.StringPtrOutput { return v.EscalationPolicyId }).(pulumi.StringPtrOutput)
 }
 
-// HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `followRedirects` and `rememberCookies` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
+// HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `followRedirects` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
 func (o MonitorOutput) ExpectedStatusCodes() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.IntArrayOutput { return v.ExpectedStatusCodes }).(pulumi.IntArrayOutput)
 }
 
 // ID of the escalation policy for alerts about expiring SSL certificates and domains. Monitors of the same domain share this setting, subdomains included. For example, monitors of `example.com` and `www.example.com` share it. A value set on one monitor is copied to all of them, so set the same value on each.
-func (o MonitorOutput) ExpirationEscalationPolicyId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Monitor) pulumi.StringPtrOutput { return v.ExpirationEscalationPolicyId }).(pulumi.StringPtrOutput)
+func (o MonitorOutput) ExpirationEscalationPolicyId() pulumi.StringOutput {
+	return o.ApplyT(func(v *Monitor) pulumi.StringOutput { return v.ExpirationEscalationPolicyId }).(pulumi.StringOutput)
 }
 
 // Whether we follow HTTP redirects. Defaults to true.
@@ -994,7 +994,7 @@ func (o MonitorOutput) RequestHeaders() MonitorRequestHeaderArrayOutput {
 	return o.ApplyT(func(v *Monitor) MonitorRequestHeaderArrayOutput { return v.RequestHeaders }).(MonitorRequestHeaderArrayOutput)
 }
 
-// How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
+// How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': in seconds, accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': in milliseconds, accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': in seconds, accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
 func (o MonitorOutput) RequestTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.IntOutput { return v.RequestTimeout }).(pulumi.IntOutput)
 }
@@ -1015,8 +1015,8 @@ func (o MonitorOutput) Sms() pulumi.BoolOutput {
 }
 
 // How many days before the SSL certificate expires we alert you. null turns the check off and is the default. Monitors of exactly the same domain share this setting, not its subdomains. For example, monitors of `example.com/a` and `example.com/b` share it, while `www.example.com` has its own. A value set on one monitor is copied to all of them, so set the same value on each. Valid values: '1', '2', '3', '7', '14', '30', '60'.
-func (o MonitorOutput) SslExpiration() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *Monitor) pulumi.IntPtrOutput { return v.SslExpiration }).(pulumi.IntPtrOutput)
+func (o MonitorOutput) SslExpiration() pulumi.IntOutput {
+	return o.ApplyT(func(v *Monitor) pulumi.IntOutput { return v.SslExpiration }).(pulumi.IntOutput)
 }
 
 // The monitor's current status. 'up': Checks pass. 'down': Checks fail. 'validating': The service seems back up, but the `recoveryPeriod` hasn't passed yet. `paused`: The monitor is paused. 'pending': The monitor waits for its first check. 'maintenance': The monitor is in a maintenance window.

@@ -13,20 +13,20 @@ Forwards Better Stack incidents to a PagerDuty service.
 
 ## Example Usage
 
-### Send incidents to a PagerDuty service as critical
+### Send as critical
 
 ```terraform
-resource "betterstack_incidents_outgoing_pagerduty_integration" "send_incidents_to_a_pagerduty_service_as_critical" {
+resource "betterstack_incidents_outgoing_pagerduty_integration" "send_as_critical" {
   name     = "Production on-call"
   key      = "e93facc04764012d7bfb002500d5d1a6"
   severity = "critical"
 }
 ```
 
-### Send warnings only when an escalation policy step notifies PagerDuty
+### Only when a policy notifies it
 
 ```terraform
-resource "betterstack_incidents_outgoing_pagerduty_integration" "send_warnings_only_when_an_escalation_policy_step_notifies_pagerduty" {
+resource "betterstack_incidents_outgoing_pagerduty_integration" "only_when_a_policy_notifies_it" {
   name                               = "Staging alerts"
   key                                = "a1b2c3d4e5f60718293a4b5c6d7e8f90"
   severity                           = "warning"
@@ -44,7 +44,7 @@ resource "betterstack_incidents_outgoing_pagerduty_integration" "send_warnings_o
 
 ### Optional
 
-- `notify_alongside_primary_responder` (Boolean) Whether to alert this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's alerted only when a step of that policy notifies it. Defaults to `true`.
+- `notify_alongside_primary_responder` (Boolean) Whether to notify this PagerDuty integration alongside the primary responder for incidents with no escalation policy. For an incident with an escalation policy, it's notified only when a step of that policy notifies it. Defaults to `true`.
 - `team_id` (String) Team that owns this integration, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 
 ### Read-Only

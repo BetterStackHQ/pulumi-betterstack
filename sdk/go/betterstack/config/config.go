@@ -46,6 +46,11 @@ func GetApiToken(ctx *pulumi.Context) string {
 	return config.Get(ctx, "betterstack:apiToken")
 }
 
+// The zone, such as us-west-2a. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
+func GetAvailabilityZone(ctx *pulumi.Context) string {
+	return config.Get(ctx, "betterstack:availabilityZone")
+}
+
 // The API base URL to use instead of Better Stack's, such as a test server.
 func GetEndpoint(ctx *pulumi.Context) string {
 	return config.Get(ctx, "betterstack:endpoint")

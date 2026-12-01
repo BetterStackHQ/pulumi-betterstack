@@ -14,18 +14,49 @@ A catalog record is one entry in a catalog relation, with values for its attribu
 ### Name the team that owns a service
 
 ```terraform
-resource "betterstack_catalog_record" "name_the_team_that_owns_a_service" {
-  catalog_relation_id = "67"
-  attributes          = [{ attribute = { id = "56", name = "Service" }, values = [{ type = "String", value = "checkout-api" }] }, { attribute = { id = "57", name = "Owner" }, values = [{ type = "Team", item_id = "t123" }] }]
+resource "betterstack_catalog_relation" "services" {
+  name = "Services"
+  attributes = [
+    { name = "Service", primary = true },
+    { name = "Owner" },
+  ]
+}
+
+resource "betterstack_catalog_record" "checkout" {
+  catalog_relation_id = betterstack_catalog_relation.services.id
+  attributes = [
+    { attribute = { name = "Service" }, values = [{ type = "String", value = "checkout-api" }] },
+    { attribute = { name = "Owner" }, values = [{ type = "String", value = "Payments team" }] },
+  ]
 }
 ```
 
-### Route a service to its escalation policy and tech lead
+### Route a service to its escalation policy
 
 ```terraform
-resource "betterstack_catalog_record" "route_a_service_to_its_escalation_policy_and_tech_lead" {
-  catalog_relation_id = "67"
-  attributes          = [{ attribute = { id = "56", name = "Service" }, values = [{ type = "String", value = "payments-api" }] }, { attribute = { id = "58", name = "Escalation policy" }, values = [{ type = "EscalationPolicy", name = "Payments on-call" }] }, { attribute = { id = "59", name = "Tech lead" }, values = [{ type = "User", email = "jane.cooper@example.com" }] }]
+data "betterstack_severity" "high" {
+  name = "High severity"
+}
+
+resource "betterstack_escalation_policy" "payments" {
+  name  = "Payments on-call"
+  steps = [{ type = "escalation", wait_before = 0, severity_id = data.betterstack_severity.high.id, step_members = [{ type = "current_on_call" }] }]
+}
+
+resource "betterstack_catalog_relation" "routing" {
+  name = "Service routing"
+  attributes = [
+    { name = "Service", primary = true },
+    { name = "Escalation policy" },
+  ]
+}
+
+resource "betterstack_catalog_record" "payments" {
+  catalog_relation_id = betterstack_catalog_relation.routing.id
+  attributes = [
+    { attribute = { name = "Service" }, values = [{ type = "String", value = "payments-api" }] },
+    { attribute = { name = "Escalation policy" }, values = [{ type = "EscalationPolicy", item_id = betterstack_escalation_policy.payments.id }] },
+  ]
 }
 ```
 
@@ -71,8 +102,6 @@ Optional:
 - `item_id` (String) ID of the referenced item. For a user it's `u123` or their e-mail. For a team it's `t123`, and for any other item it's the item's own ID. Responses return users and teams in this form. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A reference needs one of `item_id`, `name` or `email`.
 - `name` (String) Referenced item's name, or `null` when the item has no name or no longer exists. An item can also be found by its name instead of `item_id`. A monitor, a Slack integration and a Zapier Zap can't be looked up by name.
 - `email` (String) Referenced user's e-mail, returned for a User. A user can also be found by e-mail.
-
-~> The API also serves this object under `/api/v4/catalog/relations/{catalog_relation_id}/records/batch`. One Terraform resource maps to one endpoint family; use `terraform import` or the data source for objects created elsewhere.
 
 -> A value is `{type: "String", value: "..."}` or a reference to an item in the organization. Write a reference as `{type: <ItemType>, item_id: <id>}`, or look the item up with `{type:, name:}` or `{type: "User", email:}`. Responses always return `{type:, item_id:, name:}`, plus `email` for a User. A reference's type is one of `User`, `Team`, `EscalationPolicy`, `OnCallSchedule`, `Monitor`, `SlackIntegration`, `LinearIntegration`, `JiraIntegration`, `MicrosoftTeamsIntegration`, `ZapierZap`, `OutgoingWebhook`, `PagerDutyIntegration` or `Source`. In requests and responses, a user's `item_id` is `u123` or their e-mail, and a team's is `t123`. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 

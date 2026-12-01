@@ -266,3 +266,75 @@ func TestAccTeamMemberRefusesRoleAndRoleIDThatDisagree(t *testing.T) {
 		},
 	})
 }
+
+// Turning deletion_protection off or on sends nothing, for a pending invitation and for an accepted
+// member, whether the configuration names the role or leaves it to the API: a change to Terraform's
+// own attribute never re-invites anyone or touches their role.
+func TestAccTeamMemberDeletionProtectionAloneSendsNothing(t *testing.T) {
+	for name, role := range map[string]string{"role set": "role = \"responder\"\n", "role unset": ""} {
+		t.Run(name, func(t *testing.T) {
+			mock := teamMemberMock(t)
+			config := func(protected bool) string {
+				return providerConfig(mock.URL()) + fmt.Sprintf("resource \"betterstack_team_member\" \"test\" {\n email = \"alice@example.com\"\n %sdeletion_protection = %t\n}\n", role, protected)
+			}
+			writes := func() int {
+				n := 0
+				for _, request := range mock.Requests() {
+					if !strings.HasPrefix(request, "GET ") {
+						n++
+					}
+				}
+				return n
+			}
+			var created int
+			sendsNothing := func(*terraform.State) error {
+				if got := writes(); got != created {
+					return fmt.Errorf("a deletion_protection change sent %d requests: %v", got-created, mock.Requests())
+				}
+				return nil
+			}
+			resource.Test(t, resource.TestCase{
+				ProtoV6ProviderFactories: testProviderFactories,
+				Steps: []resource.TestStep{
+					{Config: config(true), Check: func(*terraform.State) error { created = writes(); return nil }},
+					{
+						Config: config(false),
+						Check: resource.ComposeTestCheckFunc(
+							resource.TestCheckResourceAttrSet(teamMemberAddr, "invited_at"),
+							resource.TestCheckResourceAttr(teamMemberAddr, "role_id", "201"),
+							resource.TestCheckResourceAttr(teamMemberAddr, "deletion_protection", "false"),
+							sendsNothing,
+						),
+					},
+					{Config: config(false), PlanOnly: true},
+					{Config: config(true), Check: sendsNothing},
+					{
+						PreConfig: func() { acceptInvitation(t, mock) },
+						Config:    config(false),
+						Check: resource.ComposeTestCheckFunc(
+							resource.TestCheckNoResourceAttr(teamMemberAddr, "invited_at"),
+							resource.TestCheckResourceAttr(teamMemberAddr, "role_id", "201"),
+							resource.TestCheckResourceAttr(teamMemberAddr, "deletion_protection", "false"),
+							sendsNothing,
+						),
+					},
+					{Config: config(false), PlanOnly: true},
+					// A role change in the same apply as a protection change still goes out.
+					{Config: config(true), Check: sendsNothing},
+					{
+						Config: teamMemberConfig(mock.URL(), "member", false),
+						Check: resource.ComposeTestCheckFunc(
+							resource.TestCheckResourceAttr(teamMemberAddr, "role_id", "202"),
+							func(*terraform.State) error {
+								if got := requestsWith(mock, "POST /api/v3/team-members/alice@example.com/change-role/202"); len(got) != 1 {
+									return fmt.Errorf("expected one role change by e-mail, got %v", mock.Requests())
+								}
+								return nil
+							},
+						),
+					},
+				},
+			})
+		})
+	}
+}

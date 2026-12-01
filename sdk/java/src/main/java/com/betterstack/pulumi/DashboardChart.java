@@ -23,15 +23,17 @@ import javax.annotation.Nullable;
  * 
  * ## Example Usage
  * 
- * ### Create a dashboard chart
+ * ### Chart errors over time
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.betterstack.pulumi.Dashboard;
+ * import com.betterstack.pulumi.DashboardArgs;
  * import com.betterstack.pulumi.DashboardChart;
  * import com.betterstack.pulumi.DashboardChartArgs;
  * import com.betterstack.pulumi.inputs.DashboardChartQueryArgs;
@@ -48,15 +50,17 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var example = new DashboardChart("example", DashboardChartArgs.builder()
- *             .dashboardId("1234")
+ *         var app = new Dashboard("app", DashboardArgs.builder()
+ *             .name("Production app")
+ *             .build());
+ * 
+ *         var errors = new DashboardChart("errors", DashboardChartArgs.builder()
+ *             .dashboardId(app.id())
  *             .chartType("line_chart")
- *             .name("Log volume")
- *             .x(0)
- *             .y(4)
+ *             .name("Errors")
  *             .queries(DashboardChartQueryArgs.builder()
  *                 .queryType("sql_expression")
- *                 .sqlQuery("SELECT {{time}} as time, count(*) as value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} GROUP BY time")
+ *                 .sqlQuery("SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time")
  *                 .build())
  *             .build());
  * 
@@ -65,15 +69,17 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * ### Error count, red above 100
+ * ### Show the error count in red above 100
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.betterstack.pulumi.Dashboard;
+ * import com.betterstack.pulumi.DashboardArgs;
  * import com.betterstack.pulumi.DashboardChart;
  * import com.betterstack.pulumi.DashboardChartArgs;
  * import com.betterstack.pulumi.inputs.DashboardChartSettingsArgs;
@@ -91,8 +97,12 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var errorCountRedAbove100 = new DashboardChart("errorCountRedAbove100", DashboardChartArgs.builder()
- *             .dashboardId("1234")
+ *         var app = new Dashboard("app", DashboardArgs.builder()
+ *             .name("Production app")
+ *             .build());
+ * 
+ *         var errorCount = new DashboardChart("errorCount", DashboardChartArgs.builder()
+ *             .dashboardId(app.id())
  *             .chartType("number_chart")
  *             .name("Errors")
  *             .w(3)
@@ -112,15 +122,17 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * ### Runbook link as text
+ * ### Link a runbook in a text chart
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.betterstack.pulumi.Dashboard;
+ * import com.betterstack.pulumi.DashboardArgs;
  * import com.betterstack.pulumi.DashboardChart;
  * import com.betterstack.pulumi.DashboardChartArgs;
  * import com.betterstack.pulumi.inputs.DashboardChartQueryArgs;
@@ -137,8 +149,12 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var runbookLinkAsText = new DashboardChart("runbookLinkAsText", DashboardChartArgs.builder()
- *             .dashboardId("1234")
+ *         var app = new Dashboard("app", DashboardArgs.builder()
+ *             .name("Production app")
+ *             .build());
+ * 
+ *         var runbook = new DashboardChart("runbook", DashboardChartArgs.builder()
+ *             .dashboardId(app.id())
  *             .chartType("static_text_chart")
  *             .name("Runbook")
  *             .x(0)

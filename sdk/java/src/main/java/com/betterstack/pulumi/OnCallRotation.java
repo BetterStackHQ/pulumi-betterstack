@@ -21,11 +21,11 @@ import javax.annotation.Nullable;
  * 
  * ## Example Usage
  * 
- * ### Hand over daily, paging only in Prague business hours
+ * ### Hand over daily
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -46,7 +46,7 @@ import javax.annotation.Nullable;
  *     }}{@code
  * 
  *     public static void stack(Context ctx) }{{@code
- *         var handOverDailyPagingOnlyInPragueBusinessHours = new OnCallRotation("handOverDailyPagingOnlyInPragueBusinessHours", OnCallRotationArgs.builder()
+ *         var handOverDaily = new OnCallRotation("handOverDaily", OnCallRotationArgs.builder()
  *             .scheduleId("default")
  *             .users(            
  *                 "bob}{@literal @}{@code example.com",
@@ -89,11 +89,11 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * ### Hand over weekly, paging around the clock
+ * ### Hand over weekly
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -113,7 +113,7 @@ import javax.annotation.Nullable;
  *     }}{@code
  * 
  *     public static void stack(Context ctx) }{{@code
- *         var handOverWeeklyPagingAroundTheClock = new OnCallRotation("handOverWeeklyPagingAroundTheClock", OnCallRotationArgs.builder()
+ *         var handOverWeekly = new OnCallRotation("handOverWeekly", OnCallRotationArgs.builder()
  *             .scheduleId("default")
  *             .users(            
  *                 "alice}{@literal @}{@code example.com",
@@ -130,11 +130,11 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * ### Switch to 12-hour shifts from a later date
+ * ### Switch to 12-hour shifts
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -154,7 +154,7 @@ import javax.annotation.Nullable;
  *     }}{@code
  * 
  *     public static void stack(Context ctx) }{{@code
- *         var switchTo12HourShiftsFromALaterDate = new OnCallRotation("switchTo12HourShiftsFromALaterDate", OnCallRotationArgs.builder()
+ *         var switchTo12HourShifts = new OnCallRotation("switchTo12HourShifts", OnCallRotationArgs.builder()
  *             .scheduleId("default")
  *             .users(            
  *                 "alice}{@literal @}{@code example.com",
@@ -184,28 +184,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="betterstack:index/onCallRotation:OnCallRotation")
 public class OnCallRotation extends com.pulumi.resources.CustomResource {
     /**
-     * When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Export(name="applyFrom", refs={String.class}, tree="[0]")
     private Output<String> applyFrom;
 
     /**
-     * @return When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Output<String> applyFrom() {
         return this.applyFrom;
     }
     /**
-     * Time zone that `applyFrom` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
+     * Time zone for `applyFrom`. Ignored when `applyFrom` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Export(name="applyFromTimezone", refs={String.class}, tree="[0]")
     private Output<String> applyFromTimezone;
 
     /**
-     * @return Time zone that `applyFrom` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return Time zone for `applyFrom`. Ignored when `applyFrom` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Output<String> applyFromTimezone() {
@@ -226,14 +226,14 @@ public class OnCallRotation extends com.pulumi.resources.CustomResource {
         return this.effectiveTimezone;
     }
     /**
-     * When the rotation schedule ends. Must be after `startRotationsAt`. Leave it out to keep the rotation running.
+     * When the rotation schedule ends. Must be after `startRotationsAt`. Shifts after it are removed. Leave it out to keep the rotation running.
      * 
      */
     @Export(name="endRotationsAt", refs={String.class}, tree="[0]")
     private Output<String> endRotationsAt;
 
     /**
-     * @return When the rotation schedule ends. Must be after `startRotationsAt`. Leave it out to keep the rotation running.
+     * @return When the rotation schedule ends. Must be after `startRotationsAt`. Shifts after it are removed. Leave it out to keep the rotation running.
      * 
      */
     public Output<String> endRotationsAt() {

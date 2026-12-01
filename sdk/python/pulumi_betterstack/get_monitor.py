@@ -540,7 +540,7 @@ def get_monitor(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_monitor(url="https://uptime.betterstack.com")
+    example = betterstack.get_monitor(pronounceable_name="Uptime homepage")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -626,7 +626,7 @@ def get_monitor_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = Non
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_monitor(url="https://uptime.betterstack.com")
+    example = betterstack.get_monitor(pronounceable_name="Uptime homepage")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

@@ -1,5 +1,5 @@
 {
-  "minimum_provider_version": "1.4.1",
+  "minimum_provider_version": "1.4.3",
   "mappings": [
     {
       "renames": {},
@@ -615,7 +615,7 @@
         "request_headers[].id"
       ],
       "instructions": [
-        "Keep every attribute. Rename policy_id to escalation_policy_id and expiration_policy_id to expiration_escalation_policy_id. Its 0 for an unset monitor_group_id or expiration_policy_id becomes null, as Better Stack reads it back. Move team_name to the provider's team_id, or to the resource's own team_id for an object in another team. Preserve all request headers by name/value, dropping only the obsolete header row ids. Import uses the existing id."
+        "Keep every attribute. Rename policy_id to escalation_policy_id and expiration_policy_id to expiration_escalation_policy_id. A 0 for an unset monitor_group_id or expiration_policy_id becomes null, as Better Stack reads it back. Move team_name to the provider's team_id, or to the resource's own team_id for an object in another team. Preserve all request headers by name/value, dropping only the obsolete header row ids. Import uses the existing id."
       ],
       "source_provider": "registry.terraform.io/BetterStackHQ/better-uptime",
       "source_type": "betteruptime_monitor",
@@ -835,7 +835,7 @@
         "team_name"
       ],
       "instructions": [
-        "Rename to betterstack_escalation_policy and keep every policy attribute. Rename policy_group_id to escalation_policy_group_id and fallback_policy_id to fallback_escalation_policy_id. In ordered steps rename urgency_id to severity_id, policy_id to escalation_policy_id, and comment/reminder_enabled/reminder_interval_hours to instructions_comment/instructions_reminder_enabled/instructions_reminder_interval_hours. An entire_team member that names a team now reads its id as the t-prefixed team id (t123) instead of the local number. Move team_name to the provider's team_id, or to the resource's own team_id for an object in another team. Remove a step member's team_id: the old provider's member team_id was stored but never read, so the member paged the policy's own team; to page another team, use an entire_team member whose id is that team's t-prefixed id."
+        "Rename to betterstack_escalation_policy and keep every policy attribute. Rename policy_group_id to escalation_policy_group_id and fallback_policy_id to fallback_escalation_policy_id. In ordered steps rename urgency_id to severity_id, policy_id to escalation_policy_id, and comment/reminder_enabled/reminder_interval_hours to instructions_comment/instructions_reminder_enabled/instructions_reminder_interval_hours. An entire_team member that names a team now reads its id as the t-prefixed team id, such as t123, instead of the local number. Move team_name to the provider's team_id, or to the resource's own team_id for an object in another team. Remove a step member's team_id: the old provider's member team_id was stored but never read, so the member paged the policy's own team; to page another team, use an entire_team member whose id is that team's t-prefixed id."
       ],
       "source_provider": "registry.terraform.io/BetterStackHQ/better-uptime",
       "source_type": "betteruptime_policy",
@@ -1027,7 +1027,7 @@
       ],
       "ignored_fields": [],
       "instructions": [
-        "Keep every attribute. Its status_page_group_id of zero means no group and becomes null. Keep password in its original sensitive input expression, never copy it into migration output; read refresh must retain the write-only value. Import uses the existing page id.",
+        "Keep every attribute. A status_page_group_id of zero means no group and becomes null. Keep password in its original sensitive input expression, never copy it into migration output; read refresh must retain the write-only value. Import uses the existing page id.",
         "The page's betteruptime_status_page_section and betteruptime_status_page_resource blocks fold into its sections list: the refresh after the move reads them into state, and the list written with the same section names and resources keeps every id."
       ],
       "source_provider": "registry.terraform.io/BetterStackHQ/better-uptime",
@@ -1083,7 +1083,7 @@
       "handling": "guided",
       "identity": "preserve",
       "facet": "status_page_id",
-      "recipe": "A status page resource becomes an entry of the resources list of its section in its page's sections list: betterstack_status_page has no standalone resource, and moved can't target a list entry. Move the page and write its sections as the betteruptime_status_page_section recipe says, then add this item to the resources of the section whose id equals status_page_section_id (or the page's first section when it is 0), in position order. Keep resource_type, resource_id, public_name, explanation, widget_type and the mark_as_down/mark_as_degraded settings. Write each metadata rule block as an object, with its metadata_value blocks as values. A Team value is t123 and a User value u123, as they read back now, where the legacy provider stored the internal number. Write item types as v5 reads them back: Endpoint becomes Monitor, Schedule OnCallSchedule, Policy EscalationPolicy, NativeWebhook OutgoingWebhook, PagerDutyWebhook PagerDutyIntegration, MicrosoftTeamsWebhook MicrosoftTeamsIntegration and ZapierWebhook ZapierZap. An entry without an id keeps the id of the item with the same resource_type and resource_id, or else the same resource_type and public_name, so the item and its subscribers are kept. Drop fixed_position and position: the list order is the position. Forget only betteruptime_status_page_resource.NAME with removed { from = betteruptime_status_page_resource.NAME lifecycle { destroy = false } }; never destroy it through the legacy provider. Require a plan with no create, update, delete or replacement.",
+      "recipe": "A status page resource becomes an entry of the resources list of its section in its page's sections list: betterstack_status_page has no standalone resource, and moved can't target a list entry. Move the page and write its sections as the betteruptime_status_page_section recipe says, then add this item to the resources of the section whose id equals status_page_section_id, or to the page's first section when it is 0, in position order. Keep resource_type, resource_id, public_name, explanation, widget_type and the mark_as_down/mark_as_degraded settings. Write each metadata rule block as an object, with its metadata_value blocks as values. A Team value is t123 and a User value u123, as they read back now, where the legacy provider stored the internal number. Write item types as v5 reads them back: Endpoint becomes Monitor, Schedule OnCallSchedule, Policy EscalationPolicy, NativeWebhook OutgoingWebhook, PagerDutyWebhook PagerDutyIntegration, MicrosoftTeamsWebhook MicrosoftTeamsIntegration and ZapierWebhook ZapierZap. An entry without an id keeps the id of the item with the same resource_type and resource_id, or else the same resource_type and public_name, so the item and its subscribers are kept. Drop fixed_position and position: the list order is the position. Forget only betteruptime_status_page_resource.NAME with removed { from = betteruptime_status_page_resource.NAME lifecycle { destroy = false } }; never destroy it through the legacy provider. Require a plan with no create, update, delete or replacement.",
       "target_type": "betterstack_status_page"
     },
     {
@@ -1101,7 +1101,7 @@
       "handling": "guided",
       "identity": "preserve",
       "facet": "status_page_id",
-      "recipe": "A section becomes an entry of its page's sections list: betterstack_status_page has no standalone section resource, and moved can't target a list entry. Move the betteruptime_status_page whose id equals status_page_id first, or import the page as betterstack_status_page when the legacy configuration didn't manage it, then refresh it: the refresh reads the page's sections, with their ids, into state. Add a sections entry for this section with the same name, in the page's display order (position ascending), and nest its resources there. Sent, sections replaces the page's whole structure, so list every section and resource the refresh read, including ones added in the web app and never managed by Terraform: one left out is deleted. An entry without an id keeps the id of the section with the same name, so the section and its resources are kept. Forget only betteruptime_status_page_section.NAME with removed { from = betteruptime_status_page_section.NAME lifecycle { destroy = false } }; never destroy it through the legacy provider, since that deletes the section and the resources in it. Replace references to its id with the page's sections entry and require a plan with no create, update, delete or replacement.",
+      "recipe": "A section becomes an entry of its page's sections list: betterstack_status_page has no standalone section resource, and moved can't target a list entry. Move the betteruptime_status_page whose id equals status_page_id first, or import the page as betterstack_status_page when the legacy configuration didn't manage it, then refresh it: the refresh reads the page's sections, with their ids, into state. Add a sections entry for this section with the same name, in the page's display order, by ascending position, and nest its resources there. Sent, sections replaces the page's whole structure, so list every section and resource the refresh read, including ones added in the web app and never managed by Terraform: one left out is deleted. An entry without an id keeps the id of the section with the same name, so the section and its resources are kept. Forget only betteruptime_status_page_section.NAME with removed { from = betteruptime_status_page_section.NAME lifecycle { destroy = false } }; never destroy it through the legacy provider, since that deletes the section and the resources in it. Replace references to its id with the page's sections entry and require a plan with no create, update, delete or replacement.",
       "target_type": "betterstack_status_page"
     },
     {
@@ -1115,7 +1115,7 @@
         "team_name"
       ],
       "instructions": [
-        "Change the data-source type to betterstack_team_member and look it up by id, set to the e-mail address the old email argument held. Move team_name to the provider's team_id (or a provider alias for that team)."
+        "Change the data-source type to betterstack_team_member and look it up by id, set to the e-mail address the old email argument held. Move team_name to the provider's team_id, or to a provider alias for that team."
       ],
       "source_provider": "registry.terraform.io/BetterStackHQ/better-uptime",
       "source_type": "betteruptime_team_member",
@@ -1137,7 +1137,7 @@
         "team_name"
       ],
       "instructions": [
-        "Change the resource type to betterstack_team_member and keep email, role and role_id. Remove member_id: `betterstack team-member list` shows the member's user ID if you need it. Move team_name to the provider's team_id (or a provider alias for that team)."
+        "Change the resource type to betterstack_team_member and keep email, role and role_id. Remove member_id: `betterstack team-member list` shows the member's user ID if you need it. Move team_name to the provider's team_id, or to a provider alias for that team."
       ],
       "source_provider": "registry.terraform.io/BetterStackHQ/better-uptime",
       "source_type": "betteruptime_team_member",
@@ -1152,7 +1152,7 @@
         "action": "list",
         "key": "email"
       },
-      "recipe": "Back up state and stop concurrent applies. Remove the old resource from state without destroying it (a removed block with lifecycle { destroy = false }), then import betterstack_team_member by the same e-mail address, the id both providers use. Never apply a destroy of the old resource: it removes the member or cancels the invitation. Require a no-op plan afterward, apart from deletion_protection, which starts true.",
+      "recipe": "Back up state and stop concurrent applies. Remove the old resource from state without destroying it, using a removed block with `lifecycle { destroy = false }`, then import betterstack_team_member by the same e-mail address, the id both providers use. Never apply a destroy of the old resource: it removes the member or cancels the invitation. Require a no-op plan afterward, apart from deletion_protection, which starts true.",
       "target_type": "betterstack_team_member"
     },
     {
@@ -1169,7 +1169,7 @@
       ],
       "handling": "guided",
       "identity": "lookup",
-      "recipe": "Rename to data.betterstack_collector with the same exact name and verified team (or existing id for duplicate names). Convert configuration/custom_bucket singleton references to objects and service/namespace options to maps. The databases, databases_count, hosts_count and hosts_up_count outputs are gone: read targets through collector_target and hosts through the hosts action. Refresh only, never import or recreate the collector.",
+      "recipe": "Rename to data.betterstack_collector with the same exact name and verified team, or the existing id for duplicate names. Convert configuration/custom_bucket singleton references to objects and service/namespace options to maps. The databases, databases_count, hosts_count and hosts_up_count outputs are gone: read targets through collector_target and hosts through the hosts action. Refresh only, never import or recreate the collector.",
       "target_type": "betterstack_collector"
     },
     {
@@ -1278,7 +1278,7 @@
           "port": "port"
         }
       },
-      "recipe": "betterstack terraform migrate moves the collector and imports one betterstack_collector_target per legacy databases row when the collector's targets, as `betterstack collector-target list --collector-id COLLECTOR_ID --team t123` lists them, hold exactly one target with the same ID, kind (legacy service_type), host and port for each row. Otherwise the collector stays on the legacy provider: fix missing, duplicate or mismatched targets and run it again, and never match targets by their position. By hand: stop other applies and keep a raw `terraform state pull` backup outside the repository. Move logtail_collector.NAME to betterstack_collector.NAME with a moved block. Never import or recreate the collector, whose bucket credentials live only in state. Configure one betterstack_collector_target per database with collector_id = betterstack_collector.NAME.id and the existing kind, host, port, username, ssl_mode and tls, leaving password and api_key out (Better Stack keeps them and never returns them), and import each at its target ID with an import block. Never apply a removal of the inline databases through the legacy provider: it deletes the targets. Require a plan with no create, update, delete or credential change.",
+      "recipe": "betterstack terraform migrate moves the collector and imports one betterstack_collector_target per legacy databases row when the collector's targets, as `betterstack collector-target list --collector-id COLLECTOR_ID --team t123` lists them, hold exactly one target with the same ID, host and port, and a kind equal to the legacy service_type for each row. Otherwise the collector stays on the legacy provider: fix missing, duplicate or mismatched targets and run it again, and never match targets by their position. By hand: stop other applies and keep a raw `terraform state pull` backup outside the repository. Move logtail_collector.NAME to betterstack_collector.NAME with a moved block. Never import or recreate the collector, whose bucket credentials live only in state. Configure one betterstack_collector_target per database with collector_id = betterstack_collector.NAME.id and the existing kind, host, port, username, ssl_mode and tls, leaving out password and api_key, which Better Stack keeps and never returns, and import each at its target ID with an import block. Never apply a removal of the inline databases through the legacy provider: it deletes the targets. Require a plan with no create, update, delete or credential change.",
       "target_type": "betterstack_collector"
     },
     {
@@ -1421,7 +1421,7 @@
       ],
       "instructions": [
         "Keep every attribute. Rename variable blocks to the variables object list, and a dashboard_group_id of 0 to null. Move team_name to the provider's team_id, or to the resource's own team_id for an object in another team; team_id now reads back as the t-prefixed id. Import uses the existing id.",
-        "A dashboard the legacy provider created from data (an imported dashboard) keeps its id, charts, queries, alerts, sections and variables: drop data from the configuration, since this resource takes no exported document and must not import it again. Its charts and sections stay unmanaged unless imported as their own resources, and no child may be imported twice."
+        "A dashboard the legacy provider created from data, an imported dashboard, keeps its id, charts, queries, alerts, sections and variables: drop data from the configuration, since this resource takes no exported document and must not import it again. The dashboard's charts and sections stay unmanaged unless imported as their own resources, and no child may be imported twice."
       ],
       "source_provider": "registry.terraform.io/BetterStackHQ/logtail",
       "source_type": "logtail_dashboard",
@@ -1499,7 +1499,7 @@
         "id_parts": 3,
         "id_part": 2
       },
-      "recipe": "Back up state with `terraform state pull`. Find the alert with `betterstack alert list --dashboard-id DASHBOARD_ID --chart-id CHART_ID --team t123`, using the bare chart ID, and check that exactly one alert has the old name. Rename to betterstack_alert, keeping the same dashboard_id, bare chart_id and alert ID. Remove the old address from state only, with a `removed` block, and import the same alert at its ID. Never let a plan destroy or create the alert: destroying it resolves its open incidents and removes its link to past ones. Every attribute keeps its name. Keep recovery_period = -1: the provider stores it as null, which means the incident never resolves on its own. Keep 0 for immediate recovery and every positive duration as it is. Rename the variable_value blocks to variable_values, keeping selected_label, values and additional_conditions. Turn the escalation_target block into an object with policy_id or policy_name, or with team_id set to the team's Better Stack ID, such as t123, as `betterstack alert list` shows it (never add t to the legacy number, which is the app's own and can differ), or {} when no block was set, which sends to the current team. A legacy team_name becomes that team's team_id, since team_name is only read back now. When the old target is unknown or stale, find the real target first and never fall back to the current team. Write each metadata value as a list of strings: a legacy env = \"prod\" becomes env = [\"prod\"]. Keep the source modes, platforms and variables, incident cause and per-series setting, notification flags, anomaly settings, missing-data behaviour and paused state. Run terraform plan, check every value it reads back, and after applying require a second plan with no changes.",
+      "recipe": "Back up state with `terraform state pull`. Find the alert with `betterstack alert list --dashboard-id DASHBOARD_ID --chart-id CHART_ID --team t123`, using the bare chart ID, and check that exactly one alert has the old name. Rename to betterstack_alert, keeping the same dashboard_id, bare chart_id and alert ID. Remove the old address from state only, with a `removed` block, and import the same alert at its ID. Never let a plan destroy or create the alert: destroying it resolves its open incidents and removes its link to past ones. Every attribute keeps its name. Keep recovery_period = -1: the provider stores it as null, which means the incident never resolves on its own. Keep 0 for immediate recovery and every positive duration as it is. Rename the variable_value blocks to variable_values, keeping selected_label, values and additional_conditions. Turn the escalation_target block into an object with policy_id or policy_name, or with team_id set to the team's Better Stack ID, such as t123, as `betterstack alert list` shows it, or {} when no block was set, which sends to the current team. Never add t to the legacy number, which is the app's own and can differ. A legacy team_name becomes that team's team_id, since team_name is only read back now. When the old target is unknown or stale, find the real target first and never fall back to the current team. Write each metadata value as a list of strings: a legacy env = \"prod\" becomes env = [\"prod\"]. Keep the source modes, platforms and variables, incident cause and per-series setting, notification flags, anomaly settings, missing-data behaviour and paused state. Run terraform plan, check every value it reads back, and after applying require a second plan with no changes.",
       "target_type": "betterstack_alert"
     },
     {
@@ -1576,7 +1576,7 @@
         "settings"
       ],
       "instructions": [
-        "Keep every attribute. Convert query blocks to queries preserving SQL, source variables and the x/y/w/h layout. The legacy settings JSON string becomes the typed settings object: write each setting you manage as an attribute (for example unit, decimal_places, legend). The move leaves settings out of the moved state, and the first refresh reads them, so nothing on the chart changes. The legacy dashboard_id/chart_id composite id becomes the bare chart id with dashboard_id beside it. created_at and updated_at are gone: Better Stack never returned them. Never recreate a chart: that deletes its alerts. Keep read-only query-builder/PQL/funnel payloads unchanged."
+        "Keep every attribute. Convert query blocks to queries preserving SQL, source variables and the x/y/w/h layout. The legacy settings JSON string becomes the typed settings object: write each setting you manage as an attribute, such as unit, decimal_places or legend. The move leaves settings out of the moved state, and the first refresh reads them, so nothing on the chart changes. The legacy dashboard_id/chart_id composite id becomes the bare chart id with dashboard_id beside it. created_at and updated_at are gone: Better Stack never returned them. Never recreate a chart: that deletes its alerts. Keep read-only query-builder/PQL/funnel payloads unchanged."
       ],
       "source_provider": "registry.terraform.io/BetterStackHQ/logtail",
       "source_type": "logtail_dashboard_chart",
@@ -1724,7 +1724,7 @@
       ],
       "handling": "guided",
       "identity": "lookup",
-      "recipe": "Rename to data.betterstack_dashboard_template, retaining the template id or exact catalog name (case-only differences should use the known id). Duplicate names require an explicit ID. The id is the template's backing dashboard id, as before. data is no longer an output here: read the document with data.betterstack_dashboard on the same id (its data output, from the export action) and pass it to the dashboard import, or jsonencode it for consumers needing JSON text. Refresh only and never import a data source.",
+      "recipe": "Rename to data.betterstack_dashboard_template, retaining the template id or exact catalog name. Use the known id when names differ only in case. Duplicate names require an explicit ID. The id is the template's backing dashboard id, as before. data is no longer an output here: read the document from the data output of data.betterstack_dashboard on the same id, which comes from the export action, and pass it to the dashboard import, or jsonencode it for consumers needing JSON text. Refresh only and never import a data source.",
       "target_type": "betterstack_dashboard_template"
     },
     {
@@ -1935,7 +1935,7 @@
       "transforms": [],
       "ignored_fields": [],
       "instructions": [
-        "Rename to betterstack_release and preserve the existing release ID, application_id, version and configured environments (Better Stack adds environments to the ones the release already has, and Terraform manages only the ones it sets).",
+        "Rename to betterstack_release and preserve the existing release ID, application_id, version and configured environments. Better Stack adds environments to the ones the release already has, and Terraform manages only the ones it sets.",
         "This resource registers exactly one application and version. Changing the version, application or environment registers a replacement and keeps the earlier releases. Destroying it only removes it from Terraform state: the release stays in Better Stack."
       ],
       "source_provider": "registry.terraform.io/BetterStackHQ/logtail",
@@ -1998,7 +1998,7 @@
       ],
       "handling": "guided",
       "identity": "lookup",
-      "recipe": "Rename to data.betterstack_exploration, retaining exact name lookup in the verified team (or the known ID for ambiguous names). Replace chart[0] with chart, query with queries, variable with variables, and JSON string decoding of chart.settings with its typed object. Keep settings, SQL, variable defaults/selections and group/date-range outputs. Refresh only; do not import or recreate it.",
+      "recipe": "Rename to data.betterstack_exploration, retaining exact name lookup in the verified team, or the known ID for ambiguous names. Replace chart[0] with chart, query with queries, variable with variables, and JSON string decoding of chart.settings with its typed object. Keep settings, SQL, variable defaults/selections and group/date-range outputs. Refresh only; do not import or recreate it.",
       "target_type": "betterstack_exploration"
     },
     {
@@ -2049,7 +2049,7 @@
         "chart[].settings"
       ],
       "instructions": [
-        "Keep every attribute under its current name. Check the exploration's team with `betterstack exploration get ID`, move the existing exploration ID and select that team on the provider instead of team_name. Turn the chart block into an object, write the settings you manage as attributes of the typed chart.settings object (the move leaves them out of the moved state and the first refresh reads them), and rename the query and variable blocks to queries and variables. Keep every SQL, source variable, date range, group and selection setting. Leave out only the empty optional query strings that the legacy provider left out too. chart.name stays a computed output.",
+        "Keep every attribute under its current name. Check the exploration's team with `betterstack exploration get ID`, move the existing exploration ID and select that team on the provider instead of team_name. Turn the chart block into an object, write the settings you manage as attributes of the typed chart.settings object, which the move leaves out of the moved state and the first refresh reads, and rename the query and variable blocks to queries and variables. Keep every SQL, source variable, date range, group and selection setting. Leave out only the empty optional query strings that the legacy provider left out too. chart.name stays a computed output.",
         "Preserve existing query-builder/PQL/funnel payloads without rewriting them; name-only updates must not replace the queries. Migration does not recreate the exploration or its alert history."
       ],
       "source_provider": "registry.terraform.io/BetterStackHQ/logtail",
@@ -2450,7 +2450,7 @@
         0
       ],
       "target_type": "betterstack_collector",
-      "provider_version": "1.4.0"
+      "provider_version": "1.4.3"
     },
     {
       "source_provider": "registry.terraform.io/BetterStackHQ/logtail",

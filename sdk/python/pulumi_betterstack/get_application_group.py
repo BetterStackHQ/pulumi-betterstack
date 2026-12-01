@@ -113,7 +113,7 @@ def get_application_group(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_application_group(name="production-apps")
+    example = betterstack.get_application_group(name="Production apps")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -146,7 +146,7 @@ def get_application_group_output(id: pulumi.Input[Optional[Optional[_builtins.st
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_application_group(name="production-apps")
+    example = betterstack.get_application_group(name="Production apps")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

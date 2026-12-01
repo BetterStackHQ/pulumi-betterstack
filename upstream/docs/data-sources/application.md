@@ -13,7 +13,7 @@ An error-tracking application collects the exceptions, releases and web events o
 
 ```terraform
 data "betterstack_application" "example" {
-  name = "example"
+  name = "new-web-app"
 }
 ```
 
@@ -68,7 +68,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `created_at` (String (RFC 3339)) When the application was created.
 - `updated_at` (String (RFC 3339)) When the application was last updated.
 - `team_name` (String) Name of the team that owns the application.
-- `deletion_protection` (Boolean) Whether destroying or replacing this application is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+- `deletion_protection` (Boolean) Whether destroying or replacing this application is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 
 <a id="values--platform"></a>
 ### Valid values for `platform`

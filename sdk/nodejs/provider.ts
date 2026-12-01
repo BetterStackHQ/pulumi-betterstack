@@ -30,6 +30,10 @@ export class Provider extends pulumi.ProviderResource {
      */
     declare public readonly apiToken: pulumi.Output<string | undefined>;
     /**
+     * The zone, such as us-west-2a. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
+     */
+    declare public readonly availabilityZone: pulumi.Output<string | undefined>;
+    /**
      * The API base URL to use instead of Better Stack's, such as a test server.
      */
     declare public readonly endpoint: pulumi.Output<string | undefined>;
@@ -56,6 +60,7 @@ export class Provider extends pulumi.ProviderResource {
             resourceInputs["apiRetryWaitMin"] = pulumi.output(args?.apiRetryWaitMin).apply(JSON.stringify);
             resourceInputs["apiTimeout"] = pulumi.output(args?.apiTimeout).apply(JSON.stringify);
             resourceInputs["apiToken"] = args?.apiToken ? pulumi.secret(args.apiToken) : undefined;
+            resourceInputs["availabilityZone"] = args?.availabilityZone;
             resourceInputs["endpoint"] = args?.endpoint;
             resourceInputs["teamId"] = args?.teamId;
         }
@@ -107,6 +112,10 @@ export interface ProviderArgs {
      * Better Stack API token. Falls back to the BETTERSTACK_API_TOKEN environment variable.
      */
     apiToken?: pulumi.Input<string | undefined>;
+    /**
+     * The zone, such as us-west-2a. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
+     */
+    availabilityZone?: pulumi.Input<string | undefined>;
     /**
      * The API base URL to use instead of Better Stack's, such as a test server.
      */

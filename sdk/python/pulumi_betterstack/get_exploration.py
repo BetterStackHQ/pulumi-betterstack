@@ -188,7 +188,7 @@ def get_exploration(exploration_group_id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_exploration(exploration_group_id="456")
+    example = betterstack.get_exploration(name="Error Rate Analysis")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -233,7 +233,7 @@ def get_exploration_output(exploration_group_id: pulumi.Input[Optional[Optional[
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_exploration(exploration_group_id="456")
+    example = betterstack.get_exploration(name="Error Rate Analysis")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

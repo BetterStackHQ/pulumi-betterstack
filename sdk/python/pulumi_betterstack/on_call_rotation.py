@@ -41,9 +41,9 @@ class OnCallRotationArgs:
         :param pulumi.Input[_builtins.str] schedule_id: Existing object identity. Changing it replaces this resource.
         :param pulumi.Input[_builtins.str] start_rotations_at: When the rotation schedule starts.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] users: E-mail addresses of users in the rotation, in shift order. Each must be a responder in the schedule's team.
-        :param pulumi.Input[_builtins.str] apply_from: When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.str] apply_from_timezone: Time zone that `apply_from` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.str] end_rotations_at: When the rotation schedule ends. Must be after `start_rotations_at`. Leave it out to keep the rotation running.
+        :param pulumi.Input[_builtins.str] apply_from: The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] apply_from_timezone: Time zone for `apply_from`. Ignored when `apply_from` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] end_rotations_at: When the rotation schedule ends. Must be after `start_rotations_at`. Shifts after it are removed. Leave it out to keep the rotation running.
         :param pulumi.Input[_builtins.str] team_id: Team of the rotation's on-call schedule, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] timezone: Time zone for `working_hours` and for handovers across daylight saving changes. A new rotation with `working_hours` defaults to UTC. Leave it out to keep the previous time zone.
         :param pulumi.Input[Sequence[pulumi.Input['OnCallRotationWorkingHourArgs']]] working_hours: The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `working_hours`, or with an empty list, the rotation pages around the clock.
@@ -130,7 +130,7 @@ class OnCallRotationArgs:
     @pulumi.getter(name="applyFrom")
     def apply_from(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
+        The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "apply_from")
 
@@ -142,7 +142,7 @@ class OnCallRotationArgs:
     @pulumi.getter(name="applyFromTimezone")
     def apply_from_timezone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Time zone that `apply_from` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
+        Time zone for `apply_from`. Ignored when `apply_from` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "apply_from_timezone")
 
@@ -154,7 +154,7 @@ class OnCallRotationArgs:
     @pulumi.getter(name="endRotationsAt")
     def end_rotations_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        When the rotation schedule ends. Must be after `start_rotations_at`. Leave it out to keep the rotation running.
+        When the rotation schedule ends. Must be after `start_rotations_at`. Shifts after it are removed. Leave it out to keep the rotation running.
         """
         return pulumi.get(self, "end_rotations_at")
 
@@ -217,10 +217,10 @@ class _OnCallRotationState:
         """
         Input properties used for looking up and filtering OnCallRotation resources.
 
-        :param pulumi.Input[_builtins.str] apply_from: When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.str] apply_from_timezone: Time zone that `apply_from` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] apply_from: The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] apply_from_timezone: Time zone for `apply_from`. Ignored when `apply_from` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] effective_timezone: The time zone `working_hours` are read in. Same as `timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set.
-        :param pulumi.Input[_builtins.str] end_rotations_at: When the rotation schedule ends. Must be after `start_rotations_at`. Leave it out to keep the rotation running.
+        :param pulumi.Input[_builtins.str] end_rotations_at: When the rotation schedule ends. Must be after `start_rotations_at`. Shifts after it are removed. Leave it out to keep the rotation running.
         :param pulumi.Input[Union[_builtins.str, 'OnCallRotationRotationInterval']] rotation_interval: Unit for `rotation_length`. Valid values: 'hour', 'day', 'week'.
         :param pulumi.Input[_builtins.int] rotation_length: How long each shift lasts, in `rotation_interval` units. A whole number of at least '1'.
         :param pulumi.Input[_builtins.str] schedule_id: Existing object identity. Changing it replaces this resource.
@@ -259,7 +259,7 @@ class _OnCallRotationState:
     @pulumi.getter(name="applyFrom")
     def apply_from(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
+        The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "apply_from")
 
@@ -271,7 +271,7 @@ class _OnCallRotationState:
     @pulumi.getter(name="applyFromTimezone")
     def apply_from_timezone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Time zone that `apply_from` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
+        Time zone for `apply_from`. Ignored when `apply_from` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "apply_from_timezone")
 
@@ -295,7 +295,7 @@ class _OnCallRotationState:
     @pulumi.getter(name="endRotationsAt")
     def end_rotations_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        When the rotation schedule ends. Must be after `start_rotations_at`. Leave it out to keep the rotation running.
+        When the rotation schedule ends. Must be after `start_rotations_at`. Shifts after it are removed. Leave it out to keep the rotation running.
         """
         return pulumi.get(self, "end_rotations_at")
 
@@ -423,13 +423,13 @@ class OnCallRotation(pulumi.CustomResource):
 
         ## Example Usage
 
-        ### Hand over daily, paging only in Prague business hours
+        ### Hand over daily
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        hand_over_daily_paging_only_in_prague_business_hours = betterstack.OnCallRotation("hand_over_daily_paging_only_in_prague_business_hours",
+        hand_over_daily = betterstack.OnCallRotation("hand_over_daily",
             schedule_id="default",
             users=[
                 "bob@example.com",
@@ -469,13 +469,13 @@ class OnCallRotation(pulumi.CustomResource):
             ])
         ```
 
-        ### Hand over weekly, paging around the clock
+        ### Hand over weekly
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        hand_over_weekly_paging_around_the_clock = betterstack.OnCallRotation("hand_over_weekly_paging_around_the_clock",
+        hand_over_weekly = betterstack.OnCallRotation("hand_over_weekly",
             schedule_id="default",
             users=[
                 "alice@example.com",
@@ -488,13 +488,13 @@ class OnCallRotation(pulumi.CustomResource):
             timezone="America/New_York")
         ```
 
-        ### Switch to 12-hour shifts from a later date
+        ### Switch to 12-hour shifts
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        switch_to12_hour_shifts_from_a_later_date = betterstack.OnCallRotation("switch_to_12_hour_shifts_from_a_later_date",
+        switch_to12_hour_shifts = betterstack.OnCallRotation("switch_to_12_hour_shifts",
             schedule_id="default",
             users=[
                 "alice@example.com",
@@ -519,9 +519,9 @@ class OnCallRotation(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] apply_from: When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.str] apply_from_timezone: Time zone that `apply_from` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.str] end_rotations_at: When the rotation schedule ends. Must be after `start_rotations_at`. Leave it out to keep the rotation running.
+        :param pulumi.Input[_builtins.str] apply_from: The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] apply_from_timezone: Time zone for `apply_from`. Ignored when `apply_from` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] end_rotations_at: When the rotation schedule ends. Must be after `start_rotations_at`. Shifts after it are removed. Leave it out to keep the rotation running.
         :param pulumi.Input[Union[_builtins.str, 'OnCallRotationRotationInterval']] rotation_interval: Unit for `rotation_length`. Valid values: 'hour', 'day', 'week'.
         :param pulumi.Input[_builtins.int] rotation_length: How long each shift lasts, in `rotation_interval` units. A whole number of at least '1'.
         :param pulumi.Input[_builtins.str] schedule_id: Existing object identity. Changing it replaces this resource.
@@ -542,13 +542,13 @@ class OnCallRotation(pulumi.CustomResource):
 
         ## Example Usage
 
-        ### Hand over daily, paging only in Prague business hours
+        ### Hand over daily
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        hand_over_daily_paging_only_in_prague_business_hours = betterstack.OnCallRotation("hand_over_daily_paging_only_in_prague_business_hours",
+        hand_over_daily = betterstack.OnCallRotation("hand_over_daily",
             schedule_id="default",
             users=[
                 "bob@example.com",
@@ -588,13 +588,13 @@ class OnCallRotation(pulumi.CustomResource):
             ])
         ```
 
-        ### Hand over weekly, paging around the clock
+        ### Hand over weekly
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        hand_over_weekly_paging_around_the_clock = betterstack.OnCallRotation("hand_over_weekly_paging_around_the_clock",
+        hand_over_weekly = betterstack.OnCallRotation("hand_over_weekly",
             schedule_id="default",
             users=[
                 "alice@example.com",
@@ -607,13 +607,13 @@ class OnCallRotation(pulumi.CustomResource):
             timezone="America/New_York")
         ```
 
-        ### Switch to 12-hour shifts from a later date
+        ### Switch to 12-hour shifts
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        switch_to12_hour_shifts_from_a_later_date = betterstack.OnCallRotation("switch_to_12_hour_shifts_from_a_later_date",
+        switch_to12_hour_shifts = betterstack.OnCallRotation("switch_to_12_hour_shifts",
             schedule_id="default",
             users=[
                 "alice@example.com",
@@ -722,10 +722,10 @@ class OnCallRotation(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] apply_from: When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.str] apply_from_timezone: Time zone that `apply_from` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] apply_from: The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] apply_from_timezone: Time zone for `apply_from`. Ignored when `apply_from` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] effective_timezone: The time zone `working_hours` are read in. Same as `timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set.
-        :param pulumi.Input[_builtins.str] end_rotations_at: When the rotation schedule ends. Must be after `start_rotations_at`. Leave it out to keep the rotation running.
+        :param pulumi.Input[_builtins.str] end_rotations_at: When the rotation schedule ends. Must be after `start_rotations_at`. Shifts after it are removed. Leave it out to keep the rotation running.
         :param pulumi.Input[Union[_builtins.str, 'OnCallRotationRotationInterval']] rotation_interval: Unit for `rotation_length`. Valid values: 'hour', 'day', 'week'.
         :param pulumi.Input[_builtins.int] rotation_length: How long each shift lasts, in `rotation_interval` units. A whole number of at least '1'.
         :param pulumi.Input[_builtins.str] schedule_id: Existing object identity. Changing it replaces this resource.
@@ -757,7 +757,7 @@ class OnCallRotation(pulumi.CustomResource):
     @pulumi.getter(name="applyFrom")
     def apply_from(self) -> pulumi.Output[_builtins.str]:
         """
-        When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
+        The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "apply_from")
 
@@ -765,7 +765,7 @@ class OnCallRotation(pulumi.CustomResource):
     @pulumi.getter(name="applyFromTimezone")
     def apply_from_timezone(self) -> pulumi.Output[_builtins.str]:
         """
-        Time zone that `apply_from` is read in when it has no UTC offset. Defaults to UTC. Better Stack never returns it, so Pulumi keeps the value you set.
+        Time zone for `apply_from`. Ignored when `apply_from` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "apply_from_timezone")
 
@@ -781,7 +781,7 @@ class OnCallRotation(pulumi.CustomResource):
     @pulumi.getter(name="endRotationsAt")
     def end_rotations_at(self) -> pulumi.Output[_builtins.str]:
         """
-        When the rotation schedule ends. Must be after `start_rotations_at`. Leave it out to keep the rotation running.
+        When the rotation schedule ends. Must be after `start_rotations_at`. Shifts after it are removed. Leave it out to keep the rotation running.
         """
         return pulumi.get(self, "end_rotations_at")
 

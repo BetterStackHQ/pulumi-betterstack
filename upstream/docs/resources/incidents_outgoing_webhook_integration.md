@@ -13,20 +13,20 @@ An outgoing webhook integration sends a request to your URL when an incident, an
 
 ## Example Usage
 
-### Create an outgoing webhook integration
+### On-call changes
 
 ```terraform
-resource "betterstack_incidents_outgoing_webhook_integration" "example" {
+resource "betterstack_incidents_outgoing_webhook_integration" "on_call_changes" {
   name         = "Test"
   url          = "https://example.com"
   trigger_type = "on_call_change"
 }
 ```
 
-### Send incidents with a text template
+### Incidents as text
 
 ```terraform
-resource "betterstack_incidents_outgoing_webhook_integration" "send_incidents_with_a_text_template" {
+resource "betterstack_incidents_outgoing_webhook_integration" "incidents_as_text" {
   name                               = "Incidents to ops tooling"
   url                                = "https://example.com/webhooks/incidents"
   trigger_type                       = "incident_change"
@@ -34,10 +34,10 @@ resource "betterstack_incidents_outgoing_webhook_integration" "send_incidents_wi
 }
 ```
 
-### Send on-call changes with the default body as a template
+### Custom on-call body
 
 ```terraform
-resource "betterstack_incidents_outgoing_webhook_integration" "send_on_call_changes_with_the_default_body_as_a_template" {
+resource "betterstack_incidents_outgoing_webhook_integration" "custom_on_call_body" {
   name                               = "On-call changes to ops tooling"
   url                                = "https://example.com/webhooks/on-call"
   trigger_type                       = "on_call_change"
@@ -67,7 +67,7 @@ resource "betterstack_incidents_outgoing_webhook_integration" "send_on_call_chan
 - `on_incident_reopened` (Boolean) Whether to send the webhook when an incident is reopened. Only for an `incident_change` webhook. Defaults to `true`.
 - `on_incident_comment` (Boolean) Whether to send the webhook when a comment is added to an incident. Without a custom template, the body of a comment webhook also has a `comment` object, whose `attributes` hold the comment's `content`, `created_at`, `updated_at`, `user_id` and `user_email`. Only for an `incident_change` webhook. Defaults to `true`.
 - `notify_alongside_primary_responder` (Boolean) Whether to send the webhook when the on-call person is alerted about an incident without an escalation policy. Only for an `incident_change` webhook. Defaults to `true`.
-- `custom_webhook_template_attributes` (Attributes, Computed) Custom request method, headers, body and basic authentication. Without a custom template, an `incident_change` or `monitor_change` webhook sends the incident or monitor under `data`, with what happened in `event`, such as `started` or `created`. Without a custom template, an `on_call_change` webhook sends the on-call calendar's `message`, `emails`, `on_holiday_emails`, `change`, `calendar_id`, `calendar_name` and `primary_calendar` under `data`. Returned as `custom_webhook_template`. Better Stack never returns it, so Terraform keeps the value you set. (see [below for nested schema](#nestedatt--custom_webhook_template_attributes))
+- `custom_webhook_template_attributes` (Attributes, Computed) Custom request method, headers, body and basic authentication. Without a custom template, an `incident_change` or `monitor_change` webhook sends the incident or monitor under `data`, with what happened in `event`, such as `started` or `created`. Without a custom template, an `on_call_change` webhook sends the on-call schedule's `message`, `emails`, `on_holiday_emails`, `change`, `calendar_id`, `calendar_name` and `primary_calendar` under `data`. Returned as `custom_webhook_template`. Better Stack never returns it, so Terraform keeps the value you set. (see [below for nested schema](#nestedatt--custom_webhook_template_attributes))
 - `team_id` (String) Team that owns this integration, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 
 ### Read-Only

@@ -325,34 +325,29 @@ class Severity(pulumi.CustomResource):
 
         ## Example Usage
 
-        ### Create a severity
+        ### Call and text people for critical incidents
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        example = betterstack.Severity("example",
-            name="New severity",
-            sms=False,
+        critical = betterstack.Severity("critical",
+            name="Critical",
             call=True,
-            email=False,
-            push=True)
+            sms=True)
         ```
 
-        ### In a severity group
+        ### Group severities
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        example = betterstack.SeverityGroup("example", name="Customer-facing")
-        in_severity_group = betterstack.Severity("in_severity_group",
-            name="New severity",
-            sms=False,
+        customer_facing = betterstack.SeverityGroup("customer_facing", name="Customer-facing")
+        outage = betterstack.Severity("outage",
+            name="Customer-facing outage",
             call=True,
-            email=False,
-            push=True,
-            severity_group_id=example.id)
+            severity_group_id=customer_facing.id)
         ```
 
         ## Import
@@ -386,34 +381,29 @@ class Severity(pulumi.CustomResource):
 
         ## Example Usage
 
-        ### Create a severity
+        ### Call and text people for critical incidents
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        example = betterstack.Severity("example",
-            name="New severity",
-            sms=False,
+        critical = betterstack.Severity("critical",
+            name="Critical",
             call=True,
-            email=False,
-            push=True)
+            sms=True)
         ```
 
-        ### In a severity group
+        ### Group severities
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        example = betterstack.SeverityGroup("example", name="Customer-facing")
-        in_severity_group = betterstack.Severity("in_severity_group",
-            name="New severity",
-            sms=False,
+        customer_facing = betterstack.SeverityGroup("customer_facing", name="Customer-facing")
+        outage = betterstack.Severity("outage",
+            name="Customer-facing outage",
             call=True,
-            email=False,
-            push=True,
-            severity_group_id=example.id)
+            severity_group_id=customer_facing.id)
         ```
 
         ## Import

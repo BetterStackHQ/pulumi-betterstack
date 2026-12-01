@@ -156,7 +156,7 @@ namespace Pulumi.BetterStack
         public Output<bool> Call { get; private set; } = null!;
 
         /// <summary>
-        /// How often to check, in seconds. Must be at least the `RequestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `MonitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
+        /// How often to check, in seconds. Must be at least the `RequestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `MonitorType`. Defaults to '180'. 'playwright': accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
         /// </summary>
         [Output("checkFrequency")]
         public Output<int> CheckFrequency { get; private set; } = null!;
@@ -186,7 +186,7 @@ namespace Pulumi.BetterStack
         public Output<bool> CriticalAlert { get; private set; } = null!;
 
         /// <summary>
-        /// Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        /// Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         /// </summary>
         [Output("deletionProtection")]
         public Output<bool> DeletionProtection { get; private set; } = null!;
@@ -195,7 +195,7 @@ namespace Pulumi.BetterStack
         /// How many days before the domain expires we alert you. null turns the check off and is the default. Monitors of the same domain share this setting, subdomains included. For example, monitors of `example.com` and `www.example.com` share it. A value set on one monitor is copied to all of them, so set the same value on each. Valid values: '1', '2', '3', '7', '14', '30', '60'.
         /// </summary>
         [Output("domainExpiration")]
-        public Output<int?> DomainExpiration { get; private set; } = null!;
+        public Output<int> DomainExpiration { get; private set; } = null!;
 
         /// <summary>
         /// How often the monitor actually checks, in seconds. `EffectiveCheckFrequencyReason` says why it differs from `CheckFrequency`.
@@ -228,7 +228,7 @@ namespace Pulumi.BetterStack
         public Output<string?> EscalationPolicyId { get; private set; } = null!;
 
         /// <summary>
-        /// HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `FollowRedirects` and `RememberCookies` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
+        /// HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `FollowRedirects` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
         /// </summary>
         [Output("expectedStatusCodes")]
         public Output<ImmutableArray<int>> ExpectedStatusCodes { get; private set; } = null!;
@@ -237,7 +237,7 @@ namespace Pulumi.BetterStack
         /// ID of the escalation policy for alerts about expiring SSL certificates and domains. Monitors of the same domain share this setting, subdomains included. For example, monitors of `example.com` and `www.example.com` share it. A value set on one monitor is copied to all of them, so set the same value on each.
         /// </summary>
         [Output("expirationEscalationPolicyId")]
-        public Output<string?> ExpirationEscalationPolicyId { get; private set; } = null!;
+        public Output<string> ExpirationEscalationPolicyId { get; private set; } = null!;
 
         /// <summary>
         /// Whether we follow HTTP redirects. Defaults to true.
@@ -384,7 +384,7 @@ namespace Pulumi.BetterStack
         public Output<ImmutableArray<Outputs.MonitorRequestHeader>> RequestHeaders { get; private set; } = null!;
 
         /// <summary>
-        /// How long a check waits before it times out. The unit and accepted values depend on `MonitorType`. `Status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
+        /// How long a check waits before it times out. The unit and accepted values depend on `MonitorType`. `Status`, 'expected_status_code', 'keyword' and 'keyword_absence': in seconds, accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': in milliseconds, accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': in seconds, accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
         /// </summary>
         [Output("requestTimeout")]
         public Output<int> RequestTimeout { get; private set; } = null!;
@@ -411,7 +411,7 @@ namespace Pulumi.BetterStack
         /// How many days before the SSL certificate expires we alert you. null turns the check off and is the default. Monitors of exactly the same domain share this setting, not its subdomains. For example, monitors of `example.com/a` and `example.com/b` share it, while `www.example.com` has its own. A value set on one monitor is copied to all of them, so set the same value on each. Valid values: '1', '2', '3', '7', '14', '30', '60'.
         /// </summary>
         [Output("sslExpiration")]
-        public Output<int?> SslExpiration { get; private set; } = null!;
+        public Output<int> SslExpiration { get; private set; } = null!;
 
         /// <summary>
         /// The monitor's current status. 'up': Checks pass. 'down': Checks fail. 'validating': The service seems back up, but the `RecoveryPeriod` hasn't passed yet. `Paused`: The monitor is paused. 'pending': The monitor waits for its first check. 'maintenance': The monitor is in a maintenance window.
@@ -547,7 +547,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? Call { get; set; }
 
         /// <summary>
-        /// How often to check, in seconds. Must be at least the `RequestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `MonitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
+        /// How often to check, in seconds. Must be at least the `RequestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `MonitorType`. Defaults to '180'. 'playwright': accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
         /// </summary>
         [Input("checkFrequency")]
         public Input<int>? CheckFrequency { get; set; }
@@ -565,7 +565,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? CriticalAlert { get; set; }
 
         /// <summary>
-        /// Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        /// Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         /// </summary>
         [Input("deletionProtection")]
         public Input<bool>? DeletionProtection { get; set; }
@@ -608,7 +608,7 @@ namespace Pulumi.BetterStack
         private InputList<int>? _expectedStatusCodes;
 
         /// <summary>
-        /// HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `FollowRedirects` and `RememberCookies` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
+        /// HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `FollowRedirects` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
         /// </summary>
         public InputList<int> ExpectedStatusCodes
         {
@@ -779,7 +779,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// How long a check waits before it times out. The unit and accepted values depend on `MonitorType`. `Status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
+        /// How long a check waits before it times out. The unit and accepted values depend on `MonitorType`. `Status`, 'expected_status_code', 'keyword' and 'keyword_absence': in seconds, accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': in milliseconds, accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': in seconds, accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
         /// </summary>
         [Input("requestTimeout")]
         public Input<int>? RequestTimeout { get; set; }
@@ -879,7 +879,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? Call { get; set; }
 
         /// <summary>
-        /// How often to check, in seconds. Must be at least the `RequestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `MonitorType`. Defaults to '180'. 'playwright': It accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: It accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
+        /// How often to check, in seconds. Must be at least the `RequestTimeout`. A new or changed value below the plan's shortest interval is refused with a 422. A value the monitor already has, such as one set before a plan change, can still be sent. Accepted values depend on `MonitorType`. Defaults to '180'. 'playwright': accepts '60', '180', '300', '600', '900', '1800', '3600', '21600', '43200' or '86400'. Every other type: accepts '30', '45', '60', '120', '180', '300', '600', '900' or '1800'.
         /// </summary>
         [Input("checkFrequency")]
         public Input<int>? CheckFrequency { get; set; }
@@ -909,7 +909,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? CriticalAlert { get; set; }
 
         /// <summary>
-        /// Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+        /// Whether destroying or replacing this monitor is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         /// </summary>
         [Input("deletionProtection")]
         public Input<bool>? DeletionProtection { get; set; }
@@ -964,7 +964,7 @@ namespace Pulumi.BetterStack
         private InputList<int>? _expectedStatusCodes;
 
         /// <summary>
-        /// HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `FollowRedirects` and `RememberCookies` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
+        /// HTTP status codes from '100' to '599' that count as up. A '3xx' code needs `FollowRedirects` set to false. Required for 'expected_status_code' monitors. Defaults to `[]`.
         /// </summary>
         public InputList<int> ExpectedStatusCodes
         {
@@ -1147,7 +1147,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// How long a check waits before it times out. The unit and accepted values depend on `MonitorType`. `Status`, 'expected_status_code', 'keyword' and 'keyword_absence': In seconds. It accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': In milliseconds. It accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': In seconds. It accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
+        /// How long a check waits before it times out. The unit and accepted values depend on `MonitorType`. `Status`, 'expected_status_code', 'keyword' and 'keyword_absence': in seconds, accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': in milliseconds, accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': in seconds, accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
         /// </summary>
         [Input("requestTimeout")]
         public Input<int>? RequestTimeout { get; set; }

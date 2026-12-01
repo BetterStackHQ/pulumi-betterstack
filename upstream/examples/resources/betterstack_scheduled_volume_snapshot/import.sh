@@ -1,0 +1,1 @@
+terraform import betterstack_scheduled_volume_snapshot.example 12345

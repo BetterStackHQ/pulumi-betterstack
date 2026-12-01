@@ -61,6 +61,13 @@ public final class Config {
         return Codegen.stringProp("apiToken").config(config).get();
     }
 /**
+ * The zone, such as us-west-2a. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
+ * 
+ */
+    public Optional<String> availabilityZone() {
+        return Codegen.stringProp("availabilityZone").config(config).get();
+    }
+/**
  * The API base URL to use instead of Better Stack&#39;s, such as a test server.
  * 
  */

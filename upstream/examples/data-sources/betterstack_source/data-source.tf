@@ -1,3 +1,3 @@
 data "betterstack_source" "example" {
-  name = "Nginx"
+  name = "Production servers"
 }

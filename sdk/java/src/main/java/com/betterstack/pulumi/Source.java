@@ -33,7 +33,7 @@ import javax.annotation.Nullable;
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -69,7 +69,7 @@ import javax.annotation.Nullable;
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -192,28 +192,28 @@ public class Source extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.customBucket);
     }
     /**
-     * The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
+     * The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
      * 
      */
     @Export(name="dataRegion", refs={String.class}, tree="[0]")
     private Output<String> dataRegion;
 
     /**
-     * @return The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
+     * @return The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
      * 
      */
     public Output<String> dataRegion() {
         return this.dataRegion;
     }
     /**
-     * Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+     * Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      * 
      */
     @Export(name="deletionProtection", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> deletionProtection;
 
     /**
-     * @return Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+     * @return Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      * 
      */
     public Output<Boolean> deletionProtection() {
@@ -500,14 +500,14 @@ public class Source extends com.pulumi.resources.CustomResource {
         return this.sourceTypes;
     }
     /**
-     * The name you query the source&#39;s data by, such as &#39;nginx&#39;.
+     * The name you query the source&#39;s data by, such as &#39;prometheus&#39;.
      * 
      */
     @Export(name="tableName", refs={String.class}, tree="[0]")
     private Output<String> tableName;
 
     /**
-     * @return The name you query the source&#39;s data by, such as &#39;nginx&#39;.
+     * @return The name you query the source&#39;s data by, such as &#39;prometheus&#39;.
      * 
      */
     public Output<String> tableName() {

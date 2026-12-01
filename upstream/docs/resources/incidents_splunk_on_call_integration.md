@@ -13,19 +13,19 @@ A Splunk On-Call integration sends your incidents to Splunk On-Call, formerly Vi
 
 ## Example Usage
 
-### Forward incidents to a Splunk On-Call routing key
+### Forward every incident
 
 ```terraform
-resource "betterstack_incidents_splunk_on_call_integration" "forward_incidents_to_a_splunk_on_call_routing_key" {
+resource "betterstack_incidents_splunk_on_call_integration" "forward_every_incident" {
   name = "Production alerts"
   url  = "https://alert.victorops.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/production"
 }
 ```
 
-### Forward only when an escalation policy step notifies Splunk On-Call
+### Only when a policy notifies it
 
 ```terraform
-resource "betterstack_incidents_splunk_on_call_integration" "forward_only_when_an_escalation_policy_step_notifies_splunk_on_call" {
+resource "betterstack_incidents_splunk_on_call_integration" "only_when_a_policy_notifies_it" {
   name                               = "Database escalations"
   url                                = "https://alert.victorops.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/database"
   notify_alongside_primary_responder = false
@@ -50,7 +50,7 @@ resource "betterstack_incidents_splunk_on_call_integration" "forward_only_when_a
 - `paused` (Boolean) Whether the integration is paused. A paused integration sends nothing to Splunk On-Call.
 - `team_name` (String) Name of the team that owns this integration.
 
--> Use only IDs from [List Splunk On-Call integrations](https://betterstack.com/docs/uptime/api/list-all-splunk-on-call-integrations/). Getting, updating or deleting a Splunk On-Call integration also accepts the ID of an outgoing webhook integration, and then acts on that webhook.
+-> Updating or deleting a Splunk On-Call integration with the ID of an outgoing webhook integration acts on that webhook. Use only IDs from [List Splunk On-Call integrations](https://betterstack.com/docs/uptime/api/list-all-splunk-on-call-integrations/).
 
 ## Import
 

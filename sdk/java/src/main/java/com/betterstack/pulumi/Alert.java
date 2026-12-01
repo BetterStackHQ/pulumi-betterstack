@@ -29,7 +29,7 @@ import javax.annotation.Nullable;
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -101,8 +101,6 @@ import javax.annotation.Nullable;
  * &gt; To pause an alert, update it with `paused: true`.
  * 
  * &gt; The `escalationTarget` attribute holds the ID of an escalation policy in Incidents.
- * 
- * &gt; With an OAuth token, the user needs the dashboards permission, and the alert&#39;s resource group can also deny access.
  * 
  * ## Import
  * 

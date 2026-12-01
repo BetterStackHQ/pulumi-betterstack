@@ -1,0 +1,1 @@
+terraform import betterstack_mysql.example 12345

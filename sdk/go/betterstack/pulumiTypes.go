@@ -2124,6 +2124,873 @@ func (o CatalogRelationAttributeArrayOutput) Index(i pulumi.IntInput) CatalogRel
 	}).(CatalogRelationAttributeOutput)
 }
 
+type ClickHouseEndpoint struct {
+	// The hostname to connect to from your private networks. The hostname resolves to the instance's addresses in those networks.
+	Hostname *string `pulumi:"hostname"`
+	// The ports the instance listens on.
+	Ports *ClickHouseEndpointPorts `pulumi:"ports"`
+	// The instance's addresses in the private networks attached to it.
+	PrivateIps []ClickHouseEndpointPrivateIp `pulumi:"privateIps"`
+	// The hostname to connect to from the internet, or null when `publicAccess` is false. The hostname resolves to the instance's public IP addresses.
+	PublicHostname *string `pulumi:"publicHostname"`
+	// The instance's public IP addresses. Empty when `publicAccess` is false.
+	PublicIps []ClickHouseEndpointPublicIp `pulumi:"publicIps"`
+}
+
+// ClickHouseEndpointInput is an input type that accepts ClickHouseEndpointArgs and ClickHouseEndpointOutput values.
+// You can construct a concrete instance of `ClickHouseEndpointInput` via:
+//
+//	ClickHouseEndpointArgs{...}
+type ClickHouseEndpointInput interface {
+	pulumi.Input
+
+	ToClickHouseEndpointOutput() ClickHouseEndpointOutput
+	ToClickHouseEndpointOutputWithContext(context.Context) ClickHouseEndpointOutput
+}
+
+type ClickHouseEndpointArgs struct {
+	// The hostname to connect to from your private networks. The hostname resolves to the instance's addresses in those networks.
+	Hostname pulumi.StringPtrInput `pulumi:"hostname"`
+	// The ports the instance listens on.
+	Ports ClickHouseEndpointPortsPtrInput `pulumi:"ports"`
+	// The instance's addresses in the private networks attached to it.
+	PrivateIps ClickHouseEndpointPrivateIpArrayInput `pulumi:"privateIps"`
+	// The hostname to connect to from the internet, or null when `publicAccess` is false. The hostname resolves to the instance's public IP addresses.
+	PublicHostname pulumi.StringPtrInput `pulumi:"publicHostname"`
+	// The instance's public IP addresses. Empty when `publicAccess` is false.
+	PublicIps ClickHouseEndpointPublicIpArrayInput `pulumi:"publicIps"`
+}
+
+func (ClickHouseEndpointArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClickHouseEndpoint)(nil)).Elem()
+}
+
+func (i ClickHouseEndpointArgs) ToClickHouseEndpointOutput() ClickHouseEndpointOutput {
+	return i.ToClickHouseEndpointOutputWithContext(context.Background())
+}
+
+func (i ClickHouseEndpointArgs) ToClickHouseEndpointOutputWithContext(ctx context.Context) ClickHouseEndpointOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClickHouseEndpointOutput)
+}
+
+func (i ClickHouseEndpointArgs) ToClickHouseEndpointPtrOutput() ClickHouseEndpointPtrOutput {
+	return i.ToClickHouseEndpointPtrOutputWithContext(context.Background())
+}
+
+func (i ClickHouseEndpointArgs) ToClickHouseEndpointPtrOutputWithContext(ctx context.Context) ClickHouseEndpointPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClickHouseEndpointOutput).ToClickHouseEndpointPtrOutputWithContext(ctx)
+}
+
+// ClickHouseEndpointPtrInput is an input type that accepts ClickHouseEndpointArgs, ClickHouseEndpointPtr and ClickHouseEndpointPtrOutput values.
+// You can construct a concrete instance of `ClickHouseEndpointPtrInput` via:
+//
+//	        ClickHouseEndpointArgs{...}
+//
+//	or:
+//
+//	        nil
+type ClickHouseEndpointPtrInput interface {
+	pulumi.Input
+
+	ToClickHouseEndpointPtrOutput() ClickHouseEndpointPtrOutput
+	ToClickHouseEndpointPtrOutputWithContext(context.Context) ClickHouseEndpointPtrOutput
+}
+
+type clickHouseEndpointPtrType ClickHouseEndpointArgs
+
+func ClickHouseEndpointPtr(v *ClickHouseEndpointArgs) ClickHouseEndpointPtrInput {
+	return (*clickHouseEndpointPtrType)(v)
+}
+
+func (*clickHouseEndpointPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClickHouseEndpoint)(nil)).Elem()
+}
+
+func (i *clickHouseEndpointPtrType) ToClickHouseEndpointPtrOutput() ClickHouseEndpointPtrOutput {
+	return i.ToClickHouseEndpointPtrOutputWithContext(context.Background())
+}
+
+func (i *clickHouseEndpointPtrType) ToClickHouseEndpointPtrOutputWithContext(ctx context.Context) ClickHouseEndpointPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClickHouseEndpointPtrOutput)
+}
+
+type ClickHouseEndpointOutput struct{ *pulumi.OutputState }
+
+func (ClickHouseEndpointOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClickHouseEndpoint)(nil)).Elem()
+}
+
+func (o ClickHouseEndpointOutput) ToClickHouseEndpointOutput() ClickHouseEndpointOutput {
+	return o
+}
+
+func (o ClickHouseEndpointOutput) ToClickHouseEndpointOutputWithContext(ctx context.Context) ClickHouseEndpointOutput {
+	return o
+}
+
+func (o ClickHouseEndpointOutput) ToClickHouseEndpointPtrOutput() ClickHouseEndpointPtrOutput {
+	return o.ToClickHouseEndpointPtrOutputWithContext(context.Background())
+}
+
+func (o ClickHouseEndpointOutput) ToClickHouseEndpointPtrOutputWithContext(ctx context.Context) ClickHouseEndpointPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClickHouseEndpoint) *ClickHouseEndpoint {
+		return &v
+	}).(ClickHouseEndpointPtrOutput)
+}
+
+// The hostname to connect to from your private networks. The hostname resolves to the instance's addresses in those networks.
+func (o ClickHouseEndpointOutput) Hostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClickHouseEndpoint) *string { return v.Hostname }).(pulumi.StringPtrOutput)
+}
+
+// The ports the instance listens on.
+func (o ClickHouseEndpointOutput) Ports() ClickHouseEndpointPortsPtrOutput {
+	return o.ApplyT(func(v ClickHouseEndpoint) *ClickHouseEndpointPorts { return v.Ports }).(ClickHouseEndpointPortsPtrOutput)
+}
+
+// The instance's addresses in the private networks attached to it.
+func (o ClickHouseEndpointOutput) PrivateIps() ClickHouseEndpointPrivateIpArrayOutput {
+	return o.ApplyT(func(v ClickHouseEndpoint) []ClickHouseEndpointPrivateIp { return v.PrivateIps }).(ClickHouseEndpointPrivateIpArrayOutput)
+}
+
+// The hostname to connect to from the internet, or null when `publicAccess` is false. The hostname resolves to the instance's public IP addresses.
+func (o ClickHouseEndpointOutput) PublicHostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClickHouseEndpoint) *string { return v.PublicHostname }).(pulumi.StringPtrOutput)
+}
+
+// The instance's public IP addresses. Empty when `publicAccess` is false.
+func (o ClickHouseEndpointOutput) PublicIps() ClickHouseEndpointPublicIpArrayOutput {
+	return o.ApplyT(func(v ClickHouseEndpoint) []ClickHouseEndpointPublicIp { return v.PublicIps }).(ClickHouseEndpointPublicIpArrayOutput)
+}
+
+type ClickHouseEndpointPtrOutput struct{ *pulumi.OutputState }
+
+func (ClickHouseEndpointPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClickHouseEndpoint)(nil)).Elem()
+}
+
+func (o ClickHouseEndpointPtrOutput) ToClickHouseEndpointPtrOutput() ClickHouseEndpointPtrOutput {
+	return o
+}
+
+func (o ClickHouseEndpointPtrOutput) ToClickHouseEndpointPtrOutputWithContext(ctx context.Context) ClickHouseEndpointPtrOutput {
+	return o
+}
+
+func (o ClickHouseEndpointPtrOutput) Elem() ClickHouseEndpointOutput {
+	return o.ApplyT(func(v *ClickHouseEndpoint) ClickHouseEndpoint {
+		if v != nil {
+			return *v
+		}
+		var ret ClickHouseEndpoint
+		return ret
+	}).(ClickHouseEndpointOutput)
+}
+
+// The hostname to connect to from your private networks. The hostname resolves to the instance's addresses in those networks.
+func (o ClickHouseEndpointPtrOutput) Hostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClickHouseEndpoint) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Hostname
+	}).(pulumi.StringPtrOutput)
+}
+
+// The ports the instance listens on.
+func (o ClickHouseEndpointPtrOutput) Ports() ClickHouseEndpointPortsPtrOutput {
+	return o.ApplyT(func(v *ClickHouseEndpoint) *ClickHouseEndpointPorts {
+		if v == nil {
+			return nil
+		}
+		return v.Ports
+	}).(ClickHouseEndpointPortsPtrOutput)
+}
+
+// The instance's addresses in the private networks attached to it.
+func (o ClickHouseEndpointPtrOutput) PrivateIps() ClickHouseEndpointPrivateIpArrayOutput {
+	return o.ApplyT(func(v *ClickHouseEndpoint) []ClickHouseEndpointPrivateIp {
+		if v == nil {
+			return nil
+		}
+		return v.PrivateIps
+	}).(ClickHouseEndpointPrivateIpArrayOutput)
+}
+
+// The hostname to connect to from the internet, or null when `publicAccess` is false. The hostname resolves to the instance's public IP addresses.
+func (o ClickHouseEndpointPtrOutput) PublicHostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClickHouseEndpoint) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PublicHostname
+	}).(pulumi.StringPtrOutput)
+}
+
+// The instance's public IP addresses. Empty when `publicAccess` is false.
+func (o ClickHouseEndpointPtrOutput) PublicIps() ClickHouseEndpointPublicIpArrayOutput {
+	return o.ApplyT(func(v *ClickHouseEndpoint) []ClickHouseEndpointPublicIp {
+		if v == nil {
+			return nil
+		}
+		return v.PublicIps
+	}).(ClickHouseEndpointPublicIpArrayOutput)
+}
+
+type ClickHouseEndpointPorts struct {
+	// The HTTP port, '8123'.
+	Http *int `pulumi:"http"`
+	// The HTTPS port, '8443'.
+	Https *int `pulumi:"https"`
+	// The native protocol port, '9000'.
+	Native *int `pulumi:"native"`
+	// The native protocol port with TLS, '9440'.
+	NativeTls *int `pulumi:"nativeTls"`
+}
+
+// ClickHouseEndpointPortsInput is an input type that accepts ClickHouseEndpointPortsArgs and ClickHouseEndpointPortsOutput values.
+// You can construct a concrete instance of `ClickHouseEndpointPortsInput` via:
+//
+//	ClickHouseEndpointPortsArgs{...}
+type ClickHouseEndpointPortsInput interface {
+	pulumi.Input
+
+	ToClickHouseEndpointPortsOutput() ClickHouseEndpointPortsOutput
+	ToClickHouseEndpointPortsOutputWithContext(context.Context) ClickHouseEndpointPortsOutput
+}
+
+type ClickHouseEndpointPortsArgs struct {
+	// The HTTP port, '8123'.
+	Http pulumi.IntPtrInput `pulumi:"http"`
+	// The HTTPS port, '8443'.
+	Https pulumi.IntPtrInput `pulumi:"https"`
+	// The native protocol port, '9000'.
+	Native pulumi.IntPtrInput `pulumi:"native"`
+	// The native protocol port with TLS, '9440'.
+	NativeTls pulumi.IntPtrInput `pulumi:"nativeTls"`
+}
+
+func (ClickHouseEndpointPortsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClickHouseEndpointPorts)(nil)).Elem()
+}
+
+func (i ClickHouseEndpointPortsArgs) ToClickHouseEndpointPortsOutput() ClickHouseEndpointPortsOutput {
+	return i.ToClickHouseEndpointPortsOutputWithContext(context.Background())
+}
+
+func (i ClickHouseEndpointPortsArgs) ToClickHouseEndpointPortsOutputWithContext(ctx context.Context) ClickHouseEndpointPortsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClickHouseEndpointPortsOutput)
+}
+
+func (i ClickHouseEndpointPortsArgs) ToClickHouseEndpointPortsPtrOutput() ClickHouseEndpointPortsPtrOutput {
+	return i.ToClickHouseEndpointPortsPtrOutputWithContext(context.Background())
+}
+
+func (i ClickHouseEndpointPortsArgs) ToClickHouseEndpointPortsPtrOutputWithContext(ctx context.Context) ClickHouseEndpointPortsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClickHouseEndpointPortsOutput).ToClickHouseEndpointPortsPtrOutputWithContext(ctx)
+}
+
+// ClickHouseEndpointPortsPtrInput is an input type that accepts ClickHouseEndpointPortsArgs, ClickHouseEndpointPortsPtr and ClickHouseEndpointPortsPtrOutput values.
+// You can construct a concrete instance of `ClickHouseEndpointPortsPtrInput` via:
+//
+//	        ClickHouseEndpointPortsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ClickHouseEndpointPortsPtrInput interface {
+	pulumi.Input
+
+	ToClickHouseEndpointPortsPtrOutput() ClickHouseEndpointPortsPtrOutput
+	ToClickHouseEndpointPortsPtrOutputWithContext(context.Context) ClickHouseEndpointPortsPtrOutput
+}
+
+type clickHouseEndpointPortsPtrType ClickHouseEndpointPortsArgs
+
+func ClickHouseEndpointPortsPtr(v *ClickHouseEndpointPortsArgs) ClickHouseEndpointPortsPtrInput {
+	return (*clickHouseEndpointPortsPtrType)(v)
+}
+
+func (*clickHouseEndpointPortsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClickHouseEndpointPorts)(nil)).Elem()
+}
+
+func (i *clickHouseEndpointPortsPtrType) ToClickHouseEndpointPortsPtrOutput() ClickHouseEndpointPortsPtrOutput {
+	return i.ToClickHouseEndpointPortsPtrOutputWithContext(context.Background())
+}
+
+func (i *clickHouseEndpointPortsPtrType) ToClickHouseEndpointPortsPtrOutputWithContext(ctx context.Context) ClickHouseEndpointPortsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClickHouseEndpointPortsPtrOutput)
+}
+
+type ClickHouseEndpointPortsOutput struct{ *pulumi.OutputState }
+
+func (ClickHouseEndpointPortsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClickHouseEndpointPorts)(nil)).Elem()
+}
+
+func (o ClickHouseEndpointPortsOutput) ToClickHouseEndpointPortsOutput() ClickHouseEndpointPortsOutput {
+	return o
+}
+
+func (o ClickHouseEndpointPortsOutput) ToClickHouseEndpointPortsOutputWithContext(ctx context.Context) ClickHouseEndpointPortsOutput {
+	return o
+}
+
+func (o ClickHouseEndpointPortsOutput) ToClickHouseEndpointPortsPtrOutput() ClickHouseEndpointPortsPtrOutput {
+	return o.ToClickHouseEndpointPortsPtrOutputWithContext(context.Background())
+}
+
+func (o ClickHouseEndpointPortsOutput) ToClickHouseEndpointPortsPtrOutputWithContext(ctx context.Context) ClickHouseEndpointPortsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClickHouseEndpointPorts) *ClickHouseEndpointPorts {
+		return &v
+	}).(ClickHouseEndpointPortsPtrOutput)
+}
+
+// The HTTP port, '8123'.
+func (o ClickHouseEndpointPortsOutput) Http() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ClickHouseEndpointPorts) *int { return v.Http }).(pulumi.IntPtrOutput)
+}
+
+// The HTTPS port, '8443'.
+func (o ClickHouseEndpointPortsOutput) Https() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ClickHouseEndpointPorts) *int { return v.Https }).(pulumi.IntPtrOutput)
+}
+
+// The native protocol port, '9000'.
+func (o ClickHouseEndpointPortsOutput) Native() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ClickHouseEndpointPorts) *int { return v.Native }).(pulumi.IntPtrOutput)
+}
+
+// The native protocol port with TLS, '9440'.
+func (o ClickHouseEndpointPortsOutput) NativeTls() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ClickHouseEndpointPorts) *int { return v.NativeTls }).(pulumi.IntPtrOutput)
+}
+
+type ClickHouseEndpointPortsPtrOutput struct{ *pulumi.OutputState }
+
+func (ClickHouseEndpointPortsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClickHouseEndpointPorts)(nil)).Elem()
+}
+
+func (o ClickHouseEndpointPortsPtrOutput) ToClickHouseEndpointPortsPtrOutput() ClickHouseEndpointPortsPtrOutput {
+	return o
+}
+
+func (o ClickHouseEndpointPortsPtrOutput) ToClickHouseEndpointPortsPtrOutputWithContext(ctx context.Context) ClickHouseEndpointPortsPtrOutput {
+	return o
+}
+
+func (o ClickHouseEndpointPortsPtrOutput) Elem() ClickHouseEndpointPortsOutput {
+	return o.ApplyT(func(v *ClickHouseEndpointPorts) ClickHouseEndpointPorts {
+		if v != nil {
+			return *v
+		}
+		var ret ClickHouseEndpointPorts
+		return ret
+	}).(ClickHouseEndpointPortsOutput)
+}
+
+// The HTTP port, '8123'.
+func (o ClickHouseEndpointPortsPtrOutput) Http() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ClickHouseEndpointPorts) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Http
+	}).(pulumi.IntPtrOutput)
+}
+
+// The HTTPS port, '8443'.
+func (o ClickHouseEndpointPortsPtrOutput) Https() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ClickHouseEndpointPorts) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Https
+	}).(pulumi.IntPtrOutput)
+}
+
+// The native protocol port, '9000'.
+func (o ClickHouseEndpointPortsPtrOutput) Native() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ClickHouseEndpointPorts) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Native
+	}).(pulumi.IntPtrOutput)
+}
+
+// The native protocol port with TLS, '9440'.
+func (o ClickHouseEndpointPortsPtrOutput) NativeTls() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ClickHouseEndpointPorts) *int {
+		if v == nil {
+			return nil
+		}
+		return v.NativeTls
+	}).(pulumi.IntPtrOutput)
+}
+
+type ClickHouseEndpointPrivateIp struct {
+	// The instance's IP address in that network.
+	IpAddress *string `pulumi:"ipAddress"`
+	// The ID of the private network.
+	NetworkId *string `pulumi:"networkId"`
+}
+
+// ClickHouseEndpointPrivateIpInput is an input type that accepts ClickHouseEndpointPrivateIpArgs and ClickHouseEndpointPrivateIpOutput values.
+// You can construct a concrete instance of `ClickHouseEndpointPrivateIpInput` via:
+//
+//	ClickHouseEndpointPrivateIpArgs{...}
+type ClickHouseEndpointPrivateIpInput interface {
+	pulumi.Input
+
+	ToClickHouseEndpointPrivateIpOutput() ClickHouseEndpointPrivateIpOutput
+	ToClickHouseEndpointPrivateIpOutputWithContext(context.Context) ClickHouseEndpointPrivateIpOutput
+}
+
+type ClickHouseEndpointPrivateIpArgs struct {
+	// The instance's IP address in that network.
+	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
+	// The ID of the private network.
+	NetworkId pulumi.StringPtrInput `pulumi:"networkId"`
+}
+
+func (ClickHouseEndpointPrivateIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClickHouseEndpointPrivateIp)(nil)).Elem()
+}
+
+func (i ClickHouseEndpointPrivateIpArgs) ToClickHouseEndpointPrivateIpOutput() ClickHouseEndpointPrivateIpOutput {
+	return i.ToClickHouseEndpointPrivateIpOutputWithContext(context.Background())
+}
+
+func (i ClickHouseEndpointPrivateIpArgs) ToClickHouseEndpointPrivateIpOutputWithContext(ctx context.Context) ClickHouseEndpointPrivateIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClickHouseEndpointPrivateIpOutput)
+}
+
+// ClickHouseEndpointPrivateIpArrayInput is an input type that accepts ClickHouseEndpointPrivateIpArray and ClickHouseEndpointPrivateIpArrayOutput values.
+// You can construct a concrete instance of `ClickHouseEndpointPrivateIpArrayInput` via:
+//
+//	ClickHouseEndpointPrivateIpArray{ ClickHouseEndpointPrivateIpArgs{...} }
+type ClickHouseEndpointPrivateIpArrayInput interface {
+	pulumi.Input
+
+	ToClickHouseEndpointPrivateIpArrayOutput() ClickHouseEndpointPrivateIpArrayOutput
+	ToClickHouseEndpointPrivateIpArrayOutputWithContext(context.Context) ClickHouseEndpointPrivateIpArrayOutput
+}
+
+type ClickHouseEndpointPrivateIpArray []ClickHouseEndpointPrivateIpInput
+
+func (ClickHouseEndpointPrivateIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ClickHouseEndpointPrivateIp)(nil)).Elem()
+}
+
+func (i ClickHouseEndpointPrivateIpArray) ToClickHouseEndpointPrivateIpArrayOutput() ClickHouseEndpointPrivateIpArrayOutput {
+	return i.ToClickHouseEndpointPrivateIpArrayOutputWithContext(context.Background())
+}
+
+func (i ClickHouseEndpointPrivateIpArray) ToClickHouseEndpointPrivateIpArrayOutputWithContext(ctx context.Context) ClickHouseEndpointPrivateIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClickHouseEndpointPrivateIpArrayOutput)
+}
+
+type ClickHouseEndpointPrivateIpOutput struct{ *pulumi.OutputState }
+
+func (ClickHouseEndpointPrivateIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClickHouseEndpointPrivateIp)(nil)).Elem()
+}
+
+func (o ClickHouseEndpointPrivateIpOutput) ToClickHouseEndpointPrivateIpOutput() ClickHouseEndpointPrivateIpOutput {
+	return o
+}
+
+func (o ClickHouseEndpointPrivateIpOutput) ToClickHouseEndpointPrivateIpOutputWithContext(ctx context.Context) ClickHouseEndpointPrivateIpOutput {
+	return o
+}
+
+// The instance's IP address in that network.
+func (o ClickHouseEndpointPrivateIpOutput) IpAddress() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClickHouseEndpointPrivateIp) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
+}
+
+// The ID of the private network.
+func (o ClickHouseEndpointPrivateIpOutput) NetworkId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClickHouseEndpointPrivateIp) *string { return v.NetworkId }).(pulumi.StringPtrOutput)
+}
+
+type ClickHouseEndpointPrivateIpArrayOutput struct{ *pulumi.OutputState }
+
+func (ClickHouseEndpointPrivateIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ClickHouseEndpointPrivateIp)(nil)).Elem()
+}
+
+func (o ClickHouseEndpointPrivateIpArrayOutput) ToClickHouseEndpointPrivateIpArrayOutput() ClickHouseEndpointPrivateIpArrayOutput {
+	return o
+}
+
+func (o ClickHouseEndpointPrivateIpArrayOutput) ToClickHouseEndpointPrivateIpArrayOutputWithContext(ctx context.Context) ClickHouseEndpointPrivateIpArrayOutput {
+	return o
+}
+
+func (o ClickHouseEndpointPrivateIpArrayOutput) Index(i pulumi.IntInput) ClickHouseEndpointPrivateIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ClickHouseEndpointPrivateIp {
+		return vs[0].([]ClickHouseEndpointPrivateIp)[vs[1].(int)]
+	}).(ClickHouseEndpointPrivateIpOutput)
+}
+
+type ClickHouseEndpointPublicIp struct {
+	// The public IP address.
+	Ip *string `pulumi:"ip"`
+	// The address type, 'ipv4' or 'ipv6'.
+	Type *string `pulumi:"type"`
+}
+
+// ClickHouseEndpointPublicIpInput is an input type that accepts ClickHouseEndpointPublicIpArgs and ClickHouseEndpointPublicIpOutput values.
+// You can construct a concrete instance of `ClickHouseEndpointPublicIpInput` via:
+//
+//	ClickHouseEndpointPublicIpArgs{...}
+type ClickHouseEndpointPublicIpInput interface {
+	pulumi.Input
+
+	ToClickHouseEndpointPublicIpOutput() ClickHouseEndpointPublicIpOutput
+	ToClickHouseEndpointPublicIpOutputWithContext(context.Context) ClickHouseEndpointPublicIpOutput
+}
+
+type ClickHouseEndpointPublicIpArgs struct {
+	// The public IP address.
+	Ip pulumi.StringPtrInput `pulumi:"ip"`
+	// The address type, 'ipv4' or 'ipv6'.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (ClickHouseEndpointPublicIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClickHouseEndpointPublicIp)(nil)).Elem()
+}
+
+func (i ClickHouseEndpointPublicIpArgs) ToClickHouseEndpointPublicIpOutput() ClickHouseEndpointPublicIpOutput {
+	return i.ToClickHouseEndpointPublicIpOutputWithContext(context.Background())
+}
+
+func (i ClickHouseEndpointPublicIpArgs) ToClickHouseEndpointPublicIpOutputWithContext(ctx context.Context) ClickHouseEndpointPublicIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClickHouseEndpointPublicIpOutput)
+}
+
+// ClickHouseEndpointPublicIpArrayInput is an input type that accepts ClickHouseEndpointPublicIpArray and ClickHouseEndpointPublicIpArrayOutput values.
+// You can construct a concrete instance of `ClickHouseEndpointPublicIpArrayInput` via:
+//
+//	ClickHouseEndpointPublicIpArray{ ClickHouseEndpointPublicIpArgs{...} }
+type ClickHouseEndpointPublicIpArrayInput interface {
+	pulumi.Input
+
+	ToClickHouseEndpointPublicIpArrayOutput() ClickHouseEndpointPublicIpArrayOutput
+	ToClickHouseEndpointPublicIpArrayOutputWithContext(context.Context) ClickHouseEndpointPublicIpArrayOutput
+}
+
+type ClickHouseEndpointPublicIpArray []ClickHouseEndpointPublicIpInput
+
+func (ClickHouseEndpointPublicIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ClickHouseEndpointPublicIp)(nil)).Elem()
+}
+
+func (i ClickHouseEndpointPublicIpArray) ToClickHouseEndpointPublicIpArrayOutput() ClickHouseEndpointPublicIpArrayOutput {
+	return i.ToClickHouseEndpointPublicIpArrayOutputWithContext(context.Background())
+}
+
+func (i ClickHouseEndpointPublicIpArray) ToClickHouseEndpointPublicIpArrayOutputWithContext(ctx context.Context) ClickHouseEndpointPublicIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClickHouseEndpointPublicIpArrayOutput)
+}
+
+type ClickHouseEndpointPublicIpOutput struct{ *pulumi.OutputState }
+
+func (ClickHouseEndpointPublicIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClickHouseEndpointPublicIp)(nil)).Elem()
+}
+
+func (o ClickHouseEndpointPublicIpOutput) ToClickHouseEndpointPublicIpOutput() ClickHouseEndpointPublicIpOutput {
+	return o
+}
+
+func (o ClickHouseEndpointPublicIpOutput) ToClickHouseEndpointPublicIpOutputWithContext(ctx context.Context) ClickHouseEndpointPublicIpOutput {
+	return o
+}
+
+// The public IP address.
+func (o ClickHouseEndpointPublicIpOutput) Ip() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClickHouseEndpointPublicIp) *string { return v.Ip }).(pulumi.StringPtrOutput)
+}
+
+// The address type, 'ipv4' or 'ipv6'.
+func (o ClickHouseEndpointPublicIpOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClickHouseEndpointPublicIp) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type ClickHouseEndpointPublicIpArrayOutput struct{ *pulumi.OutputState }
+
+func (ClickHouseEndpointPublicIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ClickHouseEndpointPublicIp)(nil)).Elem()
+}
+
+func (o ClickHouseEndpointPublicIpArrayOutput) ToClickHouseEndpointPublicIpArrayOutput() ClickHouseEndpointPublicIpArrayOutput {
+	return o
+}
+
+func (o ClickHouseEndpointPublicIpArrayOutput) ToClickHouseEndpointPublicIpArrayOutputWithContext(ctx context.Context) ClickHouseEndpointPublicIpArrayOutput {
+	return o
+}
+
+func (o ClickHouseEndpointPublicIpArrayOutput) Index(i pulumi.IntInput) ClickHouseEndpointPublicIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ClickHouseEndpointPublicIp {
+		return vs[0].([]ClickHouseEndpointPublicIp)[vs[1].(int)]
+	}).(ClickHouseEndpointPublicIpOutput)
+}
+
+type ClickHouseMember struct {
+	// When the member was created.
+	CreatedAt *string `pulumi:"createdAt"`
+	// The disk space the member uses, in bytes.
+	DiskUsedBytes *int `pulumi:"diskUsedBytes"`
+	// The member's ID.
+	Id *string `pulumi:"id"`
+	// The member's addresses in the attached private networks.
+	PrivateIps []ClickHouseMemberPrivateIp `pulumi:"privateIps"`
+	// The member's role, always 'primary'. Valid values: 'primary'.
+	Role *string `pulumi:"role"`
+	// The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+	Status *string `pulumi:"status"`
+}
+
+// ClickHouseMemberInput is an input type that accepts ClickHouseMemberArgs and ClickHouseMemberOutput values.
+// You can construct a concrete instance of `ClickHouseMemberInput` via:
+//
+//	ClickHouseMemberArgs{...}
+type ClickHouseMemberInput interface {
+	pulumi.Input
+
+	ToClickHouseMemberOutput() ClickHouseMemberOutput
+	ToClickHouseMemberOutputWithContext(context.Context) ClickHouseMemberOutput
+}
+
+type ClickHouseMemberArgs struct {
+	// When the member was created.
+	CreatedAt pulumi.StringPtrInput `pulumi:"createdAt"`
+	// The disk space the member uses, in bytes.
+	DiskUsedBytes pulumi.IntPtrInput `pulumi:"diskUsedBytes"`
+	// The member's ID.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// The member's addresses in the attached private networks.
+	PrivateIps ClickHouseMemberPrivateIpArrayInput `pulumi:"privateIps"`
+	// The member's role, always 'primary'. Valid values: 'primary'.
+	Role pulumi.StringPtrInput `pulumi:"role"`
+	// The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+	Status pulumi.StringPtrInput `pulumi:"status"`
+}
+
+func (ClickHouseMemberArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClickHouseMember)(nil)).Elem()
+}
+
+func (i ClickHouseMemberArgs) ToClickHouseMemberOutput() ClickHouseMemberOutput {
+	return i.ToClickHouseMemberOutputWithContext(context.Background())
+}
+
+func (i ClickHouseMemberArgs) ToClickHouseMemberOutputWithContext(ctx context.Context) ClickHouseMemberOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClickHouseMemberOutput)
+}
+
+// ClickHouseMemberArrayInput is an input type that accepts ClickHouseMemberArray and ClickHouseMemberArrayOutput values.
+// You can construct a concrete instance of `ClickHouseMemberArrayInput` via:
+//
+//	ClickHouseMemberArray{ ClickHouseMemberArgs{...} }
+type ClickHouseMemberArrayInput interface {
+	pulumi.Input
+
+	ToClickHouseMemberArrayOutput() ClickHouseMemberArrayOutput
+	ToClickHouseMemberArrayOutputWithContext(context.Context) ClickHouseMemberArrayOutput
+}
+
+type ClickHouseMemberArray []ClickHouseMemberInput
+
+func (ClickHouseMemberArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ClickHouseMember)(nil)).Elem()
+}
+
+func (i ClickHouseMemberArray) ToClickHouseMemberArrayOutput() ClickHouseMemberArrayOutput {
+	return i.ToClickHouseMemberArrayOutputWithContext(context.Background())
+}
+
+func (i ClickHouseMemberArray) ToClickHouseMemberArrayOutputWithContext(ctx context.Context) ClickHouseMemberArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClickHouseMemberArrayOutput)
+}
+
+type ClickHouseMemberOutput struct{ *pulumi.OutputState }
+
+func (ClickHouseMemberOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClickHouseMember)(nil)).Elem()
+}
+
+func (o ClickHouseMemberOutput) ToClickHouseMemberOutput() ClickHouseMemberOutput {
+	return o
+}
+
+func (o ClickHouseMemberOutput) ToClickHouseMemberOutputWithContext(ctx context.Context) ClickHouseMemberOutput {
+	return o
+}
+
+// When the member was created.
+func (o ClickHouseMemberOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClickHouseMember) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
+}
+
+// The disk space the member uses, in bytes.
+func (o ClickHouseMemberOutput) DiskUsedBytes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ClickHouseMember) *int { return v.DiskUsedBytes }).(pulumi.IntPtrOutput)
+}
+
+// The member's ID.
+func (o ClickHouseMemberOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClickHouseMember) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// The member's addresses in the attached private networks.
+func (o ClickHouseMemberOutput) PrivateIps() ClickHouseMemberPrivateIpArrayOutput {
+	return o.ApplyT(func(v ClickHouseMember) []ClickHouseMemberPrivateIp { return v.PrivateIps }).(ClickHouseMemberPrivateIpArrayOutput)
+}
+
+// The member's role, always 'primary'. Valid values: 'primary'.
+func (o ClickHouseMemberOutput) Role() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClickHouseMember) *string { return v.Role }).(pulumi.StringPtrOutput)
+}
+
+// The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+func (o ClickHouseMemberOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClickHouseMember) *string { return v.Status }).(pulumi.StringPtrOutput)
+}
+
+type ClickHouseMemberArrayOutput struct{ *pulumi.OutputState }
+
+func (ClickHouseMemberArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ClickHouseMember)(nil)).Elem()
+}
+
+func (o ClickHouseMemberArrayOutput) ToClickHouseMemberArrayOutput() ClickHouseMemberArrayOutput {
+	return o
+}
+
+func (o ClickHouseMemberArrayOutput) ToClickHouseMemberArrayOutputWithContext(ctx context.Context) ClickHouseMemberArrayOutput {
+	return o
+}
+
+func (o ClickHouseMemberArrayOutput) Index(i pulumi.IntInput) ClickHouseMemberOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ClickHouseMember {
+		return vs[0].([]ClickHouseMember)[vs[1].(int)]
+	}).(ClickHouseMemberOutput)
+}
+
+type ClickHouseMemberPrivateIp struct {
+	// The member's IP address in that network.
+	IpAddress *string `pulumi:"ipAddress"`
+	// The ID of the private network.
+	NetworkId *string `pulumi:"networkId"`
+}
+
+// ClickHouseMemberPrivateIpInput is an input type that accepts ClickHouseMemberPrivateIpArgs and ClickHouseMemberPrivateIpOutput values.
+// You can construct a concrete instance of `ClickHouseMemberPrivateIpInput` via:
+//
+//	ClickHouseMemberPrivateIpArgs{...}
+type ClickHouseMemberPrivateIpInput interface {
+	pulumi.Input
+
+	ToClickHouseMemberPrivateIpOutput() ClickHouseMemberPrivateIpOutput
+	ToClickHouseMemberPrivateIpOutputWithContext(context.Context) ClickHouseMemberPrivateIpOutput
+}
+
+type ClickHouseMemberPrivateIpArgs struct {
+	// The member's IP address in that network.
+	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
+	// The ID of the private network.
+	NetworkId pulumi.StringPtrInput `pulumi:"networkId"`
+}
+
+func (ClickHouseMemberPrivateIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClickHouseMemberPrivateIp)(nil)).Elem()
+}
+
+func (i ClickHouseMemberPrivateIpArgs) ToClickHouseMemberPrivateIpOutput() ClickHouseMemberPrivateIpOutput {
+	return i.ToClickHouseMemberPrivateIpOutputWithContext(context.Background())
+}
+
+func (i ClickHouseMemberPrivateIpArgs) ToClickHouseMemberPrivateIpOutputWithContext(ctx context.Context) ClickHouseMemberPrivateIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClickHouseMemberPrivateIpOutput)
+}
+
+// ClickHouseMemberPrivateIpArrayInput is an input type that accepts ClickHouseMemberPrivateIpArray and ClickHouseMemberPrivateIpArrayOutput values.
+// You can construct a concrete instance of `ClickHouseMemberPrivateIpArrayInput` via:
+//
+//	ClickHouseMemberPrivateIpArray{ ClickHouseMemberPrivateIpArgs{...} }
+type ClickHouseMemberPrivateIpArrayInput interface {
+	pulumi.Input
+
+	ToClickHouseMemberPrivateIpArrayOutput() ClickHouseMemberPrivateIpArrayOutput
+	ToClickHouseMemberPrivateIpArrayOutputWithContext(context.Context) ClickHouseMemberPrivateIpArrayOutput
+}
+
+type ClickHouseMemberPrivateIpArray []ClickHouseMemberPrivateIpInput
+
+func (ClickHouseMemberPrivateIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ClickHouseMemberPrivateIp)(nil)).Elem()
+}
+
+func (i ClickHouseMemberPrivateIpArray) ToClickHouseMemberPrivateIpArrayOutput() ClickHouseMemberPrivateIpArrayOutput {
+	return i.ToClickHouseMemberPrivateIpArrayOutputWithContext(context.Background())
+}
+
+func (i ClickHouseMemberPrivateIpArray) ToClickHouseMemberPrivateIpArrayOutputWithContext(ctx context.Context) ClickHouseMemberPrivateIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClickHouseMemberPrivateIpArrayOutput)
+}
+
+type ClickHouseMemberPrivateIpOutput struct{ *pulumi.OutputState }
+
+func (ClickHouseMemberPrivateIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClickHouseMemberPrivateIp)(nil)).Elem()
+}
+
+func (o ClickHouseMemberPrivateIpOutput) ToClickHouseMemberPrivateIpOutput() ClickHouseMemberPrivateIpOutput {
+	return o
+}
+
+func (o ClickHouseMemberPrivateIpOutput) ToClickHouseMemberPrivateIpOutputWithContext(ctx context.Context) ClickHouseMemberPrivateIpOutput {
+	return o
+}
+
+// The member's IP address in that network.
+func (o ClickHouseMemberPrivateIpOutput) IpAddress() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClickHouseMemberPrivateIp) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
+}
+
+// The ID of the private network.
+func (o ClickHouseMemberPrivateIpOutput) NetworkId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClickHouseMemberPrivateIp) *string { return v.NetworkId }).(pulumi.StringPtrOutput)
+}
+
+type ClickHouseMemberPrivateIpArrayOutput struct{ *pulumi.OutputState }
+
+func (ClickHouseMemberPrivateIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ClickHouseMemberPrivateIp)(nil)).Elem()
+}
+
+func (o ClickHouseMemberPrivateIpArrayOutput) ToClickHouseMemberPrivateIpArrayOutput() ClickHouseMemberPrivateIpArrayOutput {
+	return o
+}
+
+func (o ClickHouseMemberPrivateIpArrayOutput) ToClickHouseMemberPrivateIpArrayOutputWithContext(ctx context.Context) ClickHouseMemberPrivateIpArrayOutput {
+	return o
+}
+
+func (o ClickHouseMemberPrivateIpArrayOutput) Index(i pulumi.IntInput) ClickHouseMemberPrivateIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ClickHouseMemberPrivateIp {
+		return vs[0].([]ClickHouseMemberPrivateIp)[vs[1].(int)]
+	}).(ClickHouseMemberPrivateIpOutput)
+}
+
 type CollectorConfiguration struct {
 	// How many events the collector's memory buffer holds before it moves them to disk. Defaults to 10000.
 	BufferMaxEvents *int `pulumi:"bufferMaxEvents"`
@@ -3539,6 +4406,811 @@ func (o CollectorServiceFieldArrayOutput) Index(i pulumi.IntInput) CollectorServ
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) CollectorServiceField {
 		return vs[0].([]CollectorServiceField)[vs[1].(int)]
 	}).(CollectorServiceFieldOutput)
+}
+
+type CollectorTargetAnnotations struct {
+	// Where the collector gets the API key. Present only for 'elasticsearch' targets.
+	ApiKey *CollectorTargetAnnotationsApiKey `pulumi:"apiKey"`
+	// The annotation keys that apply to the target, each with the Kubernetes object it's on. A key whose value isn't valid is listed too, and the collector ignores it.
+	Keys []CollectorTargetAnnotationsKey `pulumi:"keys"`
+	// Where the collector gets the password.
+	Password *CollectorTargetAnnotationsPassword `pulumi:"password"`
+	// The connection scheme the collector uses, from an annotation or the default 'http'. Present only for 'elasticsearch' targets. Valid values: 'http', 'https'.
+	Scheme *string `pulumi:"scheme"`
+	// The SSL mode the collector uses, from an annotation or the default 'disable'. Present only for 'postgres', 'pgbouncer' and 'pgcat' targets. 'disable': Connects without SSL. 'require': Connects over SSL without verifying the server's certificate. `verify-ca`: Connects over SSL and checks that a trusted certificate authority signed the server's certificate.
+	SslMode *string `pulumi:"sslMode"`
+	// The TLS mode the collector uses, from an annotation or the default false. Present only for 'mysql' targets. false: Connects without TLS. true: Connects over TLS and verifies the server's certificate. `skip-verify`: Connects over TLS without verifying the server's certificate. 'preferred': Uses TLS when the server supports it, without verifying the server's certificate.
+	Tls *string `pulumi:"tls"`
+	// Where the collector gets the username.
+	Username *CollectorTargetAnnotationsUsername `pulumi:"username"`
+}
+
+// CollectorTargetAnnotationsInput is an input type that accepts CollectorTargetAnnotationsArgs and CollectorTargetAnnotationsOutput values.
+// You can construct a concrete instance of `CollectorTargetAnnotationsInput` via:
+//
+//	CollectorTargetAnnotationsArgs{...}
+type CollectorTargetAnnotationsInput interface {
+	pulumi.Input
+
+	ToCollectorTargetAnnotationsOutput() CollectorTargetAnnotationsOutput
+	ToCollectorTargetAnnotationsOutputWithContext(context.Context) CollectorTargetAnnotationsOutput
+}
+
+type CollectorTargetAnnotationsArgs struct {
+	// Where the collector gets the API key. Present only for 'elasticsearch' targets.
+	ApiKey CollectorTargetAnnotationsApiKeyPtrInput `pulumi:"apiKey"`
+	// The annotation keys that apply to the target, each with the Kubernetes object it's on. A key whose value isn't valid is listed too, and the collector ignores it.
+	Keys CollectorTargetAnnotationsKeyArrayInput `pulumi:"keys"`
+	// Where the collector gets the password.
+	Password CollectorTargetAnnotationsPasswordPtrInput `pulumi:"password"`
+	// The connection scheme the collector uses, from an annotation or the default 'http'. Present only for 'elasticsearch' targets. Valid values: 'http', 'https'.
+	Scheme pulumi.StringPtrInput `pulumi:"scheme"`
+	// The SSL mode the collector uses, from an annotation or the default 'disable'. Present only for 'postgres', 'pgbouncer' and 'pgcat' targets. 'disable': Connects without SSL. 'require': Connects over SSL without verifying the server's certificate. `verify-ca`: Connects over SSL and checks that a trusted certificate authority signed the server's certificate.
+	SslMode pulumi.StringPtrInput `pulumi:"sslMode"`
+	// The TLS mode the collector uses, from an annotation or the default false. Present only for 'mysql' targets. false: Connects without TLS. true: Connects over TLS and verifies the server's certificate. `skip-verify`: Connects over TLS without verifying the server's certificate. 'preferred': Uses TLS when the server supports it, without verifying the server's certificate.
+	Tls pulumi.StringPtrInput `pulumi:"tls"`
+	// Where the collector gets the username.
+	Username CollectorTargetAnnotationsUsernamePtrInput `pulumi:"username"`
+}
+
+func (CollectorTargetAnnotationsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CollectorTargetAnnotations)(nil)).Elem()
+}
+
+func (i CollectorTargetAnnotationsArgs) ToCollectorTargetAnnotationsOutput() CollectorTargetAnnotationsOutput {
+	return i.ToCollectorTargetAnnotationsOutputWithContext(context.Background())
+}
+
+func (i CollectorTargetAnnotationsArgs) ToCollectorTargetAnnotationsOutputWithContext(ctx context.Context) CollectorTargetAnnotationsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CollectorTargetAnnotationsOutput)
+}
+
+func (i CollectorTargetAnnotationsArgs) ToCollectorTargetAnnotationsPtrOutput() CollectorTargetAnnotationsPtrOutput {
+	return i.ToCollectorTargetAnnotationsPtrOutputWithContext(context.Background())
+}
+
+func (i CollectorTargetAnnotationsArgs) ToCollectorTargetAnnotationsPtrOutputWithContext(ctx context.Context) CollectorTargetAnnotationsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CollectorTargetAnnotationsOutput).ToCollectorTargetAnnotationsPtrOutputWithContext(ctx)
+}
+
+// CollectorTargetAnnotationsPtrInput is an input type that accepts CollectorTargetAnnotationsArgs, CollectorTargetAnnotationsPtr and CollectorTargetAnnotationsPtrOutput values.
+// You can construct a concrete instance of `CollectorTargetAnnotationsPtrInput` via:
+//
+//	        CollectorTargetAnnotationsArgs{...}
+//
+//	or:
+//
+//	        nil
+type CollectorTargetAnnotationsPtrInput interface {
+	pulumi.Input
+
+	ToCollectorTargetAnnotationsPtrOutput() CollectorTargetAnnotationsPtrOutput
+	ToCollectorTargetAnnotationsPtrOutputWithContext(context.Context) CollectorTargetAnnotationsPtrOutput
+}
+
+type collectorTargetAnnotationsPtrType CollectorTargetAnnotationsArgs
+
+func CollectorTargetAnnotationsPtr(v *CollectorTargetAnnotationsArgs) CollectorTargetAnnotationsPtrInput {
+	return (*collectorTargetAnnotationsPtrType)(v)
+}
+
+func (*collectorTargetAnnotationsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CollectorTargetAnnotations)(nil)).Elem()
+}
+
+func (i *collectorTargetAnnotationsPtrType) ToCollectorTargetAnnotationsPtrOutput() CollectorTargetAnnotationsPtrOutput {
+	return i.ToCollectorTargetAnnotationsPtrOutputWithContext(context.Background())
+}
+
+func (i *collectorTargetAnnotationsPtrType) ToCollectorTargetAnnotationsPtrOutputWithContext(ctx context.Context) CollectorTargetAnnotationsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CollectorTargetAnnotationsPtrOutput)
+}
+
+type CollectorTargetAnnotationsOutput struct{ *pulumi.OutputState }
+
+func (CollectorTargetAnnotationsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CollectorTargetAnnotations)(nil)).Elem()
+}
+
+func (o CollectorTargetAnnotationsOutput) ToCollectorTargetAnnotationsOutput() CollectorTargetAnnotationsOutput {
+	return o
+}
+
+func (o CollectorTargetAnnotationsOutput) ToCollectorTargetAnnotationsOutputWithContext(ctx context.Context) CollectorTargetAnnotationsOutput {
+	return o
+}
+
+func (o CollectorTargetAnnotationsOutput) ToCollectorTargetAnnotationsPtrOutput() CollectorTargetAnnotationsPtrOutput {
+	return o.ToCollectorTargetAnnotationsPtrOutputWithContext(context.Background())
+}
+
+func (o CollectorTargetAnnotationsOutput) ToCollectorTargetAnnotationsPtrOutputWithContext(ctx context.Context) CollectorTargetAnnotationsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CollectorTargetAnnotations) *CollectorTargetAnnotations {
+		return &v
+	}).(CollectorTargetAnnotationsPtrOutput)
+}
+
+// Where the collector gets the API key. Present only for 'elasticsearch' targets.
+func (o CollectorTargetAnnotationsOutput) ApiKey() CollectorTargetAnnotationsApiKeyPtrOutput {
+	return o.ApplyT(func(v CollectorTargetAnnotations) *CollectorTargetAnnotationsApiKey { return v.ApiKey }).(CollectorTargetAnnotationsApiKeyPtrOutput)
+}
+
+// The annotation keys that apply to the target, each with the Kubernetes object it's on. A key whose value isn't valid is listed too, and the collector ignores it.
+func (o CollectorTargetAnnotationsOutput) Keys() CollectorTargetAnnotationsKeyArrayOutput {
+	return o.ApplyT(func(v CollectorTargetAnnotations) []CollectorTargetAnnotationsKey { return v.Keys }).(CollectorTargetAnnotationsKeyArrayOutput)
+}
+
+// Where the collector gets the password.
+func (o CollectorTargetAnnotationsOutput) Password() CollectorTargetAnnotationsPasswordPtrOutput {
+	return o.ApplyT(func(v CollectorTargetAnnotations) *CollectorTargetAnnotationsPassword { return v.Password }).(CollectorTargetAnnotationsPasswordPtrOutput)
+}
+
+// The connection scheme the collector uses, from an annotation or the default 'http'. Present only for 'elasticsearch' targets. Valid values: 'http', 'https'.
+func (o CollectorTargetAnnotationsOutput) Scheme() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CollectorTargetAnnotations) *string { return v.Scheme }).(pulumi.StringPtrOutput)
+}
+
+// The SSL mode the collector uses, from an annotation or the default 'disable'. Present only for 'postgres', 'pgbouncer' and 'pgcat' targets. 'disable': Connects without SSL. 'require': Connects over SSL without verifying the server's certificate. `verify-ca`: Connects over SSL and checks that a trusted certificate authority signed the server's certificate.
+func (o CollectorTargetAnnotationsOutput) SslMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CollectorTargetAnnotations) *string { return v.SslMode }).(pulumi.StringPtrOutput)
+}
+
+// The TLS mode the collector uses, from an annotation or the default false. Present only for 'mysql' targets. false: Connects without TLS. true: Connects over TLS and verifies the server's certificate. `skip-verify`: Connects over TLS without verifying the server's certificate. 'preferred': Uses TLS when the server supports it, without verifying the server's certificate.
+func (o CollectorTargetAnnotationsOutput) Tls() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CollectorTargetAnnotations) *string { return v.Tls }).(pulumi.StringPtrOutput)
+}
+
+// Where the collector gets the username.
+func (o CollectorTargetAnnotationsOutput) Username() CollectorTargetAnnotationsUsernamePtrOutput {
+	return o.ApplyT(func(v CollectorTargetAnnotations) *CollectorTargetAnnotationsUsername { return v.Username }).(CollectorTargetAnnotationsUsernamePtrOutput)
+}
+
+type CollectorTargetAnnotationsPtrOutput struct{ *pulumi.OutputState }
+
+func (CollectorTargetAnnotationsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CollectorTargetAnnotations)(nil)).Elem()
+}
+
+func (o CollectorTargetAnnotationsPtrOutput) ToCollectorTargetAnnotationsPtrOutput() CollectorTargetAnnotationsPtrOutput {
+	return o
+}
+
+func (o CollectorTargetAnnotationsPtrOutput) ToCollectorTargetAnnotationsPtrOutputWithContext(ctx context.Context) CollectorTargetAnnotationsPtrOutput {
+	return o
+}
+
+func (o CollectorTargetAnnotationsPtrOutput) Elem() CollectorTargetAnnotationsOutput {
+	return o.ApplyT(func(v *CollectorTargetAnnotations) CollectorTargetAnnotations {
+		if v != nil {
+			return *v
+		}
+		var ret CollectorTargetAnnotations
+		return ret
+	}).(CollectorTargetAnnotationsOutput)
+}
+
+// Where the collector gets the API key. Present only for 'elasticsearch' targets.
+func (o CollectorTargetAnnotationsPtrOutput) ApiKey() CollectorTargetAnnotationsApiKeyPtrOutput {
+	return o.ApplyT(func(v *CollectorTargetAnnotations) *CollectorTargetAnnotationsApiKey {
+		if v == nil {
+			return nil
+		}
+		return v.ApiKey
+	}).(CollectorTargetAnnotationsApiKeyPtrOutput)
+}
+
+// The annotation keys that apply to the target, each with the Kubernetes object it's on. A key whose value isn't valid is listed too, and the collector ignores it.
+func (o CollectorTargetAnnotationsPtrOutput) Keys() CollectorTargetAnnotationsKeyArrayOutput {
+	return o.ApplyT(func(v *CollectorTargetAnnotations) []CollectorTargetAnnotationsKey {
+		if v == nil {
+			return nil
+		}
+		return v.Keys
+	}).(CollectorTargetAnnotationsKeyArrayOutput)
+}
+
+// Where the collector gets the password.
+func (o CollectorTargetAnnotationsPtrOutput) Password() CollectorTargetAnnotationsPasswordPtrOutput {
+	return o.ApplyT(func(v *CollectorTargetAnnotations) *CollectorTargetAnnotationsPassword {
+		if v == nil {
+			return nil
+		}
+		return v.Password
+	}).(CollectorTargetAnnotationsPasswordPtrOutput)
+}
+
+// The connection scheme the collector uses, from an annotation or the default 'http'. Present only for 'elasticsearch' targets. Valid values: 'http', 'https'.
+func (o CollectorTargetAnnotationsPtrOutput) Scheme() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CollectorTargetAnnotations) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Scheme
+	}).(pulumi.StringPtrOutput)
+}
+
+// The SSL mode the collector uses, from an annotation or the default 'disable'. Present only for 'postgres', 'pgbouncer' and 'pgcat' targets. 'disable': Connects without SSL. 'require': Connects over SSL without verifying the server's certificate. `verify-ca`: Connects over SSL and checks that a trusted certificate authority signed the server's certificate.
+func (o CollectorTargetAnnotationsPtrOutput) SslMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CollectorTargetAnnotations) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SslMode
+	}).(pulumi.StringPtrOutput)
+}
+
+// The TLS mode the collector uses, from an annotation or the default false. Present only for 'mysql' targets. false: Connects without TLS. true: Connects over TLS and verifies the server's certificate. `skip-verify`: Connects over TLS without verifying the server's certificate. 'preferred': Uses TLS when the server supports it, without verifying the server's certificate.
+func (o CollectorTargetAnnotationsPtrOutput) Tls() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CollectorTargetAnnotations) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Tls
+	}).(pulumi.StringPtrOutput)
+}
+
+// Where the collector gets the username.
+func (o CollectorTargetAnnotationsPtrOutput) Username() CollectorTargetAnnotationsUsernamePtrOutput {
+	return o.ApplyT(func(v *CollectorTargetAnnotations) *CollectorTargetAnnotationsUsername {
+		if v == nil {
+			return nil
+		}
+		return v.Username
+	}).(CollectorTargetAnnotationsUsernamePtrOutput)
+}
+
+type CollectorTargetAnnotationsApiKey struct {
+	// Where the value comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the value directly. 'secret': The value comes from a Kubernetes Secret.
+	Source *string `pulumi:"source"`
+}
+
+// CollectorTargetAnnotationsApiKeyInput is an input type that accepts CollectorTargetAnnotationsApiKeyArgs and CollectorTargetAnnotationsApiKeyOutput values.
+// You can construct a concrete instance of `CollectorTargetAnnotationsApiKeyInput` via:
+//
+//	CollectorTargetAnnotationsApiKeyArgs{...}
+type CollectorTargetAnnotationsApiKeyInput interface {
+	pulumi.Input
+
+	ToCollectorTargetAnnotationsApiKeyOutput() CollectorTargetAnnotationsApiKeyOutput
+	ToCollectorTargetAnnotationsApiKeyOutputWithContext(context.Context) CollectorTargetAnnotationsApiKeyOutput
+}
+
+type CollectorTargetAnnotationsApiKeyArgs struct {
+	// Where the value comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the value directly. 'secret': The value comes from a Kubernetes Secret.
+	Source pulumi.StringPtrInput `pulumi:"source"`
+}
+
+func (CollectorTargetAnnotationsApiKeyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CollectorTargetAnnotationsApiKey)(nil)).Elem()
+}
+
+func (i CollectorTargetAnnotationsApiKeyArgs) ToCollectorTargetAnnotationsApiKeyOutput() CollectorTargetAnnotationsApiKeyOutput {
+	return i.ToCollectorTargetAnnotationsApiKeyOutputWithContext(context.Background())
+}
+
+func (i CollectorTargetAnnotationsApiKeyArgs) ToCollectorTargetAnnotationsApiKeyOutputWithContext(ctx context.Context) CollectorTargetAnnotationsApiKeyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CollectorTargetAnnotationsApiKeyOutput)
+}
+
+func (i CollectorTargetAnnotationsApiKeyArgs) ToCollectorTargetAnnotationsApiKeyPtrOutput() CollectorTargetAnnotationsApiKeyPtrOutput {
+	return i.ToCollectorTargetAnnotationsApiKeyPtrOutputWithContext(context.Background())
+}
+
+func (i CollectorTargetAnnotationsApiKeyArgs) ToCollectorTargetAnnotationsApiKeyPtrOutputWithContext(ctx context.Context) CollectorTargetAnnotationsApiKeyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CollectorTargetAnnotationsApiKeyOutput).ToCollectorTargetAnnotationsApiKeyPtrOutputWithContext(ctx)
+}
+
+// CollectorTargetAnnotationsApiKeyPtrInput is an input type that accepts CollectorTargetAnnotationsApiKeyArgs, CollectorTargetAnnotationsApiKeyPtr and CollectorTargetAnnotationsApiKeyPtrOutput values.
+// You can construct a concrete instance of `CollectorTargetAnnotationsApiKeyPtrInput` via:
+//
+//	        CollectorTargetAnnotationsApiKeyArgs{...}
+//
+//	or:
+//
+//	        nil
+type CollectorTargetAnnotationsApiKeyPtrInput interface {
+	pulumi.Input
+
+	ToCollectorTargetAnnotationsApiKeyPtrOutput() CollectorTargetAnnotationsApiKeyPtrOutput
+	ToCollectorTargetAnnotationsApiKeyPtrOutputWithContext(context.Context) CollectorTargetAnnotationsApiKeyPtrOutput
+}
+
+type collectorTargetAnnotationsApiKeyPtrType CollectorTargetAnnotationsApiKeyArgs
+
+func CollectorTargetAnnotationsApiKeyPtr(v *CollectorTargetAnnotationsApiKeyArgs) CollectorTargetAnnotationsApiKeyPtrInput {
+	return (*collectorTargetAnnotationsApiKeyPtrType)(v)
+}
+
+func (*collectorTargetAnnotationsApiKeyPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CollectorTargetAnnotationsApiKey)(nil)).Elem()
+}
+
+func (i *collectorTargetAnnotationsApiKeyPtrType) ToCollectorTargetAnnotationsApiKeyPtrOutput() CollectorTargetAnnotationsApiKeyPtrOutput {
+	return i.ToCollectorTargetAnnotationsApiKeyPtrOutputWithContext(context.Background())
+}
+
+func (i *collectorTargetAnnotationsApiKeyPtrType) ToCollectorTargetAnnotationsApiKeyPtrOutputWithContext(ctx context.Context) CollectorTargetAnnotationsApiKeyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CollectorTargetAnnotationsApiKeyPtrOutput)
+}
+
+type CollectorTargetAnnotationsApiKeyOutput struct{ *pulumi.OutputState }
+
+func (CollectorTargetAnnotationsApiKeyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CollectorTargetAnnotationsApiKey)(nil)).Elem()
+}
+
+func (o CollectorTargetAnnotationsApiKeyOutput) ToCollectorTargetAnnotationsApiKeyOutput() CollectorTargetAnnotationsApiKeyOutput {
+	return o
+}
+
+func (o CollectorTargetAnnotationsApiKeyOutput) ToCollectorTargetAnnotationsApiKeyOutputWithContext(ctx context.Context) CollectorTargetAnnotationsApiKeyOutput {
+	return o
+}
+
+func (o CollectorTargetAnnotationsApiKeyOutput) ToCollectorTargetAnnotationsApiKeyPtrOutput() CollectorTargetAnnotationsApiKeyPtrOutput {
+	return o.ToCollectorTargetAnnotationsApiKeyPtrOutputWithContext(context.Background())
+}
+
+func (o CollectorTargetAnnotationsApiKeyOutput) ToCollectorTargetAnnotationsApiKeyPtrOutputWithContext(ctx context.Context) CollectorTargetAnnotationsApiKeyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CollectorTargetAnnotationsApiKey) *CollectorTargetAnnotationsApiKey {
+		return &v
+	}).(CollectorTargetAnnotationsApiKeyPtrOutput)
+}
+
+// Where the value comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the value directly. 'secret': The value comes from a Kubernetes Secret.
+func (o CollectorTargetAnnotationsApiKeyOutput) Source() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CollectorTargetAnnotationsApiKey) *string { return v.Source }).(pulumi.StringPtrOutput)
+}
+
+type CollectorTargetAnnotationsApiKeyPtrOutput struct{ *pulumi.OutputState }
+
+func (CollectorTargetAnnotationsApiKeyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CollectorTargetAnnotationsApiKey)(nil)).Elem()
+}
+
+func (o CollectorTargetAnnotationsApiKeyPtrOutput) ToCollectorTargetAnnotationsApiKeyPtrOutput() CollectorTargetAnnotationsApiKeyPtrOutput {
+	return o
+}
+
+func (o CollectorTargetAnnotationsApiKeyPtrOutput) ToCollectorTargetAnnotationsApiKeyPtrOutputWithContext(ctx context.Context) CollectorTargetAnnotationsApiKeyPtrOutput {
+	return o
+}
+
+func (o CollectorTargetAnnotationsApiKeyPtrOutput) Elem() CollectorTargetAnnotationsApiKeyOutput {
+	return o.ApplyT(func(v *CollectorTargetAnnotationsApiKey) CollectorTargetAnnotationsApiKey {
+		if v != nil {
+			return *v
+		}
+		var ret CollectorTargetAnnotationsApiKey
+		return ret
+	}).(CollectorTargetAnnotationsApiKeyOutput)
+}
+
+// Where the value comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the value directly. 'secret': The value comes from a Kubernetes Secret.
+func (o CollectorTargetAnnotationsApiKeyPtrOutput) Source() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CollectorTargetAnnotationsApiKey) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Source
+	}).(pulumi.StringPtrOutput)
+}
+
+type CollectorTargetAnnotationsKey struct {
+	// The annotation key, such as `betterstack.com/postgres-secret-name`.
+	Key *string `pulumi:"key"`
+	// The kind of Kubernetes object the annotation is on, or null for an object of another kind. Valid values: `Deployment`, `StatefulSet`, `DaemonSet`, `Namespace`.
+	Kind *string `pulumi:"kind"`
+	// The name of the object. When `kind` is null, `name` holds the object's full reference, such as `shop/CronJob/backup`.
+	Name *string `pulumi:"name"`
+	// The namespace of the object. Present only for a `Deployment`, `StatefulSet` or `DaemonSet`.
+	Namespace *string `pulumi:"namespace"`
+}
+
+// CollectorTargetAnnotationsKeyInput is an input type that accepts CollectorTargetAnnotationsKeyArgs and CollectorTargetAnnotationsKeyOutput values.
+// You can construct a concrete instance of `CollectorTargetAnnotationsKeyInput` via:
+//
+//	CollectorTargetAnnotationsKeyArgs{...}
+type CollectorTargetAnnotationsKeyInput interface {
+	pulumi.Input
+
+	ToCollectorTargetAnnotationsKeyOutput() CollectorTargetAnnotationsKeyOutput
+	ToCollectorTargetAnnotationsKeyOutputWithContext(context.Context) CollectorTargetAnnotationsKeyOutput
+}
+
+type CollectorTargetAnnotationsKeyArgs struct {
+	// The annotation key, such as `betterstack.com/postgres-secret-name`.
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// The kind of Kubernetes object the annotation is on, or null for an object of another kind. Valid values: `Deployment`, `StatefulSet`, `DaemonSet`, `Namespace`.
+	Kind pulumi.StringPtrInput `pulumi:"kind"`
+	// The name of the object. When `kind` is null, `name` holds the object's full reference, such as `shop/CronJob/backup`.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// The namespace of the object. Present only for a `Deployment`, `StatefulSet` or `DaemonSet`.
+	Namespace pulumi.StringPtrInput `pulumi:"namespace"`
+}
+
+func (CollectorTargetAnnotationsKeyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CollectorTargetAnnotationsKey)(nil)).Elem()
+}
+
+func (i CollectorTargetAnnotationsKeyArgs) ToCollectorTargetAnnotationsKeyOutput() CollectorTargetAnnotationsKeyOutput {
+	return i.ToCollectorTargetAnnotationsKeyOutputWithContext(context.Background())
+}
+
+func (i CollectorTargetAnnotationsKeyArgs) ToCollectorTargetAnnotationsKeyOutputWithContext(ctx context.Context) CollectorTargetAnnotationsKeyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CollectorTargetAnnotationsKeyOutput)
+}
+
+// CollectorTargetAnnotationsKeyArrayInput is an input type that accepts CollectorTargetAnnotationsKeyArray and CollectorTargetAnnotationsKeyArrayOutput values.
+// You can construct a concrete instance of `CollectorTargetAnnotationsKeyArrayInput` via:
+//
+//	CollectorTargetAnnotationsKeyArray{ CollectorTargetAnnotationsKeyArgs{...} }
+type CollectorTargetAnnotationsKeyArrayInput interface {
+	pulumi.Input
+
+	ToCollectorTargetAnnotationsKeyArrayOutput() CollectorTargetAnnotationsKeyArrayOutput
+	ToCollectorTargetAnnotationsKeyArrayOutputWithContext(context.Context) CollectorTargetAnnotationsKeyArrayOutput
+}
+
+type CollectorTargetAnnotationsKeyArray []CollectorTargetAnnotationsKeyInput
+
+func (CollectorTargetAnnotationsKeyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]CollectorTargetAnnotationsKey)(nil)).Elem()
+}
+
+func (i CollectorTargetAnnotationsKeyArray) ToCollectorTargetAnnotationsKeyArrayOutput() CollectorTargetAnnotationsKeyArrayOutput {
+	return i.ToCollectorTargetAnnotationsKeyArrayOutputWithContext(context.Background())
+}
+
+func (i CollectorTargetAnnotationsKeyArray) ToCollectorTargetAnnotationsKeyArrayOutputWithContext(ctx context.Context) CollectorTargetAnnotationsKeyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CollectorTargetAnnotationsKeyArrayOutput)
+}
+
+type CollectorTargetAnnotationsKeyOutput struct{ *pulumi.OutputState }
+
+func (CollectorTargetAnnotationsKeyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CollectorTargetAnnotationsKey)(nil)).Elem()
+}
+
+func (o CollectorTargetAnnotationsKeyOutput) ToCollectorTargetAnnotationsKeyOutput() CollectorTargetAnnotationsKeyOutput {
+	return o
+}
+
+func (o CollectorTargetAnnotationsKeyOutput) ToCollectorTargetAnnotationsKeyOutputWithContext(ctx context.Context) CollectorTargetAnnotationsKeyOutput {
+	return o
+}
+
+// The annotation key, such as `betterstack.com/postgres-secret-name`.
+func (o CollectorTargetAnnotationsKeyOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CollectorTargetAnnotationsKey) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+// The kind of Kubernetes object the annotation is on, or null for an object of another kind. Valid values: `Deployment`, `StatefulSet`, `DaemonSet`, `Namespace`.
+func (o CollectorTargetAnnotationsKeyOutput) Kind() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CollectorTargetAnnotationsKey) *string { return v.Kind }).(pulumi.StringPtrOutput)
+}
+
+// The name of the object. When `kind` is null, `name` holds the object's full reference, such as `shop/CronJob/backup`.
+func (o CollectorTargetAnnotationsKeyOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CollectorTargetAnnotationsKey) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// The namespace of the object. Present only for a `Deployment`, `StatefulSet` or `DaemonSet`.
+func (o CollectorTargetAnnotationsKeyOutput) Namespace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CollectorTargetAnnotationsKey) *string { return v.Namespace }).(pulumi.StringPtrOutput)
+}
+
+type CollectorTargetAnnotationsKeyArrayOutput struct{ *pulumi.OutputState }
+
+func (CollectorTargetAnnotationsKeyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]CollectorTargetAnnotationsKey)(nil)).Elem()
+}
+
+func (o CollectorTargetAnnotationsKeyArrayOutput) ToCollectorTargetAnnotationsKeyArrayOutput() CollectorTargetAnnotationsKeyArrayOutput {
+	return o
+}
+
+func (o CollectorTargetAnnotationsKeyArrayOutput) ToCollectorTargetAnnotationsKeyArrayOutputWithContext(ctx context.Context) CollectorTargetAnnotationsKeyArrayOutput {
+	return o
+}
+
+func (o CollectorTargetAnnotationsKeyArrayOutput) Index(i pulumi.IntInput) CollectorTargetAnnotationsKeyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) CollectorTargetAnnotationsKey {
+		return vs[0].([]CollectorTargetAnnotationsKey)[vs[1].(int)]
+	}).(CollectorTargetAnnotationsKeyOutput)
+}
+
+type CollectorTargetAnnotationsPassword struct {
+	// Where the password comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the password directly. 'secret': The password comes from a Kubernetes Secret.
+	Source *string `pulumi:"source"`
+}
+
+// CollectorTargetAnnotationsPasswordInput is an input type that accepts CollectorTargetAnnotationsPasswordArgs and CollectorTargetAnnotationsPasswordOutput values.
+// You can construct a concrete instance of `CollectorTargetAnnotationsPasswordInput` via:
+//
+//	CollectorTargetAnnotationsPasswordArgs{...}
+type CollectorTargetAnnotationsPasswordInput interface {
+	pulumi.Input
+
+	ToCollectorTargetAnnotationsPasswordOutput() CollectorTargetAnnotationsPasswordOutput
+	ToCollectorTargetAnnotationsPasswordOutputWithContext(context.Context) CollectorTargetAnnotationsPasswordOutput
+}
+
+type CollectorTargetAnnotationsPasswordArgs struct {
+	// Where the password comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the password directly. 'secret': The password comes from a Kubernetes Secret.
+	Source pulumi.StringPtrInput `pulumi:"source"`
+}
+
+func (CollectorTargetAnnotationsPasswordArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CollectorTargetAnnotationsPassword)(nil)).Elem()
+}
+
+func (i CollectorTargetAnnotationsPasswordArgs) ToCollectorTargetAnnotationsPasswordOutput() CollectorTargetAnnotationsPasswordOutput {
+	return i.ToCollectorTargetAnnotationsPasswordOutputWithContext(context.Background())
+}
+
+func (i CollectorTargetAnnotationsPasswordArgs) ToCollectorTargetAnnotationsPasswordOutputWithContext(ctx context.Context) CollectorTargetAnnotationsPasswordOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CollectorTargetAnnotationsPasswordOutput)
+}
+
+func (i CollectorTargetAnnotationsPasswordArgs) ToCollectorTargetAnnotationsPasswordPtrOutput() CollectorTargetAnnotationsPasswordPtrOutput {
+	return i.ToCollectorTargetAnnotationsPasswordPtrOutputWithContext(context.Background())
+}
+
+func (i CollectorTargetAnnotationsPasswordArgs) ToCollectorTargetAnnotationsPasswordPtrOutputWithContext(ctx context.Context) CollectorTargetAnnotationsPasswordPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CollectorTargetAnnotationsPasswordOutput).ToCollectorTargetAnnotationsPasswordPtrOutputWithContext(ctx)
+}
+
+// CollectorTargetAnnotationsPasswordPtrInput is an input type that accepts CollectorTargetAnnotationsPasswordArgs, CollectorTargetAnnotationsPasswordPtr and CollectorTargetAnnotationsPasswordPtrOutput values.
+// You can construct a concrete instance of `CollectorTargetAnnotationsPasswordPtrInput` via:
+//
+//	        CollectorTargetAnnotationsPasswordArgs{...}
+//
+//	or:
+//
+//	        nil
+type CollectorTargetAnnotationsPasswordPtrInput interface {
+	pulumi.Input
+
+	ToCollectorTargetAnnotationsPasswordPtrOutput() CollectorTargetAnnotationsPasswordPtrOutput
+	ToCollectorTargetAnnotationsPasswordPtrOutputWithContext(context.Context) CollectorTargetAnnotationsPasswordPtrOutput
+}
+
+type collectorTargetAnnotationsPasswordPtrType CollectorTargetAnnotationsPasswordArgs
+
+func CollectorTargetAnnotationsPasswordPtr(v *CollectorTargetAnnotationsPasswordArgs) CollectorTargetAnnotationsPasswordPtrInput {
+	return (*collectorTargetAnnotationsPasswordPtrType)(v)
+}
+
+func (*collectorTargetAnnotationsPasswordPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CollectorTargetAnnotationsPassword)(nil)).Elem()
+}
+
+func (i *collectorTargetAnnotationsPasswordPtrType) ToCollectorTargetAnnotationsPasswordPtrOutput() CollectorTargetAnnotationsPasswordPtrOutput {
+	return i.ToCollectorTargetAnnotationsPasswordPtrOutputWithContext(context.Background())
+}
+
+func (i *collectorTargetAnnotationsPasswordPtrType) ToCollectorTargetAnnotationsPasswordPtrOutputWithContext(ctx context.Context) CollectorTargetAnnotationsPasswordPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CollectorTargetAnnotationsPasswordPtrOutput)
+}
+
+type CollectorTargetAnnotationsPasswordOutput struct{ *pulumi.OutputState }
+
+func (CollectorTargetAnnotationsPasswordOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CollectorTargetAnnotationsPassword)(nil)).Elem()
+}
+
+func (o CollectorTargetAnnotationsPasswordOutput) ToCollectorTargetAnnotationsPasswordOutput() CollectorTargetAnnotationsPasswordOutput {
+	return o
+}
+
+func (o CollectorTargetAnnotationsPasswordOutput) ToCollectorTargetAnnotationsPasswordOutputWithContext(ctx context.Context) CollectorTargetAnnotationsPasswordOutput {
+	return o
+}
+
+func (o CollectorTargetAnnotationsPasswordOutput) ToCollectorTargetAnnotationsPasswordPtrOutput() CollectorTargetAnnotationsPasswordPtrOutput {
+	return o.ToCollectorTargetAnnotationsPasswordPtrOutputWithContext(context.Background())
+}
+
+func (o CollectorTargetAnnotationsPasswordOutput) ToCollectorTargetAnnotationsPasswordPtrOutputWithContext(ctx context.Context) CollectorTargetAnnotationsPasswordPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CollectorTargetAnnotationsPassword) *CollectorTargetAnnotationsPassword {
+		return &v
+	}).(CollectorTargetAnnotationsPasswordPtrOutput)
+}
+
+// Where the password comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the password directly. 'secret': The password comes from a Kubernetes Secret.
+func (o CollectorTargetAnnotationsPasswordOutput) Source() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CollectorTargetAnnotationsPassword) *string { return v.Source }).(pulumi.StringPtrOutput)
+}
+
+type CollectorTargetAnnotationsPasswordPtrOutput struct{ *pulumi.OutputState }
+
+func (CollectorTargetAnnotationsPasswordPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CollectorTargetAnnotationsPassword)(nil)).Elem()
+}
+
+func (o CollectorTargetAnnotationsPasswordPtrOutput) ToCollectorTargetAnnotationsPasswordPtrOutput() CollectorTargetAnnotationsPasswordPtrOutput {
+	return o
+}
+
+func (o CollectorTargetAnnotationsPasswordPtrOutput) ToCollectorTargetAnnotationsPasswordPtrOutputWithContext(ctx context.Context) CollectorTargetAnnotationsPasswordPtrOutput {
+	return o
+}
+
+func (o CollectorTargetAnnotationsPasswordPtrOutput) Elem() CollectorTargetAnnotationsPasswordOutput {
+	return o.ApplyT(func(v *CollectorTargetAnnotationsPassword) CollectorTargetAnnotationsPassword {
+		if v != nil {
+			return *v
+		}
+		var ret CollectorTargetAnnotationsPassword
+		return ret
+	}).(CollectorTargetAnnotationsPasswordOutput)
+}
+
+// Where the password comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the password directly. 'secret': The password comes from a Kubernetes Secret.
+func (o CollectorTargetAnnotationsPasswordPtrOutput) Source() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CollectorTargetAnnotationsPassword) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Source
+	}).(pulumi.StringPtrOutput)
+}
+
+type CollectorTargetAnnotationsUsername struct {
+	// Where the username comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the username directly. 'secret': The username comes from a Kubernetes Secret.
+	Source *string `pulumi:"source"`
+	// The username when an annotation sets it directly, or null otherwise.
+	Value *string `pulumi:"value"`
+}
+
+// CollectorTargetAnnotationsUsernameInput is an input type that accepts CollectorTargetAnnotationsUsernameArgs and CollectorTargetAnnotationsUsernameOutput values.
+// You can construct a concrete instance of `CollectorTargetAnnotationsUsernameInput` via:
+//
+//	CollectorTargetAnnotationsUsernameArgs{...}
+type CollectorTargetAnnotationsUsernameInput interface {
+	pulumi.Input
+
+	ToCollectorTargetAnnotationsUsernameOutput() CollectorTargetAnnotationsUsernameOutput
+	ToCollectorTargetAnnotationsUsernameOutputWithContext(context.Context) CollectorTargetAnnotationsUsernameOutput
+}
+
+type CollectorTargetAnnotationsUsernameArgs struct {
+	// Where the username comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the username directly. 'secret': The username comes from a Kubernetes Secret.
+	Source pulumi.StringPtrInput `pulumi:"source"`
+	// The username when an annotation sets it directly, or null otherwise.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (CollectorTargetAnnotationsUsernameArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CollectorTargetAnnotationsUsername)(nil)).Elem()
+}
+
+func (i CollectorTargetAnnotationsUsernameArgs) ToCollectorTargetAnnotationsUsernameOutput() CollectorTargetAnnotationsUsernameOutput {
+	return i.ToCollectorTargetAnnotationsUsernameOutputWithContext(context.Background())
+}
+
+func (i CollectorTargetAnnotationsUsernameArgs) ToCollectorTargetAnnotationsUsernameOutputWithContext(ctx context.Context) CollectorTargetAnnotationsUsernameOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CollectorTargetAnnotationsUsernameOutput)
+}
+
+func (i CollectorTargetAnnotationsUsernameArgs) ToCollectorTargetAnnotationsUsernamePtrOutput() CollectorTargetAnnotationsUsernamePtrOutput {
+	return i.ToCollectorTargetAnnotationsUsernamePtrOutputWithContext(context.Background())
+}
+
+func (i CollectorTargetAnnotationsUsernameArgs) ToCollectorTargetAnnotationsUsernamePtrOutputWithContext(ctx context.Context) CollectorTargetAnnotationsUsernamePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CollectorTargetAnnotationsUsernameOutput).ToCollectorTargetAnnotationsUsernamePtrOutputWithContext(ctx)
+}
+
+// CollectorTargetAnnotationsUsernamePtrInput is an input type that accepts CollectorTargetAnnotationsUsernameArgs, CollectorTargetAnnotationsUsernamePtr and CollectorTargetAnnotationsUsernamePtrOutput values.
+// You can construct a concrete instance of `CollectorTargetAnnotationsUsernamePtrInput` via:
+//
+//	        CollectorTargetAnnotationsUsernameArgs{...}
+//
+//	or:
+//
+//	        nil
+type CollectorTargetAnnotationsUsernamePtrInput interface {
+	pulumi.Input
+
+	ToCollectorTargetAnnotationsUsernamePtrOutput() CollectorTargetAnnotationsUsernamePtrOutput
+	ToCollectorTargetAnnotationsUsernamePtrOutputWithContext(context.Context) CollectorTargetAnnotationsUsernamePtrOutput
+}
+
+type collectorTargetAnnotationsUsernamePtrType CollectorTargetAnnotationsUsernameArgs
+
+func CollectorTargetAnnotationsUsernamePtr(v *CollectorTargetAnnotationsUsernameArgs) CollectorTargetAnnotationsUsernamePtrInput {
+	return (*collectorTargetAnnotationsUsernamePtrType)(v)
+}
+
+func (*collectorTargetAnnotationsUsernamePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CollectorTargetAnnotationsUsername)(nil)).Elem()
+}
+
+func (i *collectorTargetAnnotationsUsernamePtrType) ToCollectorTargetAnnotationsUsernamePtrOutput() CollectorTargetAnnotationsUsernamePtrOutput {
+	return i.ToCollectorTargetAnnotationsUsernamePtrOutputWithContext(context.Background())
+}
+
+func (i *collectorTargetAnnotationsUsernamePtrType) ToCollectorTargetAnnotationsUsernamePtrOutputWithContext(ctx context.Context) CollectorTargetAnnotationsUsernamePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CollectorTargetAnnotationsUsernamePtrOutput)
+}
+
+type CollectorTargetAnnotationsUsernameOutput struct{ *pulumi.OutputState }
+
+func (CollectorTargetAnnotationsUsernameOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CollectorTargetAnnotationsUsername)(nil)).Elem()
+}
+
+func (o CollectorTargetAnnotationsUsernameOutput) ToCollectorTargetAnnotationsUsernameOutput() CollectorTargetAnnotationsUsernameOutput {
+	return o
+}
+
+func (o CollectorTargetAnnotationsUsernameOutput) ToCollectorTargetAnnotationsUsernameOutputWithContext(ctx context.Context) CollectorTargetAnnotationsUsernameOutput {
+	return o
+}
+
+func (o CollectorTargetAnnotationsUsernameOutput) ToCollectorTargetAnnotationsUsernamePtrOutput() CollectorTargetAnnotationsUsernamePtrOutput {
+	return o.ToCollectorTargetAnnotationsUsernamePtrOutputWithContext(context.Background())
+}
+
+func (o CollectorTargetAnnotationsUsernameOutput) ToCollectorTargetAnnotationsUsernamePtrOutputWithContext(ctx context.Context) CollectorTargetAnnotationsUsernamePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CollectorTargetAnnotationsUsername) *CollectorTargetAnnotationsUsername {
+		return &v
+	}).(CollectorTargetAnnotationsUsernamePtrOutput)
+}
+
+// Where the username comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the username directly. 'secret': The username comes from a Kubernetes Secret.
+func (o CollectorTargetAnnotationsUsernameOutput) Source() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CollectorTargetAnnotationsUsername) *string { return v.Source }).(pulumi.StringPtrOutput)
+}
+
+// The username when an annotation sets it directly, or null otherwise.
+func (o CollectorTargetAnnotationsUsernameOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CollectorTargetAnnotationsUsername) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type CollectorTargetAnnotationsUsernamePtrOutput struct{ *pulumi.OutputState }
+
+func (CollectorTargetAnnotationsUsernamePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CollectorTargetAnnotationsUsername)(nil)).Elem()
+}
+
+func (o CollectorTargetAnnotationsUsernamePtrOutput) ToCollectorTargetAnnotationsUsernamePtrOutput() CollectorTargetAnnotationsUsernamePtrOutput {
+	return o
+}
+
+func (o CollectorTargetAnnotationsUsernamePtrOutput) ToCollectorTargetAnnotationsUsernamePtrOutputWithContext(ctx context.Context) CollectorTargetAnnotationsUsernamePtrOutput {
+	return o
+}
+
+func (o CollectorTargetAnnotationsUsernamePtrOutput) Elem() CollectorTargetAnnotationsUsernameOutput {
+	return o.ApplyT(func(v *CollectorTargetAnnotationsUsername) CollectorTargetAnnotationsUsername {
+		if v != nil {
+			return *v
+		}
+		var ret CollectorTargetAnnotationsUsername
+		return ret
+	}).(CollectorTargetAnnotationsUsernameOutput)
+}
+
+// Where the username comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the username directly. 'secret': The username comes from a Kubernetes Secret.
+func (o CollectorTargetAnnotationsUsernamePtrOutput) Source() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CollectorTargetAnnotationsUsername) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Source
+	}).(pulumi.StringPtrOutput)
+}
+
+// The username when an annotation sets it directly, or null otherwise.
+func (o CollectorTargetAnnotationsUsernamePtrOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CollectorTargetAnnotationsUsername) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Value
+	}).(pulumi.StringPtrOutput)
 }
 
 type ConnectionCluster struct {
@@ -16970,6 +18642,148 @@ func (o ExplorationVariableStructuredValueFilterArrayOutput) Index(i pulumi.IntI
 	}).(ExplorationVariableStructuredValueFilterOutput)
 }
 
+type FirewallRuleSummary struct {
+	// Which traffic the rule matches, 'inbound' or 'outbound'.
+	Direction *string `pulumi:"direction"`
+	// The rule's ID, a UUID.
+	Id *string `pulumi:"id"`
+	// The addresses the rule applies to, in CIDR notation.
+	IpAddresses []string `pulumi:"ipAddresses"`
+	// The first port of the range.
+	PortFrom *int `pulumi:"portFrom"`
+	// The last port of the range, or null when the rule matches only `portFrom`.
+	PortTo *int `pulumi:"portTo"`
+	// The IP protocol the rule matches. 'any' matches every protocol.
+	Protocol *string `pulumi:"protocol"`
+}
+
+// FirewallRuleSummaryInput is an input type that accepts FirewallRuleSummaryArgs and FirewallRuleSummaryOutput values.
+// You can construct a concrete instance of `FirewallRuleSummaryInput` via:
+//
+//	FirewallRuleSummaryArgs{...}
+type FirewallRuleSummaryInput interface {
+	pulumi.Input
+
+	ToFirewallRuleSummaryOutput() FirewallRuleSummaryOutput
+	ToFirewallRuleSummaryOutputWithContext(context.Context) FirewallRuleSummaryOutput
+}
+
+type FirewallRuleSummaryArgs struct {
+	// Which traffic the rule matches, 'inbound' or 'outbound'.
+	Direction pulumi.StringPtrInput `pulumi:"direction"`
+	// The rule's ID, a UUID.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// The addresses the rule applies to, in CIDR notation.
+	IpAddresses pulumi.StringArrayInput `pulumi:"ipAddresses"`
+	// The first port of the range.
+	PortFrom pulumi.IntPtrInput `pulumi:"portFrom"`
+	// The last port of the range, or null when the rule matches only `portFrom`.
+	PortTo pulumi.IntPtrInput `pulumi:"portTo"`
+	// The IP protocol the rule matches. 'any' matches every protocol.
+	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
+}
+
+func (FirewallRuleSummaryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FirewallRuleSummary)(nil)).Elem()
+}
+
+func (i FirewallRuleSummaryArgs) ToFirewallRuleSummaryOutput() FirewallRuleSummaryOutput {
+	return i.ToFirewallRuleSummaryOutputWithContext(context.Background())
+}
+
+func (i FirewallRuleSummaryArgs) ToFirewallRuleSummaryOutputWithContext(ctx context.Context) FirewallRuleSummaryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FirewallRuleSummaryOutput)
+}
+
+// FirewallRuleSummaryArrayInput is an input type that accepts FirewallRuleSummaryArray and FirewallRuleSummaryArrayOutput values.
+// You can construct a concrete instance of `FirewallRuleSummaryArrayInput` via:
+//
+//	FirewallRuleSummaryArray{ FirewallRuleSummaryArgs{...} }
+type FirewallRuleSummaryArrayInput interface {
+	pulumi.Input
+
+	ToFirewallRuleSummaryArrayOutput() FirewallRuleSummaryArrayOutput
+	ToFirewallRuleSummaryArrayOutputWithContext(context.Context) FirewallRuleSummaryArrayOutput
+}
+
+type FirewallRuleSummaryArray []FirewallRuleSummaryInput
+
+func (FirewallRuleSummaryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]FirewallRuleSummary)(nil)).Elem()
+}
+
+func (i FirewallRuleSummaryArray) ToFirewallRuleSummaryArrayOutput() FirewallRuleSummaryArrayOutput {
+	return i.ToFirewallRuleSummaryArrayOutputWithContext(context.Background())
+}
+
+func (i FirewallRuleSummaryArray) ToFirewallRuleSummaryArrayOutputWithContext(ctx context.Context) FirewallRuleSummaryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FirewallRuleSummaryArrayOutput)
+}
+
+type FirewallRuleSummaryOutput struct{ *pulumi.OutputState }
+
+func (FirewallRuleSummaryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FirewallRuleSummary)(nil)).Elem()
+}
+
+func (o FirewallRuleSummaryOutput) ToFirewallRuleSummaryOutput() FirewallRuleSummaryOutput {
+	return o
+}
+
+func (o FirewallRuleSummaryOutput) ToFirewallRuleSummaryOutputWithContext(ctx context.Context) FirewallRuleSummaryOutput {
+	return o
+}
+
+// Which traffic the rule matches, 'inbound' or 'outbound'.
+func (o FirewallRuleSummaryOutput) Direction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FirewallRuleSummary) *string { return v.Direction }).(pulumi.StringPtrOutput)
+}
+
+// The rule's ID, a UUID.
+func (o FirewallRuleSummaryOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FirewallRuleSummary) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// The addresses the rule applies to, in CIDR notation.
+func (o FirewallRuleSummaryOutput) IpAddresses() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v FirewallRuleSummary) []string { return v.IpAddresses }).(pulumi.StringArrayOutput)
+}
+
+// The first port of the range.
+func (o FirewallRuleSummaryOutput) PortFrom() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v FirewallRuleSummary) *int { return v.PortFrom }).(pulumi.IntPtrOutput)
+}
+
+// The last port of the range, or null when the rule matches only `portFrom`.
+func (o FirewallRuleSummaryOutput) PortTo() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v FirewallRuleSummary) *int { return v.PortTo }).(pulumi.IntPtrOutput)
+}
+
+// The IP protocol the rule matches. 'any' matches every protocol.
+func (o FirewallRuleSummaryOutput) Protocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FirewallRuleSummary) *string { return v.Protocol }).(pulumi.StringPtrOutput)
+}
+
+type FirewallRuleSummaryArrayOutput struct{ *pulumi.OutputState }
+
+func (FirewallRuleSummaryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]FirewallRuleSummary)(nil)).Elem()
+}
+
+func (o FirewallRuleSummaryArrayOutput) ToFirewallRuleSummaryArrayOutput() FirewallRuleSummaryArrayOutput {
+	return o
+}
+
+func (o FirewallRuleSummaryArrayOutput) ToFirewallRuleSummaryArrayOutputWithContext(ctx context.Context) FirewallRuleSummaryArrayOutput {
+	return o
+}
+
+func (o FirewallRuleSummaryArrayOutput) Index(i pulumi.IntInput) FirewallRuleSummaryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) FirewallRuleSummary {
+		return vs[0].([]FirewallRuleSummary)[vs[1].(int)]
+	}).(FirewallRuleSummaryOutput)
+}
+
 type HeartbeatMetadata struct {
 	Values []HeartbeatMetadataValue `pulumi:"values"`
 }
@@ -25486,6 +27300,3821 @@ func (o IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateHeadersTemplateA
 	}).(IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateHeadersTemplateOutput)
 }
 
+type KafkaBroker struct {
+	DiskUsedBytes *int                   `pulumi:"diskUsedBytes"`
+	Hostname      *string                `pulumi:"hostname"`
+	Id            *string                `pulumi:"id"`
+	LastSeenAt    *string                `pulumi:"lastSeenAt"`
+	NodeId        *string                `pulumi:"nodeId"`
+	PrivateIps    []KafkaBrokerPrivateIp `pulumi:"privateIps"`
+	// Valid values: 'provisioning', 'starting', 'running', 'down'.
+	Status                    *string `pulumi:"status"`
+	UnderReplicatedPartitions *int    `pulumi:"underReplicatedPartitions"`
+}
+
+// KafkaBrokerInput is an input type that accepts KafkaBrokerArgs and KafkaBrokerOutput values.
+// You can construct a concrete instance of `KafkaBrokerInput` via:
+//
+//	KafkaBrokerArgs{...}
+type KafkaBrokerInput interface {
+	pulumi.Input
+
+	ToKafkaBrokerOutput() KafkaBrokerOutput
+	ToKafkaBrokerOutputWithContext(context.Context) KafkaBrokerOutput
+}
+
+type KafkaBrokerArgs struct {
+	DiskUsedBytes pulumi.IntPtrInput             `pulumi:"diskUsedBytes"`
+	Hostname      pulumi.StringPtrInput          `pulumi:"hostname"`
+	Id            pulumi.StringPtrInput          `pulumi:"id"`
+	LastSeenAt    pulumi.StringPtrInput          `pulumi:"lastSeenAt"`
+	NodeId        pulumi.StringPtrInput          `pulumi:"nodeId"`
+	PrivateIps    KafkaBrokerPrivateIpArrayInput `pulumi:"privateIps"`
+	// Valid values: 'provisioning', 'starting', 'running', 'down'.
+	Status                    pulumi.StringPtrInput `pulumi:"status"`
+	UnderReplicatedPartitions pulumi.IntPtrInput    `pulumi:"underReplicatedPartitions"`
+}
+
+func (KafkaBrokerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaBroker)(nil)).Elem()
+}
+
+func (i KafkaBrokerArgs) ToKafkaBrokerOutput() KafkaBrokerOutput {
+	return i.ToKafkaBrokerOutputWithContext(context.Background())
+}
+
+func (i KafkaBrokerArgs) ToKafkaBrokerOutputWithContext(ctx context.Context) KafkaBrokerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KafkaBrokerOutput)
+}
+
+// KafkaBrokerArrayInput is an input type that accepts KafkaBrokerArray and KafkaBrokerArrayOutput values.
+// You can construct a concrete instance of `KafkaBrokerArrayInput` via:
+//
+//	KafkaBrokerArray{ KafkaBrokerArgs{...} }
+type KafkaBrokerArrayInput interface {
+	pulumi.Input
+
+	ToKafkaBrokerArrayOutput() KafkaBrokerArrayOutput
+	ToKafkaBrokerArrayOutputWithContext(context.Context) KafkaBrokerArrayOutput
+}
+
+type KafkaBrokerArray []KafkaBrokerInput
+
+func (KafkaBrokerArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KafkaBroker)(nil)).Elem()
+}
+
+func (i KafkaBrokerArray) ToKafkaBrokerArrayOutput() KafkaBrokerArrayOutput {
+	return i.ToKafkaBrokerArrayOutputWithContext(context.Background())
+}
+
+func (i KafkaBrokerArray) ToKafkaBrokerArrayOutputWithContext(ctx context.Context) KafkaBrokerArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KafkaBrokerArrayOutput)
+}
+
+type KafkaBrokerOutput struct{ *pulumi.OutputState }
+
+func (KafkaBrokerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaBroker)(nil)).Elem()
+}
+
+func (o KafkaBrokerOutput) ToKafkaBrokerOutput() KafkaBrokerOutput {
+	return o
+}
+
+func (o KafkaBrokerOutput) ToKafkaBrokerOutputWithContext(ctx context.Context) KafkaBrokerOutput {
+	return o
+}
+
+func (o KafkaBrokerOutput) DiskUsedBytes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v KafkaBroker) *int { return v.DiskUsedBytes }).(pulumi.IntPtrOutput)
+}
+
+func (o KafkaBrokerOutput) Hostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaBroker) *string { return v.Hostname }).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaBrokerOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaBroker) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaBrokerOutput) LastSeenAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaBroker) *string { return v.LastSeenAt }).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaBrokerOutput) NodeId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaBroker) *string { return v.NodeId }).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaBrokerOutput) PrivateIps() KafkaBrokerPrivateIpArrayOutput {
+	return o.ApplyT(func(v KafkaBroker) []KafkaBrokerPrivateIp { return v.PrivateIps }).(KafkaBrokerPrivateIpArrayOutput)
+}
+
+// Valid values: 'provisioning', 'starting', 'running', 'down'.
+func (o KafkaBrokerOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaBroker) *string { return v.Status }).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaBrokerOutput) UnderReplicatedPartitions() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v KafkaBroker) *int { return v.UnderReplicatedPartitions }).(pulumi.IntPtrOutput)
+}
+
+type KafkaBrokerArrayOutput struct{ *pulumi.OutputState }
+
+func (KafkaBrokerArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KafkaBroker)(nil)).Elem()
+}
+
+func (o KafkaBrokerArrayOutput) ToKafkaBrokerArrayOutput() KafkaBrokerArrayOutput {
+	return o
+}
+
+func (o KafkaBrokerArrayOutput) ToKafkaBrokerArrayOutputWithContext(ctx context.Context) KafkaBrokerArrayOutput {
+	return o
+}
+
+func (o KafkaBrokerArrayOutput) Index(i pulumi.IntInput) KafkaBrokerOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) KafkaBroker {
+		return vs[0].([]KafkaBroker)[vs[1].(int)]
+	}).(KafkaBrokerOutput)
+}
+
+type KafkaBrokerPrivateIp struct {
+	IpAddress *string `pulumi:"ipAddress"`
+	NetworkId *string `pulumi:"networkId"`
+}
+
+// KafkaBrokerPrivateIpInput is an input type that accepts KafkaBrokerPrivateIpArgs and KafkaBrokerPrivateIpOutput values.
+// You can construct a concrete instance of `KafkaBrokerPrivateIpInput` via:
+//
+//	KafkaBrokerPrivateIpArgs{...}
+type KafkaBrokerPrivateIpInput interface {
+	pulumi.Input
+
+	ToKafkaBrokerPrivateIpOutput() KafkaBrokerPrivateIpOutput
+	ToKafkaBrokerPrivateIpOutputWithContext(context.Context) KafkaBrokerPrivateIpOutput
+}
+
+type KafkaBrokerPrivateIpArgs struct {
+	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
+	NetworkId pulumi.StringPtrInput `pulumi:"networkId"`
+}
+
+func (KafkaBrokerPrivateIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaBrokerPrivateIp)(nil)).Elem()
+}
+
+func (i KafkaBrokerPrivateIpArgs) ToKafkaBrokerPrivateIpOutput() KafkaBrokerPrivateIpOutput {
+	return i.ToKafkaBrokerPrivateIpOutputWithContext(context.Background())
+}
+
+func (i KafkaBrokerPrivateIpArgs) ToKafkaBrokerPrivateIpOutputWithContext(ctx context.Context) KafkaBrokerPrivateIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KafkaBrokerPrivateIpOutput)
+}
+
+// KafkaBrokerPrivateIpArrayInput is an input type that accepts KafkaBrokerPrivateIpArray and KafkaBrokerPrivateIpArrayOutput values.
+// You can construct a concrete instance of `KafkaBrokerPrivateIpArrayInput` via:
+//
+//	KafkaBrokerPrivateIpArray{ KafkaBrokerPrivateIpArgs{...} }
+type KafkaBrokerPrivateIpArrayInput interface {
+	pulumi.Input
+
+	ToKafkaBrokerPrivateIpArrayOutput() KafkaBrokerPrivateIpArrayOutput
+	ToKafkaBrokerPrivateIpArrayOutputWithContext(context.Context) KafkaBrokerPrivateIpArrayOutput
+}
+
+type KafkaBrokerPrivateIpArray []KafkaBrokerPrivateIpInput
+
+func (KafkaBrokerPrivateIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KafkaBrokerPrivateIp)(nil)).Elem()
+}
+
+func (i KafkaBrokerPrivateIpArray) ToKafkaBrokerPrivateIpArrayOutput() KafkaBrokerPrivateIpArrayOutput {
+	return i.ToKafkaBrokerPrivateIpArrayOutputWithContext(context.Background())
+}
+
+func (i KafkaBrokerPrivateIpArray) ToKafkaBrokerPrivateIpArrayOutputWithContext(ctx context.Context) KafkaBrokerPrivateIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KafkaBrokerPrivateIpArrayOutput)
+}
+
+type KafkaBrokerPrivateIpOutput struct{ *pulumi.OutputState }
+
+func (KafkaBrokerPrivateIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaBrokerPrivateIp)(nil)).Elem()
+}
+
+func (o KafkaBrokerPrivateIpOutput) ToKafkaBrokerPrivateIpOutput() KafkaBrokerPrivateIpOutput {
+	return o
+}
+
+func (o KafkaBrokerPrivateIpOutput) ToKafkaBrokerPrivateIpOutputWithContext(ctx context.Context) KafkaBrokerPrivateIpOutput {
+	return o
+}
+
+func (o KafkaBrokerPrivateIpOutput) IpAddress() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaBrokerPrivateIp) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaBrokerPrivateIpOutput) NetworkId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaBrokerPrivateIp) *string { return v.NetworkId }).(pulumi.StringPtrOutput)
+}
+
+type KafkaBrokerPrivateIpArrayOutput struct{ *pulumi.OutputState }
+
+func (KafkaBrokerPrivateIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KafkaBrokerPrivateIp)(nil)).Elem()
+}
+
+func (o KafkaBrokerPrivateIpArrayOutput) ToKafkaBrokerPrivateIpArrayOutput() KafkaBrokerPrivateIpArrayOutput {
+	return o
+}
+
+func (o KafkaBrokerPrivateIpArrayOutput) ToKafkaBrokerPrivateIpArrayOutputWithContext(ctx context.Context) KafkaBrokerPrivateIpArrayOutput {
+	return o
+}
+
+func (o KafkaBrokerPrivateIpArrayOutput) Index(i pulumi.IntInput) KafkaBrokerPrivateIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) KafkaBrokerPrivateIp {
+		return vs[0].([]KafkaBrokerPrivateIp)[vs[1].(int)]
+	}).(KafkaBrokerPrivateIpOutput)
+}
+
+type KafkaEndpoint struct {
+	BootstrapServers       *string                     `pulumi:"bootstrapServers"`
+	Brokers                []KafkaEndpointBroker       `pulumi:"brokers"`
+	Hostname               *string                     `pulumi:"hostname"`
+	Port                   *int                        `pulumi:"port"`
+	PublicBootstrapServers *string                     `pulumi:"publicBootstrapServers"`
+	PublicBrokers          []KafkaEndpointPublicBroker `pulumi:"publicBrokers"`
+	PublicHostname         *string                     `pulumi:"publicHostname"`
+	PublicPort             *int                        `pulumi:"publicPort"`
+	SaslMechanism          *string                     `pulumi:"saslMechanism"`
+	SecurityProtocol       *string                     `pulumi:"securityProtocol"`
+}
+
+// KafkaEndpointInput is an input type that accepts KafkaEndpointArgs and KafkaEndpointOutput values.
+// You can construct a concrete instance of `KafkaEndpointInput` via:
+//
+//	KafkaEndpointArgs{...}
+type KafkaEndpointInput interface {
+	pulumi.Input
+
+	ToKafkaEndpointOutput() KafkaEndpointOutput
+	ToKafkaEndpointOutputWithContext(context.Context) KafkaEndpointOutput
+}
+
+type KafkaEndpointArgs struct {
+	BootstrapServers       pulumi.StringPtrInput               `pulumi:"bootstrapServers"`
+	Brokers                KafkaEndpointBrokerArrayInput       `pulumi:"brokers"`
+	Hostname               pulumi.StringPtrInput               `pulumi:"hostname"`
+	Port                   pulumi.IntPtrInput                  `pulumi:"port"`
+	PublicBootstrapServers pulumi.StringPtrInput               `pulumi:"publicBootstrapServers"`
+	PublicBrokers          KafkaEndpointPublicBrokerArrayInput `pulumi:"publicBrokers"`
+	PublicHostname         pulumi.StringPtrInput               `pulumi:"publicHostname"`
+	PublicPort             pulumi.IntPtrInput                  `pulumi:"publicPort"`
+	SaslMechanism          pulumi.StringPtrInput               `pulumi:"saslMechanism"`
+	SecurityProtocol       pulumi.StringPtrInput               `pulumi:"securityProtocol"`
+}
+
+func (KafkaEndpointArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaEndpoint)(nil)).Elem()
+}
+
+func (i KafkaEndpointArgs) ToKafkaEndpointOutput() KafkaEndpointOutput {
+	return i.ToKafkaEndpointOutputWithContext(context.Background())
+}
+
+func (i KafkaEndpointArgs) ToKafkaEndpointOutputWithContext(ctx context.Context) KafkaEndpointOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KafkaEndpointOutput)
+}
+
+func (i KafkaEndpointArgs) ToKafkaEndpointPtrOutput() KafkaEndpointPtrOutput {
+	return i.ToKafkaEndpointPtrOutputWithContext(context.Background())
+}
+
+func (i KafkaEndpointArgs) ToKafkaEndpointPtrOutputWithContext(ctx context.Context) KafkaEndpointPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KafkaEndpointOutput).ToKafkaEndpointPtrOutputWithContext(ctx)
+}
+
+// KafkaEndpointPtrInput is an input type that accepts KafkaEndpointArgs, KafkaEndpointPtr and KafkaEndpointPtrOutput values.
+// You can construct a concrete instance of `KafkaEndpointPtrInput` via:
+//
+//	        KafkaEndpointArgs{...}
+//
+//	or:
+//
+//	        nil
+type KafkaEndpointPtrInput interface {
+	pulumi.Input
+
+	ToKafkaEndpointPtrOutput() KafkaEndpointPtrOutput
+	ToKafkaEndpointPtrOutputWithContext(context.Context) KafkaEndpointPtrOutput
+}
+
+type kafkaEndpointPtrType KafkaEndpointArgs
+
+func KafkaEndpointPtr(v *KafkaEndpointArgs) KafkaEndpointPtrInput {
+	return (*kafkaEndpointPtrType)(v)
+}
+
+func (*kafkaEndpointPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**KafkaEndpoint)(nil)).Elem()
+}
+
+func (i *kafkaEndpointPtrType) ToKafkaEndpointPtrOutput() KafkaEndpointPtrOutput {
+	return i.ToKafkaEndpointPtrOutputWithContext(context.Background())
+}
+
+func (i *kafkaEndpointPtrType) ToKafkaEndpointPtrOutputWithContext(ctx context.Context) KafkaEndpointPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KafkaEndpointPtrOutput)
+}
+
+type KafkaEndpointOutput struct{ *pulumi.OutputState }
+
+func (KafkaEndpointOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaEndpoint)(nil)).Elem()
+}
+
+func (o KafkaEndpointOutput) ToKafkaEndpointOutput() KafkaEndpointOutput {
+	return o
+}
+
+func (o KafkaEndpointOutput) ToKafkaEndpointOutputWithContext(ctx context.Context) KafkaEndpointOutput {
+	return o
+}
+
+func (o KafkaEndpointOutput) ToKafkaEndpointPtrOutput() KafkaEndpointPtrOutput {
+	return o.ToKafkaEndpointPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaEndpointOutput) ToKafkaEndpointPtrOutputWithContext(ctx context.Context) KafkaEndpointPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KafkaEndpoint) *KafkaEndpoint {
+		return &v
+	}).(KafkaEndpointPtrOutput)
+}
+
+func (o KafkaEndpointOutput) BootstrapServers() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaEndpoint) *string { return v.BootstrapServers }).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaEndpointOutput) Brokers() KafkaEndpointBrokerArrayOutput {
+	return o.ApplyT(func(v KafkaEndpoint) []KafkaEndpointBroker { return v.Brokers }).(KafkaEndpointBrokerArrayOutput)
+}
+
+func (o KafkaEndpointOutput) Hostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaEndpoint) *string { return v.Hostname }).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaEndpointOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v KafkaEndpoint) *int { return v.Port }).(pulumi.IntPtrOutput)
+}
+
+func (o KafkaEndpointOutput) PublicBootstrapServers() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaEndpoint) *string { return v.PublicBootstrapServers }).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaEndpointOutput) PublicBrokers() KafkaEndpointPublicBrokerArrayOutput {
+	return o.ApplyT(func(v KafkaEndpoint) []KafkaEndpointPublicBroker { return v.PublicBrokers }).(KafkaEndpointPublicBrokerArrayOutput)
+}
+
+func (o KafkaEndpointOutput) PublicHostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaEndpoint) *string { return v.PublicHostname }).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaEndpointOutput) PublicPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v KafkaEndpoint) *int { return v.PublicPort }).(pulumi.IntPtrOutput)
+}
+
+func (o KafkaEndpointOutput) SaslMechanism() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaEndpoint) *string { return v.SaslMechanism }).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaEndpointOutput) SecurityProtocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaEndpoint) *string { return v.SecurityProtocol }).(pulumi.StringPtrOutput)
+}
+
+type KafkaEndpointPtrOutput struct{ *pulumi.OutputState }
+
+func (KafkaEndpointPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KafkaEndpoint)(nil)).Elem()
+}
+
+func (o KafkaEndpointPtrOutput) ToKafkaEndpointPtrOutput() KafkaEndpointPtrOutput {
+	return o
+}
+
+func (o KafkaEndpointPtrOutput) ToKafkaEndpointPtrOutputWithContext(ctx context.Context) KafkaEndpointPtrOutput {
+	return o
+}
+
+func (o KafkaEndpointPtrOutput) Elem() KafkaEndpointOutput {
+	return o.ApplyT(func(v *KafkaEndpoint) KafkaEndpoint {
+		if v != nil {
+			return *v
+		}
+		var ret KafkaEndpoint
+		return ret
+	}).(KafkaEndpointOutput)
+}
+
+func (o KafkaEndpointPtrOutput) BootstrapServers() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KafkaEndpoint) *string {
+		if v == nil {
+			return nil
+		}
+		return v.BootstrapServers
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaEndpointPtrOutput) Brokers() KafkaEndpointBrokerArrayOutput {
+	return o.ApplyT(func(v *KafkaEndpoint) []KafkaEndpointBroker {
+		if v == nil {
+			return nil
+		}
+		return v.Brokers
+	}).(KafkaEndpointBrokerArrayOutput)
+}
+
+func (o KafkaEndpointPtrOutput) Hostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KafkaEndpoint) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Hostname
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaEndpointPtrOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *KafkaEndpoint) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Port
+	}).(pulumi.IntPtrOutput)
+}
+
+func (o KafkaEndpointPtrOutput) PublicBootstrapServers() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KafkaEndpoint) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PublicBootstrapServers
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaEndpointPtrOutput) PublicBrokers() KafkaEndpointPublicBrokerArrayOutput {
+	return o.ApplyT(func(v *KafkaEndpoint) []KafkaEndpointPublicBroker {
+		if v == nil {
+			return nil
+		}
+		return v.PublicBrokers
+	}).(KafkaEndpointPublicBrokerArrayOutput)
+}
+
+func (o KafkaEndpointPtrOutput) PublicHostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KafkaEndpoint) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PublicHostname
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaEndpointPtrOutput) PublicPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *KafkaEndpoint) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PublicPort
+	}).(pulumi.IntPtrOutput)
+}
+
+func (o KafkaEndpointPtrOutput) SaslMechanism() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KafkaEndpoint) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SaslMechanism
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaEndpointPtrOutput) SecurityProtocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KafkaEndpoint) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SecurityProtocol
+	}).(pulumi.StringPtrOutput)
+}
+
+type KafkaEndpointBroker struct {
+	Hostname *string `pulumi:"hostname"`
+	NodeId   *string `pulumi:"nodeId"`
+}
+
+// KafkaEndpointBrokerInput is an input type that accepts KafkaEndpointBrokerArgs and KafkaEndpointBrokerOutput values.
+// You can construct a concrete instance of `KafkaEndpointBrokerInput` via:
+//
+//	KafkaEndpointBrokerArgs{...}
+type KafkaEndpointBrokerInput interface {
+	pulumi.Input
+
+	ToKafkaEndpointBrokerOutput() KafkaEndpointBrokerOutput
+	ToKafkaEndpointBrokerOutputWithContext(context.Context) KafkaEndpointBrokerOutput
+}
+
+type KafkaEndpointBrokerArgs struct {
+	Hostname pulumi.StringPtrInput `pulumi:"hostname"`
+	NodeId   pulumi.StringPtrInput `pulumi:"nodeId"`
+}
+
+func (KafkaEndpointBrokerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaEndpointBroker)(nil)).Elem()
+}
+
+func (i KafkaEndpointBrokerArgs) ToKafkaEndpointBrokerOutput() KafkaEndpointBrokerOutput {
+	return i.ToKafkaEndpointBrokerOutputWithContext(context.Background())
+}
+
+func (i KafkaEndpointBrokerArgs) ToKafkaEndpointBrokerOutputWithContext(ctx context.Context) KafkaEndpointBrokerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KafkaEndpointBrokerOutput)
+}
+
+// KafkaEndpointBrokerArrayInput is an input type that accepts KafkaEndpointBrokerArray and KafkaEndpointBrokerArrayOutput values.
+// You can construct a concrete instance of `KafkaEndpointBrokerArrayInput` via:
+//
+//	KafkaEndpointBrokerArray{ KafkaEndpointBrokerArgs{...} }
+type KafkaEndpointBrokerArrayInput interface {
+	pulumi.Input
+
+	ToKafkaEndpointBrokerArrayOutput() KafkaEndpointBrokerArrayOutput
+	ToKafkaEndpointBrokerArrayOutputWithContext(context.Context) KafkaEndpointBrokerArrayOutput
+}
+
+type KafkaEndpointBrokerArray []KafkaEndpointBrokerInput
+
+func (KafkaEndpointBrokerArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KafkaEndpointBroker)(nil)).Elem()
+}
+
+func (i KafkaEndpointBrokerArray) ToKafkaEndpointBrokerArrayOutput() KafkaEndpointBrokerArrayOutput {
+	return i.ToKafkaEndpointBrokerArrayOutputWithContext(context.Background())
+}
+
+func (i KafkaEndpointBrokerArray) ToKafkaEndpointBrokerArrayOutputWithContext(ctx context.Context) KafkaEndpointBrokerArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KafkaEndpointBrokerArrayOutput)
+}
+
+type KafkaEndpointBrokerOutput struct{ *pulumi.OutputState }
+
+func (KafkaEndpointBrokerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaEndpointBroker)(nil)).Elem()
+}
+
+func (o KafkaEndpointBrokerOutput) ToKafkaEndpointBrokerOutput() KafkaEndpointBrokerOutput {
+	return o
+}
+
+func (o KafkaEndpointBrokerOutput) ToKafkaEndpointBrokerOutputWithContext(ctx context.Context) KafkaEndpointBrokerOutput {
+	return o
+}
+
+func (o KafkaEndpointBrokerOutput) Hostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaEndpointBroker) *string { return v.Hostname }).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaEndpointBrokerOutput) NodeId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaEndpointBroker) *string { return v.NodeId }).(pulumi.StringPtrOutput)
+}
+
+type KafkaEndpointBrokerArrayOutput struct{ *pulumi.OutputState }
+
+func (KafkaEndpointBrokerArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KafkaEndpointBroker)(nil)).Elem()
+}
+
+func (o KafkaEndpointBrokerArrayOutput) ToKafkaEndpointBrokerArrayOutput() KafkaEndpointBrokerArrayOutput {
+	return o
+}
+
+func (o KafkaEndpointBrokerArrayOutput) ToKafkaEndpointBrokerArrayOutputWithContext(ctx context.Context) KafkaEndpointBrokerArrayOutput {
+	return o
+}
+
+func (o KafkaEndpointBrokerArrayOutput) Index(i pulumi.IntInput) KafkaEndpointBrokerOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) KafkaEndpointBroker {
+		return vs[0].([]KafkaEndpointBroker)[vs[1].(int)]
+	}).(KafkaEndpointBrokerOutput)
+}
+
+type KafkaEndpointPublicBroker struct {
+	Hostname *string `pulumi:"hostname"`
+	NodeId   *string `pulumi:"nodeId"`
+}
+
+// KafkaEndpointPublicBrokerInput is an input type that accepts KafkaEndpointPublicBrokerArgs and KafkaEndpointPublicBrokerOutput values.
+// You can construct a concrete instance of `KafkaEndpointPublicBrokerInput` via:
+//
+//	KafkaEndpointPublicBrokerArgs{...}
+type KafkaEndpointPublicBrokerInput interface {
+	pulumi.Input
+
+	ToKafkaEndpointPublicBrokerOutput() KafkaEndpointPublicBrokerOutput
+	ToKafkaEndpointPublicBrokerOutputWithContext(context.Context) KafkaEndpointPublicBrokerOutput
+}
+
+type KafkaEndpointPublicBrokerArgs struct {
+	Hostname pulumi.StringPtrInput `pulumi:"hostname"`
+	NodeId   pulumi.StringPtrInput `pulumi:"nodeId"`
+}
+
+func (KafkaEndpointPublicBrokerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaEndpointPublicBroker)(nil)).Elem()
+}
+
+func (i KafkaEndpointPublicBrokerArgs) ToKafkaEndpointPublicBrokerOutput() KafkaEndpointPublicBrokerOutput {
+	return i.ToKafkaEndpointPublicBrokerOutputWithContext(context.Background())
+}
+
+func (i KafkaEndpointPublicBrokerArgs) ToKafkaEndpointPublicBrokerOutputWithContext(ctx context.Context) KafkaEndpointPublicBrokerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KafkaEndpointPublicBrokerOutput)
+}
+
+// KafkaEndpointPublicBrokerArrayInput is an input type that accepts KafkaEndpointPublicBrokerArray and KafkaEndpointPublicBrokerArrayOutput values.
+// You can construct a concrete instance of `KafkaEndpointPublicBrokerArrayInput` via:
+//
+//	KafkaEndpointPublicBrokerArray{ KafkaEndpointPublicBrokerArgs{...} }
+type KafkaEndpointPublicBrokerArrayInput interface {
+	pulumi.Input
+
+	ToKafkaEndpointPublicBrokerArrayOutput() KafkaEndpointPublicBrokerArrayOutput
+	ToKafkaEndpointPublicBrokerArrayOutputWithContext(context.Context) KafkaEndpointPublicBrokerArrayOutput
+}
+
+type KafkaEndpointPublicBrokerArray []KafkaEndpointPublicBrokerInput
+
+func (KafkaEndpointPublicBrokerArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KafkaEndpointPublicBroker)(nil)).Elem()
+}
+
+func (i KafkaEndpointPublicBrokerArray) ToKafkaEndpointPublicBrokerArrayOutput() KafkaEndpointPublicBrokerArrayOutput {
+	return i.ToKafkaEndpointPublicBrokerArrayOutputWithContext(context.Background())
+}
+
+func (i KafkaEndpointPublicBrokerArray) ToKafkaEndpointPublicBrokerArrayOutputWithContext(ctx context.Context) KafkaEndpointPublicBrokerArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KafkaEndpointPublicBrokerArrayOutput)
+}
+
+type KafkaEndpointPublicBrokerOutput struct{ *pulumi.OutputState }
+
+func (KafkaEndpointPublicBrokerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaEndpointPublicBroker)(nil)).Elem()
+}
+
+func (o KafkaEndpointPublicBrokerOutput) ToKafkaEndpointPublicBrokerOutput() KafkaEndpointPublicBrokerOutput {
+	return o
+}
+
+func (o KafkaEndpointPublicBrokerOutput) ToKafkaEndpointPublicBrokerOutputWithContext(ctx context.Context) KafkaEndpointPublicBrokerOutput {
+	return o
+}
+
+func (o KafkaEndpointPublicBrokerOutput) Hostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaEndpointPublicBroker) *string { return v.Hostname }).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaEndpointPublicBrokerOutput) NodeId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaEndpointPublicBroker) *string { return v.NodeId }).(pulumi.StringPtrOutput)
+}
+
+type KafkaEndpointPublicBrokerArrayOutput struct{ *pulumi.OutputState }
+
+func (KafkaEndpointPublicBrokerArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KafkaEndpointPublicBroker)(nil)).Elem()
+}
+
+func (o KafkaEndpointPublicBrokerArrayOutput) ToKafkaEndpointPublicBrokerArrayOutput() KafkaEndpointPublicBrokerArrayOutput {
+	return o
+}
+
+func (o KafkaEndpointPublicBrokerArrayOutput) ToKafkaEndpointPublicBrokerArrayOutputWithContext(ctx context.Context) KafkaEndpointPublicBrokerArrayOutput {
+	return o
+}
+
+func (o KafkaEndpointPublicBrokerArrayOutput) Index(i pulumi.IntInput) KafkaEndpointPublicBrokerOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) KafkaEndpointPublicBroker {
+		return vs[0].([]KafkaEndpointPublicBroker)[vs[1].(int)]
+	}).(KafkaEndpointPublicBrokerOutput)
+}
+
+type KafkaTopicSummary struct {
+	BudgetBytes *int `pulumi:"budgetBytes"`
+	// Valid values: 'delete', 'compact', 'compact_delete'.
+	CleanupPolicy     *string `pulumi:"cleanupPolicy"`
+	CreatedAt         *string `pulumi:"createdAt"`
+	Id                *string `pulumi:"id"`
+	MaxMessageBytes   *int    `pulumi:"maxMessageBytes"`
+	Name              *string `pulumi:"name"`
+	Partitions        *int    `pulumi:"partitions"`
+	ReplicationFactor *int    `pulumi:"replicationFactor"`
+	RetentionBytes    *int    `pulumi:"retentionBytes"`
+	RetentionMs       *int    `pulumi:"retentionMs"`
+	UpdatedAt         *string `pulumi:"updatedAt"`
+}
+
+// KafkaTopicSummaryInput is an input type that accepts KafkaTopicSummaryArgs and KafkaTopicSummaryOutput values.
+// You can construct a concrete instance of `KafkaTopicSummaryInput` via:
+//
+//	KafkaTopicSummaryArgs{...}
+type KafkaTopicSummaryInput interface {
+	pulumi.Input
+
+	ToKafkaTopicSummaryOutput() KafkaTopicSummaryOutput
+	ToKafkaTopicSummaryOutputWithContext(context.Context) KafkaTopicSummaryOutput
+}
+
+type KafkaTopicSummaryArgs struct {
+	BudgetBytes pulumi.IntPtrInput `pulumi:"budgetBytes"`
+	// Valid values: 'delete', 'compact', 'compact_delete'.
+	CleanupPolicy     pulumi.StringPtrInput `pulumi:"cleanupPolicy"`
+	CreatedAt         pulumi.StringPtrInput `pulumi:"createdAt"`
+	Id                pulumi.StringPtrInput `pulumi:"id"`
+	MaxMessageBytes   pulumi.IntPtrInput    `pulumi:"maxMessageBytes"`
+	Name              pulumi.StringPtrInput `pulumi:"name"`
+	Partitions        pulumi.IntPtrInput    `pulumi:"partitions"`
+	ReplicationFactor pulumi.IntPtrInput    `pulumi:"replicationFactor"`
+	RetentionBytes    pulumi.IntPtrInput    `pulumi:"retentionBytes"`
+	RetentionMs       pulumi.IntPtrInput    `pulumi:"retentionMs"`
+	UpdatedAt         pulumi.StringPtrInput `pulumi:"updatedAt"`
+}
+
+func (KafkaTopicSummaryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaTopicSummary)(nil)).Elem()
+}
+
+func (i KafkaTopicSummaryArgs) ToKafkaTopicSummaryOutput() KafkaTopicSummaryOutput {
+	return i.ToKafkaTopicSummaryOutputWithContext(context.Background())
+}
+
+func (i KafkaTopicSummaryArgs) ToKafkaTopicSummaryOutputWithContext(ctx context.Context) KafkaTopicSummaryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KafkaTopicSummaryOutput)
+}
+
+// KafkaTopicSummaryArrayInput is an input type that accepts KafkaTopicSummaryArray and KafkaTopicSummaryArrayOutput values.
+// You can construct a concrete instance of `KafkaTopicSummaryArrayInput` via:
+//
+//	KafkaTopicSummaryArray{ KafkaTopicSummaryArgs{...} }
+type KafkaTopicSummaryArrayInput interface {
+	pulumi.Input
+
+	ToKafkaTopicSummaryArrayOutput() KafkaTopicSummaryArrayOutput
+	ToKafkaTopicSummaryArrayOutputWithContext(context.Context) KafkaTopicSummaryArrayOutput
+}
+
+type KafkaTopicSummaryArray []KafkaTopicSummaryInput
+
+func (KafkaTopicSummaryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KafkaTopicSummary)(nil)).Elem()
+}
+
+func (i KafkaTopicSummaryArray) ToKafkaTopicSummaryArrayOutput() KafkaTopicSummaryArrayOutput {
+	return i.ToKafkaTopicSummaryArrayOutputWithContext(context.Background())
+}
+
+func (i KafkaTopicSummaryArray) ToKafkaTopicSummaryArrayOutputWithContext(ctx context.Context) KafkaTopicSummaryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KafkaTopicSummaryArrayOutput)
+}
+
+type KafkaTopicSummaryOutput struct{ *pulumi.OutputState }
+
+func (KafkaTopicSummaryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaTopicSummary)(nil)).Elem()
+}
+
+func (o KafkaTopicSummaryOutput) ToKafkaTopicSummaryOutput() KafkaTopicSummaryOutput {
+	return o
+}
+
+func (o KafkaTopicSummaryOutput) ToKafkaTopicSummaryOutputWithContext(ctx context.Context) KafkaTopicSummaryOutput {
+	return o
+}
+
+func (o KafkaTopicSummaryOutput) BudgetBytes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v KafkaTopicSummary) *int { return v.BudgetBytes }).(pulumi.IntPtrOutput)
+}
+
+// Valid values: 'delete', 'compact', 'compact_delete'.
+func (o KafkaTopicSummaryOutput) CleanupPolicy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaTopicSummary) *string { return v.CleanupPolicy }).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaTopicSummaryOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaTopicSummary) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaTopicSummaryOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaTopicSummary) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaTopicSummaryOutput) MaxMessageBytes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v KafkaTopicSummary) *int { return v.MaxMessageBytes }).(pulumi.IntPtrOutput)
+}
+
+func (o KafkaTopicSummaryOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaTopicSummary) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaTopicSummaryOutput) Partitions() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v KafkaTopicSummary) *int { return v.Partitions }).(pulumi.IntPtrOutput)
+}
+
+func (o KafkaTopicSummaryOutput) ReplicationFactor() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v KafkaTopicSummary) *int { return v.ReplicationFactor }).(pulumi.IntPtrOutput)
+}
+
+func (o KafkaTopicSummaryOutput) RetentionBytes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v KafkaTopicSummary) *int { return v.RetentionBytes }).(pulumi.IntPtrOutput)
+}
+
+func (o KafkaTopicSummaryOutput) RetentionMs() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v KafkaTopicSummary) *int { return v.RetentionMs }).(pulumi.IntPtrOutput)
+}
+
+func (o KafkaTopicSummaryOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaTopicSummary) *string { return v.UpdatedAt }).(pulumi.StringPtrOutput)
+}
+
+type KafkaTopicSummaryArrayOutput struct{ *pulumi.OutputState }
+
+func (KafkaTopicSummaryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KafkaTopicSummary)(nil)).Elem()
+}
+
+func (o KafkaTopicSummaryArrayOutput) ToKafkaTopicSummaryArrayOutput() KafkaTopicSummaryArrayOutput {
+	return o
+}
+
+func (o KafkaTopicSummaryArrayOutput) ToKafkaTopicSummaryArrayOutputWithContext(ctx context.Context) KafkaTopicSummaryArrayOutput {
+	return o
+}
+
+func (o KafkaTopicSummaryArrayOutput) Index(i pulumi.IntInput) KafkaTopicSummaryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) KafkaTopicSummary {
+		return vs[0].([]KafkaTopicSummary)[vs[1].(int)]
+	}).(KafkaTopicSummaryOutput)
+}
+
+type KafkaUserPrivilege struct {
+	// What the user can do on the matching topics. 'consume': Read and describe the matching topics, and join consumer groups. 'produce': Write and describe the matching topics, and use transactions and the `enable.idempotence` producer setting. 'produce_consume': Both 'consume' and 'produce'.
+	Permission string `pulumi:"permission"`
+	// A topic name, or a prefix followed by a trailing `*`, made of letters, digits, dots, hyphens and underscores, up to 249 characters. `*` alone matches every topic.
+	TopicPattern string `pulumi:"topicPattern"`
+}
+
+// KafkaUserPrivilegeInput is an input type that accepts KafkaUserPrivilegeArgs and KafkaUserPrivilegeOutput values.
+// You can construct a concrete instance of `KafkaUserPrivilegeInput` via:
+//
+//	KafkaUserPrivilegeArgs{...}
+type KafkaUserPrivilegeInput interface {
+	pulumi.Input
+
+	ToKafkaUserPrivilegeOutput() KafkaUserPrivilegeOutput
+	ToKafkaUserPrivilegeOutputWithContext(context.Context) KafkaUserPrivilegeOutput
+}
+
+type KafkaUserPrivilegeArgs struct {
+	// What the user can do on the matching topics. 'consume': Read and describe the matching topics, and join consumer groups. 'produce': Write and describe the matching topics, and use transactions and the `enable.idempotence` producer setting. 'produce_consume': Both 'consume' and 'produce'.
+	Permission pulumi.StringInput `pulumi:"permission"`
+	// A topic name, or a prefix followed by a trailing `*`, made of letters, digits, dots, hyphens and underscores, up to 249 characters. `*` alone matches every topic.
+	TopicPattern pulumi.StringInput `pulumi:"topicPattern"`
+}
+
+func (KafkaUserPrivilegeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaUserPrivilege)(nil)).Elem()
+}
+
+func (i KafkaUserPrivilegeArgs) ToKafkaUserPrivilegeOutput() KafkaUserPrivilegeOutput {
+	return i.ToKafkaUserPrivilegeOutputWithContext(context.Background())
+}
+
+func (i KafkaUserPrivilegeArgs) ToKafkaUserPrivilegeOutputWithContext(ctx context.Context) KafkaUserPrivilegeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KafkaUserPrivilegeOutput)
+}
+
+// KafkaUserPrivilegeArrayInput is an input type that accepts KafkaUserPrivilegeArray and KafkaUserPrivilegeArrayOutput values.
+// You can construct a concrete instance of `KafkaUserPrivilegeArrayInput` via:
+//
+//	KafkaUserPrivilegeArray{ KafkaUserPrivilegeArgs{...} }
+type KafkaUserPrivilegeArrayInput interface {
+	pulumi.Input
+
+	ToKafkaUserPrivilegeArrayOutput() KafkaUserPrivilegeArrayOutput
+	ToKafkaUserPrivilegeArrayOutputWithContext(context.Context) KafkaUserPrivilegeArrayOutput
+}
+
+type KafkaUserPrivilegeArray []KafkaUserPrivilegeInput
+
+func (KafkaUserPrivilegeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KafkaUserPrivilege)(nil)).Elem()
+}
+
+func (i KafkaUserPrivilegeArray) ToKafkaUserPrivilegeArrayOutput() KafkaUserPrivilegeArrayOutput {
+	return i.ToKafkaUserPrivilegeArrayOutputWithContext(context.Background())
+}
+
+func (i KafkaUserPrivilegeArray) ToKafkaUserPrivilegeArrayOutputWithContext(ctx context.Context) KafkaUserPrivilegeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KafkaUserPrivilegeArrayOutput)
+}
+
+type KafkaUserPrivilegeOutput struct{ *pulumi.OutputState }
+
+func (KafkaUserPrivilegeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaUserPrivilege)(nil)).Elem()
+}
+
+func (o KafkaUserPrivilegeOutput) ToKafkaUserPrivilegeOutput() KafkaUserPrivilegeOutput {
+	return o
+}
+
+func (o KafkaUserPrivilegeOutput) ToKafkaUserPrivilegeOutputWithContext(ctx context.Context) KafkaUserPrivilegeOutput {
+	return o
+}
+
+// What the user can do on the matching topics. 'consume': Read and describe the matching topics, and join consumer groups. 'produce': Write and describe the matching topics, and use transactions and the `enable.idempotence` producer setting. 'produce_consume': Both 'consume' and 'produce'.
+func (o KafkaUserPrivilegeOutput) Permission() pulumi.StringOutput {
+	return o.ApplyT(func(v KafkaUserPrivilege) string { return v.Permission }).(pulumi.StringOutput)
+}
+
+// A topic name, or a prefix followed by a trailing `*`, made of letters, digits, dots, hyphens and underscores, up to 249 characters. `*` alone matches every topic.
+func (o KafkaUserPrivilegeOutput) TopicPattern() pulumi.StringOutput {
+	return o.ApplyT(func(v KafkaUserPrivilege) string { return v.TopicPattern }).(pulumi.StringOutput)
+}
+
+type KafkaUserPrivilegeArrayOutput struct{ *pulumi.OutputState }
+
+func (KafkaUserPrivilegeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KafkaUserPrivilege)(nil)).Elem()
+}
+
+func (o KafkaUserPrivilegeArrayOutput) ToKafkaUserPrivilegeArrayOutput() KafkaUserPrivilegeArrayOutput {
+	return o
+}
+
+func (o KafkaUserPrivilegeArrayOutput) ToKafkaUserPrivilegeArrayOutputWithContext(ctx context.Context) KafkaUserPrivilegeArrayOutput {
+	return o
+}
+
+func (o KafkaUserPrivilegeArrayOutput) Index(i pulumi.IntInput) KafkaUserPrivilegeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) KafkaUserPrivilege {
+		return vs[0].([]KafkaUserPrivilege)[vs[1].(int)]
+	}).(KafkaUserPrivilegeOutput)
+}
+
+type KafkaUserSummary struct {
+	CreatedAt   *string                     `pulumi:"createdAt"`
+	DefaultUser *bool                       `pulumi:"defaultUser"`
+	Id          *string                     `pulumi:"id"`
+	Privileges  []KafkaUserSummaryPrivilege `pulumi:"privileges"`
+	UpdatedAt   *string                     `pulumi:"updatedAt"`
+	Username    *string                     `pulumi:"username"`
+}
+
+// KafkaUserSummaryInput is an input type that accepts KafkaUserSummaryArgs and KafkaUserSummaryOutput values.
+// You can construct a concrete instance of `KafkaUserSummaryInput` via:
+//
+//	KafkaUserSummaryArgs{...}
+type KafkaUserSummaryInput interface {
+	pulumi.Input
+
+	ToKafkaUserSummaryOutput() KafkaUserSummaryOutput
+	ToKafkaUserSummaryOutputWithContext(context.Context) KafkaUserSummaryOutput
+}
+
+type KafkaUserSummaryArgs struct {
+	CreatedAt   pulumi.StringPtrInput               `pulumi:"createdAt"`
+	DefaultUser pulumi.BoolPtrInput                 `pulumi:"defaultUser"`
+	Id          pulumi.StringPtrInput               `pulumi:"id"`
+	Privileges  KafkaUserSummaryPrivilegeArrayInput `pulumi:"privileges"`
+	UpdatedAt   pulumi.StringPtrInput               `pulumi:"updatedAt"`
+	Username    pulumi.StringPtrInput               `pulumi:"username"`
+}
+
+func (KafkaUserSummaryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaUserSummary)(nil)).Elem()
+}
+
+func (i KafkaUserSummaryArgs) ToKafkaUserSummaryOutput() KafkaUserSummaryOutput {
+	return i.ToKafkaUserSummaryOutputWithContext(context.Background())
+}
+
+func (i KafkaUserSummaryArgs) ToKafkaUserSummaryOutputWithContext(ctx context.Context) KafkaUserSummaryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KafkaUserSummaryOutput)
+}
+
+// KafkaUserSummaryArrayInput is an input type that accepts KafkaUserSummaryArray and KafkaUserSummaryArrayOutput values.
+// You can construct a concrete instance of `KafkaUserSummaryArrayInput` via:
+//
+//	KafkaUserSummaryArray{ KafkaUserSummaryArgs{...} }
+type KafkaUserSummaryArrayInput interface {
+	pulumi.Input
+
+	ToKafkaUserSummaryArrayOutput() KafkaUserSummaryArrayOutput
+	ToKafkaUserSummaryArrayOutputWithContext(context.Context) KafkaUserSummaryArrayOutput
+}
+
+type KafkaUserSummaryArray []KafkaUserSummaryInput
+
+func (KafkaUserSummaryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KafkaUserSummary)(nil)).Elem()
+}
+
+func (i KafkaUserSummaryArray) ToKafkaUserSummaryArrayOutput() KafkaUserSummaryArrayOutput {
+	return i.ToKafkaUserSummaryArrayOutputWithContext(context.Background())
+}
+
+func (i KafkaUserSummaryArray) ToKafkaUserSummaryArrayOutputWithContext(ctx context.Context) KafkaUserSummaryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KafkaUserSummaryArrayOutput)
+}
+
+type KafkaUserSummaryOutput struct{ *pulumi.OutputState }
+
+func (KafkaUserSummaryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaUserSummary)(nil)).Elem()
+}
+
+func (o KafkaUserSummaryOutput) ToKafkaUserSummaryOutput() KafkaUserSummaryOutput {
+	return o
+}
+
+func (o KafkaUserSummaryOutput) ToKafkaUserSummaryOutputWithContext(ctx context.Context) KafkaUserSummaryOutput {
+	return o
+}
+
+func (o KafkaUserSummaryOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaUserSummary) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaUserSummaryOutput) DefaultUser() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v KafkaUserSummary) *bool { return v.DefaultUser }).(pulumi.BoolPtrOutput)
+}
+
+func (o KafkaUserSummaryOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaUserSummary) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaUserSummaryOutput) Privileges() KafkaUserSummaryPrivilegeArrayOutput {
+	return o.ApplyT(func(v KafkaUserSummary) []KafkaUserSummaryPrivilege { return v.Privileges }).(KafkaUserSummaryPrivilegeArrayOutput)
+}
+
+func (o KafkaUserSummaryOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaUserSummary) *string { return v.UpdatedAt }).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaUserSummaryOutput) Username() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaUserSummary) *string { return v.Username }).(pulumi.StringPtrOutput)
+}
+
+type KafkaUserSummaryArrayOutput struct{ *pulumi.OutputState }
+
+func (KafkaUserSummaryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KafkaUserSummary)(nil)).Elem()
+}
+
+func (o KafkaUserSummaryArrayOutput) ToKafkaUserSummaryArrayOutput() KafkaUserSummaryArrayOutput {
+	return o
+}
+
+func (o KafkaUserSummaryArrayOutput) ToKafkaUserSummaryArrayOutputWithContext(ctx context.Context) KafkaUserSummaryArrayOutput {
+	return o
+}
+
+func (o KafkaUserSummaryArrayOutput) Index(i pulumi.IntInput) KafkaUserSummaryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) KafkaUserSummary {
+		return vs[0].([]KafkaUserSummary)[vs[1].(int)]
+	}).(KafkaUserSummaryOutput)
+}
+
+type KafkaUserSummaryPrivilege struct {
+	// Valid values: 'consume', 'produce', 'produce_consume'.
+	Permission   *string `pulumi:"permission"`
+	TopicPattern *string `pulumi:"topicPattern"`
+}
+
+// KafkaUserSummaryPrivilegeInput is an input type that accepts KafkaUserSummaryPrivilegeArgs and KafkaUserSummaryPrivilegeOutput values.
+// You can construct a concrete instance of `KafkaUserSummaryPrivilegeInput` via:
+//
+//	KafkaUserSummaryPrivilegeArgs{...}
+type KafkaUserSummaryPrivilegeInput interface {
+	pulumi.Input
+
+	ToKafkaUserSummaryPrivilegeOutput() KafkaUserSummaryPrivilegeOutput
+	ToKafkaUserSummaryPrivilegeOutputWithContext(context.Context) KafkaUserSummaryPrivilegeOutput
+}
+
+type KafkaUserSummaryPrivilegeArgs struct {
+	// Valid values: 'consume', 'produce', 'produce_consume'.
+	Permission   pulumi.StringPtrInput `pulumi:"permission"`
+	TopicPattern pulumi.StringPtrInput `pulumi:"topicPattern"`
+}
+
+func (KafkaUserSummaryPrivilegeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaUserSummaryPrivilege)(nil)).Elem()
+}
+
+func (i KafkaUserSummaryPrivilegeArgs) ToKafkaUserSummaryPrivilegeOutput() KafkaUserSummaryPrivilegeOutput {
+	return i.ToKafkaUserSummaryPrivilegeOutputWithContext(context.Background())
+}
+
+func (i KafkaUserSummaryPrivilegeArgs) ToKafkaUserSummaryPrivilegeOutputWithContext(ctx context.Context) KafkaUserSummaryPrivilegeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KafkaUserSummaryPrivilegeOutput)
+}
+
+// KafkaUserSummaryPrivilegeArrayInput is an input type that accepts KafkaUserSummaryPrivilegeArray and KafkaUserSummaryPrivilegeArrayOutput values.
+// You can construct a concrete instance of `KafkaUserSummaryPrivilegeArrayInput` via:
+//
+//	KafkaUserSummaryPrivilegeArray{ KafkaUserSummaryPrivilegeArgs{...} }
+type KafkaUserSummaryPrivilegeArrayInput interface {
+	pulumi.Input
+
+	ToKafkaUserSummaryPrivilegeArrayOutput() KafkaUserSummaryPrivilegeArrayOutput
+	ToKafkaUserSummaryPrivilegeArrayOutputWithContext(context.Context) KafkaUserSummaryPrivilegeArrayOutput
+}
+
+type KafkaUserSummaryPrivilegeArray []KafkaUserSummaryPrivilegeInput
+
+func (KafkaUserSummaryPrivilegeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KafkaUserSummaryPrivilege)(nil)).Elem()
+}
+
+func (i KafkaUserSummaryPrivilegeArray) ToKafkaUserSummaryPrivilegeArrayOutput() KafkaUserSummaryPrivilegeArrayOutput {
+	return i.ToKafkaUserSummaryPrivilegeArrayOutputWithContext(context.Background())
+}
+
+func (i KafkaUserSummaryPrivilegeArray) ToKafkaUserSummaryPrivilegeArrayOutputWithContext(ctx context.Context) KafkaUserSummaryPrivilegeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KafkaUserSummaryPrivilegeArrayOutput)
+}
+
+type KafkaUserSummaryPrivilegeOutput struct{ *pulumi.OutputState }
+
+func (KafkaUserSummaryPrivilegeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaUserSummaryPrivilege)(nil)).Elem()
+}
+
+func (o KafkaUserSummaryPrivilegeOutput) ToKafkaUserSummaryPrivilegeOutput() KafkaUserSummaryPrivilegeOutput {
+	return o
+}
+
+func (o KafkaUserSummaryPrivilegeOutput) ToKafkaUserSummaryPrivilegeOutputWithContext(ctx context.Context) KafkaUserSummaryPrivilegeOutput {
+	return o
+}
+
+// Valid values: 'consume', 'produce', 'produce_consume'.
+func (o KafkaUserSummaryPrivilegeOutput) Permission() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaUserSummaryPrivilege) *string { return v.Permission }).(pulumi.StringPtrOutput)
+}
+
+func (o KafkaUserSummaryPrivilegeOutput) TopicPattern() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KafkaUserSummaryPrivilege) *string { return v.TopicPattern }).(pulumi.StringPtrOutput)
+}
+
+type KafkaUserSummaryPrivilegeArrayOutput struct{ *pulumi.OutputState }
+
+func (KafkaUserSummaryPrivilegeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KafkaUserSummaryPrivilege)(nil)).Elem()
+}
+
+func (o KafkaUserSummaryPrivilegeArrayOutput) ToKafkaUserSummaryPrivilegeArrayOutput() KafkaUserSummaryPrivilegeArrayOutput {
+	return o
+}
+
+func (o KafkaUserSummaryPrivilegeArrayOutput) ToKafkaUserSummaryPrivilegeArrayOutputWithContext(ctx context.Context) KafkaUserSummaryPrivilegeArrayOutput {
+	return o
+}
+
+func (o KafkaUserSummaryPrivilegeArrayOutput) Index(i pulumi.IntInput) KafkaUserSummaryPrivilegeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) KafkaUserSummaryPrivilege {
+		return vs[0].([]KafkaUserSummaryPrivilege)[vs[1].(int)]
+	}).(KafkaUserSummaryPrivilegeOutput)
+}
+
+type KubernetesClusterEndpoint struct {
+	// The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs.
+	ApiAllowedCidrs []string `pulumi:"apiAllowedCidrs"`
+	// The host name of the Kubernetes API.
+	Hostname *string `pulumi:"hostname"`
+	// The port of the Kubernetes API, always '6443'.
+	Port *int `pulumi:"port"`
+}
+
+// KubernetesClusterEndpointInput is an input type that accepts KubernetesClusterEndpointArgs and KubernetesClusterEndpointOutput values.
+// You can construct a concrete instance of `KubernetesClusterEndpointInput` via:
+//
+//	KubernetesClusterEndpointArgs{...}
+type KubernetesClusterEndpointInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterEndpointOutput() KubernetesClusterEndpointOutput
+	ToKubernetesClusterEndpointOutputWithContext(context.Context) KubernetesClusterEndpointOutput
+}
+
+type KubernetesClusterEndpointArgs struct {
+	// The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs.
+	ApiAllowedCidrs pulumi.StringArrayInput `pulumi:"apiAllowedCidrs"`
+	// The host name of the Kubernetes API.
+	Hostname pulumi.StringPtrInput `pulumi:"hostname"`
+	// The port of the Kubernetes API, always '6443'.
+	Port pulumi.IntPtrInput `pulumi:"port"`
+}
+
+func (KubernetesClusterEndpointArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterEndpoint)(nil)).Elem()
+}
+
+func (i KubernetesClusterEndpointArgs) ToKubernetesClusterEndpointOutput() KubernetesClusterEndpointOutput {
+	return i.ToKubernetesClusterEndpointOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterEndpointArgs) ToKubernetesClusterEndpointOutputWithContext(ctx context.Context) KubernetesClusterEndpointOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterEndpointOutput)
+}
+
+func (i KubernetesClusterEndpointArgs) ToKubernetesClusterEndpointPtrOutput() KubernetesClusterEndpointPtrOutput {
+	return i.ToKubernetesClusterEndpointPtrOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterEndpointArgs) ToKubernetesClusterEndpointPtrOutputWithContext(ctx context.Context) KubernetesClusterEndpointPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterEndpointOutput).ToKubernetesClusterEndpointPtrOutputWithContext(ctx)
+}
+
+// KubernetesClusterEndpointPtrInput is an input type that accepts KubernetesClusterEndpointArgs, KubernetesClusterEndpointPtr and KubernetesClusterEndpointPtrOutput values.
+// You can construct a concrete instance of `KubernetesClusterEndpointPtrInput` via:
+//
+//	        KubernetesClusterEndpointArgs{...}
+//
+//	or:
+//
+//	        nil
+type KubernetesClusterEndpointPtrInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterEndpointPtrOutput() KubernetesClusterEndpointPtrOutput
+	ToKubernetesClusterEndpointPtrOutputWithContext(context.Context) KubernetesClusterEndpointPtrOutput
+}
+
+type kubernetesClusterEndpointPtrType KubernetesClusterEndpointArgs
+
+func KubernetesClusterEndpointPtr(v *KubernetesClusterEndpointArgs) KubernetesClusterEndpointPtrInput {
+	return (*kubernetesClusterEndpointPtrType)(v)
+}
+
+func (*kubernetesClusterEndpointPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesClusterEndpoint)(nil)).Elem()
+}
+
+func (i *kubernetesClusterEndpointPtrType) ToKubernetesClusterEndpointPtrOutput() KubernetesClusterEndpointPtrOutput {
+	return i.ToKubernetesClusterEndpointPtrOutputWithContext(context.Background())
+}
+
+func (i *kubernetesClusterEndpointPtrType) ToKubernetesClusterEndpointPtrOutputWithContext(ctx context.Context) KubernetesClusterEndpointPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterEndpointPtrOutput)
+}
+
+type KubernetesClusterEndpointOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterEndpointOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterEndpoint)(nil)).Elem()
+}
+
+func (o KubernetesClusterEndpointOutput) ToKubernetesClusterEndpointOutput() KubernetesClusterEndpointOutput {
+	return o
+}
+
+func (o KubernetesClusterEndpointOutput) ToKubernetesClusterEndpointOutputWithContext(ctx context.Context) KubernetesClusterEndpointOutput {
+	return o
+}
+
+func (o KubernetesClusterEndpointOutput) ToKubernetesClusterEndpointPtrOutput() KubernetesClusterEndpointPtrOutput {
+	return o.ToKubernetesClusterEndpointPtrOutputWithContext(context.Background())
+}
+
+func (o KubernetesClusterEndpointOutput) ToKubernetesClusterEndpointPtrOutputWithContext(ctx context.Context) KubernetesClusterEndpointPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KubernetesClusterEndpoint) *KubernetesClusterEndpoint {
+		return &v
+	}).(KubernetesClusterEndpointPtrOutput)
+}
+
+// The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs.
+func (o KubernetesClusterEndpointOutput) ApiAllowedCidrs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v KubernetesClusterEndpoint) []string { return v.ApiAllowedCidrs }).(pulumi.StringArrayOutput)
+}
+
+// The host name of the Kubernetes API.
+func (o KubernetesClusterEndpointOutput) Hostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterEndpoint) *string { return v.Hostname }).(pulumi.StringPtrOutput)
+}
+
+// The port of the Kubernetes API, always '6443'.
+func (o KubernetesClusterEndpointOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterEndpoint) *int { return v.Port }).(pulumi.IntPtrOutput)
+}
+
+type KubernetesClusterEndpointPtrOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterEndpointPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesClusterEndpoint)(nil)).Elem()
+}
+
+func (o KubernetesClusterEndpointPtrOutput) ToKubernetesClusterEndpointPtrOutput() KubernetesClusterEndpointPtrOutput {
+	return o
+}
+
+func (o KubernetesClusterEndpointPtrOutput) ToKubernetesClusterEndpointPtrOutputWithContext(ctx context.Context) KubernetesClusterEndpointPtrOutput {
+	return o
+}
+
+func (o KubernetesClusterEndpointPtrOutput) Elem() KubernetesClusterEndpointOutput {
+	return o.ApplyT(func(v *KubernetesClusterEndpoint) KubernetesClusterEndpoint {
+		if v != nil {
+			return *v
+		}
+		var ret KubernetesClusterEndpoint
+		return ret
+	}).(KubernetesClusterEndpointOutput)
+}
+
+// The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs.
+func (o KubernetesClusterEndpointPtrOutput) ApiAllowedCidrs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *KubernetesClusterEndpoint) []string {
+		if v == nil {
+			return nil
+		}
+		return v.ApiAllowedCidrs
+	}).(pulumi.StringArrayOutput)
+}
+
+// The host name of the Kubernetes API.
+func (o KubernetesClusterEndpointPtrOutput) Hostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterEndpoint) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Hostname
+	}).(pulumi.StringPtrOutput)
+}
+
+// The port of the Kubernetes API, always '6443'.
+func (o KubernetesClusterEndpointPtrOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterEndpoint) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Port
+	}).(pulumi.IntPtrOutput)
+}
+
+type KubernetesClusterNodePool struct {
+	// The node pool's ID, a UUID.
+	Id *string `pulumi:"id"`
+	// The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().
+	Labels *string `pulumi:"labels"`
+	// The node pool's name.
+	Name *string `pulumi:"name"`
+	// How many workers the node pool should have.
+	NodeCount *int `pulumi:"nodeCount"`
+	// The node pool's workers.
+	Nodes []KubernetesClusterNodePoolNode `pulumi:"nodes"`
+	// How many workers of the node pool are 'ready'.
+	NodesReady *int `pulumi:"nodesReady"`
+	// How a change of size is going while the node pool is `scaling`, or null otherwise.
+	Scaling *KubernetesClusterNodePoolScaling `pulumi:"scaling"`
+	// The server type of the workers.
+	ServerType *string `pulumi:"serverType"`
+	// The node pool's state. A node pool that's 'active' can still have workers that aren't ready. Valid values: 'active', 'scaling', 'deleting', 'destroyed'.
+	Status *string `pulumi:"status"`
+	// Why the node pool has fewer workers than `nodeCount`, or null.
+	StatusMessage *string `pulumi:"statusMessage"`
+	// The Kubernetes taints of the workers.
+	Taints []KubernetesClusterNodePoolTaint `pulumi:"taints"`
+}
+
+// KubernetesClusterNodePoolInput is an input type that accepts KubernetesClusterNodePoolArgs and KubernetesClusterNodePoolOutput values.
+// You can construct a concrete instance of `KubernetesClusterNodePoolInput` via:
+//
+//	KubernetesClusterNodePoolArgs{...}
+type KubernetesClusterNodePoolInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterNodePoolOutput() KubernetesClusterNodePoolOutput
+	ToKubernetesClusterNodePoolOutputWithContext(context.Context) KubernetesClusterNodePoolOutput
+}
+
+type KubernetesClusterNodePoolArgs struct {
+	// The node pool's ID, a UUID.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().
+	Labels pulumi.StringPtrInput `pulumi:"labels"`
+	// The node pool's name.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// How many workers the node pool should have.
+	NodeCount pulumi.IntPtrInput `pulumi:"nodeCount"`
+	// The node pool's workers.
+	Nodes KubernetesClusterNodePoolNodeArrayInput `pulumi:"nodes"`
+	// How many workers of the node pool are 'ready'.
+	NodesReady pulumi.IntPtrInput `pulumi:"nodesReady"`
+	// How a change of size is going while the node pool is `scaling`, or null otherwise.
+	Scaling KubernetesClusterNodePoolScalingPtrInput `pulumi:"scaling"`
+	// The server type of the workers.
+	ServerType pulumi.StringPtrInput `pulumi:"serverType"`
+	// The node pool's state. A node pool that's 'active' can still have workers that aren't ready. Valid values: 'active', 'scaling', 'deleting', 'destroyed'.
+	Status pulumi.StringPtrInput `pulumi:"status"`
+	// Why the node pool has fewer workers than `nodeCount`, or null.
+	StatusMessage pulumi.StringPtrInput `pulumi:"statusMessage"`
+	// The Kubernetes taints of the workers.
+	Taints KubernetesClusterNodePoolTaintArrayInput `pulumi:"taints"`
+}
+
+func (KubernetesClusterNodePoolArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterNodePool)(nil)).Elem()
+}
+
+func (i KubernetesClusterNodePoolArgs) ToKubernetesClusterNodePoolOutput() KubernetesClusterNodePoolOutput {
+	return i.ToKubernetesClusterNodePoolOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterNodePoolArgs) ToKubernetesClusterNodePoolOutputWithContext(ctx context.Context) KubernetesClusterNodePoolOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterNodePoolOutput)
+}
+
+// KubernetesClusterNodePoolArrayInput is an input type that accepts KubernetesClusterNodePoolArray and KubernetesClusterNodePoolArrayOutput values.
+// You can construct a concrete instance of `KubernetesClusterNodePoolArrayInput` via:
+//
+//	KubernetesClusterNodePoolArray{ KubernetesClusterNodePoolArgs{...} }
+type KubernetesClusterNodePoolArrayInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterNodePoolArrayOutput() KubernetesClusterNodePoolArrayOutput
+	ToKubernetesClusterNodePoolArrayOutputWithContext(context.Context) KubernetesClusterNodePoolArrayOutput
+}
+
+type KubernetesClusterNodePoolArray []KubernetesClusterNodePoolInput
+
+func (KubernetesClusterNodePoolArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KubernetesClusterNodePool)(nil)).Elem()
+}
+
+func (i KubernetesClusterNodePoolArray) ToKubernetesClusterNodePoolArrayOutput() KubernetesClusterNodePoolArrayOutput {
+	return i.ToKubernetesClusterNodePoolArrayOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterNodePoolArray) ToKubernetesClusterNodePoolArrayOutputWithContext(ctx context.Context) KubernetesClusterNodePoolArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterNodePoolArrayOutput)
+}
+
+type KubernetesClusterNodePoolOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterNodePoolOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterNodePool)(nil)).Elem()
+}
+
+func (o KubernetesClusterNodePoolOutput) ToKubernetesClusterNodePoolOutput() KubernetesClusterNodePoolOutput {
+	return o
+}
+
+func (o KubernetesClusterNodePoolOutput) ToKubernetesClusterNodePoolOutputWithContext(ctx context.Context) KubernetesClusterNodePoolOutput {
+	return o
+}
+
+// The node pool's ID, a UUID.
+func (o KubernetesClusterNodePoolOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePool) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().
+func (o KubernetesClusterNodePoolOutput) Labels() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePool) *string { return v.Labels }).(pulumi.StringPtrOutput)
+}
+
+// The node pool's name.
+func (o KubernetesClusterNodePoolOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePool) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// How many workers the node pool should have.
+func (o KubernetesClusterNodePoolOutput) NodeCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePool) *int { return v.NodeCount }).(pulumi.IntPtrOutput)
+}
+
+// The node pool's workers.
+func (o KubernetesClusterNodePoolOutput) Nodes() KubernetesClusterNodePoolNodeArrayOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePool) []KubernetesClusterNodePoolNode { return v.Nodes }).(KubernetesClusterNodePoolNodeArrayOutput)
+}
+
+// How many workers of the node pool are 'ready'.
+func (o KubernetesClusterNodePoolOutput) NodesReady() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePool) *int { return v.NodesReady }).(pulumi.IntPtrOutput)
+}
+
+// How a change of size is going while the node pool is `scaling`, or null otherwise.
+func (o KubernetesClusterNodePoolOutput) Scaling() KubernetesClusterNodePoolScalingPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePool) *KubernetesClusterNodePoolScaling { return v.Scaling }).(KubernetesClusterNodePoolScalingPtrOutput)
+}
+
+// The server type of the workers.
+func (o KubernetesClusterNodePoolOutput) ServerType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePool) *string { return v.ServerType }).(pulumi.StringPtrOutput)
+}
+
+// The node pool's state. A node pool that's 'active' can still have workers that aren't ready. Valid values: 'active', 'scaling', 'deleting', 'destroyed'.
+func (o KubernetesClusterNodePoolOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePool) *string { return v.Status }).(pulumi.StringPtrOutput)
+}
+
+// Why the node pool has fewer workers than `nodeCount`, or null.
+func (o KubernetesClusterNodePoolOutput) StatusMessage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePool) *string { return v.StatusMessage }).(pulumi.StringPtrOutput)
+}
+
+// The Kubernetes taints of the workers.
+func (o KubernetesClusterNodePoolOutput) Taints() KubernetesClusterNodePoolTaintArrayOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePool) []KubernetesClusterNodePoolTaint { return v.Taints }).(KubernetesClusterNodePoolTaintArrayOutput)
+}
+
+type KubernetesClusterNodePoolArrayOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterNodePoolArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KubernetesClusterNodePool)(nil)).Elem()
+}
+
+func (o KubernetesClusterNodePoolArrayOutput) ToKubernetesClusterNodePoolArrayOutput() KubernetesClusterNodePoolArrayOutput {
+	return o
+}
+
+func (o KubernetesClusterNodePoolArrayOutput) ToKubernetesClusterNodePoolArrayOutputWithContext(ctx context.Context) KubernetesClusterNodePoolArrayOutput {
+	return o
+}
+
+func (o KubernetesClusterNodePoolArrayOutput) Index(i pulumi.IntInput) KubernetesClusterNodePoolOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) KubernetesClusterNodePool {
+		return vs[0].([]KubernetesClusterNodePool)[vs[1].(int)]
+	}).(KubernetesClusterNodePoolOutput)
+}
+
+type KubernetesClusterNodePoolNode struct {
+	// The worker's ID.
+	Id *string `pulumi:"id"`
+	// When we last saw the worker ready.
+	LastSeenAt *string `pulumi:"lastSeenAt"`
+	// The worker's name in Kubernetes.
+	Name *string `pulumi:"name"`
+	// The ID of the server that runs the worker, or null while the worker is 'queued'.
+	ServerId *string `pulumi:"serverId"`
+	// The worker's state. Valid values: 'queued', 'provisioning', 'joining', 'ready', 'not_ready', 'draining', 'replacing', 'destroyed'.
+	Status *string `pulumi:"status"`
+	// The Kubernetes version the worker reports.
+	Version *string `pulumi:"version"`
+}
+
+// KubernetesClusterNodePoolNodeInput is an input type that accepts KubernetesClusterNodePoolNodeArgs and KubernetesClusterNodePoolNodeOutput values.
+// You can construct a concrete instance of `KubernetesClusterNodePoolNodeInput` via:
+//
+//	KubernetesClusterNodePoolNodeArgs{...}
+type KubernetesClusterNodePoolNodeInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterNodePoolNodeOutput() KubernetesClusterNodePoolNodeOutput
+	ToKubernetesClusterNodePoolNodeOutputWithContext(context.Context) KubernetesClusterNodePoolNodeOutput
+}
+
+type KubernetesClusterNodePoolNodeArgs struct {
+	// The worker's ID.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// When we last saw the worker ready.
+	LastSeenAt pulumi.StringPtrInput `pulumi:"lastSeenAt"`
+	// The worker's name in Kubernetes.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// The ID of the server that runs the worker, or null while the worker is 'queued'.
+	ServerId pulumi.StringPtrInput `pulumi:"serverId"`
+	// The worker's state. Valid values: 'queued', 'provisioning', 'joining', 'ready', 'not_ready', 'draining', 'replacing', 'destroyed'.
+	Status pulumi.StringPtrInput `pulumi:"status"`
+	// The Kubernetes version the worker reports.
+	Version pulumi.StringPtrInput `pulumi:"version"`
+}
+
+func (KubernetesClusterNodePoolNodeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterNodePoolNode)(nil)).Elem()
+}
+
+func (i KubernetesClusterNodePoolNodeArgs) ToKubernetesClusterNodePoolNodeOutput() KubernetesClusterNodePoolNodeOutput {
+	return i.ToKubernetesClusterNodePoolNodeOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterNodePoolNodeArgs) ToKubernetesClusterNodePoolNodeOutputWithContext(ctx context.Context) KubernetesClusterNodePoolNodeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterNodePoolNodeOutput)
+}
+
+// KubernetesClusterNodePoolNodeArrayInput is an input type that accepts KubernetesClusterNodePoolNodeArray and KubernetesClusterNodePoolNodeArrayOutput values.
+// You can construct a concrete instance of `KubernetesClusterNodePoolNodeArrayInput` via:
+//
+//	KubernetesClusterNodePoolNodeArray{ KubernetesClusterNodePoolNodeArgs{...} }
+type KubernetesClusterNodePoolNodeArrayInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterNodePoolNodeArrayOutput() KubernetesClusterNodePoolNodeArrayOutput
+	ToKubernetesClusterNodePoolNodeArrayOutputWithContext(context.Context) KubernetesClusterNodePoolNodeArrayOutput
+}
+
+type KubernetesClusterNodePoolNodeArray []KubernetesClusterNodePoolNodeInput
+
+func (KubernetesClusterNodePoolNodeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KubernetesClusterNodePoolNode)(nil)).Elem()
+}
+
+func (i KubernetesClusterNodePoolNodeArray) ToKubernetesClusterNodePoolNodeArrayOutput() KubernetesClusterNodePoolNodeArrayOutput {
+	return i.ToKubernetesClusterNodePoolNodeArrayOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterNodePoolNodeArray) ToKubernetesClusterNodePoolNodeArrayOutputWithContext(ctx context.Context) KubernetesClusterNodePoolNodeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterNodePoolNodeArrayOutput)
+}
+
+type KubernetesClusterNodePoolNodeOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterNodePoolNodeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterNodePoolNode)(nil)).Elem()
+}
+
+func (o KubernetesClusterNodePoolNodeOutput) ToKubernetesClusterNodePoolNodeOutput() KubernetesClusterNodePoolNodeOutput {
+	return o
+}
+
+func (o KubernetesClusterNodePoolNodeOutput) ToKubernetesClusterNodePoolNodeOutputWithContext(ctx context.Context) KubernetesClusterNodePoolNodeOutput {
+	return o
+}
+
+// The worker's ID.
+func (o KubernetesClusterNodePoolNodeOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePoolNode) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// When we last saw the worker ready.
+func (o KubernetesClusterNodePoolNodeOutput) LastSeenAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePoolNode) *string { return v.LastSeenAt }).(pulumi.StringPtrOutput)
+}
+
+// The worker's name in Kubernetes.
+func (o KubernetesClusterNodePoolNodeOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePoolNode) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// The ID of the server that runs the worker, or null while the worker is 'queued'.
+func (o KubernetesClusterNodePoolNodeOutput) ServerId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePoolNode) *string { return v.ServerId }).(pulumi.StringPtrOutput)
+}
+
+// The worker's state. Valid values: 'queued', 'provisioning', 'joining', 'ready', 'not_ready', 'draining', 'replacing', 'destroyed'.
+func (o KubernetesClusterNodePoolNodeOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePoolNode) *string { return v.Status }).(pulumi.StringPtrOutput)
+}
+
+// The Kubernetes version the worker reports.
+func (o KubernetesClusterNodePoolNodeOutput) Version() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePoolNode) *string { return v.Version }).(pulumi.StringPtrOutput)
+}
+
+type KubernetesClusterNodePoolNodeArrayOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterNodePoolNodeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KubernetesClusterNodePoolNode)(nil)).Elem()
+}
+
+func (o KubernetesClusterNodePoolNodeArrayOutput) ToKubernetesClusterNodePoolNodeArrayOutput() KubernetesClusterNodePoolNodeArrayOutput {
+	return o
+}
+
+func (o KubernetesClusterNodePoolNodeArrayOutput) ToKubernetesClusterNodePoolNodeArrayOutputWithContext(ctx context.Context) KubernetesClusterNodePoolNodeArrayOutput {
+	return o
+}
+
+func (o KubernetesClusterNodePoolNodeArrayOutput) Index(i pulumi.IntInput) KubernetesClusterNodePoolNodeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) KubernetesClusterNodePoolNode {
+		return vs[0].([]KubernetesClusterNodePoolNode)[vs[1].(int)]
+	}).(KubernetesClusterNodePoolNodeOutput)
+}
+
+type KubernetesClusterNodePoolScaling struct {
+	// When we expect the change to be done.
+	EstimatedReadyAt *string `pulumi:"estimatedReadyAt"`
+	// The number of workers before the change.
+	From *int `pulumi:"from"`
+	// When the change started.
+	StartedAt *string `pulumi:"startedAt"`
+	// The `nodeCount` to reach.
+	To *int `pulumi:"to"`
+}
+
+// KubernetesClusterNodePoolScalingInput is an input type that accepts KubernetesClusterNodePoolScalingArgs and KubernetesClusterNodePoolScalingOutput values.
+// You can construct a concrete instance of `KubernetesClusterNodePoolScalingInput` via:
+//
+//	KubernetesClusterNodePoolScalingArgs{...}
+type KubernetesClusterNodePoolScalingInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterNodePoolScalingOutput() KubernetesClusterNodePoolScalingOutput
+	ToKubernetesClusterNodePoolScalingOutputWithContext(context.Context) KubernetesClusterNodePoolScalingOutput
+}
+
+type KubernetesClusterNodePoolScalingArgs struct {
+	// When we expect the change to be done.
+	EstimatedReadyAt pulumi.StringPtrInput `pulumi:"estimatedReadyAt"`
+	// The number of workers before the change.
+	From pulumi.IntPtrInput `pulumi:"from"`
+	// When the change started.
+	StartedAt pulumi.StringPtrInput `pulumi:"startedAt"`
+	// The `nodeCount` to reach.
+	To pulumi.IntPtrInput `pulumi:"to"`
+}
+
+func (KubernetesClusterNodePoolScalingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterNodePoolScaling)(nil)).Elem()
+}
+
+func (i KubernetesClusterNodePoolScalingArgs) ToKubernetesClusterNodePoolScalingOutput() KubernetesClusterNodePoolScalingOutput {
+	return i.ToKubernetesClusterNodePoolScalingOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterNodePoolScalingArgs) ToKubernetesClusterNodePoolScalingOutputWithContext(ctx context.Context) KubernetesClusterNodePoolScalingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterNodePoolScalingOutput)
+}
+
+func (i KubernetesClusterNodePoolScalingArgs) ToKubernetesClusterNodePoolScalingPtrOutput() KubernetesClusterNodePoolScalingPtrOutput {
+	return i.ToKubernetesClusterNodePoolScalingPtrOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterNodePoolScalingArgs) ToKubernetesClusterNodePoolScalingPtrOutputWithContext(ctx context.Context) KubernetesClusterNodePoolScalingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterNodePoolScalingOutput).ToKubernetesClusterNodePoolScalingPtrOutputWithContext(ctx)
+}
+
+// KubernetesClusterNodePoolScalingPtrInput is an input type that accepts KubernetesClusterNodePoolScalingArgs, KubernetesClusterNodePoolScalingPtr and KubernetesClusterNodePoolScalingPtrOutput values.
+// You can construct a concrete instance of `KubernetesClusterNodePoolScalingPtrInput` via:
+//
+//	        KubernetesClusterNodePoolScalingArgs{...}
+//
+//	or:
+//
+//	        nil
+type KubernetesClusterNodePoolScalingPtrInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterNodePoolScalingPtrOutput() KubernetesClusterNodePoolScalingPtrOutput
+	ToKubernetesClusterNodePoolScalingPtrOutputWithContext(context.Context) KubernetesClusterNodePoolScalingPtrOutput
+}
+
+type kubernetesClusterNodePoolScalingPtrType KubernetesClusterNodePoolScalingArgs
+
+func KubernetesClusterNodePoolScalingPtr(v *KubernetesClusterNodePoolScalingArgs) KubernetesClusterNodePoolScalingPtrInput {
+	return (*kubernetesClusterNodePoolScalingPtrType)(v)
+}
+
+func (*kubernetesClusterNodePoolScalingPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesClusterNodePoolScaling)(nil)).Elem()
+}
+
+func (i *kubernetesClusterNodePoolScalingPtrType) ToKubernetesClusterNodePoolScalingPtrOutput() KubernetesClusterNodePoolScalingPtrOutput {
+	return i.ToKubernetesClusterNodePoolScalingPtrOutputWithContext(context.Background())
+}
+
+func (i *kubernetesClusterNodePoolScalingPtrType) ToKubernetesClusterNodePoolScalingPtrOutputWithContext(ctx context.Context) KubernetesClusterNodePoolScalingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterNodePoolScalingPtrOutput)
+}
+
+type KubernetesClusterNodePoolScalingOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterNodePoolScalingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterNodePoolScaling)(nil)).Elem()
+}
+
+func (o KubernetesClusterNodePoolScalingOutput) ToKubernetesClusterNodePoolScalingOutput() KubernetesClusterNodePoolScalingOutput {
+	return o
+}
+
+func (o KubernetesClusterNodePoolScalingOutput) ToKubernetesClusterNodePoolScalingOutputWithContext(ctx context.Context) KubernetesClusterNodePoolScalingOutput {
+	return o
+}
+
+func (o KubernetesClusterNodePoolScalingOutput) ToKubernetesClusterNodePoolScalingPtrOutput() KubernetesClusterNodePoolScalingPtrOutput {
+	return o.ToKubernetesClusterNodePoolScalingPtrOutputWithContext(context.Background())
+}
+
+func (o KubernetesClusterNodePoolScalingOutput) ToKubernetesClusterNodePoolScalingPtrOutputWithContext(ctx context.Context) KubernetesClusterNodePoolScalingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KubernetesClusterNodePoolScaling) *KubernetesClusterNodePoolScaling {
+		return &v
+	}).(KubernetesClusterNodePoolScalingPtrOutput)
+}
+
+// When we expect the change to be done.
+func (o KubernetesClusterNodePoolScalingOutput) EstimatedReadyAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePoolScaling) *string { return v.EstimatedReadyAt }).(pulumi.StringPtrOutput)
+}
+
+// The number of workers before the change.
+func (o KubernetesClusterNodePoolScalingOutput) From() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePoolScaling) *int { return v.From }).(pulumi.IntPtrOutput)
+}
+
+// When the change started.
+func (o KubernetesClusterNodePoolScalingOutput) StartedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePoolScaling) *string { return v.StartedAt }).(pulumi.StringPtrOutput)
+}
+
+// The `nodeCount` to reach.
+func (o KubernetesClusterNodePoolScalingOutput) To() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePoolScaling) *int { return v.To }).(pulumi.IntPtrOutput)
+}
+
+type KubernetesClusterNodePoolScalingPtrOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterNodePoolScalingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesClusterNodePoolScaling)(nil)).Elem()
+}
+
+func (o KubernetesClusterNodePoolScalingPtrOutput) ToKubernetesClusterNodePoolScalingPtrOutput() KubernetesClusterNodePoolScalingPtrOutput {
+	return o
+}
+
+func (o KubernetesClusterNodePoolScalingPtrOutput) ToKubernetesClusterNodePoolScalingPtrOutputWithContext(ctx context.Context) KubernetesClusterNodePoolScalingPtrOutput {
+	return o
+}
+
+func (o KubernetesClusterNodePoolScalingPtrOutput) Elem() KubernetesClusterNodePoolScalingOutput {
+	return o.ApplyT(func(v *KubernetesClusterNodePoolScaling) KubernetesClusterNodePoolScaling {
+		if v != nil {
+			return *v
+		}
+		var ret KubernetesClusterNodePoolScaling
+		return ret
+	}).(KubernetesClusterNodePoolScalingOutput)
+}
+
+// When we expect the change to be done.
+func (o KubernetesClusterNodePoolScalingPtrOutput) EstimatedReadyAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterNodePoolScaling) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EstimatedReadyAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// The number of workers before the change.
+func (o KubernetesClusterNodePoolScalingPtrOutput) From() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterNodePoolScaling) *int {
+		if v == nil {
+			return nil
+		}
+		return v.From
+	}).(pulumi.IntPtrOutput)
+}
+
+// When the change started.
+func (o KubernetesClusterNodePoolScalingPtrOutput) StartedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterNodePoolScaling) *string {
+		if v == nil {
+			return nil
+		}
+		return v.StartedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// The `nodeCount` to reach.
+func (o KubernetesClusterNodePoolScalingPtrOutput) To() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterNodePoolScaling) *int {
+		if v == nil {
+			return nil
+		}
+		return v.To
+	}).(pulumi.IntPtrOutput)
+}
+
+type KubernetesClusterNodePoolTaint struct {
+	// What the taint does to pods that don't tolerate it, as in Kubernetes. Valid values: `NoSchedule`, `PreferNoSchedule`, `NoExecute`.
+	Effect *string `pulumi:"effect"`
+	// The taint's key.
+	Key *string `pulumi:"key"`
+	// The taint's value, or null when the taint has none.
+	Value *string `pulumi:"value"`
+}
+
+// KubernetesClusterNodePoolTaintInput is an input type that accepts KubernetesClusterNodePoolTaintArgs and KubernetesClusterNodePoolTaintOutput values.
+// You can construct a concrete instance of `KubernetesClusterNodePoolTaintInput` via:
+//
+//	KubernetesClusterNodePoolTaintArgs{...}
+type KubernetesClusterNodePoolTaintInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterNodePoolTaintOutput() KubernetesClusterNodePoolTaintOutput
+	ToKubernetesClusterNodePoolTaintOutputWithContext(context.Context) KubernetesClusterNodePoolTaintOutput
+}
+
+type KubernetesClusterNodePoolTaintArgs struct {
+	// What the taint does to pods that don't tolerate it, as in Kubernetes. Valid values: `NoSchedule`, `PreferNoSchedule`, `NoExecute`.
+	Effect pulumi.StringPtrInput `pulumi:"effect"`
+	// The taint's key.
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// The taint's value, or null when the taint has none.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (KubernetesClusterNodePoolTaintArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterNodePoolTaint)(nil)).Elem()
+}
+
+func (i KubernetesClusterNodePoolTaintArgs) ToKubernetesClusterNodePoolTaintOutput() KubernetesClusterNodePoolTaintOutput {
+	return i.ToKubernetesClusterNodePoolTaintOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterNodePoolTaintArgs) ToKubernetesClusterNodePoolTaintOutputWithContext(ctx context.Context) KubernetesClusterNodePoolTaintOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterNodePoolTaintOutput)
+}
+
+// KubernetesClusterNodePoolTaintArrayInput is an input type that accepts KubernetesClusterNodePoolTaintArray and KubernetesClusterNodePoolTaintArrayOutput values.
+// You can construct a concrete instance of `KubernetesClusterNodePoolTaintArrayInput` via:
+//
+//	KubernetesClusterNodePoolTaintArray{ KubernetesClusterNodePoolTaintArgs{...} }
+type KubernetesClusterNodePoolTaintArrayInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterNodePoolTaintArrayOutput() KubernetesClusterNodePoolTaintArrayOutput
+	ToKubernetesClusterNodePoolTaintArrayOutputWithContext(context.Context) KubernetesClusterNodePoolTaintArrayOutput
+}
+
+type KubernetesClusterNodePoolTaintArray []KubernetesClusterNodePoolTaintInput
+
+func (KubernetesClusterNodePoolTaintArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KubernetesClusterNodePoolTaint)(nil)).Elem()
+}
+
+func (i KubernetesClusterNodePoolTaintArray) ToKubernetesClusterNodePoolTaintArrayOutput() KubernetesClusterNodePoolTaintArrayOutput {
+	return i.ToKubernetesClusterNodePoolTaintArrayOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterNodePoolTaintArray) ToKubernetesClusterNodePoolTaintArrayOutputWithContext(ctx context.Context) KubernetesClusterNodePoolTaintArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterNodePoolTaintArrayOutput)
+}
+
+type KubernetesClusterNodePoolTaintOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterNodePoolTaintOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterNodePoolTaint)(nil)).Elem()
+}
+
+func (o KubernetesClusterNodePoolTaintOutput) ToKubernetesClusterNodePoolTaintOutput() KubernetesClusterNodePoolTaintOutput {
+	return o
+}
+
+func (o KubernetesClusterNodePoolTaintOutput) ToKubernetesClusterNodePoolTaintOutputWithContext(ctx context.Context) KubernetesClusterNodePoolTaintOutput {
+	return o
+}
+
+// What the taint does to pods that don't tolerate it, as in Kubernetes. Valid values: `NoSchedule`, `PreferNoSchedule`, `NoExecute`.
+func (o KubernetesClusterNodePoolTaintOutput) Effect() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePoolTaint) *string { return v.Effect }).(pulumi.StringPtrOutput)
+}
+
+// The taint's key.
+func (o KubernetesClusterNodePoolTaintOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePoolTaint) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+// The taint's value, or null when the taint has none.
+func (o KubernetesClusterNodePoolTaintOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePoolTaint) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type KubernetesClusterNodePoolTaintArrayOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterNodePoolTaintArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KubernetesClusterNodePoolTaint)(nil)).Elem()
+}
+
+func (o KubernetesClusterNodePoolTaintArrayOutput) ToKubernetesClusterNodePoolTaintArrayOutput() KubernetesClusterNodePoolTaintArrayOutput {
+	return o
+}
+
+func (o KubernetesClusterNodePoolTaintArrayOutput) ToKubernetesClusterNodePoolTaintArrayOutputWithContext(ctx context.Context) KubernetesClusterNodePoolTaintArrayOutput {
+	return o
+}
+
+func (o KubernetesClusterNodePoolTaintArrayOutput) Index(i pulumi.IntInput) KubernetesClusterNodePoolTaintOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) KubernetesClusterNodePoolTaint {
+		return vs[0].([]KubernetesClusterNodePoolTaint)[vs[1].(int)]
+	}).(KubernetesClusterNodePoolTaintOutput)
+}
+
+type KubernetesNodePoolNode struct {
+	// The worker's ID. Use it to recycle the worker.
+	Id *string `pulumi:"id"`
+	// When we last saw the worker ready.
+	LastSeenAt *string `pulumi:"lastSeenAt"`
+	// The worker's name in Kubernetes.
+	Name *string `pulumi:"name"`
+	// The ID of the server that runs the worker, or null while the worker is 'queued'.
+	ServerId *string `pulumi:"serverId"`
+	// The worker's state. 'queued': We'll create the worker. 'provisioning': We're creating the worker's server. 'joining': The worker is joining the cluster. 'ready': The worker is ready in Kubernetes. 'not_ready': The worker joined, but Kubernetes reports it as not ready. 'draining': We're moving pods off the worker before we remove it. 'replacing': We're creating a new worker to replace this one. 'destroyed': The worker is removed.
+	Status *string `pulumi:"status"`
+	// The Kubernetes version the worker reports.
+	Version *string `pulumi:"version"`
+}
+
+// KubernetesNodePoolNodeInput is an input type that accepts KubernetesNodePoolNodeArgs and KubernetesNodePoolNodeOutput values.
+// You can construct a concrete instance of `KubernetesNodePoolNodeInput` via:
+//
+//	KubernetesNodePoolNodeArgs{...}
+type KubernetesNodePoolNodeInput interface {
+	pulumi.Input
+
+	ToKubernetesNodePoolNodeOutput() KubernetesNodePoolNodeOutput
+	ToKubernetesNodePoolNodeOutputWithContext(context.Context) KubernetesNodePoolNodeOutput
+}
+
+type KubernetesNodePoolNodeArgs struct {
+	// The worker's ID. Use it to recycle the worker.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// When we last saw the worker ready.
+	LastSeenAt pulumi.StringPtrInput `pulumi:"lastSeenAt"`
+	// The worker's name in Kubernetes.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// The ID of the server that runs the worker, or null while the worker is 'queued'.
+	ServerId pulumi.StringPtrInput `pulumi:"serverId"`
+	// The worker's state. 'queued': We'll create the worker. 'provisioning': We're creating the worker's server. 'joining': The worker is joining the cluster. 'ready': The worker is ready in Kubernetes. 'not_ready': The worker joined, but Kubernetes reports it as not ready. 'draining': We're moving pods off the worker before we remove it. 'replacing': We're creating a new worker to replace this one. 'destroyed': The worker is removed.
+	Status pulumi.StringPtrInput `pulumi:"status"`
+	// The Kubernetes version the worker reports.
+	Version pulumi.StringPtrInput `pulumi:"version"`
+}
+
+func (KubernetesNodePoolNodeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesNodePoolNode)(nil)).Elem()
+}
+
+func (i KubernetesNodePoolNodeArgs) ToKubernetesNodePoolNodeOutput() KubernetesNodePoolNodeOutput {
+	return i.ToKubernetesNodePoolNodeOutputWithContext(context.Background())
+}
+
+func (i KubernetesNodePoolNodeArgs) ToKubernetesNodePoolNodeOutputWithContext(ctx context.Context) KubernetesNodePoolNodeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesNodePoolNodeOutput)
+}
+
+// KubernetesNodePoolNodeArrayInput is an input type that accepts KubernetesNodePoolNodeArray and KubernetesNodePoolNodeArrayOutput values.
+// You can construct a concrete instance of `KubernetesNodePoolNodeArrayInput` via:
+//
+//	KubernetesNodePoolNodeArray{ KubernetesNodePoolNodeArgs{...} }
+type KubernetesNodePoolNodeArrayInput interface {
+	pulumi.Input
+
+	ToKubernetesNodePoolNodeArrayOutput() KubernetesNodePoolNodeArrayOutput
+	ToKubernetesNodePoolNodeArrayOutputWithContext(context.Context) KubernetesNodePoolNodeArrayOutput
+}
+
+type KubernetesNodePoolNodeArray []KubernetesNodePoolNodeInput
+
+func (KubernetesNodePoolNodeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KubernetesNodePoolNode)(nil)).Elem()
+}
+
+func (i KubernetesNodePoolNodeArray) ToKubernetesNodePoolNodeArrayOutput() KubernetesNodePoolNodeArrayOutput {
+	return i.ToKubernetesNodePoolNodeArrayOutputWithContext(context.Background())
+}
+
+func (i KubernetesNodePoolNodeArray) ToKubernetesNodePoolNodeArrayOutputWithContext(ctx context.Context) KubernetesNodePoolNodeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesNodePoolNodeArrayOutput)
+}
+
+type KubernetesNodePoolNodeOutput struct{ *pulumi.OutputState }
+
+func (KubernetesNodePoolNodeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesNodePoolNode)(nil)).Elem()
+}
+
+func (o KubernetesNodePoolNodeOutput) ToKubernetesNodePoolNodeOutput() KubernetesNodePoolNodeOutput {
+	return o
+}
+
+func (o KubernetesNodePoolNodeOutput) ToKubernetesNodePoolNodeOutputWithContext(ctx context.Context) KubernetesNodePoolNodeOutput {
+	return o
+}
+
+// The worker's ID. Use it to recycle the worker.
+func (o KubernetesNodePoolNodeOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesNodePoolNode) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// When we last saw the worker ready.
+func (o KubernetesNodePoolNodeOutput) LastSeenAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesNodePoolNode) *string { return v.LastSeenAt }).(pulumi.StringPtrOutput)
+}
+
+// The worker's name in Kubernetes.
+func (o KubernetesNodePoolNodeOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesNodePoolNode) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// The ID of the server that runs the worker, or null while the worker is 'queued'.
+func (o KubernetesNodePoolNodeOutput) ServerId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesNodePoolNode) *string { return v.ServerId }).(pulumi.StringPtrOutput)
+}
+
+// The worker's state. 'queued': We'll create the worker. 'provisioning': We're creating the worker's server. 'joining': The worker is joining the cluster. 'ready': The worker is ready in Kubernetes. 'not_ready': The worker joined, but Kubernetes reports it as not ready. 'draining': We're moving pods off the worker before we remove it. 'replacing': We're creating a new worker to replace this one. 'destroyed': The worker is removed.
+func (o KubernetesNodePoolNodeOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesNodePoolNode) *string { return v.Status }).(pulumi.StringPtrOutput)
+}
+
+// The Kubernetes version the worker reports.
+func (o KubernetesNodePoolNodeOutput) Version() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesNodePoolNode) *string { return v.Version }).(pulumi.StringPtrOutput)
+}
+
+type KubernetesNodePoolNodeArrayOutput struct{ *pulumi.OutputState }
+
+func (KubernetesNodePoolNodeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KubernetesNodePoolNode)(nil)).Elem()
+}
+
+func (o KubernetesNodePoolNodeArrayOutput) ToKubernetesNodePoolNodeArrayOutput() KubernetesNodePoolNodeArrayOutput {
+	return o
+}
+
+func (o KubernetesNodePoolNodeArrayOutput) ToKubernetesNodePoolNodeArrayOutputWithContext(ctx context.Context) KubernetesNodePoolNodeArrayOutput {
+	return o
+}
+
+func (o KubernetesNodePoolNodeArrayOutput) Index(i pulumi.IntInput) KubernetesNodePoolNodeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) KubernetesNodePoolNode {
+		return vs[0].([]KubernetesNodePoolNode)[vs[1].(int)]
+	}).(KubernetesNodePoolNodeOutput)
+}
+
+type KubernetesNodePoolScaling struct {
+	// When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+	EstimatedReadyAt *string `pulumi:"estimatedReadyAt"`
+	// The number of workers before the change.
+	From *int `pulumi:"from"`
+	// When the change started.
+	StartedAt *string `pulumi:"startedAt"`
+	// The `nodeCount` to reach.
+	To *int `pulumi:"to"`
+}
+
+// KubernetesNodePoolScalingInput is an input type that accepts KubernetesNodePoolScalingArgs and KubernetesNodePoolScalingOutput values.
+// You can construct a concrete instance of `KubernetesNodePoolScalingInput` via:
+//
+//	KubernetesNodePoolScalingArgs{...}
+type KubernetesNodePoolScalingInput interface {
+	pulumi.Input
+
+	ToKubernetesNodePoolScalingOutput() KubernetesNodePoolScalingOutput
+	ToKubernetesNodePoolScalingOutputWithContext(context.Context) KubernetesNodePoolScalingOutput
+}
+
+type KubernetesNodePoolScalingArgs struct {
+	// When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+	EstimatedReadyAt pulumi.StringPtrInput `pulumi:"estimatedReadyAt"`
+	// The number of workers before the change.
+	From pulumi.IntPtrInput `pulumi:"from"`
+	// When the change started.
+	StartedAt pulumi.StringPtrInput `pulumi:"startedAt"`
+	// The `nodeCount` to reach.
+	To pulumi.IntPtrInput `pulumi:"to"`
+}
+
+func (KubernetesNodePoolScalingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesNodePoolScaling)(nil)).Elem()
+}
+
+func (i KubernetesNodePoolScalingArgs) ToKubernetesNodePoolScalingOutput() KubernetesNodePoolScalingOutput {
+	return i.ToKubernetesNodePoolScalingOutputWithContext(context.Background())
+}
+
+func (i KubernetesNodePoolScalingArgs) ToKubernetesNodePoolScalingOutputWithContext(ctx context.Context) KubernetesNodePoolScalingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesNodePoolScalingOutput)
+}
+
+func (i KubernetesNodePoolScalingArgs) ToKubernetesNodePoolScalingPtrOutput() KubernetesNodePoolScalingPtrOutput {
+	return i.ToKubernetesNodePoolScalingPtrOutputWithContext(context.Background())
+}
+
+func (i KubernetesNodePoolScalingArgs) ToKubernetesNodePoolScalingPtrOutputWithContext(ctx context.Context) KubernetesNodePoolScalingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesNodePoolScalingOutput).ToKubernetesNodePoolScalingPtrOutputWithContext(ctx)
+}
+
+// KubernetesNodePoolScalingPtrInput is an input type that accepts KubernetesNodePoolScalingArgs, KubernetesNodePoolScalingPtr and KubernetesNodePoolScalingPtrOutput values.
+// You can construct a concrete instance of `KubernetesNodePoolScalingPtrInput` via:
+//
+//	        KubernetesNodePoolScalingArgs{...}
+//
+//	or:
+//
+//	        nil
+type KubernetesNodePoolScalingPtrInput interface {
+	pulumi.Input
+
+	ToKubernetesNodePoolScalingPtrOutput() KubernetesNodePoolScalingPtrOutput
+	ToKubernetesNodePoolScalingPtrOutputWithContext(context.Context) KubernetesNodePoolScalingPtrOutput
+}
+
+type kubernetesNodePoolScalingPtrType KubernetesNodePoolScalingArgs
+
+func KubernetesNodePoolScalingPtr(v *KubernetesNodePoolScalingArgs) KubernetesNodePoolScalingPtrInput {
+	return (*kubernetesNodePoolScalingPtrType)(v)
+}
+
+func (*kubernetesNodePoolScalingPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesNodePoolScaling)(nil)).Elem()
+}
+
+func (i *kubernetesNodePoolScalingPtrType) ToKubernetesNodePoolScalingPtrOutput() KubernetesNodePoolScalingPtrOutput {
+	return i.ToKubernetesNodePoolScalingPtrOutputWithContext(context.Background())
+}
+
+func (i *kubernetesNodePoolScalingPtrType) ToKubernetesNodePoolScalingPtrOutputWithContext(ctx context.Context) KubernetesNodePoolScalingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesNodePoolScalingPtrOutput)
+}
+
+type KubernetesNodePoolScalingOutput struct{ *pulumi.OutputState }
+
+func (KubernetesNodePoolScalingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesNodePoolScaling)(nil)).Elem()
+}
+
+func (o KubernetesNodePoolScalingOutput) ToKubernetesNodePoolScalingOutput() KubernetesNodePoolScalingOutput {
+	return o
+}
+
+func (o KubernetesNodePoolScalingOutput) ToKubernetesNodePoolScalingOutputWithContext(ctx context.Context) KubernetesNodePoolScalingOutput {
+	return o
+}
+
+func (o KubernetesNodePoolScalingOutput) ToKubernetesNodePoolScalingPtrOutput() KubernetesNodePoolScalingPtrOutput {
+	return o.ToKubernetesNodePoolScalingPtrOutputWithContext(context.Background())
+}
+
+func (o KubernetesNodePoolScalingOutput) ToKubernetesNodePoolScalingPtrOutputWithContext(ctx context.Context) KubernetesNodePoolScalingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KubernetesNodePoolScaling) *KubernetesNodePoolScaling {
+		return &v
+	}).(KubernetesNodePoolScalingPtrOutput)
+}
+
+// When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+func (o KubernetesNodePoolScalingOutput) EstimatedReadyAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesNodePoolScaling) *string { return v.EstimatedReadyAt }).(pulumi.StringPtrOutput)
+}
+
+// The number of workers before the change.
+func (o KubernetesNodePoolScalingOutput) From() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v KubernetesNodePoolScaling) *int { return v.From }).(pulumi.IntPtrOutput)
+}
+
+// When the change started.
+func (o KubernetesNodePoolScalingOutput) StartedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesNodePoolScaling) *string { return v.StartedAt }).(pulumi.StringPtrOutput)
+}
+
+// The `nodeCount` to reach.
+func (o KubernetesNodePoolScalingOutput) To() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v KubernetesNodePoolScaling) *int { return v.To }).(pulumi.IntPtrOutput)
+}
+
+type KubernetesNodePoolScalingPtrOutput struct{ *pulumi.OutputState }
+
+func (KubernetesNodePoolScalingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesNodePoolScaling)(nil)).Elem()
+}
+
+func (o KubernetesNodePoolScalingPtrOutput) ToKubernetesNodePoolScalingPtrOutput() KubernetesNodePoolScalingPtrOutput {
+	return o
+}
+
+func (o KubernetesNodePoolScalingPtrOutput) ToKubernetesNodePoolScalingPtrOutputWithContext(ctx context.Context) KubernetesNodePoolScalingPtrOutput {
+	return o
+}
+
+func (o KubernetesNodePoolScalingPtrOutput) Elem() KubernetesNodePoolScalingOutput {
+	return o.ApplyT(func(v *KubernetesNodePoolScaling) KubernetesNodePoolScaling {
+		if v != nil {
+			return *v
+		}
+		var ret KubernetesNodePoolScaling
+		return ret
+	}).(KubernetesNodePoolScalingOutput)
+}
+
+// When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+func (o KubernetesNodePoolScalingPtrOutput) EstimatedReadyAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KubernetesNodePoolScaling) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EstimatedReadyAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// The number of workers before the change.
+func (o KubernetesNodePoolScalingPtrOutput) From() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *KubernetesNodePoolScaling) *int {
+		if v == nil {
+			return nil
+		}
+		return v.From
+	}).(pulumi.IntPtrOutput)
+}
+
+// When the change started.
+func (o KubernetesNodePoolScalingPtrOutput) StartedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KubernetesNodePoolScaling) *string {
+		if v == nil {
+			return nil
+		}
+		return v.StartedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// The `nodeCount` to reach.
+func (o KubernetesNodePoolScalingPtrOutput) To() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *KubernetesNodePoolScaling) *int {
+		if v == nil {
+			return nil
+		}
+		return v.To
+	}).(pulumi.IntPtrOutput)
+}
+
+type KubernetesNodePoolTaint struct {
+	// What the taint does to pods that don't tolerate it, as in Kubernetes. Valid values: `NoSchedule`, `PreferNoSchedule`, `NoExecute`.
+	Effect string `pulumi:"effect"`
+	// The taint's key.
+	Key string `pulumi:"key"`
+	// The taint's value, or null when the taint has none.
+	Value *string `pulumi:"value"`
+}
+
+// KubernetesNodePoolTaintInput is an input type that accepts KubernetesNodePoolTaintArgs and KubernetesNodePoolTaintOutput values.
+// You can construct a concrete instance of `KubernetesNodePoolTaintInput` via:
+//
+//	KubernetesNodePoolTaintArgs{...}
+type KubernetesNodePoolTaintInput interface {
+	pulumi.Input
+
+	ToKubernetesNodePoolTaintOutput() KubernetesNodePoolTaintOutput
+	ToKubernetesNodePoolTaintOutputWithContext(context.Context) KubernetesNodePoolTaintOutput
+}
+
+type KubernetesNodePoolTaintArgs struct {
+	// What the taint does to pods that don't tolerate it, as in Kubernetes. Valid values: `NoSchedule`, `PreferNoSchedule`, `NoExecute`.
+	Effect pulumi.StringInput `pulumi:"effect"`
+	// The taint's key.
+	Key pulumi.StringInput `pulumi:"key"`
+	// The taint's value, or null when the taint has none.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (KubernetesNodePoolTaintArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesNodePoolTaint)(nil)).Elem()
+}
+
+func (i KubernetesNodePoolTaintArgs) ToKubernetesNodePoolTaintOutput() KubernetesNodePoolTaintOutput {
+	return i.ToKubernetesNodePoolTaintOutputWithContext(context.Background())
+}
+
+func (i KubernetesNodePoolTaintArgs) ToKubernetesNodePoolTaintOutputWithContext(ctx context.Context) KubernetesNodePoolTaintOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesNodePoolTaintOutput)
+}
+
+// KubernetesNodePoolTaintArrayInput is an input type that accepts KubernetesNodePoolTaintArray and KubernetesNodePoolTaintArrayOutput values.
+// You can construct a concrete instance of `KubernetesNodePoolTaintArrayInput` via:
+//
+//	KubernetesNodePoolTaintArray{ KubernetesNodePoolTaintArgs{...} }
+type KubernetesNodePoolTaintArrayInput interface {
+	pulumi.Input
+
+	ToKubernetesNodePoolTaintArrayOutput() KubernetesNodePoolTaintArrayOutput
+	ToKubernetesNodePoolTaintArrayOutputWithContext(context.Context) KubernetesNodePoolTaintArrayOutput
+}
+
+type KubernetesNodePoolTaintArray []KubernetesNodePoolTaintInput
+
+func (KubernetesNodePoolTaintArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KubernetesNodePoolTaint)(nil)).Elem()
+}
+
+func (i KubernetesNodePoolTaintArray) ToKubernetesNodePoolTaintArrayOutput() KubernetesNodePoolTaintArrayOutput {
+	return i.ToKubernetesNodePoolTaintArrayOutputWithContext(context.Background())
+}
+
+func (i KubernetesNodePoolTaintArray) ToKubernetesNodePoolTaintArrayOutputWithContext(ctx context.Context) KubernetesNodePoolTaintArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesNodePoolTaintArrayOutput)
+}
+
+type KubernetesNodePoolTaintOutput struct{ *pulumi.OutputState }
+
+func (KubernetesNodePoolTaintOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesNodePoolTaint)(nil)).Elem()
+}
+
+func (o KubernetesNodePoolTaintOutput) ToKubernetesNodePoolTaintOutput() KubernetesNodePoolTaintOutput {
+	return o
+}
+
+func (o KubernetesNodePoolTaintOutput) ToKubernetesNodePoolTaintOutputWithContext(ctx context.Context) KubernetesNodePoolTaintOutput {
+	return o
+}
+
+// What the taint does to pods that don't tolerate it, as in Kubernetes. Valid values: `NoSchedule`, `PreferNoSchedule`, `NoExecute`.
+func (o KubernetesNodePoolTaintOutput) Effect() pulumi.StringOutput {
+	return o.ApplyT(func(v KubernetesNodePoolTaint) string { return v.Effect }).(pulumi.StringOutput)
+}
+
+// The taint's key.
+func (o KubernetesNodePoolTaintOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v KubernetesNodePoolTaint) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// The taint's value, or null when the taint has none.
+func (o KubernetesNodePoolTaintOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesNodePoolTaint) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type KubernetesNodePoolTaintArrayOutput struct{ *pulumi.OutputState }
+
+func (KubernetesNodePoolTaintArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KubernetesNodePoolTaint)(nil)).Elem()
+}
+
+func (o KubernetesNodePoolTaintArrayOutput) ToKubernetesNodePoolTaintArrayOutput() KubernetesNodePoolTaintArrayOutput {
+	return o
+}
+
+func (o KubernetesNodePoolTaintArrayOutput) ToKubernetesNodePoolTaintArrayOutputWithContext(ctx context.Context) KubernetesNodePoolTaintArrayOutput {
+	return o
+}
+
+func (o KubernetesNodePoolTaintArrayOutput) Index(i pulumi.IntInput) KubernetesNodePoolTaintOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) KubernetesNodePoolTaint {
+		return vs[0].([]KubernetesNodePoolTaint)[vs[1].(int)]
+	}).(KubernetesNodePoolTaintOutput)
+}
+
+type LoadBalancerPrivateIp struct {
+	IpAddress *string `pulumi:"ipAddress"`
+	NetworkId *string `pulumi:"networkId"`
+}
+
+// LoadBalancerPrivateIpInput is an input type that accepts LoadBalancerPrivateIpArgs and LoadBalancerPrivateIpOutput values.
+// You can construct a concrete instance of `LoadBalancerPrivateIpInput` via:
+//
+//	LoadBalancerPrivateIpArgs{...}
+type LoadBalancerPrivateIpInput interface {
+	pulumi.Input
+
+	ToLoadBalancerPrivateIpOutput() LoadBalancerPrivateIpOutput
+	ToLoadBalancerPrivateIpOutputWithContext(context.Context) LoadBalancerPrivateIpOutput
+}
+
+type LoadBalancerPrivateIpArgs struct {
+	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
+	NetworkId pulumi.StringPtrInput `pulumi:"networkId"`
+}
+
+func (LoadBalancerPrivateIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerPrivateIp)(nil)).Elem()
+}
+
+func (i LoadBalancerPrivateIpArgs) ToLoadBalancerPrivateIpOutput() LoadBalancerPrivateIpOutput {
+	return i.ToLoadBalancerPrivateIpOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerPrivateIpArgs) ToLoadBalancerPrivateIpOutputWithContext(ctx context.Context) LoadBalancerPrivateIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerPrivateIpOutput)
+}
+
+// LoadBalancerPrivateIpArrayInput is an input type that accepts LoadBalancerPrivateIpArray and LoadBalancerPrivateIpArrayOutput values.
+// You can construct a concrete instance of `LoadBalancerPrivateIpArrayInput` via:
+//
+//	LoadBalancerPrivateIpArray{ LoadBalancerPrivateIpArgs{...} }
+type LoadBalancerPrivateIpArrayInput interface {
+	pulumi.Input
+
+	ToLoadBalancerPrivateIpArrayOutput() LoadBalancerPrivateIpArrayOutput
+	ToLoadBalancerPrivateIpArrayOutputWithContext(context.Context) LoadBalancerPrivateIpArrayOutput
+}
+
+type LoadBalancerPrivateIpArray []LoadBalancerPrivateIpInput
+
+func (LoadBalancerPrivateIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadBalancerPrivateIp)(nil)).Elem()
+}
+
+func (i LoadBalancerPrivateIpArray) ToLoadBalancerPrivateIpArrayOutput() LoadBalancerPrivateIpArrayOutput {
+	return i.ToLoadBalancerPrivateIpArrayOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerPrivateIpArray) ToLoadBalancerPrivateIpArrayOutputWithContext(ctx context.Context) LoadBalancerPrivateIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerPrivateIpArrayOutput)
+}
+
+type LoadBalancerPrivateIpOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerPrivateIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerPrivateIp)(nil)).Elem()
+}
+
+func (o LoadBalancerPrivateIpOutput) ToLoadBalancerPrivateIpOutput() LoadBalancerPrivateIpOutput {
+	return o
+}
+
+func (o LoadBalancerPrivateIpOutput) ToLoadBalancerPrivateIpOutputWithContext(ctx context.Context) LoadBalancerPrivateIpOutput {
+	return o
+}
+
+func (o LoadBalancerPrivateIpOutput) IpAddress() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerPrivateIp) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
+}
+
+func (o LoadBalancerPrivateIpOutput) NetworkId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerPrivateIp) *string { return v.NetworkId }).(pulumi.StringPtrOutput)
+}
+
+type LoadBalancerPrivateIpArrayOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerPrivateIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadBalancerPrivateIp)(nil)).Elem()
+}
+
+func (o LoadBalancerPrivateIpArrayOutput) ToLoadBalancerPrivateIpArrayOutput() LoadBalancerPrivateIpArrayOutput {
+	return o
+}
+
+func (o LoadBalancerPrivateIpArrayOutput) ToLoadBalancerPrivateIpArrayOutputWithContext(ctx context.Context) LoadBalancerPrivateIpArrayOutput {
+	return o
+}
+
+func (o LoadBalancerPrivateIpArrayOutput) Index(i pulumi.IntInput) LoadBalancerPrivateIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) LoadBalancerPrivateIp {
+		return vs[0].([]LoadBalancerPrivateIp)[vs[1].(int)]
+	}).(LoadBalancerPrivateIpOutput)
+}
+
+type LoadBalancerPublicIp struct {
+	Ip   *string `pulumi:"ip"`
+	Type *string `pulumi:"type"`
+}
+
+// LoadBalancerPublicIpInput is an input type that accepts LoadBalancerPublicIpArgs and LoadBalancerPublicIpOutput values.
+// You can construct a concrete instance of `LoadBalancerPublicIpInput` via:
+//
+//	LoadBalancerPublicIpArgs{...}
+type LoadBalancerPublicIpInput interface {
+	pulumi.Input
+
+	ToLoadBalancerPublicIpOutput() LoadBalancerPublicIpOutput
+	ToLoadBalancerPublicIpOutputWithContext(context.Context) LoadBalancerPublicIpOutput
+}
+
+type LoadBalancerPublicIpArgs struct {
+	Ip   pulumi.StringPtrInput `pulumi:"ip"`
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (LoadBalancerPublicIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerPublicIp)(nil)).Elem()
+}
+
+func (i LoadBalancerPublicIpArgs) ToLoadBalancerPublicIpOutput() LoadBalancerPublicIpOutput {
+	return i.ToLoadBalancerPublicIpOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerPublicIpArgs) ToLoadBalancerPublicIpOutputWithContext(ctx context.Context) LoadBalancerPublicIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerPublicIpOutput)
+}
+
+// LoadBalancerPublicIpArrayInput is an input type that accepts LoadBalancerPublicIpArray and LoadBalancerPublicIpArrayOutput values.
+// You can construct a concrete instance of `LoadBalancerPublicIpArrayInput` via:
+//
+//	LoadBalancerPublicIpArray{ LoadBalancerPublicIpArgs{...} }
+type LoadBalancerPublicIpArrayInput interface {
+	pulumi.Input
+
+	ToLoadBalancerPublicIpArrayOutput() LoadBalancerPublicIpArrayOutput
+	ToLoadBalancerPublicIpArrayOutputWithContext(context.Context) LoadBalancerPublicIpArrayOutput
+}
+
+type LoadBalancerPublicIpArray []LoadBalancerPublicIpInput
+
+func (LoadBalancerPublicIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadBalancerPublicIp)(nil)).Elem()
+}
+
+func (i LoadBalancerPublicIpArray) ToLoadBalancerPublicIpArrayOutput() LoadBalancerPublicIpArrayOutput {
+	return i.ToLoadBalancerPublicIpArrayOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerPublicIpArray) ToLoadBalancerPublicIpArrayOutputWithContext(ctx context.Context) LoadBalancerPublicIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerPublicIpArrayOutput)
+}
+
+type LoadBalancerPublicIpOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerPublicIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerPublicIp)(nil)).Elem()
+}
+
+func (o LoadBalancerPublicIpOutput) ToLoadBalancerPublicIpOutput() LoadBalancerPublicIpOutput {
+	return o
+}
+
+func (o LoadBalancerPublicIpOutput) ToLoadBalancerPublicIpOutputWithContext(ctx context.Context) LoadBalancerPublicIpOutput {
+	return o
+}
+
+func (o LoadBalancerPublicIpOutput) Ip() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerPublicIp) *string { return v.Ip }).(pulumi.StringPtrOutput)
+}
+
+func (o LoadBalancerPublicIpOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerPublicIp) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type LoadBalancerPublicIpArrayOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerPublicIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadBalancerPublicIp)(nil)).Elem()
+}
+
+func (o LoadBalancerPublicIpArrayOutput) ToLoadBalancerPublicIpArrayOutput() LoadBalancerPublicIpArrayOutput {
+	return o
+}
+
+func (o LoadBalancerPublicIpArrayOutput) ToLoadBalancerPublicIpArrayOutputWithContext(ctx context.Context) LoadBalancerPublicIpArrayOutput {
+	return o
+}
+
+func (o LoadBalancerPublicIpArrayOutput) Index(i pulumi.IntInput) LoadBalancerPublicIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) LoadBalancerPublicIp {
+		return vs[0].([]LoadBalancerPublicIp)[vs[1].(int)]
+	}).(LoadBalancerPublicIpOutput)
+}
+
+type LoadBalancerServiceHealthCheck struct {
+	// The hostname we send in the `Host` header of an HTTP check.
+	Domain *string `pulumi:"domain"`
+	// How often we check each target, 2–3600 seconds.
+	IntervalSeconds *int `pulumi:"intervalSeconds"`
+	// The path an HTTP check requests, starting with `/`, with no spaces or quotes.
+	Path *string `pulumi:"path"`
+	// The port we check, 1–65535. Without it, we check `destinationPort`.
+	Port *int `pulumi:"port"`
+	// How we check the targets. 'tcp': Checks that the target accepts a TCP connection. The default for 'tcp' and 'udp' services. 'http': Sends an HTTP request to the target. The default for 'http' and 'https' services. On a 'tcp' or 'udp' service, an 'http' check needs its own `port`, different from `destinationPort`.
+	Protocol *string `pulumi:"protocol"`
+	// Text the response must contain, at most 255 characters with no line breaks or quotes.
+	Response *string `pulumi:"response"`
+	// How many checks in a row must fail before a target is down, 1–10.
+	Retries *int `pulumi:"retries"`
+	// The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+	StatusCodes *string `pulumi:"statusCodes"`
+	// The check timeout in seconds, 1–60.
+	TimeoutSeconds *int `pulumi:"timeoutSeconds"`
+	// Whether checks connect with TLS.
+	Tls *bool `pulumi:"tls"`
+}
+
+// LoadBalancerServiceHealthCheckInput is an input type that accepts LoadBalancerServiceHealthCheckArgs and LoadBalancerServiceHealthCheckOutput values.
+// You can construct a concrete instance of `LoadBalancerServiceHealthCheckInput` via:
+//
+//	LoadBalancerServiceHealthCheckArgs{...}
+type LoadBalancerServiceHealthCheckInput interface {
+	pulumi.Input
+
+	ToLoadBalancerServiceHealthCheckOutput() LoadBalancerServiceHealthCheckOutput
+	ToLoadBalancerServiceHealthCheckOutputWithContext(context.Context) LoadBalancerServiceHealthCheckOutput
+}
+
+type LoadBalancerServiceHealthCheckArgs struct {
+	// The hostname we send in the `Host` header of an HTTP check.
+	Domain pulumi.StringPtrInput `pulumi:"domain"`
+	// How often we check each target, 2–3600 seconds.
+	IntervalSeconds pulumi.IntPtrInput `pulumi:"intervalSeconds"`
+	// The path an HTTP check requests, starting with `/`, with no spaces or quotes.
+	Path pulumi.StringPtrInput `pulumi:"path"`
+	// The port we check, 1–65535. Without it, we check `destinationPort`.
+	Port pulumi.IntPtrInput `pulumi:"port"`
+	// How we check the targets. 'tcp': Checks that the target accepts a TCP connection. The default for 'tcp' and 'udp' services. 'http': Sends an HTTP request to the target. The default for 'http' and 'https' services. On a 'tcp' or 'udp' service, an 'http' check needs its own `port`, different from `destinationPort`.
+	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
+	// Text the response must contain, at most 255 characters with no line breaks or quotes.
+	Response pulumi.StringPtrInput `pulumi:"response"`
+	// How many checks in a row must fail before a target is down, 1–10.
+	Retries pulumi.IntPtrInput `pulumi:"retries"`
+	// The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+	StatusCodes pulumi.StringPtrInput `pulumi:"statusCodes"`
+	// The check timeout in seconds, 1–60.
+	TimeoutSeconds pulumi.IntPtrInput `pulumi:"timeoutSeconds"`
+	// Whether checks connect with TLS.
+	Tls pulumi.BoolPtrInput `pulumi:"tls"`
+}
+
+func (LoadBalancerServiceHealthCheckArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerServiceHealthCheck)(nil)).Elem()
+}
+
+func (i LoadBalancerServiceHealthCheckArgs) ToLoadBalancerServiceHealthCheckOutput() LoadBalancerServiceHealthCheckOutput {
+	return i.ToLoadBalancerServiceHealthCheckOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerServiceHealthCheckArgs) ToLoadBalancerServiceHealthCheckOutputWithContext(ctx context.Context) LoadBalancerServiceHealthCheckOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerServiceHealthCheckOutput)
+}
+
+func (i LoadBalancerServiceHealthCheckArgs) ToLoadBalancerServiceHealthCheckPtrOutput() LoadBalancerServiceHealthCheckPtrOutput {
+	return i.ToLoadBalancerServiceHealthCheckPtrOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerServiceHealthCheckArgs) ToLoadBalancerServiceHealthCheckPtrOutputWithContext(ctx context.Context) LoadBalancerServiceHealthCheckPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerServiceHealthCheckOutput).ToLoadBalancerServiceHealthCheckPtrOutputWithContext(ctx)
+}
+
+// LoadBalancerServiceHealthCheckPtrInput is an input type that accepts LoadBalancerServiceHealthCheckArgs, LoadBalancerServiceHealthCheckPtr and LoadBalancerServiceHealthCheckPtrOutput values.
+// You can construct a concrete instance of `LoadBalancerServiceHealthCheckPtrInput` via:
+//
+//	        LoadBalancerServiceHealthCheckArgs{...}
+//
+//	or:
+//
+//	        nil
+type LoadBalancerServiceHealthCheckPtrInput interface {
+	pulumi.Input
+
+	ToLoadBalancerServiceHealthCheckPtrOutput() LoadBalancerServiceHealthCheckPtrOutput
+	ToLoadBalancerServiceHealthCheckPtrOutputWithContext(context.Context) LoadBalancerServiceHealthCheckPtrOutput
+}
+
+type loadBalancerServiceHealthCheckPtrType LoadBalancerServiceHealthCheckArgs
+
+func LoadBalancerServiceHealthCheckPtr(v *LoadBalancerServiceHealthCheckArgs) LoadBalancerServiceHealthCheckPtrInput {
+	return (*loadBalancerServiceHealthCheckPtrType)(v)
+}
+
+func (*loadBalancerServiceHealthCheckPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoadBalancerServiceHealthCheck)(nil)).Elem()
+}
+
+func (i *loadBalancerServiceHealthCheckPtrType) ToLoadBalancerServiceHealthCheckPtrOutput() LoadBalancerServiceHealthCheckPtrOutput {
+	return i.ToLoadBalancerServiceHealthCheckPtrOutputWithContext(context.Background())
+}
+
+func (i *loadBalancerServiceHealthCheckPtrType) ToLoadBalancerServiceHealthCheckPtrOutputWithContext(ctx context.Context) LoadBalancerServiceHealthCheckPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerServiceHealthCheckPtrOutput)
+}
+
+type LoadBalancerServiceHealthCheckOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerServiceHealthCheckOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerServiceHealthCheck)(nil)).Elem()
+}
+
+func (o LoadBalancerServiceHealthCheckOutput) ToLoadBalancerServiceHealthCheckOutput() LoadBalancerServiceHealthCheckOutput {
+	return o
+}
+
+func (o LoadBalancerServiceHealthCheckOutput) ToLoadBalancerServiceHealthCheckOutputWithContext(ctx context.Context) LoadBalancerServiceHealthCheckOutput {
+	return o
+}
+
+func (o LoadBalancerServiceHealthCheckOutput) ToLoadBalancerServiceHealthCheckPtrOutput() LoadBalancerServiceHealthCheckPtrOutput {
+	return o.ToLoadBalancerServiceHealthCheckPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerServiceHealthCheckOutput) ToLoadBalancerServiceHealthCheckPtrOutputWithContext(ctx context.Context) LoadBalancerServiceHealthCheckPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LoadBalancerServiceHealthCheck) *LoadBalancerServiceHealthCheck {
+		return &v
+	}).(LoadBalancerServiceHealthCheckPtrOutput)
+}
+
+// The hostname we send in the `Host` header of an HTTP check.
+func (o LoadBalancerServiceHealthCheckOutput) Domain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceHealthCheck) *string { return v.Domain }).(pulumi.StringPtrOutput)
+}
+
+// How often we check each target, 2–3600 seconds.
+func (o LoadBalancerServiceHealthCheckOutput) IntervalSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceHealthCheck) *int { return v.IntervalSeconds }).(pulumi.IntPtrOutput)
+}
+
+// The path an HTTP check requests, starting with `/`, with no spaces or quotes.
+func (o LoadBalancerServiceHealthCheckOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceHealthCheck) *string { return v.Path }).(pulumi.StringPtrOutput)
+}
+
+// The port we check, 1–65535. Without it, we check `destinationPort`.
+func (o LoadBalancerServiceHealthCheckOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceHealthCheck) *int { return v.Port }).(pulumi.IntPtrOutput)
+}
+
+// How we check the targets. 'tcp': Checks that the target accepts a TCP connection. The default for 'tcp' and 'udp' services. 'http': Sends an HTTP request to the target. The default for 'http' and 'https' services. On a 'tcp' or 'udp' service, an 'http' check needs its own `port`, different from `destinationPort`.
+func (o LoadBalancerServiceHealthCheckOutput) Protocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceHealthCheck) *string { return v.Protocol }).(pulumi.StringPtrOutput)
+}
+
+// Text the response must contain, at most 255 characters with no line breaks or quotes.
+func (o LoadBalancerServiceHealthCheckOutput) Response() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceHealthCheck) *string { return v.Response }).(pulumi.StringPtrOutput)
+}
+
+// How many checks in a row must fail before a target is down, 1–10.
+func (o LoadBalancerServiceHealthCheckOutput) Retries() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceHealthCheck) *int { return v.Retries }).(pulumi.IntPtrOutput)
+}
+
+// The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+func (o LoadBalancerServiceHealthCheckOutput) StatusCodes() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceHealthCheck) *string { return v.StatusCodes }).(pulumi.StringPtrOutput)
+}
+
+// The check timeout in seconds, 1–60.
+func (o LoadBalancerServiceHealthCheckOutput) TimeoutSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceHealthCheck) *int { return v.TimeoutSeconds }).(pulumi.IntPtrOutput)
+}
+
+// Whether checks connect with TLS.
+func (o LoadBalancerServiceHealthCheckOutput) Tls() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceHealthCheck) *bool { return v.Tls }).(pulumi.BoolPtrOutput)
+}
+
+type LoadBalancerServiceHealthCheckPtrOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerServiceHealthCheckPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoadBalancerServiceHealthCheck)(nil)).Elem()
+}
+
+func (o LoadBalancerServiceHealthCheckPtrOutput) ToLoadBalancerServiceHealthCheckPtrOutput() LoadBalancerServiceHealthCheckPtrOutput {
+	return o
+}
+
+func (o LoadBalancerServiceHealthCheckPtrOutput) ToLoadBalancerServiceHealthCheckPtrOutputWithContext(ctx context.Context) LoadBalancerServiceHealthCheckPtrOutput {
+	return o
+}
+
+func (o LoadBalancerServiceHealthCheckPtrOutput) Elem() LoadBalancerServiceHealthCheckOutput {
+	return o.ApplyT(func(v *LoadBalancerServiceHealthCheck) LoadBalancerServiceHealthCheck {
+		if v != nil {
+			return *v
+		}
+		var ret LoadBalancerServiceHealthCheck
+		return ret
+	}).(LoadBalancerServiceHealthCheckOutput)
+}
+
+// The hostname we send in the `Host` header of an HTTP check.
+func (o LoadBalancerServiceHealthCheckPtrOutput) Domain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerServiceHealthCheck) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Domain
+	}).(pulumi.StringPtrOutput)
+}
+
+// How often we check each target, 2–3600 seconds.
+func (o LoadBalancerServiceHealthCheckPtrOutput) IntervalSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerServiceHealthCheck) *int {
+		if v == nil {
+			return nil
+		}
+		return v.IntervalSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// The path an HTTP check requests, starting with `/`, with no spaces or quotes.
+func (o LoadBalancerServiceHealthCheckPtrOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerServiceHealthCheck) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Path
+	}).(pulumi.StringPtrOutput)
+}
+
+// The port we check, 1–65535. Without it, we check `destinationPort`.
+func (o LoadBalancerServiceHealthCheckPtrOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerServiceHealthCheck) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Port
+	}).(pulumi.IntPtrOutput)
+}
+
+// How we check the targets. 'tcp': Checks that the target accepts a TCP connection. The default for 'tcp' and 'udp' services. 'http': Sends an HTTP request to the target. The default for 'http' and 'https' services. On a 'tcp' or 'udp' service, an 'http' check needs its own `port`, different from `destinationPort`.
+func (o LoadBalancerServiceHealthCheckPtrOutput) Protocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerServiceHealthCheck) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Protocol
+	}).(pulumi.StringPtrOutput)
+}
+
+// Text the response must contain, at most 255 characters with no line breaks or quotes.
+func (o LoadBalancerServiceHealthCheckPtrOutput) Response() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerServiceHealthCheck) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Response
+	}).(pulumi.StringPtrOutput)
+}
+
+// How many checks in a row must fail before a target is down, 1–10.
+func (o LoadBalancerServiceHealthCheckPtrOutput) Retries() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerServiceHealthCheck) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Retries
+	}).(pulumi.IntPtrOutput)
+}
+
+// The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+func (o LoadBalancerServiceHealthCheckPtrOutput) StatusCodes() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerServiceHealthCheck) *string {
+		if v == nil {
+			return nil
+		}
+		return v.StatusCodes
+	}).(pulumi.StringPtrOutput)
+}
+
+// The check timeout in seconds, 1–60.
+func (o LoadBalancerServiceHealthCheckPtrOutput) TimeoutSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerServiceHealthCheck) *int {
+		if v == nil {
+			return nil
+		}
+		return v.TimeoutSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// Whether checks connect with TLS.
+func (o LoadBalancerServiceHealthCheckPtrOutput) Tls() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerServiceHealthCheck) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Tls
+	}).(pulumi.BoolPtrOutput)
+}
+
+type LoadBalancerServiceSummary struct {
+	CertificateIds     []string                               `pulumi:"certificateIds"`
+	CreatedAt          *string                                `pulumi:"createdAt"`
+	DestinationPort    *int                                   `pulumi:"destinationPort"`
+	HealthCheck        *LoadBalancerServiceSummaryHealthCheck `pulumi:"healthCheck"`
+	HttpTimeoutSeconds *int                                   `pulumi:"httpTimeoutSeconds"`
+	Id                 *string                                `pulumi:"id"`
+	ListenPort         *int                                   `pulumi:"listenPort"`
+	// Valid values: 'tcp', 'http', 'https', 'udp'.
+	Protocol *string `pulumi:"protocol"`
+	// Valid values: 'disabled', 'v1', 'v2'.
+	ProxyProtocol               *string                                  `pulumi:"proxyProtocol"`
+	RedirectHttp                *bool                                    `pulumi:"redirectHttp"`
+	StickyCookieLifetimeSeconds *int                                     `pulumi:"stickyCookieLifetimeSeconds"`
+	StickyCookieName            *string                                  `pulumi:"stickyCookieName"`
+	StickySessions              *bool                                    `pulumi:"stickySessions"`
+	TargetHealths               []LoadBalancerServiceSummaryTargetHealth `pulumi:"targetHealths"`
+	UpdatedAt                   *string                                  `pulumi:"updatedAt"`
+}
+
+// LoadBalancerServiceSummaryInput is an input type that accepts LoadBalancerServiceSummaryArgs and LoadBalancerServiceSummaryOutput values.
+// You can construct a concrete instance of `LoadBalancerServiceSummaryInput` via:
+//
+//	LoadBalancerServiceSummaryArgs{...}
+type LoadBalancerServiceSummaryInput interface {
+	pulumi.Input
+
+	ToLoadBalancerServiceSummaryOutput() LoadBalancerServiceSummaryOutput
+	ToLoadBalancerServiceSummaryOutputWithContext(context.Context) LoadBalancerServiceSummaryOutput
+}
+
+type LoadBalancerServiceSummaryArgs struct {
+	CertificateIds     pulumi.StringArrayInput                       `pulumi:"certificateIds"`
+	CreatedAt          pulumi.StringPtrInput                         `pulumi:"createdAt"`
+	DestinationPort    pulumi.IntPtrInput                            `pulumi:"destinationPort"`
+	HealthCheck        LoadBalancerServiceSummaryHealthCheckPtrInput `pulumi:"healthCheck"`
+	HttpTimeoutSeconds pulumi.IntPtrInput                            `pulumi:"httpTimeoutSeconds"`
+	Id                 pulumi.StringPtrInput                         `pulumi:"id"`
+	ListenPort         pulumi.IntPtrInput                            `pulumi:"listenPort"`
+	// Valid values: 'tcp', 'http', 'https', 'udp'.
+	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
+	// Valid values: 'disabled', 'v1', 'v2'.
+	ProxyProtocol               pulumi.StringPtrInput                            `pulumi:"proxyProtocol"`
+	RedirectHttp                pulumi.BoolPtrInput                              `pulumi:"redirectHttp"`
+	StickyCookieLifetimeSeconds pulumi.IntPtrInput                               `pulumi:"stickyCookieLifetimeSeconds"`
+	StickyCookieName            pulumi.StringPtrInput                            `pulumi:"stickyCookieName"`
+	StickySessions              pulumi.BoolPtrInput                              `pulumi:"stickySessions"`
+	TargetHealths               LoadBalancerServiceSummaryTargetHealthArrayInput `pulumi:"targetHealths"`
+	UpdatedAt                   pulumi.StringPtrInput                            `pulumi:"updatedAt"`
+}
+
+func (LoadBalancerServiceSummaryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerServiceSummary)(nil)).Elem()
+}
+
+func (i LoadBalancerServiceSummaryArgs) ToLoadBalancerServiceSummaryOutput() LoadBalancerServiceSummaryOutput {
+	return i.ToLoadBalancerServiceSummaryOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerServiceSummaryArgs) ToLoadBalancerServiceSummaryOutputWithContext(ctx context.Context) LoadBalancerServiceSummaryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerServiceSummaryOutput)
+}
+
+// LoadBalancerServiceSummaryArrayInput is an input type that accepts LoadBalancerServiceSummaryArray and LoadBalancerServiceSummaryArrayOutput values.
+// You can construct a concrete instance of `LoadBalancerServiceSummaryArrayInput` via:
+//
+//	LoadBalancerServiceSummaryArray{ LoadBalancerServiceSummaryArgs{...} }
+type LoadBalancerServiceSummaryArrayInput interface {
+	pulumi.Input
+
+	ToLoadBalancerServiceSummaryArrayOutput() LoadBalancerServiceSummaryArrayOutput
+	ToLoadBalancerServiceSummaryArrayOutputWithContext(context.Context) LoadBalancerServiceSummaryArrayOutput
+}
+
+type LoadBalancerServiceSummaryArray []LoadBalancerServiceSummaryInput
+
+func (LoadBalancerServiceSummaryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadBalancerServiceSummary)(nil)).Elem()
+}
+
+func (i LoadBalancerServiceSummaryArray) ToLoadBalancerServiceSummaryArrayOutput() LoadBalancerServiceSummaryArrayOutput {
+	return i.ToLoadBalancerServiceSummaryArrayOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerServiceSummaryArray) ToLoadBalancerServiceSummaryArrayOutputWithContext(ctx context.Context) LoadBalancerServiceSummaryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerServiceSummaryArrayOutput)
+}
+
+type LoadBalancerServiceSummaryOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerServiceSummaryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerServiceSummary)(nil)).Elem()
+}
+
+func (o LoadBalancerServiceSummaryOutput) ToLoadBalancerServiceSummaryOutput() LoadBalancerServiceSummaryOutput {
+	return o
+}
+
+func (o LoadBalancerServiceSummaryOutput) ToLoadBalancerServiceSummaryOutputWithContext(ctx context.Context) LoadBalancerServiceSummaryOutput {
+	return o
+}
+
+func (o LoadBalancerServiceSummaryOutput) CertificateIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummary) []string { return v.CertificateIds }).(pulumi.StringArrayOutput)
+}
+
+func (o LoadBalancerServiceSummaryOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummary) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryOutput) DestinationPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummary) *int { return v.DestinationPort }).(pulumi.IntPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryOutput) HealthCheck() LoadBalancerServiceSummaryHealthCheckPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummary) *LoadBalancerServiceSummaryHealthCheck { return v.HealthCheck }).(LoadBalancerServiceSummaryHealthCheckPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryOutput) HttpTimeoutSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummary) *int { return v.HttpTimeoutSeconds }).(pulumi.IntPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummary) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryOutput) ListenPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummary) *int { return v.ListenPort }).(pulumi.IntPtrOutput)
+}
+
+// Valid values: 'tcp', 'http', 'https', 'udp'.
+func (o LoadBalancerServiceSummaryOutput) Protocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummary) *string { return v.Protocol }).(pulumi.StringPtrOutput)
+}
+
+// Valid values: 'disabled', 'v1', 'v2'.
+func (o LoadBalancerServiceSummaryOutput) ProxyProtocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummary) *string { return v.ProxyProtocol }).(pulumi.StringPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryOutput) RedirectHttp() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummary) *bool { return v.RedirectHttp }).(pulumi.BoolPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryOutput) StickyCookieLifetimeSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummary) *int { return v.StickyCookieLifetimeSeconds }).(pulumi.IntPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryOutput) StickyCookieName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummary) *string { return v.StickyCookieName }).(pulumi.StringPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryOutput) StickySessions() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummary) *bool { return v.StickySessions }).(pulumi.BoolPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryOutput) TargetHealths() LoadBalancerServiceSummaryTargetHealthArrayOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummary) []LoadBalancerServiceSummaryTargetHealth { return v.TargetHealths }).(LoadBalancerServiceSummaryTargetHealthArrayOutput)
+}
+
+func (o LoadBalancerServiceSummaryOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummary) *string { return v.UpdatedAt }).(pulumi.StringPtrOutput)
+}
+
+type LoadBalancerServiceSummaryArrayOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerServiceSummaryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadBalancerServiceSummary)(nil)).Elem()
+}
+
+func (o LoadBalancerServiceSummaryArrayOutput) ToLoadBalancerServiceSummaryArrayOutput() LoadBalancerServiceSummaryArrayOutput {
+	return o
+}
+
+func (o LoadBalancerServiceSummaryArrayOutput) ToLoadBalancerServiceSummaryArrayOutputWithContext(ctx context.Context) LoadBalancerServiceSummaryArrayOutput {
+	return o
+}
+
+func (o LoadBalancerServiceSummaryArrayOutput) Index(i pulumi.IntInput) LoadBalancerServiceSummaryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) LoadBalancerServiceSummary {
+		return vs[0].([]LoadBalancerServiceSummary)[vs[1].(int)]
+	}).(LoadBalancerServiceSummaryOutput)
+}
+
+type LoadBalancerServiceSummaryHealthCheck struct {
+	Domain          *string `pulumi:"domain"`
+	IntervalSeconds *int    `pulumi:"intervalSeconds"`
+	Path            *string `pulumi:"path"`
+	Port            *int    `pulumi:"port"`
+	// Valid values: 'tcp', 'http'.
+	Protocol       *string `pulumi:"protocol"`
+	Response       *string `pulumi:"response"`
+	Retries        *int    `pulumi:"retries"`
+	StatusCodes    *string `pulumi:"statusCodes"`
+	TimeoutSeconds *int    `pulumi:"timeoutSeconds"`
+	Tls            *bool   `pulumi:"tls"`
+}
+
+// LoadBalancerServiceSummaryHealthCheckInput is an input type that accepts LoadBalancerServiceSummaryHealthCheckArgs and LoadBalancerServiceSummaryHealthCheckOutput values.
+// You can construct a concrete instance of `LoadBalancerServiceSummaryHealthCheckInput` via:
+//
+//	LoadBalancerServiceSummaryHealthCheckArgs{...}
+type LoadBalancerServiceSummaryHealthCheckInput interface {
+	pulumi.Input
+
+	ToLoadBalancerServiceSummaryHealthCheckOutput() LoadBalancerServiceSummaryHealthCheckOutput
+	ToLoadBalancerServiceSummaryHealthCheckOutputWithContext(context.Context) LoadBalancerServiceSummaryHealthCheckOutput
+}
+
+type LoadBalancerServiceSummaryHealthCheckArgs struct {
+	Domain          pulumi.StringPtrInput `pulumi:"domain"`
+	IntervalSeconds pulumi.IntPtrInput    `pulumi:"intervalSeconds"`
+	Path            pulumi.StringPtrInput `pulumi:"path"`
+	Port            pulumi.IntPtrInput    `pulumi:"port"`
+	// Valid values: 'tcp', 'http'.
+	Protocol       pulumi.StringPtrInput `pulumi:"protocol"`
+	Response       pulumi.StringPtrInput `pulumi:"response"`
+	Retries        pulumi.IntPtrInput    `pulumi:"retries"`
+	StatusCodes    pulumi.StringPtrInput `pulumi:"statusCodes"`
+	TimeoutSeconds pulumi.IntPtrInput    `pulumi:"timeoutSeconds"`
+	Tls            pulumi.BoolPtrInput   `pulumi:"tls"`
+}
+
+func (LoadBalancerServiceSummaryHealthCheckArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerServiceSummaryHealthCheck)(nil)).Elem()
+}
+
+func (i LoadBalancerServiceSummaryHealthCheckArgs) ToLoadBalancerServiceSummaryHealthCheckOutput() LoadBalancerServiceSummaryHealthCheckOutput {
+	return i.ToLoadBalancerServiceSummaryHealthCheckOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerServiceSummaryHealthCheckArgs) ToLoadBalancerServiceSummaryHealthCheckOutputWithContext(ctx context.Context) LoadBalancerServiceSummaryHealthCheckOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerServiceSummaryHealthCheckOutput)
+}
+
+func (i LoadBalancerServiceSummaryHealthCheckArgs) ToLoadBalancerServiceSummaryHealthCheckPtrOutput() LoadBalancerServiceSummaryHealthCheckPtrOutput {
+	return i.ToLoadBalancerServiceSummaryHealthCheckPtrOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerServiceSummaryHealthCheckArgs) ToLoadBalancerServiceSummaryHealthCheckPtrOutputWithContext(ctx context.Context) LoadBalancerServiceSummaryHealthCheckPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerServiceSummaryHealthCheckOutput).ToLoadBalancerServiceSummaryHealthCheckPtrOutputWithContext(ctx)
+}
+
+// LoadBalancerServiceSummaryHealthCheckPtrInput is an input type that accepts LoadBalancerServiceSummaryHealthCheckArgs, LoadBalancerServiceSummaryHealthCheckPtr and LoadBalancerServiceSummaryHealthCheckPtrOutput values.
+// You can construct a concrete instance of `LoadBalancerServiceSummaryHealthCheckPtrInput` via:
+//
+//	        LoadBalancerServiceSummaryHealthCheckArgs{...}
+//
+//	or:
+//
+//	        nil
+type LoadBalancerServiceSummaryHealthCheckPtrInput interface {
+	pulumi.Input
+
+	ToLoadBalancerServiceSummaryHealthCheckPtrOutput() LoadBalancerServiceSummaryHealthCheckPtrOutput
+	ToLoadBalancerServiceSummaryHealthCheckPtrOutputWithContext(context.Context) LoadBalancerServiceSummaryHealthCheckPtrOutput
+}
+
+type loadBalancerServiceSummaryHealthCheckPtrType LoadBalancerServiceSummaryHealthCheckArgs
+
+func LoadBalancerServiceSummaryHealthCheckPtr(v *LoadBalancerServiceSummaryHealthCheckArgs) LoadBalancerServiceSummaryHealthCheckPtrInput {
+	return (*loadBalancerServiceSummaryHealthCheckPtrType)(v)
+}
+
+func (*loadBalancerServiceSummaryHealthCheckPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoadBalancerServiceSummaryHealthCheck)(nil)).Elem()
+}
+
+func (i *loadBalancerServiceSummaryHealthCheckPtrType) ToLoadBalancerServiceSummaryHealthCheckPtrOutput() LoadBalancerServiceSummaryHealthCheckPtrOutput {
+	return i.ToLoadBalancerServiceSummaryHealthCheckPtrOutputWithContext(context.Background())
+}
+
+func (i *loadBalancerServiceSummaryHealthCheckPtrType) ToLoadBalancerServiceSummaryHealthCheckPtrOutputWithContext(ctx context.Context) LoadBalancerServiceSummaryHealthCheckPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerServiceSummaryHealthCheckPtrOutput)
+}
+
+type LoadBalancerServiceSummaryHealthCheckOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerServiceSummaryHealthCheckOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerServiceSummaryHealthCheck)(nil)).Elem()
+}
+
+func (o LoadBalancerServiceSummaryHealthCheckOutput) ToLoadBalancerServiceSummaryHealthCheckOutput() LoadBalancerServiceSummaryHealthCheckOutput {
+	return o
+}
+
+func (o LoadBalancerServiceSummaryHealthCheckOutput) ToLoadBalancerServiceSummaryHealthCheckOutputWithContext(ctx context.Context) LoadBalancerServiceSummaryHealthCheckOutput {
+	return o
+}
+
+func (o LoadBalancerServiceSummaryHealthCheckOutput) ToLoadBalancerServiceSummaryHealthCheckPtrOutput() LoadBalancerServiceSummaryHealthCheckPtrOutput {
+	return o.ToLoadBalancerServiceSummaryHealthCheckPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerServiceSummaryHealthCheckOutput) ToLoadBalancerServiceSummaryHealthCheckPtrOutputWithContext(ctx context.Context) LoadBalancerServiceSummaryHealthCheckPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LoadBalancerServiceSummaryHealthCheck) *LoadBalancerServiceSummaryHealthCheck {
+		return &v
+	}).(LoadBalancerServiceSummaryHealthCheckPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryHealthCheckOutput) Domain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummaryHealthCheck) *string { return v.Domain }).(pulumi.StringPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryHealthCheckOutput) IntervalSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummaryHealthCheck) *int { return v.IntervalSeconds }).(pulumi.IntPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryHealthCheckOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummaryHealthCheck) *string { return v.Path }).(pulumi.StringPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryHealthCheckOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummaryHealthCheck) *int { return v.Port }).(pulumi.IntPtrOutput)
+}
+
+// Valid values: 'tcp', 'http'.
+func (o LoadBalancerServiceSummaryHealthCheckOutput) Protocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummaryHealthCheck) *string { return v.Protocol }).(pulumi.StringPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryHealthCheckOutput) Response() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummaryHealthCheck) *string { return v.Response }).(pulumi.StringPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryHealthCheckOutput) Retries() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummaryHealthCheck) *int { return v.Retries }).(pulumi.IntPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryHealthCheckOutput) StatusCodes() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummaryHealthCheck) *string { return v.StatusCodes }).(pulumi.StringPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryHealthCheckOutput) TimeoutSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummaryHealthCheck) *int { return v.TimeoutSeconds }).(pulumi.IntPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryHealthCheckOutput) Tls() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummaryHealthCheck) *bool { return v.Tls }).(pulumi.BoolPtrOutput)
+}
+
+type LoadBalancerServiceSummaryHealthCheckPtrOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerServiceSummaryHealthCheckPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoadBalancerServiceSummaryHealthCheck)(nil)).Elem()
+}
+
+func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) ToLoadBalancerServiceSummaryHealthCheckPtrOutput() LoadBalancerServiceSummaryHealthCheckPtrOutput {
+	return o
+}
+
+func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) ToLoadBalancerServiceSummaryHealthCheckPtrOutputWithContext(ctx context.Context) LoadBalancerServiceSummaryHealthCheckPtrOutput {
+	return o
+}
+
+func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) Elem() LoadBalancerServiceSummaryHealthCheckOutput {
+	return o.ApplyT(func(v *LoadBalancerServiceSummaryHealthCheck) LoadBalancerServiceSummaryHealthCheck {
+		if v != nil {
+			return *v
+		}
+		var ret LoadBalancerServiceSummaryHealthCheck
+		return ret
+	}).(LoadBalancerServiceSummaryHealthCheckOutput)
+}
+
+func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) Domain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerServiceSummaryHealthCheck) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Domain
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) IntervalSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerServiceSummaryHealthCheck) *int {
+		if v == nil {
+			return nil
+		}
+		return v.IntervalSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerServiceSummaryHealthCheck) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Path
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerServiceSummaryHealthCheck) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Port
+	}).(pulumi.IntPtrOutput)
+}
+
+// Valid values: 'tcp', 'http'.
+func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) Protocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerServiceSummaryHealthCheck) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Protocol
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) Response() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerServiceSummaryHealthCheck) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Response
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) Retries() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerServiceSummaryHealthCheck) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Retries
+	}).(pulumi.IntPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) StatusCodes() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerServiceSummaryHealthCheck) *string {
+		if v == nil {
+			return nil
+		}
+		return v.StatusCodes
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) TimeoutSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerServiceSummaryHealthCheck) *int {
+		if v == nil {
+			return nil
+		}
+		return v.TimeoutSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryHealthCheckPtrOutput) Tls() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerServiceSummaryHealthCheck) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Tls
+	}).(pulumi.BoolPtrOutput)
+}
+
+type LoadBalancerServiceSummaryTargetHealth struct {
+	ServerId  *string `pulumi:"serverId"`
+	ServiceId *string `pulumi:"serviceId"`
+	// Valid values: 'up', 'down', 'unknown'.
+	State          *string `pulumi:"state"`
+	StateChangedAt *string `pulumi:"stateChangedAt"`
+	StatusMessage  *string `pulumi:"statusMessage"`
+}
+
+// LoadBalancerServiceSummaryTargetHealthInput is an input type that accepts LoadBalancerServiceSummaryTargetHealthArgs and LoadBalancerServiceSummaryTargetHealthOutput values.
+// You can construct a concrete instance of `LoadBalancerServiceSummaryTargetHealthInput` via:
+//
+//	LoadBalancerServiceSummaryTargetHealthArgs{...}
+type LoadBalancerServiceSummaryTargetHealthInput interface {
+	pulumi.Input
+
+	ToLoadBalancerServiceSummaryTargetHealthOutput() LoadBalancerServiceSummaryTargetHealthOutput
+	ToLoadBalancerServiceSummaryTargetHealthOutputWithContext(context.Context) LoadBalancerServiceSummaryTargetHealthOutput
+}
+
+type LoadBalancerServiceSummaryTargetHealthArgs struct {
+	ServerId  pulumi.StringPtrInput `pulumi:"serverId"`
+	ServiceId pulumi.StringPtrInput `pulumi:"serviceId"`
+	// Valid values: 'up', 'down', 'unknown'.
+	State          pulumi.StringPtrInput `pulumi:"state"`
+	StateChangedAt pulumi.StringPtrInput `pulumi:"stateChangedAt"`
+	StatusMessage  pulumi.StringPtrInput `pulumi:"statusMessage"`
+}
+
+func (LoadBalancerServiceSummaryTargetHealthArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerServiceSummaryTargetHealth)(nil)).Elem()
+}
+
+func (i LoadBalancerServiceSummaryTargetHealthArgs) ToLoadBalancerServiceSummaryTargetHealthOutput() LoadBalancerServiceSummaryTargetHealthOutput {
+	return i.ToLoadBalancerServiceSummaryTargetHealthOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerServiceSummaryTargetHealthArgs) ToLoadBalancerServiceSummaryTargetHealthOutputWithContext(ctx context.Context) LoadBalancerServiceSummaryTargetHealthOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerServiceSummaryTargetHealthOutput)
+}
+
+// LoadBalancerServiceSummaryTargetHealthArrayInput is an input type that accepts LoadBalancerServiceSummaryTargetHealthArray and LoadBalancerServiceSummaryTargetHealthArrayOutput values.
+// You can construct a concrete instance of `LoadBalancerServiceSummaryTargetHealthArrayInput` via:
+//
+//	LoadBalancerServiceSummaryTargetHealthArray{ LoadBalancerServiceSummaryTargetHealthArgs{...} }
+type LoadBalancerServiceSummaryTargetHealthArrayInput interface {
+	pulumi.Input
+
+	ToLoadBalancerServiceSummaryTargetHealthArrayOutput() LoadBalancerServiceSummaryTargetHealthArrayOutput
+	ToLoadBalancerServiceSummaryTargetHealthArrayOutputWithContext(context.Context) LoadBalancerServiceSummaryTargetHealthArrayOutput
+}
+
+type LoadBalancerServiceSummaryTargetHealthArray []LoadBalancerServiceSummaryTargetHealthInput
+
+func (LoadBalancerServiceSummaryTargetHealthArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadBalancerServiceSummaryTargetHealth)(nil)).Elem()
+}
+
+func (i LoadBalancerServiceSummaryTargetHealthArray) ToLoadBalancerServiceSummaryTargetHealthArrayOutput() LoadBalancerServiceSummaryTargetHealthArrayOutput {
+	return i.ToLoadBalancerServiceSummaryTargetHealthArrayOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerServiceSummaryTargetHealthArray) ToLoadBalancerServiceSummaryTargetHealthArrayOutputWithContext(ctx context.Context) LoadBalancerServiceSummaryTargetHealthArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerServiceSummaryTargetHealthArrayOutput)
+}
+
+type LoadBalancerServiceSummaryTargetHealthOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerServiceSummaryTargetHealthOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerServiceSummaryTargetHealth)(nil)).Elem()
+}
+
+func (o LoadBalancerServiceSummaryTargetHealthOutput) ToLoadBalancerServiceSummaryTargetHealthOutput() LoadBalancerServiceSummaryTargetHealthOutput {
+	return o
+}
+
+func (o LoadBalancerServiceSummaryTargetHealthOutput) ToLoadBalancerServiceSummaryTargetHealthOutputWithContext(ctx context.Context) LoadBalancerServiceSummaryTargetHealthOutput {
+	return o
+}
+
+func (o LoadBalancerServiceSummaryTargetHealthOutput) ServerId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummaryTargetHealth) *string { return v.ServerId }).(pulumi.StringPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryTargetHealthOutput) ServiceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummaryTargetHealth) *string { return v.ServiceId }).(pulumi.StringPtrOutput)
+}
+
+// Valid values: 'up', 'down', 'unknown'.
+func (o LoadBalancerServiceSummaryTargetHealthOutput) State() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummaryTargetHealth) *string { return v.State }).(pulumi.StringPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryTargetHealthOutput) StateChangedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummaryTargetHealth) *string { return v.StateChangedAt }).(pulumi.StringPtrOutput)
+}
+
+func (o LoadBalancerServiceSummaryTargetHealthOutput) StatusMessage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceSummaryTargetHealth) *string { return v.StatusMessage }).(pulumi.StringPtrOutput)
+}
+
+type LoadBalancerServiceSummaryTargetHealthArrayOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerServiceSummaryTargetHealthArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadBalancerServiceSummaryTargetHealth)(nil)).Elem()
+}
+
+func (o LoadBalancerServiceSummaryTargetHealthArrayOutput) ToLoadBalancerServiceSummaryTargetHealthArrayOutput() LoadBalancerServiceSummaryTargetHealthArrayOutput {
+	return o
+}
+
+func (o LoadBalancerServiceSummaryTargetHealthArrayOutput) ToLoadBalancerServiceSummaryTargetHealthArrayOutputWithContext(ctx context.Context) LoadBalancerServiceSummaryTargetHealthArrayOutput {
+	return o
+}
+
+func (o LoadBalancerServiceSummaryTargetHealthArrayOutput) Index(i pulumi.IntInput) LoadBalancerServiceSummaryTargetHealthOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) LoadBalancerServiceSummaryTargetHealth {
+		return vs[0].([]LoadBalancerServiceSummaryTargetHealth)[vs[1].(int)]
+	}).(LoadBalancerServiceSummaryTargetHealthOutput)
+}
+
+type LoadBalancerServiceTargetHealth struct {
+	// The ID of the target server.
+	ServerId *string `pulumi:"serverId"`
+	// The ID of the service.
+	ServiceId *string `pulumi:"serviceId"`
+	// Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
+	State *string `pulumi:"state"`
+	// When `state` last changed, or null.
+	StateChangedAt *string `pulumi:"stateChangedAt"`
+	// Why the target is down, or null.
+	StatusMessage *string `pulumi:"statusMessage"`
+}
+
+// LoadBalancerServiceTargetHealthInput is an input type that accepts LoadBalancerServiceTargetHealthArgs and LoadBalancerServiceTargetHealthOutput values.
+// You can construct a concrete instance of `LoadBalancerServiceTargetHealthInput` via:
+//
+//	LoadBalancerServiceTargetHealthArgs{...}
+type LoadBalancerServiceTargetHealthInput interface {
+	pulumi.Input
+
+	ToLoadBalancerServiceTargetHealthOutput() LoadBalancerServiceTargetHealthOutput
+	ToLoadBalancerServiceTargetHealthOutputWithContext(context.Context) LoadBalancerServiceTargetHealthOutput
+}
+
+type LoadBalancerServiceTargetHealthArgs struct {
+	// The ID of the target server.
+	ServerId pulumi.StringPtrInput `pulumi:"serverId"`
+	// The ID of the service.
+	ServiceId pulumi.StringPtrInput `pulumi:"serviceId"`
+	// Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
+	State pulumi.StringPtrInput `pulumi:"state"`
+	// When `state` last changed, or null.
+	StateChangedAt pulumi.StringPtrInput `pulumi:"stateChangedAt"`
+	// Why the target is down, or null.
+	StatusMessage pulumi.StringPtrInput `pulumi:"statusMessage"`
+}
+
+func (LoadBalancerServiceTargetHealthArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerServiceTargetHealth)(nil)).Elem()
+}
+
+func (i LoadBalancerServiceTargetHealthArgs) ToLoadBalancerServiceTargetHealthOutput() LoadBalancerServiceTargetHealthOutput {
+	return i.ToLoadBalancerServiceTargetHealthOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerServiceTargetHealthArgs) ToLoadBalancerServiceTargetHealthOutputWithContext(ctx context.Context) LoadBalancerServiceTargetHealthOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerServiceTargetHealthOutput)
+}
+
+// LoadBalancerServiceTargetHealthArrayInput is an input type that accepts LoadBalancerServiceTargetHealthArray and LoadBalancerServiceTargetHealthArrayOutput values.
+// You can construct a concrete instance of `LoadBalancerServiceTargetHealthArrayInput` via:
+//
+//	LoadBalancerServiceTargetHealthArray{ LoadBalancerServiceTargetHealthArgs{...} }
+type LoadBalancerServiceTargetHealthArrayInput interface {
+	pulumi.Input
+
+	ToLoadBalancerServiceTargetHealthArrayOutput() LoadBalancerServiceTargetHealthArrayOutput
+	ToLoadBalancerServiceTargetHealthArrayOutputWithContext(context.Context) LoadBalancerServiceTargetHealthArrayOutput
+}
+
+type LoadBalancerServiceTargetHealthArray []LoadBalancerServiceTargetHealthInput
+
+func (LoadBalancerServiceTargetHealthArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadBalancerServiceTargetHealth)(nil)).Elem()
+}
+
+func (i LoadBalancerServiceTargetHealthArray) ToLoadBalancerServiceTargetHealthArrayOutput() LoadBalancerServiceTargetHealthArrayOutput {
+	return i.ToLoadBalancerServiceTargetHealthArrayOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerServiceTargetHealthArray) ToLoadBalancerServiceTargetHealthArrayOutputWithContext(ctx context.Context) LoadBalancerServiceTargetHealthArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerServiceTargetHealthArrayOutput)
+}
+
+type LoadBalancerServiceTargetHealthOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerServiceTargetHealthOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerServiceTargetHealth)(nil)).Elem()
+}
+
+func (o LoadBalancerServiceTargetHealthOutput) ToLoadBalancerServiceTargetHealthOutput() LoadBalancerServiceTargetHealthOutput {
+	return o
+}
+
+func (o LoadBalancerServiceTargetHealthOutput) ToLoadBalancerServiceTargetHealthOutputWithContext(ctx context.Context) LoadBalancerServiceTargetHealthOutput {
+	return o
+}
+
+// The ID of the target server.
+func (o LoadBalancerServiceTargetHealthOutput) ServerId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceTargetHealth) *string { return v.ServerId }).(pulumi.StringPtrOutput)
+}
+
+// The ID of the service.
+func (o LoadBalancerServiceTargetHealthOutput) ServiceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceTargetHealth) *string { return v.ServiceId }).(pulumi.StringPtrOutput)
+}
+
+// Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
+func (o LoadBalancerServiceTargetHealthOutput) State() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceTargetHealth) *string { return v.State }).(pulumi.StringPtrOutput)
+}
+
+// When `state` last changed, or null.
+func (o LoadBalancerServiceTargetHealthOutput) StateChangedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceTargetHealth) *string { return v.StateChangedAt }).(pulumi.StringPtrOutput)
+}
+
+// Why the target is down, or null.
+func (o LoadBalancerServiceTargetHealthOutput) StatusMessage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerServiceTargetHealth) *string { return v.StatusMessage }).(pulumi.StringPtrOutput)
+}
+
+type LoadBalancerServiceTargetHealthArrayOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerServiceTargetHealthArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadBalancerServiceTargetHealth)(nil)).Elem()
+}
+
+func (o LoadBalancerServiceTargetHealthArrayOutput) ToLoadBalancerServiceTargetHealthArrayOutput() LoadBalancerServiceTargetHealthArrayOutput {
+	return o
+}
+
+func (o LoadBalancerServiceTargetHealthArrayOutput) ToLoadBalancerServiceTargetHealthArrayOutputWithContext(ctx context.Context) LoadBalancerServiceTargetHealthArrayOutput {
+	return o
+}
+
+func (o LoadBalancerServiceTargetHealthArrayOutput) Index(i pulumi.IntInput) LoadBalancerServiceTargetHealthOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) LoadBalancerServiceTargetHealth {
+		return vs[0].([]LoadBalancerServiceTargetHealth)[vs[1].(int)]
+	}).(LoadBalancerServiceTargetHealthOutput)
+}
+
+type LoadBalancerTargetSummary struct {
+	CreatedAt *string `pulumi:"createdAt"`
+	Id        *string `pulumi:"id"`
+	// Written as JSON, with jsonencode().
+	Selector *string `pulumi:"selector"`
+	ServerId *string `pulumi:"serverId"`
+	// Valid values: 'server', 'label_selector'.
+	Type         *string `pulumi:"type"`
+	UpdatedAt    *string `pulumi:"updatedAt"`
+	UsePrivateIp *bool   `pulumi:"usePrivateIp"`
+}
+
+// LoadBalancerTargetSummaryInput is an input type that accepts LoadBalancerTargetSummaryArgs and LoadBalancerTargetSummaryOutput values.
+// You can construct a concrete instance of `LoadBalancerTargetSummaryInput` via:
+//
+//	LoadBalancerTargetSummaryArgs{...}
+type LoadBalancerTargetSummaryInput interface {
+	pulumi.Input
+
+	ToLoadBalancerTargetSummaryOutput() LoadBalancerTargetSummaryOutput
+	ToLoadBalancerTargetSummaryOutputWithContext(context.Context) LoadBalancerTargetSummaryOutput
+}
+
+type LoadBalancerTargetSummaryArgs struct {
+	CreatedAt pulumi.StringPtrInput `pulumi:"createdAt"`
+	Id        pulumi.StringPtrInput `pulumi:"id"`
+	// Written as JSON, with jsonencode().
+	Selector pulumi.StringPtrInput `pulumi:"selector"`
+	ServerId pulumi.StringPtrInput `pulumi:"serverId"`
+	// Valid values: 'server', 'label_selector'.
+	Type         pulumi.StringPtrInput `pulumi:"type"`
+	UpdatedAt    pulumi.StringPtrInput `pulumi:"updatedAt"`
+	UsePrivateIp pulumi.BoolPtrInput   `pulumi:"usePrivateIp"`
+}
+
+func (LoadBalancerTargetSummaryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerTargetSummary)(nil)).Elem()
+}
+
+func (i LoadBalancerTargetSummaryArgs) ToLoadBalancerTargetSummaryOutput() LoadBalancerTargetSummaryOutput {
+	return i.ToLoadBalancerTargetSummaryOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerTargetSummaryArgs) ToLoadBalancerTargetSummaryOutputWithContext(ctx context.Context) LoadBalancerTargetSummaryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerTargetSummaryOutput)
+}
+
+// LoadBalancerTargetSummaryArrayInput is an input type that accepts LoadBalancerTargetSummaryArray and LoadBalancerTargetSummaryArrayOutput values.
+// You can construct a concrete instance of `LoadBalancerTargetSummaryArrayInput` via:
+//
+//	LoadBalancerTargetSummaryArray{ LoadBalancerTargetSummaryArgs{...} }
+type LoadBalancerTargetSummaryArrayInput interface {
+	pulumi.Input
+
+	ToLoadBalancerTargetSummaryArrayOutput() LoadBalancerTargetSummaryArrayOutput
+	ToLoadBalancerTargetSummaryArrayOutputWithContext(context.Context) LoadBalancerTargetSummaryArrayOutput
+}
+
+type LoadBalancerTargetSummaryArray []LoadBalancerTargetSummaryInput
+
+func (LoadBalancerTargetSummaryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadBalancerTargetSummary)(nil)).Elem()
+}
+
+func (i LoadBalancerTargetSummaryArray) ToLoadBalancerTargetSummaryArrayOutput() LoadBalancerTargetSummaryArrayOutput {
+	return i.ToLoadBalancerTargetSummaryArrayOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerTargetSummaryArray) ToLoadBalancerTargetSummaryArrayOutputWithContext(ctx context.Context) LoadBalancerTargetSummaryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerTargetSummaryArrayOutput)
+}
+
+type LoadBalancerTargetSummaryOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerTargetSummaryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerTargetSummary)(nil)).Elem()
+}
+
+func (o LoadBalancerTargetSummaryOutput) ToLoadBalancerTargetSummaryOutput() LoadBalancerTargetSummaryOutput {
+	return o
+}
+
+func (o LoadBalancerTargetSummaryOutput) ToLoadBalancerTargetSummaryOutputWithContext(ctx context.Context) LoadBalancerTargetSummaryOutput {
+	return o
+}
+
+func (o LoadBalancerTargetSummaryOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerTargetSummary) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
+}
+
+func (o LoadBalancerTargetSummaryOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerTargetSummary) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// Written as JSON, with jsonencode().
+func (o LoadBalancerTargetSummaryOutput) Selector() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerTargetSummary) *string { return v.Selector }).(pulumi.StringPtrOutput)
+}
+
+func (o LoadBalancerTargetSummaryOutput) ServerId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerTargetSummary) *string { return v.ServerId }).(pulumi.StringPtrOutput)
+}
+
+// Valid values: 'server', 'label_selector'.
+func (o LoadBalancerTargetSummaryOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerTargetSummary) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+func (o LoadBalancerTargetSummaryOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerTargetSummary) *string { return v.UpdatedAt }).(pulumi.StringPtrOutput)
+}
+
+func (o LoadBalancerTargetSummaryOutput) UsePrivateIp() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v LoadBalancerTargetSummary) *bool { return v.UsePrivateIp }).(pulumi.BoolPtrOutput)
+}
+
+type LoadBalancerTargetSummaryArrayOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerTargetSummaryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadBalancerTargetSummary)(nil)).Elem()
+}
+
+func (o LoadBalancerTargetSummaryArrayOutput) ToLoadBalancerTargetSummaryArrayOutput() LoadBalancerTargetSummaryArrayOutput {
+	return o
+}
+
+func (o LoadBalancerTargetSummaryArrayOutput) ToLoadBalancerTargetSummaryArrayOutputWithContext(ctx context.Context) LoadBalancerTargetSummaryArrayOutput {
+	return o
+}
+
+func (o LoadBalancerTargetSummaryArrayOutput) Index(i pulumi.IntInput) LoadBalancerTargetSummaryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) LoadBalancerTargetSummary {
+		return vs[0].([]LoadBalancerTargetSummary)[vs[1].(int)]
+	}).(LoadBalancerTargetSummaryOutput)
+}
+
 type MetadataValue struct {
 	// Referenced user's e-mail, returned for a User. A user can also be found by e-mail.
 	Email *string `pulumi:"email"`
@@ -25959,6 +31588,1229 @@ func (o MonitorRequestHeaderArrayOutput) Index(i pulumi.IntInput) MonitorRequest
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) MonitorRequestHeader {
 		return vs[0].([]MonitorRequestHeader)[vs[1].(int)]
 	}).(MonitorRequestHeaderOutput)
+}
+
+type MySQLEndpoint struct {
+	// The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+	Hostname *string `pulumi:"hostname"`
+	// The port to connect to, '3306'.
+	Port *int `pulumi:"port"`
+	// The primary's addresses in your networks.
+	PrivateIps []MySQLEndpointPrivateIp `pulumi:"privateIps"`
+	// The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary's public addresses.
+	PublicHostname *string `pulumi:"publicHostname"`
+	// The primary's public addresses, empty when `publicAccess` is off.
+	PublicIps []MySQLEndpointPublicIp `pulumi:"publicIps"`
+}
+
+// MySQLEndpointInput is an input type that accepts MySQLEndpointArgs and MySQLEndpointOutput values.
+// You can construct a concrete instance of `MySQLEndpointInput` via:
+//
+//	MySQLEndpointArgs{...}
+type MySQLEndpointInput interface {
+	pulumi.Input
+
+	ToMySQLEndpointOutput() MySQLEndpointOutput
+	ToMySQLEndpointOutputWithContext(context.Context) MySQLEndpointOutput
+}
+
+type MySQLEndpointArgs struct {
+	// The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+	Hostname pulumi.StringPtrInput `pulumi:"hostname"`
+	// The port to connect to, '3306'.
+	Port pulumi.IntPtrInput `pulumi:"port"`
+	// The primary's addresses in your networks.
+	PrivateIps MySQLEndpointPrivateIpArrayInput `pulumi:"privateIps"`
+	// The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary's public addresses.
+	PublicHostname pulumi.StringPtrInput `pulumi:"publicHostname"`
+	// The primary's public addresses, empty when `publicAccess` is off.
+	PublicIps MySQLEndpointPublicIpArrayInput `pulumi:"publicIps"`
+}
+
+func (MySQLEndpointArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MySQLEndpoint)(nil)).Elem()
+}
+
+func (i MySQLEndpointArgs) ToMySQLEndpointOutput() MySQLEndpointOutput {
+	return i.ToMySQLEndpointOutputWithContext(context.Background())
+}
+
+func (i MySQLEndpointArgs) ToMySQLEndpointOutputWithContext(ctx context.Context) MySQLEndpointOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MySQLEndpointOutput)
+}
+
+func (i MySQLEndpointArgs) ToMySQLEndpointPtrOutput() MySQLEndpointPtrOutput {
+	return i.ToMySQLEndpointPtrOutputWithContext(context.Background())
+}
+
+func (i MySQLEndpointArgs) ToMySQLEndpointPtrOutputWithContext(ctx context.Context) MySQLEndpointPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MySQLEndpointOutput).ToMySQLEndpointPtrOutputWithContext(ctx)
+}
+
+// MySQLEndpointPtrInput is an input type that accepts MySQLEndpointArgs, MySQLEndpointPtr and MySQLEndpointPtrOutput values.
+// You can construct a concrete instance of `MySQLEndpointPtrInput` via:
+//
+//	        MySQLEndpointArgs{...}
+//
+//	or:
+//
+//	        nil
+type MySQLEndpointPtrInput interface {
+	pulumi.Input
+
+	ToMySQLEndpointPtrOutput() MySQLEndpointPtrOutput
+	ToMySQLEndpointPtrOutputWithContext(context.Context) MySQLEndpointPtrOutput
+}
+
+type mySQLEndpointPtrType MySQLEndpointArgs
+
+func MySQLEndpointPtr(v *MySQLEndpointArgs) MySQLEndpointPtrInput {
+	return (*mySQLEndpointPtrType)(v)
+}
+
+func (*mySQLEndpointPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**MySQLEndpoint)(nil)).Elem()
+}
+
+func (i *mySQLEndpointPtrType) ToMySQLEndpointPtrOutput() MySQLEndpointPtrOutput {
+	return i.ToMySQLEndpointPtrOutputWithContext(context.Background())
+}
+
+func (i *mySQLEndpointPtrType) ToMySQLEndpointPtrOutputWithContext(ctx context.Context) MySQLEndpointPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MySQLEndpointPtrOutput)
+}
+
+type MySQLEndpointOutput struct{ *pulumi.OutputState }
+
+func (MySQLEndpointOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MySQLEndpoint)(nil)).Elem()
+}
+
+func (o MySQLEndpointOutput) ToMySQLEndpointOutput() MySQLEndpointOutput {
+	return o
+}
+
+func (o MySQLEndpointOutput) ToMySQLEndpointOutputWithContext(ctx context.Context) MySQLEndpointOutput {
+	return o
+}
+
+func (o MySQLEndpointOutput) ToMySQLEndpointPtrOutput() MySQLEndpointPtrOutput {
+	return o.ToMySQLEndpointPtrOutputWithContext(context.Background())
+}
+
+func (o MySQLEndpointOutput) ToMySQLEndpointPtrOutputWithContext(ctx context.Context) MySQLEndpointPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MySQLEndpoint) *MySQLEndpoint {
+		return &v
+	}).(MySQLEndpointPtrOutput)
+}
+
+// The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+func (o MySQLEndpointOutput) Hostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MySQLEndpoint) *string { return v.Hostname }).(pulumi.StringPtrOutput)
+}
+
+// The port to connect to, '3306'.
+func (o MySQLEndpointOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v MySQLEndpoint) *int { return v.Port }).(pulumi.IntPtrOutput)
+}
+
+// The primary's addresses in your networks.
+func (o MySQLEndpointOutput) PrivateIps() MySQLEndpointPrivateIpArrayOutput {
+	return o.ApplyT(func(v MySQLEndpoint) []MySQLEndpointPrivateIp { return v.PrivateIps }).(MySQLEndpointPrivateIpArrayOutput)
+}
+
+// The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary's public addresses.
+func (o MySQLEndpointOutput) PublicHostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MySQLEndpoint) *string { return v.PublicHostname }).(pulumi.StringPtrOutput)
+}
+
+// The primary's public addresses, empty when `publicAccess` is off.
+func (o MySQLEndpointOutput) PublicIps() MySQLEndpointPublicIpArrayOutput {
+	return o.ApplyT(func(v MySQLEndpoint) []MySQLEndpointPublicIp { return v.PublicIps }).(MySQLEndpointPublicIpArrayOutput)
+}
+
+type MySQLEndpointPtrOutput struct{ *pulumi.OutputState }
+
+func (MySQLEndpointPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MySQLEndpoint)(nil)).Elem()
+}
+
+func (o MySQLEndpointPtrOutput) ToMySQLEndpointPtrOutput() MySQLEndpointPtrOutput {
+	return o
+}
+
+func (o MySQLEndpointPtrOutput) ToMySQLEndpointPtrOutputWithContext(ctx context.Context) MySQLEndpointPtrOutput {
+	return o
+}
+
+func (o MySQLEndpointPtrOutput) Elem() MySQLEndpointOutput {
+	return o.ApplyT(func(v *MySQLEndpoint) MySQLEndpoint {
+		if v != nil {
+			return *v
+		}
+		var ret MySQLEndpoint
+		return ret
+	}).(MySQLEndpointOutput)
+}
+
+// The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+func (o MySQLEndpointPtrOutput) Hostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MySQLEndpoint) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Hostname
+	}).(pulumi.StringPtrOutput)
+}
+
+// The port to connect to, '3306'.
+func (o MySQLEndpointPtrOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *MySQLEndpoint) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Port
+	}).(pulumi.IntPtrOutput)
+}
+
+// The primary's addresses in your networks.
+func (o MySQLEndpointPtrOutput) PrivateIps() MySQLEndpointPrivateIpArrayOutput {
+	return o.ApplyT(func(v *MySQLEndpoint) []MySQLEndpointPrivateIp {
+		if v == nil {
+			return nil
+		}
+		return v.PrivateIps
+	}).(MySQLEndpointPrivateIpArrayOutput)
+}
+
+// The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary's public addresses.
+func (o MySQLEndpointPtrOutput) PublicHostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MySQLEndpoint) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PublicHostname
+	}).(pulumi.StringPtrOutput)
+}
+
+// The primary's public addresses, empty when `publicAccess` is off.
+func (o MySQLEndpointPtrOutput) PublicIps() MySQLEndpointPublicIpArrayOutput {
+	return o.ApplyT(func(v *MySQLEndpoint) []MySQLEndpointPublicIp {
+		if v == nil {
+			return nil
+		}
+		return v.PublicIps
+	}).(MySQLEndpointPublicIpArrayOutput)
+}
+
+type MySQLEndpointPrivateIp struct {
+	// The address in that network.
+	IpAddress *string `pulumi:"ipAddress"`
+	// The ID of the network.
+	NetworkId *string `pulumi:"networkId"`
+}
+
+// MySQLEndpointPrivateIpInput is an input type that accepts MySQLEndpointPrivateIpArgs and MySQLEndpointPrivateIpOutput values.
+// You can construct a concrete instance of `MySQLEndpointPrivateIpInput` via:
+//
+//	MySQLEndpointPrivateIpArgs{...}
+type MySQLEndpointPrivateIpInput interface {
+	pulumi.Input
+
+	ToMySQLEndpointPrivateIpOutput() MySQLEndpointPrivateIpOutput
+	ToMySQLEndpointPrivateIpOutputWithContext(context.Context) MySQLEndpointPrivateIpOutput
+}
+
+type MySQLEndpointPrivateIpArgs struct {
+	// The address in that network.
+	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
+	// The ID of the network.
+	NetworkId pulumi.StringPtrInput `pulumi:"networkId"`
+}
+
+func (MySQLEndpointPrivateIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MySQLEndpointPrivateIp)(nil)).Elem()
+}
+
+func (i MySQLEndpointPrivateIpArgs) ToMySQLEndpointPrivateIpOutput() MySQLEndpointPrivateIpOutput {
+	return i.ToMySQLEndpointPrivateIpOutputWithContext(context.Background())
+}
+
+func (i MySQLEndpointPrivateIpArgs) ToMySQLEndpointPrivateIpOutputWithContext(ctx context.Context) MySQLEndpointPrivateIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MySQLEndpointPrivateIpOutput)
+}
+
+// MySQLEndpointPrivateIpArrayInput is an input type that accepts MySQLEndpointPrivateIpArray and MySQLEndpointPrivateIpArrayOutput values.
+// You can construct a concrete instance of `MySQLEndpointPrivateIpArrayInput` via:
+//
+//	MySQLEndpointPrivateIpArray{ MySQLEndpointPrivateIpArgs{...} }
+type MySQLEndpointPrivateIpArrayInput interface {
+	pulumi.Input
+
+	ToMySQLEndpointPrivateIpArrayOutput() MySQLEndpointPrivateIpArrayOutput
+	ToMySQLEndpointPrivateIpArrayOutputWithContext(context.Context) MySQLEndpointPrivateIpArrayOutput
+}
+
+type MySQLEndpointPrivateIpArray []MySQLEndpointPrivateIpInput
+
+func (MySQLEndpointPrivateIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]MySQLEndpointPrivateIp)(nil)).Elem()
+}
+
+func (i MySQLEndpointPrivateIpArray) ToMySQLEndpointPrivateIpArrayOutput() MySQLEndpointPrivateIpArrayOutput {
+	return i.ToMySQLEndpointPrivateIpArrayOutputWithContext(context.Background())
+}
+
+func (i MySQLEndpointPrivateIpArray) ToMySQLEndpointPrivateIpArrayOutputWithContext(ctx context.Context) MySQLEndpointPrivateIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MySQLEndpointPrivateIpArrayOutput)
+}
+
+type MySQLEndpointPrivateIpOutput struct{ *pulumi.OutputState }
+
+func (MySQLEndpointPrivateIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MySQLEndpointPrivateIp)(nil)).Elem()
+}
+
+func (o MySQLEndpointPrivateIpOutput) ToMySQLEndpointPrivateIpOutput() MySQLEndpointPrivateIpOutput {
+	return o
+}
+
+func (o MySQLEndpointPrivateIpOutput) ToMySQLEndpointPrivateIpOutputWithContext(ctx context.Context) MySQLEndpointPrivateIpOutput {
+	return o
+}
+
+// The address in that network.
+func (o MySQLEndpointPrivateIpOutput) IpAddress() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MySQLEndpointPrivateIp) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
+}
+
+// The ID of the network.
+func (o MySQLEndpointPrivateIpOutput) NetworkId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MySQLEndpointPrivateIp) *string { return v.NetworkId }).(pulumi.StringPtrOutput)
+}
+
+type MySQLEndpointPrivateIpArrayOutput struct{ *pulumi.OutputState }
+
+func (MySQLEndpointPrivateIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]MySQLEndpointPrivateIp)(nil)).Elem()
+}
+
+func (o MySQLEndpointPrivateIpArrayOutput) ToMySQLEndpointPrivateIpArrayOutput() MySQLEndpointPrivateIpArrayOutput {
+	return o
+}
+
+func (o MySQLEndpointPrivateIpArrayOutput) ToMySQLEndpointPrivateIpArrayOutputWithContext(ctx context.Context) MySQLEndpointPrivateIpArrayOutput {
+	return o
+}
+
+func (o MySQLEndpointPrivateIpArrayOutput) Index(i pulumi.IntInput) MySQLEndpointPrivateIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) MySQLEndpointPrivateIp {
+		return vs[0].([]MySQLEndpointPrivateIp)[vs[1].(int)]
+	}).(MySQLEndpointPrivateIpOutput)
+}
+
+type MySQLEndpointPublicIp struct {
+	// The public address.
+	Ip *string `pulumi:"ip"`
+	// Whether it's an 'ipv4' or 'ipv6' address.
+	Type *string `pulumi:"type"`
+}
+
+// MySQLEndpointPublicIpInput is an input type that accepts MySQLEndpointPublicIpArgs and MySQLEndpointPublicIpOutput values.
+// You can construct a concrete instance of `MySQLEndpointPublicIpInput` via:
+//
+//	MySQLEndpointPublicIpArgs{...}
+type MySQLEndpointPublicIpInput interface {
+	pulumi.Input
+
+	ToMySQLEndpointPublicIpOutput() MySQLEndpointPublicIpOutput
+	ToMySQLEndpointPublicIpOutputWithContext(context.Context) MySQLEndpointPublicIpOutput
+}
+
+type MySQLEndpointPublicIpArgs struct {
+	// The public address.
+	Ip pulumi.StringPtrInput `pulumi:"ip"`
+	// Whether it's an 'ipv4' or 'ipv6' address.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (MySQLEndpointPublicIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MySQLEndpointPublicIp)(nil)).Elem()
+}
+
+func (i MySQLEndpointPublicIpArgs) ToMySQLEndpointPublicIpOutput() MySQLEndpointPublicIpOutput {
+	return i.ToMySQLEndpointPublicIpOutputWithContext(context.Background())
+}
+
+func (i MySQLEndpointPublicIpArgs) ToMySQLEndpointPublicIpOutputWithContext(ctx context.Context) MySQLEndpointPublicIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MySQLEndpointPublicIpOutput)
+}
+
+// MySQLEndpointPublicIpArrayInput is an input type that accepts MySQLEndpointPublicIpArray and MySQLEndpointPublicIpArrayOutput values.
+// You can construct a concrete instance of `MySQLEndpointPublicIpArrayInput` via:
+//
+//	MySQLEndpointPublicIpArray{ MySQLEndpointPublicIpArgs{...} }
+type MySQLEndpointPublicIpArrayInput interface {
+	pulumi.Input
+
+	ToMySQLEndpointPublicIpArrayOutput() MySQLEndpointPublicIpArrayOutput
+	ToMySQLEndpointPublicIpArrayOutputWithContext(context.Context) MySQLEndpointPublicIpArrayOutput
+}
+
+type MySQLEndpointPublicIpArray []MySQLEndpointPublicIpInput
+
+func (MySQLEndpointPublicIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]MySQLEndpointPublicIp)(nil)).Elem()
+}
+
+func (i MySQLEndpointPublicIpArray) ToMySQLEndpointPublicIpArrayOutput() MySQLEndpointPublicIpArrayOutput {
+	return i.ToMySQLEndpointPublicIpArrayOutputWithContext(context.Background())
+}
+
+func (i MySQLEndpointPublicIpArray) ToMySQLEndpointPublicIpArrayOutputWithContext(ctx context.Context) MySQLEndpointPublicIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MySQLEndpointPublicIpArrayOutput)
+}
+
+type MySQLEndpointPublicIpOutput struct{ *pulumi.OutputState }
+
+func (MySQLEndpointPublicIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MySQLEndpointPublicIp)(nil)).Elem()
+}
+
+func (o MySQLEndpointPublicIpOutput) ToMySQLEndpointPublicIpOutput() MySQLEndpointPublicIpOutput {
+	return o
+}
+
+func (o MySQLEndpointPublicIpOutput) ToMySQLEndpointPublicIpOutputWithContext(ctx context.Context) MySQLEndpointPublicIpOutput {
+	return o
+}
+
+// The public address.
+func (o MySQLEndpointPublicIpOutput) Ip() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MySQLEndpointPublicIp) *string { return v.Ip }).(pulumi.StringPtrOutput)
+}
+
+// Whether it's an 'ipv4' or 'ipv6' address.
+func (o MySQLEndpointPublicIpOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MySQLEndpointPublicIp) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type MySQLEndpointPublicIpArrayOutput struct{ *pulumi.OutputState }
+
+func (MySQLEndpointPublicIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]MySQLEndpointPublicIp)(nil)).Elem()
+}
+
+func (o MySQLEndpointPublicIpArrayOutput) ToMySQLEndpointPublicIpArrayOutput() MySQLEndpointPublicIpArrayOutput {
+	return o
+}
+
+func (o MySQLEndpointPublicIpArrayOutput) ToMySQLEndpointPublicIpArrayOutputWithContext(ctx context.Context) MySQLEndpointPublicIpArrayOutput {
+	return o
+}
+
+func (o MySQLEndpointPublicIpArrayOutput) Index(i pulumi.IntInput) MySQLEndpointPublicIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) MySQLEndpointPublicIp {
+		return vs[0].([]MySQLEndpointPublicIp)[vs[1].(int)]
+	}).(MySQLEndpointPublicIpOutput)
+}
+
+type MySQLMember struct {
+	CreatedAt             *string                `pulumi:"createdAt"`
+	DiskUsedBytes         *int                   `pulumi:"diskUsedBytes"`
+	Id                    *string                `pulumi:"id"`
+	PrivateIps            []MySQLMemberPrivateIp `pulumi:"privateIps"`
+	ReplicationLagSeconds *float64               `pulumi:"replicationLagSeconds"`
+	// Valid values: 'primary', 'replica'.
+	Role *string `pulumi:"role"`
+	// Valid values: 'provisioning', 'syncing', 'running', 'down'.
+	Status *string `pulumi:"status"`
+}
+
+// MySQLMemberInput is an input type that accepts MySQLMemberArgs and MySQLMemberOutput values.
+// You can construct a concrete instance of `MySQLMemberInput` via:
+//
+//	MySQLMemberArgs{...}
+type MySQLMemberInput interface {
+	pulumi.Input
+
+	ToMySQLMemberOutput() MySQLMemberOutput
+	ToMySQLMemberOutputWithContext(context.Context) MySQLMemberOutput
+}
+
+type MySQLMemberArgs struct {
+	CreatedAt             pulumi.StringPtrInput          `pulumi:"createdAt"`
+	DiskUsedBytes         pulumi.IntPtrInput             `pulumi:"diskUsedBytes"`
+	Id                    pulumi.StringPtrInput          `pulumi:"id"`
+	PrivateIps            MySQLMemberPrivateIpArrayInput `pulumi:"privateIps"`
+	ReplicationLagSeconds pulumi.Float64PtrInput         `pulumi:"replicationLagSeconds"`
+	// Valid values: 'primary', 'replica'.
+	Role pulumi.StringPtrInput `pulumi:"role"`
+	// Valid values: 'provisioning', 'syncing', 'running', 'down'.
+	Status pulumi.StringPtrInput `pulumi:"status"`
+}
+
+func (MySQLMemberArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MySQLMember)(nil)).Elem()
+}
+
+func (i MySQLMemberArgs) ToMySQLMemberOutput() MySQLMemberOutput {
+	return i.ToMySQLMemberOutputWithContext(context.Background())
+}
+
+func (i MySQLMemberArgs) ToMySQLMemberOutputWithContext(ctx context.Context) MySQLMemberOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MySQLMemberOutput)
+}
+
+// MySQLMemberArrayInput is an input type that accepts MySQLMemberArray and MySQLMemberArrayOutput values.
+// You can construct a concrete instance of `MySQLMemberArrayInput` via:
+//
+//	MySQLMemberArray{ MySQLMemberArgs{...} }
+type MySQLMemberArrayInput interface {
+	pulumi.Input
+
+	ToMySQLMemberArrayOutput() MySQLMemberArrayOutput
+	ToMySQLMemberArrayOutputWithContext(context.Context) MySQLMemberArrayOutput
+}
+
+type MySQLMemberArray []MySQLMemberInput
+
+func (MySQLMemberArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]MySQLMember)(nil)).Elem()
+}
+
+func (i MySQLMemberArray) ToMySQLMemberArrayOutput() MySQLMemberArrayOutput {
+	return i.ToMySQLMemberArrayOutputWithContext(context.Background())
+}
+
+func (i MySQLMemberArray) ToMySQLMemberArrayOutputWithContext(ctx context.Context) MySQLMemberArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MySQLMemberArrayOutput)
+}
+
+type MySQLMemberOutput struct{ *pulumi.OutputState }
+
+func (MySQLMemberOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MySQLMember)(nil)).Elem()
+}
+
+func (o MySQLMemberOutput) ToMySQLMemberOutput() MySQLMemberOutput {
+	return o
+}
+
+func (o MySQLMemberOutput) ToMySQLMemberOutputWithContext(ctx context.Context) MySQLMemberOutput {
+	return o
+}
+
+func (o MySQLMemberOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MySQLMember) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
+}
+
+func (o MySQLMemberOutput) DiskUsedBytes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v MySQLMember) *int { return v.DiskUsedBytes }).(pulumi.IntPtrOutput)
+}
+
+func (o MySQLMemberOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MySQLMember) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+func (o MySQLMemberOutput) PrivateIps() MySQLMemberPrivateIpArrayOutput {
+	return o.ApplyT(func(v MySQLMember) []MySQLMemberPrivateIp { return v.PrivateIps }).(MySQLMemberPrivateIpArrayOutput)
+}
+
+func (o MySQLMemberOutput) ReplicationLagSeconds() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v MySQLMember) *float64 { return v.ReplicationLagSeconds }).(pulumi.Float64PtrOutput)
+}
+
+// Valid values: 'primary', 'replica'.
+func (o MySQLMemberOutput) Role() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MySQLMember) *string { return v.Role }).(pulumi.StringPtrOutput)
+}
+
+// Valid values: 'provisioning', 'syncing', 'running', 'down'.
+func (o MySQLMemberOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MySQLMember) *string { return v.Status }).(pulumi.StringPtrOutput)
+}
+
+type MySQLMemberArrayOutput struct{ *pulumi.OutputState }
+
+func (MySQLMemberArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]MySQLMember)(nil)).Elem()
+}
+
+func (o MySQLMemberArrayOutput) ToMySQLMemberArrayOutput() MySQLMemberArrayOutput {
+	return o
+}
+
+func (o MySQLMemberArrayOutput) ToMySQLMemberArrayOutputWithContext(ctx context.Context) MySQLMemberArrayOutput {
+	return o
+}
+
+func (o MySQLMemberArrayOutput) Index(i pulumi.IntInput) MySQLMemberOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) MySQLMember {
+		return vs[0].([]MySQLMember)[vs[1].(int)]
+	}).(MySQLMemberOutput)
+}
+
+type MySQLMemberPrivateIp struct {
+	IpAddress *string `pulumi:"ipAddress"`
+	NetworkId *string `pulumi:"networkId"`
+}
+
+// MySQLMemberPrivateIpInput is an input type that accepts MySQLMemberPrivateIpArgs and MySQLMemberPrivateIpOutput values.
+// You can construct a concrete instance of `MySQLMemberPrivateIpInput` via:
+//
+//	MySQLMemberPrivateIpArgs{...}
+type MySQLMemberPrivateIpInput interface {
+	pulumi.Input
+
+	ToMySQLMemberPrivateIpOutput() MySQLMemberPrivateIpOutput
+	ToMySQLMemberPrivateIpOutputWithContext(context.Context) MySQLMemberPrivateIpOutput
+}
+
+type MySQLMemberPrivateIpArgs struct {
+	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
+	NetworkId pulumi.StringPtrInput `pulumi:"networkId"`
+}
+
+func (MySQLMemberPrivateIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MySQLMemberPrivateIp)(nil)).Elem()
+}
+
+func (i MySQLMemberPrivateIpArgs) ToMySQLMemberPrivateIpOutput() MySQLMemberPrivateIpOutput {
+	return i.ToMySQLMemberPrivateIpOutputWithContext(context.Background())
+}
+
+func (i MySQLMemberPrivateIpArgs) ToMySQLMemberPrivateIpOutputWithContext(ctx context.Context) MySQLMemberPrivateIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MySQLMemberPrivateIpOutput)
+}
+
+// MySQLMemberPrivateIpArrayInput is an input type that accepts MySQLMemberPrivateIpArray and MySQLMemberPrivateIpArrayOutput values.
+// You can construct a concrete instance of `MySQLMemberPrivateIpArrayInput` via:
+//
+//	MySQLMemberPrivateIpArray{ MySQLMemberPrivateIpArgs{...} }
+type MySQLMemberPrivateIpArrayInput interface {
+	pulumi.Input
+
+	ToMySQLMemberPrivateIpArrayOutput() MySQLMemberPrivateIpArrayOutput
+	ToMySQLMemberPrivateIpArrayOutputWithContext(context.Context) MySQLMemberPrivateIpArrayOutput
+}
+
+type MySQLMemberPrivateIpArray []MySQLMemberPrivateIpInput
+
+func (MySQLMemberPrivateIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]MySQLMemberPrivateIp)(nil)).Elem()
+}
+
+func (i MySQLMemberPrivateIpArray) ToMySQLMemberPrivateIpArrayOutput() MySQLMemberPrivateIpArrayOutput {
+	return i.ToMySQLMemberPrivateIpArrayOutputWithContext(context.Background())
+}
+
+func (i MySQLMemberPrivateIpArray) ToMySQLMemberPrivateIpArrayOutputWithContext(ctx context.Context) MySQLMemberPrivateIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MySQLMemberPrivateIpArrayOutput)
+}
+
+type MySQLMemberPrivateIpOutput struct{ *pulumi.OutputState }
+
+func (MySQLMemberPrivateIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MySQLMemberPrivateIp)(nil)).Elem()
+}
+
+func (o MySQLMemberPrivateIpOutput) ToMySQLMemberPrivateIpOutput() MySQLMemberPrivateIpOutput {
+	return o
+}
+
+func (o MySQLMemberPrivateIpOutput) ToMySQLMemberPrivateIpOutputWithContext(ctx context.Context) MySQLMemberPrivateIpOutput {
+	return o
+}
+
+func (o MySQLMemberPrivateIpOutput) IpAddress() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MySQLMemberPrivateIp) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
+}
+
+func (o MySQLMemberPrivateIpOutput) NetworkId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MySQLMemberPrivateIp) *string { return v.NetworkId }).(pulumi.StringPtrOutput)
+}
+
+type MySQLMemberPrivateIpArrayOutput struct{ *pulumi.OutputState }
+
+func (MySQLMemberPrivateIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]MySQLMemberPrivateIp)(nil)).Elem()
+}
+
+func (o MySQLMemberPrivateIpArrayOutput) ToMySQLMemberPrivateIpArrayOutput() MySQLMemberPrivateIpArrayOutput {
+	return o
+}
+
+func (o MySQLMemberPrivateIpArrayOutput) ToMySQLMemberPrivateIpArrayOutputWithContext(ctx context.Context) MySQLMemberPrivateIpArrayOutput {
+	return o
+}
+
+func (o MySQLMemberPrivateIpArrayOutput) Index(i pulumi.IntInput) MySQLMemberPrivateIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) MySQLMemberPrivateIp {
+		return vs[0].([]MySQLMemberPrivateIp)[vs[1].(int)]
+	}).(MySQLMemberPrivateIpOutput)
+}
+
+type ObjectCacheBucketSummary struct {
+	// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to 'origin_bucket'.
+	Name              *string `pulumi:"name"`
+	OriginAccessKeyId string  `pulumi:"originAccessKeyId"`
+	OriginBucket      string  `pulumi:"originBucket"`
+	// The URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can't have a path, a query or a username.
+	OriginEndpoint       string `pulumi:"originEndpoint"`
+	OriginForcePathStyle *bool  `pulumi:"originForcePathStyle"`
+	// The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+	OriginPrefix          *string `pulumi:"originPrefix"`
+	OriginRegion          *string `pulumi:"originRegion"`
+	OriginSecretAccessKey string  `pulumi:"originSecretAccessKey"`
+}
+
+// ObjectCacheBucketSummaryInput is an input type that accepts ObjectCacheBucketSummaryArgs and ObjectCacheBucketSummaryOutput values.
+// You can construct a concrete instance of `ObjectCacheBucketSummaryInput` via:
+//
+//	ObjectCacheBucketSummaryArgs{...}
+type ObjectCacheBucketSummaryInput interface {
+	pulumi.Input
+
+	ToObjectCacheBucketSummaryOutput() ObjectCacheBucketSummaryOutput
+	ToObjectCacheBucketSummaryOutputWithContext(context.Context) ObjectCacheBucketSummaryOutput
+}
+
+type ObjectCacheBucketSummaryArgs struct {
+	// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to 'origin_bucket'.
+	Name              pulumi.StringPtrInput `pulumi:"name"`
+	OriginAccessKeyId pulumi.StringInput    `pulumi:"originAccessKeyId"`
+	OriginBucket      pulumi.StringInput    `pulumi:"originBucket"`
+	// The URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can't have a path, a query or a username.
+	OriginEndpoint       pulumi.StringInput  `pulumi:"originEndpoint"`
+	OriginForcePathStyle pulumi.BoolPtrInput `pulumi:"originForcePathStyle"`
+	// The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+	OriginPrefix          pulumi.StringPtrInput `pulumi:"originPrefix"`
+	OriginRegion          pulumi.StringPtrInput `pulumi:"originRegion"`
+	OriginSecretAccessKey pulumi.StringInput    `pulumi:"originSecretAccessKey"`
+}
+
+func (ObjectCacheBucketSummaryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObjectCacheBucketSummary)(nil)).Elem()
+}
+
+func (i ObjectCacheBucketSummaryArgs) ToObjectCacheBucketSummaryOutput() ObjectCacheBucketSummaryOutput {
+	return i.ToObjectCacheBucketSummaryOutputWithContext(context.Background())
+}
+
+func (i ObjectCacheBucketSummaryArgs) ToObjectCacheBucketSummaryOutputWithContext(ctx context.Context) ObjectCacheBucketSummaryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObjectCacheBucketSummaryOutput)
+}
+
+// ObjectCacheBucketSummaryArrayInput is an input type that accepts ObjectCacheBucketSummaryArray and ObjectCacheBucketSummaryArrayOutput values.
+// You can construct a concrete instance of `ObjectCacheBucketSummaryArrayInput` via:
+//
+//	ObjectCacheBucketSummaryArray{ ObjectCacheBucketSummaryArgs{...} }
+type ObjectCacheBucketSummaryArrayInput interface {
+	pulumi.Input
+
+	ToObjectCacheBucketSummaryArrayOutput() ObjectCacheBucketSummaryArrayOutput
+	ToObjectCacheBucketSummaryArrayOutputWithContext(context.Context) ObjectCacheBucketSummaryArrayOutput
+}
+
+type ObjectCacheBucketSummaryArray []ObjectCacheBucketSummaryInput
+
+func (ObjectCacheBucketSummaryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObjectCacheBucketSummary)(nil)).Elem()
+}
+
+func (i ObjectCacheBucketSummaryArray) ToObjectCacheBucketSummaryArrayOutput() ObjectCacheBucketSummaryArrayOutput {
+	return i.ToObjectCacheBucketSummaryArrayOutputWithContext(context.Background())
+}
+
+func (i ObjectCacheBucketSummaryArray) ToObjectCacheBucketSummaryArrayOutputWithContext(ctx context.Context) ObjectCacheBucketSummaryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObjectCacheBucketSummaryArrayOutput)
+}
+
+type ObjectCacheBucketSummaryOutput struct{ *pulumi.OutputState }
+
+func (ObjectCacheBucketSummaryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObjectCacheBucketSummary)(nil)).Elem()
+}
+
+func (o ObjectCacheBucketSummaryOutput) ToObjectCacheBucketSummaryOutput() ObjectCacheBucketSummaryOutput {
+	return o
+}
+
+func (o ObjectCacheBucketSummaryOutput) ToObjectCacheBucketSummaryOutputWithContext(ctx context.Context) ObjectCacheBucketSummaryOutput {
+	return o
+}
+
+// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to 'origin_bucket'.
+func (o ObjectCacheBucketSummaryOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObjectCacheBucketSummary) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o ObjectCacheBucketSummaryOutput) OriginAccessKeyId() pulumi.StringOutput {
+	return o.ApplyT(func(v ObjectCacheBucketSummary) string { return v.OriginAccessKeyId }).(pulumi.StringOutput)
+}
+
+func (o ObjectCacheBucketSummaryOutput) OriginBucket() pulumi.StringOutput {
+	return o.ApplyT(func(v ObjectCacheBucketSummary) string { return v.OriginBucket }).(pulumi.StringOutput)
+}
+
+// The URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can't have a path, a query or a username.
+func (o ObjectCacheBucketSummaryOutput) OriginEndpoint() pulumi.StringOutput {
+	return o.ApplyT(func(v ObjectCacheBucketSummary) string { return v.OriginEndpoint }).(pulumi.StringOutput)
+}
+
+func (o ObjectCacheBucketSummaryOutput) OriginForcePathStyle() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ObjectCacheBucketSummary) *bool { return v.OriginForcePathStyle }).(pulumi.BoolPtrOutput)
+}
+
+// The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+func (o ObjectCacheBucketSummaryOutput) OriginPrefix() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObjectCacheBucketSummary) *string { return v.OriginPrefix }).(pulumi.StringPtrOutput)
+}
+
+func (o ObjectCacheBucketSummaryOutput) OriginRegion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObjectCacheBucketSummary) *string { return v.OriginRegion }).(pulumi.StringPtrOutput)
+}
+
+func (o ObjectCacheBucketSummaryOutput) OriginSecretAccessKey() pulumi.StringOutput {
+	return o.ApplyT(func(v ObjectCacheBucketSummary) string { return v.OriginSecretAccessKey }).(pulumi.StringOutput)
+}
+
+type ObjectCacheBucketSummaryArrayOutput struct{ *pulumi.OutputState }
+
+func (ObjectCacheBucketSummaryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObjectCacheBucketSummary)(nil)).Elem()
+}
+
+func (o ObjectCacheBucketSummaryArrayOutput) ToObjectCacheBucketSummaryArrayOutput() ObjectCacheBucketSummaryArrayOutput {
+	return o
+}
+
+func (o ObjectCacheBucketSummaryArrayOutput) ToObjectCacheBucketSummaryArrayOutputWithContext(ctx context.Context) ObjectCacheBucketSummaryArrayOutput {
+	return o
+}
+
+func (o ObjectCacheBucketSummaryArrayOutput) Index(i pulumi.IntInput) ObjectCacheBucketSummaryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ObjectCacheBucketSummary {
+		return vs[0].([]ObjectCacheBucketSummary)[vs[1].(int)]
+	}).(ObjectCacheBucketSummaryOutput)
+}
+
+type ObjectCacheEndpoints struct {
+	Privates []ObjectCacheEndpointsPrivate `pulumi:"privates"`
+	Public   *ObjectCacheEndpointsPublic   `pulumi:"public"`
+}
+
+// ObjectCacheEndpointsInput is an input type that accepts ObjectCacheEndpointsArgs and ObjectCacheEndpointsOutput values.
+// You can construct a concrete instance of `ObjectCacheEndpointsInput` via:
+//
+//	ObjectCacheEndpointsArgs{...}
+type ObjectCacheEndpointsInput interface {
+	pulumi.Input
+
+	ToObjectCacheEndpointsOutput() ObjectCacheEndpointsOutput
+	ToObjectCacheEndpointsOutputWithContext(context.Context) ObjectCacheEndpointsOutput
+}
+
+type ObjectCacheEndpointsArgs struct {
+	Privates ObjectCacheEndpointsPrivateArrayInput `pulumi:"privates"`
+	Public   ObjectCacheEndpointsPublicPtrInput    `pulumi:"public"`
+}
+
+func (ObjectCacheEndpointsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObjectCacheEndpoints)(nil)).Elem()
+}
+
+func (i ObjectCacheEndpointsArgs) ToObjectCacheEndpointsOutput() ObjectCacheEndpointsOutput {
+	return i.ToObjectCacheEndpointsOutputWithContext(context.Background())
+}
+
+func (i ObjectCacheEndpointsArgs) ToObjectCacheEndpointsOutputWithContext(ctx context.Context) ObjectCacheEndpointsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObjectCacheEndpointsOutput)
+}
+
+func (i ObjectCacheEndpointsArgs) ToObjectCacheEndpointsPtrOutput() ObjectCacheEndpointsPtrOutput {
+	return i.ToObjectCacheEndpointsPtrOutputWithContext(context.Background())
+}
+
+func (i ObjectCacheEndpointsArgs) ToObjectCacheEndpointsPtrOutputWithContext(ctx context.Context) ObjectCacheEndpointsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObjectCacheEndpointsOutput).ToObjectCacheEndpointsPtrOutputWithContext(ctx)
+}
+
+// ObjectCacheEndpointsPtrInput is an input type that accepts ObjectCacheEndpointsArgs, ObjectCacheEndpointsPtr and ObjectCacheEndpointsPtrOutput values.
+// You can construct a concrete instance of `ObjectCacheEndpointsPtrInput` via:
+//
+//	        ObjectCacheEndpointsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObjectCacheEndpointsPtrInput interface {
+	pulumi.Input
+
+	ToObjectCacheEndpointsPtrOutput() ObjectCacheEndpointsPtrOutput
+	ToObjectCacheEndpointsPtrOutputWithContext(context.Context) ObjectCacheEndpointsPtrOutput
+}
+
+type objectCacheEndpointsPtrType ObjectCacheEndpointsArgs
+
+func ObjectCacheEndpointsPtr(v *ObjectCacheEndpointsArgs) ObjectCacheEndpointsPtrInput {
+	return (*objectCacheEndpointsPtrType)(v)
+}
+
+func (*objectCacheEndpointsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObjectCacheEndpoints)(nil)).Elem()
+}
+
+func (i *objectCacheEndpointsPtrType) ToObjectCacheEndpointsPtrOutput() ObjectCacheEndpointsPtrOutput {
+	return i.ToObjectCacheEndpointsPtrOutputWithContext(context.Background())
+}
+
+func (i *objectCacheEndpointsPtrType) ToObjectCacheEndpointsPtrOutputWithContext(ctx context.Context) ObjectCacheEndpointsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObjectCacheEndpointsPtrOutput)
+}
+
+type ObjectCacheEndpointsOutput struct{ *pulumi.OutputState }
+
+func (ObjectCacheEndpointsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObjectCacheEndpoints)(nil)).Elem()
+}
+
+func (o ObjectCacheEndpointsOutput) ToObjectCacheEndpointsOutput() ObjectCacheEndpointsOutput {
+	return o
+}
+
+func (o ObjectCacheEndpointsOutput) ToObjectCacheEndpointsOutputWithContext(ctx context.Context) ObjectCacheEndpointsOutput {
+	return o
+}
+
+func (o ObjectCacheEndpointsOutput) ToObjectCacheEndpointsPtrOutput() ObjectCacheEndpointsPtrOutput {
+	return o.ToObjectCacheEndpointsPtrOutputWithContext(context.Background())
+}
+
+func (o ObjectCacheEndpointsOutput) ToObjectCacheEndpointsPtrOutputWithContext(ctx context.Context) ObjectCacheEndpointsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObjectCacheEndpoints) *ObjectCacheEndpoints {
+		return &v
+	}).(ObjectCacheEndpointsPtrOutput)
+}
+
+func (o ObjectCacheEndpointsOutput) Privates() ObjectCacheEndpointsPrivateArrayOutput {
+	return o.ApplyT(func(v ObjectCacheEndpoints) []ObjectCacheEndpointsPrivate { return v.Privates }).(ObjectCacheEndpointsPrivateArrayOutput)
+}
+
+func (o ObjectCacheEndpointsOutput) Public() ObjectCacheEndpointsPublicPtrOutput {
+	return o.ApplyT(func(v ObjectCacheEndpoints) *ObjectCacheEndpointsPublic { return v.Public }).(ObjectCacheEndpointsPublicPtrOutput)
+}
+
+type ObjectCacheEndpointsPtrOutput struct{ *pulumi.OutputState }
+
+func (ObjectCacheEndpointsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObjectCacheEndpoints)(nil)).Elem()
+}
+
+func (o ObjectCacheEndpointsPtrOutput) ToObjectCacheEndpointsPtrOutput() ObjectCacheEndpointsPtrOutput {
+	return o
+}
+
+func (o ObjectCacheEndpointsPtrOutput) ToObjectCacheEndpointsPtrOutputWithContext(ctx context.Context) ObjectCacheEndpointsPtrOutput {
+	return o
+}
+
+func (o ObjectCacheEndpointsPtrOutput) Elem() ObjectCacheEndpointsOutput {
+	return o.ApplyT(func(v *ObjectCacheEndpoints) ObjectCacheEndpoints {
+		if v != nil {
+			return *v
+		}
+		var ret ObjectCacheEndpoints
+		return ret
+	}).(ObjectCacheEndpointsOutput)
+}
+
+func (o ObjectCacheEndpointsPtrOutput) Privates() ObjectCacheEndpointsPrivateArrayOutput {
+	return o.ApplyT(func(v *ObjectCacheEndpoints) []ObjectCacheEndpointsPrivate {
+		if v == nil {
+			return nil
+		}
+		return v.Privates
+	}).(ObjectCacheEndpointsPrivateArrayOutput)
+}
+
+func (o ObjectCacheEndpointsPtrOutput) Public() ObjectCacheEndpointsPublicPtrOutput {
+	return o.ApplyT(func(v *ObjectCacheEndpoints) *ObjectCacheEndpointsPublic {
+		if v == nil {
+			return nil
+		}
+		return v.Public
+	}).(ObjectCacheEndpointsPublicPtrOutput)
+}
+
+type ObjectCacheEndpointsPrivate struct {
+	IpAddress *string `pulumi:"ipAddress"`
+	NetworkId *string `pulumi:"networkId"`
+	Url       *string `pulumi:"url"`
+}
+
+// ObjectCacheEndpointsPrivateInput is an input type that accepts ObjectCacheEndpointsPrivateArgs and ObjectCacheEndpointsPrivateOutput values.
+// You can construct a concrete instance of `ObjectCacheEndpointsPrivateInput` via:
+//
+//	ObjectCacheEndpointsPrivateArgs{...}
+type ObjectCacheEndpointsPrivateInput interface {
+	pulumi.Input
+
+	ToObjectCacheEndpointsPrivateOutput() ObjectCacheEndpointsPrivateOutput
+	ToObjectCacheEndpointsPrivateOutputWithContext(context.Context) ObjectCacheEndpointsPrivateOutput
+}
+
+type ObjectCacheEndpointsPrivateArgs struct {
+	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
+	NetworkId pulumi.StringPtrInput `pulumi:"networkId"`
+	Url       pulumi.StringPtrInput `pulumi:"url"`
+}
+
+func (ObjectCacheEndpointsPrivateArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObjectCacheEndpointsPrivate)(nil)).Elem()
+}
+
+func (i ObjectCacheEndpointsPrivateArgs) ToObjectCacheEndpointsPrivateOutput() ObjectCacheEndpointsPrivateOutput {
+	return i.ToObjectCacheEndpointsPrivateOutputWithContext(context.Background())
+}
+
+func (i ObjectCacheEndpointsPrivateArgs) ToObjectCacheEndpointsPrivateOutputWithContext(ctx context.Context) ObjectCacheEndpointsPrivateOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObjectCacheEndpointsPrivateOutput)
+}
+
+// ObjectCacheEndpointsPrivateArrayInput is an input type that accepts ObjectCacheEndpointsPrivateArray and ObjectCacheEndpointsPrivateArrayOutput values.
+// You can construct a concrete instance of `ObjectCacheEndpointsPrivateArrayInput` via:
+//
+//	ObjectCacheEndpointsPrivateArray{ ObjectCacheEndpointsPrivateArgs{...} }
+type ObjectCacheEndpointsPrivateArrayInput interface {
+	pulumi.Input
+
+	ToObjectCacheEndpointsPrivateArrayOutput() ObjectCacheEndpointsPrivateArrayOutput
+	ToObjectCacheEndpointsPrivateArrayOutputWithContext(context.Context) ObjectCacheEndpointsPrivateArrayOutput
+}
+
+type ObjectCacheEndpointsPrivateArray []ObjectCacheEndpointsPrivateInput
+
+func (ObjectCacheEndpointsPrivateArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObjectCacheEndpointsPrivate)(nil)).Elem()
+}
+
+func (i ObjectCacheEndpointsPrivateArray) ToObjectCacheEndpointsPrivateArrayOutput() ObjectCacheEndpointsPrivateArrayOutput {
+	return i.ToObjectCacheEndpointsPrivateArrayOutputWithContext(context.Background())
+}
+
+func (i ObjectCacheEndpointsPrivateArray) ToObjectCacheEndpointsPrivateArrayOutputWithContext(ctx context.Context) ObjectCacheEndpointsPrivateArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObjectCacheEndpointsPrivateArrayOutput)
+}
+
+type ObjectCacheEndpointsPrivateOutput struct{ *pulumi.OutputState }
+
+func (ObjectCacheEndpointsPrivateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObjectCacheEndpointsPrivate)(nil)).Elem()
+}
+
+func (o ObjectCacheEndpointsPrivateOutput) ToObjectCacheEndpointsPrivateOutput() ObjectCacheEndpointsPrivateOutput {
+	return o
+}
+
+func (o ObjectCacheEndpointsPrivateOutput) ToObjectCacheEndpointsPrivateOutputWithContext(ctx context.Context) ObjectCacheEndpointsPrivateOutput {
+	return o
+}
+
+func (o ObjectCacheEndpointsPrivateOutput) IpAddress() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObjectCacheEndpointsPrivate) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
+}
+
+func (o ObjectCacheEndpointsPrivateOutput) NetworkId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObjectCacheEndpointsPrivate) *string { return v.NetworkId }).(pulumi.StringPtrOutput)
+}
+
+func (o ObjectCacheEndpointsPrivateOutput) Url() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObjectCacheEndpointsPrivate) *string { return v.Url }).(pulumi.StringPtrOutput)
+}
+
+type ObjectCacheEndpointsPrivateArrayOutput struct{ *pulumi.OutputState }
+
+func (ObjectCacheEndpointsPrivateArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ObjectCacheEndpointsPrivate)(nil)).Elem()
+}
+
+func (o ObjectCacheEndpointsPrivateArrayOutput) ToObjectCacheEndpointsPrivateArrayOutput() ObjectCacheEndpointsPrivateArrayOutput {
+	return o
+}
+
+func (o ObjectCacheEndpointsPrivateArrayOutput) ToObjectCacheEndpointsPrivateArrayOutputWithContext(ctx context.Context) ObjectCacheEndpointsPrivateArrayOutput {
+	return o
+}
+
+func (o ObjectCacheEndpointsPrivateArrayOutput) Index(i pulumi.IntInput) ObjectCacheEndpointsPrivateOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ObjectCacheEndpointsPrivate {
+		return vs[0].([]ObjectCacheEndpointsPrivate)[vs[1].(int)]
+	}).(ObjectCacheEndpointsPrivateOutput)
+}
+
+type ObjectCacheEndpointsPublic struct {
+	Hostname *string  `pulumi:"hostname"`
+	Records  []string `pulumi:"records"`
+	Url      *string  `pulumi:"url"`
+}
+
+// ObjectCacheEndpointsPublicInput is an input type that accepts ObjectCacheEndpointsPublicArgs and ObjectCacheEndpointsPublicOutput values.
+// You can construct a concrete instance of `ObjectCacheEndpointsPublicInput` via:
+//
+//	ObjectCacheEndpointsPublicArgs{...}
+type ObjectCacheEndpointsPublicInput interface {
+	pulumi.Input
+
+	ToObjectCacheEndpointsPublicOutput() ObjectCacheEndpointsPublicOutput
+	ToObjectCacheEndpointsPublicOutputWithContext(context.Context) ObjectCacheEndpointsPublicOutput
+}
+
+type ObjectCacheEndpointsPublicArgs struct {
+	Hostname pulumi.StringPtrInput   `pulumi:"hostname"`
+	Records  pulumi.StringArrayInput `pulumi:"records"`
+	Url      pulumi.StringPtrInput   `pulumi:"url"`
+}
+
+func (ObjectCacheEndpointsPublicArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObjectCacheEndpointsPublic)(nil)).Elem()
+}
+
+func (i ObjectCacheEndpointsPublicArgs) ToObjectCacheEndpointsPublicOutput() ObjectCacheEndpointsPublicOutput {
+	return i.ToObjectCacheEndpointsPublicOutputWithContext(context.Background())
+}
+
+func (i ObjectCacheEndpointsPublicArgs) ToObjectCacheEndpointsPublicOutputWithContext(ctx context.Context) ObjectCacheEndpointsPublicOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObjectCacheEndpointsPublicOutput)
+}
+
+func (i ObjectCacheEndpointsPublicArgs) ToObjectCacheEndpointsPublicPtrOutput() ObjectCacheEndpointsPublicPtrOutput {
+	return i.ToObjectCacheEndpointsPublicPtrOutputWithContext(context.Background())
+}
+
+func (i ObjectCacheEndpointsPublicArgs) ToObjectCacheEndpointsPublicPtrOutputWithContext(ctx context.Context) ObjectCacheEndpointsPublicPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObjectCacheEndpointsPublicOutput).ToObjectCacheEndpointsPublicPtrOutputWithContext(ctx)
+}
+
+// ObjectCacheEndpointsPublicPtrInput is an input type that accepts ObjectCacheEndpointsPublicArgs, ObjectCacheEndpointsPublicPtr and ObjectCacheEndpointsPublicPtrOutput values.
+// You can construct a concrete instance of `ObjectCacheEndpointsPublicPtrInput` via:
+//
+//	        ObjectCacheEndpointsPublicArgs{...}
+//
+//	or:
+//
+//	        nil
+type ObjectCacheEndpointsPublicPtrInput interface {
+	pulumi.Input
+
+	ToObjectCacheEndpointsPublicPtrOutput() ObjectCacheEndpointsPublicPtrOutput
+	ToObjectCacheEndpointsPublicPtrOutputWithContext(context.Context) ObjectCacheEndpointsPublicPtrOutput
+}
+
+type objectCacheEndpointsPublicPtrType ObjectCacheEndpointsPublicArgs
+
+func ObjectCacheEndpointsPublicPtr(v *ObjectCacheEndpointsPublicArgs) ObjectCacheEndpointsPublicPtrInput {
+	return (*objectCacheEndpointsPublicPtrType)(v)
+}
+
+func (*objectCacheEndpointsPublicPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObjectCacheEndpointsPublic)(nil)).Elem()
+}
+
+func (i *objectCacheEndpointsPublicPtrType) ToObjectCacheEndpointsPublicPtrOutput() ObjectCacheEndpointsPublicPtrOutput {
+	return i.ToObjectCacheEndpointsPublicPtrOutputWithContext(context.Background())
+}
+
+func (i *objectCacheEndpointsPublicPtrType) ToObjectCacheEndpointsPublicPtrOutputWithContext(ctx context.Context) ObjectCacheEndpointsPublicPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ObjectCacheEndpointsPublicPtrOutput)
+}
+
+type ObjectCacheEndpointsPublicOutput struct{ *pulumi.OutputState }
+
+func (ObjectCacheEndpointsPublicOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ObjectCacheEndpointsPublic)(nil)).Elem()
+}
+
+func (o ObjectCacheEndpointsPublicOutput) ToObjectCacheEndpointsPublicOutput() ObjectCacheEndpointsPublicOutput {
+	return o
+}
+
+func (o ObjectCacheEndpointsPublicOutput) ToObjectCacheEndpointsPublicOutputWithContext(ctx context.Context) ObjectCacheEndpointsPublicOutput {
+	return o
+}
+
+func (o ObjectCacheEndpointsPublicOutput) ToObjectCacheEndpointsPublicPtrOutput() ObjectCacheEndpointsPublicPtrOutput {
+	return o.ToObjectCacheEndpointsPublicPtrOutputWithContext(context.Background())
+}
+
+func (o ObjectCacheEndpointsPublicOutput) ToObjectCacheEndpointsPublicPtrOutputWithContext(ctx context.Context) ObjectCacheEndpointsPublicPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ObjectCacheEndpointsPublic) *ObjectCacheEndpointsPublic {
+		return &v
+	}).(ObjectCacheEndpointsPublicPtrOutput)
+}
+
+func (o ObjectCacheEndpointsPublicOutput) Hostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObjectCacheEndpointsPublic) *string { return v.Hostname }).(pulumi.StringPtrOutput)
+}
+
+func (o ObjectCacheEndpointsPublicOutput) Records() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ObjectCacheEndpointsPublic) []string { return v.Records }).(pulumi.StringArrayOutput)
+}
+
+func (o ObjectCacheEndpointsPublicOutput) Url() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ObjectCacheEndpointsPublic) *string { return v.Url }).(pulumi.StringPtrOutput)
+}
+
+type ObjectCacheEndpointsPublicPtrOutput struct{ *pulumi.OutputState }
+
+func (ObjectCacheEndpointsPublicPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ObjectCacheEndpointsPublic)(nil)).Elem()
+}
+
+func (o ObjectCacheEndpointsPublicPtrOutput) ToObjectCacheEndpointsPublicPtrOutput() ObjectCacheEndpointsPublicPtrOutput {
+	return o
+}
+
+func (o ObjectCacheEndpointsPublicPtrOutput) ToObjectCacheEndpointsPublicPtrOutputWithContext(ctx context.Context) ObjectCacheEndpointsPublicPtrOutput {
+	return o
+}
+
+func (o ObjectCacheEndpointsPublicPtrOutput) Elem() ObjectCacheEndpointsPublicOutput {
+	return o.ApplyT(func(v *ObjectCacheEndpointsPublic) ObjectCacheEndpointsPublic {
+		if v != nil {
+			return *v
+		}
+		var ret ObjectCacheEndpointsPublic
+		return ret
+	}).(ObjectCacheEndpointsPublicOutput)
+}
+
+func (o ObjectCacheEndpointsPublicPtrOutput) Hostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObjectCacheEndpointsPublic) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Hostname
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o ObjectCacheEndpointsPublicPtrOutput) Records() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ObjectCacheEndpointsPublic) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Records
+	}).(pulumi.StringArrayOutput)
+}
+
+func (o ObjectCacheEndpointsPublicPtrOutput) Url() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ObjectCacheEndpointsPublic) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Url
+	}).(pulumi.StringPtrOutput)
 }
 
 type OnCallRotationWorkingHour struct {
@@ -26748,6 +33600,1962 @@ func (o OnCallScheduleSlackGroupUnconnectedUserArrayOutput) Index(i pulumi.IntIn
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OnCallScheduleSlackGroupUnconnectedUser {
 		return vs[0].([]OnCallScheduleSlackGroupUnconnectedUser)[vs[1].(int)]
 	}).(OnCallScheduleSlackGroupUnconnectedUserOutput)
+}
+
+type PostgresEndpoint struct {
+	// The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+	Hostname *string `pulumi:"hostname"`
+	// The port for connections through PgBouncer, '6432'.
+	PooledPort *int `pulumi:"pooledPort"`
+	// The port for direct connections, '5432'.
+	Port *int `pulumi:"port"`
+	// The primary's addresses in your networks.
+	PrivateIps []PostgresEndpointPrivateIp `pulumi:"privateIps"`
+	// The hostname to connect to from the internet, which resolves to the primary's public addresses. `publicHostname` is null when `publicAccess` is off.
+	PublicHostname *string `pulumi:"publicHostname"`
+	// The public addresses, when `publicAccess` is on.
+	PublicIps []PostgresEndpointPublicIp `pulumi:"publicIps"`
+}
+
+// PostgresEndpointInput is an input type that accepts PostgresEndpointArgs and PostgresEndpointOutput values.
+// You can construct a concrete instance of `PostgresEndpointInput` via:
+//
+//	PostgresEndpointArgs{...}
+type PostgresEndpointInput interface {
+	pulumi.Input
+
+	ToPostgresEndpointOutput() PostgresEndpointOutput
+	ToPostgresEndpointOutputWithContext(context.Context) PostgresEndpointOutput
+}
+
+type PostgresEndpointArgs struct {
+	// The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+	Hostname pulumi.StringPtrInput `pulumi:"hostname"`
+	// The port for connections through PgBouncer, '6432'.
+	PooledPort pulumi.IntPtrInput `pulumi:"pooledPort"`
+	// The port for direct connections, '5432'.
+	Port pulumi.IntPtrInput `pulumi:"port"`
+	// The primary's addresses in your networks.
+	PrivateIps PostgresEndpointPrivateIpArrayInput `pulumi:"privateIps"`
+	// The hostname to connect to from the internet, which resolves to the primary's public addresses. `publicHostname` is null when `publicAccess` is off.
+	PublicHostname pulumi.StringPtrInput `pulumi:"publicHostname"`
+	// The public addresses, when `publicAccess` is on.
+	PublicIps PostgresEndpointPublicIpArrayInput `pulumi:"publicIps"`
+}
+
+func (PostgresEndpointArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresEndpoint)(nil)).Elem()
+}
+
+func (i PostgresEndpointArgs) ToPostgresEndpointOutput() PostgresEndpointOutput {
+	return i.ToPostgresEndpointOutputWithContext(context.Background())
+}
+
+func (i PostgresEndpointArgs) ToPostgresEndpointOutputWithContext(ctx context.Context) PostgresEndpointOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresEndpointOutput)
+}
+
+func (i PostgresEndpointArgs) ToPostgresEndpointPtrOutput() PostgresEndpointPtrOutput {
+	return i.ToPostgresEndpointPtrOutputWithContext(context.Background())
+}
+
+func (i PostgresEndpointArgs) ToPostgresEndpointPtrOutputWithContext(ctx context.Context) PostgresEndpointPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresEndpointOutput).ToPostgresEndpointPtrOutputWithContext(ctx)
+}
+
+// PostgresEndpointPtrInput is an input type that accepts PostgresEndpointArgs, PostgresEndpointPtr and PostgresEndpointPtrOutput values.
+// You can construct a concrete instance of `PostgresEndpointPtrInput` via:
+//
+//	        PostgresEndpointArgs{...}
+//
+//	or:
+//
+//	        nil
+type PostgresEndpointPtrInput interface {
+	pulumi.Input
+
+	ToPostgresEndpointPtrOutput() PostgresEndpointPtrOutput
+	ToPostgresEndpointPtrOutputWithContext(context.Context) PostgresEndpointPtrOutput
+}
+
+type postgresEndpointPtrType PostgresEndpointArgs
+
+func PostgresEndpointPtr(v *PostgresEndpointArgs) PostgresEndpointPtrInput {
+	return (*postgresEndpointPtrType)(v)
+}
+
+func (*postgresEndpointPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PostgresEndpoint)(nil)).Elem()
+}
+
+func (i *postgresEndpointPtrType) ToPostgresEndpointPtrOutput() PostgresEndpointPtrOutput {
+	return i.ToPostgresEndpointPtrOutputWithContext(context.Background())
+}
+
+func (i *postgresEndpointPtrType) ToPostgresEndpointPtrOutputWithContext(ctx context.Context) PostgresEndpointPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresEndpointPtrOutput)
+}
+
+type PostgresEndpointOutput struct{ *pulumi.OutputState }
+
+func (PostgresEndpointOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresEndpoint)(nil)).Elem()
+}
+
+func (o PostgresEndpointOutput) ToPostgresEndpointOutput() PostgresEndpointOutput {
+	return o
+}
+
+func (o PostgresEndpointOutput) ToPostgresEndpointOutputWithContext(ctx context.Context) PostgresEndpointOutput {
+	return o
+}
+
+func (o PostgresEndpointOutput) ToPostgresEndpointPtrOutput() PostgresEndpointPtrOutput {
+	return o.ToPostgresEndpointPtrOutputWithContext(context.Background())
+}
+
+func (o PostgresEndpointOutput) ToPostgresEndpointPtrOutputWithContext(ctx context.Context) PostgresEndpointPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresEndpoint) *PostgresEndpoint {
+		return &v
+	}).(PostgresEndpointPtrOutput)
+}
+
+// The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+func (o PostgresEndpointOutput) Hostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PostgresEndpoint) *string { return v.Hostname }).(pulumi.StringPtrOutput)
+}
+
+// The port for connections through PgBouncer, '6432'.
+func (o PostgresEndpointOutput) PooledPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PostgresEndpoint) *int { return v.PooledPort }).(pulumi.IntPtrOutput)
+}
+
+// The port for direct connections, '5432'.
+func (o PostgresEndpointOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PostgresEndpoint) *int { return v.Port }).(pulumi.IntPtrOutput)
+}
+
+// The primary's addresses in your networks.
+func (o PostgresEndpointOutput) PrivateIps() PostgresEndpointPrivateIpArrayOutput {
+	return o.ApplyT(func(v PostgresEndpoint) []PostgresEndpointPrivateIp { return v.PrivateIps }).(PostgresEndpointPrivateIpArrayOutput)
+}
+
+// The hostname to connect to from the internet, which resolves to the primary's public addresses. `publicHostname` is null when `publicAccess` is off.
+func (o PostgresEndpointOutput) PublicHostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PostgresEndpoint) *string { return v.PublicHostname }).(pulumi.StringPtrOutput)
+}
+
+// The public addresses, when `publicAccess` is on.
+func (o PostgresEndpointOutput) PublicIps() PostgresEndpointPublicIpArrayOutput {
+	return o.ApplyT(func(v PostgresEndpoint) []PostgresEndpointPublicIp { return v.PublicIps }).(PostgresEndpointPublicIpArrayOutput)
+}
+
+type PostgresEndpointPtrOutput struct{ *pulumi.OutputState }
+
+func (PostgresEndpointPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PostgresEndpoint)(nil)).Elem()
+}
+
+func (o PostgresEndpointPtrOutput) ToPostgresEndpointPtrOutput() PostgresEndpointPtrOutput {
+	return o
+}
+
+func (o PostgresEndpointPtrOutput) ToPostgresEndpointPtrOutputWithContext(ctx context.Context) PostgresEndpointPtrOutput {
+	return o
+}
+
+func (o PostgresEndpointPtrOutput) Elem() PostgresEndpointOutput {
+	return o.ApplyT(func(v *PostgresEndpoint) PostgresEndpoint {
+		if v != nil {
+			return *v
+		}
+		var ret PostgresEndpoint
+		return ret
+	}).(PostgresEndpointOutput)
+}
+
+// The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+func (o PostgresEndpointPtrOutput) Hostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PostgresEndpoint) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Hostname
+	}).(pulumi.StringPtrOutput)
+}
+
+// The port for connections through PgBouncer, '6432'.
+func (o PostgresEndpointPtrOutput) PooledPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *PostgresEndpoint) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PooledPort
+	}).(pulumi.IntPtrOutput)
+}
+
+// The port for direct connections, '5432'.
+func (o PostgresEndpointPtrOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *PostgresEndpoint) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Port
+	}).(pulumi.IntPtrOutput)
+}
+
+// The primary's addresses in your networks.
+func (o PostgresEndpointPtrOutput) PrivateIps() PostgresEndpointPrivateIpArrayOutput {
+	return o.ApplyT(func(v *PostgresEndpoint) []PostgresEndpointPrivateIp {
+		if v == nil {
+			return nil
+		}
+		return v.PrivateIps
+	}).(PostgresEndpointPrivateIpArrayOutput)
+}
+
+// The hostname to connect to from the internet, which resolves to the primary's public addresses. `publicHostname` is null when `publicAccess` is off.
+func (o PostgresEndpointPtrOutput) PublicHostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PostgresEndpoint) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PublicHostname
+	}).(pulumi.StringPtrOutput)
+}
+
+// The public addresses, when `publicAccess` is on.
+func (o PostgresEndpointPtrOutput) PublicIps() PostgresEndpointPublicIpArrayOutput {
+	return o.ApplyT(func(v *PostgresEndpoint) []PostgresEndpointPublicIp {
+		if v == nil {
+			return nil
+		}
+		return v.PublicIps
+	}).(PostgresEndpointPublicIpArrayOutput)
+}
+
+type PostgresEndpointPrivateIp struct {
+	// The address in that network.
+	IpAddress *string `pulumi:"ipAddress"`
+	// The ID of the network.
+	NetworkId *string `pulumi:"networkId"`
+}
+
+// PostgresEndpointPrivateIpInput is an input type that accepts PostgresEndpointPrivateIpArgs and PostgresEndpointPrivateIpOutput values.
+// You can construct a concrete instance of `PostgresEndpointPrivateIpInput` via:
+//
+//	PostgresEndpointPrivateIpArgs{...}
+type PostgresEndpointPrivateIpInput interface {
+	pulumi.Input
+
+	ToPostgresEndpointPrivateIpOutput() PostgresEndpointPrivateIpOutput
+	ToPostgresEndpointPrivateIpOutputWithContext(context.Context) PostgresEndpointPrivateIpOutput
+}
+
+type PostgresEndpointPrivateIpArgs struct {
+	// The address in that network.
+	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
+	// The ID of the network.
+	NetworkId pulumi.StringPtrInput `pulumi:"networkId"`
+}
+
+func (PostgresEndpointPrivateIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresEndpointPrivateIp)(nil)).Elem()
+}
+
+func (i PostgresEndpointPrivateIpArgs) ToPostgresEndpointPrivateIpOutput() PostgresEndpointPrivateIpOutput {
+	return i.ToPostgresEndpointPrivateIpOutputWithContext(context.Background())
+}
+
+func (i PostgresEndpointPrivateIpArgs) ToPostgresEndpointPrivateIpOutputWithContext(ctx context.Context) PostgresEndpointPrivateIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresEndpointPrivateIpOutput)
+}
+
+// PostgresEndpointPrivateIpArrayInput is an input type that accepts PostgresEndpointPrivateIpArray and PostgresEndpointPrivateIpArrayOutput values.
+// You can construct a concrete instance of `PostgresEndpointPrivateIpArrayInput` via:
+//
+//	PostgresEndpointPrivateIpArray{ PostgresEndpointPrivateIpArgs{...} }
+type PostgresEndpointPrivateIpArrayInput interface {
+	pulumi.Input
+
+	ToPostgresEndpointPrivateIpArrayOutput() PostgresEndpointPrivateIpArrayOutput
+	ToPostgresEndpointPrivateIpArrayOutputWithContext(context.Context) PostgresEndpointPrivateIpArrayOutput
+}
+
+type PostgresEndpointPrivateIpArray []PostgresEndpointPrivateIpInput
+
+func (PostgresEndpointPrivateIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PostgresEndpointPrivateIp)(nil)).Elem()
+}
+
+func (i PostgresEndpointPrivateIpArray) ToPostgresEndpointPrivateIpArrayOutput() PostgresEndpointPrivateIpArrayOutput {
+	return i.ToPostgresEndpointPrivateIpArrayOutputWithContext(context.Background())
+}
+
+func (i PostgresEndpointPrivateIpArray) ToPostgresEndpointPrivateIpArrayOutputWithContext(ctx context.Context) PostgresEndpointPrivateIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresEndpointPrivateIpArrayOutput)
+}
+
+type PostgresEndpointPrivateIpOutput struct{ *pulumi.OutputState }
+
+func (PostgresEndpointPrivateIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresEndpointPrivateIp)(nil)).Elem()
+}
+
+func (o PostgresEndpointPrivateIpOutput) ToPostgresEndpointPrivateIpOutput() PostgresEndpointPrivateIpOutput {
+	return o
+}
+
+func (o PostgresEndpointPrivateIpOutput) ToPostgresEndpointPrivateIpOutputWithContext(ctx context.Context) PostgresEndpointPrivateIpOutput {
+	return o
+}
+
+// The address in that network.
+func (o PostgresEndpointPrivateIpOutput) IpAddress() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PostgresEndpointPrivateIp) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
+}
+
+// The ID of the network.
+func (o PostgresEndpointPrivateIpOutput) NetworkId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PostgresEndpointPrivateIp) *string { return v.NetworkId }).(pulumi.StringPtrOutput)
+}
+
+type PostgresEndpointPrivateIpArrayOutput struct{ *pulumi.OutputState }
+
+func (PostgresEndpointPrivateIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PostgresEndpointPrivateIp)(nil)).Elem()
+}
+
+func (o PostgresEndpointPrivateIpArrayOutput) ToPostgresEndpointPrivateIpArrayOutput() PostgresEndpointPrivateIpArrayOutput {
+	return o
+}
+
+func (o PostgresEndpointPrivateIpArrayOutput) ToPostgresEndpointPrivateIpArrayOutputWithContext(ctx context.Context) PostgresEndpointPrivateIpArrayOutput {
+	return o
+}
+
+func (o PostgresEndpointPrivateIpArrayOutput) Index(i pulumi.IntInput) PostgresEndpointPrivateIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PostgresEndpointPrivateIp {
+		return vs[0].([]PostgresEndpointPrivateIp)[vs[1].(int)]
+	}).(PostgresEndpointPrivateIpOutput)
+}
+
+type PostgresEndpointPublicIp struct {
+	// The public address.
+	Ip *string `pulumi:"ip"`
+	// Whether it's an 'ipv4' or 'ipv6' address.
+	Type *string `pulumi:"type"`
+}
+
+// PostgresEndpointPublicIpInput is an input type that accepts PostgresEndpointPublicIpArgs and PostgresEndpointPublicIpOutput values.
+// You can construct a concrete instance of `PostgresEndpointPublicIpInput` via:
+//
+//	PostgresEndpointPublicIpArgs{...}
+type PostgresEndpointPublicIpInput interface {
+	pulumi.Input
+
+	ToPostgresEndpointPublicIpOutput() PostgresEndpointPublicIpOutput
+	ToPostgresEndpointPublicIpOutputWithContext(context.Context) PostgresEndpointPublicIpOutput
+}
+
+type PostgresEndpointPublicIpArgs struct {
+	// The public address.
+	Ip pulumi.StringPtrInput `pulumi:"ip"`
+	// Whether it's an 'ipv4' or 'ipv6' address.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (PostgresEndpointPublicIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresEndpointPublicIp)(nil)).Elem()
+}
+
+func (i PostgresEndpointPublicIpArgs) ToPostgresEndpointPublicIpOutput() PostgresEndpointPublicIpOutput {
+	return i.ToPostgresEndpointPublicIpOutputWithContext(context.Background())
+}
+
+func (i PostgresEndpointPublicIpArgs) ToPostgresEndpointPublicIpOutputWithContext(ctx context.Context) PostgresEndpointPublicIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresEndpointPublicIpOutput)
+}
+
+// PostgresEndpointPublicIpArrayInput is an input type that accepts PostgresEndpointPublicIpArray and PostgresEndpointPublicIpArrayOutput values.
+// You can construct a concrete instance of `PostgresEndpointPublicIpArrayInput` via:
+//
+//	PostgresEndpointPublicIpArray{ PostgresEndpointPublicIpArgs{...} }
+type PostgresEndpointPublicIpArrayInput interface {
+	pulumi.Input
+
+	ToPostgresEndpointPublicIpArrayOutput() PostgresEndpointPublicIpArrayOutput
+	ToPostgresEndpointPublicIpArrayOutputWithContext(context.Context) PostgresEndpointPublicIpArrayOutput
+}
+
+type PostgresEndpointPublicIpArray []PostgresEndpointPublicIpInput
+
+func (PostgresEndpointPublicIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PostgresEndpointPublicIp)(nil)).Elem()
+}
+
+func (i PostgresEndpointPublicIpArray) ToPostgresEndpointPublicIpArrayOutput() PostgresEndpointPublicIpArrayOutput {
+	return i.ToPostgresEndpointPublicIpArrayOutputWithContext(context.Background())
+}
+
+func (i PostgresEndpointPublicIpArray) ToPostgresEndpointPublicIpArrayOutputWithContext(ctx context.Context) PostgresEndpointPublicIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresEndpointPublicIpArrayOutput)
+}
+
+type PostgresEndpointPublicIpOutput struct{ *pulumi.OutputState }
+
+func (PostgresEndpointPublicIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresEndpointPublicIp)(nil)).Elem()
+}
+
+func (o PostgresEndpointPublicIpOutput) ToPostgresEndpointPublicIpOutput() PostgresEndpointPublicIpOutput {
+	return o
+}
+
+func (o PostgresEndpointPublicIpOutput) ToPostgresEndpointPublicIpOutputWithContext(ctx context.Context) PostgresEndpointPublicIpOutput {
+	return o
+}
+
+// The public address.
+func (o PostgresEndpointPublicIpOutput) Ip() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PostgresEndpointPublicIp) *string { return v.Ip }).(pulumi.StringPtrOutput)
+}
+
+// Whether it's an 'ipv4' or 'ipv6' address.
+func (o PostgresEndpointPublicIpOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PostgresEndpointPublicIp) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type PostgresEndpointPublicIpArrayOutput struct{ *pulumi.OutputState }
+
+func (PostgresEndpointPublicIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PostgresEndpointPublicIp)(nil)).Elem()
+}
+
+func (o PostgresEndpointPublicIpArrayOutput) ToPostgresEndpointPublicIpArrayOutput() PostgresEndpointPublicIpArrayOutput {
+	return o
+}
+
+func (o PostgresEndpointPublicIpArrayOutput) ToPostgresEndpointPublicIpArrayOutputWithContext(ctx context.Context) PostgresEndpointPublicIpArrayOutput {
+	return o
+}
+
+func (o PostgresEndpointPublicIpArrayOutput) Index(i pulumi.IntInput) PostgresEndpointPublicIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PostgresEndpointPublicIp {
+		return vs[0].([]PostgresEndpointPublicIp)[vs[1].(int)]
+	}).(PostgresEndpointPublicIpOutput)
+}
+
+type PostgresMember struct {
+	// When the member was created.
+	CreatedAt *string `pulumi:"createdAt"`
+	// The disk space the member uses, in bytes.
+	DiskUsedBytes *int `pulumi:"diskUsedBytes"`
+	// The member's ID.
+	Id *string `pulumi:"id"`
+	// The member's addresses in your networks.
+	PrivateIps []PostgresMemberPrivateIp `pulumi:"privateIps"`
+	// How far the replica is behind the primary, in seconds, or null on the primary.
+	ReplicationLagSeconds *float64 `pulumi:"replicationLagSeconds"`
+	// Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
+	Role *string `pulumi:"role"`
+	// The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+	Status *string `pulumi:"status"`
+}
+
+// PostgresMemberInput is an input type that accepts PostgresMemberArgs and PostgresMemberOutput values.
+// You can construct a concrete instance of `PostgresMemberInput` via:
+//
+//	PostgresMemberArgs{...}
+type PostgresMemberInput interface {
+	pulumi.Input
+
+	ToPostgresMemberOutput() PostgresMemberOutput
+	ToPostgresMemberOutputWithContext(context.Context) PostgresMemberOutput
+}
+
+type PostgresMemberArgs struct {
+	// When the member was created.
+	CreatedAt pulumi.StringPtrInput `pulumi:"createdAt"`
+	// The disk space the member uses, in bytes.
+	DiskUsedBytes pulumi.IntPtrInput `pulumi:"diskUsedBytes"`
+	// The member's ID.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// The member's addresses in your networks.
+	PrivateIps PostgresMemberPrivateIpArrayInput `pulumi:"privateIps"`
+	// How far the replica is behind the primary, in seconds, or null on the primary.
+	ReplicationLagSeconds pulumi.Float64PtrInput `pulumi:"replicationLagSeconds"`
+	// Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
+	Role pulumi.StringPtrInput `pulumi:"role"`
+	// The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+	Status pulumi.StringPtrInput `pulumi:"status"`
+}
+
+func (PostgresMemberArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresMember)(nil)).Elem()
+}
+
+func (i PostgresMemberArgs) ToPostgresMemberOutput() PostgresMemberOutput {
+	return i.ToPostgresMemberOutputWithContext(context.Background())
+}
+
+func (i PostgresMemberArgs) ToPostgresMemberOutputWithContext(ctx context.Context) PostgresMemberOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresMemberOutput)
+}
+
+// PostgresMemberArrayInput is an input type that accepts PostgresMemberArray and PostgresMemberArrayOutput values.
+// You can construct a concrete instance of `PostgresMemberArrayInput` via:
+//
+//	PostgresMemberArray{ PostgresMemberArgs{...} }
+type PostgresMemberArrayInput interface {
+	pulumi.Input
+
+	ToPostgresMemberArrayOutput() PostgresMemberArrayOutput
+	ToPostgresMemberArrayOutputWithContext(context.Context) PostgresMemberArrayOutput
+}
+
+type PostgresMemberArray []PostgresMemberInput
+
+func (PostgresMemberArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PostgresMember)(nil)).Elem()
+}
+
+func (i PostgresMemberArray) ToPostgresMemberArrayOutput() PostgresMemberArrayOutput {
+	return i.ToPostgresMemberArrayOutputWithContext(context.Background())
+}
+
+func (i PostgresMemberArray) ToPostgresMemberArrayOutputWithContext(ctx context.Context) PostgresMemberArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresMemberArrayOutput)
+}
+
+type PostgresMemberOutput struct{ *pulumi.OutputState }
+
+func (PostgresMemberOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresMember)(nil)).Elem()
+}
+
+func (o PostgresMemberOutput) ToPostgresMemberOutput() PostgresMemberOutput {
+	return o
+}
+
+func (o PostgresMemberOutput) ToPostgresMemberOutputWithContext(ctx context.Context) PostgresMemberOutput {
+	return o
+}
+
+// When the member was created.
+func (o PostgresMemberOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PostgresMember) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
+}
+
+// The disk space the member uses, in bytes.
+func (o PostgresMemberOutput) DiskUsedBytes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PostgresMember) *int { return v.DiskUsedBytes }).(pulumi.IntPtrOutput)
+}
+
+// The member's ID.
+func (o PostgresMemberOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PostgresMember) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// The member's addresses in your networks.
+func (o PostgresMemberOutput) PrivateIps() PostgresMemberPrivateIpArrayOutput {
+	return o.ApplyT(func(v PostgresMember) []PostgresMemberPrivateIp { return v.PrivateIps }).(PostgresMemberPrivateIpArrayOutput)
+}
+
+// How far the replica is behind the primary, in seconds, or null on the primary.
+func (o PostgresMemberOutput) ReplicationLagSeconds() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v PostgresMember) *float64 { return v.ReplicationLagSeconds }).(pulumi.Float64PtrOutput)
+}
+
+// Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
+func (o PostgresMemberOutput) Role() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PostgresMember) *string { return v.Role }).(pulumi.StringPtrOutput)
+}
+
+// The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+func (o PostgresMemberOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PostgresMember) *string { return v.Status }).(pulumi.StringPtrOutput)
+}
+
+type PostgresMemberArrayOutput struct{ *pulumi.OutputState }
+
+func (PostgresMemberArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PostgresMember)(nil)).Elem()
+}
+
+func (o PostgresMemberArrayOutput) ToPostgresMemberArrayOutput() PostgresMemberArrayOutput {
+	return o
+}
+
+func (o PostgresMemberArrayOutput) ToPostgresMemberArrayOutputWithContext(ctx context.Context) PostgresMemberArrayOutput {
+	return o
+}
+
+func (o PostgresMemberArrayOutput) Index(i pulumi.IntInput) PostgresMemberOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PostgresMember {
+		return vs[0].([]PostgresMember)[vs[1].(int)]
+	}).(PostgresMemberOutput)
+}
+
+type PostgresMemberPrivateIp struct {
+	// The address in that network.
+	IpAddress *string `pulumi:"ipAddress"`
+	// The ID of the network.
+	NetworkId *string `pulumi:"networkId"`
+}
+
+// PostgresMemberPrivateIpInput is an input type that accepts PostgresMemberPrivateIpArgs and PostgresMemberPrivateIpOutput values.
+// You can construct a concrete instance of `PostgresMemberPrivateIpInput` via:
+//
+//	PostgresMemberPrivateIpArgs{...}
+type PostgresMemberPrivateIpInput interface {
+	pulumi.Input
+
+	ToPostgresMemberPrivateIpOutput() PostgresMemberPrivateIpOutput
+	ToPostgresMemberPrivateIpOutputWithContext(context.Context) PostgresMemberPrivateIpOutput
+}
+
+type PostgresMemberPrivateIpArgs struct {
+	// The address in that network.
+	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
+	// The ID of the network.
+	NetworkId pulumi.StringPtrInput `pulumi:"networkId"`
+}
+
+func (PostgresMemberPrivateIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresMemberPrivateIp)(nil)).Elem()
+}
+
+func (i PostgresMemberPrivateIpArgs) ToPostgresMemberPrivateIpOutput() PostgresMemberPrivateIpOutput {
+	return i.ToPostgresMemberPrivateIpOutputWithContext(context.Background())
+}
+
+func (i PostgresMemberPrivateIpArgs) ToPostgresMemberPrivateIpOutputWithContext(ctx context.Context) PostgresMemberPrivateIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresMemberPrivateIpOutput)
+}
+
+// PostgresMemberPrivateIpArrayInput is an input type that accepts PostgresMemberPrivateIpArray and PostgresMemberPrivateIpArrayOutput values.
+// You can construct a concrete instance of `PostgresMemberPrivateIpArrayInput` via:
+//
+//	PostgresMemberPrivateIpArray{ PostgresMemberPrivateIpArgs{...} }
+type PostgresMemberPrivateIpArrayInput interface {
+	pulumi.Input
+
+	ToPostgresMemberPrivateIpArrayOutput() PostgresMemberPrivateIpArrayOutput
+	ToPostgresMemberPrivateIpArrayOutputWithContext(context.Context) PostgresMemberPrivateIpArrayOutput
+}
+
+type PostgresMemberPrivateIpArray []PostgresMemberPrivateIpInput
+
+func (PostgresMemberPrivateIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PostgresMemberPrivateIp)(nil)).Elem()
+}
+
+func (i PostgresMemberPrivateIpArray) ToPostgresMemberPrivateIpArrayOutput() PostgresMemberPrivateIpArrayOutput {
+	return i.ToPostgresMemberPrivateIpArrayOutputWithContext(context.Background())
+}
+
+func (i PostgresMemberPrivateIpArray) ToPostgresMemberPrivateIpArrayOutputWithContext(ctx context.Context) PostgresMemberPrivateIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresMemberPrivateIpArrayOutput)
+}
+
+type PostgresMemberPrivateIpOutput struct{ *pulumi.OutputState }
+
+func (PostgresMemberPrivateIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresMemberPrivateIp)(nil)).Elem()
+}
+
+func (o PostgresMemberPrivateIpOutput) ToPostgresMemberPrivateIpOutput() PostgresMemberPrivateIpOutput {
+	return o
+}
+
+func (o PostgresMemberPrivateIpOutput) ToPostgresMemberPrivateIpOutputWithContext(ctx context.Context) PostgresMemberPrivateIpOutput {
+	return o
+}
+
+// The address in that network.
+func (o PostgresMemberPrivateIpOutput) IpAddress() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PostgresMemberPrivateIp) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
+}
+
+// The ID of the network.
+func (o PostgresMemberPrivateIpOutput) NetworkId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PostgresMemberPrivateIp) *string { return v.NetworkId }).(pulumi.StringPtrOutput)
+}
+
+type PostgresMemberPrivateIpArrayOutput struct{ *pulumi.OutputState }
+
+func (PostgresMemberPrivateIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PostgresMemberPrivateIp)(nil)).Elem()
+}
+
+func (o PostgresMemberPrivateIpArrayOutput) ToPostgresMemberPrivateIpArrayOutput() PostgresMemberPrivateIpArrayOutput {
+	return o
+}
+
+func (o PostgresMemberPrivateIpArrayOutput) ToPostgresMemberPrivateIpArrayOutputWithContext(ctx context.Context) PostgresMemberPrivateIpArrayOutput {
+	return o
+}
+
+func (o PostgresMemberPrivateIpArrayOutput) Index(i pulumi.IntInput) PostgresMemberPrivateIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PostgresMemberPrivateIp {
+		return vs[0].([]PostgresMemberPrivateIp)[vs[1].(int)]
+	}).(PostgresMemberPrivateIpOutput)
+}
+
+type PostgresUserSummary struct {
+	CreatedAt   *string           `pulumi:"createdAt"`
+	DefaultUser *bool             `pulumi:"defaultUser"`
+	Id          *string           `pulumi:"id"`
+	Privileges  map[string]string `pulumi:"privileges"`
+	Username    *string           `pulumi:"username"`
+}
+
+// PostgresUserSummaryInput is an input type that accepts PostgresUserSummaryArgs and PostgresUserSummaryOutput values.
+// You can construct a concrete instance of `PostgresUserSummaryInput` via:
+//
+//	PostgresUserSummaryArgs{...}
+type PostgresUserSummaryInput interface {
+	pulumi.Input
+
+	ToPostgresUserSummaryOutput() PostgresUserSummaryOutput
+	ToPostgresUserSummaryOutputWithContext(context.Context) PostgresUserSummaryOutput
+}
+
+type PostgresUserSummaryArgs struct {
+	CreatedAt   pulumi.StringPtrInput `pulumi:"createdAt"`
+	DefaultUser pulumi.BoolPtrInput   `pulumi:"defaultUser"`
+	Id          pulumi.StringPtrInput `pulumi:"id"`
+	Privileges  pulumi.StringMapInput `pulumi:"privileges"`
+	Username    pulumi.StringPtrInput `pulumi:"username"`
+}
+
+func (PostgresUserSummaryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresUserSummary)(nil)).Elem()
+}
+
+func (i PostgresUserSummaryArgs) ToPostgresUserSummaryOutput() PostgresUserSummaryOutput {
+	return i.ToPostgresUserSummaryOutputWithContext(context.Background())
+}
+
+func (i PostgresUserSummaryArgs) ToPostgresUserSummaryOutputWithContext(ctx context.Context) PostgresUserSummaryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresUserSummaryOutput)
+}
+
+// PostgresUserSummaryArrayInput is an input type that accepts PostgresUserSummaryArray and PostgresUserSummaryArrayOutput values.
+// You can construct a concrete instance of `PostgresUserSummaryArrayInput` via:
+//
+//	PostgresUserSummaryArray{ PostgresUserSummaryArgs{...} }
+type PostgresUserSummaryArrayInput interface {
+	pulumi.Input
+
+	ToPostgresUserSummaryArrayOutput() PostgresUserSummaryArrayOutput
+	ToPostgresUserSummaryArrayOutputWithContext(context.Context) PostgresUserSummaryArrayOutput
+}
+
+type PostgresUserSummaryArray []PostgresUserSummaryInput
+
+func (PostgresUserSummaryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PostgresUserSummary)(nil)).Elem()
+}
+
+func (i PostgresUserSummaryArray) ToPostgresUserSummaryArrayOutput() PostgresUserSummaryArrayOutput {
+	return i.ToPostgresUserSummaryArrayOutputWithContext(context.Background())
+}
+
+func (i PostgresUserSummaryArray) ToPostgresUserSummaryArrayOutputWithContext(ctx context.Context) PostgresUserSummaryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresUserSummaryArrayOutput)
+}
+
+type PostgresUserSummaryOutput struct{ *pulumi.OutputState }
+
+func (PostgresUserSummaryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresUserSummary)(nil)).Elem()
+}
+
+func (o PostgresUserSummaryOutput) ToPostgresUserSummaryOutput() PostgresUserSummaryOutput {
+	return o
+}
+
+func (o PostgresUserSummaryOutput) ToPostgresUserSummaryOutputWithContext(ctx context.Context) PostgresUserSummaryOutput {
+	return o
+}
+
+func (o PostgresUserSummaryOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PostgresUserSummary) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
+}
+
+func (o PostgresUserSummaryOutput) DefaultUser() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PostgresUserSummary) *bool { return v.DefaultUser }).(pulumi.BoolPtrOutput)
+}
+
+func (o PostgresUserSummaryOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PostgresUserSummary) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+func (o PostgresUserSummaryOutput) Privileges() pulumi.StringMapOutput {
+	return o.ApplyT(func(v PostgresUserSummary) map[string]string { return v.Privileges }).(pulumi.StringMapOutput)
+}
+
+func (o PostgresUserSummaryOutput) Username() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PostgresUserSummary) *string { return v.Username }).(pulumi.StringPtrOutput)
+}
+
+type PostgresUserSummaryArrayOutput struct{ *pulumi.OutputState }
+
+func (PostgresUserSummaryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PostgresUserSummary)(nil)).Elem()
+}
+
+func (o PostgresUserSummaryArrayOutput) ToPostgresUserSummaryArrayOutput() PostgresUserSummaryArrayOutput {
+	return o
+}
+
+func (o PostgresUserSummaryArrayOutput) ToPostgresUserSummaryArrayOutputWithContext(ctx context.Context) PostgresUserSummaryArrayOutput {
+	return o
+}
+
+func (o PostgresUserSummaryArrayOutput) Index(i pulumi.IntInput) PostgresUserSummaryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PostgresUserSummary {
+		return vs[0].([]PostgresUserSummary)[vs[1].(int)]
+	}).(PostgresUserSummaryOutput)
+}
+
+type ReservedIpServer struct {
+	// The server's ID.
+	Id *string `pulumi:"id"`
+	// The server's name.
+	Name *string `pulumi:"name"`
+	// The server's status, such as 'running'.
+	Status *string `pulumi:"status"`
+}
+
+// ReservedIpServerInput is an input type that accepts ReservedIpServerArgs and ReservedIpServerOutput values.
+// You can construct a concrete instance of `ReservedIpServerInput` via:
+//
+//	ReservedIpServerArgs{...}
+type ReservedIpServerInput interface {
+	pulumi.Input
+
+	ToReservedIpServerOutput() ReservedIpServerOutput
+	ToReservedIpServerOutputWithContext(context.Context) ReservedIpServerOutput
+}
+
+type ReservedIpServerArgs struct {
+	// The server's ID.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// The server's name.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// The server's status, such as 'running'.
+	Status pulumi.StringPtrInput `pulumi:"status"`
+}
+
+func (ReservedIpServerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ReservedIpServer)(nil)).Elem()
+}
+
+func (i ReservedIpServerArgs) ToReservedIpServerOutput() ReservedIpServerOutput {
+	return i.ToReservedIpServerOutputWithContext(context.Background())
+}
+
+func (i ReservedIpServerArgs) ToReservedIpServerOutputWithContext(ctx context.Context) ReservedIpServerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ReservedIpServerOutput)
+}
+
+func (i ReservedIpServerArgs) ToReservedIpServerPtrOutput() ReservedIpServerPtrOutput {
+	return i.ToReservedIpServerPtrOutputWithContext(context.Background())
+}
+
+func (i ReservedIpServerArgs) ToReservedIpServerPtrOutputWithContext(ctx context.Context) ReservedIpServerPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ReservedIpServerOutput).ToReservedIpServerPtrOutputWithContext(ctx)
+}
+
+// ReservedIpServerPtrInput is an input type that accepts ReservedIpServerArgs, ReservedIpServerPtr and ReservedIpServerPtrOutput values.
+// You can construct a concrete instance of `ReservedIpServerPtrInput` via:
+//
+//	        ReservedIpServerArgs{...}
+//
+//	or:
+//
+//	        nil
+type ReservedIpServerPtrInput interface {
+	pulumi.Input
+
+	ToReservedIpServerPtrOutput() ReservedIpServerPtrOutput
+	ToReservedIpServerPtrOutputWithContext(context.Context) ReservedIpServerPtrOutput
+}
+
+type reservedIpServerPtrType ReservedIpServerArgs
+
+func ReservedIpServerPtr(v *ReservedIpServerArgs) ReservedIpServerPtrInput {
+	return (*reservedIpServerPtrType)(v)
+}
+
+func (*reservedIpServerPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ReservedIpServer)(nil)).Elem()
+}
+
+func (i *reservedIpServerPtrType) ToReservedIpServerPtrOutput() ReservedIpServerPtrOutput {
+	return i.ToReservedIpServerPtrOutputWithContext(context.Background())
+}
+
+func (i *reservedIpServerPtrType) ToReservedIpServerPtrOutputWithContext(ctx context.Context) ReservedIpServerPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ReservedIpServerPtrOutput)
+}
+
+type ReservedIpServerOutput struct{ *pulumi.OutputState }
+
+func (ReservedIpServerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ReservedIpServer)(nil)).Elem()
+}
+
+func (o ReservedIpServerOutput) ToReservedIpServerOutput() ReservedIpServerOutput {
+	return o
+}
+
+func (o ReservedIpServerOutput) ToReservedIpServerOutputWithContext(ctx context.Context) ReservedIpServerOutput {
+	return o
+}
+
+func (o ReservedIpServerOutput) ToReservedIpServerPtrOutput() ReservedIpServerPtrOutput {
+	return o.ToReservedIpServerPtrOutputWithContext(context.Background())
+}
+
+func (o ReservedIpServerOutput) ToReservedIpServerPtrOutputWithContext(ctx context.Context) ReservedIpServerPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ReservedIpServer) *ReservedIpServer {
+		return &v
+	}).(ReservedIpServerPtrOutput)
+}
+
+// The server's ID.
+func (o ReservedIpServerOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ReservedIpServer) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// The server's name.
+func (o ReservedIpServerOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ReservedIpServer) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// The server's status, such as 'running'.
+func (o ReservedIpServerOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ReservedIpServer) *string { return v.Status }).(pulumi.StringPtrOutput)
+}
+
+type ReservedIpServerPtrOutput struct{ *pulumi.OutputState }
+
+func (ReservedIpServerPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ReservedIpServer)(nil)).Elem()
+}
+
+func (o ReservedIpServerPtrOutput) ToReservedIpServerPtrOutput() ReservedIpServerPtrOutput {
+	return o
+}
+
+func (o ReservedIpServerPtrOutput) ToReservedIpServerPtrOutputWithContext(ctx context.Context) ReservedIpServerPtrOutput {
+	return o
+}
+
+func (o ReservedIpServerPtrOutput) Elem() ReservedIpServerOutput {
+	return o.ApplyT(func(v *ReservedIpServer) ReservedIpServer {
+		if v != nil {
+			return *v
+		}
+		var ret ReservedIpServer
+		return ret
+	}).(ReservedIpServerOutput)
+}
+
+// The server's ID.
+func (o ReservedIpServerPtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ReservedIpServer) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// The server's name.
+func (o ReservedIpServerPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ReservedIpServer) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// The server's status, such as 'running'.
+func (o ReservedIpServerPtrOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ReservedIpServer) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(pulumi.StringPtrOutput)
+}
+
+type ServerCloudflareRecord struct {
+	// The record's name.
+	ARecord *string `pulumi:"aRecord"`
+	// The Cloudflare zone of the record.
+	Domain *string `pulumi:"domain"`
+	// The record's ID.
+	Id *string `pulumi:"id"`
+	// Whether Cloudflare proxies the record.
+	Proxied *bool `pulumi:"proxied"`
+	// Whether we've created the record, 'pending', 'created' or 'failed'.
+	Status *string `pulumi:"status"`
+	// The record's TTL in seconds. '1' means automatic.
+	Ttl *int `pulumi:"ttl"`
+	// The record type, `A`, `AAAA` or `CNAME`.
+	Type *string `pulumi:"type"`
+}
+
+// ServerCloudflareRecordInput is an input type that accepts ServerCloudflareRecordArgs and ServerCloudflareRecordOutput values.
+// You can construct a concrete instance of `ServerCloudflareRecordInput` via:
+//
+//	ServerCloudflareRecordArgs{...}
+type ServerCloudflareRecordInput interface {
+	pulumi.Input
+
+	ToServerCloudflareRecordOutput() ServerCloudflareRecordOutput
+	ToServerCloudflareRecordOutputWithContext(context.Context) ServerCloudflareRecordOutput
+}
+
+type ServerCloudflareRecordArgs struct {
+	// The record's name.
+	ARecord pulumi.StringPtrInput `pulumi:"aRecord"`
+	// The Cloudflare zone of the record.
+	Domain pulumi.StringPtrInput `pulumi:"domain"`
+	// The record's ID.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// Whether Cloudflare proxies the record.
+	Proxied pulumi.BoolPtrInput `pulumi:"proxied"`
+	// Whether we've created the record, 'pending', 'created' or 'failed'.
+	Status pulumi.StringPtrInput `pulumi:"status"`
+	// The record's TTL in seconds. '1' means automatic.
+	Ttl pulumi.IntPtrInput `pulumi:"ttl"`
+	// The record type, `A`, `AAAA` or `CNAME`.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (ServerCloudflareRecordArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServerCloudflareRecord)(nil)).Elem()
+}
+
+func (i ServerCloudflareRecordArgs) ToServerCloudflareRecordOutput() ServerCloudflareRecordOutput {
+	return i.ToServerCloudflareRecordOutputWithContext(context.Background())
+}
+
+func (i ServerCloudflareRecordArgs) ToServerCloudflareRecordOutputWithContext(ctx context.Context) ServerCloudflareRecordOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServerCloudflareRecordOutput)
+}
+
+// ServerCloudflareRecordArrayInput is an input type that accepts ServerCloudflareRecordArray and ServerCloudflareRecordArrayOutput values.
+// You can construct a concrete instance of `ServerCloudflareRecordArrayInput` via:
+//
+//	ServerCloudflareRecordArray{ ServerCloudflareRecordArgs{...} }
+type ServerCloudflareRecordArrayInput interface {
+	pulumi.Input
+
+	ToServerCloudflareRecordArrayOutput() ServerCloudflareRecordArrayOutput
+	ToServerCloudflareRecordArrayOutputWithContext(context.Context) ServerCloudflareRecordArrayOutput
+}
+
+type ServerCloudflareRecordArray []ServerCloudflareRecordInput
+
+func (ServerCloudflareRecordArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ServerCloudflareRecord)(nil)).Elem()
+}
+
+func (i ServerCloudflareRecordArray) ToServerCloudflareRecordArrayOutput() ServerCloudflareRecordArrayOutput {
+	return i.ToServerCloudflareRecordArrayOutputWithContext(context.Background())
+}
+
+func (i ServerCloudflareRecordArray) ToServerCloudflareRecordArrayOutputWithContext(ctx context.Context) ServerCloudflareRecordArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServerCloudflareRecordArrayOutput)
+}
+
+type ServerCloudflareRecordOutput struct{ *pulumi.OutputState }
+
+func (ServerCloudflareRecordOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServerCloudflareRecord)(nil)).Elem()
+}
+
+func (o ServerCloudflareRecordOutput) ToServerCloudflareRecordOutput() ServerCloudflareRecordOutput {
+	return o
+}
+
+func (o ServerCloudflareRecordOutput) ToServerCloudflareRecordOutputWithContext(ctx context.Context) ServerCloudflareRecordOutput {
+	return o
+}
+
+// The record's name.
+func (o ServerCloudflareRecordOutput) ARecord() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServerCloudflareRecord) *string { return v.ARecord }).(pulumi.StringPtrOutput)
+}
+
+// The Cloudflare zone of the record.
+func (o ServerCloudflareRecordOutput) Domain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServerCloudflareRecord) *string { return v.Domain }).(pulumi.StringPtrOutput)
+}
+
+// The record's ID.
+func (o ServerCloudflareRecordOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServerCloudflareRecord) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// Whether Cloudflare proxies the record.
+func (o ServerCloudflareRecordOutput) Proxied() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ServerCloudflareRecord) *bool { return v.Proxied }).(pulumi.BoolPtrOutput)
+}
+
+// Whether we've created the record, 'pending', 'created' or 'failed'.
+func (o ServerCloudflareRecordOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServerCloudflareRecord) *string { return v.Status }).(pulumi.StringPtrOutput)
+}
+
+// The record's TTL in seconds. '1' means automatic.
+func (o ServerCloudflareRecordOutput) Ttl() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ServerCloudflareRecord) *int { return v.Ttl }).(pulumi.IntPtrOutput)
+}
+
+// The record type, `A`, `AAAA` or `CNAME`.
+func (o ServerCloudflareRecordOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServerCloudflareRecord) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type ServerCloudflareRecordArrayOutput struct{ *pulumi.OutputState }
+
+func (ServerCloudflareRecordArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ServerCloudflareRecord)(nil)).Elem()
+}
+
+func (o ServerCloudflareRecordArrayOutput) ToServerCloudflareRecordArrayOutput() ServerCloudflareRecordArrayOutput {
+	return o
+}
+
+func (o ServerCloudflareRecordArrayOutput) ToServerCloudflareRecordArrayOutputWithContext(ctx context.Context) ServerCloudflareRecordArrayOutput {
+	return o
+}
+
+func (o ServerCloudflareRecordArrayOutput) Index(i pulumi.IntInput) ServerCloudflareRecordOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ServerCloudflareRecord {
+		return vs[0].([]ServerCloudflareRecord)[vs[1].(int)]
+	}).(ServerCloudflareRecordOutput)
+}
+
+type ServerConnectionTracking struct {
+	// The most connections the server can have at once, 60,000 per vCPU of its type.
+	Budget *int `pulumi:"budget"`
+	// How many connections the server had at the last count, or null before the first count.
+	Entries *int `pulumi:"entries"`
+	// When we last counted the connections. We count once a minute.
+	MeasuredAt *string `pulumi:"measuredAt"`
+	// Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget.
+	OverBudget *bool `pulumi:"overBudget"`
+}
+
+// ServerConnectionTrackingInput is an input type that accepts ServerConnectionTrackingArgs and ServerConnectionTrackingOutput values.
+// You can construct a concrete instance of `ServerConnectionTrackingInput` via:
+//
+//	ServerConnectionTrackingArgs{...}
+type ServerConnectionTrackingInput interface {
+	pulumi.Input
+
+	ToServerConnectionTrackingOutput() ServerConnectionTrackingOutput
+	ToServerConnectionTrackingOutputWithContext(context.Context) ServerConnectionTrackingOutput
+}
+
+type ServerConnectionTrackingArgs struct {
+	// The most connections the server can have at once, 60,000 per vCPU of its type.
+	Budget pulumi.IntPtrInput `pulumi:"budget"`
+	// How many connections the server had at the last count, or null before the first count.
+	Entries pulumi.IntPtrInput `pulumi:"entries"`
+	// When we last counted the connections. We count once a minute.
+	MeasuredAt pulumi.StringPtrInput `pulumi:"measuredAt"`
+	// Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget.
+	OverBudget pulumi.BoolPtrInput `pulumi:"overBudget"`
+}
+
+func (ServerConnectionTrackingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServerConnectionTracking)(nil)).Elem()
+}
+
+func (i ServerConnectionTrackingArgs) ToServerConnectionTrackingOutput() ServerConnectionTrackingOutput {
+	return i.ToServerConnectionTrackingOutputWithContext(context.Background())
+}
+
+func (i ServerConnectionTrackingArgs) ToServerConnectionTrackingOutputWithContext(ctx context.Context) ServerConnectionTrackingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServerConnectionTrackingOutput)
+}
+
+func (i ServerConnectionTrackingArgs) ToServerConnectionTrackingPtrOutput() ServerConnectionTrackingPtrOutput {
+	return i.ToServerConnectionTrackingPtrOutputWithContext(context.Background())
+}
+
+func (i ServerConnectionTrackingArgs) ToServerConnectionTrackingPtrOutputWithContext(ctx context.Context) ServerConnectionTrackingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServerConnectionTrackingOutput).ToServerConnectionTrackingPtrOutputWithContext(ctx)
+}
+
+// ServerConnectionTrackingPtrInput is an input type that accepts ServerConnectionTrackingArgs, ServerConnectionTrackingPtr and ServerConnectionTrackingPtrOutput values.
+// You can construct a concrete instance of `ServerConnectionTrackingPtrInput` via:
+//
+//	        ServerConnectionTrackingArgs{...}
+//
+//	or:
+//
+//	        nil
+type ServerConnectionTrackingPtrInput interface {
+	pulumi.Input
+
+	ToServerConnectionTrackingPtrOutput() ServerConnectionTrackingPtrOutput
+	ToServerConnectionTrackingPtrOutputWithContext(context.Context) ServerConnectionTrackingPtrOutput
+}
+
+type serverConnectionTrackingPtrType ServerConnectionTrackingArgs
+
+func ServerConnectionTrackingPtr(v *ServerConnectionTrackingArgs) ServerConnectionTrackingPtrInput {
+	return (*serverConnectionTrackingPtrType)(v)
+}
+
+func (*serverConnectionTrackingPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ServerConnectionTracking)(nil)).Elem()
+}
+
+func (i *serverConnectionTrackingPtrType) ToServerConnectionTrackingPtrOutput() ServerConnectionTrackingPtrOutput {
+	return i.ToServerConnectionTrackingPtrOutputWithContext(context.Background())
+}
+
+func (i *serverConnectionTrackingPtrType) ToServerConnectionTrackingPtrOutputWithContext(ctx context.Context) ServerConnectionTrackingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServerConnectionTrackingPtrOutput)
+}
+
+type ServerConnectionTrackingOutput struct{ *pulumi.OutputState }
+
+func (ServerConnectionTrackingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServerConnectionTracking)(nil)).Elem()
+}
+
+func (o ServerConnectionTrackingOutput) ToServerConnectionTrackingOutput() ServerConnectionTrackingOutput {
+	return o
+}
+
+func (o ServerConnectionTrackingOutput) ToServerConnectionTrackingOutputWithContext(ctx context.Context) ServerConnectionTrackingOutput {
+	return o
+}
+
+func (o ServerConnectionTrackingOutput) ToServerConnectionTrackingPtrOutput() ServerConnectionTrackingPtrOutput {
+	return o.ToServerConnectionTrackingPtrOutputWithContext(context.Background())
+}
+
+func (o ServerConnectionTrackingOutput) ToServerConnectionTrackingPtrOutputWithContext(ctx context.Context) ServerConnectionTrackingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ServerConnectionTracking) *ServerConnectionTracking {
+		return &v
+	}).(ServerConnectionTrackingPtrOutput)
+}
+
+// The most connections the server can have at once, 60,000 per vCPU of its type.
+func (o ServerConnectionTrackingOutput) Budget() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ServerConnectionTracking) *int { return v.Budget }).(pulumi.IntPtrOutput)
+}
+
+// How many connections the server had at the last count, or null before the first count.
+func (o ServerConnectionTrackingOutput) Entries() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ServerConnectionTracking) *int { return v.Entries }).(pulumi.IntPtrOutput)
+}
+
+// When we last counted the connections. We count once a minute.
+func (o ServerConnectionTrackingOutput) MeasuredAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServerConnectionTracking) *string { return v.MeasuredAt }).(pulumi.StringPtrOutput)
+}
+
+// Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget.
+func (o ServerConnectionTrackingOutput) OverBudget() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ServerConnectionTracking) *bool { return v.OverBudget }).(pulumi.BoolPtrOutput)
+}
+
+type ServerConnectionTrackingPtrOutput struct{ *pulumi.OutputState }
+
+func (ServerConnectionTrackingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ServerConnectionTracking)(nil)).Elem()
+}
+
+func (o ServerConnectionTrackingPtrOutput) ToServerConnectionTrackingPtrOutput() ServerConnectionTrackingPtrOutput {
+	return o
+}
+
+func (o ServerConnectionTrackingPtrOutput) ToServerConnectionTrackingPtrOutputWithContext(ctx context.Context) ServerConnectionTrackingPtrOutput {
+	return o
+}
+
+func (o ServerConnectionTrackingPtrOutput) Elem() ServerConnectionTrackingOutput {
+	return o.ApplyT(func(v *ServerConnectionTracking) ServerConnectionTracking {
+		if v != nil {
+			return *v
+		}
+		var ret ServerConnectionTracking
+		return ret
+	}).(ServerConnectionTrackingOutput)
+}
+
+// The most connections the server can have at once, 60,000 per vCPU of its type.
+func (o ServerConnectionTrackingPtrOutput) Budget() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ServerConnectionTracking) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Budget
+	}).(pulumi.IntPtrOutput)
+}
+
+// How many connections the server had at the last count, or null before the first count.
+func (o ServerConnectionTrackingPtrOutput) Entries() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ServerConnectionTracking) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Entries
+	}).(pulumi.IntPtrOutput)
+}
+
+// When we last counted the connections. We count once a minute.
+func (o ServerConnectionTrackingPtrOutput) MeasuredAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ServerConnectionTracking) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MeasuredAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget.
+func (o ServerConnectionTrackingPtrOutput) OverBudget() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ServerConnectionTracking) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.OverBudget
+	}).(pulumi.BoolPtrOutput)
+}
+
+type ServerIpAddress struct {
+	// The ID of the address on the server.
+	Id *string `pulumi:"id"`
+	// The address.
+	Ip *string `pulumi:"ip"`
+	// The reverse DNS name, or null.
+	PtrRecord *string `pulumi:"ptrRecord"`
+	// Whether it's a reserved IP.
+	ReservedIp *bool `pulumi:"reservedIp"`
+	// Whether it's an 'ipv4' or 'ipv6' address.
+	Type *string `pulumi:"type"`
+}
+
+// ServerIpAddressInput is an input type that accepts ServerIpAddressArgs and ServerIpAddressOutput values.
+// You can construct a concrete instance of `ServerIpAddressInput` via:
+//
+//	ServerIpAddressArgs{...}
+type ServerIpAddressInput interface {
+	pulumi.Input
+
+	ToServerIpAddressOutput() ServerIpAddressOutput
+	ToServerIpAddressOutputWithContext(context.Context) ServerIpAddressOutput
+}
+
+type ServerIpAddressArgs struct {
+	// The ID of the address on the server.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// The address.
+	Ip pulumi.StringPtrInput `pulumi:"ip"`
+	// The reverse DNS name, or null.
+	PtrRecord pulumi.StringPtrInput `pulumi:"ptrRecord"`
+	// Whether it's a reserved IP.
+	ReservedIp pulumi.BoolPtrInput `pulumi:"reservedIp"`
+	// Whether it's an 'ipv4' or 'ipv6' address.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (ServerIpAddressArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServerIpAddress)(nil)).Elem()
+}
+
+func (i ServerIpAddressArgs) ToServerIpAddressOutput() ServerIpAddressOutput {
+	return i.ToServerIpAddressOutputWithContext(context.Background())
+}
+
+func (i ServerIpAddressArgs) ToServerIpAddressOutputWithContext(ctx context.Context) ServerIpAddressOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServerIpAddressOutput)
+}
+
+// ServerIpAddressArrayInput is an input type that accepts ServerIpAddressArray and ServerIpAddressArrayOutput values.
+// You can construct a concrete instance of `ServerIpAddressArrayInput` via:
+//
+//	ServerIpAddressArray{ ServerIpAddressArgs{...} }
+type ServerIpAddressArrayInput interface {
+	pulumi.Input
+
+	ToServerIpAddressArrayOutput() ServerIpAddressArrayOutput
+	ToServerIpAddressArrayOutputWithContext(context.Context) ServerIpAddressArrayOutput
+}
+
+type ServerIpAddressArray []ServerIpAddressInput
+
+func (ServerIpAddressArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ServerIpAddress)(nil)).Elem()
+}
+
+func (i ServerIpAddressArray) ToServerIpAddressArrayOutput() ServerIpAddressArrayOutput {
+	return i.ToServerIpAddressArrayOutputWithContext(context.Background())
+}
+
+func (i ServerIpAddressArray) ToServerIpAddressArrayOutputWithContext(ctx context.Context) ServerIpAddressArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServerIpAddressArrayOutput)
+}
+
+type ServerIpAddressOutput struct{ *pulumi.OutputState }
+
+func (ServerIpAddressOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServerIpAddress)(nil)).Elem()
+}
+
+func (o ServerIpAddressOutput) ToServerIpAddressOutput() ServerIpAddressOutput {
+	return o
+}
+
+func (o ServerIpAddressOutput) ToServerIpAddressOutputWithContext(ctx context.Context) ServerIpAddressOutput {
+	return o
+}
+
+// The ID of the address on the server.
+func (o ServerIpAddressOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServerIpAddress) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// The address.
+func (o ServerIpAddressOutput) Ip() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServerIpAddress) *string { return v.Ip }).(pulumi.StringPtrOutput)
+}
+
+// The reverse DNS name, or null.
+func (o ServerIpAddressOutput) PtrRecord() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServerIpAddress) *string { return v.PtrRecord }).(pulumi.StringPtrOutput)
+}
+
+// Whether it's a reserved IP.
+func (o ServerIpAddressOutput) ReservedIp() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ServerIpAddress) *bool { return v.ReservedIp }).(pulumi.BoolPtrOutput)
+}
+
+// Whether it's an 'ipv4' or 'ipv6' address.
+func (o ServerIpAddressOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServerIpAddress) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type ServerIpAddressArrayOutput struct{ *pulumi.OutputState }
+
+func (ServerIpAddressArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ServerIpAddress)(nil)).Elem()
+}
+
+func (o ServerIpAddressArrayOutput) ToServerIpAddressArrayOutput() ServerIpAddressArrayOutput {
+	return o
+}
+
+func (o ServerIpAddressArrayOutput) ToServerIpAddressArrayOutputWithContext(ctx context.Context) ServerIpAddressArrayOutput {
+	return o
+}
+
+func (o ServerIpAddressArrayOutput) Index(i pulumi.IntInput) ServerIpAddressOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ServerIpAddress {
+		return vs[0].([]ServerIpAddress)[vs[1].(int)]
+	}).(ServerIpAddressOutput)
+}
+
+type ServerLock struct {
+	// More about the lock, or null.
+	Details *string `pulumi:"details"`
+	// When we locked the server.
+	LockedAt *string `pulumi:"lockedAt"`
+	// Why we locked the server. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+	Reason *string `pulumi:"reason"`
+}
+
+// ServerLockInput is an input type that accepts ServerLockArgs and ServerLockOutput values.
+// You can construct a concrete instance of `ServerLockInput` via:
+//
+//	ServerLockArgs{...}
+type ServerLockInput interface {
+	pulumi.Input
+
+	ToServerLockOutput() ServerLockOutput
+	ToServerLockOutputWithContext(context.Context) ServerLockOutput
+}
+
+type ServerLockArgs struct {
+	// More about the lock, or null.
+	Details pulumi.StringPtrInput `pulumi:"details"`
+	// When we locked the server.
+	LockedAt pulumi.StringPtrInput `pulumi:"lockedAt"`
+	// Why we locked the server. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+	Reason pulumi.StringPtrInput `pulumi:"reason"`
+}
+
+func (ServerLockArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServerLock)(nil)).Elem()
+}
+
+func (i ServerLockArgs) ToServerLockOutput() ServerLockOutput {
+	return i.ToServerLockOutputWithContext(context.Background())
+}
+
+func (i ServerLockArgs) ToServerLockOutputWithContext(ctx context.Context) ServerLockOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServerLockOutput)
+}
+
+func (i ServerLockArgs) ToServerLockPtrOutput() ServerLockPtrOutput {
+	return i.ToServerLockPtrOutputWithContext(context.Background())
+}
+
+func (i ServerLockArgs) ToServerLockPtrOutputWithContext(ctx context.Context) ServerLockPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServerLockOutput).ToServerLockPtrOutputWithContext(ctx)
+}
+
+// ServerLockPtrInput is an input type that accepts ServerLockArgs, ServerLockPtr and ServerLockPtrOutput values.
+// You can construct a concrete instance of `ServerLockPtrInput` via:
+//
+//	        ServerLockArgs{...}
+//
+//	or:
+//
+//	        nil
+type ServerLockPtrInput interface {
+	pulumi.Input
+
+	ToServerLockPtrOutput() ServerLockPtrOutput
+	ToServerLockPtrOutputWithContext(context.Context) ServerLockPtrOutput
+}
+
+type serverLockPtrType ServerLockArgs
+
+func ServerLockPtr(v *ServerLockArgs) ServerLockPtrInput {
+	return (*serverLockPtrType)(v)
+}
+
+func (*serverLockPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ServerLock)(nil)).Elem()
+}
+
+func (i *serverLockPtrType) ToServerLockPtrOutput() ServerLockPtrOutput {
+	return i.ToServerLockPtrOutputWithContext(context.Background())
+}
+
+func (i *serverLockPtrType) ToServerLockPtrOutputWithContext(ctx context.Context) ServerLockPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServerLockPtrOutput)
+}
+
+type ServerLockOutput struct{ *pulumi.OutputState }
+
+func (ServerLockOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServerLock)(nil)).Elem()
+}
+
+func (o ServerLockOutput) ToServerLockOutput() ServerLockOutput {
+	return o
+}
+
+func (o ServerLockOutput) ToServerLockOutputWithContext(ctx context.Context) ServerLockOutput {
+	return o
+}
+
+func (o ServerLockOutput) ToServerLockPtrOutput() ServerLockPtrOutput {
+	return o.ToServerLockPtrOutputWithContext(context.Background())
+}
+
+func (o ServerLockOutput) ToServerLockPtrOutputWithContext(ctx context.Context) ServerLockPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ServerLock) *ServerLock {
+		return &v
+	}).(ServerLockPtrOutput)
+}
+
+// More about the lock, or null.
+func (o ServerLockOutput) Details() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServerLock) *string { return v.Details }).(pulumi.StringPtrOutput)
+}
+
+// When we locked the server.
+func (o ServerLockOutput) LockedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServerLock) *string { return v.LockedAt }).(pulumi.StringPtrOutput)
+}
+
+// Why we locked the server. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+func (o ServerLockOutput) Reason() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServerLock) *string { return v.Reason }).(pulumi.StringPtrOutput)
+}
+
+type ServerLockPtrOutput struct{ *pulumi.OutputState }
+
+func (ServerLockPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ServerLock)(nil)).Elem()
+}
+
+func (o ServerLockPtrOutput) ToServerLockPtrOutput() ServerLockPtrOutput {
+	return o
+}
+
+func (o ServerLockPtrOutput) ToServerLockPtrOutputWithContext(ctx context.Context) ServerLockPtrOutput {
+	return o
+}
+
+func (o ServerLockPtrOutput) Elem() ServerLockOutput {
+	return o.ApplyT(func(v *ServerLock) ServerLock {
+		if v != nil {
+			return *v
+		}
+		var ret ServerLock
+		return ret
+	}).(ServerLockOutput)
+}
+
+// More about the lock, or null.
+func (o ServerLockPtrOutput) Details() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ServerLock) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Details
+	}).(pulumi.StringPtrOutput)
+}
+
+// When we locked the server.
+func (o ServerLockPtrOutput) LockedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ServerLock) *string {
+		if v == nil {
+			return nil
+		}
+		return v.LockedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// Why we locked the server. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+func (o ServerLockPtrOutput) Reason() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ServerLock) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Reason
+	}).(pulumi.StringPtrOutput)
+}
+
+type ServerPoolDefaults struct {
+	// The IDs of the firewalls to attach.
+	FirewallIds []string `pulumi:"firewallIds"`
+	// Tags as string pairs. Written as JSON, with jsonencode().
+	Metadata *string `pulumi:"metadata"`
+	// The IDs of the private networks to join.
+	NetworkIds []string `pulumi:"networkIds"`
+	// The slugs of the SSH keys to add.
+	SshKeys []string `pulumi:"sshKeys"`
+}
+
+// ServerPoolDefaultsInput is an input type that accepts ServerPoolDefaultsArgs and ServerPoolDefaultsOutput values.
+// You can construct a concrete instance of `ServerPoolDefaultsInput` via:
+//
+//	ServerPoolDefaultsArgs{...}
+type ServerPoolDefaultsInput interface {
+	pulumi.Input
+
+	ToServerPoolDefaultsOutput() ServerPoolDefaultsOutput
+	ToServerPoolDefaultsOutputWithContext(context.Context) ServerPoolDefaultsOutput
+}
+
+type ServerPoolDefaultsArgs struct {
+	// The IDs of the firewalls to attach.
+	FirewallIds pulumi.StringArrayInput `pulumi:"firewallIds"`
+	// Tags as string pairs. Written as JSON, with jsonencode().
+	Metadata pulumi.StringPtrInput `pulumi:"metadata"`
+	// The IDs of the private networks to join.
+	NetworkIds pulumi.StringArrayInput `pulumi:"networkIds"`
+	// The slugs of the SSH keys to add.
+	SshKeys pulumi.StringArrayInput `pulumi:"sshKeys"`
+}
+
+func (ServerPoolDefaultsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServerPoolDefaults)(nil)).Elem()
+}
+
+func (i ServerPoolDefaultsArgs) ToServerPoolDefaultsOutput() ServerPoolDefaultsOutput {
+	return i.ToServerPoolDefaultsOutputWithContext(context.Background())
+}
+
+func (i ServerPoolDefaultsArgs) ToServerPoolDefaultsOutputWithContext(ctx context.Context) ServerPoolDefaultsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServerPoolDefaultsOutput)
+}
+
+func (i ServerPoolDefaultsArgs) ToServerPoolDefaultsPtrOutput() ServerPoolDefaultsPtrOutput {
+	return i.ToServerPoolDefaultsPtrOutputWithContext(context.Background())
+}
+
+func (i ServerPoolDefaultsArgs) ToServerPoolDefaultsPtrOutputWithContext(ctx context.Context) ServerPoolDefaultsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServerPoolDefaultsOutput).ToServerPoolDefaultsPtrOutputWithContext(ctx)
+}
+
+// ServerPoolDefaultsPtrInput is an input type that accepts ServerPoolDefaultsArgs, ServerPoolDefaultsPtr and ServerPoolDefaultsPtrOutput values.
+// You can construct a concrete instance of `ServerPoolDefaultsPtrInput` via:
+//
+//	        ServerPoolDefaultsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ServerPoolDefaultsPtrInput interface {
+	pulumi.Input
+
+	ToServerPoolDefaultsPtrOutput() ServerPoolDefaultsPtrOutput
+	ToServerPoolDefaultsPtrOutputWithContext(context.Context) ServerPoolDefaultsPtrOutput
+}
+
+type serverPoolDefaultsPtrType ServerPoolDefaultsArgs
+
+func ServerPoolDefaultsPtr(v *ServerPoolDefaultsArgs) ServerPoolDefaultsPtrInput {
+	return (*serverPoolDefaultsPtrType)(v)
+}
+
+func (*serverPoolDefaultsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ServerPoolDefaults)(nil)).Elem()
+}
+
+func (i *serverPoolDefaultsPtrType) ToServerPoolDefaultsPtrOutput() ServerPoolDefaultsPtrOutput {
+	return i.ToServerPoolDefaultsPtrOutputWithContext(context.Background())
+}
+
+func (i *serverPoolDefaultsPtrType) ToServerPoolDefaultsPtrOutputWithContext(ctx context.Context) ServerPoolDefaultsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServerPoolDefaultsPtrOutput)
+}
+
+type ServerPoolDefaultsOutput struct{ *pulumi.OutputState }
+
+func (ServerPoolDefaultsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServerPoolDefaults)(nil)).Elem()
+}
+
+func (o ServerPoolDefaultsOutput) ToServerPoolDefaultsOutput() ServerPoolDefaultsOutput {
+	return o
+}
+
+func (o ServerPoolDefaultsOutput) ToServerPoolDefaultsOutputWithContext(ctx context.Context) ServerPoolDefaultsOutput {
+	return o
+}
+
+func (o ServerPoolDefaultsOutput) ToServerPoolDefaultsPtrOutput() ServerPoolDefaultsPtrOutput {
+	return o.ToServerPoolDefaultsPtrOutputWithContext(context.Background())
+}
+
+func (o ServerPoolDefaultsOutput) ToServerPoolDefaultsPtrOutputWithContext(ctx context.Context) ServerPoolDefaultsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ServerPoolDefaults) *ServerPoolDefaults {
+		return &v
+	}).(ServerPoolDefaultsPtrOutput)
+}
+
+// The IDs of the firewalls to attach.
+func (o ServerPoolDefaultsOutput) FirewallIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ServerPoolDefaults) []string { return v.FirewallIds }).(pulumi.StringArrayOutput)
+}
+
+// Tags as string pairs. Written as JSON, with jsonencode().
+func (o ServerPoolDefaultsOutput) Metadata() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServerPoolDefaults) *string { return v.Metadata }).(pulumi.StringPtrOutput)
+}
+
+// The IDs of the private networks to join.
+func (o ServerPoolDefaultsOutput) NetworkIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ServerPoolDefaults) []string { return v.NetworkIds }).(pulumi.StringArrayOutput)
+}
+
+// The slugs of the SSH keys to add.
+func (o ServerPoolDefaultsOutput) SshKeys() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ServerPoolDefaults) []string { return v.SshKeys }).(pulumi.StringArrayOutput)
+}
+
+type ServerPoolDefaultsPtrOutput struct{ *pulumi.OutputState }
+
+func (ServerPoolDefaultsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ServerPoolDefaults)(nil)).Elem()
+}
+
+func (o ServerPoolDefaultsPtrOutput) ToServerPoolDefaultsPtrOutput() ServerPoolDefaultsPtrOutput {
+	return o
+}
+
+func (o ServerPoolDefaultsPtrOutput) ToServerPoolDefaultsPtrOutputWithContext(ctx context.Context) ServerPoolDefaultsPtrOutput {
+	return o
+}
+
+func (o ServerPoolDefaultsPtrOutput) Elem() ServerPoolDefaultsOutput {
+	return o.ApplyT(func(v *ServerPoolDefaults) ServerPoolDefaults {
+		if v != nil {
+			return *v
+		}
+		var ret ServerPoolDefaults
+		return ret
+	}).(ServerPoolDefaultsOutput)
+}
+
+// The IDs of the firewalls to attach.
+func (o ServerPoolDefaultsPtrOutput) FirewallIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ServerPoolDefaults) []string {
+		if v == nil {
+			return nil
+		}
+		return v.FirewallIds
+	}).(pulumi.StringArrayOutput)
+}
+
+// Tags as string pairs. Written as JSON, with jsonencode().
+func (o ServerPoolDefaultsPtrOutput) Metadata() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ServerPoolDefaults) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Metadata
+	}).(pulumi.StringPtrOutput)
+}
+
+// The IDs of the private networks to join.
+func (o ServerPoolDefaultsPtrOutput) NetworkIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ServerPoolDefaults) []string {
+		if v == nil {
+			return nil
+		}
+		return v.NetworkIds
+	}).(pulumi.StringArrayOutput)
+}
+
+// The slugs of the SSH keys to add.
+func (o ServerPoolDefaultsPtrOutput) SshKeys() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ServerPoolDefaults) []string {
+		if v == nil {
+			return nil
+		}
+		return v.SshKeys
+	}).(pulumi.StringArrayOutput)
+}
+
+type ServerPrivateIpItem struct {
+	// The ID of the address on the server.
+	Id *string `pulumi:"id"`
+	// The address in that network.
+	Ip *string `pulumi:"ip"`
+	// The ID of the network.
+	NetworkId *string `pulumi:"networkId"`
+}
+
+// ServerPrivateIpItemInput is an input type that accepts ServerPrivateIpItemArgs and ServerPrivateIpItemOutput values.
+// You can construct a concrete instance of `ServerPrivateIpItemInput` via:
+//
+//	ServerPrivateIpItemArgs{...}
+type ServerPrivateIpItemInput interface {
+	pulumi.Input
+
+	ToServerPrivateIpItemOutput() ServerPrivateIpItemOutput
+	ToServerPrivateIpItemOutputWithContext(context.Context) ServerPrivateIpItemOutput
+}
+
+type ServerPrivateIpItemArgs struct {
+	// The ID of the address on the server.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// The address in that network.
+	Ip pulumi.StringPtrInput `pulumi:"ip"`
+	// The ID of the network.
+	NetworkId pulumi.StringPtrInput `pulumi:"networkId"`
+}
+
+func (ServerPrivateIpItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServerPrivateIpItem)(nil)).Elem()
+}
+
+func (i ServerPrivateIpItemArgs) ToServerPrivateIpItemOutput() ServerPrivateIpItemOutput {
+	return i.ToServerPrivateIpItemOutputWithContext(context.Background())
+}
+
+func (i ServerPrivateIpItemArgs) ToServerPrivateIpItemOutputWithContext(ctx context.Context) ServerPrivateIpItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServerPrivateIpItemOutput)
+}
+
+// ServerPrivateIpItemArrayInput is an input type that accepts ServerPrivateIpItemArray and ServerPrivateIpItemArrayOutput values.
+// You can construct a concrete instance of `ServerPrivateIpItemArrayInput` via:
+//
+//	ServerPrivateIpItemArray{ ServerPrivateIpItemArgs{...} }
+type ServerPrivateIpItemArrayInput interface {
+	pulumi.Input
+
+	ToServerPrivateIpItemArrayOutput() ServerPrivateIpItemArrayOutput
+	ToServerPrivateIpItemArrayOutputWithContext(context.Context) ServerPrivateIpItemArrayOutput
+}
+
+type ServerPrivateIpItemArray []ServerPrivateIpItemInput
+
+func (ServerPrivateIpItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ServerPrivateIpItem)(nil)).Elem()
+}
+
+func (i ServerPrivateIpItemArray) ToServerPrivateIpItemArrayOutput() ServerPrivateIpItemArrayOutput {
+	return i.ToServerPrivateIpItemArrayOutputWithContext(context.Background())
+}
+
+func (i ServerPrivateIpItemArray) ToServerPrivateIpItemArrayOutputWithContext(ctx context.Context) ServerPrivateIpItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServerPrivateIpItemArrayOutput)
+}
+
+type ServerPrivateIpItemOutput struct{ *pulumi.OutputState }
+
+func (ServerPrivateIpItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServerPrivateIpItem)(nil)).Elem()
+}
+
+func (o ServerPrivateIpItemOutput) ToServerPrivateIpItemOutput() ServerPrivateIpItemOutput {
+	return o
+}
+
+func (o ServerPrivateIpItemOutput) ToServerPrivateIpItemOutputWithContext(ctx context.Context) ServerPrivateIpItemOutput {
+	return o
+}
+
+// The ID of the address on the server.
+func (o ServerPrivateIpItemOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServerPrivateIpItem) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// The address in that network.
+func (o ServerPrivateIpItemOutput) Ip() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServerPrivateIpItem) *string { return v.Ip }).(pulumi.StringPtrOutput)
+}
+
+// The ID of the network.
+func (o ServerPrivateIpItemOutput) NetworkId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServerPrivateIpItem) *string { return v.NetworkId }).(pulumi.StringPtrOutput)
+}
+
+type ServerPrivateIpItemArrayOutput struct{ *pulumi.OutputState }
+
+func (ServerPrivateIpItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ServerPrivateIpItem)(nil)).Elem()
+}
+
+func (o ServerPrivateIpItemArrayOutput) ToServerPrivateIpItemArrayOutput() ServerPrivateIpItemArrayOutput {
+	return o
+}
+
+func (o ServerPrivateIpItemArrayOutput) ToServerPrivateIpItemArrayOutputWithContext(ctx context.Context) ServerPrivateIpItemArrayOutput {
+	return o
+}
+
+func (o ServerPrivateIpItemArrayOutput) Index(i pulumi.IntInput) ServerPrivateIpItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ServerPrivateIpItem {
+		return vs[0].([]ServerPrivateIpItem)[vs[1].(int)]
+	}).(ServerPrivateIpItemOutput)
 }
 
 type SourceCustomBucket struct {
@@ -27755,7 +36563,7 @@ type StatusPageSectionResource struct {
 	PublicName *string `pulumi:"publicName"`
 	// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
 	ResourceId *string `pulumi:"resourceId"`
-	// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
+	// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that creates incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
 	ResourceType *string `pulumi:"resourceType"`
 	// How the resource is shown on the page. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
 	WidgetType *string `pulumi:"widgetType"`
@@ -27793,7 +36601,7 @@ type StatusPageSectionResourceArgs struct {
 	PublicName pulumi.StringPtrInput `pulumi:"publicName"`
 	// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
 	ResourceId pulumi.StringPtrInput `pulumi:"resourceId"`
-	// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
+	// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that creates incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
 	ResourceType pulumi.StringPtrInput `pulumi:"resourceType"`
 	// How the resource is shown on the page. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
 	WidgetType pulumi.StringPtrInput `pulumi:"widgetType"`
@@ -27906,7 +36714,7 @@ func (o StatusPageSectionResourceOutput) ResourceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatusPageSectionResource) *string { return v.ResourceId }).(pulumi.StringPtrOutput)
 }
 
-// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
+// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that creates incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
 func (o StatusPageSectionResourceOutput) ResourceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatusPageSectionResource) *string { return v.ResourceType }).(pulumi.StringPtrOutput)
 }
@@ -28887,6 +37695,873 @@ func (o StatusPageSectionResourceMarkAsDownMetadataRuleValueArrayOutput) Index(i
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) StatusPageSectionResourceMarkAsDownMetadataRuleValue {
 		return vs[0].([]StatusPageSectionResourceMarkAsDownMetadataRuleValue)[vs[1].(int)]
 	}).(StatusPageSectionResourceMarkAsDownMetadataRuleValueOutput)
+}
+
+type ValkeyEndpoint struct {
+	// The hostname to connect to from your private networks. Always points at the current primary's addresses in those networks.
+	Hostname *string `pulumi:"hostname"`
+	// The port without TLS on private networks, '6379'.
+	Port *int `pulumi:"port"`
+	// The primary's addresses in the attached private networks.
+	PrivateIps []ValkeyEndpointPrivateIp `pulumi:"privateIps"`
+	// The hostname to connect to from the internet, on the public TLS endpoint, or null when `publicAccess` is off. Always points at the current primary's public IP addresses.
+	PublicHostname *string `pulumi:"publicHostname"`
+	// The primary's public IP addresses, empty when `publicAccess` is off.
+	PublicIps []ValkeyEndpointPublicIp `pulumi:"publicIps"`
+	// The public TLS port, '6380', or null when `publicAccess` is off.
+	TlsPort *int `pulumi:"tlsPort"`
+}
+
+// ValkeyEndpointInput is an input type that accepts ValkeyEndpointArgs and ValkeyEndpointOutput values.
+// You can construct a concrete instance of `ValkeyEndpointInput` via:
+//
+//	ValkeyEndpointArgs{...}
+type ValkeyEndpointInput interface {
+	pulumi.Input
+
+	ToValkeyEndpointOutput() ValkeyEndpointOutput
+	ToValkeyEndpointOutputWithContext(context.Context) ValkeyEndpointOutput
+}
+
+type ValkeyEndpointArgs struct {
+	// The hostname to connect to from your private networks. Always points at the current primary's addresses in those networks.
+	Hostname pulumi.StringPtrInput `pulumi:"hostname"`
+	// The port without TLS on private networks, '6379'.
+	Port pulumi.IntPtrInput `pulumi:"port"`
+	// The primary's addresses in the attached private networks.
+	PrivateIps ValkeyEndpointPrivateIpArrayInput `pulumi:"privateIps"`
+	// The hostname to connect to from the internet, on the public TLS endpoint, or null when `publicAccess` is off. Always points at the current primary's public IP addresses.
+	PublicHostname pulumi.StringPtrInput `pulumi:"publicHostname"`
+	// The primary's public IP addresses, empty when `publicAccess` is off.
+	PublicIps ValkeyEndpointPublicIpArrayInput `pulumi:"publicIps"`
+	// The public TLS port, '6380', or null when `publicAccess` is off.
+	TlsPort pulumi.IntPtrInput `pulumi:"tlsPort"`
+}
+
+func (ValkeyEndpointArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ValkeyEndpoint)(nil)).Elem()
+}
+
+func (i ValkeyEndpointArgs) ToValkeyEndpointOutput() ValkeyEndpointOutput {
+	return i.ToValkeyEndpointOutputWithContext(context.Background())
+}
+
+func (i ValkeyEndpointArgs) ToValkeyEndpointOutputWithContext(ctx context.Context) ValkeyEndpointOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ValkeyEndpointOutput)
+}
+
+func (i ValkeyEndpointArgs) ToValkeyEndpointPtrOutput() ValkeyEndpointPtrOutput {
+	return i.ToValkeyEndpointPtrOutputWithContext(context.Background())
+}
+
+func (i ValkeyEndpointArgs) ToValkeyEndpointPtrOutputWithContext(ctx context.Context) ValkeyEndpointPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ValkeyEndpointOutput).ToValkeyEndpointPtrOutputWithContext(ctx)
+}
+
+// ValkeyEndpointPtrInput is an input type that accepts ValkeyEndpointArgs, ValkeyEndpointPtr and ValkeyEndpointPtrOutput values.
+// You can construct a concrete instance of `ValkeyEndpointPtrInput` via:
+//
+//	        ValkeyEndpointArgs{...}
+//
+//	or:
+//
+//	        nil
+type ValkeyEndpointPtrInput interface {
+	pulumi.Input
+
+	ToValkeyEndpointPtrOutput() ValkeyEndpointPtrOutput
+	ToValkeyEndpointPtrOutputWithContext(context.Context) ValkeyEndpointPtrOutput
+}
+
+type valkeyEndpointPtrType ValkeyEndpointArgs
+
+func ValkeyEndpointPtr(v *ValkeyEndpointArgs) ValkeyEndpointPtrInput {
+	return (*valkeyEndpointPtrType)(v)
+}
+
+func (*valkeyEndpointPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ValkeyEndpoint)(nil)).Elem()
+}
+
+func (i *valkeyEndpointPtrType) ToValkeyEndpointPtrOutput() ValkeyEndpointPtrOutput {
+	return i.ToValkeyEndpointPtrOutputWithContext(context.Background())
+}
+
+func (i *valkeyEndpointPtrType) ToValkeyEndpointPtrOutputWithContext(ctx context.Context) ValkeyEndpointPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ValkeyEndpointPtrOutput)
+}
+
+type ValkeyEndpointOutput struct{ *pulumi.OutputState }
+
+func (ValkeyEndpointOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ValkeyEndpoint)(nil)).Elem()
+}
+
+func (o ValkeyEndpointOutput) ToValkeyEndpointOutput() ValkeyEndpointOutput {
+	return o
+}
+
+func (o ValkeyEndpointOutput) ToValkeyEndpointOutputWithContext(ctx context.Context) ValkeyEndpointOutput {
+	return o
+}
+
+func (o ValkeyEndpointOutput) ToValkeyEndpointPtrOutput() ValkeyEndpointPtrOutput {
+	return o.ToValkeyEndpointPtrOutputWithContext(context.Background())
+}
+
+func (o ValkeyEndpointOutput) ToValkeyEndpointPtrOutputWithContext(ctx context.Context) ValkeyEndpointPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ValkeyEndpoint) *ValkeyEndpoint {
+		return &v
+	}).(ValkeyEndpointPtrOutput)
+}
+
+// The hostname to connect to from your private networks. Always points at the current primary's addresses in those networks.
+func (o ValkeyEndpointOutput) Hostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ValkeyEndpoint) *string { return v.Hostname }).(pulumi.StringPtrOutput)
+}
+
+// The port without TLS on private networks, '6379'.
+func (o ValkeyEndpointOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ValkeyEndpoint) *int { return v.Port }).(pulumi.IntPtrOutput)
+}
+
+// The primary's addresses in the attached private networks.
+func (o ValkeyEndpointOutput) PrivateIps() ValkeyEndpointPrivateIpArrayOutput {
+	return o.ApplyT(func(v ValkeyEndpoint) []ValkeyEndpointPrivateIp { return v.PrivateIps }).(ValkeyEndpointPrivateIpArrayOutput)
+}
+
+// The hostname to connect to from the internet, on the public TLS endpoint, or null when `publicAccess` is off. Always points at the current primary's public IP addresses.
+func (o ValkeyEndpointOutput) PublicHostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ValkeyEndpoint) *string { return v.PublicHostname }).(pulumi.StringPtrOutput)
+}
+
+// The primary's public IP addresses, empty when `publicAccess` is off.
+func (o ValkeyEndpointOutput) PublicIps() ValkeyEndpointPublicIpArrayOutput {
+	return o.ApplyT(func(v ValkeyEndpoint) []ValkeyEndpointPublicIp { return v.PublicIps }).(ValkeyEndpointPublicIpArrayOutput)
+}
+
+// The public TLS port, '6380', or null when `publicAccess` is off.
+func (o ValkeyEndpointOutput) TlsPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ValkeyEndpoint) *int { return v.TlsPort }).(pulumi.IntPtrOutput)
+}
+
+type ValkeyEndpointPtrOutput struct{ *pulumi.OutputState }
+
+func (ValkeyEndpointPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ValkeyEndpoint)(nil)).Elem()
+}
+
+func (o ValkeyEndpointPtrOutput) ToValkeyEndpointPtrOutput() ValkeyEndpointPtrOutput {
+	return o
+}
+
+func (o ValkeyEndpointPtrOutput) ToValkeyEndpointPtrOutputWithContext(ctx context.Context) ValkeyEndpointPtrOutput {
+	return o
+}
+
+func (o ValkeyEndpointPtrOutput) Elem() ValkeyEndpointOutput {
+	return o.ApplyT(func(v *ValkeyEndpoint) ValkeyEndpoint {
+		if v != nil {
+			return *v
+		}
+		var ret ValkeyEndpoint
+		return ret
+	}).(ValkeyEndpointOutput)
+}
+
+// The hostname to connect to from your private networks. Always points at the current primary's addresses in those networks.
+func (o ValkeyEndpointPtrOutput) Hostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ValkeyEndpoint) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Hostname
+	}).(pulumi.StringPtrOutput)
+}
+
+// The port without TLS on private networks, '6379'.
+func (o ValkeyEndpointPtrOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ValkeyEndpoint) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Port
+	}).(pulumi.IntPtrOutput)
+}
+
+// The primary's addresses in the attached private networks.
+func (o ValkeyEndpointPtrOutput) PrivateIps() ValkeyEndpointPrivateIpArrayOutput {
+	return o.ApplyT(func(v *ValkeyEndpoint) []ValkeyEndpointPrivateIp {
+		if v == nil {
+			return nil
+		}
+		return v.PrivateIps
+	}).(ValkeyEndpointPrivateIpArrayOutput)
+}
+
+// The hostname to connect to from the internet, on the public TLS endpoint, or null when `publicAccess` is off. Always points at the current primary's public IP addresses.
+func (o ValkeyEndpointPtrOutput) PublicHostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ValkeyEndpoint) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PublicHostname
+	}).(pulumi.StringPtrOutput)
+}
+
+// The primary's public IP addresses, empty when `publicAccess` is off.
+func (o ValkeyEndpointPtrOutput) PublicIps() ValkeyEndpointPublicIpArrayOutput {
+	return o.ApplyT(func(v *ValkeyEndpoint) []ValkeyEndpointPublicIp {
+		if v == nil {
+			return nil
+		}
+		return v.PublicIps
+	}).(ValkeyEndpointPublicIpArrayOutput)
+}
+
+// The public TLS port, '6380', or null when `publicAccess` is off.
+func (o ValkeyEndpointPtrOutput) TlsPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ValkeyEndpoint) *int {
+		if v == nil {
+			return nil
+		}
+		return v.TlsPort
+	}).(pulumi.IntPtrOutput)
+}
+
+type ValkeyEndpointPrivateIp struct {
+	// The primary's IP address in that network.
+	IpAddress *string `pulumi:"ipAddress"`
+	// The ID of the private network.
+	NetworkId *string `pulumi:"networkId"`
+}
+
+// ValkeyEndpointPrivateIpInput is an input type that accepts ValkeyEndpointPrivateIpArgs and ValkeyEndpointPrivateIpOutput values.
+// You can construct a concrete instance of `ValkeyEndpointPrivateIpInput` via:
+//
+//	ValkeyEndpointPrivateIpArgs{...}
+type ValkeyEndpointPrivateIpInput interface {
+	pulumi.Input
+
+	ToValkeyEndpointPrivateIpOutput() ValkeyEndpointPrivateIpOutput
+	ToValkeyEndpointPrivateIpOutputWithContext(context.Context) ValkeyEndpointPrivateIpOutput
+}
+
+type ValkeyEndpointPrivateIpArgs struct {
+	// The primary's IP address in that network.
+	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
+	// The ID of the private network.
+	NetworkId pulumi.StringPtrInput `pulumi:"networkId"`
+}
+
+func (ValkeyEndpointPrivateIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ValkeyEndpointPrivateIp)(nil)).Elem()
+}
+
+func (i ValkeyEndpointPrivateIpArgs) ToValkeyEndpointPrivateIpOutput() ValkeyEndpointPrivateIpOutput {
+	return i.ToValkeyEndpointPrivateIpOutputWithContext(context.Background())
+}
+
+func (i ValkeyEndpointPrivateIpArgs) ToValkeyEndpointPrivateIpOutputWithContext(ctx context.Context) ValkeyEndpointPrivateIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ValkeyEndpointPrivateIpOutput)
+}
+
+// ValkeyEndpointPrivateIpArrayInput is an input type that accepts ValkeyEndpointPrivateIpArray and ValkeyEndpointPrivateIpArrayOutput values.
+// You can construct a concrete instance of `ValkeyEndpointPrivateIpArrayInput` via:
+//
+//	ValkeyEndpointPrivateIpArray{ ValkeyEndpointPrivateIpArgs{...} }
+type ValkeyEndpointPrivateIpArrayInput interface {
+	pulumi.Input
+
+	ToValkeyEndpointPrivateIpArrayOutput() ValkeyEndpointPrivateIpArrayOutput
+	ToValkeyEndpointPrivateIpArrayOutputWithContext(context.Context) ValkeyEndpointPrivateIpArrayOutput
+}
+
+type ValkeyEndpointPrivateIpArray []ValkeyEndpointPrivateIpInput
+
+func (ValkeyEndpointPrivateIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ValkeyEndpointPrivateIp)(nil)).Elem()
+}
+
+func (i ValkeyEndpointPrivateIpArray) ToValkeyEndpointPrivateIpArrayOutput() ValkeyEndpointPrivateIpArrayOutput {
+	return i.ToValkeyEndpointPrivateIpArrayOutputWithContext(context.Background())
+}
+
+func (i ValkeyEndpointPrivateIpArray) ToValkeyEndpointPrivateIpArrayOutputWithContext(ctx context.Context) ValkeyEndpointPrivateIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ValkeyEndpointPrivateIpArrayOutput)
+}
+
+type ValkeyEndpointPrivateIpOutput struct{ *pulumi.OutputState }
+
+func (ValkeyEndpointPrivateIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ValkeyEndpointPrivateIp)(nil)).Elem()
+}
+
+func (o ValkeyEndpointPrivateIpOutput) ToValkeyEndpointPrivateIpOutput() ValkeyEndpointPrivateIpOutput {
+	return o
+}
+
+func (o ValkeyEndpointPrivateIpOutput) ToValkeyEndpointPrivateIpOutputWithContext(ctx context.Context) ValkeyEndpointPrivateIpOutput {
+	return o
+}
+
+// The primary's IP address in that network.
+func (o ValkeyEndpointPrivateIpOutput) IpAddress() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ValkeyEndpointPrivateIp) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
+}
+
+// The ID of the private network.
+func (o ValkeyEndpointPrivateIpOutput) NetworkId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ValkeyEndpointPrivateIp) *string { return v.NetworkId }).(pulumi.StringPtrOutput)
+}
+
+type ValkeyEndpointPrivateIpArrayOutput struct{ *pulumi.OutputState }
+
+func (ValkeyEndpointPrivateIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ValkeyEndpointPrivateIp)(nil)).Elem()
+}
+
+func (o ValkeyEndpointPrivateIpArrayOutput) ToValkeyEndpointPrivateIpArrayOutput() ValkeyEndpointPrivateIpArrayOutput {
+	return o
+}
+
+func (o ValkeyEndpointPrivateIpArrayOutput) ToValkeyEndpointPrivateIpArrayOutputWithContext(ctx context.Context) ValkeyEndpointPrivateIpArrayOutput {
+	return o
+}
+
+func (o ValkeyEndpointPrivateIpArrayOutput) Index(i pulumi.IntInput) ValkeyEndpointPrivateIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ValkeyEndpointPrivateIp {
+		return vs[0].([]ValkeyEndpointPrivateIp)[vs[1].(int)]
+	}).(ValkeyEndpointPrivateIpOutput)
+}
+
+type ValkeyEndpointPublicIp struct {
+	// The public IP address.
+	Ip *string `pulumi:"ip"`
+	// The address type, 'ipv4' or 'ipv6'.
+	Type *string `pulumi:"type"`
+}
+
+// ValkeyEndpointPublicIpInput is an input type that accepts ValkeyEndpointPublicIpArgs and ValkeyEndpointPublicIpOutput values.
+// You can construct a concrete instance of `ValkeyEndpointPublicIpInput` via:
+//
+//	ValkeyEndpointPublicIpArgs{...}
+type ValkeyEndpointPublicIpInput interface {
+	pulumi.Input
+
+	ToValkeyEndpointPublicIpOutput() ValkeyEndpointPublicIpOutput
+	ToValkeyEndpointPublicIpOutputWithContext(context.Context) ValkeyEndpointPublicIpOutput
+}
+
+type ValkeyEndpointPublicIpArgs struct {
+	// The public IP address.
+	Ip pulumi.StringPtrInput `pulumi:"ip"`
+	// The address type, 'ipv4' or 'ipv6'.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (ValkeyEndpointPublicIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ValkeyEndpointPublicIp)(nil)).Elem()
+}
+
+func (i ValkeyEndpointPublicIpArgs) ToValkeyEndpointPublicIpOutput() ValkeyEndpointPublicIpOutput {
+	return i.ToValkeyEndpointPublicIpOutputWithContext(context.Background())
+}
+
+func (i ValkeyEndpointPublicIpArgs) ToValkeyEndpointPublicIpOutputWithContext(ctx context.Context) ValkeyEndpointPublicIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ValkeyEndpointPublicIpOutput)
+}
+
+// ValkeyEndpointPublicIpArrayInput is an input type that accepts ValkeyEndpointPublicIpArray and ValkeyEndpointPublicIpArrayOutput values.
+// You can construct a concrete instance of `ValkeyEndpointPublicIpArrayInput` via:
+//
+//	ValkeyEndpointPublicIpArray{ ValkeyEndpointPublicIpArgs{...} }
+type ValkeyEndpointPublicIpArrayInput interface {
+	pulumi.Input
+
+	ToValkeyEndpointPublicIpArrayOutput() ValkeyEndpointPublicIpArrayOutput
+	ToValkeyEndpointPublicIpArrayOutputWithContext(context.Context) ValkeyEndpointPublicIpArrayOutput
+}
+
+type ValkeyEndpointPublicIpArray []ValkeyEndpointPublicIpInput
+
+func (ValkeyEndpointPublicIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ValkeyEndpointPublicIp)(nil)).Elem()
+}
+
+func (i ValkeyEndpointPublicIpArray) ToValkeyEndpointPublicIpArrayOutput() ValkeyEndpointPublicIpArrayOutput {
+	return i.ToValkeyEndpointPublicIpArrayOutputWithContext(context.Background())
+}
+
+func (i ValkeyEndpointPublicIpArray) ToValkeyEndpointPublicIpArrayOutputWithContext(ctx context.Context) ValkeyEndpointPublicIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ValkeyEndpointPublicIpArrayOutput)
+}
+
+type ValkeyEndpointPublicIpOutput struct{ *pulumi.OutputState }
+
+func (ValkeyEndpointPublicIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ValkeyEndpointPublicIp)(nil)).Elem()
+}
+
+func (o ValkeyEndpointPublicIpOutput) ToValkeyEndpointPublicIpOutput() ValkeyEndpointPublicIpOutput {
+	return o
+}
+
+func (o ValkeyEndpointPublicIpOutput) ToValkeyEndpointPublicIpOutputWithContext(ctx context.Context) ValkeyEndpointPublicIpOutput {
+	return o
+}
+
+// The public IP address.
+func (o ValkeyEndpointPublicIpOutput) Ip() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ValkeyEndpointPublicIp) *string { return v.Ip }).(pulumi.StringPtrOutput)
+}
+
+// The address type, 'ipv4' or 'ipv6'.
+func (o ValkeyEndpointPublicIpOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ValkeyEndpointPublicIp) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type ValkeyEndpointPublicIpArrayOutput struct{ *pulumi.OutputState }
+
+func (ValkeyEndpointPublicIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ValkeyEndpointPublicIp)(nil)).Elem()
+}
+
+func (o ValkeyEndpointPublicIpArrayOutput) ToValkeyEndpointPublicIpArrayOutput() ValkeyEndpointPublicIpArrayOutput {
+	return o
+}
+
+func (o ValkeyEndpointPublicIpArrayOutput) ToValkeyEndpointPublicIpArrayOutputWithContext(ctx context.Context) ValkeyEndpointPublicIpArrayOutput {
+	return o
+}
+
+func (o ValkeyEndpointPublicIpArrayOutput) Index(i pulumi.IntInput) ValkeyEndpointPublicIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ValkeyEndpointPublicIp {
+		return vs[0].([]ValkeyEndpointPublicIp)[vs[1].(int)]
+	}).(ValkeyEndpointPublicIpOutput)
+}
+
+type ValkeyMember struct {
+	// When the member was created.
+	CreatedAt *string `pulumi:"createdAt"`
+	// The member's ID.
+	Id *string `pulumi:"id"`
+	// The member's addresses in the attached private networks.
+	PrivateIps []ValkeyMemberPrivateIp `pulumi:"privateIps"`
+	// How far the replica is behind the primary, in bytes, or null for the primary.
+	ReplicationLagBytes *int `pulumi:"replicationLagBytes"`
+	// The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
+	Role *string `pulumi:"role"`
+	// The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+	Status *string `pulumi:"status"`
+}
+
+// ValkeyMemberInput is an input type that accepts ValkeyMemberArgs and ValkeyMemberOutput values.
+// You can construct a concrete instance of `ValkeyMemberInput` via:
+//
+//	ValkeyMemberArgs{...}
+type ValkeyMemberInput interface {
+	pulumi.Input
+
+	ToValkeyMemberOutput() ValkeyMemberOutput
+	ToValkeyMemberOutputWithContext(context.Context) ValkeyMemberOutput
+}
+
+type ValkeyMemberArgs struct {
+	// When the member was created.
+	CreatedAt pulumi.StringPtrInput `pulumi:"createdAt"`
+	// The member's ID.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// The member's addresses in the attached private networks.
+	PrivateIps ValkeyMemberPrivateIpArrayInput `pulumi:"privateIps"`
+	// How far the replica is behind the primary, in bytes, or null for the primary.
+	ReplicationLagBytes pulumi.IntPtrInput `pulumi:"replicationLagBytes"`
+	// The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
+	Role pulumi.StringPtrInput `pulumi:"role"`
+	// The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+	Status pulumi.StringPtrInput `pulumi:"status"`
+}
+
+func (ValkeyMemberArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ValkeyMember)(nil)).Elem()
+}
+
+func (i ValkeyMemberArgs) ToValkeyMemberOutput() ValkeyMemberOutput {
+	return i.ToValkeyMemberOutputWithContext(context.Background())
+}
+
+func (i ValkeyMemberArgs) ToValkeyMemberOutputWithContext(ctx context.Context) ValkeyMemberOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ValkeyMemberOutput)
+}
+
+// ValkeyMemberArrayInput is an input type that accepts ValkeyMemberArray and ValkeyMemberArrayOutput values.
+// You can construct a concrete instance of `ValkeyMemberArrayInput` via:
+//
+//	ValkeyMemberArray{ ValkeyMemberArgs{...} }
+type ValkeyMemberArrayInput interface {
+	pulumi.Input
+
+	ToValkeyMemberArrayOutput() ValkeyMemberArrayOutput
+	ToValkeyMemberArrayOutputWithContext(context.Context) ValkeyMemberArrayOutput
+}
+
+type ValkeyMemberArray []ValkeyMemberInput
+
+func (ValkeyMemberArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ValkeyMember)(nil)).Elem()
+}
+
+func (i ValkeyMemberArray) ToValkeyMemberArrayOutput() ValkeyMemberArrayOutput {
+	return i.ToValkeyMemberArrayOutputWithContext(context.Background())
+}
+
+func (i ValkeyMemberArray) ToValkeyMemberArrayOutputWithContext(ctx context.Context) ValkeyMemberArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ValkeyMemberArrayOutput)
+}
+
+type ValkeyMemberOutput struct{ *pulumi.OutputState }
+
+func (ValkeyMemberOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ValkeyMember)(nil)).Elem()
+}
+
+func (o ValkeyMemberOutput) ToValkeyMemberOutput() ValkeyMemberOutput {
+	return o
+}
+
+func (o ValkeyMemberOutput) ToValkeyMemberOutputWithContext(ctx context.Context) ValkeyMemberOutput {
+	return o
+}
+
+// When the member was created.
+func (o ValkeyMemberOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ValkeyMember) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
+}
+
+// The member's ID.
+func (o ValkeyMemberOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ValkeyMember) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// The member's addresses in the attached private networks.
+func (o ValkeyMemberOutput) PrivateIps() ValkeyMemberPrivateIpArrayOutput {
+	return o.ApplyT(func(v ValkeyMember) []ValkeyMemberPrivateIp { return v.PrivateIps }).(ValkeyMemberPrivateIpArrayOutput)
+}
+
+// How far the replica is behind the primary, in bytes, or null for the primary.
+func (o ValkeyMemberOutput) ReplicationLagBytes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ValkeyMember) *int { return v.ReplicationLagBytes }).(pulumi.IntPtrOutput)
+}
+
+// The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
+func (o ValkeyMemberOutput) Role() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ValkeyMember) *string { return v.Role }).(pulumi.StringPtrOutput)
+}
+
+// The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+func (o ValkeyMemberOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ValkeyMember) *string { return v.Status }).(pulumi.StringPtrOutput)
+}
+
+type ValkeyMemberArrayOutput struct{ *pulumi.OutputState }
+
+func (ValkeyMemberArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ValkeyMember)(nil)).Elem()
+}
+
+func (o ValkeyMemberArrayOutput) ToValkeyMemberArrayOutput() ValkeyMemberArrayOutput {
+	return o
+}
+
+func (o ValkeyMemberArrayOutput) ToValkeyMemberArrayOutputWithContext(ctx context.Context) ValkeyMemberArrayOutput {
+	return o
+}
+
+func (o ValkeyMemberArrayOutput) Index(i pulumi.IntInput) ValkeyMemberOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ValkeyMember {
+		return vs[0].([]ValkeyMember)[vs[1].(int)]
+	}).(ValkeyMemberOutput)
+}
+
+type ValkeyMemberPrivateIp struct {
+	// The member's IP address in that network.
+	IpAddress *string `pulumi:"ipAddress"`
+	// The ID of the private network.
+	NetworkId *string `pulumi:"networkId"`
+}
+
+// ValkeyMemberPrivateIpInput is an input type that accepts ValkeyMemberPrivateIpArgs and ValkeyMemberPrivateIpOutput values.
+// You can construct a concrete instance of `ValkeyMemberPrivateIpInput` via:
+//
+//	ValkeyMemberPrivateIpArgs{...}
+type ValkeyMemberPrivateIpInput interface {
+	pulumi.Input
+
+	ToValkeyMemberPrivateIpOutput() ValkeyMemberPrivateIpOutput
+	ToValkeyMemberPrivateIpOutputWithContext(context.Context) ValkeyMemberPrivateIpOutput
+}
+
+type ValkeyMemberPrivateIpArgs struct {
+	// The member's IP address in that network.
+	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
+	// The ID of the private network.
+	NetworkId pulumi.StringPtrInput `pulumi:"networkId"`
+}
+
+func (ValkeyMemberPrivateIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ValkeyMemberPrivateIp)(nil)).Elem()
+}
+
+func (i ValkeyMemberPrivateIpArgs) ToValkeyMemberPrivateIpOutput() ValkeyMemberPrivateIpOutput {
+	return i.ToValkeyMemberPrivateIpOutputWithContext(context.Background())
+}
+
+func (i ValkeyMemberPrivateIpArgs) ToValkeyMemberPrivateIpOutputWithContext(ctx context.Context) ValkeyMemberPrivateIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ValkeyMemberPrivateIpOutput)
+}
+
+// ValkeyMemberPrivateIpArrayInput is an input type that accepts ValkeyMemberPrivateIpArray and ValkeyMemberPrivateIpArrayOutput values.
+// You can construct a concrete instance of `ValkeyMemberPrivateIpArrayInput` via:
+//
+//	ValkeyMemberPrivateIpArray{ ValkeyMemberPrivateIpArgs{...} }
+type ValkeyMemberPrivateIpArrayInput interface {
+	pulumi.Input
+
+	ToValkeyMemberPrivateIpArrayOutput() ValkeyMemberPrivateIpArrayOutput
+	ToValkeyMemberPrivateIpArrayOutputWithContext(context.Context) ValkeyMemberPrivateIpArrayOutput
+}
+
+type ValkeyMemberPrivateIpArray []ValkeyMemberPrivateIpInput
+
+func (ValkeyMemberPrivateIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ValkeyMemberPrivateIp)(nil)).Elem()
+}
+
+func (i ValkeyMemberPrivateIpArray) ToValkeyMemberPrivateIpArrayOutput() ValkeyMemberPrivateIpArrayOutput {
+	return i.ToValkeyMemberPrivateIpArrayOutputWithContext(context.Background())
+}
+
+func (i ValkeyMemberPrivateIpArray) ToValkeyMemberPrivateIpArrayOutputWithContext(ctx context.Context) ValkeyMemberPrivateIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ValkeyMemberPrivateIpArrayOutput)
+}
+
+type ValkeyMemberPrivateIpOutput struct{ *pulumi.OutputState }
+
+func (ValkeyMemberPrivateIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ValkeyMemberPrivateIp)(nil)).Elem()
+}
+
+func (o ValkeyMemberPrivateIpOutput) ToValkeyMemberPrivateIpOutput() ValkeyMemberPrivateIpOutput {
+	return o
+}
+
+func (o ValkeyMemberPrivateIpOutput) ToValkeyMemberPrivateIpOutputWithContext(ctx context.Context) ValkeyMemberPrivateIpOutput {
+	return o
+}
+
+// The member's IP address in that network.
+func (o ValkeyMemberPrivateIpOutput) IpAddress() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ValkeyMemberPrivateIp) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
+}
+
+// The ID of the private network.
+func (o ValkeyMemberPrivateIpOutput) NetworkId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ValkeyMemberPrivateIp) *string { return v.NetworkId }).(pulumi.StringPtrOutput)
+}
+
+type ValkeyMemberPrivateIpArrayOutput struct{ *pulumi.OutputState }
+
+func (ValkeyMemberPrivateIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ValkeyMemberPrivateIp)(nil)).Elem()
+}
+
+func (o ValkeyMemberPrivateIpArrayOutput) ToValkeyMemberPrivateIpArrayOutput() ValkeyMemberPrivateIpArrayOutput {
+	return o
+}
+
+func (o ValkeyMemberPrivateIpArrayOutput) ToValkeyMemberPrivateIpArrayOutputWithContext(ctx context.Context) ValkeyMemberPrivateIpArrayOutput {
+	return o
+}
+
+func (o ValkeyMemberPrivateIpArrayOutput) Index(i pulumi.IntInput) ValkeyMemberPrivateIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ValkeyMemberPrivateIp {
+		return vs[0].([]ValkeyMemberPrivateIp)[vs[1].(int)]
+	}).(ValkeyMemberPrivateIpOutput)
+}
+
+type VolumeLock struct {
+	// More about the lock, or null.
+	Details *string `pulumi:"details"`
+	// When we locked the volume.
+	LockedAt *string `pulumi:"lockedAt"`
+	// Why we locked the volume. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+	Reason *string `pulumi:"reason"`
+}
+
+// VolumeLockInput is an input type that accepts VolumeLockArgs and VolumeLockOutput values.
+// You can construct a concrete instance of `VolumeLockInput` via:
+//
+//	VolumeLockArgs{...}
+type VolumeLockInput interface {
+	pulumi.Input
+
+	ToVolumeLockOutput() VolumeLockOutput
+	ToVolumeLockOutputWithContext(context.Context) VolumeLockOutput
+}
+
+type VolumeLockArgs struct {
+	// More about the lock, or null.
+	Details pulumi.StringPtrInput `pulumi:"details"`
+	// When we locked the volume.
+	LockedAt pulumi.StringPtrInput `pulumi:"lockedAt"`
+	// Why we locked the volume. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+	Reason pulumi.StringPtrInput `pulumi:"reason"`
+}
+
+func (VolumeLockArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VolumeLock)(nil)).Elem()
+}
+
+func (i VolumeLockArgs) ToVolumeLockOutput() VolumeLockOutput {
+	return i.ToVolumeLockOutputWithContext(context.Background())
+}
+
+func (i VolumeLockArgs) ToVolumeLockOutputWithContext(ctx context.Context) VolumeLockOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VolumeLockOutput)
+}
+
+func (i VolumeLockArgs) ToVolumeLockPtrOutput() VolumeLockPtrOutput {
+	return i.ToVolumeLockPtrOutputWithContext(context.Background())
+}
+
+func (i VolumeLockArgs) ToVolumeLockPtrOutputWithContext(ctx context.Context) VolumeLockPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VolumeLockOutput).ToVolumeLockPtrOutputWithContext(ctx)
+}
+
+// VolumeLockPtrInput is an input type that accepts VolumeLockArgs, VolumeLockPtr and VolumeLockPtrOutput values.
+// You can construct a concrete instance of `VolumeLockPtrInput` via:
+//
+//	        VolumeLockArgs{...}
+//
+//	or:
+//
+//	        nil
+type VolumeLockPtrInput interface {
+	pulumi.Input
+
+	ToVolumeLockPtrOutput() VolumeLockPtrOutput
+	ToVolumeLockPtrOutputWithContext(context.Context) VolumeLockPtrOutput
+}
+
+type volumeLockPtrType VolumeLockArgs
+
+func VolumeLockPtr(v *VolumeLockArgs) VolumeLockPtrInput {
+	return (*volumeLockPtrType)(v)
+}
+
+func (*volumeLockPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VolumeLock)(nil)).Elem()
+}
+
+func (i *volumeLockPtrType) ToVolumeLockPtrOutput() VolumeLockPtrOutput {
+	return i.ToVolumeLockPtrOutputWithContext(context.Background())
+}
+
+func (i *volumeLockPtrType) ToVolumeLockPtrOutputWithContext(ctx context.Context) VolumeLockPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VolumeLockPtrOutput)
+}
+
+type VolumeLockOutput struct{ *pulumi.OutputState }
+
+func (VolumeLockOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VolumeLock)(nil)).Elem()
+}
+
+func (o VolumeLockOutput) ToVolumeLockOutput() VolumeLockOutput {
+	return o
+}
+
+func (o VolumeLockOutput) ToVolumeLockOutputWithContext(ctx context.Context) VolumeLockOutput {
+	return o
+}
+
+func (o VolumeLockOutput) ToVolumeLockPtrOutput() VolumeLockPtrOutput {
+	return o.ToVolumeLockPtrOutputWithContext(context.Background())
+}
+
+func (o VolumeLockOutput) ToVolumeLockPtrOutputWithContext(ctx context.Context) VolumeLockPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VolumeLock) *VolumeLock {
+		return &v
+	}).(VolumeLockPtrOutput)
+}
+
+// More about the lock, or null.
+func (o VolumeLockOutput) Details() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v VolumeLock) *string { return v.Details }).(pulumi.StringPtrOutput)
+}
+
+// When we locked the volume.
+func (o VolumeLockOutput) LockedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v VolumeLock) *string { return v.LockedAt }).(pulumi.StringPtrOutput)
+}
+
+// Why we locked the volume. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+func (o VolumeLockOutput) Reason() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v VolumeLock) *string { return v.Reason }).(pulumi.StringPtrOutput)
+}
+
+type VolumeLockPtrOutput struct{ *pulumi.OutputState }
+
+func (VolumeLockPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VolumeLock)(nil)).Elem()
+}
+
+func (o VolumeLockPtrOutput) ToVolumeLockPtrOutput() VolumeLockPtrOutput {
+	return o
+}
+
+func (o VolumeLockPtrOutput) ToVolumeLockPtrOutputWithContext(ctx context.Context) VolumeLockPtrOutput {
+	return o
+}
+
+func (o VolumeLockPtrOutput) Elem() VolumeLockOutput {
+	return o.ApplyT(func(v *VolumeLock) VolumeLock {
+		if v != nil {
+			return *v
+		}
+		var ret VolumeLock
+		return ret
+	}).(VolumeLockOutput)
+}
+
+// More about the lock, or null.
+func (o VolumeLockPtrOutput) Details() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VolumeLock) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Details
+	}).(pulumi.StringPtrOutput)
+}
+
+// When we locked the volume.
+func (o VolumeLockPtrOutput) LockedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VolumeLock) *string {
+		if v == nil {
+			return nil
+		}
+		return v.LockedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// Why we locked the volume. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+func (o VolumeLockPtrOutput) Reason() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VolumeLock) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Reason
+	}).(pulumi.StringPtrOutput)
 }
 
 type GetAlertAdditionalCondition struct {
@@ -30170,6 +39845,633 @@ func (o GetCatalogRelationAttributeArrayOutput) Index(i pulumi.IntInput) GetCata
 	}).(GetCatalogRelationAttributeOutput)
 }
 
+type GetClickHouseEndpoint struct {
+	// The hostname to connect to from your private networks. The hostname resolves to the instance's addresses in those networks.
+	Hostname string `pulumi:"hostname"`
+	// The ports the instance listens on.
+	Ports GetClickHouseEndpointPorts `pulumi:"ports"`
+	// The instance's addresses in the private networks attached to it.
+	PrivateIps []GetClickHouseEndpointPrivateIp `pulumi:"privateIps"`
+	// The hostname to connect to from the internet, or null when `publicAccess` is false. The hostname resolves to the instance's public IP addresses.
+	PublicHostname string `pulumi:"publicHostname"`
+	// The instance's public IP addresses. Empty when `publicAccess` is false.
+	PublicIps []GetClickHouseEndpointPublicIp `pulumi:"publicIps"`
+}
+
+// GetClickHouseEndpointInput is an input type that accepts GetClickHouseEndpointArgs and GetClickHouseEndpointOutput values.
+// You can construct a concrete instance of `GetClickHouseEndpointInput` via:
+//
+//	GetClickHouseEndpointArgs{...}
+type GetClickHouseEndpointInput interface {
+	pulumi.Input
+
+	ToGetClickHouseEndpointOutput() GetClickHouseEndpointOutput
+	ToGetClickHouseEndpointOutputWithContext(context.Context) GetClickHouseEndpointOutput
+}
+
+type GetClickHouseEndpointArgs struct {
+	// The hostname to connect to from your private networks. The hostname resolves to the instance's addresses in those networks.
+	Hostname pulumi.StringInput `pulumi:"hostname"`
+	// The ports the instance listens on.
+	Ports GetClickHouseEndpointPortsInput `pulumi:"ports"`
+	// The instance's addresses in the private networks attached to it.
+	PrivateIps GetClickHouseEndpointPrivateIpArrayInput `pulumi:"privateIps"`
+	// The hostname to connect to from the internet, or null when `publicAccess` is false. The hostname resolves to the instance's public IP addresses.
+	PublicHostname pulumi.StringInput `pulumi:"publicHostname"`
+	// The instance's public IP addresses. Empty when `publicAccess` is false.
+	PublicIps GetClickHouseEndpointPublicIpArrayInput `pulumi:"publicIps"`
+}
+
+func (GetClickHouseEndpointArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClickHouseEndpoint)(nil)).Elem()
+}
+
+func (i GetClickHouseEndpointArgs) ToGetClickHouseEndpointOutput() GetClickHouseEndpointOutput {
+	return i.ToGetClickHouseEndpointOutputWithContext(context.Background())
+}
+
+func (i GetClickHouseEndpointArgs) ToGetClickHouseEndpointOutputWithContext(ctx context.Context) GetClickHouseEndpointOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClickHouseEndpointOutput)
+}
+
+type GetClickHouseEndpointOutput struct{ *pulumi.OutputState }
+
+func (GetClickHouseEndpointOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClickHouseEndpoint)(nil)).Elem()
+}
+
+func (o GetClickHouseEndpointOutput) ToGetClickHouseEndpointOutput() GetClickHouseEndpointOutput {
+	return o
+}
+
+func (o GetClickHouseEndpointOutput) ToGetClickHouseEndpointOutputWithContext(ctx context.Context) GetClickHouseEndpointOutput {
+	return o
+}
+
+// The hostname to connect to from your private networks. The hostname resolves to the instance's addresses in those networks.
+func (o GetClickHouseEndpointOutput) Hostname() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClickHouseEndpoint) string { return v.Hostname }).(pulumi.StringOutput)
+}
+
+// The ports the instance listens on.
+func (o GetClickHouseEndpointOutput) Ports() GetClickHouseEndpointPortsOutput {
+	return o.ApplyT(func(v GetClickHouseEndpoint) GetClickHouseEndpointPorts { return v.Ports }).(GetClickHouseEndpointPortsOutput)
+}
+
+// The instance's addresses in the private networks attached to it.
+func (o GetClickHouseEndpointOutput) PrivateIps() GetClickHouseEndpointPrivateIpArrayOutput {
+	return o.ApplyT(func(v GetClickHouseEndpoint) []GetClickHouseEndpointPrivateIp { return v.PrivateIps }).(GetClickHouseEndpointPrivateIpArrayOutput)
+}
+
+// The hostname to connect to from the internet, or null when `publicAccess` is false. The hostname resolves to the instance's public IP addresses.
+func (o GetClickHouseEndpointOutput) PublicHostname() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClickHouseEndpoint) string { return v.PublicHostname }).(pulumi.StringOutput)
+}
+
+// The instance's public IP addresses. Empty when `publicAccess` is false.
+func (o GetClickHouseEndpointOutput) PublicIps() GetClickHouseEndpointPublicIpArrayOutput {
+	return o.ApplyT(func(v GetClickHouseEndpoint) []GetClickHouseEndpointPublicIp { return v.PublicIps }).(GetClickHouseEndpointPublicIpArrayOutput)
+}
+
+type GetClickHouseEndpointPorts struct {
+	// The HTTP port, '8123'.
+	Http int `pulumi:"http"`
+	// The HTTPS port, '8443'.
+	Https int `pulumi:"https"`
+	// The native protocol port, '9000'.
+	Native int `pulumi:"native"`
+	// The native protocol port with TLS, '9440'.
+	NativeTls int `pulumi:"nativeTls"`
+}
+
+// GetClickHouseEndpointPortsInput is an input type that accepts GetClickHouseEndpointPortsArgs and GetClickHouseEndpointPortsOutput values.
+// You can construct a concrete instance of `GetClickHouseEndpointPortsInput` via:
+//
+//	GetClickHouseEndpointPortsArgs{...}
+type GetClickHouseEndpointPortsInput interface {
+	pulumi.Input
+
+	ToGetClickHouseEndpointPortsOutput() GetClickHouseEndpointPortsOutput
+	ToGetClickHouseEndpointPortsOutputWithContext(context.Context) GetClickHouseEndpointPortsOutput
+}
+
+type GetClickHouseEndpointPortsArgs struct {
+	// The HTTP port, '8123'.
+	Http pulumi.IntInput `pulumi:"http"`
+	// The HTTPS port, '8443'.
+	Https pulumi.IntInput `pulumi:"https"`
+	// The native protocol port, '9000'.
+	Native pulumi.IntInput `pulumi:"native"`
+	// The native protocol port with TLS, '9440'.
+	NativeTls pulumi.IntInput `pulumi:"nativeTls"`
+}
+
+func (GetClickHouseEndpointPortsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClickHouseEndpointPorts)(nil)).Elem()
+}
+
+func (i GetClickHouseEndpointPortsArgs) ToGetClickHouseEndpointPortsOutput() GetClickHouseEndpointPortsOutput {
+	return i.ToGetClickHouseEndpointPortsOutputWithContext(context.Background())
+}
+
+func (i GetClickHouseEndpointPortsArgs) ToGetClickHouseEndpointPortsOutputWithContext(ctx context.Context) GetClickHouseEndpointPortsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClickHouseEndpointPortsOutput)
+}
+
+type GetClickHouseEndpointPortsOutput struct{ *pulumi.OutputState }
+
+func (GetClickHouseEndpointPortsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClickHouseEndpointPorts)(nil)).Elem()
+}
+
+func (o GetClickHouseEndpointPortsOutput) ToGetClickHouseEndpointPortsOutput() GetClickHouseEndpointPortsOutput {
+	return o
+}
+
+func (o GetClickHouseEndpointPortsOutput) ToGetClickHouseEndpointPortsOutputWithContext(ctx context.Context) GetClickHouseEndpointPortsOutput {
+	return o
+}
+
+// The HTTP port, '8123'.
+func (o GetClickHouseEndpointPortsOutput) Http() pulumi.IntOutput {
+	return o.ApplyT(func(v GetClickHouseEndpointPorts) int { return v.Http }).(pulumi.IntOutput)
+}
+
+// The HTTPS port, '8443'.
+func (o GetClickHouseEndpointPortsOutput) Https() pulumi.IntOutput {
+	return o.ApplyT(func(v GetClickHouseEndpointPorts) int { return v.Https }).(pulumi.IntOutput)
+}
+
+// The native protocol port, '9000'.
+func (o GetClickHouseEndpointPortsOutput) Native() pulumi.IntOutput {
+	return o.ApplyT(func(v GetClickHouseEndpointPorts) int { return v.Native }).(pulumi.IntOutput)
+}
+
+// The native protocol port with TLS, '9440'.
+func (o GetClickHouseEndpointPortsOutput) NativeTls() pulumi.IntOutput {
+	return o.ApplyT(func(v GetClickHouseEndpointPorts) int { return v.NativeTls }).(pulumi.IntOutput)
+}
+
+type GetClickHouseEndpointPrivateIp struct {
+	// The instance's IP address in that network.
+	IpAddress string `pulumi:"ipAddress"`
+	// The ID of the private network.
+	NetworkId string `pulumi:"networkId"`
+}
+
+// GetClickHouseEndpointPrivateIpInput is an input type that accepts GetClickHouseEndpointPrivateIpArgs and GetClickHouseEndpointPrivateIpOutput values.
+// You can construct a concrete instance of `GetClickHouseEndpointPrivateIpInput` via:
+//
+//	GetClickHouseEndpointPrivateIpArgs{...}
+type GetClickHouseEndpointPrivateIpInput interface {
+	pulumi.Input
+
+	ToGetClickHouseEndpointPrivateIpOutput() GetClickHouseEndpointPrivateIpOutput
+	ToGetClickHouseEndpointPrivateIpOutputWithContext(context.Context) GetClickHouseEndpointPrivateIpOutput
+}
+
+type GetClickHouseEndpointPrivateIpArgs struct {
+	// The instance's IP address in that network.
+	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
+	// The ID of the private network.
+	NetworkId pulumi.StringInput `pulumi:"networkId"`
+}
+
+func (GetClickHouseEndpointPrivateIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClickHouseEndpointPrivateIp)(nil)).Elem()
+}
+
+func (i GetClickHouseEndpointPrivateIpArgs) ToGetClickHouseEndpointPrivateIpOutput() GetClickHouseEndpointPrivateIpOutput {
+	return i.ToGetClickHouseEndpointPrivateIpOutputWithContext(context.Background())
+}
+
+func (i GetClickHouseEndpointPrivateIpArgs) ToGetClickHouseEndpointPrivateIpOutputWithContext(ctx context.Context) GetClickHouseEndpointPrivateIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClickHouseEndpointPrivateIpOutput)
+}
+
+// GetClickHouseEndpointPrivateIpArrayInput is an input type that accepts GetClickHouseEndpointPrivateIpArray and GetClickHouseEndpointPrivateIpArrayOutput values.
+// You can construct a concrete instance of `GetClickHouseEndpointPrivateIpArrayInput` via:
+//
+//	GetClickHouseEndpointPrivateIpArray{ GetClickHouseEndpointPrivateIpArgs{...} }
+type GetClickHouseEndpointPrivateIpArrayInput interface {
+	pulumi.Input
+
+	ToGetClickHouseEndpointPrivateIpArrayOutput() GetClickHouseEndpointPrivateIpArrayOutput
+	ToGetClickHouseEndpointPrivateIpArrayOutputWithContext(context.Context) GetClickHouseEndpointPrivateIpArrayOutput
+}
+
+type GetClickHouseEndpointPrivateIpArray []GetClickHouseEndpointPrivateIpInput
+
+func (GetClickHouseEndpointPrivateIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClickHouseEndpointPrivateIp)(nil)).Elem()
+}
+
+func (i GetClickHouseEndpointPrivateIpArray) ToGetClickHouseEndpointPrivateIpArrayOutput() GetClickHouseEndpointPrivateIpArrayOutput {
+	return i.ToGetClickHouseEndpointPrivateIpArrayOutputWithContext(context.Background())
+}
+
+func (i GetClickHouseEndpointPrivateIpArray) ToGetClickHouseEndpointPrivateIpArrayOutputWithContext(ctx context.Context) GetClickHouseEndpointPrivateIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClickHouseEndpointPrivateIpArrayOutput)
+}
+
+type GetClickHouseEndpointPrivateIpOutput struct{ *pulumi.OutputState }
+
+func (GetClickHouseEndpointPrivateIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClickHouseEndpointPrivateIp)(nil)).Elem()
+}
+
+func (o GetClickHouseEndpointPrivateIpOutput) ToGetClickHouseEndpointPrivateIpOutput() GetClickHouseEndpointPrivateIpOutput {
+	return o
+}
+
+func (o GetClickHouseEndpointPrivateIpOutput) ToGetClickHouseEndpointPrivateIpOutputWithContext(ctx context.Context) GetClickHouseEndpointPrivateIpOutput {
+	return o
+}
+
+// The instance's IP address in that network.
+func (o GetClickHouseEndpointPrivateIpOutput) IpAddress() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClickHouseEndpointPrivateIp) string { return v.IpAddress }).(pulumi.StringOutput)
+}
+
+// The ID of the private network.
+func (o GetClickHouseEndpointPrivateIpOutput) NetworkId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClickHouseEndpointPrivateIp) string { return v.NetworkId }).(pulumi.StringOutput)
+}
+
+type GetClickHouseEndpointPrivateIpArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClickHouseEndpointPrivateIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClickHouseEndpointPrivateIp)(nil)).Elem()
+}
+
+func (o GetClickHouseEndpointPrivateIpArrayOutput) ToGetClickHouseEndpointPrivateIpArrayOutput() GetClickHouseEndpointPrivateIpArrayOutput {
+	return o
+}
+
+func (o GetClickHouseEndpointPrivateIpArrayOutput) ToGetClickHouseEndpointPrivateIpArrayOutputWithContext(ctx context.Context) GetClickHouseEndpointPrivateIpArrayOutput {
+	return o
+}
+
+func (o GetClickHouseEndpointPrivateIpArrayOutput) Index(i pulumi.IntInput) GetClickHouseEndpointPrivateIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClickHouseEndpointPrivateIp {
+		return vs[0].([]GetClickHouseEndpointPrivateIp)[vs[1].(int)]
+	}).(GetClickHouseEndpointPrivateIpOutput)
+}
+
+type GetClickHouseEndpointPublicIp struct {
+	// The public IP address.
+	Ip string `pulumi:"ip"`
+	// The address type, 'ipv4' or 'ipv6'.
+	Type string `pulumi:"type"`
+}
+
+// GetClickHouseEndpointPublicIpInput is an input type that accepts GetClickHouseEndpointPublicIpArgs and GetClickHouseEndpointPublicIpOutput values.
+// You can construct a concrete instance of `GetClickHouseEndpointPublicIpInput` via:
+//
+//	GetClickHouseEndpointPublicIpArgs{...}
+type GetClickHouseEndpointPublicIpInput interface {
+	pulumi.Input
+
+	ToGetClickHouseEndpointPublicIpOutput() GetClickHouseEndpointPublicIpOutput
+	ToGetClickHouseEndpointPublicIpOutputWithContext(context.Context) GetClickHouseEndpointPublicIpOutput
+}
+
+type GetClickHouseEndpointPublicIpArgs struct {
+	// The public IP address.
+	Ip pulumi.StringInput `pulumi:"ip"`
+	// The address type, 'ipv4' or 'ipv6'.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetClickHouseEndpointPublicIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClickHouseEndpointPublicIp)(nil)).Elem()
+}
+
+func (i GetClickHouseEndpointPublicIpArgs) ToGetClickHouseEndpointPublicIpOutput() GetClickHouseEndpointPublicIpOutput {
+	return i.ToGetClickHouseEndpointPublicIpOutputWithContext(context.Background())
+}
+
+func (i GetClickHouseEndpointPublicIpArgs) ToGetClickHouseEndpointPublicIpOutputWithContext(ctx context.Context) GetClickHouseEndpointPublicIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClickHouseEndpointPublicIpOutput)
+}
+
+// GetClickHouseEndpointPublicIpArrayInput is an input type that accepts GetClickHouseEndpointPublicIpArray and GetClickHouseEndpointPublicIpArrayOutput values.
+// You can construct a concrete instance of `GetClickHouseEndpointPublicIpArrayInput` via:
+//
+//	GetClickHouseEndpointPublicIpArray{ GetClickHouseEndpointPublicIpArgs{...} }
+type GetClickHouseEndpointPublicIpArrayInput interface {
+	pulumi.Input
+
+	ToGetClickHouseEndpointPublicIpArrayOutput() GetClickHouseEndpointPublicIpArrayOutput
+	ToGetClickHouseEndpointPublicIpArrayOutputWithContext(context.Context) GetClickHouseEndpointPublicIpArrayOutput
+}
+
+type GetClickHouseEndpointPublicIpArray []GetClickHouseEndpointPublicIpInput
+
+func (GetClickHouseEndpointPublicIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClickHouseEndpointPublicIp)(nil)).Elem()
+}
+
+func (i GetClickHouseEndpointPublicIpArray) ToGetClickHouseEndpointPublicIpArrayOutput() GetClickHouseEndpointPublicIpArrayOutput {
+	return i.ToGetClickHouseEndpointPublicIpArrayOutputWithContext(context.Background())
+}
+
+func (i GetClickHouseEndpointPublicIpArray) ToGetClickHouseEndpointPublicIpArrayOutputWithContext(ctx context.Context) GetClickHouseEndpointPublicIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClickHouseEndpointPublicIpArrayOutput)
+}
+
+type GetClickHouseEndpointPublicIpOutput struct{ *pulumi.OutputState }
+
+func (GetClickHouseEndpointPublicIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClickHouseEndpointPublicIp)(nil)).Elem()
+}
+
+func (o GetClickHouseEndpointPublicIpOutput) ToGetClickHouseEndpointPublicIpOutput() GetClickHouseEndpointPublicIpOutput {
+	return o
+}
+
+func (o GetClickHouseEndpointPublicIpOutput) ToGetClickHouseEndpointPublicIpOutputWithContext(ctx context.Context) GetClickHouseEndpointPublicIpOutput {
+	return o
+}
+
+// The public IP address.
+func (o GetClickHouseEndpointPublicIpOutput) Ip() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClickHouseEndpointPublicIp) string { return v.Ip }).(pulumi.StringOutput)
+}
+
+// The address type, 'ipv4' or 'ipv6'.
+func (o GetClickHouseEndpointPublicIpOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClickHouseEndpointPublicIp) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetClickHouseEndpointPublicIpArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClickHouseEndpointPublicIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClickHouseEndpointPublicIp)(nil)).Elem()
+}
+
+func (o GetClickHouseEndpointPublicIpArrayOutput) ToGetClickHouseEndpointPublicIpArrayOutput() GetClickHouseEndpointPublicIpArrayOutput {
+	return o
+}
+
+func (o GetClickHouseEndpointPublicIpArrayOutput) ToGetClickHouseEndpointPublicIpArrayOutputWithContext(ctx context.Context) GetClickHouseEndpointPublicIpArrayOutput {
+	return o
+}
+
+func (o GetClickHouseEndpointPublicIpArrayOutput) Index(i pulumi.IntInput) GetClickHouseEndpointPublicIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClickHouseEndpointPublicIp {
+		return vs[0].([]GetClickHouseEndpointPublicIp)[vs[1].(int)]
+	}).(GetClickHouseEndpointPublicIpOutput)
+}
+
+type GetClickHouseMember struct {
+	// When the member was created.
+	CreatedAt string `pulumi:"createdAt"`
+	// The disk space the member uses, in bytes.
+	DiskUsedBytes int `pulumi:"diskUsedBytes"`
+	// The member's ID.
+	Id string `pulumi:"id"`
+	// The member's addresses in the attached private networks.
+	PrivateIps []GetClickHouseMemberPrivateIp `pulumi:"privateIps"`
+	// The member's role, always 'primary'. Valid values: 'primary'.
+	Role string `pulumi:"role"`
+	// The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+	Status string `pulumi:"status"`
+}
+
+// GetClickHouseMemberInput is an input type that accepts GetClickHouseMemberArgs and GetClickHouseMemberOutput values.
+// You can construct a concrete instance of `GetClickHouseMemberInput` via:
+//
+//	GetClickHouseMemberArgs{...}
+type GetClickHouseMemberInput interface {
+	pulumi.Input
+
+	ToGetClickHouseMemberOutput() GetClickHouseMemberOutput
+	ToGetClickHouseMemberOutputWithContext(context.Context) GetClickHouseMemberOutput
+}
+
+type GetClickHouseMemberArgs struct {
+	// When the member was created.
+	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
+	// The disk space the member uses, in bytes.
+	DiskUsedBytes pulumi.IntInput `pulumi:"diskUsedBytes"`
+	// The member's ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The member's addresses in the attached private networks.
+	PrivateIps GetClickHouseMemberPrivateIpArrayInput `pulumi:"privateIps"`
+	// The member's role, always 'primary'. Valid values: 'primary'.
+	Role pulumi.StringInput `pulumi:"role"`
+	// The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+	Status pulumi.StringInput `pulumi:"status"`
+}
+
+func (GetClickHouseMemberArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClickHouseMember)(nil)).Elem()
+}
+
+func (i GetClickHouseMemberArgs) ToGetClickHouseMemberOutput() GetClickHouseMemberOutput {
+	return i.ToGetClickHouseMemberOutputWithContext(context.Background())
+}
+
+func (i GetClickHouseMemberArgs) ToGetClickHouseMemberOutputWithContext(ctx context.Context) GetClickHouseMemberOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClickHouseMemberOutput)
+}
+
+// GetClickHouseMemberArrayInput is an input type that accepts GetClickHouseMemberArray and GetClickHouseMemberArrayOutput values.
+// You can construct a concrete instance of `GetClickHouseMemberArrayInput` via:
+//
+//	GetClickHouseMemberArray{ GetClickHouseMemberArgs{...} }
+type GetClickHouseMemberArrayInput interface {
+	pulumi.Input
+
+	ToGetClickHouseMemberArrayOutput() GetClickHouseMemberArrayOutput
+	ToGetClickHouseMemberArrayOutputWithContext(context.Context) GetClickHouseMemberArrayOutput
+}
+
+type GetClickHouseMemberArray []GetClickHouseMemberInput
+
+func (GetClickHouseMemberArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClickHouseMember)(nil)).Elem()
+}
+
+func (i GetClickHouseMemberArray) ToGetClickHouseMemberArrayOutput() GetClickHouseMemberArrayOutput {
+	return i.ToGetClickHouseMemberArrayOutputWithContext(context.Background())
+}
+
+func (i GetClickHouseMemberArray) ToGetClickHouseMemberArrayOutputWithContext(ctx context.Context) GetClickHouseMemberArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClickHouseMemberArrayOutput)
+}
+
+type GetClickHouseMemberOutput struct{ *pulumi.OutputState }
+
+func (GetClickHouseMemberOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClickHouseMember)(nil)).Elem()
+}
+
+func (o GetClickHouseMemberOutput) ToGetClickHouseMemberOutput() GetClickHouseMemberOutput {
+	return o
+}
+
+func (o GetClickHouseMemberOutput) ToGetClickHouseMemberOutputWithContext(ctx context.Context) GetClickHouseMemberOutput {
+	return o
+}
+
+// When the member was created.
+func (o GetClickHouseMemberOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClickHouseMember) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+// The disk space the member uses, in bytes.
+func (o GetClickHouseMemberOutput) DiskUsedBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetClickHouseMember) int { return v.DiskUsedBytes }).(pulumi.IntOutput)
+}
+
+// The member's ID.
+func (o GetClickHouseMemberOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClickHouseMember) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The member's addresses in the attached private networks.
+func (o GetClickHouseMemberOutput) PrivateIps() GetClickHouseMemberPrivateIpArrayOutput {
+	return o.ApplyT(func(v GetClickHouseMember) []GetClickHouseMemberPrivateIp { return v.PrivateIps }).(GetClickHouseMemberPrivateIpArrayOutput)
+}
+
+// The member's role, always 'primary'. Valid values: 'primary'.
+func (o GetClickHouseMemberOutput) Role() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClickHouseMember) string { return v.Role }).(pulumi.StringOutput)
+}
+
+// The member's state. 'provisioning': We're creating the member. 'running': The member is up. 'down': The member doesn't respond.
+func (o GetClickHouseMemberOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClickHouseMember) string { return v.Status }).(pulumi.StringOutput)
+}
+
+type GetClickHouseMemberArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClickHouseMemberArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClickHouseMember)(nil)).Elem()
+}
+
+func (o GetClickHouseMemberArrayOutput) ToGetClickHouseMemberArrayOutput() GetClickHouseMemberArrayOutput {
+	return o
+}
+
+func (o GetClickHouseMemberArrayOutput) ToGetClickHouseMemberArrayOutputWithContext(ctx context.Context) GetClickHouseMemberArrayOutput {
+	return o
+}
+
+func (o GetClickHouseMemberArrayOutput) Index(i pulumi.IntInput) GetClickHouseMemberOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClickHouseMember {
+		return vs[0].([]GetClickHouseMember)[vs[1].(int)]
+	}).(GetClickHouseMemberOutput)
+}
+
+type GetClickHouseMemberPrivateIp struct {
+	// The member's IP address in that network.
+	IpAddress string `pulumi:"ipAddress"`
+	// The ID of the private network.
+	NetworkId string `pulumi:"networkId"`
+}
+
+// GetClickHouseMemberPrivateIpInput is an input type that accepts GetClickHouseMemberPrivateIpArgs and GetClickHouseMemberPrivateIpOutput values.
+// You can construct a concrete instance of `GetClickHouseMemberPrivateIpInput` via:
+//
+//	GetClickHouseMemberPrivateIpArgs{...}
+type GetClickHouseMemberPrivateIpInput interface {
+	pulumi.Input
+
+	ToGetClickHouseMemberPrivateIpOutput() GetClickHouseMemberPrivateIpOutput
+	ToGetClickHouseMemberPrivateIpOutputWithContext(context.Context) GetClickHouseMemberPrivateIpOutput
+}
+
+type GetClickHouseMemberPrivateIpArgs struct {
+	// The member's IP address in that network.
+	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
+	// The ID of the private network.
+	NetworkId pulumi.StringInput `pulumi:"networkId"`
+}
+
+func (GetClickHouseMemberPrivateIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClickHouseMemberPrivateIp)(nil)).Elem()
+}
+
+func (i GetClickHouseMemberPrivateIpArgs) ToGetClickHouseMemberPrivateIpOutput() GetClickHouseMemberPrivateIpOutput {
+	return i.ToGetClickHouseMemberPrivateIpOutputWithContext(context.Background())
+}
+
+func (i GetClickHouseMemberPrivateIpArgs) ToGetClickHouseMemberPrivateIpOutputWithContext(ctx context.Context) GetClickHouseMemberPrivateIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClickHouseMemberPrivateIpOutput)
+}
+
+// GetClickHouseMemberPrivateIpArrayInput is an input type that accepts GetClickHouseMemberPrivateIpArray and GetClickHouseMemberPrivateIpArrayOutput values.
+// You can construct a concrete instance of `GetClickHouseMemberPrivateIpArrayInput` via:
+//
+//	GetClickHouseMemberPrivateIpArray{ GetClickHouseMemberPrivateIpArgs{...} }
+type GetClickHouseMemberPrivateIpArrayInput interface {
+	pulumi.Input
+
+	ToGetClickHouseMemberPrivateIpArrayOutput() GetClickHouseMemberPrivateIpArrayOutput
+	ToGetClickHouseMemberPrivateIpArrayOutputWithContext(context.Context) GetClickHouseMemberPrivateIpArrayOutput
+}
+
+type GetClickHouseMemberPrivateIpArray []GetClickHouseMemberPrivateIpInput
+
+func (GetClickHouseMemberPrivateIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClickHouseMemberPrivateIp)(nil)).Elem()
+}
+
+func (i GetClickHouseMemberPrivateIpArray) ToGetClickHouseMemberPrivateIpArrayOutput() GetClickHouseMemberPrivateIpArrayOutput {
+	return i.ToGetClickHouseMemberPrivateIpArrayOutputWithContext(context.Background())
+}
+
+func (i GetClickHouseMemberPrivateIpArray) ToGetClickHouseMemberPrivateIpArrayOutputWithContext(ctx context.Context) GetClickHouseMemberPrivateIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClickHouseMemberPrivateIpArrayOutput)
+}
+
+type GetClickHouseMemberPrivateIpOutput struct{ *pulumi.OutputState }
+
+func (GetClickHouseMemberPrivateIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClickHouseMemberPrivateIp)(nil)).Elem()
+}
+
+func (o GetClickHouseMemberPrivateIpOutput) ToGetClickHouseMemberPrivateIpOutput() GetClickHouseMemberPrivateIpOutput {
+	return o
+}
+
+func (o GetClickHouseMemberPrivateIpOutput) ToGetClickHouseMemberPrivateIpOutputWithContext(ctx context.Context) GetClickHouseMemberPrivateIpOutput {
+	return o
+}
+
+// The member's IP address in that network.
+func (o GetClickHouseMemberPrivateIpOutput) IpAddress() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClickHouseMemberPrivateIp) string { return v.IpAddress }).(pulumi.StringOutput)
+}
+
+// The ID of the private network.
+func (o GetClickHouseMemberPrivateIpOutput) NetworkId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClickHouseMemberPrivateIp) string { return v.NetworkId }).(pulumi.StringOutput)
+}
+
+type GetClickHouseMemberPrivateIpArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClickHouseMemberPrivateIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClickHouseMemberPrivateIp)(nil)).Elem()
+}
+
+func (o GetClickHouseMemberPrivateIpArrayOutput) ToGetClickHouseMemberPrivateIpArrayOutput() GetClickHouseMemberPrivateIpArrayOutput {
+	return o
+}
+
+func (o GetClickHouseMemberPrivateIpArrayOutput) ToGetClickHouseMemberPrivateIpArrayOutputWithContext(ctx context.Context) GetClickHouseMemberPrivateIpArrayOutput {
+	return o
+}
+
+func (o GetClickHouseMemberPrivateIpArrayOutput) Index(i pulumi.IntInput) GetClickHouseMemberPrivateIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClickHouseMemberPrivateIp {
+		return vs[0].([]GetClickHouseMemberPrivateIp)[vs[1].(int)]
+	}).(GetClickHouseMemberPrivateIpOutput)
+}
+
 type GetCollectorConfiguration struct {
 	// How many events the collector's memory buffer holds before it moves them to disk. Defaults to 10000.
 	BufferMaxEvents int `pulumi:"bufferMaxEvents"`
@@ -30970,6 +41272,401 @@ func (o GetCollectorServiceFieldArrayOutput) Index(i pulumi.IntInput) GetCollect
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCollectorServiceField {
 		return vs[0].([]GetCollectorServiceField)[vs[1].(int)]
 	}).(GetCollectorServiceFieldOutput)
+}
+
+type GetCollectorTargetAnnotations struct {
+	// Where the collector gets the API key. Present only for 'elasticsearch' targets.
+	ApiKey GetCollectorTargetAnnotationsApiKey `pulumi:"apiKey"`
+	// The annotation keys that apply to the target, each with the Kubernetes object it's on. A key whose value isn't valid is listed too, and the collector ignores it.
+	Keys []GetCollectorTargetAnnotationsKey `pulumi:"keys"`
+	// Where the collector gets the password.
+	Password GetCollectorTargetAnnotationsPassword `pulumi:"password"`
+	// The connection scheme the collector uses, from an annotation or the default 'http'. Present only for 'elasticsearch' targets. Valid values: 'http', 'https'.
+	Scheme string `pulumi:"scheme"`
+	// The SSL mode the collector uses, from an annotation or the default 'disable'. Present only for 'postgres', 'pgbouncer' and 'pgcat' targets. 'disable': Connects without SSL. 'require': Connects over SSL without verifying the server's certificate. `verify-ca`: Connects over SSL and checks that a trusted certificate authority signed the server's certificate.
+	SslMode string `pulumi:"sslMode"`
+	// The TLS mode the collector uses, from an annotation or the default false. Present only for 'mysql' targets. false: Connects without TLS. true: Connects over TLS and verifies the server's certificate. `skip-verify`: Connects over TLS without verifying the server's certificate. 'preferred': Uses TLS when the server supports it, without verifying the server's certificate.
+	Tls string `pulumi:"tls"`
+	// Where the collector gets the username.
+	Username GetCollectorTargetAnnotationsUsername `pulumi:"username"`
+}
+
+// GetCollectorTargetAnnotationsInput is an input type that accepts GetCollectorTargetAnnotationsArgs and GetCollectorTargetAnnotationsOutput values.
+// You can construct a concrete instance of `GetCollectorTargetAnnotationsInput` via:
+//
+//	GetCollectorTargetAnnotationsArgs{...}
+type GetCollectorTargetAnnotationsInput interface {
+	pulumi.Input
+
+	ToGetCollectorTargetAnnotationsOutput() GetCollectorTargetAnnotationsOutput
+	ToGetCollectorTargetAnnotationsOutputWithContext(context.Context) GetCollectorTargetAnnotationsOutput
+}
+
+type GetCollectorTargetAnnotationsArgs struct {
+	// Where the collector gets the API key. Present only for 'elasticsearch' targets.
+	ApiKey GetCollectorTargetAnnotationsApiKeyInput `pulumi:"apiKey"`
+	// The annotation keys that apply to the target, each with the Kubernetes object it's on. A key whose value isn't valid is listed too, and the collector ignores it.
+	Keys GetCollectorTargetAnnotationsKeyArrayInput `pulumi:"keys"`
+	// Where the collector gets the password.
+	Password GetCollectorTargetAnnotationsPasswordInput `pulumi:"password"`
+	// The connection scheme the collector uses, from an annotation or the default 'http'. Present only for 'elasticsearch' targets. Valid values: 'http', 'https'.
+	Scheme pulumi.StringInput `pulumi:"scheme"`
+	// The SSL mode the collector uses, from an annotation or the default 'disable'. Present only for 'postgres', 'pgbouncer' and 'pgcat' targets. 'disable': Connects without SSL. 'require': Connects over SSL without verifying the server's certificate. `verify-ca`: Connects over SSL and checks that a trusted certificate authority signed the server's certificate.
+	SslMode pulumi.StringInput `pulumi:"sslMode"`
+	// The TLS mode the collector uses, from an annotation or the default false. Present only for 'mysql' targets. false: Connects without TLS. true: Connects over TLS and verifies the server's certificate. `skip-verify`: Connects over TLS without verifying the server's certificate. 'preferred': Uses TLS when the server supports it, without verifying the server's certificate.
+	Tls pulumi.StringInput `pulumi:"tls"`
+	// Where the collector gets the username.
+	Username GetCollectorTargetAnnotationsUsernameInput `pulumi:"username"`
+}
+
+func (GetCollectorTargetAnnotationsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCollectorTargetAnnotations)(nil)).Elem()
+}
+
+func (i GetCollectorTargetAnnotationsArgs) ToGetCollectorTargetAnnotationsOutput() GetCollectorTargetAnnotationsOutput {
+	return i.ToGetCollectorTargetAnnotationsOutputWithContext(context.Background())
+}
+
+func (i GetCollectorTargetAnnotationsArgs) ToGetCollectorTargetAnnotationsOutputWithContext(ctx context.Context) GetCollectorTargetAnnotationsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCollectorTargetAnnotationsOutput)
+}
+
+type GetCollectorTargetAnnotationsOutput struct{ *pulumi.OutputState }
+
+func (GetCollectorTargetAnnotationsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCollectorTargetAnnotations)(nil)).Elem()
+}
+
+func (o GetCollectorTargetAnnotationsOutput) ToGetCollectorTargetAnnotationsOutput() GetCollectorTargetAnnotationsOutput {
+	return o
+}
+
+func (o GetCollectorTargetAnnotationsOutput) ToGetCollectorTargetAnnotationsOutputWithContext(ctx context.Context) GetCollectorTargetAnnotationsOutput {
+	return o
+}
+
+// Where the collector gets the API key. Present only for 'elasticsearch' targets.
+func (o GetCollectorTargetAnnotationsOutput) ApiKey() GetCollectorTargetAnnotationsApiKeyOutput {
+	return o.ApplyT(func(v GetCollectorTargetAnnotations) GetCollectorTargetAnnotationsApiKey { return v.ApiKey }).(GetCollectorTargetAnnotationsApiKeyOutput)
+}
+
+// The annotation keys that apply to the target, each with the Kubernetes object it's on. A key whose value isn't valid is listed too, and the collector ignores it.
+func (o GetCollectorTargetAnnotationsOutput) Keys() GetCollectorTargetAnnotationsKeyArrayOutput {
+	return o.ApplyT(func(v GetCollectorTargetAnnotations) []GetCollectorTargetAnnotationsKey { return v.Keys }).(GetCollectorTargetAnnotationsKeyArrayOutput)
+}
+
+// Where the collector gets the password.
+func (o GetCollectorTargetAnnotationsOutput) Password() GetCollectorTargetAnnotationsPasswordOutput {
+	return o.ApplyT(func(v GetCollectorTargetAnnotations) GetCollectorTargetAnnotationsPassword { return v.Password }).(GetCollectorTargetAnnotationsPasswordOutput)
+}
+
+// The connection scheme the collector uses, from an annotation or the default 'http'. Present only for 'elasticsearch' targets. Valid values: 'http', 'https'.
+func (o GetCollectorTargetAnnotationsOutput) Scheme() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCollectorTargetAnnotations) string { return v.Scheme }).(pulumi.StringOutput)
+}
+
+// The SSL mode the collector uses, from an annotation or the default 'disable'. Present only for 'postgres', 'pgbouncer' and 'pgcat' targets. 'disable': Connects without SSL. 'require': Connects over SSL without verifying the server's certificate. `verify-ca`: Connects over SSL and checks that a trusted certificate authority signed the server's certificate.
+func (o GetCollectorTargetAnnotationsOutput) SslMode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCollectorTargetAnnotations) string { return v.SslMode }).(pulumi.StringOutput)
+}
+
+// The TLS mode the collector uses, from an annotation or the default false. Present only for 'mysql' targets. false: Connects without TLS. true: Connects over TLS and verifies the server's certificate. `skip-verify`: Connects over TLS without verifying the server's certificate. 'preferred': Uses TLS when the server supports it, without verifying the server's certificate.
+func (o GetCollectorTargetAnnotationsOutput) Tls() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCollectorTargetAnnotations) string { return v.Tls }).(pulumi.StringOutput)
+}
+
+// Where the collector gets the username.
+func (o GetCollectorTargetAnnotationsOutput) Username() GetCollectorTargetAnnotationsUsernameOutput {
+	return o.ApplyT(func(v GetCollectorTargetAnnotations) GetCollectorTargetAnnotationsUsername { return v.Username }).(GetCollectorTargetAnnotationsUsernameOutput)
+}
+
+type GetCollectorTargetAnnotationsApiKey struct {
+	// Where the value comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the value directly. 'secret': The value comes from a Kubernetes Secret.
+	Source string `pulumi:"source"`
+}
+
+// GetCollectorTargetAnnotationsApiKeyInput is an input type that accepts GetCollectorTargetAnnotationsApiKeyArgs and GetCollectorTargetAnnotationsApiKeyOutput values.
+// You can construct a concrete instance of `GetCollectorTargetAnnotationsApiKeyInput` via:
+//
+//	GetCollectorTargetAnnotationsApiKeyArgs{...}
+type GetCollectorTargetAnnotationsApiKeyInput interface {
+	pulumi.Input
+
+	ToGetCollectorTargetAnnotationsApiKeyOutput() GetCollectorTargetAnnotationsApiKeyOutput
+	ToGetCollectorTargetAnnotationsApiKeyOutputWithContext(context.Context) GetCollectorTargetAnnotationsApiKeyOutput
+}
+
+type GetCollectorTargetAnnotationsApiKeyArgs struct {
+	// Where the value comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the value directly. 'secret': The value comes from a Kubernetes Secret.
+	Source pulumi.StringInput `pulumi:"source"`
+}
+
+func (GetCollectorTargetAnnotationsApiKeyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCollectorTargetAnnotationsApiKey)(nil)).Elem()
+}
+
+func (i GetCollectorTargetAnnotationsApiKeyArgs) ToGetCollectorTargetAnnotationsApiKeyOutput() GetCollectorTargetAnnotationsApiKeyOutput {
+	return i.ToGetCollectorTargetAnnotationsApiKeyOutputWithContext(context.Background())
+}
+
+func (i GetCollectorTargetAnnotationsApiKeyArgs) ToGetCollectorTargetAnnotationsApiKeyOutputWithContext(ctx context.Context) GetCollectorTargetAnnotationsApiKeyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCollectorTargetAnnotationsApiKeyOutput)
+}
+
+type GetCollectorTargetAnnotationsApiKeyOutput struct{ *pulumi.OutputState }
+
+func (GetCollectorTargetAnnotationsApiKeyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCollectorTargetAnnotationsApiKey)(nil)).Elem()
+}
+
+func (o GetCollectorTargetAnnotationsApiKeyOutput) ToGetCollectorTargetAnnotationsApiKeyOutput() GetCollectorTargetAnnotationsApiKeyOutput {
+	return o
+}
+
+func (o GetCollectorTargetAnnotationsApiKeyOutput) ToGetCollectorTargetAnnotationsApiKeyOutputWithContext(ctx context.Context) GetCollectorTargetAnnotationsApiKeyOutput {
+	return o
+}
+
+// Where the value comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the value directly. 'secret': The value comes from a Kubernetes Secret.
+func (o GetCollectorTargetAnnotationsApiKeyOutput) Source() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCollectorTargetAnnotationsApiKey) string { return v.Source }).(pulumi.StringOutput)
+}
+
+type GetCollectorTargetAnnotationsKey struct {
+	// The annotation key, such as `betterstack.com/postgres-secret-name`.
+	Key string `pulumi:"key"`
+	// The kind of Kubernetes object the annotation is on, or null for an object of another kind. Valid values: `Deployment`, `StatefulSet`, `DaemonSet`, `Namespace`.
+	Kind string `pulumi:"kind"`
+	// The name of the object. When `kind` is null, `name` holds the object's full reference, such as `shop/CronJob/backup`.
+	Name string `pulumi:"name"`
+	// The namespace of the object. Present only for a `Deployment`, `StatefulSet` or `DaemonSet`.
+	Namespace string `pulumi:"namespace"`
+}
+
+// GetCollectorTargetAnnotationsKeyInput is an input type that accepts GetCollectorTargetAnnotationsKeyArgs and GetCollectorTargetAnnotationsKeyOutput values.
+// You can construct a concrete instance of `GetCollectorTargetAnnotationsKeyInput` via:
+//
+//	GetCollectorTargetAnnotationsKeyArgs{...}
+type GetCollectorTargetAnnotationsKeyInput interface {
+	pulumi.Input
+
+	ToGetCollectorTargetAnnotationsKeyOutput() GetCollectorTargetAnnotationsKeyOutput
+	ToGetCollectorTargetAnnotationsKeyOutputWithContext(context.Context) GetCollectorTargetAnnotationsKeyOutput
+}
+
+type GetCollectorTargetAnnotationsKeyArgs struct {
+	// The annotation key, such as `betterstack.com/postgres-secret-name`.
+	Key pulumi.StringInput `pulumi:"key"`
+	// The kind of Kubernetes object the annotation is on, or null for an object of another kind. Valid values: `Deployment`, `StatefulSet`, `DaemonSet`, `Namespace`.
+	Kind pulumi.StringInput `pulumi:"kind"`
+	// The name of the object. When `kind` is null, `name` holds the object's full reference, such as `shop/CronJob/backup`.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The namespace of the object. Present only for a `Deployment`, `StatefulSet` or `DaemonSet`.
+	Namespace pulumi.StringInput `pulumi:"namespace"`
+}
+
+func (GetCollectorTargetAnnotationsKeyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCollectorTargetAnnotationsKey)(nil)).Elem()
+}
+
+func (i GetCollectorTargetAnnotationsKeyArgs) ToGetCollectorTargetAnnotationsKeyOutput() GetCollectorTargetAnnotationsKeyOutput {
+	return i.ToGetCollectorTargetAnnotationsKeyOutputWithContext(context.Background())
+}
+
+func (i GetCollectorTargetAnnotationsKeyArgs) ToGetCollectorTargetAnnotationsKeyOutputWithContext(ctx context.Context) GetCollectorTargetAnnotationsKeyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCollectorTargetAnnotationsKeyOutput)
+}
+
+// GetCollectorTargetAnnotationsKeyArrayInput is an input type that accepts GetCollectorTargetAnnotationsKeyArray and GetCollectorTargetAnnotationsKeyArrayOutput values.
+// You can construct a concrete instance of `GetCollectorTargetAnnotationsKeyArrayInput` via:
+//
+//	GetCollectorTargetAnnotationsKeyArray{ GetCollectorTargetAnnotationsKeyArgs{...} }
+type GetCollectorTargetAnnotationsKeyArrayInput interface {
+	pulumi.Input
+
+	ToGetCollectorTargetAnnotationsKeyArrayOutput() GetCollectorTargetAnnotationsKeyArrayOutput
+	ToGetCollectorTargetAnnotationsKeyArrayOutputWithContext(context.Context) GetCollectorTargetAnnotationsKeyArrayOutput
+}
+
+type GetCollectorTargetAnnotationsKeyArray []GetCollectorTargetAnnotationsKeyInput
+
+func (GetCollectorTargetAnnotationsKeyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCollectorTargetAnnotationsKey)(nil)).Elem()
+}
+
+func (i GetCollectorTargetAnnotationsKeyArray) ToGetCollectorTargetAnnotationsKeyArrayOutput() GetCollectorTargetAnnotationsKeyArrayOutput {
+	return i.ToGetCollectorTargetAnnotationsKeyArrayOutputWithContext(context.Background())
+}
+
+func (i GetCollectorTargetAnnotationsKeyArray) ToGetCollectorTargetAnnotationsKeyArrayOutputWithContext(ctx context.Context) GetCollectorTargetAnnotationsKeyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCollectorTargetAnnotationsKeyArrayOutput)
+}
+
+type GetCollectorTargetAnnotationsKeyOutput struct{ *pulumi.OutputState }
+
+func (GetCollectorTargetAnnotationsKeyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCollectorTargetAnnotationsKey)(nil)).Elem()
+}
+
+func (o GetCollectorTargetAnnotationsKeyOutput) ToGetCollectorTargetAnnotationsKeyOutput() GetCollectorTargetAnnotationsKeyOutput {
+	return o
+}
+
+func (o GetCollectorTargetAnnotationsKeyOutput) ToGetCollectorTargetAnnotationsKeyOutputWithContext(ctx context.Context) GetCollectorTargetAnnotationsKeyOutput {
+	return o
+}
+
+// The annotation key, such as `betterstack.com/postgres-secret-name`.
+func (o GetCollectorTargetAnnotationsKeyOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCollectorTargetAnnotationsKey) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// The kind of Kubernetes object the annotation is on, or null for an object of another kind. Valid values: `Deployment`, `StatefulSet`, `DaemonSet`, `Namespace`.
+func (o GetCollectorTargetAnnotationsKeyOutput) Kind() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCollectorTargetAnnotationsKey) string { return v.Kind }).(pulumi.StringOutput)
+}
+
+// The name of the object. When `kind` is null, `name` holds the object's full reference, such as `shop/CronJob/backup`.
+func (o GetCollectorTargetAnnotationsKeyOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCollectorTargetAnnotationsKey) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The namespace of the object. Present only for a `Deployment`, `StatefulSet` or `DaemonSet`.
+func (o GetCollectorTargetAnnotationsKeyOutput) Namespace() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCollectorTargetAnnotationsKey) string { return v.Namespace }).(pulumi.StringOutput)
+}
+
+type GetCollectorTargetAnnotationsKeyArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCollectorTargetAnnotationsKeyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCollectorTargetAnnotationsKey)(nil)).Elem()
+}
+
+func (o GetCollectorTargetAnnotationsKeyArrayOutput) ToGetCollectorTargetAnnotationsKeyArrayOutput() GetCollectorTargetAnnotationsKeyArrayOutput {
+	return o
+}
+
+func (o GetCollectorTargetAnnotationsKeyArrayOutput) ToGetCollectorTargetAnnotationsKeyArrayOutputWithContext(ctx context.Context) GetCollectorTargetAnnotationsKeyArrayOutput {
+	return o
+}
+
+func (o GetCollectorTargetAnnotationsKeyArrayOutput) Index(i pulumi.IntInput) GetCollectorTargetAnnotationsKeyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCollectorTargetAnnotationsKey {
+		return vs[0].([]GetCollectorTargetAnnotationsKey)[vs[1].(int)]
+	}).(GetCollectorTargetAnnotationsKeyOutput)
+}
+
+type GetCollectorTargetAnnotationsPassword struct {
+	// Where the password comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the password directly. 'secret': The password comes from a Kubernetes Secret.
+	Source string `pulumi:"source"`
+}
+
+// GetCollectorTargetAnnotationsPasswordInput is an input type that accepts GetCollectorTargetAnnotationsPasswordArgs and GetCollectorTargetAnnotationsPasswordOutput values.
+// You can construct a concrete instance of `GetCollectorTargetAnnotationsPasswordInput` via:
+//
+//	GetCollectorTargetAnnotationsPasswordArgs{...}
+type GetCollectorTargetAnnotationsPasswordInput interface {
+	pulumi.Input
+
+	ToGetCollectorTargetAnnotationsPasswordOutput() GetCollectorTargetAnnotationsPasswordOutput
+	ToGetCollectorTargetAnnotationsPasswordOutputWithContext(context.Context) GetCollectorTargetAnnotationsPasswordOutput
+}
+
+type GetCollectorTargetAnnotationsPasswordArgs struct {
+	// Where the password comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the password directly. 'secret': The password comes from a Kubernetes Secret.
+	Source pulumi.StringInput `pulumi:"source"`
+}
+
+func (GetCollectorTargetAnnotationsPasswordArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCollectorTargetAnnotationsPassword)(nil)).Elem()
+}
+
+func (i GetCollectorTargetAnnotationsPasswordArgs) ToGetCollectorTargetAnnotationsPasswordOutput() GetCollectorTargetAnnotationsPasswordOutput {
+	return i.ToGetCollectorTargetAnnotationsPasswordOutputWithContext(context.Background())
+}
+
+func (i GetCollectorTargetAnnotationsPasswordArgs) ToGetCollectorTargetAnnotationsPasswordOutputWithContext(ctx context.Context) GetCollectorTargetAnnotationsPasswordOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCollectorTargetAnnotationsPasswordOutput)
+}
+
+type GetCollectorTargetAnnotationsPasswordOutput struct{ *pulumi.OutputState }
+
+func (GetCollectorTargetAnnotationsPasswordOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCollectorTargetAnnotationsPassword)(nil)).Elem()
+}
+
+func (o GetCollectorTargetAnnotationsPasswordOutput) ToGetCollectorTargetAnnotationsPasswordOutput() GetCollectorTargetAnnotationsPasswordOutput {
+	return o
+}
+
+func (o GetCollectorTargetAnnotationsPasswordOutput) ToGetCollectorTargetAnnotationsPasswordOutputWithContext(ctx context.Context) GetCollectorTargetAnnotationsPasswordOutput {
+	return o
+}
+
+// Where the password comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the password directly. 'secret': The password comes from a Kubernetes Secret.
+func (o GetCollectorTargetAnnotationsPasswordOutput) Source() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCollectorTargetAnnotationsPassword) string { return v.Source }).(pulumi.StringOutput)
+}
+
+type GetCollectorTargetAnnotationsUsername struct {
+	// Where the username comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the username directly. 'secret': The username comes from a Kubernetes Secret.
+	Source string `pulumi:"source"`
+	// The username when an annotation sets it directly, or null otherwise.
+	Value string `pulumi:"value"`
+}
+
+// GetCollectorTargetAnnotationsUsernameInput is an input type that accepts GetCollectorTargetAnnotationsUsernameArgs and GetCollectorTargetAnnotationsUsernameOutput values.
+// You can construct a concrete instance of `GetCollectorTargetAnnotationsUsernameInput` via:
+//
+//	GetCollectorTargetAnnotationsUsernameArgs{...}
+type GetCollectorTargetAnnotationsUsernameInput interface {
+	pulumi.Input
+
+	ToGetCollectorTargetAnnotationsUsernameOutput() GetCollectorTargetAnnotationsUsernameOutput
+	ToGetCollectorTargetAnnotationsUsernameOutputWithContext(context.Context) GetCollectorTargetAnnotationsUsernameOutput
+}
+
+type GetCollectorTargetAnnotationsUsernameArgs struct {
+	// Where the username comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the username directly. 'secret': The username comes from a Kubernetes Secret.
+	Source pulumi.StringInput `pulumi:"source"`
+	// The username when an annotation sets it directly, or null otherwise.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetCollectorTargetAnnotationsUsernameArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCollectorTargetAnnotationsUsername)(nil)).Elem()
+}
+
+func (i GetCollectorTargetAnnotationsUsernameArgs) ToGetCollectorTargetAnnotationsUsernameOutput() GetCollectorTargetAnnotationsUsernameOutput {
+	return i.ToGetCollectorTargetAnnotationsUsernameOutputWithContext(context.Background())
+}
+
+func (i GetCollectorTargetAnnotationsUsernameArgs) ToGetCollectorTargetAnnotationsUsernameOutputWithContext(ctx context.Context) GetCollectorTargetAnnotationsUsernameOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCollectorTargetAnnotationsUsernameOutput)
+}
+
+type GetCollectorTargetAnnotationsUsernameOutput struct{ *pulumi.OutputState }
+
+func (GetCollectorTargetAnnotationsUsernameOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCollectorTargetAnnotationsUsername)(nil)).Elem()
+}
+
+func (o GetCollectorTargetAnnotationsUsernameOutput) ToGetCollectorTargetAnnotationsUsernameOutput() GetCollectorTargetAnnotationsUsernameOutput {
+	return o
+}
+
+func (o GetCollectorTargetAnnotationsUsernameOutput) ToGetCollectorTargetAnnotationsUsernameOutputWithContext(ctx context.Context) GetCollectorTargetAnnotationsUsernameOutput {
+	return o
+}
+
+// Where the username comes from, or null when no annotation sets it. With null, the collector connects without the credential. 'annotation': An annotation sets the username directly. 'secret': The username comes from a Kubernetes Secret.
+func (o GetCollectorTargetAnnotationsUsernameOutput) Source() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCollectorTargetAnnotationsUsername) string { return v.Source }).(pulumi.StringOutput)
+}
+
+// The username when an annotation sets it directly, or null otherwise.
+func (o GetCollectorTargetAnnotationsUsernameOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCollectorTargetAnnotationsUsername) string { return v.Value }).(pulumi.StringOutput)
 }
 
 type GetConnectionCluster struct {
@@ -41752,6 +52449,148 @@ func (o GetExplorationVariableStructuredValueFilterArrayOutput) Index(i pulumi.I
 	}).(GetExplorationVariableStructuredValueFilterOutput)
 }
 
+type GetFirewallRuleSummary struct {
+	// Which traffic the rule matches, 'inbound' or 'outbound'.
+	Direction string `pulumi:"direction"`
+	// The rule's ID, a UUID.
+	Id string `pulumi:"id"`
+	// The addresses the rule applies to, in CIDR notation.
+	IpAddresses []string `pulumi:"ipAddresses"`
+	// The first port of the range.
+	PortFrom int `pulumi:"portFrom"`
+	// The last port of the range, or null when the rule matches only `portFrom`.
+	PortTo int `pulumi:"portTo"`
+	// The IP protocol the rule matches. 'any' matches every protocol.
+	Protocol string `pulumi:"protocol"`
+}
+
+// GetFirewallRuleSummaryInput is an input type that accepts GetFirewallRuleSummaryArgs and GetFirewallRuleSummaryOutput values.
+// You can construct a concrete instance of `GetFirewallRuleSummaryInput` via:
+//
+//	GetFirewallRuleSummaryArgs{...}
+type GetFirewallRuleSummaryInput interface {
+	pulumi.Input
+
+	ToGetFirewallRuleSummaryOutput() GetFirewallRuleSummaryOutput
+	ToGetFirewallRuleSummaryOutputWithContext(context.Context) GetFirewallRuleSummaryOutput
+}
+
+type GetFirewallRuleSummaryArgs struct {
+	// Which traffic the rule matches, 'inbound' or 'outbound'.
+	Direction pulumi.StringInput `pulumi:"direction"`
+	// The rule's ID, a UUID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The addresses the rule applies to, in CIDR notation.
+	IpAddresses pulumi.StringArrayInput `pulumi:"ipAddresses"`
+	// The first port of the range.
+	PortFrom pulumi.IntInput `pulumi:"portFrom"`
+	// The last port of the range, or null when the rule matches only `portFrom`.
+	PortTo pulumi.IntInput `pulumi:"portTo"`
+	// The IP protocol the rule matches. 'any' matches every protocol.
+	Protocol pulumi.StringInput `pulumi:"protocol"`
+}
+
+func (GetFirewallRuleSummaryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFirewallRuleSummary)(nil)).Elem()
+}
+
+func (i GetFirewallRuleSummaryArgs) ToGetFirewallRuleSummaryOutput() GetFirewallRuleSummaryOutput {
+	return i.ToGetFirewallRuleSummaryOutputWithContext(context.Background())
+}
+
+func (i GetFirewallRuleSummaryArgs) ToGetFirewallRuleSummaryOutputWithContext(ctx context.Context) GetFirewallRuleSummaryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFirewallRuleSummaryOutput)
+}
+
+// GetFirewallRuleSummaryArrayInput is an input type that accepts GetFirewallRuleSummaryArray and GetFirewallRuleSummaryArrayOutput values.
+// You can construct a concrete instance of `GetFirewallRuleSummaryArrayInput` via:
+//
+//	GetFirewallRuleSummaryArray{ GetFirewallRuleSummaryArgs{...} }
+type GetFirewallRuleSummaryArrayInput interface {
+	pulumi.Input
+
+	ToGetFirewallRuleSummaryArrayOutput() GetFirewallRuleSummaryArrayOutput
+	ToGetFirewallRuleSummaryArrayOutputWithContext(context.Context) GetFirewallRuleSummaryArrayOutput
+}
+
+type GetFirewallRuleSummaryArray []GetFirewallRuleSummaryInput
+
+func (GetFirewallRuleSummaryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFirewallRuleSummary)(nil)).Elem()
+}
+
+func (i GetFirewallRuleSummaryArray) ToGetFirewallRuleSummaryArrayOutput() GetFirewallRuleSummaryArrayOutput {
+	return i.ToGetFirewallRuleSummaryArrayOutputWithContext(context.Background())
+}
+
+func (i GetFirewallRuleSummaryArray) ToGetFirewallRuleSummaryArrayOutputWithContext(ctx context.Context) GetFirewallRuleSummaryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFirewallRuleSummaryArrayOutput)
+}
+
+type GetFirewallRuleSummaryOutput struct{ *pulumi.OutputState }
+
+func (GetFirewallRuleSummaryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFirewallRuleSummary)(nil)).Elem()
+}
+
+func (o GetFirewallRuleSummaryOutput) ToGetFirewallRuleSummaryOutput() GetFirewallRuleSummaryOutput {
+	return o
+}
+
+func (o GetFirewallRuleSummaryOutput) ToGetFirewallRuleSummaryOutputWithContext(ctx context.Context) GetFirewallRuleSummaryOutput {
+	return o
+}
+
+// Which traffic the rule matches, 'inbound' or 'outbound'.
+func (o GetFirewallRuleSummaryOutput) Direction() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFirewallRuleSummary) string { return v.Direction }).(pulumi.StringOutput)
+}
+
+// The rule's ID, a UUID.
+func (o GetFirewallRuleSummaryOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFirewallRuleSummary) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The addresses the rule applies to, in CIDR notation.
+func (o GetFirewallRuleSummaryOutput) IpAddresses() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetFirewallRuleSummary) []string { return v.IpAddresses }).(pulumi.StringArrayOutput)
+}
+
+// The first port of the range.
+func (o GetFirewallRuleSummaryOutput) PortFrom() pulumi.IntOutput {
+	return o.ApplyT(func(v GetFirewallRuleSummary) int { return v.PortFrom }).(pulumi.IntOutput)
+}
+
+// The last port of the range, or null when the rule matches only `portFrom`.
+func (o GetFirewallRuleSummaryOutput) PortTo() pulumi.IntOutput {
+	return o.ApplyT(func(v GetFirewallRuleSummary) int { return v.PortTo }).(pulumi.IntOutput)
+}
+
+// The IP protocol the rule matches. 'any' matches every protocol.
+func (o GetFirewallRuleSummaryOutput) Protocol() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFirewallRuleSummary) string { return v.Protocol }).(pulumi.StringOutput)
+}
+
+type GetFirewallRuleSummaryArrayOutput struct{ *pulumi.OutputState }
+
+func (GetFirewallRuleSummaryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFirewallRuleSummary)(nil)).Elem()
+}
+
+func (o GetFirewallRuleSummaryArrayOutput) ToGetFirewallRuleSummaryArrayOutput() GetFirewallRuleSummaryArrayOutput {
+	return o
+}
+
+func (o GetFirewallRuleSummaryArrayOutput) ToGetFirewallRuleSummaryArrayOutputWithContext(ctx context.Context) GetFirewallRuleSummaryArrayOutput {
+	return o
+}
+
+func (o GetFirewallRuleSummaryArrayOutput) Index(i pulumi.IntInput) GetFirewallRuleSummaryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetFirewallRuleSummary {
+		return vs[0].([]GetFirewallRuleSummary)[vs[1].(int)]
+	}).(GetFirewallRuleSummaryOutput)
+}
+
 type GetHeartbeatMetadata struct {
 	Values []GetHeartbeatMetadataValue `pulumi:"values"`
 }
@@ -47746,25 +58585,25 @@ func (o GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateHeadersTempla
 }
 
 type GetIncidentsSlackIntegrationAlertOption struct {
-	// Whether to alert the team by phone call. Only on 'team' entries.
+	// Whether to notify the team by phone call. Only on 'team' entries.
 	Call bool `pulumi:"call"`
-	// Whether to alert the team by critical push notification. Only on 'team' entries.
+	// Whether to send the team a critical alert. Only on 'team' entries.
 	CriticalAlert bool `pulumi:"criticalAlert"`
-	// Whether to alert the team by e-mail. Only on 'team' entries.
+	// Whether to notify the team by e-mail. Only on 'team' entries.
 	Email bool `pulumi:"email"`
 	// A team's ID from [List teams](https://betterstack.com/docs/uptime/api/teams/list/), such as 't123', or an escalation policy's ID from [List escalation policies](https://betterstack.com/docs/uptime/api/list-all-escalation-policies/).
 	Id string `pulumi:"id"`
 	// Team or escalation policy name.
 	Name string `pulumi:"name"`
-	// Whether to alert the team by push notification. Only on 'team' entries.
+	// Whether to send the team a push notification. Only on 'team' entries.
 	Push bool `pulumi:"push"`
-	// Whether to alert the team by SMS. Only on 'team' entries.
+	// Whether to notify the team by SMS. Only on 'team' entries.
 	Sms bool `pulumi:"sms"`
 	// The escalation policy's team, as its team ID such as 't123'. Only on policy entries.
 	TeamId string `pulumi:"teamId"`
 	// The escalation policy's team name. Only on policy entries.
 	TeamName string `pulumi:"teamName"`
-	// Type of routing target. 'team': A team, alerted through the channels turned on in this entry. 'policy': An escalation policy. Responses use this value. 'escalation_policy': An escalation policy. Requests accept it as well as 'policy'.
+	// Type of routing target. 'team': A team, notified through the channels turned on in this entry. 'policy': An escalation policy. 'escalation_policy': An escalation policy, the same as 'policy'.
 	Type string `pulumi:"type"`
 }
 
@@ -47780,25 +58619,25 @@ type GetIncidentsSlackIntegrationAlertOptionInput interface {
 }
 
 type GetIncidentsSlackIntegrationAlertOptionArgs struct {
-	// Whether to alert the team by phone call. Only on 'team' entries.
+	// Whether to notify the team by phone call. Only on 'team' entries.
 	Call pulumi.BoolInput `pulumi:"call"`
-	// Whether to alert the team by critical push notification. Only on 'team' entries.
+	// Whether to send the team a critical alert. Only on 'team' entries.
 	CriticalAlert pulumi.BoolInput `pulumi:"criticalAlert"`
-	// Whether to alert the team by e-mail. Only on 'team' entries.
+	// Whether to notify the team by e-mail. Only on 'team' entries.
 	Email pulumi.BoolInput `pulumi:"email"`
 	// A team's ID from [List teams](https://betterstack.com/docs/uptime/api/teams/list/), such as 't123', or an escalation policy's ID from [List escalation policies](https://betterstack.com/docs/uptime/api/list-all-escalation-policies/).
 	Id pulumi.StringInput `pulumi:"id"`
 	// Team or escalation policy name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Whether to alert the team by push notification. Only on 'team' entries.
+	// Whether to send the team a push notification. Only on 'team' entries.
 	Push pulumi.BoolInput `pulumi:"push"`
-	// Whether to alert the team by SMS. Only on 'team' entries.
+	// Whether to notify the team by SMS. Only on 'team' entries.
 	Sms pulumi.BoolInput `pulumi:"sms"`
 	// The escalation policy's team, as its team ID such as 't123'. Only on policy entries.
 	TeamId pulumi.StringInput `pulumi:"teamId"`
 	// The escalation policy's team name. Only on policy entries.
 	TeamName pulumi.StringInput `pulumi:"teamName"`
-	// Type of routing target. 'team': A team, alerted through the channels turned on in this entry. 'policy': An escalation policy. Responses use this value. 'escalation_policy': An escalation policy. Requests accept it as well as 'policy'.
+	// Type of routing target. 'team': A team, notified through the channels turned on in this entry. 'policy': An escalation policy. 'escalation_policy': An escalation policy, the same as 'policy'.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -47853,17 +58692,17 @@ func (o GetIncidentsSlackIntegrationAlertOptionOutput) ToGetIncidentsSlackIntegr
 	return o
 }
 
-// Whether to alert the team by phone call. Only on 'team' entries.
+// Whether to notify the team by phone call. Only on 'team' entries.
 func (o GetIncidentsSlackIntegrationAlertOptionOutput) Call() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetIncidentsSlackIntegrationAlertOption) bool { return v.Call }).(pulumi.BoolOutput)
 }
 
-// Whether to alert the team by critical push notification. Only on 'team' entries.
+// Whether to send the team a critical alert. Only on 'team' entries.
 func (o GetIncidentsSlackIntegrationAlertOptionOutput) CriticalAlert() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetIncidentsSlackIntegrationAlertOption) bool { return v.CriticalAlert }).(pulumi.BoolOutput)
 }
 
-// Whether to alert the team by e-mail. Only on 'team' entries.
+// Whether to notify the team by e-mail. Only on 'team' entries.
 func (o GetIncidentsSlackIntegrationAlertOptionOutput) Email() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetIncidentsSlackIntegrationAlertOption) bool { return v.Email }).(pulumi.BoolOutput)
 }
@@ -47878,12 +58717,12 @@ func (o GetIncidentsSlackIntegrationAlertOptionOutput) Name() pulumi.StringOutpu
 	return o.ApplyT(func(v GetIncidentsSlackIntegrationAlertOption) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Whether to alert the team by push notification. Only on 'team' entries.
+// Whether to send the team a push notification. Only on 'team' entries.
 func (o GetIncidentsSlackIntegrationAlertOptionOutput) Push() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetIncidentsSlackIntegrationAlertOption) bool { return v.Push }).(pulumi.BoolOutput)
 }
 
-// Whether to alert the team by SMS. Only on 'team' entries.
+// Whether to notify the team by SMS. Only on 'team' entries.
 func (o GetIncidentsSlackIntegrationAlertOptionOutput) Sms() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetIncidentsSlackIntegrationAlertOption) bool { return v.Sms }).(pulumi.BoolOutput)
 }
@@ -47898,7 +58737,7 @@ func (o GetIncidentsSlackIntegrationAlertOptionOutput) TeamName() pulumi.StringO
 	return o.ApplyT(func(v GetIncidentsSlackIntegrationAlertOption) string { return v.TeamName }).(pulumi.StringOutput)
 }
 
-// Type of routing target. 'team': A team, alerted through the channels turned on in this entry. 'policy': An escalation policy. Responses use this value. 'escalation_policy': An escalation policy. Requests accept it as well as 'policy'.
+// Type of routing target. 'team': A team, notified through the channels turned on in this entry. 'policy': An escalation policy. 'escalation_policy': An escalation policy, the same as 'policy'.
 func (o GetIncidentsSlackIntegrationAlertOptionOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsSlackIntegrationAlertOption) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -47924,7 +58763,7 @@ func (o GetIncidentsSlackIntegrationAlertOptionArrayOutput) Index(i pulumi.IntIn
 }
 
 type GetIncidentsSlackIntegrationChannelInvitee struct {
-	// ID of the on-call calendar or Slack user group. A user is 'u123' or their e-mail, and is returned as 'u123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
+	// ID of the on-call schedule or Slack user group. A user is 'u123' or their e-mail, and is returned as 'u123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
 	Id string `pulumi:"id"`
 	// What is invited. Valid values: 'user', 'on_call_calendar', 'slack_user_group'.
 	Type string `pulumi:"type"`
@@ -47942,7 +58781,7 @@ type GetIncidentsSlackIntegrationChannelInviteeInput interface {
 }
 
 type GetIncidentsSlackIntegrationChannelInviteeArgs struct {
-	// ID of the on-call calendar or Slack user group. A user is 'u123' or their e-mail, and is returned as 'u123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
+	// ID of the on-call schedule or Slack user group. A user is 'u123' or their e-mail, and is returned as 'u123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
 	Id pulumi.StringInput `pulumi:"id"`
 	// What is invited. Valid values: 'user', 'on_call_calendar', 'slack_user_group'.
 	Type pulumi.StringInput `pulumi:"type"`
@@ -47999,7 +58838,7 @@ func (o GetIncidentsSlackIntegrationChannelInviteeOutput) ToGetIncidentsSlackInt
 	return o
 }
 
-// ID of the on-call calendar or Slack user group. A user is 'u123' or their e-mail, and is returned as 'u123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
+// ID of the on-call schedule or Slack user group. A user is 'u123' or their e-mail, and is returned as 'u123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/).
 func (o GetIncidentsSlackIntegrationChannelInviteeOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsSlackIntegrationChannelInvitee) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -48133,6 +58972,2982 @@ func (o GetIncidentsSlackIntegrationStatusPageUpdateResourceArrayOutput) Index(i
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetIncidentsSlackIntegrationStatusPageUpdateResource {
 		return vs[0].([]GetIncidentsSlackIntegrationStatusPageUpdateResource)[vs[1].(int)]
 	}).(GetIncidentsSlackIntegrationStatusPageUpdateResourceOutput)
+}
+
+type GetKafkaBroker struct {
+	DiskUsedBytes int                       `pulumi:"diskUsedBytes"`
+	Hostname      string                    `pulumi:"hostname"`
+	Id            string                    `pulumi:"id"`
+	LastSeenAt    string                    `pulumi:"lastSeenAt"`
+	NodeId        string                    `pulumi:"nodeId"`
+	PrivateIps    []GetKafkaBrokerPrivateIp `pulumi:"privateIps"`
+	// Valid values: 'provisioning', 'starting', 'running', 'down'.
+	Status                    string `pulumi:"status"`
+	UnderReplicatedPartitions int    `pulumi:"underReplicatedPartitions"`
+}
+
+// GetKafkaBrokerInput is an input type that accepts GetKafkaBrokerArgs and GetKafkaBrokerOutput values.
+// You can construct a concrete instance of `GetKafkaBrokerInput` via:
+//
+//	GetKafkaBrokerArgs{...}
+type GetKafkaBrokerInput interface {
+	pulumi.Input
+
+	ToGetKafkaBrokerOutput() GetKafkaBrokerOutput
+	ToGetKafkaBrokerOutputWithContext(context.Context) GetKafkaBrokerOutput
+}
+
+type GetKafkaBrokerArgs struct {
+	DiskUsedBytes pulumi.IntInput                   `pulumi:"diskUsedBytes"`
+	Hostname      pulumi.StringInput                `pulumi:"hostname"`
+	Id            pulumi.StringInput                `pulumi:"id"`
+	LastSeenAt    pulumi.StringInput                `pulumi:"lastSeenAt"`
+	NodeId        pulumi.StringInput                `pulumi:"nodeId"`
+	PrivateIps    GetKafkaBrokerPrivateIpArrayInput `pulumi:"privateIps"`
+	// Valid values: 'provisioning', 'starting', 'running', 'down'.
+	Status                    pulumi.StringInput `pulumi:"status"`
+	UnderReplicatedPartitions pulumi.IntInput    `pulumi:"underReplicatedPartitions"`
+}
+
+func (GetKafkaBrokerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKafkaBroker)(nil)).Elem()
+}
+
+func (i GetKafkaBrokerArgs) ToGetKafkaBrokerOutput() GetKafkaBrokerOutput {
+	return i.ToGetKafkaBrokerOutputWithContext(context.Background())
+}
+
+func (i GetKafkaBrokerArgs) ToGetKafkaBrokerOutputWithContext(ctx context.Context) GetKafkaBrokerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKafkaBrokerOutput)
+}
+
+// GetKafkaBrokerArrayInput is an input type that accepts GetKafkaBrokerArray and GetKafkaBrokerArrayOutput values.
+// You can construct a concrete instance of `GetKafkaBrokerArrayInput` via:
+//
+//	GetKafkaBrokerArray{ GetKafkaBrokerArgs{...} }
+type GetKafkaBrokerArrayInput interface {
+	pulumi.Input
+
+	ToGetKafkaBrokerArrayOutput() GetKafkaBrokerArrayOutput
+	ToGetKafkaBrokerArrayOutputWithContext(context.Context) GetKafkaBrokerArrayOutput
+}
+
+type GetKafkaBrokerArray []GetKafkaBrokerInput
+
+func (GetKafkaBrokerArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKafkaBroker)(nil)).Elem()
+}
+
+func (i GetKafkaBrokerArray) ToGetKafkaBrokerArrayOutput() GetKafkaBrokerArrayOutput {
+	return i.ToGetKafkaBrokerArrayOutputWithContext(context.Background())
+}
+
+func (i GetKafkaBrokerArray) ToGetKafkaBrokerArrayOutputWithContext(ctx context.Context) GetKafkaBrokerArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKafkaBrokerArrayOutput)
+}
+
+type GetKafkaBrokerOutput struct{ *pulumi.OutputState }
+
+func (GetKafkaBrokerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKafkaBroker)(nil)).Elem()
+}
+
+func (o GetKafkaBrokerOutput) ToGetKafkaBrokerOutput() GetKafkaBrokerOutput {
+	return o
+}
+
+func (o GetKafkaBrokerOutput) ToGetKafkaBrokerOutputWithContext(ctx context.Context) GetKafkaBrokerOutput {
+	return o
+}
+
+func (o GetKafkaBrokerOutput) DiskUsedBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKafkaBroker) int { return v.DiskUsedBytes }).(pulumi.IntOutput)
+}
+
+func (o GetKafkaBrokerOutput) Hostname() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaBroker) string { return v.Hostname }).(pulumi.StringOutput)
+}
+
+func (o GetKafkaBrokerOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaBroker) string { return v.Id }).(pulumi.StringOutput)
+}
+
+func (o GetKafkaBrokerOutput) LastSeenAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaBroker) string { return v.LastSeenAt }).(pulumi.StringOutput)
+}
+
+func (o GetKafkaBrokerOutput) NodeId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaBroker) string { return v.NodeId }).(pulumi.StringOutput)
+}
+
+func (o GetKafkaBrokerOutput) PrivateIps() GetKafkaBrokerPrivateIpArrayOutput {
+	return o.ApplyT(func(v GetKafkaBroker) []GetKafkaBrokerPrivateIp { return v.PrivateIps }).(GetKafkaBrokerPrivateIpArrayOutput)
+}
+
+// Valid values: 'provisioning', 'starting', 'running', 'down'.
+func (o GetKafkaBrokerOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaBroker) string { return v.Status }).(pulumi.StringOutput)
+}
+
+func (o GetKafkaBrokerOutput) UnderReplicatedPartitions() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKafkaBroker) int { return v.UnderReplicatedPartitions }).(pulumi.IntOutput)
+}
+
+type GetKafkaBrokerArrayOutput struct{ *pulumi.OutputState }
+
+func (GetKafkaBrokerArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKafkaBroker)(nil)).Elem()
+}
+
+func (o GetKafkaBrokerArrayOutput) ToGetKafkaBrokerArrayOutput() GetKafkaBrokerArrayOutput {
+	return o
+}
+
+func (o GetKafkaBrokerArrayOutput) ToGetKafkaBrokerArrayOutputWithContext(ctx context.Context) GetKafkaBrokerArrayOutput {
+	return o
+}
+
+func (o GetKafkaBrokerArrayOutput) Index(i pulumi.IntInput) GetKafkaBrokerOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKafkaBroker {
+		return vs[0].([]GetKafkaBroker)[vs[1].(int)]
+	}).(GetKafkaBrokerOutput)
+}
+
+type GetKafkaBrokerPrivateIp struct {
+	IpAddress string `pulumi:"ipAddress"`
+	NetworkId string `pulumi:"networkId"`
+}
+
+// GetKafkaBrokerPrivateIpInput is an input type that accepts GetKafkaBrokerPrivateIpArgs and GetKafkaBrokerPrivateIpOutput values.
+// You can construct a concrete instance of `GetKafkaBrokerPrivateIpInput` via:
+//
+//	GetKafkaBrokerPrivateIpArgs{...}
+type GetKafkaBrokerPrivateIpInput interface {
+	pulumi.Input
+
+	ToGetKafkaBrokerPrivateIpOutput() GetKafkaBrokerPrivateIpOutput
+	ToGetKafkaBrokerPrivateIpOutputWithContext(context.Context) GetKafkaBrokerPrivateIpOutput
+}
+
+type GetKafkaBrokerPrivateIpArgs struct {
+	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
+	NetworkId pulumi.StringInput `pulumi:"networkId"`
+}
+
+func (GetKafkaBrokerPrivateIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKafkaBrokerPrivateIp)(nil)).Elem()
+}
+
+func (i GetKafkaBrokerPrivateIpArgs) ToGetKafkaBrokerPrivateIpOutput() GetKafkaBrokerPrivateIpOutput {
+	return i.ToGetKafkaBrokerPrivateIpOutputWithContext(context.Background())
+}
+
+func (i GetKafkaBrokerPrivateIpArgs) ToGetKafkaBrokerPrivateIpOutputWithContext(ctx context.Context) GetKafkaBrokerPrivateIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKafkaBrokerPrivateIpOutput)
+}
+
+// GetKafkaBrokerPrivateIpArrayInput is an input type that accepts GetKafkaBrokerPrivateIpArray and GetKafkaBrokerPrivateIpArrayOutput values.
+// You can construct a concrete instance of `GetKafkaBrokerPrivateIpArrayInput` via:
+//
+//	GetKafkaBrokerPrivateIpArray{ GetKafkaBrokerPrivateIpArgs{...} }
+type GetKafkaBrokerPrivateIpArrayInput interface {
+	pulumi.Input
+
+	ToGetKafkaBrokerPrivateIpArrayOutput() GetKafkaBrokerPrivateIpArrayOutput
+	ToGetKafkaBrokerPrivateIpArrayOutputWithContext(context.Context) GetKafkaBrokerPrivateIpArrayOutput
+}
+
+type GetKafkaBrokerPrivateIpArray []GetKafkaBrokerPrivateIpInput
+
+func (GetKafkaBrokerPrivateIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKafkaBrokerPrivateIp)(nil)).Elem()
+}
+
+func (i GetKafkaBrokerPrivateIpArray) ToGetKafkaBrokerPrivateIpArrayOutput() GetKafkaBrokerPrivateIpArrayOutput {
+	return i.ToGetKafkaBrokerPrivateIpArrayOutputWithContext(context.Background())
+}
+
+func (i GetKafkaBrokerPrivateIpArray) ToGetKafkaBrokerPrivateIpArrayOutputWithContext(ctx context.Context) GetKafkaBrokerPrivateIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKafkaBrokerPrivateIpArrayOutput)
+}
+
+type GetKafkaBrokerPrivateIpOutput struct{ *pulumi.OutputState }
+
+func (GetKafkaBrokerPrivateIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKafkaBrokerPrivateIp)(nil)).Elem()
+}
+
+func (o GetKafkaBrokerPrivateIpOutput) ToGetKafkaBrokerPrivateIpOutput() GetKafkaBrokerPrivateIpOutput {
+	return o
+}
+
+func (o GetKafkaBrokerPrivateIpOutput) ToGetKafkaBrokerPrivateIpOutputWithContext(ctx context.Context) GetKafkaBrokerPrivateIpOutput {
+	return o
+}
+
+func (o GetKafkaBrokerPrivateIpOutput) IpAddress() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaBrokerPrivateIp) string { return v.IpAddress }).(pulumi.StringOutput)
+}
+
+func (o GetKafkaBrokerPrivateIpOutput) NetworkId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaBrokerPrivateIp) string { return v.NetworkId }).(pulumi.StringOutput)
+}
+
+type GetKafkaBrokerPrivateIpArrayOutput struct{ *pulumi.OutputState }
+
+func (GetKafkaBrokerPrivateIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKafkaBrokerPrivateIp)(nil)).Elem()
+}
+
+func (o GetKafkaBrokerPrivateIpArrayOutput) ToGetKafkaBrokerPrivateIpArrayOutput() GetKafkaBrokerPrivateIpArrayOutput {
+	return o
+}
+
+func (o GetKafkaBrokerPrivateIpArrayOutput) ToGetKafkaBrokerPrivateIpArrayOutputWithContext(ctx context.Context) GetKafkaBrokerPrivateIpArrayOutput {
+	return o
+}
+
+func (o GetKafkaBrokerPrivateIpArrayOutput) Index(i pulumi.IntInput) GetKafkaBrokerPrivateIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKafkaBrokerPrivateIp {
+		return vs[0].([]GetKafkaBrokerPrivateIp)[vs[1].(int)]
+	}).(GetKafkaBrokerPrivateIpOutput)
+}
+
+type GetKafkaEndpoint struct {
+	BootstrapServers       string                         `pulumi:"bootstrapServers"`
+	Brokers                []GetKafkaEndpointBroker       `pulumi:"brokers"`
+	Hostname               string                         `pulumi:"hostname"`
+	Port                   int                            `pulumi:"port"`
+	PublicBootstrapServers string                         `pulumi:"publicBootstrapServers"`
+	PublicBrokers          []GetKafkaEndpointPublicBroker `pulumi:"publicBrokers"`
+	PublicHostname         string                         `pulumi:"publicHostname"`
+	PublicPort             int                            `pulumi:"publicPort"`
+	SaslMechanism          string                         `pulumi:"saslMechanism"`
+	SecurityProtocol       string                         `pulumi:"securityProtocol"`
+}
+
+// GetKafkaEndpointInput is an input type that accepts GetKafkaEndpointArgs and GetKafkaEndpointOutput values.
+// You can construct a concrete instance of `GetKafkaEndpointInput` via:
+//
+//	GetKafkaEndpointArgs{...}
+type GetKafkaEndpointInput interface {
+	pulumi.Input
+
+	ToGetKafkaEndpointOutput() GetKafkaEndpointOutput
+	ToGetKafkaEndpointOutputWithContext(context.Context) GetKafkaEndpointOutput
+}
+
+type GetKafkaEndpointArgs struct {
+	BootstrapServers       pulumi.StringInput                     `pulumi:"bootstrapServers"`
+	Brokers                GetKafkaEndpointBrokerArrayInput       `pulumi:"brokers"`
+	Hostname               pulumi.StringInput                     `pulumi:"hostname"`
+	Port                   pulumi.IntInput                        `pulumi:"port"`
+	PublicBootstrapServers pulumi.StringInput                     `pulumi:"publicBootstrapServers"`
+	PublicBrokers          GetKafkaEndpointPublicBrokerArrayInput `pulumi:"publicBrokers"`
+	PublicHostname         pulumi.StringInput                     `pulumi:"publicHostname"`
+	PublicPort             pulumi.IntInput                        `pulumi:"publicPort"`
+	SaslMechanism          pulumi.StringInput                     `pulumi:"saslMechanism"`
+	SecurityProtocol       pulumi.StringInput                     `pulumi:"securityProtocol"`
+}
+
+func (GetKafkaEndpointArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKafkaEndpoint)(nil)).Elem()
+}
+
+func (i GetKafkaEndpointArgs) ToGetKafkaEndpointOutput() GetKafkaEndpointOutput {
+	return i.ToGetKafkaEndpointOutputWithContext(context.Background())
+}
+
+func (i GetKafkaEndpointArgs) ToGetKafkaEndpointOutputWithContext(ctx context.Context) GetKafkaEndpointOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKafkaEndpointOutput)
+}
+
+type GetKafkaEndpointOutput struct{ *pulumi.OutputState }
+
+func (GetKafkaEndpointOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKafkaEndpoint)(nil)).Elem()
+}
+
+func (o GetKafkaEndpointOutput) ToGetKafkaEndpointOutput() GetKafkaEndpointOutput {
+	return o
+}
+
+func (o GetKafkaEndpointOutput) ToGetKafkaEndpointOutputWithContext(ctx context.Context) GetKafkaEndpointOutput {
+	return o
+}
+
+func (o GetKafkaEndpointOutput) BootstrapServers() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaEndpoint) string { return v.BootstrapServers }).(pulumi.StringOutput)
+}
+
+func (o GetKafkaEndpointOutput) Brokers() GetKafkaEndpointBrokerArrayOutput {
+	return o.ApplyT(func(v GetKafkaEndpoint) []GetKafkaEndpointBroker { return v.Brokers }).(GetKafkaEndpointBrokerArrayOutput)
+}
+
+func (o GetKafkaEndpointOutput) Hostname() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaEndpoint) string { return v.Hostname }).(pulumi.StringOutput)
+}
+
+func (o GetKafkaEndpointOutput) Port() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKafkaEndpoint) int { return v.Port }).(pulumi.IntOutput)
+}
+
+func (o GetKafkaEndpointOutput) PublicBootstrapServers() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaEndpoint) string { return v.PublicBootstrapServers }).(pulumi.StringOutput)
+}
+
+func (o GetKafkaEndpointOutput) PublicBrokers() GetKafkaEndpointPublicBrokerArrayOutput {
+	return o.ApplyT(func(v GetKafkaEndpoint) []GetKafkaEndpointPublicBroker { return v.PublicBrokers }).(GetKafkaEndpointPublicBrokerArrayOutput)
+}
+
+func (o GetKafkaEndpointOutput) PublicHostname() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaEndpoint) string { return v.PublicHostname }).(pulumi.StringOutput)
+}
+
+func (o GetKafkaEndpointOutput) PublicPort() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKafkaEndpoint) int { return v.PublicPort }).(pulumi.IntOutput)
+}
+
+func (o GetKafkaEndpointOutput) SaslMechanism() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaEndpoint) string { return v.SaslMechanism }).(pulumi.StringOutput)
+}
+
+func (o GetKafkaEndpointOutput) SecurityProtocol() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaEndpoint) string { return v.SecurityProtocol }).(pulumi.StringOutput)
+}
+
+type GetKafkaEndpointBroker struct {
+	Hostname string `pulumi:"hostname"`
+	NodeId   string `pulumi:"nodeId"`
+}
+
+// GetKafkaEndpointBrokerInput is an input type that accepts GetKafkaEndpointBrokerArgs and GetKafkaEndpointBrokerOutput values.
+// You can construct a concrete instance of `GetKafkaEndpointBrokerInput` via:
+//
+//	GetKafkaEndpointBrokerArgs{...}
+type GetKafkaEndpointBrokerInput interface {
+	pulumi.Input
+
+	ToGetKafkaEndpointBrokerOutput() GetKafkaEndpointBrokerOutput
+	ToGetKafkaEndpointBrokerOutputWithContext(context.Context) GetKafkaEndpointBrokerOutput
+}
+
+type GetKafkaEndpointBrokerArgs struct {
+	Hostname pulumi.StringInput `pulumi:"hostname"`
+	NodeId   pulumi.StringInput `pulumi:"nodeId"`
+}
+
+func (GetKafkaEndpointBrokerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKafkaEndpointBroker)(nil)).Elem()
+}
+
+func (i GetKafkaEndpointBrokerArgs) ToGetKafkaEndpointBrokerOutput() GetKafkaEndpointBrokerOutput {
+	return i.ToGetKafkaEndpointBrokerOutputWithContext(context.Background())
+}
+
+func (i GetKafkaEndpointBrokerArgs) ToGetKafkaEndpointBrokerOutputWithContext(ctx context.Context) GetKafkaEndpointBrokerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKafkaEndpointBrokerOutput)
+}
+
+// GetKafkaEndpointBrokerArrayInput is an input type that accepts GetKafkaEndpointBrokerArray and GetKafkaEndpointBrokerArrayOutput values.
+// You can construct a concrete instance of `GetKafkaEndpointBrokerArrayInput` via:
+//
+//	GetKafkaEndpointBrokerArray{ GetKafkaEndpointBrokerArgs{...} }
+type GetKafkaEndpointBrokerArrayInput interface {
+	pulumi.Input
+
+	ToGetKafkaEndpointBrokerArrayOutput() GetKafkaEndpointBrokerArrayOutput
+	ToGetKafkaEndpointBrokerArrayOutputWithContext(context.Context) GetKafkaEndpointBrokerArrayOutput
+}
+
+type GetKafkaEndpointBrokerArray []GetKafkaEndpointBrokerInput
+
+func (GetKafkaEndpointBrokerArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKafkaEndpointBroker)(nil)).Elem()
+}
+
+func (i GetKafkaEndpointBrokerArray) ToGetKafkaEndpointBrokerArrayOutput() GetKafkaEndpointBrokerArrayOutput {
+	return i.ToGetKafkaEndpointBrokerArrayOutputWithContext(context.Background())
+}
+
+func (i GetKafkaEndpointBrokerArray) ToGetKafkaEndpointBrokerArrayOutputWithContext(ctx context.Context) GetKafkaEndpointBrokerArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKafkaEndpointBrokerArrayOutput)
+}
+
+type GetKafkaEndpointBrokerOutput struct{ *pulumi.OutputState }
+
+func (GetKafkaEndpointBrokerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKafkaEndpointBroker)(nil)).Elem()
+}
+
+func (o GetKafkaEndpointBrokerOutput) ToGetKafkaEndpointBrokerOutput() GetKafkaEndpointBrokerOutput {
+	return o
+}
+
+func (o GetKafkaEndpointBrokerOutput) ToGetKafkaEndpointBrokerOutputWithContext(ctx context.Context) GetKafkaEndpointBrokerOutput {
+	return o
+}
+
+func (o GetKafkaEndpointBrokerOutput) Hostname() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaEndpointBroker) string { return v.Hostname }).(pulumi.StringOutput)
+}
+
+func (o GetKafkaEndpointBrokerOutput) NodeId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaEndpointBroker) string { return v.NodeId }).(pulumi.StringOutput)
+}
+
+type GetKafkaEndpointBrokerArrayOutput struct{ *pulumi.OutputState }
+
+func (GetKafkaEndpointBrokerArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKafkaEndpointBroker)(nil)).Elem()
+}
+
+func (o GetKafkaEndpointBrokerArrayOutput) ToGetKafkaEndpointBrokerArrayOutput() GetKafkaEndpointBrokerArrayOutput {
+	return o
+}
+
+func (o GetKafkaEndpointBrokerArrayOutput) ToGetKafkaEndpointBrokerArrayOutputWithContext(ctx context.Context) GetKafkaEndpointBrokerArrayOutput {
+	return o
+}
+
+func (o GetKafkaEndpointBrokerArrayOutput) Index(i pulumi.IntInput) GetKafkaEndpointBrokerOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKafkaEndpointBroker {
+		return vs[0].([]GetKafkaEndpointBroker)[vs[1].(int)]
+	}).(GetKafkaEndpointBrokerOutput)
+}
+
+type GetKafkaEndpointPublicBroker struct {
+	Hostname string `pulumi:"hostname"`
+	NodeId   string `pulumi:"nodeId"`
+}
+
+// GetKafkaEndpointPublicBrokerInput is an input type that accepts GetKafkaEndpointPublicBrokerArgs and GetKafkaEndpointPublicBrokerOutput values.
+// You can construct a concrete instance of `GetKafkaEndpointPublicBrokerInput` via:
+//
+//	GetKafkaEndpointPublicBrokerArgs{...}
+type GetKafkaEndpointPublicBrokerInput interface {
+	pulumi.Input
+
+	ToGetKafkaEndpointPublicBrokerOutput() GetKafkaEndpointPublicBrokerOutput
+	ToGetKafkaEndpointPublicBrokerOutputWithContext(context.Context) GetKafkaEndpointPublicBrokerOutput
+}
+
+type GetKafkaEndpointPublicBrokerArgs struct {
+	Hostname pulumi.StringInput `pulumi:"hostname"`
+	NodeId   pulumi.StringInput `pulumi:"nodeId"`
+}
+
+func (GetKafkaEndpointPublicBrokerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKafkaEndpointPublicBroker)(nil)).Elem()
+}
+
+func (i GetKafkaEndpointPublicBrokerArgs) ToGetKafkaEndpointPublicBrokerOutput() GetKafkaEndpointPublicBrokerOutput {
+	return i.ToGetKafkaEndpointPublicBrokerOutputWithContext(context.Background())
+}
+
+func (i GetKafkaEndpointPublicBrokerArgs) ToGetKafkaEndpointPublicBrokerOutputWithContext(ctx context.Context) GetKafkaEndpointPublicBrokerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKafkaEndpointPublicBrokerOutput)
+}
+
+// GetKafkaEndpointPublicBrokerArrayInput is an input type that accepts GetKafkaEndpointPublicBrokerArray and GetKafkaEndpointPublicBrokerArrayOutput values.
+// You can construct a concrete instance of `GetKafkaEndpointPublicBrokerArrayInput` via:
+//
+//	GetKafkaEndpointPublicBrokerArray{ GetKafkaEndpointPublicBrokerArgs{...} }
+type GetKafkaEndpointPublicBrokerArrayInput interface {
+	pulumi.Input
+
+	ToGetKafkaEndpointPublicBrokerArrayOutput() GetKafkaEndpointPublicBrokerArrayOutput
+	ToGetKafkaEndpointPublicBrokerArrayOutputWithContext(context.Context) GetKafkaEndpointPublicBrokerArrayOutput
+}
+
+type GetKafkaEndpointPublicBrokerArray []GetKafkaEndpointPublicBrokerInput
+
+func (GetKafkaEndpointPublicBrokerArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKafkaEndpointPublicBroker)(nil)).Elem()
+}
+
+func (i GetKafkaEndpointPublicBrokerArray) ToGetKafkaEndpointPublicBrokerArrayOutput() GetKafkaEndpointPublicBrokerArrayOutput {
+	return i.ToGetKafkaEndpointPublicBrokerArrayOutputWithContext(context.Background())
+}
+
+func (i GetKafkaEndpointPublicBrokerArray) ToGetKafkaEndpointPublicBrokerArrayOutputWithContext(ctx context.Context) GetKafkaEndpointPublicBrokerArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKafkaEndpointPublicBrokerArrayOutput)
+}
+
+type GetKafkaEndpointPublicBrokerOutput struct{ *pulumi.OutputState }
+
+func (GetKafkaEndpointPublicBrokerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKafkaEndpointPublicBroker)(nil)).Elem()
+}
+
+func (o GetKafkaEndpointPublicBrokerOutput) ToGetKafkaEndpointPublicBrokerOutput() GetKafkaEndpointPublicBrokerOutput {
+	return o
+}
+
+func (o GetKafkaEndpointPublicBrokerOutput) ToGetKafkaEndpointPublicBrokerOutputWithContext(ctx context.Context) GetKafkaEndpointPublicBrokerOutput {
+	return o
+}
+
+func (o GetKafkaEndpointPublicBrokerOutput) Hostname() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaEndpointPublicBroker) string { return v.Hostname }).(pulumi.StringOutput)
+}
+
+func (o GetKafkaEndpointPublicBrokerOutput) NodeId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaEndpointPublicBroker) string { return v.NodeId }).(pulumi.StringOutput)
+}
+
+type GetKafkaEndpointPublicBrokerArrayOutput struct{ *pulumi.OutputState }
+
+func (GetKafkaEndpointPublicBrokerArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKafkaEndpointPublicBroker)(nil)).Elem()
+}
+
+func (o GetKafkaEndpointPublicBrokerArrayOutput) ToGetKafkaEndpointPublicBrokerArrayOutput() GetKafkaEndpointPublicBrokerArrayOutput {
+	return o
+}
+
+func (o GetKafkaEndpointPublicBrokerArrayOutput) ToGetKafkaEndpointPublicBrokerArrayOutputWithContext(ctx context.Context) GetKafkaEndpointPublicBrokerArrayOutput {
+	return o
+}
+
+func (o GetKafkaEndpointPublicBrokerArrayOutput) Index(i pulumi.IntInput) GetKafkaEndpointPublicBrokerOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKafkaEndpointPublicBroker {
+		return vs[0].([]GetKafkaEndpointPublicBroker)[vs[1].(int)]
+	}).(GetKafkaEndpointPublicBrokerOutput)
+}
+
+type GetKafkaTopicSummary struct {
+	BudgetBytes int `pulumi:"budgetBytes"`
+	// Valid values: 'delete', 'compact', 'compact_delete'.
+	CleanupPolicy     string `pulumi:"cleanupPolicy"`
+	CreatedAt         string `pulumi:"createdAt"`
+	Id                string `pulumi:"id"`
+	MaxMessageBytes   int    `pulumi:"maxMessageBytes"`
+	Name              string `pulumi:"name"`
+	Partitions        int    `pulumi:"partitions"`
+	ReplicationFactor int    `pulumi:"replicationFactor"`
+	RetentionBytes    int    `pulumi:"retentionBytes"`
+	RetentionMs       int    `pulumi:"retentionMs"`
+	UpdatedAt         string `pulumi:"updatedAt"`
+}
+
+// GetKafkaTopicSummaryInput is an input type that accepts GetKafkaTopicSummaryArgs and GetKafkaTopicSummaryOutput values.
+// You can construct a concrete instance of `GetKafkaTopicSummaryInput` via:
+//
+//	GetKafkaTopicSummaryArgs{...}
+type GetKafkaTopicSummaryInput interface {
+	pulumi.Input
+
+	ToGetKafkaTopicSummaryOutput() GetKafkaTopicSummaryOutput
+	ToGetKafkaTopicSummaryOutputWithContext(context.Context) GetKafkaTopicSummaryOutput
+}
+
+type GetKafkaTopicSummaryArgs struct {
+	BudgetBytes pulumi.IntInput `pulumi:"budgetBytes"`
+	// Valid values: 'delete', 'compact', 'compact_delete'.
+	CleanupPolicy     pulumi.StringInput `pulumi:"cleanupPolicy"`
+	CreatedAt         pulumi.StringInput `pulumi:"createdAt"`
+	Id                pulumi.StringInput `pulumi:"id"`
+	MaxMessageBytes   pulumi.IntInput    `pulumi:"maxMessageBytes"`
+	Name              pulumi.StringInput `pulumi:"name"`
+	Partitions        pulumi.IntInput    `pulumi:"partitions"`
+	ReplicationFactor pulumi.IntInput    `pulumi:"replicationFactor"`
+	RetentionBytes    pulumi.IntInput    `pulumi:"retentionBytes"`
+	RetentionMs       pulumi.IntInput    `pulumi:"retentionMs"`
+	UpdatedAt         pulumi.StringInput `pulumi:"updatedAt"`
+}
+
+func (GetKafkaTopicSummaryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKafkaTopicSummary)(nil)).Elem()
+}
+
+func (i GetKafkaTopicSummaryArgs) ToGetKafkaTopicSummaryOutput() GetKafkaTopicSummaryOutput {
+	return i.ToGetKafkaTopicSummaryOutputWithContext(context.Background())
+}
+
+func (i GetKafkaTopicSummaryArgs) ToGetKafkaTopicSummaryOutputWithContext(ctx context.Context) GetKafkaTopicSummaryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKafkaTopicSummaryOutput)
+}
+
+// GetKafkaTopicSummaryArrayInput is an input type that accepts GetKafkaTopicSummaryArray and GetKafkaTopicSummaryArrayOutput values.
+// You can construct a concrete instance of `GetKafkaTopicSummaryArrayInput` via:
+//
+//	GetKafkaTopicSummaryArray{ GetKafkaTopicSummaryArgs{...} }
+type GetKafkaTopicSummaryArrayInput interface {
+	pulumi.Input
+
+	ToGetKafkaTopicSummaryArrayOutput() GetKafkaTopicSummaryArrayOutput
+	ToGetKafkaTopicSummaryArrayOutputWithContext(context.Context) GetKafkaTopicSummaryArrayOutput
+}
+
+type GetKafkaTopicSummaryArray []GetKafkaTopicSummaryInput
+
+func (GetKafkaTopicSummaryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKafkaTopicSummary)(nil)).Elem()
+}
+
+func (i GetKafkaTopicSummaryArray) ToGetKafkaTopicSummaryArrayOutput() GetKafkaTopicSummaryArrayOutput {
+	return i.ToGetKafkaTopicSummaryArrayOutputWithContext(context.Background())
+}
+
+func (i GetKafkaTopicSummaryArray) ToGetKafkaTopicSummaryArrayOutputWithContext(ctx context.Context) GetKafkaTopicSummaryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKafkaTopicSummaryArrayOutput)
+}
+
+type GetKafkaTopicSummaryOutput struct{ *pulumi.OutputState }
+
+func (GetKafkaTopicSummaryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKafkaTopicSummary)(nil)).Elem()
+}
+
+func (o GetKafkaTopicSummaryOutput) ToGetKafkaTopicSummaryOutput() GetKafkaTopicSummaryOutput {
+	return o
+}
+
+func (o GetKafkaTopicSummaryOutput) ToGetKafkaTopicSummaryOutputWithContext(ctx context.Context) GetKafkaTopicSummaryOutput {
+	return o
+}
+
+func (o GetKafkaTopicSummaryOutput) BudgetBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKafkaTopicSummary) int { return v.BudgetBytes }).(pulumi.IntOutput)
+}
+
+// Valid values: 'delete', 'compact', 'compact_delete'.
+func (o GetKafkaTopicSummaryOutput) CleanupPolicy() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaTopicSummary) string { return v.CleanupPolicy }).(pulumi.StringOutput)
+}
+
+func (o GetKafkaTopicSummaryOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaTopicSummary) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+func (o GetKafkaTopicSummaryOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaTopicSummary) string { return v.Id }).(pulumi.StringOutput)
+}
+
+func (o GetKafkaTopicSummaryOutput) MaxMessageBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKafkaTopicSummary) int { return v.MaxMessageBytes }).(pulumi.IntOutput)
+}
+
+func (o GetKafkaTopicSummaryOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaTopicSummary) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o GetKafkaTopicSummaryOutput) Partitions() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKafkaTopicSummary) int { return v.Partitions }).(pulumi.IntOutput)
+}
+
+func (o GetKafkaTopicSummaryOutput) ReplicationFactor() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKafkaTopicSummary) int { return v.ReplicationFactor }).(pulumi.IntOutput)
+}
+
+func (o GetKafkaTopicSummaryOutput) RetentionBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKafkaTopicSummary) int { return v.RetentionBytes }).(pulumi.IntOutput)
+}
+
+func (o GetKafkaTopicSummaryOutput) RetentionMs() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKafkaTopicSummary) int { return v.RetentionMs }).(pulumi.IntOutput)
+}
+
+func (o GetKafkaTopicSummaryOutput) UpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaTopicSummary) string { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+type GetKafkaTopicSummaryArrayOutput struct{ *pulumi.OutputState }
+
+func (GetKafkaTopicSummaryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKafkaTopicSummary)(nil)).Elem()
+}
+
+func (o GetKafkaTopicSummaryArrayOutput) ToGetKafkaTopicSummaryArrayOutput() GetKafkaTopicSummaryArrayOutput {
+	return o
+}
+
+func (o GetKafkaTopicSummaryArrayOutput) ToGetKafkaTopicSummaryArrayOutputWithContext(ctx context.Context) GetKafkaTopicSummaryArrayOutput {
+	return o
+}
+
+func (o GetKafkaTopicSummaryArrayOutput) Index(i pulumi.IntInput) GetKafkaTopicSummaryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKafkaTopicSummary {
+		return vs[0].([]GetKafkaTopicSummary)[vs[1].(int)]
+	}).(GetKafkaTopicSummaryOutput)
+}
+
+type GetKafkaUserPrivilege struct {
+	// What the user can do on the matching topics. 'consume': Read and describe the matching topics, and join consumer groups. 'produce': Write and describe the matching topics, and use transactions and the `enable.idempotence` producer setting. 'produce_consume': Both 'consume' and 'produce'.
+	Permission string `pulumi:"permission"`
+	// A topic name, or a prefix followed by a trailing `*`, made of letters, digits, dots, hyphens and underscores, up to 249 characters. `*` alone matches every topic.
+	TopicPattern string `pulumi:"topicPattern"`
+}
+
+// GetKafkaUserPrivilegeInput is an input type that accepts GetKafkaUserPrivilegeArgs and GetKafkaUserPrivilegeOutput values.
+// You can construct a concrete instance of `GetKafkaUserPrivilegeInput` via:
+//
+//	GetKafkaUserPrivilegeArgs{...}
+type GetKafkaUserPrivilegeInput interface {
+	pulumi.Input
+
+	ToGetKafkaUserPrivilegeOutput() GetKafkaUserPrivilegeOutput
+	ToGetKafkaUserPrivilegeOutputWithContext(context.Context) GetKafkaUserPrivilegeOutput
+}
+
+type GetKafkaUserPrivilegeArgs struct {
+	// What the user can do on the matching topics. 'consume': Read and describe the matching topics, and join consumer groups. 'produce': Write and describe the matching topics, and use transactions and the `enable.idempotence` producer setting. 'produce_consume': Both 'consume' and 'produce'.
+	Permission pulumi.StringInput `pulumi:"permission"`
+	// A topic name, or a prefix followed by a trailing `*`, made of letters, digits, dots, hyphens and underscores, up to 249 characters. `*` alone matches every topic.
+	TopicPattern pulumi.StringInput `pulumi:"topicPattern"`
+}
+
+func (GetKafkaUserPrivilegeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKafkaUserPrivilege)(nil)).Elem()
+}
+
+func (i GetKafkaUserPrivilegeArgs) ToGetKafkaUserPrivilegeOutput() GetKafkaUserPrivilegeOutput {
+	return i.ToGetKafkaUserPrivilegeOutputWithContext(context.Background())
+}
+
+func (i GetKafkaUserPrivilegeArgs) ToGetKafkaUserPrivilegeOutputWithContext(ctx context.Context) GetKafkaUserPrivilegeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKafkaUserPrivilegeOutput)
+}
+
+// GetKafkaUserPrivilegeArrayInput is an input type that accepts GetKafkaUserPrivilegeArray and GetKafkaUserPrivilegeArrayOutput values.
+// You can construct a concrete instance of `GetKafkaUserPrivilegeArrayInput` via:
+//
+//	GetKafkaUserPrivilegeArray{ GetKafkaUserPrivilegeArgs{...} }
+type GetKafkaUserPrivilegeArrayInput interface {
+	pulumi.Input
+
+	ToGetKafkaUserPrivilegeArrayOutput() GetKafkaUserPrivilegeArrayOutput
+	ToGetKafkaUserPrivilegeArrayOutputWithContext(context.Context) GetKafkaUserPrivilegeArrayOutput
+}
+
+type GetKafkaUserPrivilegeArray []GetKafkaUserPrivilegeInput
+
+func (GetKafkaUserPrivilegeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKafkaUserPrivilege)(nil)).Elem()
+}
+
+func (i GetKafkaUserPrivilegeArray) ToGetKafkaUserPrivilegeArrayOutput() GetKafkaUserPrivilegeArrayOutput {
+	return i.ToGetKafkaUserPrivilegeArrayOutputWithContext(context.Background())
+}
+
+func (i GetKafkaUserPrivilegeArray) ToGetKafkaUserPrivilegeArrayOutputWithContext(ctx context.Context) GetKafkaUserPrivilegeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKafkaUserPrivilegeArrayOutput)
+}
+
+type GetKafkaUserPrivilegeOutput struct{ *pulumi.OutputState }
+
+func (GetKafkaUserPrivilegeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKafkaUserPrivilege)(nil)).Elem()
+}
+
+func (o GetKafkaUserPrivilegeOutput) ToGetKafkaUserPrivilegeOutput() GetKafkaUserPrivilegeOutput {
+	return o
+}
+
+func (o GetKafkaUserPrivilegeOutput) ToGetKafkaUserPrivilegeOutputWithContext(ctx context.Context) GetKafkaUserPrivilegeOutput {
+	return o
+}
+
+// What the user can do on the matching topics. 'consume': Read and describe the matching topics, and join consumer groups. 'produce': Write and describe the matching topics, and use transactions and the `enable.idempotence` producer setting. 'produce_consume': Both 'consume' and 'produce'.
+func (o GetKafkaUserPrivilegeOutput) Permission() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaUserPrivilege) string { return v.Permission }).(pulumi.StringOutput)
+}
+
+// A topic name, or a prefix followed by a trailing `*`, made of letters, digits, dots, hyphens and underscores, up to 249 characters. `*` alone matches every topic.
+func (o GetKafkaUserPrivilegeOutput) TopicPattern() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaUserPrivilege) string { return v.TopicPattern }).(pulumi.StringOutput)
+}
+
+type GetKafkaUserPrivilegeArrayOutput struct{ *pulumi.OutputState }
+
+func (GetKafkaUserPrivilegeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKafkaUserPrivilege)(nil)).Elem()
+}
+
+func (o GetKafkaUserPrivilegeArrayOutput) ToGetKafkaUserPrivilegeArrayOutput() GetKafkaUserPrivilegeArrayOutput {
+	return o
+}
+
+func (o GetKafkaUserPrivilegeArrayOutput) ToGetKafkaUserPrivilegeArrayOutputWithContext(ctx context.Context) GetKafkaUserPrivilegeArrayOutput {
+	return o
+}
+
+func (o GetKafkaUserPrivilegeArrayOutput) Index(i pulumi.IntInput) GetKafkaUserPrivilegeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKafkaUserPrivilege {
+		return vs[0].([]GetKafkaUserPrivilege)[vs[1].(int)]
+	}).(GetKafkaUserPrivilegeOutput)
+}
+
+type GetKafkaUserSummary struct {
+	CreatedAt   string                         `pulumi:"createdAt"`
+	DefaultUser bool                           `pulumi:"defaultUser"`
+	Id          string                         `pulumi:"id"`
+	Privileges  []GetKafkaUserSummaryPrivilege `pulumi:"privileges"`
+	UpdatedAt   string                         `pulumi:"updatedAt"`
+	Username    string                         `pulumi:"username"`
+}
+
+// GetKafkaUserSummaryInput is an input type that accepts GetKafkaUserSummaryArgs and GetKafkaUserSummaryOutput values.
+// You can construct a concrete instance of `GetKafkaUserSummaryInput` via:
+//
+//	GetKafkaUserSummaryArgs{...}
+type GetKafkaUserSummaryInput interface {
+	pulumi.Input
+
+	ToGetKafkaUserSummaryOutput() GetKafkaUserSummaryOutput
+	ToGetKafkaUserSummaryOutputWithContext(context.Context) GetKafkaUserSummaryOutput
+}
+
+type GetKafkaUserSummaryArgs struct {
+	CreatedAt   pulumi.StringInput                     `pulumi:"createdAt"`
+	DefaultUser pulumi.BoolInput                       `pulumi:"defaultUser"`
+	Id          pulumi.StringInput                     `pulumi:"id"`
+	Privileges  GetKafkaUserSummaryPrivilegeArrayInput `pulumi:"privileges"`
+	UpdatedAt   pulumi.StringInput                     `pulumi:"updatedAt"`
+	Username    pulumi.StringInput                     `pulumi:"username"`
+}
+
+func (GetKafkaUserSummaryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKafkaUserSummary)(nil)).Elem()
+}
+
+func (i GetKafkaUserSummaryArgs) ToGetKafkaUserSummaryOutput() GetKafkaUserSummaryOutput {
+	return i.ToGetKafkaUserSummaryOutputWithContext(context.Background())
+}
+
+func (i GetKafkaUserSummaryArgs) ToGetKafkaUserSummaryOutputWithContext(ctx context.Context) GetKafkaUserSummaryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKafkaUserSummaryOutput)
+}
+
+// GetKafkaUserSummaryArrayInput is an input type that accepts GetKafkaUserSummaryArray and GetKafkaUserSummaryArrayOutput values.
+// You can construct a concrete instance of `GetKafkaUserSummaryArrayInput` via:
+//
+//	GetKafkaUserSummaryArray{ GetKafkaUserSummaryArgs{...} }
+type GetKafkaUserSummaryArrayInput interface {
+	pulumi.Input
+
+	ToGetKafkaUserSummaryArrayOutput() GetKafkaUserSummaryArrayOutput
+	ToGetKafkaUserSummaryArrayOutputWithContext(context.Context) GetKafkaUserSummaryArrayOutput
+}
+
+type GetKafkaUserSummaryArray []GetKafkaUserSummaryInput
+
+func (GetKafkaUserSummaryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKafkaUserSummary)(nil)).Elem()
+}
+
+func (i GetKafkaUserSummaryArray) ToGetKafkaUserSummaryArrayOutput() GetKafkaUserSummaryArrayOutput {
+	return i.ToGetKafkaUserSummaryArrayOutputWithContext(context.Background())
+}
+
+func (i GetKafkaUserSummaryArray) ToGetKafkaUserSummaryArrayOutputWithContext(ctx context.Context) GetKafkaUserSummaryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKafkaUserSummaryArrayOutput)
+}
+
+type GetKafkaUserSummaryOutput struct{ *pulumi.OutputState }
+
+func (GetKafkaUserSummaryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKafkaUserSummary)(nil)).Elem()
+}
+
+func (o GetKafkaUserSummaryOutput) ToGetKafkaUserSummaryOutput() GetKafkaUserSummaryOutput {
+	return o
+}
+
+func (o GetKafkaUserSummaryOutput) ToGetKafkaUserSummaryOutputWithContext(ctx context.Context) GetKafkaUserSummaryOutput {
+	return o
+}
+
+func (o GetKafkaUserSummaryOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaUserSummary) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+func (o GetKafkaUserSummaryOutput) DefaultUser() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetKafkaUserSummary) bool { return v.DefaultUser }).(pulumi.BoolOutput)
+}
+
+func (o GetKafkaUserSummaryOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaUserSummary) string { return v.Id }).(pulumi.StringOutput)
+}
+
+func (o GetKafkaUserSummaryOutput) Privileges() GetKafkaUserSummaryPrivilegeArrayOutput {
+	return o.ApplyT(func(v GetKafkaUserSummary) []GetKafkaUserSummaryPrivilege { return v.Privileges }).(GetKafkaUserSummaryPrivilegeArrayOutput)
+}
+
+func (o GetKafkaUserSummaryOutput) UpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaUserSummary) string { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+func (o GetKafkaUserSummaryOutput) Username() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaUserSummary) string { return v.Username }).(pulumi.StringOutput)
+}
+
+type GetKafkaUserSummaryArrayOutput struct{ *pulumi.OutputState }
+
+func (GetKafkaUserSummaryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKafkaUserSummary)(nil)).Elem()
+}
+
+func (o GetKafkaUserSummaryArrayOutput) ToGetKafkaUserSummaryArrayOutput() GetKafkaUserSummaryArrayOutput {
+	return o
+}
+
+func (o GetKafkaUserSummaryArrayOutput) ToGetKafkaUserSummaryArrayOutputWithContext(ctx context.Context) GetKafkaUserSummaryArrayOutput {
+	return o
+}
+
+func (o GetKafkaUserSummaryArrayOutput) Index(i pulumi.IntInput) GetKafkaUserSummaryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKafkaUserSummary {
+		return vs[0].([]GetKafkaUserSummary)[vs[1].(int)]
+	}).(GetKafkaUserSummaryOutput)
+}
+
+type GetKafkaUserSummaryPrivilege struct {
+	// Valid values: 'consume', 'produce', 'produce_consume'.
+	Permission   string `pulumi:"permission"`
+	TopicPattern string `pulumi:"topicPattern"`
+}
+
+// GetKafkaUserSummaryPrivilegeInput is an input type that accepts GetKafkaUserSummaryPrivilegeArgs and GetKafkaUserSummaryPrivilegeOutput values.
+// You can construct a concrete instance of `GetKafkaUserSummaryPrivilegeInput` via:
+//
+//	GetKafkaUserSummaryPrivilegeArgs{...}
+type GetKafkaUserSummaryPrivilegeInput interface {
+	pulumi.Input
+
+	ToGetKafkaUserSummaryPrivilegeOutput() GetKafkaUserSummaryPrivilegeOutput
+	ToGetKafkaUserSummaryPrivilegeOutputWithContext(context.Context) GetKafkaUserSummaryPrivilegeOutput
+}
+
+type GetKafkaUserSummaryPrivilegeArgs struct {
+	// Valid values: 'consume', 'produce', 'produce_consume'.
+	Permission   pulumi.StringInput `pulumi:"permission"`
+	TopicPattern pulumi.StringInput `pulumi:"topicPattern"`
+}
+
+func (GetKafkaUserSummaryPrivilegeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKafkaUserSummaryPrivilege)(nil)).Elem()
+}
+
+func (i GetKafkaUserSummaryPrivilegeArgs) ToGetKafkaUserSummaryPrivilegeOutput() GetKafkaUserSummaryPrivilegeOutput {
+	return i.ToGetKafkaUserSummaryPrivilegeOutputWithContext(context.Background())
+}
+
+func (i GetKafkaUserSummaryPrivilegeArgs) ToGetKafkaUserSummaryPrivilegeOutputWithContext(ctx context.Context) GetKafkaUserSummaryPrivilegeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKafkaUserSummaryPrivilegeOutput)
+}
+
+// GetKafkaUserSummaryPrivilegeArrayInput is an input type that accepts GetKafkaUserSummaryPrivilegeArray and GetKafkaUserSummaryPrivilegeArrayOutput values.
+// You can construct a concrete instance of `GetKafkaUserSummaryPrivilegeArrayInput` via:
+//
+//	GetKafkaUserSummaryPrivilegeArray{ GetKafkaUserSummaryPrivilegeArgs{...} }
+type GetKafkaUserSummaryPrivilegeArrayInput interface {
+	pulumi.Input
+
+	ToGetKafkaUserSummaryPrivilegeArrayOutput() GetKafkaUserSummaryPrivilegeArrayOutput
+	ToGetKafkaUserSummaryPrivilegeArrayOutputWithContext(context.Context) GetKafkaUserSummaryPrivilegeArrayOutput
+}
+
+type GetKafkaUserSummaryPrivilegeArray []GetKafkaUserSummaryPrivilegeInput
+
+func (GetKafkaUserSummaryPrivilegeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKafkaUserSummaryPrivilege)(nil)).Elem()
+}
+
+func (i GetKafkaUserSummaryPrivilegeArray) ToGetKafkaUserSummaryPrivilegeArrayOutput() GetKafkaUserSummaryPrivilegeArrayOutput {
+	return i.ToGetKafkaUserSummaryPrivilegeArrayOutputWithContext(context.Background())
+}
+
+func (i GetKafkaUserSummaryPrivilegeArray) ToGetKafkaUserSummaryPrivilegeArrayOutputWithContext(ctx context.Context) GetKafkaUserSummaryPrivilegeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKafkaUserSummaryPrivilegeArrayOutput)
+}
+
+type GetKafkaUserSummaryPrivilegeOutput struct{ *pulumi.OutputState }
+
+func (GetKafkaUserSummaryPrivilegeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKafkaUserSummaryPrivilege)(nil)).Elem()
+}
+
+func (o GetKafkaUserSummaryPrivilegeOutput) ToGetKafkaUserSummaryPrivilegeOutput() GetKafkaUserSummaryPrivilegeOutput {
+	return o
+}
+
+func (o GetKafkaUserSummaryPrivilegeOutput) ToGetKafkaUserSummaryPrivilegeOutputWithContext(ctx context.Context) GetKafkaUserSummaryPrivilegeOutput {
+	return o
+}
+
+// Valid values: 'consume', 'produce', 'produce_consume'.
+func (o GetKafkaUserSummaryPrivilegeOutput) Permission() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaUserSummaryPrivilege) string { return v.Permission }).(pulumi.StringOutput)
+}
+
+func (o GetKafkaUserSummaryPrivilegeOutput) TopicPattern() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKafkaUserSummaryPrivilege) string { return v.TopicPattern }).(pulumi.StringOutput)
+}
+
+type GetKafkaUserSummaryPrivilegeArrayOutput struct{ *pulumi.OutputState }
+
+func (GetKafkaUserSummaryPrivilegeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKafkaUserSummaryPrivilege)(nil)).Elem()
+}
+
+func (o GetKafkaUserSummaryPrivilegeArrayOutput) ToGetKafkaUserSummaryPrivilegeArrayOutput() GetKafkaUserSummaryPrivilegeArrayOutput {
+	return o
+}
+
+func (o GetKafkaUserSummaryPrivilegeArrayOutput) ToGetKafkaUserSummaryPrivilegeArrayOutputWithContext(ctx context.Context) GetKafkaUserSummaryPrivilegeArrayOutput {
+	return o
+}
+
+func (o GetKafkaUserSummaryPrivilegeArrayOutput) Index(i pulumi.IntInput) GetKafkaUserSummaryPrivilegeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKafkaUserSummaryPrivilege {
+		return vs[0].([]GetKafkaUserSummaryPrivilege)[vs[1].(int)]
+	}).(GetKafkaUserSummaryPrivilegeOutput)
+}
+
+type GetKubernetesClusterEndpoint struct {
+	// The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs.
+	ApiAllowedCidrs []string `pulumi:"apiAllowedCidrs"`
+	// The host name of the Kubernetes API.
+	Hostname string `pulumi:"hostname"`
+	// The port of the Kubernetes API, always '6443'.
+	Port int `pulumi:"port"`
+}
+
+// GetKubernetesClusterEndpointInput is an input type that accepts GetKubernetesClusterEndpointArgs and GetKubernetesClusterEndpointOutput values.
+// You can construct a concrete instance of `GetKubernetesClusterEndpointInput` via:
+//
+//	GetKubernetesClusterEndpointArgs{...}
+type GetKubernetesClusterEndpointInput interface {
+	pulumi.Input
+
+	ToGetKubernetesClusterEndpointOutput() GetKubernetesClusterEndpointOutput
+	ToGetKubernetesClusterEndpointOutputWithContext(context.Context) GetKubernetesClusterEndpointOutput
+}
+
+type GetKubernetesClusterEndpointArgs struct {
+	// The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs.
+	ApiAllowedCidrs pulumi.StringArrayInput `pulumi:"apiAllowedCidrs"`
+	// The host name of the Kubernetes API.
+	Hostname pulumi.StringInput `pulumi:"hostname"`
+	// The port of the Kubernetes API, always '6443'.
+	Port pulumi.IntInput `pulumi:"port"`
+}
+
+func (GetKubernetesClusterEndpointArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesClusterEndpoint)(nil)).Elem()
+}
+
+func (i GetKubernetesClusterEndpointArgs) ToGetKubernetesClusterEndpointOutput() GetKubernetesClusterEndpointOutput {
+	return i.ToGetKubernetesClusterEndpointOutputWithContext(context.Background())
+}
+
+func (i GetKubernetesClusterEndpointArgs) ToGetKubernetesClusterEndpointOutputWithContext(ctx context.Context) GetKubernetesClusterEndpointOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesClusterEndpointOutput)
+}
+
+type GetKubernetesClusterEndpointOutput struct{ *pulumi.OutputState }
+
+func (GetKubernetesClusterEndpointOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesClusterEndpoint)(nil)).Elem()
+}
+
+func (o GetKubernetesClusterEndpointOutput) ToGetKubernetesClusterEndpointOutput() GetKubernetesClusterEndpointOutput {
+	return o
+}
+
+func (o GetKubernetesClusterEndpointOutput) ToGetKubernetesClusterEndpointOutputWithContext(ctx context.Context) GetKubernetesClusterEndpointOutput {
+	return o
+}
+
+// The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs.
+func (o GetKubernetesClusterEndpointOutput) ApiAllowedCidrs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetKubernetesClusterEndpoint) []string { return v.ApiAllowedCidrs }).(pulumi.StringArrayOutput)
+}
+
+// The host name of the Kubernetes API.
+func (o GetKubernetesClusterEndpointOutput) Hostname() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterEndpoint) string { return v.Hostname }).(pulumi.StringOutput)
+}
+
+// The port of the Kubernetes API, always '6443'.
+func (o GetKubernetesClusterEndpointOutput) Port() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKubernetesClusterEndpoint) int { return v.Port }).(pulumi.IntOutput)
+}
+
+type GetKubernetesClusterNodePool struct {
+	// The node pool's ID, a UUID.
+	Id string `pulumi:"id"`
+	// The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().
+	Labels string `pulumi:"labels"`
+	// The node pool's name.
+	Name string `pulumi:"name"`
+	// How many workers the node pool should have.
+	NodeCount int `pulumi:"nodeCount"`
+	// The node pool's workers.
+	Nodes []GetKubernetesClusterNodePoolNode `pulumi:"nodes"`
+	// How many workers of the node pool are 'ready'.
+	NodesReady int `pulumi:"nodesReady"`
+	// How a change of size is going while the node pool is `scaling`, or null otherwise.
+	Scaling GetKubernetesClusterNodePoolScaling `pulumi:"scaling"`
+	// The server type of the workers.
+	ServerType string `pulumi:"serverType"`
+	// The node pool's state. A node pool that's 'active' can still have workers that aren't ready. Valid values: 'active', 'scaling', 'deleting', 'destroyed'.
+	Status string `pulumi:"status"`
+	// Why the node pool has fewer workers than `nodeCount`, or null.
+	StatusMessage string `pulumi:"statusMessage"`
+	// The Kubernetes taints of the workers.
+	Taints []GetKubernetesClusterNodePoolTaint `pulumi:"taints"`
+}
+
+// GetKubernetesClusterNodePoolInput is an input type that accepts GetKubernetesClusterNodePoolArgs and GetKubernetesClusterNodePoolOutput values.
+// You can construct a concrete instance of `GetKubernetesClusterNodePoolInput` via:
+//
+//	GetKubernetesClusterNodePoolArgs{...}
+type GetKubernetesClusterNodePoolInput interface {
+	pulumi.Input
+
+	ToGetKubernetesClusterNodePoolOutput() GetKubernetesClusterNodePoolOutput
+	ToGetKubernetesClusterNodePoolOutputWithContext(context.Context) GetKubernetesClusterNodePoolOutput
+}
+
+type GetKubernetesClusterNodePoolArgs struct {
+	// The node pool's ID, a UUID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().
+	Labels pulumi.StringInput `pulumi:"labels"`
+	// The node pool's name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// How many workers the node pool should have.
+	NodeCount pulumi.IntInput `pulumi:"nodeCount"`
+	// The node pool's workers.
+	Nodes GetKubernetesClusterNodePoolNodeArrayInput `pulumi:"nodes"`
+	// How many workers of the node pool are 'ready'.
+	NodesReady pulumi.IntInput `pulumi:"nodesReady"`
+	// How a change of size is going while the node pool is `scaling`, or null otherwise.
+	Scaling GetKubernetesClusterNodePoolScalingInput `pulumi:"scaling"`
+	// The server type of the workers.
+	ServerType pulumi.StringInput `pulumi:"serverType"`
+	// The node pool's state. A node pool that's 'active' can still have workers that aren't ready. Valid values: 'active', 'scaling', 'deleting', 'destroyed'.
+	Status pulumi.StringInput `pulumi:"status"`
+	// Why the node pool has fewer workers than `nodeCount`, or null.
+	StatusMessage pulumi.StringInput `pulumi:"statusMessage"`
+	// The Kubernetes taints of the workers.
+	Taints GetKubernetesClusterNodePoolTaintArrayInput `pulumi:"taints"`
+}
+
+func (GetKubernetesClusterNodePoolArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesClusterNodePool)(nil)).Elem()
+}
+
+func (i GetKubernetesClusterNodePoolArgs) ToGetKubernetesClusterNodePoolOutput() GetKubernetesClusterNodePoolOutput {
+	return i.ToGetKubernetesClusterNodePoolOutputWithContext(context.Background())
+}
+
+func (i GetKubernetesClusterNodePoolArgs) ToGetKubernetesClusterNodePoolOutputWithContext(ctx context.Context) GetKubernetesClusterNodePoolOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesClusterNodePoolOutput)
+}
+
+// GetKubernetesClusterNodePoolArrayInput is an input type that accepts GetKubernetesClusterNodePoolArray and GetKubernetesClusterNodePoolArrayOutput values.
+// You can construct a concrete instance of `GetKubernetesClusterNodePoolArrayInput` via:
+//
+//	GetKubernetesClusterNodePoolArray{ GetKubernetesClusterNodePoolArgs{...} }
+type GetKubernetesClusterNodePoolArrayInput interface {
+	pulumi.Input
+
+	ToGetKubernetesClusterNodePoolArrayOutput() GetKubernetesClusterNodePoolArrayOutput
+	ToGetKubernetesClusterNodePoolArrayOutputWithContext(context.Context) GetKubernetesClusterNodePoolArrayOutput
+}
+
+type GetKubernetesClusterNodePoolArray []GetKubernetesClusterNodePoolInput
+
+func (GetKubernetesClusterNodePoolArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKubernetesClusterNodePool)(nil)).Elem()
+}
+
+func (i GetKubernetesClusterNodePoolArray) ToGetKubernetesClusterNodePoolArrayOutput() GetKubernetesClusterNodePoolArrayOutput {
+	return i.ToGetKubernetesClusterNodePoolArrayOutputWithContext(context.Background())
+}
+
+func (i GetKubernetesClusterNodePoolArray) ToGetKubernetesClusterNodePoolArrayOutputWithContext(ctx context.Context) GetKubernetesClusterNodePoolArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesClusterNodePoolArrayOutput)
+}
+
+type GetKubernetesClusterNodePoolOutput struct{ *pulumi.OutputState }
+
+func (GetKubernetesClusterNodePoolOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesClusterNodePool)(nil)).Elem()
+}
+
+func (o GetKubernetesClusterNodePoolOutput) ToGetKubernetesClusterNodePoolOutput() GetKubernetesClusterNodePoolOutput {
+	return o
+}
+
+func (o GetKubernetesClusterNodePoolOutput) ToGetKubernetesClusterNodePoolOutputWithContext(ctx context.Context) GetKubernetesClusterNodePoolOutput {
+	return o
+}
+
+// The node pool's ID, a UUID.
+func (o GetKubernetesClusterNodePoolOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePool) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().
+func (o GetKubernetesClusterNodePoolOutput) Labels() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePool) string { return v.Labels }).(pulumi.StringOutput)
+}
+
+// The node pool's name.
+func (o GetKubernetesClusterNodePoolOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePool) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// How many workers the node pool should have.
+func (o GetKubernetesClusterNodePoolOutput) NodeCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePool) int { return v.NodeCount }).(pulumi.IntOutput)
+}
+
+// The node pool's workers.
+func (o GetKubernetesClusterNodePoolOutput) Nodes() GetKubernetesClusterNodePoolNodeArrayOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePool) []GetKubernetesClusterNodePoolNode { return v.Nodes }).(GetKubernetesClusterNodePoolNodeArrayOutput)
+}
+
+// How many workers of the node pool are 'ready'.
+func (o GetKubernetesClusterNodePoolOutput) NodesReady() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePool) int { return v.NodesReady }).(pulumi.IntOutput)
+}
+
+// How a change of size is going while the node pool is `scaling`, or null otherwise.
+func (o GetKubernetesClusterNodePoolOutput) Scaling() GetKubernetesClusterNodePoolScalingOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePool) GetKubernetesClusterNodePoolScaling { return v.Scaling }).(GetKubernetesClusterNodePoolScalingOutput)
+}
+
+// The server type of the workers.
+func (o GetKubernetesClusterNodePoolOutput) ServerType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePool) string { return v.ServerType }).(pulumi.StringOutput)
+}
+
+// The node pool's state. A node pool that's 'active' can still have workers that aren't ready. Valid values: 'active', 'scaling', 'deleting', 'destroyed'.
+func (o GetKubernetesClusterNodePoolOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePool) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// Why the node pool has fewer workers than `nodeCount`, or null.
+func (o GetKubernetesClusterNodePoolOutput) StatusMessage() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePool) string { return v.StatusMessage }).(pulumi.StringOutput)
+}
+
+// The Kubernetes taints of the workers.
+func (o GetKubernetesClusterNodePoolOutput) Taints() GetKubernetesClusterNodePoolTaintArrayOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePool) []GetKubernetesClusterNodePoolTaint { return v.Taints }).(GetKubernetesClusterNodePoolTaintArrayOutput)
+}
+
+type GetKubernetesClusterNodePoolArrayOutput struct{ *pulumi.OutputState }
+
+func (GetKubernetesClusterNodePoolArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKubernetesClusterNodePool)(nil)).Elem()
+}
+
+func (o GetKubernetesClusterNodePoolArrayOutput) ToGetKubernetesClusterNodePoolArrayOutput() GetKubernetesClusterNodePoolArrayOutput {
+	return o
+}
+
+func (o GetKubernetesClusterNodePoolArrayOutput) ToGetKubernetesClusterNodePoolArrayOutputWithContext(ctx context.Context) GetKubernetesClusterNodePoolArrayOutput {
+	return o
+}
+
+func (o GetKubernetesClusterNodePoolArrayOutput) Index(i pulumi.IntInput) GetKubernetesClusterNodePoolOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKubernetesClusterNodePool {
+		return vs[0].([]GetKubernetesClusterNodePool)[vs[1].(int)]
+	}).(GetKubernetesClusterNodePoolOutput)
+}
+
+type GetKubernetesClusterNodePoolNode struct {
+	// The worker's ID.
+	Id string `pulumi:"id"`
+	// When we last saw the worker ready.
+	LastSeenAt string `pulumi:"lastSeenAt"`
+	// The worker's name in Kubernetes.
+	Name string `pulumi:"name"`
+	// The ID of the server that runs the worker, or null while the worker is 'queued'.
+	ServerId string `pulumi:"serverId"`
+	// The worker's state. Valid values: 'queued', 'provisioning', 'joining', 'ready', 'not_ready', 'draining', 'replacing', 'destroyed'.
+	Status string `pulumi:"status"`
+	// The Kubernetes version the worker reports.
+	Version string `pulumi:"version"`
+}
+
+// GetKubernetesClusterNodePoolNodeInput is an input type that accepts GetKubernetesClusterNodePoolNodeArgs and GetKubernetesClusterNodePoolNodeOutput values.
+// You can construct a concrete instance of `GetKubernetesClusterNodePoolNodeInput` via:
+//
+//	GetKubernetesClusterNodePoolNodeArgs{...}
+type GetKubernetesClusterNodePoolNodeInput interface {
+	pulumi.Input
+
+	ToGetKubernetesClusterNodePoolNodeOutput() GetKubernetesClusterNodePoolNodeOutput
+	ToGetKubernetesClusterNodePoolNodeOutputWithContext(context.Context) GetKubernetesClusterNodePoolNodeOutput
+}
+
+type GetKubernetesClusterNodePoolNodeArgs struct {
+	// The worker's ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// When we last saw the worker ready.
+	LastSeenAt pulumi.StringInput `pulumi:"lastSeenAt"`
+	// The worker's name in Kubernetes.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The ID of the server that runs the worker, or null while the worker is 'queued'.
+	ServerId pulumi.StringInput `pulumi:"serverId"`
+	// The worker's state. Valid values: 'queued', 'provisioning', 'joining', 'ready', 'not_ready', 'draining', 'replacing', 'destroyed'.
+	Status pulumi.StringInput `pulumi:"status"`
+	// The Kubernetes version the worker reports.
+	Version pulumi.StringInput `pulumi:"version"`
+}
+
+func (GetKubernetesClusterNodePoolNodeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesClusterNodePoolNode)(nil)).Elem()
+}
+
+func (i GetKubernetesClusterNodePoolNodeArgs) ToGetKubernetesClusterNodePoolNodeOutput() GetKubernetesClusterNodePoolNodeOutput {
+	return i.ToGetKubernetesClusterNodePoolNodeOutputWithContext(context.Background())
+}
+
+func (i GetKubernetesClusterNodePoolNodeArgs) ToGetKubernetesClusterNodePoolNodeOutputWithContext(ctx context.Context) GetKubernetesClusterNodePoolNodeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesClusterNodePoolNodeOutput)
+}
+
+// GetKubernetesClusterNodePoolNodeArrayInput is an input type that accepts GetKubernetesClusterNodePoolNodeArray and GetKubernetesClusterNodePoolNodeArrayOutput values.
+// You can construct a concrete instance of `GetKubernetesClusterNodePoolNodeArrayInput` via:
+//
+//	GetKubernetesClusterNodePoolNodeArray{ GetKubernetesClusterNodePoolNodeArgs{...} }
+type GetKubernetesClusterNodePoolNodeArrayInput interface {
+	pulumi.Input
+
+	ToGetKubernetesClusterNodePoolNodeArrayOutput() GetKubernetesClusterNodePoolNodeArrayOutput
+	ToGetKubernetesClusterNodePoolNodeArrayOutputWithContext(context.Context) GetKubernetesClusterNodePoolNodeArrayOutput
+}
+
+type GetKubernetesClusterNodePoolNodeArray []GetKubernetesClusterNodePoolNodeInput
+
+func (GetKubernetesClusterNodePoolNodeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKubernetesClusterNodePoolNode)(nil)).Elem()
+}
+
+func (i GetKubernetesClusterNodePoolNodeArray) ToGetKubernetesClusterNodePoolNodeArrayOutput() GetKubernetesClusterNodePoolNodeArrayOutput {
+	return i.ToGetKubernetesClusterNodePoolNodeArrayOutputWithContext(context.Background())
+}
+
+func (i GetKubernetesClusterNodePoolNodeArray) ToGetKubernetesClusterNodePoolNodeArrayOutputWithContext(ctx context.Context) GetKubernetesClusterNodePoolNodeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesClusterNodePoolNodeArrayOutput)
+}
+
+type GetKubernetesClusterNodePoolNodeOutput struct{ *pulumi.OutputState }
+
+func (GetKubernetesClusterNodePoolNodeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesClusterNodePoolNode)(nil)).Elem()
+}
+
+func (o GetKubernetesClusterNodePoolNodeOutput) ToGetKubernetesClusterNodePoolNodeOutput() GetKubernetesClusterNodePoolNodeOutput {
+	return o
+}
+
+func (o GetKubernetesClusterNodePoolNodeOutput) ToGetKubernetesClusterNodePoolNodeOutputWithContext(ctx context.Context) GetKubernetesClusterNodePoolNodeOutput {
+	return o
+}
+
+// The worker's ID.
+func (o GetKubernetesClusterNodePoolNodeOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePoolNode) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// When we last saw the worker ready.
+func (o GetKubernetesClusterNodePoolNodeOutput) LastSeenAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePoolNode) string { return v.LastSeenAt }).(pulumi.StringOutput)
+}
+
+// The worker's name in Kubernetes.
+func (o GetKubernetesClusterNodePoolNodeOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePoolNode) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The ID of the server that runs the worker, or null while the worker is 'queued'.
+func (o GetKubernetesClusterNodePoolNodeOutput) ServerId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePoolNode) string { return v.ServerId }).(pulumi.StringOutput)
+}
+
+// The worker's state. Valid values: 'queued', 'provisioning', 'joining', 'ready', 'not_ready', 'draining', 'replacing', 'destroyed'.
+func (o GetKubernetesClusterNodePoolNodeOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePoolNode) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// The Kubernetes version the worker reports.
+func (o GetKubernetesClusterNodePoolNodeOutput) Version() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePoolNode) string { return v.Version }).(pulumi.StringOutput)
+}
+
+type GetKubernetesClusterNodePoolNodeArrayOutput struct{ *pulumi.OutputState }
+
+func (GetKubernetesClusterNodePoolNodeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKubernetesClusterNodePoolNode)(nil)).Elem()
+}
+
+func (o GetKubernetesClusterNodePoolNodeArrayOutput) ToGetKubernetesClusterNodePoolNodeArrayOutput() GetKubernetesClusterNodePoolNodeArrayOutput {
+	return o
+}
+
+func (o GetKubernetesClusterNodePoolNodeArrayOutput) ToGetKubernetesClusterNodePoolNodeArrayOutputWithContext(ctx context.Context) GetKubernetesClusterNodePoolNodeArrayOutput {
+	return o
+}
+
+func (o GetKubernetesClusterNodePoolNodeArrayOutput) Index(i pulumi.IntInput) GetKubernetesClusterNodePoolNodeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKubernetesClusterNodePoolNode {
+		return vs[0].([]GetKubernetesClusterNodePoolNode)[vs[1].(int)]
+	}).(GetKubernetesClusterNodePoolNodeOutput)
+}
+
+type GetKubernetesClusterNodePoolScaling struct {
+	// When we expect the change to be done.
+	EstimatedReadyAt string `pulumi:"estimatedReadyAt"`
+	// The number of workers before the change.
+	From int `pulumi:"from"`
+	// When the change started.
+	StartedAt string `pulumi:"startedAt"`
+	// The `nodeCount` to reach.
+	To int `pulumi:"to"`
+}
+
+// GetKubernetesClusterNodePoolScalingInput is an input type that accepts GetKubernetesClusterNodePoolScalingArgs and GetKubernetesClusterNodePoolScalingOutput values.
+// You can construct a concrete instance of `GetKubernetesClusterNodePoolScalingInput` via:
+//
+//	GetKubernetesClusterNodePoolScalingArgs{...}
+type GetKubernetesClusterNodePoolScalingInput interface {
+	pulumi.Input
+
+	ToGetKubernetesClusterNodePoolScalingOutput() GetKubernetesClusterNodePoolScalingOutput
+	ToGetKubernetesClusterNodePoolScalingOutputWithContext(context.Context) GetKubernetesClusterNodePoolScalingOutput
+}
+
+type GetKubernetesClusterNodePoolScalingArgs struct {
+	// When we expect the change to be done.
+	EstimatedReadyAt pulumi.StringInput `pulumi:"estimatedReadyAt"`
+	// The number of workers before the change.
+	From pulumi.IntInput `pulumi:"from"`
+	// When the change started.
+	StartedAt pulumi.StringInput `pulumi:"startedAt"`
+	// The `nodeCount` to reach.
+	To pulumi.IntInput `pulumi:"to"`
+}
+
+func (GetKubernetesClusterNodePoolScalingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesClusterNodePoolScaling)(nil)).Elem()
+}
+
+func (i GetKubernetesClusterNodePoolScalingArgs) ToGetKubernetesClusterNodePoolScalingOutput() GetKubernetesClusterNodePoolScalingOutput {
+	return i.ToGetKubernetesClusterNodePoolScalingOutputWithContext(context.Background())
+}
+
+func (i GetKubernetesClusterNodePoolScalingArgs) ToGetKubernetesClusterNodePoolScalingOutputWithContext(ctx context.Context) GetKubernetesClusterNodePoolScalingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesClusterNodePoolScalingOutput)
+}
+
+type GetKubernetesClusterNodePoolScalingOutput struct{ *pulumi.OutputState }
+
+func (GetKubernetesClusterNodePoolScalingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesClusterNodePoolScaling)(nil)).Elem()
+}
+
+func (o GetKubernetesClusterNodePoolScalingOutput) ToGetKubernetesClusterNodePoolScalingOutput() GetKubernetesClusterNodePoolScalingOutput {
+	return o
+}
+
+func (o GetKubernetesClusterNodePoolScalingOutput) ToGetKubernetesClusterNodePoolScalingOutputWithContext(ctx context.Context) GetKubernetesClusterNodePoolScalingOutput {
+	return o
+}
+
+// When we expect the change to be done.
+func (o GetKubernetesClusterNodePoolScalingOutput) EstimatedReadyAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePoolScaling) string { return v.EstimatedReadyAt }).(pulumi.StringOutput)
+}
+
+// The number of workers before the change.
+func (o GetKubernetesClusterNodePoolScalingOutput) From() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePoolScaling) int { return v.From }).(pulumi.IntOutput)
+}
+
+// When the change started.
+func (o GetKubernetesClusterNodePoolScalingOutput) StartedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePoolScaling) string { return v.StartedAt }).(pulumi.StringOutput)
+}
+
+// The `nodeCount` to reach.
+func (o GetKubernetesClusterNodePoolScalingOutput) To() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePoolScaling) int { return v.To }).(pulumi.IntOutput)
+}
+
+type GetKubernetesClusterNodePoolTaint struct {
+	// What the taint does to pods that don't tolerate it, as in Kubernetes. Valid values: `NoSchedule`, `PreferNoSchedule`, `NoExecute`.
+	Effect string `pulumi:"effect"`
+	// The taint's key.
+	Key string `pulumi:"key"`
+	// The taint's value, or null when the taint has none.
+	Value string `pulumi:"value"`
+}
+
+// GetKubernetesClusterNodePoolTaintInput is an input type that accepts GetKubernetesClusterNodePoolTaintArgs and GetKubernetesClusterNodePoolTaintOutput values.
+// You can construct a concrete instance of `GetKubernetesClusterNodePoolTaintInput` via:
+//
+//	GetKubernetesClusterNodePoolTaintArgs{...}
+type GetKubernetesClusterNodePoolTaintInput interface {
+	pulumi.Input
+
+	ToGetKubernetesClusterNodePoolTaintOutput() GetKubernetesClusterNodePoolTaintOutput
+	ToGetKubernetesClusterNodePoolTaintOutputWithContext(context.Context) GetKubernetesClusterNodePoolTaintOutput
+}
+
+type GetKubernetesClusterNodePoolTaintArgs struct {
+	// What the taint does to pods that don't tolerate it, as in Kubernetes. Valid values: `NoSchedule`, `PreferNoSchedule`, `NoExecute`.
+	Effect pulumi.StringInput `pulumi:"effect"`
+	// The taint's key.
+	Key pulumi.StringInput `pulumi:"key"`
+	// The taint's value, or null when the taint has none.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetKubernetesClusterNodePoolTaintArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesClusterNodePoolTaint)(nil)).Elem()
+}
+
+func (i GetKubernetesClusterNodePoolTaintArgs) ToGetKubernetesClusterNodePoolTaintOutput() GetKubernetesClusterNodePoolTaintOutput {
+	return i.ToGetKubernetesClusterNodePoolTaintOutputWithContext(context.Background())
+}
+
+func (i GetKubernetesClusterNodePoolTaintArgs) ToGetKubernetesClusterNodePoolTaintOutputWithContext(ctx context.Context) GetKubernetesClusterNodePoolTaintOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesClusterNodePoolTaintOutput)
+}
+
+// GetKubernetesClusterNodePoolTaintArrayInput is an input type that accepts GetKubernetesClusterNodePoolTaintArray and GetKubernetesClusterNodePoolTaintArrayOutput values.
+// You can construct a concrete instance of `GetKubernetesClusterNodePoolTaintArrayInput` via:
+//
+//	GetKubernetesClusterNodePoolTaintArray{ GetKubernetesClusterNodePoolTaintArgs{...} }
+type GetKubernetesClusterNodePoolTaintArrayInput interface {
+	pulumi.Input
+
+	ToGetKubernetesClusterNodePoolTaintArrayOutput() GetKubernetesClusterNodePoolTaintArrayOutput
+	ToGetKubernetesClusterNodePoolTaintArrayOutputWithContext(context.Context) GetKubernetesClusterNodePoolTaintArrayOutput
+}
+
+type GetKubernetesClusterNodePoolTaintArray []GetKubernetesClusterNodePoolTaintInput
+
+func (GetKubernetesClusterNodePoolTaintArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKubernetesClusterNodePoolTaint)(nil)).Elem()
+}
+
+func (i GetKubernetesClusterNodePoolTaintArray) ToGetKubernetesClusterNodePoolTaintArrayOutput() GetKubernetesClusterNodePoolTaintArrayOutput {
+	return i.ToGetKubernetesClusterNodePoolTaintArrayOutputWithContext(context.Background())
+}
+
+func (i GetKubernetesClusterNodePoolTaintArray) ToGetKubernetesClusterNodePoolTaintArrayOutputWithContext(ctx context.Context) GetKubernetesClusterNodePoolTaintArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesClusterNodePoolTaintArrayOutput)
+}
+
+type GetKubernetesClusterNodePoolTaintOutput struct{ *pulumi.OutputState }
+
+func (GetKubernetesClusterNodePoolTaintOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesClusterNodePoolTaint)(nil)).Elem()
+}
+
+func (o GetKubernetesClusterNodePoolTaintOutput) ToGetKubernetesClusterNodePoolTaintOutput() GetKubernetesClusterNodePoolTaintOutput {
+	return o
+}
+
+func (o GetKubernetesClusterNodePoolTaintOutput) ToGetKubernetesClusterNodePoolTaintOutputWithContext(ctx context.Context) GetKubernetesClusterNodePoolTaintOutput {
+	return o
+}
+
+// What the taint does to pods that don't tolerate it, as in Kubernetes. Valid values: `NoSchedule`, `PreferNoSchedule`, `NoExecute`.
+func (o GetKubernetesClusterNodePoolTaintOutput) Effect() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePoolTaint) string { return v.Effect }).(pulumi.StringOutput)
+}
+
+// The taint's key.
+func (o GetKubernetesClusterNodePoolTaintOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePoolTaint) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// The taint's value, or null when the taint has none.
+func (o GetKubernetesClusterNodePoolTaintOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePoolTaint) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetKubernetesClusterNodePoolTaintArrayOutput struct{ *pulumi.OutputState }
+
+func (GetKubernetesClusterNodePoolTaintArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKubernetesClusterNodePoolTaint)(nil)).Elem()
+}
+
+func (o GetKubernetesClusterNodePoolTaintArrayOutput) ToGetKubernetesClusterNodePoolTaintArrayOutput() GetKubernetesClusterNodePoolTaintArrayOutput {
+	return o
+}
+
+func (o GetKubernetesClusterNodePoolTaintArrayOutput) ToGetKubernetesClusterNodePoolTaintArrayOutputWithContext(ctx context.Context) GetKubernetesClusterNodePoolTaintArrayOutput {
+	return o
+}
+
+func (o GetKubernetesClusterNodePoolTaintArrayOutput) Index(i pulumi.IntInput) GetKubernetesClusterNodePoolTaintOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKubernetesClusterNodePoolTaint {
+		return vs[0].([]GetKubernetesClusterNodePoolTaint)[vs[1].(int)]
+	}).(GetKubernetesClusterNodePoolTaintOutput)
+}
+
+type GetKubernetesNodePoolNode struct {
+	// The worker's ID. Use it to recycle the worker.
+	Id string `pulumi:"id"`
+	// When we last saw the worker ready.
+	LastSeenAt string `pulumi:"lastSeenAt"`
+	// The worker's name in Kubernetes.
+	Name string `pulumi:"name"`
+	// The ID of the server that runs the worker, or null while the worker is 'queued'.
+	ServerId string `pulumi:"serverId"`
+	// The worker's state. 'queued': We'll create the worker. 'provisioning': We're creating the worker's server. 'joining': The worker is joining the cluster. 'ready': The worker is ready in Kubernetes. 'not_ready': The worker joined, but Kubernetes reports it as not ready. 'draining': We're moving pods off the worker before we remove it. 'replacing': We're creating a new worker to replace this one. 'destroyed': The worker is removed.
+	Status string `pulumi:"status"`
+	// The Kubernetes version the worker reports.
+	Version string `pulumi:"version"`
+}
+
+// GetKubernetesNodePoolNodeInput is an input type that accepts GetKubernetesNodePoolNodeArgs and GetKubernetesNodePoolNodeOutput values.
+// You can construct a concrete instance of `GetKubernetesNodePoolNodeInput` via:
+//
+//	GetKubernetesNodePoolNodeArgs{...}
+type GetKubernetesNodePoolNodeInput interface {
+	pulumi.Input
+
+	ToGetKubernetesNodePoolNodeOutput() GetKubernetesNodePoolNodeOutput
+	ToGetKubernetesNodePoolNodeOutputWithContext(context.Context) GetKubernetesNodePoolNodeOutput
+}
+
+type GetKubernetesNodePoolNodeArgs struct {
+	// The worker's ID. Use it to recycle the worker.
+	Id pulumi.StringInput `pulumi:"id"`
+	// When we last saw the worker ready.
+	LastSeenAt pulumi.StringInput `pulumi:"lastSeenAt"`
+	// The worker's name in Kubernetes.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The ID of the server that runs the worker, or null while the worker is 'queued'.
+	ServerId pulumi.StringInput `pulumi:"serverId"`
+	// The worker's state. 'queued': We'll create the worker. 'provisioning': We're creating the worker's server. 'joining': The worker is joining the cluster. 'ready': The worker is ready in Kubernetes. 'not_ready': The worker joined, but Kubernetes reports it as not ready. 'draining': We're moving pods off the worker before we remove it. 'replacing': We're creating a new worker to replace this one. 'destroyed': The worker is removed.
+	Status pulumi.StringInput `pulumi:"status"`
+	// The Kubernetes version the worker reports.
+	Version pulumi.StringInput `pulumi:"version"`
+}
+
+func (GetKubernetesNodePoolNodeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesNodePoolNode)(nil)).Elem()
+}
+
+func (i GetKubernetesNodePoolNodeArgs) ToGetKubernetesNodePoolNodeOutput() GetKubernetesNodePoolNodeOutput {
+	return i.ToGetKubernetesNodePoolNodeOutputWithContext(context.Background())
+}
+
+func (i GetKubernetesNodePoolNodeArgs) ToGetKubernetesNodePoolNodeOutputWithContext(ctx context.Context) GetKubernetesNodePoolNodeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesNodePoolNodeOutput)
+}
+
+// GetKubernetesNodePoolNodeArrayInput is an input type that accepts GetKubernetesNodePoolNodeArray and GetKubernetesNodePoolNodeArrayOutput values.
+// You can construct a concrete instance of `GetKubernetesNodePoolNodeArrayInput` via:
+//
+//	GetKubernetesNodePoolNodeArray{ GetKubernetesNodePoolNodeArgs{...} }
+type GetKubernetesNodePoolNodeArrayInput interface {
+	pulumi.Input
+
+	ToGetKubernetesNodePoolNodeArrayOutput() GetKubernetesNodePoolNodeArrayOutput
+	ToGetKubernetesNodePoolNodeArrayOutputWithContext(context.Context) GetKubernetesNodePoolNodeArrayOutput
+}
+
+type GetKubernetesNodePoolNodeArray []GetKubernetesNodePoolNodeInput
+
+func (GetKubernetesNodePoolNodeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKubernetesNodePoolNode)(nil)).Elem()
+}
+
+func (i GetKubernetesNodePoolNodeArray) ToGetKubernetesNodePoolNodeArrayOutput() GetKubernetesNodePoolNodeArrayOutput {
+	return i.ToGetKubernetesNodePoolNodeArrayOutputWithContext(context.Background())
+}
+
+func (i GetKubernetesNodePoolNodeArray) ToGetKubernetesNodePoolNodeArrayOutputWithContext(ctx context.Context) GetKubernetesNodePoolNodeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesNodePoolNodeArrayOutput)
+}
+
+type GetKubernetesNodePoolNodeOutput struct{ *pulumi.OutputState }
+
+func (GetKubernetesNodePoolNodeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesNodePoolNode)(nil)).Elem()
+}
+
+func (o GetKubernetesNodePoolNodeOutput) ToGetKubernetesNodePoolNodeOutput() GetKubernetesNodePoolNodeOutput {
+	return o
+}
+
+func (o GetKubernetesNodePoolNodeOutput) ToGetKubernetesNodePoolNodeOutputWithContext(ctx context.Context) GetKubernetesNodePoolNodeOutput {
+	return o
+}
+
+// The worker's ID. Use it to recycle the worker.
+func (o GetKubernetesNodePoolNodeOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesNodePoolNode) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// When we last saw the worker ready.
+func (o GetKubernetesNodePoolNodeOutput) LastSeenAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesNodePoolNode) string { return v.LastSeenAt }).(pulumi.StringOutput)
+}
+
+// The worker's name in Kubernetes.
+func (o GetKubernetesNodePoolNodeOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesNodePoolNode) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The ID of the server that runs the worker, or null while the worker is 'queued'.
+func (o GetKubernetesNodePoolNodeOutput) ServerId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesNodePoolNode) string { return v.ServerId }).(pulumi.StringOutput)
+}
+
+// The worker's state. 'queued': We'll create the worker. 'provisioning': We're creating the worker's server. 'joining': The worker is joining the cluster. 'ready': The worker is ready in Kubernetes. 'not_ready': The worker joined, but Kubernetes reports it as not ready. 'draining': We're moving pods off the worker before we remove it. 'replacing': We're creating a new worker to replace this one. 'destroyed': The worker is removed.
+func (o GetKubernetesNodePoolNodeOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesNodePoolNode) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// The Kubernetes version the worker reports.
+func (o GetKubernetesNodePoolNodeOutput) Version() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesNodePoolNode) string { return v.Version }).(pulumi.StringOutput)
+}
+
+type GetKubernetesNodePoolNodeArrayOutput struct{ *pulumi.OutputState }
+
+func (GetKubernetesNodePoolNodeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKubernetesNodePoolNode)(nil)).Elem()
+}
+
+func (o GetKubernetesNodePoolNodeArrayOutput) ToGetKubernetesNodePoolNodeArrayOutput() GetKubernetesNodePoolNodeArrayOutput {
+	return o
+}
+
+func (o GetKubernetesNodePoolNodeArrayOutput) ToGetKubernetesNodePoolNodeArrayOutputWithContext(ctx context.Context) GetKubernetesNodePoolNodeArrayOutput {
+	return o
+}
+
+func (o GetKubernetesNodePoolNodeArrayOutput) Index(i pulumi.IntInput) GetKubernetesNodePoolNodeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKubernetesNodePoolNode {
+		return vs[0].([]GetKubernetesNodePoolNode)[vs[1].(int)]
+	}).(GetKubernetesNodePoolNodeOutput)
+}
+
+type GetKubernetesNodePoolScaling struct {
+	// When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+	EstimatedReadyAt string `pulumi:"estimatedReadyAt"`
+	// The number of workers before the change.
+	From int `pulumi:"from"`
+	// When the change started.
+	StartedAt string `pulumi:"startedAt"`
+	// The `nodeCount` to reach.
+	To int `pulumi:"to"`
+}
+
+// GetKubernetesNodePoolScalingInput is an input type that accepts GetKubernetesNodePoolScalingArgs and GetKubernetesNodePoolScalingOutput values.
+// You can construct a concrete instance of `GetKubernetesNodePoolScalingInput` via:
+//
+//	GetKubernetesNodePoolScalingArgs{...}
+type GetKubernetesNodePoolScalingInput interface {
+	pulumi.Input
+
+	ToGetKubernetesNodePoolScalingOutput() GetKubernetesNodePoolScalingOutput
+	ToGetKubernetesNodePoolScalingOutputWithContext(context.Context) GetKubernetesNodePoolScalingOutput
+}
+
+type GetKubernetesNodePoolScalingArgs struct {
+	// When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+	EstimatedReadyAt pulumi.StringInput `pulumi:"estimatedReadyAt"`
+	// The number of workers before the change.
+	From pulumi.IntInput `pulumi:"from"`
+	// When the change started.
+	StartedAt pulumi.StringInput `pulumi:"startedAt"`
+	// The `nodeCount` to reach.
+	To pulumi.IntInput `pulumi:"to"`
+}
+
+func (GetKubernetesNodePoolScalingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesNodePoolScaling)(nil)).Elem()
+}
+
+func (i GetKubernetesNodePoolScalingArgs) ToGetKubernetesNodePoolScalingOutput() GetKubernetesNodePoolScalingOutput {
+	return i.ToGetKubernetesNodePoolScalingOutputWithContext(context.Background())
+}
+
+func (i GetKubernetesNodePoolScalingArgs) ToGetKubernetesNodePoolScalingOutputWithContext(ctx context.Context) GetKubernetesNodePoolScalingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesNodePoolScalingOutput)
+}
+
+type GetKubernetesNodePoolScalingOutput struct{ *pulumi.OutputState }
+
+func (GetKubernetesNodePoolScalingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesNodePoolScaling)(nil)).Elem()
+}
+
+func (o GetKubernetesNodePoolScalingOutput) ToGetKubernetesNodePoolScalingOutput() GetKubernetesNodePoolScalingOutput {
+	return o
+}
+
+func (o GetKubernetesNodePoolScalingOutput) ToGetKubernetesNodePoolScalingOutputWithContext(ctx context.Context) GetKubernetesNodePoolScalingOutput {
+	return o
+}
+
+// When we expect the change to be done. When workers are added, it's based on the usual time a worker of the server type needs to be ready in this zone. When workers are removed, it's the latest time every removed worker is gone.
+func (o GetKubernetesNodePoolScalingOutput) EstimatedReadyAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesNodePoolScaling) string { return v.EstimatedReadyAt }).(pulumi.StringOutput)
+}
+
+// The number of workers before the change.
+func (o GetKubernetesNodePoolScalingOutput) From() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKubernetesNodePoolScaling) int { return v.From }).(pulumi.IntOutput)
+}
+
+// When the change started.
+func (o GetKubernetesNodePoolScalingOutput) StartedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesNodePoolScaling) string { return v.StartedAt }).(pulumi.StringOutput)
+}
+
+// The `nodeCount` to reach.
+func (o GetKubernetesNodePoolScalingOutput) To() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKubernetesNodePoolScaling) int { return v.To }).(pulumi.IntOutput)
+}
+
+type GetKubernetesNodePoolTaint struct {
+	// What the taint does to pods that don't tolerate it, as in Kubernetes. Valid values: `NoSchedule`, `PreferNoSchedule`, `NoExecute`.
+	Effect string `pulumi:"effect"`
+	// The taint's key.
+	Key string `pulumi:"key"`
+	// The taint's value, or null when the taint has none.
+	Value string `pulumi:"value"`
+}
+
+// GetKubernetesNodePoolTaintInput is an input type that accepts GetKubernetesNodePoolTaintArgs and GetKubernetesNodePoolTaintOutput values.
+// You can construct a concrete instance of `GetKubernetesNodePoolTaintInput` via:
+//
+//	GetKubernetesNodePoolTaintArgs{...}
+type GetKubernetesNodePoolTaintInput interface {
+	pulumi.Input
+
+	ToGetKubernetesNodePoolTaintOutput() GetKubernetesNodePoolTaintOutput
+	ToGetKubernetesNodePoolTaintOutputWithContext(context.Context) GetKubernetesNodePoolTaintOutput
+}
+
+type GetKubernetesNodePoolTaintArgs struct {
+	// What the taint does to pods that don't tolerate it, as in Kubernetes. Valid values: `NoSchedule`, `PreferNoSchedule`, `NoExecute`.
+	Effect pulumi.StringInput `pulumi:"effect"`
+	// The taint's key.
+	Key pulumi.StringInput `pulumi:"key"`
+	// The taint's value, or null when the taint has none.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetKubernetesNodePoolTaintArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesNodePoolTaint)(nil)).Elem()
+}
+
+func (i GetKubernetesNodePoolTaintArgs) ToGetKubernetesNodePoolTaintOutput() GetKubernetesNodePoolTaintOutput {
+	return i.ToGetKubernetesNodePoolTaintOutputWithContext(context.Background())
+}
+
+func (i GetKubernetesNodePoolTaintArgs) ToGetKubernetesNodePoolTaintOutputWithContext(ctx context.Context) GetKubernetesNodePoolTaintOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesNodePoolTaintOutput)
+}
+
+// GetKubernetesNodePoolTaintArrayInput is an input type that accepts GetKubernetesNodePoolTaintArray and GetKubernetesNodePoolTaintArrayOutput values.
+// You can construct a concrete instance of `GetKubernetesNodePoolTaintArrayInput` via:
+//
+//	GetKubernetesNodePoolTaintArray{ GetKubernetesNodePoolTaintArgs{...} }
+type GetKubernetesNodePoolTaintArrayInput interface {
+	pulumi.Input
+
+	ToGetKubernetesNodePoolTaintArrayOutput() GetKubernetesNodePoolTaintArrayOutput
+	ToGetKubernetesNodePoolTaintArrayOutputWithContext(context.Context) GetKubernetesNodePoolTaintArrayOutput
+}
+
+type GetKubernetesNodePoolTaintArray []GetKubernetesNodePoolTaintInput
+
+func (GetKubernetesNodePoolTaintArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKubernetesNodePoolTaint)(nil)).Elem()
+}
+
+func (i GetKubernetesNodePoolTaintArray) ToGetKubernetesNodePoolTaintArrayOutput() GetKubernetesNodePoolTaintArrayOutput {
+	return i.ToGetKubernetesNodePoolTaintArrayOutputWithContext(context.Background())
+}
+
+func (i GetKubernetesNodePoolTaintArray) ToGetKubernetesNodePoolTaintArrayOutputWithContext(ctx context.Context) GetKubernetesNodePoolTaintArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesNodePoolTaintArrayOutput)
+}
+
+type GetKubernetesNodePoolTaintOutput struct{ *pulumi.OutputState }
+
+func (GetKubernetesNodePoolTaintOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesNodePoolTaint)(nil)).Elem()
+}
+
+func (o GetKubernetesNodePoolTaintOutput) ToGetKubernetesNodePoolTaintOutput() GetKubernetesNodePoolTaintOutput {
+	return o
+}
+
+func (o GetKubernetesNodePoolTaintOutput) ToGetKubernetesNodePoolTaintOutputWithContext(ctx context.Context) GetKubernetesNodePoolTaintOutput {
+	return o
+}
+
+// What the taint does to pods that don't tolerate it, as in Kubernetes. Valid values: `NoSchedule`, `PreferNoSchedule`, `NoExecute`.
+func (o GetKubernetesNodePoolTaintOutput) Effect() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesNodePoolTaint) string { return v.Effect }).(pulumi.StringOutput)
+}
+
+// The taint's key.
+func (o GetKubernetesNodePoolTaintOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesNodePoolTaint) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// The taint's value, or null when the taint has none.
+func (o GetKubernetesNodePoolTaintOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesNodePoolTaint) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetKubernetesNodePoolTaintArrayOutput struct{ *pulumi.OutputState }
+
+func (GetKubernetesNodePoolTaintArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKubernetesNodePoolTaint)(nil)).Elem()
+}
+
+func (o GetKubernetesNodePoolTaintArrayOutput) ToGetKubernetesNodePoolTaintArrayOutput() GetKubernetesNodePoolTaintArrayOutput {
+	return o
+}
+
+func (o GetKubernetesNodePoolTaintArrayOutput) ToGetKubernetesNodePoolTaintArrayOutputWithContext(ctx context.Context) GetKubernetesNodePoolTaintArrayOutput {
+	return o
+}
+
+func (o GetKubernetesNodePoolTaintArrayOutput) Index(i pulumi.IntInput) GetKubernetesNodePoolTaintOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKubernetesNodePoolTaint {
+		return vs[0].([]GetKubernetesNodePoolTaint)[vs[1].(int)]
+	}).(GetKubernetesNodePoolTaintOutput)
+}
+
+type GetLoadBalancerPrivateIp struct {
+	IpAddress string `pulumi:"ipAddress"`
+	NetworkId string `pulumi:"networkId"`
+}
+
+// GetLoadBalancerPrivateIpInput is an input type that accepts GetLoadBalancerPrivateIpArgs and GetLoadBalancerPrivateIpOutput values.
+// You can construct a concrete instance of `GetLoadBalancerPrivateIpInput` via:
+//
+//	GetLoadBalancerPrivateIpArgs{...}
+type GetLoadBalancerPrivateIpInput interface {
+	pulumi.Input
+
+	ToGetLoadBalancerPrivateIpOutput() GetLoadBalancerPrivateIpOutput
+	ToGetLoadBalancerPrivateIpOutputWithContext(context.Context) GetLoadBalancerPrivateIpOutput
+}
+
+type GetLoadBalancerPrivateIpArgs struct {
+	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
+	NetworkId pulumi.StringInput `pulumi:"networkId"`
+}
+
+func (GetLoadBalancerPrivateIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadBalancerPrivateIp)(nil)).Elem()
+}
+
+func (i GetLoadBalancerPrivateIpArgs) ToGetLoadBalancerPrivateIpOutput() GetLoadBalancerPrivateIpOutput {
+	return i.ToGetLoadBalancerPrivateIpOutputWithContext(context.Background())
+}
+
+func (i GetLoadBalancerPrivateIpArgs) ToGetLoadBalancerPrivateIpOutputWithContext(ctx context.Context) GetLoadBalancerPrivateIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadBalancerPrivateIpOutput)
+}
+
+// GetLoadBalancerPrivateIpArrayInput is an input type that accepts GetLoadBalancerPrivateIpArray and GetLoadBalancerPrivateIpArrayOutput values.
+// You can construct a concrete instance of `GetLoadBalancerPrivateIpArrayInput` via:
+//
+//	GetLoadBalancerPrivateIpArray{ GetLoadBalancerPrivateIpArgs{...} }
+type GetLoadBalancerPrivateIpArrayInput interface {
+	pulumi.Input
+
+	ToGetLoadBalancerPrivateIpArrayOutput() GetLoadBalancerPrivateIpArrayOutput
+	ToGetLoadBalancerPrivateIpArrayOutputWithContext(context.Context) GetLoadBalancerPrivateIpArrayOutput
+}
+
+type GetLoadBalancerPrivateIpArray []GetLoadBalancerPrivateIpInput
+
+func (GetLoadBalancerPrivateIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadBalancerPrivateIp)(nil)).Elem()
+}
+
+func (i GetLoadBalancerPrivateIpArray) ToGetLoadBalancerPrivateIpArrayOutput() GetLoadBalancerPrivateIpArrayOutput {
+	return i.ToGetLoadBalancerPrivateIpArrayOutputWithContext(context.Background())
+}
+
+func (i GetLoadBalancerPrivateIpArray) ToGetLoadBalancerPrivateIpArrayOutputWithContext(ctx context.Context) GetLoadBalancerPrivateIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadBalancerPrivateIpArrayOutput)
+}
+
+type GetLoadBalancerPrivateIpOutput struct{ *pulumi.OutputState }
+
+func (GetLoadBalancerPrivateIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadBalancerPrivateIp)(nil)).Elem()
+}
+
+func (o GetLoadBalancerPrivateIpOutput) ToGetLoadBalancerPrivateIpOutput() GetLoadBalancerPrivateIpOutput {
+	return o
+}
+
+func (o GetLoadBalancerPrivateIpOutput) ToGetLoadBalancerPrivateIpOutputWithContext(ctx context.Context) GetLoadBalancerPrivateIpOutput {
+	return o
+}
+
+func (o GetLoadBalancerPrivateIpOutput) IpAddress() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerPrivateIp) string { return v.IpAddress }).(pulumi.StringOutput)
+}
+
+func (o GetLoadBalancerPrivateIpOutput) NetworkId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerPrivateIp) string { return v.NetworkId }).(pulumi.StringOutput)
+}
+
+type GetLoadBalancerPrivateIpArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLoadBalancerPrivateIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadBalancerPrivateIp)(nil)).Elem()
+}
+
+func (o GetLoadBalancerPrivateIpArrayOutput) ToGetLoadBalancerPrivateIpArrayOutput() GetLoadBalancerPrivateIpArrayOutput {
+	return o
+}
+
+func (o GetLoadBalancerPrivateIpArrayOutput) ToGetLoadBalancerPrivateIpArrayOutputWithContext(ctx context.Context) GetLoadBalancerPrivateIpArrayOutput {
+	return o
+}
+
+func (o GetLoadBalancerPrivateIpArrayOutput) Index(i pulumi.IntInput) GetLoadBalancerPrivateIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLoadBalancerPrivateIp {
+		return vs[0].([]GetLoadBalancerPrivateIp)[vs[1].(int)]
+	}).(GetLoadBalancerPrivateIpOutput)
+}
+
+type GetLoadBalancerPublicIp struct {
+	Ip   string `pulumi:"ip"`
+	Type string `pulumi:"type"`
+}
+
+// GetLoadBalancerPublicIpInput is an input type that accepts GetLoadBalancerPublicIpArgs and GetLoadBalancerPublicIpOutput values.
+// You can construct a concrete instance of `GetLoadBalancerPublicIpInput` via:
+//
+//	GetLoadBalancerPublicIpArgs{...}
+type GetLoadBalancerPublicIpInput interface {
+	pulumi.Input
+
+	ToGetLoadBalancerPublicIpOutput() GetLoadBalancerPublicIpOutput
+	ToGetLoadBalancerPublicIpOutputWithContext(context.Context) GetLoadBalancerPublicIpOutput
+}
+
+type GetLoadBalancerPublicIpArgs struct {
+	Ip   pulumi.StringInput `pulumi:"ip"`
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetLoadBalancerPublicIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadBalancerPublicIp)(nil)).Elem()
+}
+
+func (i GetLoadBalancerPublicIpArgs) ToGetLoadBalancerPublicIpOutput() GetLoadBalancerPublicIpOutput {
+	return i.ToGetLoadBalancerPublicIpOutputWithContext(context.Background())
+}
+
+func (i GetLoadBalancerPublicIpArgs) ToGetLoadBalancerPublicIpOutputWithContext(ctx context.Context) GetLoadBalancerPublicIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadBalancerPublicIpOutput)
+}
+
+// GetLoadBalancerPublicIpArrayInput is an input type that accepts GetLoadBalancerPublicIpArray and GetLoadBalancerPublicIpArrayOutput values.
+// You can construct a concrete instance of `GetLoadBalancerPublicIpArrayInput` via:
+//
+//	GetLoadBalancerPublicIpArray{ GetLoadBalancerPublicIpArgs{...} }
+type GetLoadBalancerPublicIpArrayInput interface {
+	pulumi.Input
+
+	ToGetLoadBalancerPublicIpArrayOutput() GetLoadBalancerPublicIpArrayOutput
+	ToGetLoadBalancerPublicIpArrayOutputWithContext(context.Context) GetLoadBalancerPublicIpArrayOutput
+}
+
+type GetLoadBalancerPublicIpArray []GetLoadBalancerPublicIpInput
+
+func (GetLoadBalancerPublicIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadBalancerPublicIp)(nil)).Elem()
+}
+
+func (i GetLoadBalancerPublicIpArray) ToGetLoadBalancerPublicIpArrayOutput() GetLoadBalancerPublicIpArrayOutput {
+	return i.ToGetLoadBalancerPublicIpArrayOutputWithContext(context.Background())
+}
+
+func (i GetLoadBalancerPublicIpArray) ToGetLoadBalancerPublicIpArrayOutputWithContext(ctx context.Context) GetLoadBalancerPublicIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadBalancerPublicIpArrayOutput)
+}
+
+type GetLoadBalancerPublicIpOutput struct{ *pulumi.OutputState }
+
+func (GetLoadBalancerPublicIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadBalancerPublicIp)(nil)).Elem()
+}
+
+func (o GetLoadBalancerPublicIpOutput) ToGetLoadBalancerPublicIpOutput() GetLoadBalancerPublicIpOutput {
+	return o
+}
+
+func (o GetLoadBalancerPublicIpOutput) ToGetLoadBalancerPublicIpOutputWithContext(ctx context.Context) GetLoadBalancerPublicIpOutput {
+	return o
+}
+
+func (o GetLoadBalancerPublicIpOutput) Ip() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerPublicIp) string { return v.Ip }).(pulumi.StringOutput)
+}
+
+func (o GetLoadBalancerPublicIpOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerPublicIp) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetLoadBalancerPublicIpArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLoadBalancerPublicIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadBalancerPublicIp)(nil)).Elem()
+}
+
+func (o GetLoadBalancerPublicIpArrayOutput) ToGetLoadBalancerPublicIpArrayOutput() GetLoadBalancerPublicIpArrayOutput {
+	return o
+}
+
+func (o GetLoadBalancerPublicIpArrayOutput) ToGetLoadBalancerPublicIpArrayOutputWithContext(ctx context.Context) GetLoadBalancerPublicIpArrayOutput {
+	return o
+}
+
+func (o GetLoadBalancerPublicIpArrayOutput) Index(i pulumi.IntInput) GetLoadBalancerPublicIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLoadBalancerPublicIp {
+		return vs[0].([]GetLoadBalancerPublicIp)[vs[1].(int)]
+	}).(GetLoadBalancerPublicIpOutput)
+}
+
+type GetLoadBalancerServiceHealthCheck struct {
+	// The hostname we send in the `Host` header of an HTTP check.
+	Domain string `pulumi:"domain"`
+	// How often we check each target, 2–3600 seconds.
+	IntervalSeconds int `pulumi:"intervalSeconds"`
+	// The path an HTTP check requests, starting with `/`, with no spaces or quotes.
+	Path string `pulumi:"path"`
+	// The port we check, 1–65535. Without it, we check `destinationPort`.
+	Port int `pulumi:"port"`
+	// How we check the targets. 'tcp': Checks that the target accepts a TCP connection. The default for 'tcp' and 'udp' services. 'http': Sends an HTTP request to the target. The default for 'http' and 'https' services. On a 'tcp' or 'udp' service, an 'http' check needs its own `port`, different from `destinationPort`.
+	Protocol string `pulumi:"protocol"`
+	// Text the response must contain, at most 255 characters with no line breaks or quotes.
+	Response string `pulumi:"response"`
+	// How many checks in a row must fail before a target is down, 1–10.
+	Retries int `pulumi:"retries"`
+	// The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+	StatusCodes string `pulumi:"statusCodes"`
+	// The check timeout in seconds, 1–60.
+	TimeoutSeconds int `pulumi:"timeoutSeconds"`
+	// Whether checks connect with TLS.
+	Tls bool `pulumi:"tls"`
+}
+
+// GetLoadBalancerServiceHealthCheckInput is an input type that accepts GetLoadBalancerServiceHealthCheckArgs and GetLoadBalancerServiceHealthCheckOutput values.
+// You can construct a concrete instance of `GetLoadBalancerServiceHealthCheckInput` via:
+//
+//	GetLoadBalancerServiceHealthCheckArgs{...}
+type GetLoadBalancerServiceHealthCheckInput interface {
+	pulumi.Input
+
+	ToGetLoadBalancerServiceHealthCheckOutput() GetLoadBalancerServiceHealthCheckOutput
+	ToGetLoadBalancerServiceHealthCheckOutputWithContext(context.Context) GetLoadBalancerServiceHealthCheckOutput
+}
+
+type GetLoadBalancerServiceHealthCheckArgs struct {
+	// The hostname we send in the `Host` header of an HTTP check.
+	Domain pulumi.StringInput `pulumi:"domain"`
+	// How often we check each target, 2–3600 seconds.
+	IntervalSeconds pulumi.IntInput `pulumi:"intervalSeconds"`
+	// The path an HTTP check requests, starting with `/`, with no spaces or quotes.
+	Path pulumi.StringInput `pulumi:"path"`
+	// The port we check, 1–65535. Without it, we check `destinationPort`.
+	Port pulumi.IntInput `pulumi:"port"`
+	// How we check the targets. 'tcp': Checks that the target accepts a TCP connection. The default for 'tcp' and 'udp' services. 'http': Sends an HTTP request to the target. The default for 'http' and 'https' services. On a 'tcp' or 'udp' service, an 'http' check needs its own `port`, different from `destinationPort`.
+	Protocol pulumi.StringInput `pulumi:"protocol"`
+	// Text the response must contain, at most 255 characters with no line breaks or quotes.
+	Response pulumi.StringInput `pulumi:"response"`
+	// How many checks in a row must fail before a target is down, 1–10.
+	Retries pulumi.IntInput `pulumi:"retries"`
+	// The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+	StatusCodes pulumi.StringInput `pulumi:"statusCodes"`
+	// The check timeout in seconds, 1–60.
+	TimeoutSeconds pulumi.IntInput `pulumi:"timeoutSeconds"`
+	// Whether checks connect with TLS.
+	Tls pulumi.BoolInput `pulumi:"tls"`
+}
+
+func (GetLoadBalancerServiceHealthCheckArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadBalancerServiceHealthCheck)(nil)).Elem()
+}
+
+func (i GetLoadBalancerServiceHealthCheckArgs) ToGetLoadBalancerServiceHealthCheckOutput() GetLoadBalancerServiceHealthCheckOutput {
+	return i.ToGetLoadBalancerServiceHealthCheckOutputWithContext(context.Background())
+}
+
+func (i GetLoadBalancerServiceHealthCheckArgs) ToGetLoadBalancerServiceHealthCheckOutputWithContext(ctx context.Context) GetLoadBalancerServiceHealthCheckOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadBalancerServiceHealthCheckOutput)
+}
+
+type GetLoadBalancerServiceHealthCheckOutput struct{ *pulumi.OutputState }
+
+func (GetLoadBalancerServiceHealthCheckOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadBalancerServiceHealthCheck)(nil)).Elem()
+}
+
+func (o GetLoadBalancerServiceHealthCheckOutput) ToGetLoadBalancerServiceHealthCheckOutput() GetLoadBalancerServiceHealthCheckOutput {
+	return o
+}
+
+func (o GetLoadBalancerServiceHealthCheckOutput) ToGetLoadBalancerServiceHealthCheckOutputWithContext(ctx context.Context) GetLoadBalancerServiceHealthCheckOutput {
+	return o
+}
+
+// The hostname we send in the `Host` header of an HTTP check.
+func (o GetLoadBalancerServiceHealthCheckOutput) Domain() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceHealthCheck) string { return v.Domain }).(pulumi.StringOutput)
+}
+
+// How often we check each target, 2–3600 seconds.
+func (o GetLoadBalancerServiceHealthCheckOutput) IntervalSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceHealthCheck) int { return v.IntervalSeconds }).(pulumi.IntOutput)
+}
+
+// The path an HTTP check requests, starting with `/`, with no spaces or quotes.
+func (o GetLoadBalancerServiceHealthCheckOutput) Path() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceHealthCheck) string { return v.Path }).(pulumi.StringOutput)
+}
+
+// The port we check, 1–65535. Without it, we check `destinationPort`.
+func (o GetLoadBalancerServiceHealthCheckOutput) Port() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceHealthCheck) int { return v.Port }).(pulumi.IntOutput)
+}
+
+// How we check the targets. 'tcp': Checks that the target accepts a TCP connection. The default for 'tcp' and 'udp' services. 'http': Sends an HTTP request to the target. The default for 'http' and 'https' services. On a 'tcp' or 'udp' service, an 'http' check needs its own `port`, different from `destinationPort`.
+func (o GetLoadBalancerServiceHealthCheckOutput) Protocol() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceHealthCheck) string { return v.Protocol }).(pulumi.StringOutput)
+}
+
+// Text the response must contain, at most 255 characters with no line breaks or quotes.
+func (o GetLoadBalancerServiceHealthCheckOutput) Response() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceHealthCheck) string { return v.Response }).(pulumi.StringOutput)
+}
+
+// How many checks in a row must fail before a target is down, 1–10.
+func (o GetLoadBalancerServiceHealthCheckOutput) Retries() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceHealthCheck) int { return v.Retries }).(pulumi.IntOutput)
+}
+
+// The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits.
+func (o GetLoadBalancerServiceHealthCheckOutput) StatusCodes() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceHealthCheck) string { return v.StatusCodes }).(pulumi.StringOutput)
+}
+
+// The check timeout in seconds, 1–60.
+func (o GetLoadBalancerServiceHealthCheckOutput) TimeoutSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceHealthCheck) int { return v.TimeoutSeconds }).(pulumi.IntOutput)
+}
+
+// Whether checks connect with TLS.
+func (o GetLoadBalancerServiceHealthCheckOutput) Tls() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceHealthCheck) bool { return v.Tls }).(pulumi.BoolOutput)
+}
+
+type GetLoadBalancerServiceSummary struct {
+	CertificateIds     []string                                 `pulumi:"certificateIds"`
+	CreatedAt          string                                   `pulumi:"createdAt"`
+	DestinationPort    int                                      `pulumi:"destinationPort"`
+	HealthCheck        GetLoadBalancerServiceSummaryHealthCheck `pulumi:"healthCheck"`
+	HttpTimeoutSeconds int                                      `pulumi:"httpTimeoutSeconds"`
+	Id                 string                                   `pulumi:"id"`
+	ListenPort         int                                      `pulumi:"listenPort"`
+	// Valid values: 'tcp', 'http', 'https', 'udp'.
+	Protocol string `pulumi:"protocol"`
+	// Valid values: 'disabled', 'v1', 'v2'.
+	ProxyProtocol               string                                      `pulumi:"proxyProtocol"`
+	RedirectHttp                bool                                        `pulumi:"redirectHttp"`
+	StickyCookieLifetimeSeconds int                                         `pulumi:"stickyCookieLifetimeSeconds"`
+	StickyCookieName            string                                      `pulumi:"stickyCookieName"`
+	StickySessions              bool                                        `pulumi:"stickySessions"`
+	TargetHealths               []GetLoadBalancerServiceSummaryTargetHealth `pulumi:"targetHealths"`
+	UpdatedAt                   string                                      `pulumi:"updatedAt"`
+}
+
+// GetLoadBalancerServiceSummaryInput is an input type that accepts GetLoadBalancerServiceSummaryArgs and GetLoadBalancerServiceSummaryOutput values.
+// You can construct a concrete instance of `GetLoadBalancerServiceSummaryInput` via:
+//
+//	GetLoadBalancerServiceSummaryArgs{...}
+type GetLoadBalancerServiceSummaryInput interface {
+	pulumi.Input
+
+	ToGetLoadBalancerServiceSummaryOutput() GetLoadBalancerServiceSummaryOutput
+	ToGetLoadBalancerServiceSummaryOutputWithContext(context.Context) GetLoadBalancerServiceSummaryOutput
+}
+
+type GetLoadBalancerServiceSummaryArgs struct {
+	CertificateIds     pulumi.StringArrayInput                       `pulumi:"certificateIds"`
+	CreatedAt          pulumi.StringInput                            `pulumi:"createdAt"`
+	DestinationPort    pulumi.IntInput                               `pulumi:"destinationPort"`
+	HealthCheck        GetLoadBalancerServiceSummaryHealthCheckInput `pulumi:"healthCheck"`
+	HttpTimeoutSeconds pulumi.IntInput                               `pulumi:"httpTimeoutSeconds"`
+	Id                 pulumi.StringInput                            `pulumi:"id"`
+	ListenPort         pulumi.IntInput                               `pulumi:"listenPort"`
+	// Valid values: 'tcp', 'http', 'https', 'udp'.
+	Protocol pulumi.StringInput `pulumi:"protocol"`
+	// Valid values: 'disabled', 'v1', 'v2'.
+	ProxyProtocol               pulumi.StringInput                                  `pulumi:"proxyProtocol"`
+	RedirectHttp                pulumi.BoolInput                                    `pulumi:"redirectHttp"`
+	StickyCookieLifetimeSeconds pulumi.IntInput                                     `pulumi:"stickyCookieLifetimeSeconds"`
+	StickyCookieName            pulumi.StringInput                                  `pulumi:"stickyCookieName"`
+	StickySessions              pulumi.BoolInput                                    `pulumi:"stickySessions"`
+	TargetHealths               GetLoadBalancerServiceSummaryTargetHealthArrayInput `pulumi:"targetHealths"`
+	UpdatedAt                   pulumi.StringInput                                  `pulumi:"updatedAt"`
+}
+
+func (GetLoadBalancerServiceSummaryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadBalancerServiceSummary)(nil)).Elem()
+}
+
+func (i GetLoadBalancerServiceSummaryArgs) ToGetLoadBalancerServiceSummaryOutput() GetLoadBalancerServiceSummaryOutput {
+	return i.ToGetLoadBalancerServiceSummaryOutputWithContext(context.Background())
+}
+
+func (i GetLoadBalancerServiceSummaryArgs) ToGetLoadBalancerServiceSummaryOutputWithContext(ctx context.Context) GetLoadBalancerServiceSummaryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadBalancerServiceSummaryOutput)
+}
+
+// GetLoadBalancerServiceSummaryArrayInput is an input type that accepts GetLoadBalancerServiceSummaryArray and GetLoadBalancerServiceSummaryArrayOutput values.
+// You can construct a concrete instance of `GetLoadBalancerServiceSummaryArrayInput` via:
+//
+//	GetLoadBalancerServiceSummaryArray{ GetLoadBalancerServiceSummaryArgs{...} }
+type GetLoadBalancerServiceSummaryArrayInput interface {
+	pulumi.Input
+
+	ToGetLoadBalancerServiceSummaryArrayOutput() GetLoadBalancerServiceSummaryArrayOutput
+	ToGetLoadBalancerServiceSummaryArrayOutputWithContext(context.Context) GetLoadBalancerServiceSummaryArrayOutput
+}
+
+type GetLoadBalancerServiceSummaryArray []GetLoadBalancerServiceSummaryInput
+
+func (GetLoadBalancerServiceSummaryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadBalancerServiceSummary)(nil)).Elem()
+}
+
+func (i GetLoadBalancerServiceSummaryArray) ToGetLoadBalancerServiceSummaryArrayOutput() GetLoadBalancerServiceSummaryArrayOutput {
+	return i.ToGetLoadBalancerServiceSummaryArrayOutputWithContext(context.Background())
+}
+
+func (i GetLoadBalancerServiceSummaryArray) ToGetLoadBalancerServiceSummaryArrayOutputWithContext(ctx context.Context) GetLoadBalancerServiceSummaryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadBalancerServiceSummaryArrayOutput)
+}
+
+type GetLoadBalancerServiceSummaryOutput struct{ *pulumi.OutputState }
+
+func (GetLoadBalancerServiceSummaryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadBalancerServiceSummary)(nil)).Elem()
+}
+
+func (o GetLoadBalancerServiceSummaryOutput) ToGetLoadBalancerServiceSummaryOutput() GetLoadBalancerServiceSummaryOutput {
+	return o
+}
+
+func (o GetLoadBalancerServiceSummaryOutput) ToGetLoadBalancerServiceSummaryOutputWithContext(ctx context.Context) GetLoadBalancerServiceSummaryOutput {
+	return o
+}
+
+func (o GetLoadBalancerServiceSummaryOutput) CertificateIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummary) []string { return v.CertificateIds }).(pulumi.StringArrayOutput)
+}
+
+func (o GetLoadBalancerServiceSummaryOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummary) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+func (o GetLoadBalancerServiceSummaryOutput) DestinationPort() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummary) int { return v.DestinationPort }).(pulumi.IntOutput)
+}
+
+func (o GetLoadBalancerServiceSummaryOutput) HealthCheck() GetLoadBalancerServiceSummaryHealthCheckOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummary) GetLoadBalancerServiceSummaryHealthCheck { return v.HealthCheck }).(GetLoadBalancerServiceSummaryHealthCheckOutput)
+}
+
+func (o GetLoadBalancerServiceSummaryOutput) HttpTimeoutSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummary) int { return v.HttpTimeoutSeconds }).(pulumi.IntOutput)
+}
+
+func (o GetLoadBalancerServiceSummaryOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummary) string { return v.Id }).(pulumi.StringOutput)
+}
+
+func (o GetLoadBalancerServiceSummaryOutput) ListenPort() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummary) int { return v.ListenPort }).(pulumi.IntOutput)
+}
+
+// Valid values: 'tcp', 'http', 'https', 'udp'.
+func (o GetLoadBalancerServiceSummaryOutput) Protocol() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummary) string { return v.Protocol }).(pulumi.StringOutput)
+}
+
+// Valid values: 'disabled', 'v1', 'v2'.
+func (o GetLoadBalancerServiceSummaryOutput) ProxyProtocol() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummary) string { return v.ProxyProtocol }).(pulumi.StringOutput)
+}
+
+func (o GetLoadBalancerServiceSummaryOutput) RedirectHttp() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummary) bool { return v.RedirectHttp }).(pulumi.BoolOutput)
+}
+
+func (o GetLoadBalancerServiceSummaryOutput) StickyCookieLifetimeSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummary) int { return v.StickyCookieLifetimeSeconds }).(pulumi.IntOutput)
+}
+
+func (o GetLoadBalancerServiceSummaryOutput) StickyCookieName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummary) string { return v.StickyCookieName }).(pulumi.StringOutput)
+}
+
+func (o GetLoadBalancerServiceSummaryOutput) StickySessions() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummary) bool { return v.StickySessions }).(pulumi.BoolOutput)
+}
+
+func (o GetLoadBalancerServiceSummaryOutput) TargetHealths() GetLoadBalancerServiceSummaryTargetHealthArrayOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummary) []GetLoadBalancerServiceSummaryTargetHealth {
+		return v.TargetHealths
+	}).(GetLoadBalancerServiceSummaryTargetHealthArrayOutput)
+}
+
+func (o GetLoadBalancerServiceSummaryOutput) UpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummary) string { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+type GetLoadBalancerServiceSummaryArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLoadBalancerServiceSummaryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadBalancerServiceSummary)(nil)).Elem()
+}
+
+func (o GetLoadBalancerServiceSummaryArrayOutput) ToGetLoadBalancerServiceSummaryArrayOutput() GetLoadBalancerServiceSummaryArrayOutput {
+	return o
+}
+
+func (o GetLoadBalancerServiceSummaryArrayOutput) ToGetLoadBalancerServiceSummaryArrayOutputWithContext(ctx context.Context) GetLoadBalancerServiceSummaryArrayOutput {
+	return o
+}
+
+func (o GetLoadBalancerServiceSummaryArrayOutput) Index(i pulumi.IntInput) GetLoadBalancerServiceSummaryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLoadBalancerServiceSummary {
+		return vs[0].([]GetLoadBalancerServiceSummary)[vs[1].(int)]
+	}).(GetLoadBalancerServiceSummaryOutput)
+}
+
+type GetLoadBalancerServiceSummaryHealthCheck struct {
+	Domain          string `pulumi:"domain"`
+	IntervalSeconds int    `pulumi:"intervalSeconds"`
+	Path            string `pulumi:"path"`
+	Port            int    `pulumi:"port"`
+	// Valid values: 'tcp', 'http'.
+	Protocol       string `pulumi:"protocol"`
+	Response       string `pulumi:"response"`
+	Retries        int    `pulumi:"retries"`
+	StatusCodes    string `pulumi:"statusCodes"`
+	TimeoutSeconds int    `pulumi:"timeoutSeconds"`
+	Tls            bool   `pulumi:"tls"`
+}
+
+// GetLoadBalancerServiceSummaryHealthCheckInput is an input type that accepts GetLoadBalancerServiceSummaryHealthCheckArgs and GetLoadBalancerServiceSummaryHealthCheckOutput values.
+// You can construct a concrete instance of `GetLoadBalancerServiceSummaryHealthCheckInput` via:
+//
+//	GetLoadBalancerServiceSummaryHealthCheckArgs{...}
+type GetLoadBalancerServiceSummaryHealthCheckInput interface {
+	pulumi.Input
+
+	ToGetLoadBalancerServiceSummaryHealthCheckOutput() GetLoadBalancerServiceSummaryHealthCheckOutput
+	ToGetLoadBalancerServiceSummaryHealthCheckOutputWithContext(context.Context) GetLoadBalancerServiceSummaryHealthCheckOutput
+}
+
+type GetLoadBalancerServiceSummaryHealthCheckArgs struct {
+	Domain          pulumi.StringInput `pulumi:"domain"`
+	IntervalSeconds pulumi.IntInput    `pulumi:"intervalSeconds"`
+	Path            pulumi.StringInput `pulumi:"path"`
+	Port            pulumi.IntInput    `pulumi:"port"`
+	// Valid values: 'tcp', 'http'.
+	Protocol       pulumi.StringInput `pulumi:"protocol"`
+	Response       pulumi.StringInput `pulumi:"response"`
+	Retries        pulumi.IntInput    `pulumi:"retries"`
+	StatusCodes    pulumi.StringInput `pulumi:"statusCodes"`
+	TimeoutSeconds pulumi.IntInput    `pulumi:"timeoutSeconds"`
+	Tls            pulumi.BoolInput   `pulumi:"tls"`
+}
+
+func (GetLoadBalancerServiceSummaryHealthCheckArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadBalancerServiceSummaryHealthCheck)(nil)).Elem()
+}
+
+func (i GetLoadBalancerServiceSummaryHealthCheckArgs) ToGetLoadBalancerServiceSummaryHealthCheckOutput() GetLoadBalancerServiceSummaryHealthCheckOutput {
+	return i.ToGetLoadBalancerServiceSummaryHealthCheckOutputWithContext(context.Background())
+}
+
+func (i GetLoadBalancerServiceSummaryHealthCheckArgs) ToGetLoadBalancerServiceSummaryHealthCheckOutputWithContext(ctx context.Context) GetLoadBalancerServiceSummaryHealthCheckOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadBalancerServiceSummaryHealthCheckOutput)
+}
+
+type GetLoadBalancerServiceSummaryHealthCheckOutput struct{ *pulumi.OutputState }
+
+func (GetLoadBalancerServiceSummaryHealthCheckOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadBalancerServiceSummaryHealthCheck)(nil)).Elem()
+}
+
+func (o GetLoadBalancerServiceSummaryHealthCheckOutput) ToGetLoadBalancerServiceSummaryHealthCheckOutput() GetLoadBalancerServiceSummaryHealthCheckOutput {
+	return o
+}
+
+func (o GetLoadBalancerServiceSummaryHealthCheckOutput) ToGetLoadBalancerServiceSummaryHealthCheckOutputWithContext(ctx context.Context) GetLoadBalancerServiceSummaryHealthCheckOutput {
+	return o
+}
+
+func (o GetLoadBalancerServiceSummaryHealthCheckOutput) Domain() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummaryHealthCheck) string { return v.Domain }).(pulumi.StringOutput)
+}
+
+func (o GetLoadBalancerServiceSummaryHealthCheckOutput) IntervalSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummaryHealthCheck) int { return v.IntervalSeconds }).(pulumi.IntOutput)
+}
+
+func (o GetLoadBalancerServiceSummaryHealthCheckOutput) Path() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummaryHealthCheck) string { return v.Path }).(pulumi.StringOutput)
+}
+
+func (o GetLoadBalancerServiceSummaryHealthCheckOutput) Port() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummaryHealthCheck) int { return v.Port }).(pulumi.IntOutput)
+}
+
+// Valid values: 'tcp', 'http'.
+func (o GetLoadBalancerServiceSummaryHealthCheckOutput) Protocol() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummaryHealthCheck) string { return v.Protocol }).(pulumi.StringOutput)
+}
+
+func (o GetLoadBalancerServiceSummaryHealthCheckOutput) Response() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummaryHealthCheck) string { return v.Response }).(pulumi.StringOutput)
+}
+
+func (o GetLoadBalancerServiceSummaryHealthCheckOutput) Retries() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummaryHealthCheck) int { return v.Retries }).(pulumi.IntOutput)
+}
+
+func (o GetLoadBalancerServiceSummaryHealthCheckOutput) StatusCodes() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummaryHealthCheck) string { return v.StatusCodes }).(pulumi.StringOutput)
+}
+
+func (o GetLoadBalancerServiceSummaryHealthCheckOutput) TimeoutSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummaryHealthCheck) int { return v.TimeoutSeconds }).(pulumi.IntOutput)
+}
+
+func (o GetLoadBalancerServiceSummaryHealthCheckOutput) Tls() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummaryHealthCheck) bool { return v.Tls }).(pulumi.BoolOutput)
+}
+
+type GetLoadBalancerServiceSummaryTargetHealth struct {
+	ServerId  string `pulumi:"serverId"`
+	ServiceId string `pulumi:"serviceId"`
+	// Valid values: 'up', 'down', 'unknown'.
+	State          string `pulumi:"state"`
+	StateChangedAt string `pulumi:"stateChangedAt"`
+	StatusMessage  string `pulumi:"statusMessage"`
+}
+
+// GetLoadBalancerServiceSummaryTargetHealthInput is an input type that accepts GetLoadBalancerServiceSummaryTargetHealthArgs and GetLoadBalancerServiceSummaryTargetHealthOutput values.
+// You can construct a concrete instance of `GetLoadBalancerServiceSummaryTargetHealthInput` via:
+//
+//	GetLoadBalancerServiceSummaryTargetHealthArgs{...}
+type GetLoadBalancerServiceSummaryTargetHealthInput interface {
+	pulumi.Input
+
+	ToGetLoadBalancerServiceSummaryTargetHealthOutput() GetLoadBalancerServiceSummaryTargetHealthOutput
+	ToGetLoadBalancerServiceSummaryTargetHealthOutputWithContext(context.Context) GetLoadBalancerServiceSummaryTargetHealthOutput
+}
+
+type GetLoadBalancerServiceSummaryTargetHealthArgs struct {
+	ServerId  pulumi.StringInput `pulumi:"serverId"`
+	ServiceId pulumi.StringInput `pulumi:"serviceId"`
+	// Valid values: 'up', 'down', 'unknown'.
+	State          pulumi.StringInput `pulumi:"state"`
+	StateChangedAt pulumi.StringInput `pulumi:"stateChangedAt"`
+	StatusMessage  pulumi.StringInput `pulumi:"statusMessage"`
+}
+
+func (GetLoadBalancerServiceSummaryTargetHealthArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadBalancerServiceSummaryTargetHealth)(nil)).Elem()
+}
+
+func (i GetLoadBalancerServiceSummaryTargetHealthArgs) ToGetLoadBalancerServiceSummaryTargetHealthOutput() GetLoadBalancerServiceSummaryTargetHealthOutput {
+	return i.ToGetLoadBalancerServiceSummaryTargetHealthOutputWithContext(context.Background())
+}
+
+func (i GetLoadBalancerServiceSummaryTargetHealthArgs) ToGetLoadBalancerServiceSummaryTargetHealthOutputWithContext(ctx context.Context) GetLoadBalancerServiceSummaryTargetHealthOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadBalancerServiceSummaryTargetHealthOutput)
+}
+
+// GetLoadBalancerServiceSummaryTargetHealthArrayInput is an input type that accepts GetLoadBalancerServiceSummaryTargetHealthArray and GetLoadBalancerServiceSummaryTargetHealthArrayOutput values.
+// You can construct a concrete instance of `GetLoadBalancerServiceSummaryTargetHealthArrayInput` via:
+//
+//	GetLoadBalancerServiceSummaryTargetHealthArray{ GetLoadBalancerServiceSummaryTargetHealthArgs{...} }
+type GetLoadBalancerServiceSummaryTargetHealthArrayInput interface {
+	pulumi.Input
+
+	ToGetLoadBalancerServiceSummaryTargetHealthArrayOutput() GetLoadBalancerServiceSummaryTargetHealthArrayOutput
+	ToGetLoadBalancerServiceSummaryTargetHealthArrayOutputWithContext(context.Context) GetLoadBalancerServiceSummaryTargetHealthArrayOutput
+}
+
+type GetLoadBalancerServiceSummaryTargetHealthArray []GetLoadBalancerServiceSummaryTargetHealthInput
+
+func (GetLoadBalancerServiceSummaryTargetHealthArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadBalancerServiceSummaryTargetHealth)(nil)).Elem()
+}
+
+func (i GetLoadBalancerServiceSummaryTargetHealthArray) ToGetLoadBalancerServiceSummaryTargetHealthArrayOutput() GetLoadBalancerServiceSummaryTargetHealthArrayOutput {
+	return i.ToGetLoadBalancerServiceSummaryTargetHealthArrayOutputWithContext(context.Background())
+}
+
+func (i GetLoadBalancerServiceSummaryTargetHealthArray) ToGetLoadBalancerServiceSummaryTargetHealthArrayOutputWithContext(ctx context.Context) GetLoadBalancerServiceSummaryTargetHealthArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadBalancerServiceSummaryTargetHealthArrayOutput)
+}
+
+type GetLoadBalancerServiceSummaryTargetHealthOutput struct{ *pulumi.OutputState }
+
+func (GetLoadBalancerServiceSummaryTargetHealthOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadBalancerServiceSummaryTargetHealth)(nil)).Elem()
+}
+
+func (o GetLoadBalancerServiceSummaryTargetHealthOutput) ToGetLoadBalancerServiceSummaryTargetHealthOutput() GetLoadBalancerServiceSummaryTargetHealthOutput {
+	return o
+}
+
+func (o GetLoadBalancerServiceSummaryTargetHealthOutput) ToGetLoadBalancerServiceSummaryTargetHealthOutputWithContext(ctx context.Context) GetLoadBalancerServiceSummaryTargetHealthOutput {
+	return o
+}
+
+func (o GetLoadBalancerServiceSummaryTargetHealthOutput) ServerId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummaryTargetHealth) string { return v.ServerId }).(pulumi.StringOutput)
+}
+
+func (o GetLoadBalancerServiceSummaryTargetHealthOutput) ServiceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummaryTargetHealth) string { return v.ServiceId }).(pulumi.StringOutput)
+}
+
+// Valid values: 'up', 'down', 'unknown'.
+func (o GetLoadBalancerServiceSummaryTargetHealthOutput) State() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummaryTargetHealth) string { return v.State }).(pulumi.StringOutput)
+}
+
+func (o GetLoadBalancerServiceSummaryTargetHealthOutput) StateChangedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummaryTargetHealth) string { return v.StateChangedAt }).(pulumi.StringOutput)
+}
+
+func (o GetLoadBalancerServiceSummaryTargetHealthOutput) StatusMessage() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceSummaryTargetHealth) string { return v.StatusMessage }).(pulumi.StringOutput)
+}
+
+type GetLoadBalancerServiceSummaryTargetHealthArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLoadBalancerServiceSummaryTargetHealthArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadBalancerServiceSummaryTargetHealth)(nil)).Elem()
+}
+
+func (o GetLoadBalancerServiceSummaryTargetHealthArrayOutput) ToGetLoadBalancerServiceSummaryTargetHealthArrayOutput() GetLoadBalancerServiceSummaryTargetHealthArrayOutput {
+	return o
+}
+
+func (o GetLoadBalancerServiceSummaryTargetHealthArrayOutput) ToGetLoadBalancerServiceSummaryTargetHealthArrayOutputWithContext(ctx context.Context) GetLoadBalancerServiceSummaryTargetHealthArrayOutput {
+	return o
+}
+
+func (o GetLoadBalancerServiceSummaryTargetHealthArrayOutput) Index(i pulumi.IntInput) GetLoadBalancerServiceSummaryTargetHealthOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLoadBalancerServiceSummaryTargetHealth {
+		return vs[0].([]GetLoadBalancerServiceSummaryTargetHealth)[vs[1].(int)]
+	}).(GetLoadBalancerServiceSummaryTargetHealthOutput)
+}
+
+type GetLoadBalancerServiceTargetHealth struct {
+	// The ID of the target server.
+	ServerId string `pulumi:"serverId"`
+	// The ID of the service.
+	ServiceId string `pulumi:"serviceId"`
+	// Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
+	State string `pulumi:"state"`
+	// When `state` last changed, or null.
+	StateChangedAt string `pulumi:"stateChangedAt"`
+	// Why the target is down, or null.
+	StatusMessage string `pulumi:"statusMessage"`
+}
+
+// GetLoadBalancerServiceTargetHealthInput is an input type that accepts GetLoadBalancerServiceTargetHealthArgs and GetLoadBalancerServiceTargetHealthOutput values.
+// You can construct a concrete instance of `GetLoadBalancerServiceTargetHealthInput` via:
+//
+//	GetLoadBalancerServiceTargetHealthArgs{...}
+type GetLoadBalancerServiceTargetHealthInput interface {
+	pulumi.Input
+
+	ToGetLoadBalancerServiceTargetHealthOutput() GetLoadBalancerServiceTargetHealthOutput
+	ToGetLoadBalancerServiceTargetHealthOutputWithContext(context.Context) GetLoadBalancerServiceTargetHealthOutput
+}
+
+type GetLoadBalancerServiceTargetHealthArgs struct {
+	// The ID of the target server.
+	ServerId pulumi.StringInput `pulumi:"serverId"`
+	// The ID of the service.
+	ServiceId pulumi.StringInput `pulumi:"serviceId"`
+	// Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
+	State pulumi.StringInput `pulumi:"state"`
+	// When `state` last changed, or null.
+	StateChangedAt pulumi.StringInput `pulumi:"stateChangedAt"`
+	// Why the target is down, or null.
+	StatusMessage pulumi.StringInput `pulumi:"statusMessage"`
+}
+
+func (GetLoadBalancerServiceTargetHealthArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadBalancerServiceTargetHealth)(nil)).Elem()
+}
+
+func (i GetLoadBalancerServiceTargetHealthArgs) ToGetLoadBalancerServiceTargetHealthOutput() GetLoadBalancerServiceTargetHealthOutput {
+	return i.ToGetLoadBalancerServiceTargetHealthOutputWithContext(context.Background())
+}
+
+func (i GetLoadBalancerServiceTargetHealthArgs) ToGetLoadBalancerServiceTargetHealthOutputWithContext(ctx context.Context) GetLoadBalancerServiceTargetHealthOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadBalancerServiceTargetHealthOutput)
+}
+
+// GetLoadBalancerServiceTargetHealthArrayInput is an input type that accepts GetLoadBalancerServiceTargetHealthArray and GetLoadBalancerServiceTargetHealthArrayOutput values.
+// You can construct a concrete instance of `GetLoadBalancerServiceTargetHealthArrayInput` via:
+//
+//	GetLoadBalancerServiceTargetHealthArray{ GetLoadBalancerServiceTargetHealthArgs{...} }
+type GetLoadBalancerServiceTargetHealthArrayInput interface {
+	pulumi.Input
+
+	ToGetLoadBalancerServiceTargetHealthArrayOutput() GetLoadBalancerServiceTargetHealthArrayOutput
+	ToGetLoadBalancerServiceTargetHealthArrayOutputWithContext(context.Context) GetLoadBalancerServiceTargetHealthArrayOutput
+}
+
+type GetLoadBalancerServiceTargetHealthArray []GetLoadBalancerServiceTargetHealthInput
+
+func (GetLoadBalancerServiceTargetHealthArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadBalancerServiceTargetHealth)(nil)).Elem()
+}
+
+func (i GetLoadBalancerServiceTargetHealthArray) ToGetLoadBalancerServiceTargetHealthArrayOutput() GetLoadBalancerServiceTargetHealthArrayOutput {
+	return i.ToGetLoadBalancerServiceTargetHealthArrayOutputWithContext(context.Background())
+}
+
+func (i GetLoadBalancerServiceTargetHealthArray) ToGetLoadBalancerServiceTargetHealthArrayOutputWithContext(ctx context.Context) GetLoadBalancerServiceTargetHealthArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadBalancerServiceTargetHealthArrayOutput)
+}
+
+type GetLoadBalancerServiceTargetHealthOutput struct{ *pulumi.OutputState }
+
+func (GetLoadBalancerServiceTargetHealthOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadBalancerServiceTargetHealth)(nil)).Elem()
+}
+
+func (o GetLoadBalancerServiceTargetHealthOutput) ToGetLoadBalancerServiceTargetHealthOutput() GetLoadBalancerServiceTargetHealthOutput {
+	return o
+}
+
+func (o GetLoadBalancerServiceTargetHealthOutput) ToGetLoadBalancerServiceTargetHealthOutputWithContext(ctx context.Context) GetLoadBalancerServiceTargetHealthOutput {
+	return o
+}
+
+// The ID of the target server.
+func (o GetLoadBalancerServiceTargetHealthOutput) ServerId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceTargetHealth) string { return v.ServerId }).(pulumi.StringOutput)
+}
+
+// The ID of the service.
+func (o GetLoadBalancerServiceTargetHealthOutput) ServiceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceTargetHealth) string { return v.ServiceId }).(pulumi.StringOutput)
+}
+
+// Whether the target is healthy. 'up': The target passes its checks. 'down': The target fails its checks. 'unknown': We have no result for the target yet.
+func (o GetLoadBalancerServiceTargetHealthOutput) State() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceTargetHealth) string { return v.State }).(pulumi.StringOutput)
+}
+
+// When `state` last changed, or null.
+func (o GetLoadBalancerServiceTargetHealthOutput) StateChangedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceTargetHealth) string { return v.StateChangedAt }).(pulumi.StringOutput)
+}
+
+// Why the target is down, or null.
+func (o GetLoadBalancerServiceTargetHealthOutput) StatusMessage() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerServiceTargetHealth) string { return v.StatusMessage }).(pulumi.StringOutput)
+}
+
+type GetLoadBalancerServiceTargetHealthArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLoadBalancerServiceTargetHealthArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadBalancerServiceTargetHealth)(nil)).Elem()
+}
+
+func (o GetLoadBalancerServiceTargetHealthArrayOutput) ToGetLoadBalancerServiceTargetHealthArrayOutput() GetLoadBalancerServiceTargetHealthArrayOutput {
+	return o
+}
+
+func (o GetLoadBalancerServiceTargetHealthArrayOutput) ToGetLoadBalancerServiceTargetHealthArrayOutputWithContext(ctx context.Context) GetLoadBalancerServiceTargetHealthArrayOutput {
+	return o
+}
+
+func (o GetLoadBalancerServiceTargetHealthArrayOutput) Index(i pulumi.IntInput) GetLoadBalancerServiceTargetHealthOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLoadBalancerServiceTargetHealth {
+		return vs[0].([]GetLoadBalancerServiceTargetHealth)[vs[1].(int)]
+	}).(GetLoadBalancerServiceTargetHealthOutput)
+}
+
+type GetLoadBalancerTargetSummary struct {
+	CreatedAt string `pulumi:"createdAt"`
+	Id        string `pulumi:"id"`
+	// Written as JSON, with jsonencode().
+	Selector string `pulumi:"selector"`
+	ServerId string `pulumi:"serverId"`
+	// Valid values: 'server', 'label_selector'.
+	Type         string `pulumi:"type"`
+	UpdatedAt    string `pulumi:"updatedAt"`
+	UsePrivateIp bool   `pulumi:"usePrivateIp"`
+}
+
+// GetLoadBalancerTargetSummaryInput is an input type that accepts GetLoadBalancerTargetSummaryArgs and GetLoadBalancerTargetSummaryOutput values.
+// You can construct a concrete instance of `GetLoadBalancerTargetSummaryInput` via:
+//
+//	GetLoadBalancerTargetSummaryArgs{...}
+type GetLoadBalancerTargetSummaryInput interface {
+	pulumi.Input
+
+	ToGetLoadBalancerTargetSummaryOutput() GetLoadBalancerTargetSummaryOutput
+	ToGetLoadBalancerTargetSummaryOutputWithContext(context.Context) GetLoadBalancerTargetSummaryOutput
+}
+
+type GetLoadBalancerTargetSummaryArgs struct {
+	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
+	Id        pulumi.StringInput `pulumi:"id"`
+	// Written as JSON, with jsonencode().
+	Selector pulumi.StringInput `pulumi:"selector"`
+	ServerId pulumi.StringInput `pulumi:"serverId"`
+	// Valid values: 'server', 'label_selector'.
+	Type         pulumi.StringInput `pulumi:"type"`
+	UpdatedAt    pulumi.StringInput `pulumi:"updatedAt"`
+	UsePrivateIp pulumi.BoolInput   `pulumi:"usePrivateIp"`
+}
+
+func (GetLoadBalancerTargetSummaryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadBalancerTargetSummary)(nil)).Elem()
+}
+
+func (i GetLoadBalancerTargetSummaryArgs) ToGetLoadBalancerTargetSummaryOutput() GetLoadBalancerTargetSummaryOutput {
+	return i.ToGetLoadBalancerTargetSummaryOutputWithContext(context.Background())
+}
+
+func (i GetLoadBalancerTargetSummaryArgs) ToGetLoadBalancerTargetSummaryOutputWithContext(ctx context.Context) GetLoadBalancerTargetSummaryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadBalancerTargetSummaryOutput)
+}
+
+// GetLoadBalancerTargetSummaryArrayInput is an input type that accepts GetLoadBalancerTargetSummaryArray and GetLoadBalancerTargetSummaryArrayOutput values.
+// You can construct a concrete instance of `GetLoadBalancerTargetSummaryArrayInput` via:
+//
+//	GetLoadBalancerTargetSummaryArray{ GetLoadBalancerTargetSummaryArgs{...} }
+type GetLoadBalancerTargetSummaryArrayInput interface {
+	pulumi.Input
+
+	ToGetLoadBalancerTargetSummaryArrayOutput() GetLoadBalancerTargetSummaryArrayOutput
+	ToGetLoadBalancerTargetSummaryArrayOutputWithContext(context.Context) GetLoadBalancerTargetSummaryArrayOutput
+}
+
+type GetLoadBalancerTargetSummaryArray []GetLoadBalancerTargetSummaryInput
+
+func (GetLoadBalancerTargetSummaryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadBalancerTargetSummary)(nil)).Elem()
+}
+
+func (i GetLoadBalancerTargetSummaryArray) ToGetLoadBalancerTargetSummaryArrayOutput() GetLoadBalancerTargetSummaryArrayOutput {
+	return i.ToGetLoadBalancerTargetSummaryArrayOutputWithContext(context.Background())
+}
+
+func (i GetLoadBalancerTargetSummaryArray) ToGetLoadBalancerTargetSummaryArrayOutputWithContext(ctx context.Context) GetLoadBalancerTargetSummaryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadBalancerTargetSummaryArrayOutput)
+}
+
+type GetLoadBalancerTargetSummaryOutput struct{ *pulumi.OutputState }
+
+func (GetLoadBalancerTargetSummaryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadBalancerTargetSummary)(nil)).Elem()
+}
+
+func (o GetLoadBalancerTargetSummaryOutput) ToGetLoadBalancerTargetSummaryOutput() GetLoadBalancerTargetSummaryOutput {
+	return o
+}
+
+func (o GetLoadBalancerTargetSummaryOutput) ToGetLoadBalancerTargetSummaryOutputWithContext(ctx context.Context) GetLoadBalancerTargetSummaryOutput {
+	return o
+}
+
+func (o GetLoadBalancerTargetSummaryOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerTargetSummary) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+func (o GetLoadBalancerTargetSummaryOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerTargetSummary) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Written as JSON, with jsonencode().
+func (o GetLoadBalancerTargetSummaryOutput) Selector() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerTargetSummary) string { return v.Selector }).(pulumi.StringOutput)
+}
+
+func (o GetLoadBalancerTargetSummaryOutput) ServerId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerTargetSummary) string { return v.ServerId }).(pulumi.StringOutput)
+}
+
+// Valid values: 'server', 'label_selector'.
+func (o GetLoadBalancerTargetSummaryOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerTargetSummary) string { return v.Type }).(pulumi.StringOutput)
+}
+
+func (o GetLoadBalancerTargetSummaryOutput) UpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancerTargetSummary) string { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+func (o GetLoadBalancerTargetSummaryOutput) UsePrivateIp() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetLoadBalancerTargetSummary) bool { return v.UsePrivateIp }).(pulumi.BoolOutput)
+}
+
+type GetLoadBalancerTargetSummaryArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLoadBalancerTargetSummaryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadBalancerTargetSummary)(nil)).Elem()
+}
+
+func (o GetLoadBalancerTargetSummaryArrayOutput) ToGetLoadBalancerTargetSummaryArrayOutput() GetLoadBalancerTargetSummaryArrayOutput {
+	return o
+}
+
+func (o GetLoadBalancerTargetSummaryArrayOutput) ToGetLoadBalancerTargetSummaryArrayOutputWithContext(ctx context.Context) GetLoadBalancerTargetSummaryArrayOutput {
+	return o
+}
+
+func (o GetLoadBalancerTargetSummaryArrayOutput) Index(i pulumi.IntInput) GetLoadBalancerTargetSummaryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLoadBalancerTargetSummary {
+		return vs[0].([]GetLoadBalancerTargetSummary)[vs[1].(int)]
+	}).(GetLoadBalancerTargetSummaryOutput)
 }
 
 type GetMetadataValue struct {
@@ -48608,6 +62423,909 @@ func (o GetMonitorRequestHeaderArrayOutput) Index(i pulumi.IntInput) GetMonitorR
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMonitorRequestHeader {
 		return vs[0].([]GetMonitorRequestHeader)[vs[1].(int)]
 	}).(GetMonitorRequestHeaderOutput)
+}
+
+type GetMySQLEndpoint struct {
+	// The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+	Hostname string `pulumi:"hostname"`
+	// The port to connect to, '3306'.
+	Port int `pulumi:"port"`
+	// The primary's addresses in your networks.
+	PrivateIps []GetMySQLEndpointPrivateIp `pulumi:"privateIps"`
+	// The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary's public addresses.
+	PublicHostname string `pulumi:"publicHostname"`
+	// The primary's public addresses, empty when `publicAccess` is off.
+	PublicIps []GetMySQLEndpointPublicIp `pulumi:"publicIps"`
+}
+
+// GetMySQLEndpointInput is an input type that accepts GetMySQLEndpointArgs and GetMySQLEndpointOutput values.
+// You can construct a concrete instance of `GetMySQLEndpointInput` via:
+//
+//	GetMySQLEndpointArgs{...}
+type GetMySQLEndpointInput interface {
+	pulumi.Input
+
+	ToGetMySQLEndpointOutput() GetMySQLEndpointOutput
+	ToGetMySQLEndpointOutputWithContext(context.Context) GetMySQLEndpointOutput
+}
+
+type GetMySQLEndpointArgs struct {
+	// The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+	Hostname pulumi.StringInput `pulumi:"hostname"`
+	// The port to connect to, '3306'.
+	Port pulumi.IntInput `pulumi:"port"`
+	// The primary's addresses in your networks.
+	PrivateIps GetMySQLEndpointPrivateIpArrayInput `pulumi:"privateIps"`
+	// The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary's public addresses.
+	PublicHostname pulumi.StringInput `pulumi:"publicHostname"`
+	// The primary's public addresses, empty when `publicAccess` is off.
+	PublicIps GetMySQLEndpointPublicIpArrayInput `pulumi:"publicIps"`
+}
+
+func (GetMySQLEndpointArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMySQLEndpoint)(nil)).Elem()
+}
+
+func (i GetMySQLEndpointArgs) ToGetMySQLEndpointOutput() GetMySQLEndpointOutput {
+	return i.ToGetMySQLEndpointOutputWithContext(context.Background())
+}
+
+func (i GetMySQLEndpointArgs) ToGetMySQLEndpointOutputWithContext(ctx context.Context) GetMySQLEndpointOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMySQLEndpointOutput)
+}
+
+type GetMySQLEndpointOutput struct{ *pulumi.OutputState }
+
+func (GetMySQLEndpointOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMySQLEndpoint)(nil)).Elem()
+}
+
+func (o GetMySQLEndpointOutput) ToGetMySQLEndpointOutput() GetMySQLEndpointOutput {
+	return o
+}
+
+func (o GetMySQLEndpointOutput) ToGetMySQLEndpointOutputWithContext(ctx context.Context) GetMySQLEndpointOutput {
+	return o
+}
+
+// The hostname to connect to from your networks. Resolves to the primary's addresses in your networks.
+func (o GetMySQLEndpointOutput) Hostname() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMySQLEndpoint) string { return v.Hostname }).(pulumi.StringOutput)
+}
+
+// The port to connect to, '3306'.
+func (o GetMySQLEndpointOutput) Port() pulumi.IntOutput {
+	return o.ApplyT(func(v GetMySQLEndpoint) int { return v.Port }).(pulumi.IntOutput)
+}
+
+// The primary's addresses in your networks.
+func (o GetMySQLEndpointOutput) PrivateIps() GetMySQLEndpointPrivateIpArrayOutput {
+	return o.ApplyT(func(v GetMySQLEndpoint) []GetMySQLEndpointPrivateIp { return v.PrivateIps }).(GetMySQLEndpointPrivateIpArrayOutput)
+}
+
+// The hostname to connect to from the internet, or null when `publicAccess` is off. Resolves to the primary's public addresses.
+func (o GetMySQLEndpointOutput) PublicHostname() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMySQLEndpoint) string { return v.PublicHostname }).(pulumi.StringOutput)
+}
+
+// The primary's public addresses, empty when `publicAccess` is off.
+func (o GetMySQLEndpointOutput) PublicIps() GetMySQLEndpointPublicIpArrayOutput {
+	return o.ApplyT(func(v GetMySQLEndpoint) []GetMySQLEndpointPublicIp { return v.PublicIps }).(GetMySQLEndpointPublicIpArrayOutput)
+}
+
+type GetMySQLEndpointPrivateIp struct {
+	// The address in that network.
+	IpAddress string `pulumi:"ipAddress"`
+	// The ID of the network.
+	NetworkId string `pulumi:"networkId"`
+}
+
+// GetMySQLEndpointPrivateIpInput is an input type that accepts GetMySQLEndpointPrivateIpArgs and GetMySQLEndpointPrivateIpOutput values.
+// You can construct a concrete instance of `GetMySQLEndpointPrivateIpInput` via:
+//
+//	GetMySQLEndpointPrivateIpArgs{...}
+type GetMySQLEndpointPrivateIpInput interface {
+	pulumi.Input
+
+	ToGetMySQLEndpointPrivateIpOutput() GetMySQLEndpointPrivateIpOutput
+	ToGetMySQLEndpointPrivateIpOutputWithContext(context.Context) GetMySQLEndpointPrivateIpOutput
+}
+
+type GetMySQLEndpointPrivateIpArgs struct {
+	// The address in that network.
+	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
+	// The ID of the network.
+	NetworkId pulumi.StringInput `pulumi:"networkId"`
+}
+
+func (GetMySQLEndpointPrivateIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMySQLEndpointPrivateIp)(nil)).Elem()
+}
+
+func (i GetMySQLEndpointPrivateIpArgs) ToGetMySQLEndpointPrivateIpOutput() GetMySQLEndpointPrivateIpOutput {
+	return i.ToGetMySQLEndpointPrivateIpOutputWithContext(context.Background())
+}
+
+func (i GetMySQLEndpointPrivateIpArgs) ToGetMySQLEndpointPrivateIpOutputWithContext(ctx context.Context) GetMySQLEndpointPrivateIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMySQLEndpointPrivateIpOutput)
+}
+
+// GetMySQLEndpointPrivateIpArrayInput is an input type that accepts GetMySQLEndpointPrivateIpArray and GetMySQLEndpointPrivateIpArrayOutput values.
+// You can construct a concrete instance of `GetMySQLEndpointPrivateIpArrayInput` via:
+//
+//	GetMySQLEndpointPrivateIpArray{ GetMySQLEndpointPrivateIpArgs{...} }
+type GetMySQLEndpointPrivateIpArrayInput interface {
+	pulumi.Input
+
+	ToGetMySQLEndpointPrivateIpArrayOutput() GetMySQLEndpointPrivateIpArrayOutput
+	ToGetMySQLEndpointPrivateIpArrayOutputWithContext(context.Context) GetMySQLEndpointPrivateIpArrayOutput
+}
+
+type GetMySQLEndpointPrivateIpArray []GetMySQLEndpointPrivateIpInput
+
+func (GetMySQLEndpointPrivateIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMySQLEndpointPrivateIp)(nil)).Elem()
+}
+
+func (i GetMySQLEndpointPrivateIpArray) ToGetMySQLEndpointPrivateIpArrayOutput() GetMySQLEndpointPrivateIpArrayOutput {
+	return i.ToGetMySQLEndpointPrivateIpArrayOutputWithContext(context.Background())
+}
+
+func (i GetMySQLEndpointPrivateIpArray) ToGetMySQLEndpointPrivateIpArrayOutputWithContext(ctx context.Context) GetMySQLEndpointPrivateIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMySQLEndpointPrivateIpArrayOutput)
+}
+
+type GetMySQLEndpointPrivateIpOutput struct{ *pulumi.OutputState }
+
+func (GetMySQLEndpointPrivateIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMySQLEndpointPrivateIp)(nil)).Elem()
+}
+
+func (o GetMySQLEndpointPrivateIpOutput) ToGetMySQLEndpointPrivateIpOutput() GetMySQLEndpointPrivateIpOutput {
+	return o
+}
+
+func (o GetMySQLEndpointPrivateIpOutput) ToGetMySQLEndpointPrivateIpOutputWithContext(ctx context.Context) GetMySQLEndpointPrivateIpOutput {
+	return o
+}
+
+// The address in that network.
+func (o GetMySQLEndpointPrivateIpOutput) IpAddress() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMySQLEndpointPrivateIp) string { return v.IpAddress }).(pulumi.StringOutput)
+}
+
+// The ID of the network.
+func (o GetMySQLEndpointPrivateIpOutput) NetworkId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMySQLEndpointPrivateIp) string { return v.NetworkId }).(pulumi.StringOutput)
+}
+
+type GetMySQLEndpointPrivateIpArrayOutput struct{ *pulumi.OutputState }
+
+func (GetMySQLEndpointPrivateIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMySQLEndpointPrivateIp)(nil)).Elem()
+}
+
+func (o GetMySQLEndpointPrivateIpArrayOutput) ToGetMySQLEndpointPrivateIpArrayOutput() GetMySQLEndpointPrivateIpArrayOutput {
+	return o
+}
+
+func (o GetMySQLEndpointPrivateIpArrayOutput) ToGetMySQLEndpointPrivateIpArrayOutputWithContext(ctx context.Context) GetMySQLEndpointPrivateIpArrayOutput {
+	return o
+}
+
+func (o GetMySQLEndpointPrivateIpArrayOutput) Index(i pulumi.IntInput) GetMySQLEndpointPrivateIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMySQLEndpointPrivateIp {
+		return vs[0].([]GetMySQLEndpointPrivateIp)[vs[1].(int)]
+	}).(GetMySQLEndpointPrivateIpOutput)
+}
+
+type GetMySQLEndpointPublicIp struct {
+	// The public address.
+	Ip string `pulumi:"ip"`
+	// Whether it's an 'ipv4' or 'ipv6' address.
+	Type string `pulumi:"type"`
+}
+
+// GetMySQLEndpointPublicIpInput is an input type that accepts GetMySQLEndpointPublicIpArgs and GetMySQLEndpointPublicIpOutput values.
+// You can construct a concrete instance of `GetMySQLEndpointPublicIpInput` via:
+//
+//	GetMySQLEndpointPublicIpArgs{...}
+type GetMySQLEndpointPublicIpInput interface {
+	pulumi.Input
+
+	ToGetMySQLEndpointPublicIpOutput() GetMySQLEndpointPublicIpOutput
+	ToGetMySQLEndpointPublicIpOutputWithContext(context.Context) GetMySQLEndpointPublicIpOutput
+}
+
+type GetMySQLEndpointPublicIpArgs struct {
+	// The public address.
+	Ip pulumi.StringInput `pulumi:"ip"`
+	// Whether it's an 'ipv4' or 'ipv6' address.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetMySQLEndpointPublicIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMySQLEndpointPublicIp)(nil)).Elem()
+}
+
+func (i GetMySQLEndpointPublicIpArgs) ToGetMySQLEndpointPublicIpOutput() GetMySQLEndpointPublicIpOutput {
+	return i.ToGetMySQLEndpointPublicIpOutputWithContext(context.Background())
+}
+
+func (i GetMySQLEndpointPublicIpArgs) ToGetMySQLEndpointPublicIpOutputWithContext(ctx context.Context) GetMySQLEndpointPublicIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMySQLEndpointPublicIpOutput)
+}
+
+// GetMySQLEndpointPublicIpArrayInput is an input type that accepts GetMySQLEndpointPublicIpArray and GetMySQLEndpointPublicIpArrayOutput values.
+// You can construct a concrete instance of `GetMySQLEndpointPublicIpArrayInput` via:
+//
+//	GetMySQLEndpointPublicIpArray{ GetMySQLEndpointPublicIpArgs{...} }
+type GetMySQLEndpointPublicIpArrayInput interface {
+	pulumi.Input
+
+	ToGetMySQLEndpointPublicIpArrayOutput() GetMySQLEndpointPublicIpArrayOutput
+	ToGetMySQLEndpointPublicIpArrayOutputWithContext(context.Context) GetMySQLEndpointPublicIpArrayOutput
+}
+
+type GetMySQLEndpointPublicIpArray []GetMySQLEndpointPublicIpInput
+
+func (GetMySQLEndpointPublicIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMySQLEndpointPublicIp)(nil)).Elem()
+}
+
+func (i GetMySQLEndpointPublicIpArray) ToGetMySQLEndpointPublicIpArrayOutput() GetMySQLEndpointPublicIpArrayOutput {
+	return i.ToGetMySQLEndpointPublicIpArrayOutputWithContext(context.Background())
+}
+
+func (i GetMySQLEndpointPublicIpArray) ToGetMySQLEndpointPublicIpArrayOutputWithContext(ctx context.Context) GetMySQLEndpointPublicIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMySQLEndpointPublicIpArrayOutput)
+}
+
+type GetMySQLEndpointPublicIpOutput struct{ *pulumi.OutputState }
+
+func (GetMySQLEndpointPublicIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMySQLEndpointPublicIp)(nil)).Elem()
+}
+
+func (o GetMySQLEndpointPublicIpOutput) ToGetMySQLEndpointPublicIpOutput() GetMySQLEndpointPublicIpOutput {
+	return o
+}
+
+func (o GetMySQLEndpointPublicIpOutput) ToGetMySQLEndpointPublicIpOutputWithContext(ctx context.Context) GetMySQLEndpointPublicIpOutput {
+	return o
+}
+
+// The public address.
+func (o GetMySQLEndpointPublicIpOutput) Ip() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMySQLEndpointPublicIp) string { return v.Ip }).(pulumi.StringOutput)
+}
+
+// Whether it's an 'ipv4' or 'ipv6' address.
+func (o GetMySQLEndpointPublicIpOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMySQLEndpointPublicIp) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetMySQLEndpointPublicIpArrayOutput struct{ *pulumi.OutputState }
+
+func (GetMySQLEndpointPublicIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMySQLEndpointPublicIp)(nil)).Elem()
+}
+
+func (o GetMySQLEndpointPublicIpArrayOutput) ToGetMySQLEndpointPublicIpArrayOutput() GetMySQLEndpointPublicIpArrayOutput {
+	return o
+}
+
+func (o GetMySQLEndpointPublicIpArrayOutput) ToGetMySQLEndpointPublicIpArrayOutputWithContext(ctx context.Context) GetMySQLEndpointPublicIpArrayOutput {
+	return o
+}
+
+func (o GetMySQLEndpointPublicIpArrayOutput) Index(i pulumi.IntInput) GetMySQLEndpointPublicIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMySQLEndpointPublicIp {
+		return vs[0].([]GetMySQLEndpointPublicIp)[vs[1].(int)]
+	}).(GetMySQLEndpointPublicIpOutput)
+}
+
+type GetMySQLMember struct {
+	CreatedAt             string                    `pulumi:"createdAt"`
+	DiskUsedBytes         int                       `pulumi:"diskUsedBytes"`
+	Id                    string                    `pulumi:"id"`
+	PrivateIps            []GetMySQLMemberPrivateIp `pulumi:"privateIps"`
+	ReplicationLagSeconds float64                   `pulumi:"replicationLagSeconds"`
+	// Valid values: 'primary', 'replica'.
+	Role string `pulumi:"role"`
+	// Valid values: 'provisioning', 'syncing', 'running', 'down'.
+	Status string `pulumi:"status"`
+}
+
+// GetMySQLMemberInput is an input type that accepts GetMySQLMemberArgs and GetMySQLMemberOutput values.
+// You can construct a concrete instance of `GetMySQLMemberInput` via:
+//
+//	GetMySQLMemberArgs{...}
+type GetMySQLMemberInput interface {
+	pulumi.Input
+
+	ToGetMySQLMemberOutput() GetMySQLMemberOutput
+	ToGetMySQLMemberOutputWithContext(context.Context) GetMySQLMemberOutput
+}
+
+type GetMySQLMemberArgs struct {
+	CreatedAt             pulumi.StringInput                `pulumi:"createdAt"`
+	DiskUsedBytes         pulumi.IntInput                   `pulumi:"diskUsedBytes"`
+	Id                    pulumi.StringInput                `pulumi:"id"`
+	PrivateIps            GetMySQLMemberPrivateIpArrayInput `pulumi:"privateIps"`
+	ReplicationLagSeconds pulumi.Float64Input               `pulumi:"replicationLagSeconds"`
+	// Valid values: 'primary', 'replica'.
+	Role pulumi.StringInput `pulumi:"role"`
+	// Valid values: 'provisioning', 'syncing', 'running', 'down'.
+	Status pulumi.StringInput `pulumi:"status"`
+}
+
+func (GetMySQLMemberArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMySQLMember)(nil)).Elem()
+}
+
+func (i GetMySQLMemberArgs) ToGetMySQLMemberOutput() GetMySQLMemberOutput {
+	return i.ToGetMySQLMemberOutputWithContext(context.Background())
+}
+
+func (i GetMySQLMemberArgs) ToGetMySQLMemberOutputWithContext(ctx context.Context) GetMySQLMemberOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMySQLMemberOutput)
+}
+
+// GetMySQLMemberArrayInput is an input type that accepts GetMySQLMemberArray and GetMySQLMemberArrayOutput values.
+// You can construct a concrete instance of `GetMySQLMemberArrayInput` via:
+//
+//	GetMySQLMemberArray{ GetMySQLMemberArgs{...} }
+type GetMySQLMemberArrayInput interface {
+	pulumi.Input
+
+	ToGetMySQLMemberArrayOutput() GetMySQLMemberArrayOutput
+	ToGetMySQLMemberArrayOutputWithContext(context.Context) GetMySQLMemberArrayOutput
+}
+
+type GetMySQLMemberArray []GetMySQLMemberInput
+
+func (GetMySQLMemberArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMySQLMember)(nil)).Elem()
+}
+
+func (i GetMySQLMemberArray) ToGetMySQLMemberArrayOutput() GetMySQLMemberArrayOutput {
+	return i.ToGetMySQLMemberArrayOutputWithContext(context.Background())
+}
+
+func (i GetMySQLMemberArray) ToGetMySQLMemberArrayOutputWithContext(ctx context.Context) GetMySQLMemberArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMySQLMemberArrayOutput)
+}
+
+type GetMySQLMemberOutput struct{ *pulumi.OutputState }
+
+func (GetMySQLMemberOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMySQLMember)(nil)).Elem()
+}
+
+func (o GetMySQLMemberOutput) ToGetMySQLMemberOutput() GetMySQLMemberOutput {
+	return o
+}
+
+func (o GetMySQLMemberOutput) ToGetMySQLMemberOutputWithContext(ctx context.Context) GetMySQLMemberOutput {
+	return o
+}
+
+func (o GetMySQLMemberOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMySQLMember) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+func (o GetMySQLMemberOutput) DiskUsedBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetMySQLMember) int { return v.DiskUsedBytes }).(pulumi.IntOutput)
+}
+
+func (o GetMySQLMemberOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMySQLMember) string { return v.Id }).(pulumi.StringOutput)
+}
+
+func (o GetMySQLMemberOutput) PrivateIps() GetMySQLMemberPrivateIpArrayOutput {
+	return o.ApplyT(func(v GetMySQLMember) []GetMySQLMemberPrivateIp { return v.PrivateIps }).(GetMySQLMemberPrivateIpArrayOutput)
+}
+
+func (o GetMySQLMemberOutput) ReplicationLagSeconds() pulumi.Float64Output {
+	return o.ApplyT(func(v GetMySQLMember) float64 { return v.ReplicationLagSeconds }).(pulumi.Float64Output)
+}
+
+// Valid values: 'primary', 'replica'.
+func (o GetMySQLMemberOutput) Role() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMySQLMember) string { return v.Role }).(pulumi.StringOutput)
+}
+
+// Valid values: 'provisioning', 'syncing', 'running', 'down'.
+func (o GetMySQLMemberOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMySQLMember) string { return v.Status }).(pulumi.StringOutput)
+}
+
+type GetMySQLMemberArrayOutput struct{ *pulumi.OutputState }
+
+func (GetMySQLMemberArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMySQLMember)(nil)).Elem()
+}
+
+func (o GetMySQLMemberArrayOutput) ToGetMySQLMemberArrayOutput() GetMySQLMemberArrayOutput {
+	return o
+}
+
+func (o GetMySQLMemberArrayOutput) ToGetMySQLMemberArrayOutputWithContext(ctx context.Context) GetMySQLMemberArrayOutput {
+	return o
+}
+
+func (o GetMySQLMemberArrayOutput) Index(i pulumi.IntInput) GetMySQLMemberOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMySQLMember {
+		return vs[0].([]GetMySQLMember)[vs[1].(int)]
+	}).(GetMySQLMemberOutput)
+}
+
+type GetMySQLMemberPrivateIp struct {
+	IpAddress string `pulumi:"ipAddress"`
+	NetworkId string `pulumi:"networkId"`
+}
+
+// GetMySQLMemberPrivateIpInput is an input type that accepts GetMySQLMemberPrivateIpArgs and GetMySQLMemberPrivateIpOutput values.
+// You can construct a concrete instance of `GetMySQLMemberPrivateIpInput` via:
+//
+//	GetMySQLMemberPrivateIpArgs{...}
+type GetMySQLMemberPrivateIpInput interface {
+	pulumi.Input
+
+	ToGetMySQLMemberPrivateIpOutput() GetMySQLMemberPrivateIpOutput
+	ToGetMySQLMemberPrivateIpOutputWithContext(context.Context) GetMySQLMemberPrivateIpOutput
+}
+
+type GetMySQLMemberPrivateIpArgs struct {
+	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
+	NetworkId pulumi.StringInput `pulumi:"networkId"`
+}
+
+func (GetMySQLMemberPrivateIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMySQLMemberPrivateIp)(nil)).Elem()
+}
+
+func (i GetMySQLMemberPrivateIpArgs) ToGetMySQLMemberPrivateIpOutput() GetMySQLMemberPrivateIpOutput {
+	return i.ToGetMySQLMemberPrivateIpOutputWithContext(context.Background())
+}
+
+func (i GetMySQLMemberPrivateIpArgs) ToGetMySQLMemberPrivateIpOutputWithContext(ctx context.Context) GetMySQLMemberPrivateIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMySQLMemberPrivateIpOutput)
+}
+
+// GetMySQLMemberPrivateIpArrayInput is an input type that accepts GetMySQLMemberPrivateIpArray and GetMySQLMemberPrivateIpArrayOutput values.
+// You can construct a concrete instance of `GetMySQLMemberPrivateIpArrayInput` via:
+//
+//	GetMySQLMemberPrivateIpArray{ GetMySQLMemberPrivateIpArgs{...} }
+type GetMySQLMemberPrivateIpArrayInput interface {
+	pulumi.Input
+
+	ToGetMySQLMemberPrivateIpArrayOutput() GetMySQLMemberPrivateIpArrayOutput
+	ToGetMySQLMemberPrivateIpArrayOutputWithContext(context.Context) GetMySQLMemberPrivateIpArrayOutput
+}
+
+type GetMySQLMemberPrivateIpArray []GetMySQLMemberPrivateIpInput
+
+func (GetMySQLMemberPrivateIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMySQLMemberPrivateIp)(nil)).Elem()
+}
+
+func (i GetMySQLMemberPrivateIpArray) ToGetMySQLMemberPrivateIpArrayOutput() GetMySQLMemberPrivateIpArrayOutput {
+	return i.ToGetMySQLMemberPrivateIpArrayOutputWithContext(context.Background())
+}
+
+func (i GetMySQLMemberPrivateIpArray) ToGetMySQLMemberPrivateIpArrayOutputWithContext(ctx context.Context) GetMySQLMemberPrivateIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMySQLMemberPrivateIpArrayOutput)
+}
+
+type GetMySQLMemberPrivateIpOutput struct{ *pulumi.OutputState }
+
+func (GetMySQLMemberPrivateIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMySQLMemberPrivateIp)(nil)).Elem()
+}
+
+func (o GetMySQLMemberPrivateIpOutput) ToGetMySQLMemberPrivateIpOutput() GetMySQLMemberPrivateIpOutput {
+	return o
+}
+
+func (o GetMySQLMemberPrivateIpOutput) ToGetMySQLMemberPrivateIpOutputWithContext(ctx context.Context) GetMySQLMemberPrivateIpOutput {
+	return o
+}
+
+func (o GetMySQLMemberPrivateIpOutput) IpAddress() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMySQLMemberPrivateIp) string { return v.IpAddress }).(pulumi.StringOutput)
+}
+
+func (o GetMySQLMemberPrivateIpOutput) NetworkId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMySQLMemberPrivateIp) string { return v.NetworkId }).(pulumi.StringOutput)
+}
+
+type GetMySQLMemberPrivateIpArrayOutput struct{ *pulumi.OutputState }
+
+func (GetMySQLMemberPrivateIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMySQLMemberPrivateIp)(nil)).Elem()
+}
+
+func (o GetMySQLMemberPrivateIpArrayOutput) ToGetMySQLMemberPrivateIpArrayOutput() GetMySQLMemberPrivateIpArrayOutput {
+	return o
+}
+
+func (o GetMySQLMemberPrivateIpArrayOutput) ToGetMySQLMemberPrivateIpArrayOutputWithContext(ctx context.Context) GetMySQLMemberPrivateIpArrayOutput {
+	return o
+}
+
+func (o GetMySQLMemberPrivateIpArrayOutput) Index(i pulumi.IntInput) GetMySQLMemberPrivateIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMySQLMemberPrivateIp {
+		return vs[0].([]GetMySQLMemberPrivateIp)[vs[1].(int)]
+	}).(GetMySQLMemberPrivateIpOutput)
+}
+
+type GetObjectCacheBucketSummary struct {
+	// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to 'origin_bucket'.
+	Name              string `pulumi:"name"`
+	OriginAccessKeyId string `pulumi:"originAccessKeyId"`
+	OriginBucket      string `pulumi:"originBucket"`
+	// The URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can't have a path, a query or a username.
+	OriginEndpoint       string `pulumi:"originEndpoint"`
+	OriginForcePathStyle bool   `pulumi:"originForcePathStyle"`
+	// The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+	OriginPrefix          string `pulumi:"originPrefix"`
+	OriginRegion          string `pulumi:"originRegion"`
+	OriginSecretAccessKey string `pulumi:"originSecretAccessKey"`
+}
+
+// GetObjectCacheBucketSummaryInput is an input type that accepts GetObjectCacheBucketSummaryArgs and GetObjectCacheBucketSummaryOutput values.
+// You can construct a concrete instance of `GetObjectCacheBucketSummaryInput` via:
+//
+//	GetObjectCacheBucketSummaryArgs{...}
+type GetObjectCacheBucketSummaryInput interface {
+	pulumi.Input
+
+	ToGetObjectCacheBucketSummaryOutput() GetObjectCacheBucketSummaryOutput
+	ToGetObjectCacheBucketSummaryOutputWithContext(context.Context) GetObjectCacheBucketSummaryOutput
+}
+
+type GetObjectCacheBucketSummaryArgs struct {
+	// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to 'origin_bucket'.
+	Name              pulumi.StringInput `pulumi:"name"`
+	OriginAccessKeyId pulumi.StringInput `pulumi:"originAccessKeyId"`
+	OriginBucket      pulumi.StringInput `pulumi:"originBucket"`
+	// The URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can't have a path, a query or a username.
+	OriginEndpoint       pulumi.StringInput `pulumi:"originEndpoint"`
+	OriginForcePathStyle pulumi.BoolInput   `pulumi:"originForcePathStyle"`
+	// The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+	OriginPrefix          pulumi.StringInput `pulumi:"originPrefix"`
+	OriginRegion          pulumi.StringInput `pulumi:"originRegion"`
+	OriginSecretAccessKey pulumi.StringInput `pulumi:"originSecretAccessKey"`
+}
+
+func (GetObjectCacheBucketSummaryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetObjectCacheBucketSummary)(nil)).Elem()
+}
+
+func (i GetObjectCacheBucketSummaryArgs) ToGetObjectCacheBucketSummaryOutput() GetObjectCacheBucketSummaryOutput {
+	return i.ToGetObjectCacheBucketSummaryOutputWithContext(context.Background())
+}
+
+func (i GetObjectCacheBucketSummaryArgs) ToGetObjectCacheBucketSummaryOutputWithContext(ctx context.Context) GetObjectCacheBucketSummaryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetObjectCacheBucketSummaryOutput)
+}
+
+// GetObjectCacheBucketSummaryArrayInput is an input type that accepts GetObjectCacheBucketSummaryArray and GetObjectCacheBucketSummaryArrayOutput values.
+// You can construct a concrete instance of `GetObjectCacheBucketSummaryArrayInput` via:
+//
+//	GetObjectCacheBucketSummaryArray{ GetObjectCacheBucketSummaryArgs{...} }
+type GetObjectCacheBucketSummaryArrayInput interface {
+	pulumi.Input
+
+	ToGetObjectCacheBucketSummaryArrayOutput() GetObjectCacheBucketSummaryArrayOutput
+	ToGetObjectCacheBucketSummaryArrayOutputWithContext(context.Context) GetObjectCacheBucketSummaryArrayOutput
+}
+
+type GetObjectCacheBucketSummaryArray []GetObjectCacheBucketSummaryInput
+
+func (GetObjectCacheBucketSummaryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetObjectCacheBucketSummary)(nil)).Elem()
+}
+
+func (i GetObjectCacheBucketSummaryArray) ToGetObjectCacheBucketSummaryArrayOutput() GetObjectCacheBucketSummaryArrayOutput {
+	return i.ToGetObjectCacheBucketSummaryArrayOutputWithContext(context.Background())
+}
+
+func (i GetObjectCacheBucketSummaryArray) ToGetObjectCacheBucketSummaryArrayOutputWithContext(ctx context.Context) GetObjectCacheBucketSummaryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetObjectCacheBucketSummaryArrayOutput)
+}
+
+type GetObjectCacheBucketSummaryOutput struct{ *pulumi.OutputState }
+
+func (GetObjectCacheBucketSummaryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetObjectCacheBucketSummary)(nil)).Elem()
+}
+
+func (o GetObjectCacheBucketSummaryOutput) ToGetObjectCacheBucketSummaryOutput() GetObjectCacheBucketSummaryOutput {
+	return o
+}
+
+func (o GetObjectCacheBucketSummaryOutput) ToGetObjectCacheBucketSummaryOutputWithContext(ctx context.Context) GetObjectCacheBucketSummaryOutput {
+	return o
+}
+
+// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots or hyphens. Defaults to 'origin_bucket'.
+func (o GetObjectCacheBucketSummaryOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetObjectCacheBucketSummary) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o GetObjectCacheBucketSummaryOutput) OriginAccessKeyId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetObjectCacheBucketSummary) string { return v.OriginAccessKeyId }).(pulumi.StringOutput)
+}
+
+func (o GetObjectCacheBucketSummaryOutput) OriginBucket() pulumi.StringOutput {
+	return o.ApplyT(func(v GetObjectCacheBucketSummary) string { return v.OriginBucket }).(pulumi.StringOutput)
+}
+
+// The URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. The URL must start with `https://` and use a hostname, not an IP address. The URL can't have a path, a query or a username.
+func (o GetObjectCacheBucketSummaryOutput) OriginEndpoint() pulumi.StringOutput {
+	return o.ApplyT(func(v GetObjectCacheBucketSummary) string { return v.OriginEndpoint }).(pulumi.StringOutput)
+}
+
+func (o GetObjectCacheBucketSummaryOutput) OriginForcePathStyle() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetObjectCacheBucketSummary) bool { return v.OriginForcePathStyle }).(pulumi.BoolOutput)
+}
+
+// The key prefix in the original bucket that the bucket serves. Leave it out to serve the whole bucket.
+func (o GetObjectCacheBucketSummaryOutput) OriginPrefix() pulumi.StringOutput {
+	return o.ApplyT(func(v GetObjectCacheBucketSummary) string { return v.OriginPrefix }).(pulumi.StringOutput)
+}
+
+func (o GetObjectCacheBucketSummaryOutput) OriginRegion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetObjectCacheBucketSummary) string { return v.OriginRegion }).(pulumi.StringOutput)
+}
+
+func (o GetObjectCacheBucketSummaryOutput) OriginSecretAccessKey() pulumi.StringOutput {
+	return o.ApplyT(func(v GetObjectCacheBucketSummary) string { return v.OriginSecretAccessKey }).(pulumi.StringOutput)
+}
+
+type GetObjectCacheBucketSummaryArrayOutput struct{ *pulumi.OutputState }
+
+func (GetObjectCacheBucketSummaryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetObjectCacheBucketSummary)(nil)).Elem()
+}
+
+func (o GetObjectCacheBucketSummaryArrayOutput) ToGetObjectCacheBucketSummaryArrayOutput() GetObjectCacheBucketSummaryArrayOutput {
+	return o
+}
+
+func (o GetObjectCacheBucketSummaryArrayOutput) ToGetObjectCacheBucketSummaryArrayOutputWithContext(ctx context.Context) GetObjectCacheBucketSummaryArrayOutput {
+	return o
+}
+
+func (o GetObjectCacheBucketSummaryArrayOutput) Index(i pulumi.IntInput) GetObjectCacheBucketSummaryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetObjectCacheBucketSummary {
+		return vs[0].([]GetObjectCacheBucketSummary)[vs[1].(int)]
+	}).(GetObjectCacheBucketSummaryOutput)
+}
+
+type GetObjectCacheEndpoints struct {
+	Privates []GetObjectCacheEndpointsPrivate `pulumi:"privates"`
+	Public   GetObjectCacheEndpointsPublic    `pulumi:"public"`
+}
+
+// GetObjectCacheEndpointsInput is an input type that accepts GetObjectCacheEndpointsArgs and GetObjectCacheEndpointsOutput values.
+// You can construct a concrete instance of `GetObjectCacheEndpointsInput` via:
+//
+//	GetObjectCacheEndpointsArgs{...}
+type GetObjectCacheEndpointsInput interface {
+	pulumi.Input
+
+	ToGetObjectCacheEndpointsOutput() GetObjectCacheEndpointsOutput
+	ToGetObjectCacheEndpointsOutputWithContext(context.Context) GetObjectCacheEndpointsOutput
+}
+
+type GetObjectCacheEndpointsArgs struct {
+	Privates GetObjectCacheEndpointsPrivateArrayInput `pulumi:"privates"`
+	Public   GetObjectCacheEndpointsPublicInput       `pulumi:"public"`
+}
+
+func (GetObjectCacheEndpointsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetObjectCacheEndpoints)(nil)).Elem()
+}
+
+func (i GetObjectCacheEndpointsArgs) ToGetObjectCacheEndpointsOutput() GetObjectCacheEndpointsOutput {
+	return i.ToGetObjectCacheEndpointsOutputWithContext(context.Background())
+}
+
+func (i GetObjectCacheEndpointsArgs) ToGetObjectCacheEndpointsOutputWithContext(ctx context.Context) GetObjectCacheEndpointsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetObjectCacheEndpointsOutput)
+}
+
+type GetObjectCacheEndpointsOutput struct{ *pulumi.OutputState }
+
+func (GetObjectCacheEndpointsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetObjectCacheEndpoints)(nil)).Elem()
+}
+
+func (o GetObjectCacheEndpointsOutput) ToGetObjectCacheEndpointsOutput() GetObjectCacheEndpointsOutput {
+	return o
+}
+
+func (o GetObjectCacheEndpointsOutput) ToGetObjectCacheEndpointsOutputWithContext(ctx context.Context) GetObjectCacheEndpointsOutput {
+	return o
+}
+
+func (o GetObjectCacheEndpointsOutput) Privates() GetObjectCacheEndpointsPrivateArrayOutput {
+	return o.ApplyT(func(v GetObjectCacheEndpoints) []GetObjectCacheEndpointsPrivate { return v.Privates }).(GetObjectCacheEndpointsPrivateArrayOutput)
+}
+
+func (o GetObjectCacheEndpointsOutput) Public() GetObjectCacheEndpointsPublicOutput {
+	return o.ApplyT(func(v GetObjectCacheEndpoints) GetObjectCacheEndpointsPublic { return v.Public }).(GetObjectCacheEndpointsPublicOutput)
+}
+
+type GetObjectCacheEndpointsPrivate struct {
+	IpAddress string `pulumi:"ipAddress"`
+	NetworkId string `pulumi:"networkId"`
+	Url       string `pulumi:"url"`
+}
+
+// GetObjectCacheEndpointsPrivateInput is an input type that accepts GetObjectCacheEndpointsPrivateArgs and GetObjectCacheEndpointsPrivateOutput values.
+// You can construct a concrete instance of `GetObjectCacheEndpointsPrivateInput` via:
+//
+//	GetObjectCacheEndpointsPrivateArgs{...}
+type GetObjectCacheEndpointsPrivateInput interface {
+	pulumi.Input
+
+	ToGetObjectCacheEndpointsPrivateOutput() GetObjectCacheEndpointsPrivateOutput
+	ToGetObjectCacheEndpointsPrivateOutputWithContext(context.Context) GetObjectCacheEndpointsPrivateOutput
+}
+
+type GetObjectCacheEndpointsPrivateArgs struct {
+	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
+	NetworkId pulumi.StringInput `pulumi:"networkId"`
+	Url       pulumi.StringInput `pulumi:"url"`
+}
+
+func (GetObjectCacheEndpointsPrivateArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetObjectCacheEndpointsPrivate)(nil)).Elem()
+}
+
+func (i GetObjectCacheEndpointsPrivateArgs) ToGetObjectCacheEndpointsPrivateOutput() GetObjectCacheEndpointsPrivateOutput {
+	return i.ToGetObjectCacheEndpointsPrivateOutputWithContext(context.Background())
+}
+
+func (i GetObjectCacheEndpointsPrivateArgs) ToGetObjectCacheEndpointsPrivateOutputWithContext(ctx context.Context) GetObjectCacheEndpointsPrivateOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetObjectCacheEndpointsPrivateOutput)
+}
+
+// GetObjectCacheEndpointsPrivateArrayInput is an input type that accepts GetObjectCacheEndpointsPrivateArray and GetObjectCacheEndpointsPrivateArrayOutput values.
+// You can construct a concrete instance of `GetObjectCacheEndpointsPrivateArrayInput` via:
+//
+//	GetObjectCacheEndpointsPrivateArray{ GetObjectCacheEndpointsPrivateArgs{...} }
+type GetObjectCacheEndpointsPrivateArrayInput interface {
+	pulumi.Input
+
+	ToGetObjectCacheEndpointsPrivateArrayOutput() GetObjectCacheEndpointsPrivateArrayOutput
+	ToGetObjectCacheEndpointsPrivateArrayOutputWithContext(context.Context) GetObjectCacheEndpointsPrivateArrayOutput
+}
+
+type GetObjectCacheEndpointsPrivateArray []GetObjectCacheEndpointsPrivateInput
+
+func (GetObjectCacheEndpointsPrivateArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetObjectCacheEndpointsPrivate)(nil)).Elem()
+}
+
+func (i GetObjectCacheEndpointsPrivateArray) ToGetObjectCacheEndpointsPrivateArrayOutput() GetObjectCacheEndpointsPrivateArrayOutput {
+	return i.ToGetObjectCacheEndpointsPrivateArrayOutputWithContext(context.Background())
+}
+
+func (i GetObjectCacheEndpointsPrivateArray) ToGetObjectCacheEndpointsPrivateArrayOutputWithContext(ctx context.Context) GetObjectCacheEndpointsPrivateArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetObjectCacheEndpointsPrivateArrayOutput)
+}
+
+type GetObjectCacheEndpointsPrivateOutput struct{ *pulumi.OutputState }
+
+func (GetObjectCacheEndpointsPrivateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetObjectCacheEndpointsPrivate)(nil)).Elem()
+}
+
+func (o GetObjectCacheEndpointsPrivateOutput) ToGetObjectCacheEndpointsPrivateOutput() GetObjectCacheEndpointsPrivateOutput {
+	return o
+}
+
+func (o GetObjectCacheEndpointsPrivateOutput) ToGetObjectCacheEndpointsPrivateOutputWithContext(ctx context.Context) GetObjectCacheEndpointsPrivateOutput {
+	return o
+}
+
+func (o GetObjectCacheEndpointsPrivateOutput) IpAddress() pulumi.StringOutput {
+	return o.ApplyT(func(v GetObjectCacheEndpointsPrivate) string { return v.IpAddress }).(pulumi.StringOutput)
+}
+
+func (o GetObjectCacheEndpointsPrivateOutput) NetworkId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetObjectCacheEndpointsPrivate) string { return v.NetworkId }).(pulumi.StringOutput)
+}
+
+func (o GetObjectCacheEndpointsPrivateOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v GetObjectCacheEndpointsPrivate) string { return v.Url }).(pulumi.StringOutput)
+}
+
+type GetObjectCacheEndpointsPrivateArrayOutput struct{ *pulumi.OutputState }
+
+func (GetObjectCacheEndpointsPrivateArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetObjectCacheEndpointsPrivate)(nil)).Elem()
+}
+
+func (o GetObjectCacheEndpointsPrivateArrayOutput) ToGetObjectCacheEndpointsPrivateArrayOutput() GetObjectCacheEndpointsPrivateArrayOutput {
+	return o
+}
+
+func (o GetObjectCacheEndpointsPrivateArrayOutput) ToGetObjectCacheEndpointsPrivateArrayOutputWithContext(ctx context.Context) GetObjectCacheEndpointsPrivateArrayOutput {
+	return o
+}
+
+func (o GetObjectCacheEndpointsPrivateArrayOutput) Index(i pulumi.IntInput) GetObjectCacheEndpointsPrivateOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetObjectCacheEndpointsPrivate {
+		return vs[0].([]GetObjectCacheEndpointsPrivate)[vs[1].(int)]
+	}).(GetObjectCacheEndpointsPrivateOutput)
+}
+
+type GetObjectCacheEndpointsPublic struct {
+	Hostname string   `pulumi:"hostname"`
+	Records  []string `pulumi:"records"`
+	Url      string   `pulumi:"url"`
+}
+
+// GetObjectCacheEndpointsPublicInput is an input type that accepts GetObjectCacheEndpointsPublicArgs and GetObjectCacheEndpointsPublicOutput values.
+// You can construct a concrete instance of `GetObjectCacheEndpointsPublicInput` via:
+//
+//	GetObjectCacheEndpointsPublicArgs{...}
+type GetObjectCacheEndpointsPublicInput interface {
+	pulumi.Input
+
+	ToGetObjectCacheEndpointsPublicOutput() GetObjectCacheEndpointsPublicOutput
+	ToGetObjectCacheEndpointsPublicOutputWithContext(context.Context) GetObjectCacheEndpointsPublicOutput
+}
+
+type GetObjectCacheEndpointsPublicArgs struct {
+	Hostname pulumi.StringInput      `pulumi:"hostname"`
+	Records  pulumi.StringArrayInput `pulumi:"records"`
+	Url      pulumi.StringInput      `pulumi:"url"`
+}
+
+func (GetObjectCacheEndpointsPublicArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetObjectCacheEndpointsPublic)(nil)).Elem()
+}
+
+func (i GetObjectCacheEndpointsPublicArgs) ToGetObjectCacheEndpointsPublicOutput() GetObjectCacheEndpointsPublicOutput {
+	return i.ToGetObjectCacheEndpointsPublicOutputWithContext(context.Background())
+}
+
+func (i GetObjectCacheEndpointsPublicArgs) ToGetObjectCacheEndpointsPublicOutputWithContext(ctx context.Context) GetObjectCacheEndpointsPublicOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetObjectCacheEndpointsPublicOutput)
+}
+
+type GetObjectCacheEndpointsPublicOutput struct{ *pulumi.OutputState }
+
+func (GetObjectCacheEndpointsPublicOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetObjectCacheEndpointsPublic)(nil)).Elem()
+}
+
+func (o GetObjectCacheEndpointsPublicOutput) ToGetObjectCacheEndpointsPublicOutput() GetObjectCacheEndpointsPublicOutput {
+	return o
+}
+
+func (o GetObjectCacheEndpointsPublicOutput) ToGetObjectCacheEndpointsPublicOutputWithContext(ctx context.Context) GetObjectCacheEndpointsPublicOutput {
+	return o
+}
+
+func (o GetObjectCacheEndpointsPublicOutput) Hostname() pulumi.StringOutput {
+	return o.ApplyT(func(v GetObjectCacheEndpointsPublic) string { return v.Hostname }).(pulumi.StringOutput)
+}
+
+func (o GetObjectCacheEndpointsPublicOutput) Records() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetObjectCacheEndpointsPublic) []string { return v.Records }).(pulumi.StringArrayOutput)
+}
+
+func (o GetObjectCacheEndpointsPublicOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v GetObjectCacheEndpointsPublic) string { return v.Url }).(pulumi.StringOutput)
 }
 
 type GetOnCallRotationWorkingHour struct {
@@ -49401,6 +64119,4537 @@ func (o GetOnCallScheduleSlackGroupUnconnectedUserArrayOutput) Index(i pulumi.In
 	}).(GetOnCallScheduleSlackGroupUnconnectedUserOutput)
 }
 
+type GetPostgresEndpoint struct {
+	// The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+	Hostname string `pulumi:"hostname"`
+	// The port for connections through PgBouncer, '6432'.
+	PooledPort int `pulumi:"pooledPort"`
+	// The port for direct connections, '5432'.
+	Port int `pulumi:"port"`
+	// The primary's addresses in your networks.
+	PrivateIps []GetPostgresEndpointPrivateIp `pulumi:"privateIps"`
+	// The hostname to connect to from the internet, which resolves to the primary's public addresses. `publicHostname` is null when `publicAccess` is off.
+	PublicHostname string `pulumi:"publicHostname"`
+	// The public addresses, when `publicAccess` is on.
+	PublicIps []GetPostgresEndpointPublicIp `pulumi:"publicIps"`
+}
+
+// GetPostgresEndpointInput is an input type that accepts GetPostgresEndpointArgs and GetPostgresEndpointOutput values.
+// You can construct a concrete instance of `GetPostgresEndpointInput` via:
+//
+//	GetPostgresEndpointArgs{...}
+type GetPostgresEndpointInput interface {
+	pulumi.Input
+
+	ToGetPostgresEndpointOutput() GetPostgresEndpointOutput
+	ToGetPostgresEndpointOutputWithContext(context.Context) GetPostgresEndpointOutput
+}
+
+type GetPostgresEndpointArgs struct {
+	// The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+	Hostname pulumi.StringInput `pulumi:"hostname"`
+	// The port for connections through PgBouncer, '6432'.
+	PooledPort pulumi.IntInput `pulumi:"pooledPort"`
+	// The port for direct connections, '5432'.
+	Port pulumi.IntInput `pulumi:"port"`
+	// The primary's addresses in your networks.
+	PrivateIps GetPostgresEndpointPrivateIpArrayInput `pulumi:"privateIps"`
+	// The hostname to connect to from the internet, which resolves to the primary's public addresses. `publicHostname` is null when `publicAccess` is off.
+	PublicHostname pulumi.StringInput `pulumi:"publicHostname"`
+	// The public addresses, when `publicAccess` is on.
+	PublicIps GetPostgresEndpointPublicIpArrayInput `pulumi:"publicIps"`
+}
+
+func (GetPostgresEndpointArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPostgresEndpoint)(nil)).Elem()
+}
+
+func (i GetPostgresEndpointArgs) ToGetPostgresEndpointOutput() GetPostgresEndpointOutput {
+	return i.ToGetPostgresEndpointOutputWithContext(context.Background())
+}
+
+func (i GetPostgresEndpointArgs) ToGetPostgresEndpointOutputWithContext(ctx context.Context) GetPostgresEndpointOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPostgresEndpointOutput)
+}
+
+type GetPostgresEndpointOutput struct{ *pulumi.OutputState }
+
+func (GetPostgresEndpointOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPostgresEndpoint)(nil)).Elem()
+}
+
+func (o GetPostgresEndpointOutput) ToGetPostgresEndpointOutput() GetPostgresEndpointOutput {
+	return o
+}
+
+func (o GetPostgresEndpointOutput) ToGetPostgresEndpointOutputWithContext(ctx context.Context) GetPostgresEndpointOutput {
+	return o
+}
+
+// The hostname to connect to from your networks, which resolves to the primary's addresses in your networks.
+func (o GetPostgresEndpointOutput) Hostname() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresEndpoint) string { return v.Hostname }).(pulumi.StringOutput)
+}
+
+// The port for connections through PgBouncer, '6432'.
+func (o GetPostgresEndpointOutput) PooledPort() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPostgresEndpoint) int { return v.PooledPort }).(pulumi.IntOutput)
+}
+
+// The port for direct connections, '5432'.
+func (o GetPostgresEndpointOutput) Port() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPostgresEndpoint) int { return v.Port }).(pulumi.IntOutput)
+}
+
+// The primary's addresses in your networks.
+func (o GetPostgresEndpointOutput) PrivateIps() GetPostgresEndpointPrivateIpArrayOutput {
+	return o.ApplyT(func(v GetPostgresEndpoint) []GetPostgresEndpointPrivateIp { return v.PrivateIps }).(GetPostgresEndpointPrivateIpArrayOutput)
+}
+
+// The hostname to connect to from the internet, which resolves to the primary's public addresses. `publicHostname` is null when `publicAccess` is off.
+func (o GetPostgresEndpointOutput) PublicHostname() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresEndpoint) string { return v.PublicHostname }).(pulumi.StringOutput)
+}
+
+// The public addresses, when `publicAccess` is on.
+func (o GetPostgresEndpointOutput) PublicIps() GetPostgresEndpointPublicIpArrayOutput {
+	return o.ApplyT(func(v GetPostgresEndpoint) []GetPostgresEndpointPublicIp { return v.PublicIps }).(GetPostgresEndpointPublicIpArrayOutput)
+}
+
+type GetPostgresEndpointPrivateIp struct {
+	// The address in that network.
+	IpAddress string `pulumi:"ipAddress"`
+	// The ID of the network.
+	NetworkId string `pulumi:"networkId"`
+}
+
+// GetPostgresEndpointPrivateIpInput is an input type that accepts GetPostgresEndpointPrivateIpArgs and GetPostgresEndpointPrivateIpOutput values.
+// You can construct a concrete instance of `GetPostgresEndpointPrivateIpInput` via:
+//
+//	GetPostgresEndpointPrivateIpArgs{...}
+type GetPostgresEndpointPrivateIpInput interface {
+	pulumi.Input
+
+	ToGetPostgresEndpointPrivateIpOutput() GetPostgresEndpointPrivateIpOutput
+	ToGetPostgresEndpointPrivateIpOutputWithContext(context.Context) GetPostgresEndpointPrivateIpOutput
+}
+
+type GetPostgresEndpointPrivateIpArgs struct {
+	// The address in that network.
+	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
+	// The ID of the network.
+	NetworkId pulumi.StringInput `pulumi:"networkId"`
+}
+
+func (GetPostgresEndpointPrivateIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPostgresEndpointPrivateIp)(nil)).Elem()
+}
+
+func (i GetPostgresEndpointPrivateIpArgs) ToGetPostgresEndpointPrivateIpOutput() GetPostgresEndpointPrivateIpOutput {
+	return i.ToGetPostgresEndpointPrivateIpOutputWithContext(context.Background())
+}
+
+func (i GetPostgresEndpointPrivateIpArgs) ToGetPostgresEndpointPrivateIpOutputWithContext(ctx context.Context) GetPostgresEndpointPrivateIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPostgresEndpointPrivateIpOutput)
+}
+
+// GetPostgresEndpointPrivateIpArrayInput is an input type that accepts GetPostgresEndpointPrivateIpArray and GetPostgresEndpointPrivateIpArrayOutput values.
+// You can construct a concrete instance of `GetPostgresEndpointPrivateIpArrayInput` via:
+//
+//	GetPostgresEndpointPrivateIpArray{ GetPostgresEndpointPrivateIpArgs{...} }
+type GetPostgresEndpointPrivateIpArrayInput interface {
+	pulumi.Input
+
+	ToGetPostgresEndpointPrivateIpArrayOutput() GetPostgresEndpointPrivateIpArrayOutput
+	ToGetPostgresEndpointPrivateIpArrayOutputWithContext(context.Context) GetPostgresEndpointPrivateIpArrayOutput
+}
+
+type GetPostgresEndpointPrivateIpArray []GetPostgresEndpointPrivateIpInput
+
+func (GetPostgresEndpointPrivateIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPostgresEndpointPrivateIp)(nil)).Elem()
+}
+
+func (i GetPostgresEndpointPrivateIpArray) ToGetPostgresEndpointPrivateIpArrayOutput() GetPostgresEndpointPrivateIpArrayOutput {
+	return i.ToGetPostgresEndpointPrivateIpArrayOutputWithContext(context.Background())
+}
+
+func (i GetPostgresEndpointPrivateIpArray) ToGetPostgresEndpointPrivateIpArrayOutputWithContext(ctx context.Context) GetPostgresEndpointPrivateIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPostgresEndpointPrivateIpArrayOutput)
+}
+
+type GetPostgresEndpointPrivateIpOutput struct{ *pulumi.OutputState }
+
+func (GetPostgresEndpointPrivateIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPostgresEndpointPrivateIp)(nil)).Elem()
+}
+
+func (o GetPostgresEndpointPrivateIpOutput) ToGetPostgresEndpointPrivateIpOutput() GetPostgresEndpointPrivateIpOutput {
+	return o
+}
+
+func (o GetPostgresEndpointPrivateIpOutput) ToGetPostgresEndpointPrivateIpOutputWithContext(ctx context.Context) GetPostgresEndpointPrivateIpOutput {
+	return o
+}
+
+// The address in that network.
+func (o GetPostgresEndpointPrivateIpOutput) IpAddress() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresEndpointPrivateIp) string { return v.IpAddress }).(pulumi.StringOutput)
+}
+
+// The ID of the network.
+func (o GetPostgresEndpointPrivateIpOutput) NetworkId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresEndpointPrivateIp) string { return v.NetworkId }).(pulumi.StringOutput)
+}
+
+type GetPostgresEndpointPrivateIpArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPostgresEndpointPrivateIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPostgresEndpointPrivateIp)(nil)).Elem()
+}
+
+func (o GetPostgresEndpointPrivateIpArrayOutput) ToGetPostgresEndpointPrivateIpArrayOutput() GetPostgresEndpointPrivateIpArrayOutput {
+	return o
+}
+
+func (o GetPostgresEndpointPrivateIpArrayOutput) ToGetPostgresEndpointPrivateIpArrayOutputWithContext(ctx context.Context) GetPostgresEndpointPrivateIpArrayOutput {
+	return o
+}
+
+func (o GetPostgresEndpointPrivateIpArrayOutput) Index(i pulumi.IntInput) GetPostgresEndpointPrivateIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPostgresEndpointPrivateIp {
+		return vs[0].([]GetPostgresEndpointPrivateIp)[vs[1].(int)]
+	}).(GetPostgresEndpointPrivateIpOutput)
+}
+
+type GetPostgresEndpointPublicIp struct {
+	// The public address.
+	Ip string `pulumi:"ip"`
+	// Whether it's an 'ipv4' or 'ipv6' address.
+	Type string `pulumi:"type"`
+}
+
+// GetPostgresEndpointPublicIpInput is an input type that accepts GetPostgresEndpointPublicIpArgs and GetPostgresEndpointPublicIpOutput values.
+// You can construct a concrete instance of `GetPostgresEndpointPublicIpInput` via:
+//
+//	GetPostgresEndpointPublicIpArgs{...}
+type GetPostgresEndpointPublicIpInput interface {
+	pulumi.Input
+
+	ToGetPostgresEndpointPublicIpOutput() GetPostgresEndpointPublicIpOutput
+	ToGetPostgresEndpointPublicIpOutputWithContext(context.Context) GetPostgresEndpointPublicIpOutput
+}
+
+type GetPostgresEndpointPublicIpArgs struct {
+	// The public address.
+	Ip pulumi.StringInput `pulumi:"ip"`
+	// Whether it's an 'ipv4' or 'ipv6' address.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetPostgresEndpointPublicIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPostgresEndpointPublicIp)(nil)).Elem()
+}
+
+func (i GetPostgresEndpointPublicIpArgs) ToGetPostgresEndpointPublicIpOutput() GetPostgresEndpointPublicIpOutput {
+	return i.ToGetPostgresEndpointPublicIpOutputWithContext(context.Background())
+}
+
+func (i GetPostgresEndpointPublicIpArgs) ToGetPostgresEndpointPublicIpOutputWithContext(ctx context.Context) GetPostgresEndpointPublicIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPostgresEndpointPublicIpOutput)
+}
+
+// GetPostgresEndpointPublicIpArrayInput is an input type that accepts GetPostgresEndpointPublicIpArray and GetPostgresEndpointPublicIpArrayOutput values.
+// You can construct a concrete instance of `GetPostgresEndpointPublicIpArrayInput` via:
+//
+//	GetPostgresEndpointPublicIpArray{ GetPostgresEndpointPublicIpArgs{...} }
+type GetPostgresEndpointPublicIpArrayInput interface {
+	pulumi.Input
+
+	ToGetPostgresEndpointPublicIpArrayOutput() GetPostgresEndpointPublicIpArrayOutput
+	ToGetPostgresEndpointPublicIpArrayOutputWithContext(context.Context) GetPostgresEndpointPublicIpArrayOutput
+}
+
+type GetPostgresEndpointPublicIpArray []GetPostgresEndpointPublicIpInput
+
+func (GetPostgresEndpointPublicIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPostgresEndpointPublicIp)(nil)).Elem()
+}
+
+func (i GetPostgresEndpointPublicIpArray) ToGetPostgresEndpointPublicIpArrayOutput() GetPostgresEndpointPublicIpArrayOutput {
+	return i.ToGetPostgresEndpointPublicIpArrayOutputWithContext(context.Background())
+}
+
+func (i GetPostgresEndpointPublicIpArray) ToGetPostgresEndpointPublicIpArrayOutputWithContext(ctx context.Context) GetPostgresEndpointPublicIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPostgresEndpointPublicIpArrayOutput)
+}
+
+type GetPostgresEndpointPublicIpOutput struct{ *pulumi.OutputState }
+
+func (GetPostgresEndpointPublicIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPostgresEndpointPublicIp)(nil)).Elem()
+}
+
+func (o GetPostgresEndpointPublicIpOutput) ToGetPostgresEndpointPublicIpOutput() GetPostgresEndpointPublicIpOutput {
+	return o
+}
+
+func (o GetPostgresEndpointPublicIpOutput) ToGetPostgresEndpointPublicIpOutputWithContext(ctx context.Context) GetPostgresEndpointPublicIpOutput {
+	return o
+}
+
+// The public address.
+func (o GetPostgresEndpointPublicIpOutput) Ip() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresEndpointPublicIp) string { return v.Ip }).(pulumi.StringOutput)
+}
+
+// Whether it's an 'ipv4' or 'ipv6' address.
+func (o GetPostgresEndpointPublicIpOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresEndpointPublicIp) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetPostgresEndpointPublicIpArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPostgresEndpointPublicIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPostgresEndpointPublicIp)(nil)).Elem()
+}
+
+func (o GetPostgresEndpointPublicIpArrayOutput) ToGetPostgresEndpointPublicIpArrayOutput() GetPostgresEndpointPublicIpArrayOutput {
+	return o
+}
+
+func (o GetPostgresEndpointPublicIpArrayOutput) ToGetPostgresEndpointPublicIpArrayOutputWithContext(ctx context.Context) GetPostgresEndpointPublicIpArrayOutput {
+	return o
+}
+
+func (o GetPostgresEndpointPublicIpArrayOutput) Index(i pulumi.IntInput) GetPostgresEndpointPublicIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPostgresEndpointPublicIp {
+		return vs[0].([]GetPostgresEndpointPublicIp)[vs[1].(int)]
+	}).(GetPostgresEndpointPublicIpOutput)
+}
+
+type GetPostgresMember struct {
+	// When the member was created.
+	CreatedAt string `pulumi:"createdAt"`
+	// The disk space the member uses, in bytes.
+	DiskUsedBytes int `pulumi:"diskUsedBytes"`
+	// The member's ID.
+	Id string `pulumi:"id"`
+	// The member's addresses in your networks.
+	PrivateIps []GetPostgresMemberPrivateIp `pulumi:"privateIps"`
+	// How far the replica is behind the primary, in seconds, or null on the primary.
+	ReplicationLagSeconds float64 `pulumi:"replicationLagSeconds"`
+	// Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
+	Role string `pulumi:"role"`
+	// The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+	Status string `pulumi:"status"`
+}
+
+// GetPostgresMemberInput is an input type that accepts GetPostgresMemberArgs and GetPostgresMemberOutput values.
+// You can construct a concrete instance of `GetPostgresMemberInput` via:
+//
+//	GetPostgresMemberArgs{...}
+type GetPostgresMemberInput interface {
+	pulumi.Input
+
+	ToGetPostgresMemberOutput() GetPostgresMemberOutput
+	ToGetPostgresMemberOutputWithContext(context.Context) GetPostgresMemberOutput
+}
+
+type GetPostgresMemberArgs struct {
+	// When the member was created.
+	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
+	// The disk space the member uses, in bytes.
+	DiskUsedBytes pulumi.IntInput `pulumi:"diskUsedBytes"`
+	// The member's ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The member's addresses in your networks.
+	PrivateIps GetPostgresMemberPrivateIpArrayInput `pulumi:"privateIps"`
+	// How far the replica is behind the primary, in seconds, or null on the primary.
+	ReplicationLagSeconds pulumi.Float64Input `pulumi:"replicationLagSeconds"`
+	// Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
+	Role pulumi.StringInput `pulumi:"role"`
+	// The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+	Status pulumi.StringInput `pulumi:"status"`
+}
+
+func (GetPostgresMemberArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPostgresMember)(nil)).Elem()
+}
+
+func (i GetPostgresMemberArgs) ToGetPostgresMemberOutput() GetPostgresMemberOutput {
+	return i.ToGetPostgresMemberOutputWithContext(context.Background())
+}
+
+func (i GetPostgresMemberArgs) ToGetPostgresMemberOutputWithContext(ctx context.Context) GetPostgresMemberOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPostgresMemberOutput)
+}
+
+// GetPostgresMemberArrayInput is an input type that accepts GetPostgresMemberArray and GetPostgresMemberArrayOutput values.
+// You can construct a concrete instance of `GetPostgresMemberArrayInput` via:
+//
+//	GetPostgresMemberArray{ GetPostgresMemberArgs{...} }
+type GetPostgresMemberArrayInput interface {
+	pulumi.Input
+
+	ToGetPostgresMemberArrayOutput() GetPostgresMemberArrayOutput
+	ToGetPostgresMemberArrayOutputWithContext(context.Context) GetPostgresMemberArrayOutput
+}
+
+type GetPostgresMemberArray []GetPostgresMemberInput
+
+func (GetPostgresMemberArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPostgresMember)(nil)).Elem()
+}
+
+func (i GetPostgresMemberArray) ToGetPostgresMemberArrayOutput() GetPostgresMemberArrayOutput {
+	return i.ToGetPostgresMemberArrayOutputWithContext(context.Background())
+}
+
+func (i GetPostgresMemberArray) ToGetPostgresMemberArrayOutputWithContext(ctx context.Context) GetPostgresMemberArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPostgresMemberArrayOutput)
+}
+
+type GetPostgresMemberOutput struct{ *pulumi.OutputState }
+
+func (GetPostgresMemberOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPostgresMember)(nil)).Elem()
+}
+
+func (o GetPostgresMemberOutput) ToGetPostgresMemberOutput() GetPostgresMemberOutput {
+	return o
+}
+
+func (o GetPostgresMemberOutput) ToGetPostgresMemberOutputWithContext(ctx context.Context) GetPostgresMemberOutput {
+	return o
+}
+
+// When the member was created.
+func (o GetPostgresMemberOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresMember) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+// The disk space the member uses, in bytes.
+func (o GetPostgresMemberOutput) DiskUsedBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPostgresMember) int { return v.DiskUsedBytes }).(pulumi.IntOutput)
+}
+
+// The member's ID.
+func (o GetPostgresMemberOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresMember) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The member's addresses in your networks.
+func (o GetPostgresMemberOutput) PrivateIps() GetPostgresMemberPrivateIpArrayOutput {
+	return o.ApplyT(func(v GetPostgresMember) []GetPostgresMemberPrivateIp { return v.PrivateIps }).(GetPostgresMemberPrivateIpArrayOutput)
+}
+
+// How far the replica is behind the primary, in seconds, or null on the primary.
+func (o GetPostgresMemberOutput) ReplicationLagSeconds() pulumi.Float64Output {
+	return o.ApplyT(func(v GetPostgresMember) float64 { return v.ReplicationLagSeconds }).(pulumi.Float64Output)
+}
+
+// Whether the member is the primary or a replica. 'primary': The member that accepts writes. 'replica': A read-only copy that follows the primary.
+func (o GetPostgresMemberOutput) Role() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresMember) string { return v.Role }).(pulumi.StringOutput)
+}
+
+// The member's status. Valid values: 'provisioning', 'syncing', 'running', 'down'.
+func (o GetPostgresMemberOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresMember) string { return v.Status }).(pulumi.StringOutput)
+}
+
+type GetPostgresMemberArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPostgresMemberArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPostgresMember)(nil)).Elem()
+}
+
+func (o GetPostgresMemberArrayOutput) ToGetPostgresMemberArrayOutput() GetPostgresMemberArrayOutput {
+	return o
+}
+
+func (o GetPostgresMemberArrayOutput) ToGetPostgresMemberArrayOutputWithContext(ctx context.Context) GetPostgresMemberArrayOutput {
+	return o
+}
+
+func (o GetPostgresMemberArrayOutput) Index(i pulumi.IntInput) GetPostgresMemberOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPostgresMember {
+		return vs[0].([]GetPostgresMember)[vs[1].(int)]
+	}).(GetPostgresMemberOutput)
+}
+
+type GetPostgresMemberPrivateIp struct {
+	// The address in that network.
+	IpAddress string `pulumi:"ipAddress"`
+	// The ID of the network.
+	NetworkId string `pulumi:"networkId"`
+}
+
+// GetPostgresMemberPrivateIpInput is an input type that accepts GetPostgresMemberPrivateIpArgs and GetPostgresMemberPrivateIpOutput values.
+// You can construct a concrete instance of `GetPostgresMemberPrivateIpInput` via:
+//
+//	GetPostgresMemberPrivateIpArgs{...}
+type GetPostgresMemberPrivateIpInput interface {
+	pulumi.Input
+
+	ToGetPostgresMemberPrivateIpOutput() GetPostgresMemberPrivateIpOutput
+	ToGetPostgresMemberPrivateIpOutputWithContext(context.Context) GetPostgresMemberPrivateIpOutput
+}
+
+type GetPostgresMemberPrivateIpArgs struct {
+	// The address in that network.
+	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
+	// The ID of the network.
+	NetworkId pulumi.StringInput `pulumi:"networkId"`
+}
+
+func (GetPostgresMemberPrivateIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPostgresMemberPrivateIp)(nil)).Elem()
+}
+
+func (i GetPostgresMemberPrivateIpArgs) ToGetPostgresMemberPrivateIpOutput() GetPostgresMemberPrivateIpOutput {
+	return i.ToGetPostgresMemberPrivateIpOutputWithContext(context.Background())
+}
+
+func (i GetPostgresMemberPrivateIpArgs) ToGetPostgresMemberPrivateIpOutputWithContext(ctx context.Context) GetPostgresMemberPrivateIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPostgresMemberPrivateIpOutput)
+}
+
+// GetPostgresMemberPrivateIpArrayInput is an input type that accepts GetPostgresMemberPrivateIpArray and GetPostgresMemberPrivateIpArrayOutput values.
+// You can construct a concrete instance of `GetPostgresMemberPrivateIpArrayInput` via:
+//
+//	GetPostgresMemberPrivateIpArray{ GetPostgresMemberPrivateIpArgs{...} }
+type GetPostgresMemberPrivateIpArrayInput interface {
+	pulumi.Input
+
+	ToGetPostgresMemberPrivateIpArrayOutput() GetPostgresMemberPrivateIpArrayOutput
+	ToGetPostgresMemberPrivateIpArrayOutputWithContext(context.Context) GetPostgresMemberPrivateIpArrayOutput
+}
+
+type GetPostgresMemberPrivateIpArray []GetPostgresMemberPrivateIpInput
+
+func (GetPostgresMemberPrivateIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPostgresMemberPrivateIp)(nil)).Elem()
+}
+
+func (i GetPostgresMemberPrivateIpArray) ToGetPostgresMemberPrivateIpArrayOutput() GetPostgresMemberPrivateIpArrayOutput {
+	return i.ToGetPostgresMemberPrivateIpArrayOutputWithContext(context.Background())
+}
+
+func (i GetPostgresMemberPrivateIpArray) ToGetPostgresMemberPrivateIpArrayOutputWithContext(ctx context.Context) GetPostgresMemberPrivateIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPostgresMemberPrivateIpArrayOutput)
+}
+
+type GetPostgresMemberPrivateIpOutput struct{ *pulumi.OutputState }
+
+func (GetPostgresMemberPrivateIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPostgresMemberPrivateIp)(nil)).Elem()
+}
+
+func (o GetPostgresMemberPrivateIpOutput) ToGetPostgresMemberPrivateIpOutput() GetPostgresMemberPrivateIpOutput {
+	return o
+}
+
+func (o GetPostgresMemberPrivateIpOutput) ToGetPostgresMemberPrivateIpOutputWithContext(ctx context.Context) GetPostgresMemberPrivateIpOutput {
+	return o
+}
+
+// The address in that network.
+func (o GetPostgresMemberPrivateIpOutput) IpAddress() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresMemberPrivateIp) string { return v.IpAddress }).(pulumi.StringOutput)
+}
+
+// The ID of the network.
+func (o GetPostgresMemberPrivateIpOutput) NetworkId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresMemberPrivateIp) string { return v.NetworkId }).(pulumi.StringOutput)
+}
+
+type GetPostgresMemberPrivateIpArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPostgresMemberPrivateIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPostgresMemberPrivateIp)(nil)).Elem()
+}
+
+func (o GetPostgresMemberPrivateIpArrayOutput) ToGetPostgresMemberPrivateIpArrayOutput() GetPostgresMemberPrivateIpArrayOutput {
+	return o
+}
+
+func (o GetPostgresMemberPrivateIpArrayOutput) ToGetPostgresMemberPrivateIpArrayOutputWithContext(ctx context.Context) GetPostgresMemberPrivateIpArrayOutput {
+	return o
+}
+
+func (o GetPostgresMemberPrivateIpArrayOutput) Index(i pulumi.IntInput) GetPostgresMemberPrivateIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPostgresMemberPrivateIp {
+		return vs[0].([]GetPostgresMemberPrivateIp)[vs[1].(int)]
+	}).(GetPostgresMemberPrivateIpOutput)
+}
+
+type GetPostgresUserSummary struct {
+	CreatedAt   string            `pulumi:"createdAt"`
+	DefaultUser bool              `pulumi:"defaultUser"`
+	Id          string            `pulumi:"id"`
+	Privileges  map[string]string `pulumi:"privileges"`
+	Username    string            `pulumi:"username"`
+}
+
+// GetPostgresUserSummaryInput is an input type that accepts GetPostgresUserSummaryArgs and GetPostgresUserSummaryOutput values.
+// You can construct a concrete instance of `GetPostgresUserSummaryInput` via:
+//
+//	GetPostgresUserSummaryArgs{...}
+type GetPostgresUserSummaryInput interface {
+	pulumi.Input
+
+	ToGetPostgresUserSummaryOutput() GetPostgresUserSummaryOutput
+	ToGetPostgresUserSummaryOutputWithContext(context.Context) GetPostgresUserSummaryOutput
+}
+
+type GetPostgresUserSummaryArgs struct {
+	CreatedAt   pulumi.StringInput    `pulumi:"createdAt"`
+	DefaultUser pulumi.BoolInput      `pulumi:"defaultUser"`
+	Id          pulumi.StringInput    `pulumi:"id"`
+	Privileges  pulumi.StringMapInput `pulumi:"privileges"`
+	Username    pulumi.StringInput    `pulumi:"username"`
+}
+
+func (GetPostgresUserSummaryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPostgresUserSummary)(nil)).Elem()
+}
+
+func (i GetPostgresUserSummaryArgs) ToGetPostgresUserSummaryOutput() GetPostgresUserSummaryOutput {
+	return i.ToGetPostgresUserSummaryOutputWithContext(context.Background())
+}
+
+func (i GetPostgresUserSummaryArgs) ToGetPostgresUserSummaryOutputWithContext(ctx context.Context) GetPostgresUserSummaryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPostgresUserSummaryOutput)
+}
+
+// GetPostgresUserSummaryArrayInput is an input type that accepts GetPostgresUserSummaryArray and GetPostgresUserSummaryArrayOutput values.
+// You can construct a concrete instance of `GetPostgresUserSummaryArrayInput` via:
+//
+//	GetPostgresUserSummaryArray{ GetPostgresUserSummaryArgs{...} }
+type GetPostgresUserSummaryArrayInput interface {
+	pulumi.Input
+
+	ToGetPostgresUserSummaryArrayOutput() GetPostgresUserSummaryArrayOutput
+	ToGetPostgresUserSummaryArrayOutputWithContext(context.Context) GetPostgresUserSummaryArrayOutput
+}
+
+type GetPostgresUserSummaryArray []GetPostgresUserSummaryInput
+
+func (GetPostgresUserSummaryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPostgresUserSummary)(nil)).Elem()
+}
+
+func (i GetPostgresUserSummaryArray) ToGetPostgresUserSummaryArrayOutput() GetPostgresUserSummaryArrayOutput {
+	return i.ToGetPostgresUserSummaryArrayOutputWithContext(context.Background())
+}
+
+func (i GetPostgresUserSummaryArray) ToGetPostgresUserSummaryArrayOutputWithContext(ctx context.Context) GetPostgresUserSummaryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPostgresUserSummaryArrayOutput)
+}
+
+type GetPostgresUserSummaryOutput struct{ *pulumi.OutputState }
+
+func (GetPostgresUserSummaryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPostgresUserSummary)(nil)).Elem()
+}
+
+func (o GetPostgresUserSummaryOutput) ToGetPostgresUserSummaryOutput() GetPostgresUserSummaryOutput {
+	return o
+}
+
+func (o GetPostgresUserSummaryOutput) ToGetPostgresUserSummaryOutputWithContext(ctx context.Context) GetPostgresUserSummaryOutput {
+	return o
+}
+
+func (o GetPostgresUserSummaryOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresUserSummary) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+func (o GetPostgresUserSummaryOutput) DefaultUser() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetPostgresUserSummary) bool { return v.DefaultUser }).(pulumi.BoolOutput)
+}
+
+func (o GetPostgresUserSummaryOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresUserSummary) string { return v.Id }).(pulumi.StringOutput)
+}
+
+func (o GetPostgresUserSummaryOutput) Privileges() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetPostgresUserSummary) map[string]string { return v.Privileges }).(pulumi.StringMapOutput)
+}
+
+func (o GetPostgresUserSummaryOutput) Username() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPostgresUserSummary) string { return v.Username }).(pulumi.StringOutput)
+}
+
+type GetPostgresUserSummaryArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPostgresUserSummaryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPostgresUserSummary)(nil)).Elem()
+}
+
+func (o GetPostgresUserSummaryArrayOutput) ToGetPostgresUserSummaryArrayOutput() GetPostgresUserSummaryArrayOutput {
+	return o
+}
+
+func (o GetPostgresUserSummaryArrayOutput) ToGetPostgresUserSummaryArrayOutputWithContext(ctx context.Context) GetPostgresUserSummaryArrayOutput {
+	return o
+}
+
+func (o GetPostgresUserSummaryArrayOutput) Index(i pulumi.IntInput) GetPostgresUserSummaryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPostgresUserSummary {
+		return vs[0].([]GetPostgresUserSummary)[vs[1].(int)]
+	}).(GetPostgresUserSummaryOutput)
+}
+
+type GetQuotaApiRequestsPerMinute struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaApiRequestsPerMinuteInput is an input type that accepts GetQuotaApiRequestsPerMinuteArgs and GetQuotaApiRequestsPerMinuteOutput values.
+// You can construct a concrete instance of `GetQuotaApiRequestsPerMinuteInput` via:
+//
+//	GetQuotaApiRequestsPerMinuteArgs{...}
+type GetQuotaApiRequestsPerMinuteInput interface {
+	pulumi.Input
+
+	ToGetQuotaApiRequestsPerMinuteOutput() GetQuotaApiRequestsPerMinuteOutput
+	ToGetQuotaApiRequestsPerMinuteOutputWithContext(context.Context) GetQuotaApiRequestsPerMinuteOutput
+}
+
+type GetQuotaApiRequestsPerMinuteArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaApiRequestsPerMinuteArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaApiRequestsPerMinute)(nil)).Elem()
+}
+
+func (i GetQuotaApiRequestsPerMinuteArgs) ToGetQuotaApiRequestsPerMinuteOutput() GetQuotaApiRequestsPerMinuteOutput {
+	return i.ToGetQuotaApiRequestsPerMinuteOutputWithContext(context.Background())
+}
+
+func (i GetQuotaApiRequestsPerMinuteArgs) ToGetQuotaApiRequestsPerMinuteOutputWithContext(ctx context.Context) GetQuotaApiRequestsPerMinuteOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaApiRequestsPerMinuteOutput)
+}
+
+type GetQuotaApiRequestsPerMinuteOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaApiRequestsPerMinuteOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaApiRequestsPerMinute)(nil)).Elem()
+}
+
+func (o GetQuotaApiRequestsPerMinuteOutput) ToGetQuotaApiRequestsPerMinuteOutput() GetQuotaApiRequestsPerMinuteOutput {
+	return o
+}
+
+func (o GetQuotaApiRequestsPerMinuteOutput) ToGetQuotaApiRequestsPerMinuteOutputWithContext(ctx context.Context) GetQuotaApiRequestsPerMinuteOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaApiRequestsPerMinuteOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaApiRequestsPerMinute) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaApiRequestsPerMinuteOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaApiRequestsPerMinute) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaApiRequestsPerMinuteOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaApiRequestsPerMinute) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaCertificates struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaCertificatesInput is an input type that accepts GetQuotaCertificatesArgs and GetQuotaCertificatesOutput values.
+// You can construct a concrete instance of `GetQuotaCertificatesInput` via:
+//
+//	GetQuotaCertificatesArgs{...}
+type GetQuotaCertificatesInput interface {
+	pulumi.Input
+
+	ToGetQuotaCertificatesOutput() GetQuotaCertificatesOutput
+	ToGetQuotaCertificatesOutputWithContext(context.Context) GetQuotaCertificatesOutput
+}
+
+type GetQuotaCertificatesArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaCertificatesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaCertificates)(nil)).Elem()
+}
+
+func (i GetQuotaCertificatesArgs) ToGetQuotaCertificatesOutput() GetQuotaCertificatesOutput {
+	return i.ToGetQuotaCertificatesOutputWithContext(context.Background())
+}
+
+func (i GetQuotaCertificatesArgs) ToGetQuotaCertificatesOutputWithContext(ctx context.Context) GetQuotaCertificatesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaCertificatesOutput)
+}
+
+type GetQuotaCertificatesOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaCertificatesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaCertificates)(nil)).Elem()
+}
+
+func (o GetQuotaCertificatesOutput) ToGetQuotaCertificatesOutput() GetQuotaCertificatesOutput {
+	return o
+}
+
+func (o GetQuotaCertificatesOutput) ToGetQuotaCertificatesOutputWithContext(ctx context.Context) GetQuotaCertificatesOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaCertificatesOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaCertificates) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaCertificatesOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaCertificates) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaCertificatesOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaCertificates) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaClickhouses struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaClickhousesInput is an input type that accepts GetQuotaClickhousesArgs and GetQuotaClickhousesOutput values.
+// You can construct a concrete instance of `GetQuotaClickhousesInput` via:
+//
+//	GetQuotaClickhousesArgs{...}
+type GetQuotaClickhousesInput interface {
+	pulumi.Input
+
+	ToGetQuotaClickhousesOutput() GetQuotaClickhousesOutput
+	ToGetQuotaClickhousesOutputWithContext(context.Context) GetQuotaClickhousesOutput
+}
+
+type GetQuotaClickhousesArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaClickhousesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaClickhouses)(nil)).Elem()
+}
+
+func (i GetQuotaClickhousesArgs) ToGetQuotaClickhousesOutput() GetQuotaClickhousesOutput {
+	return i.ToGetQuotaClickhousesOutputWithContext(context.Background())
+}
+
+func (i GetQuotaClickhousesArgs) ToGetQuotaClickhousesOutputWithContext(ctx context.Context) GetQuotaClickhousesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaClickhousesOutput)
+}
+
+type GetQuotaClickhousesOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaClickhousesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaClickhouses)(nil)).Elem()
+}
+
+func (o GetQuotaClickhousesOutput) ToGetQuotaClickhousesOutput() GetQuotaClickhousesOutput {
+	return o
+}
+
+func (o GetQuotaClickhousesOutput) ToGetQuotaClickhousesOutputWithContext(ctx context.Context) GetQuotaClickhousesOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaClickhousesOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaClickhouses) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaClickhousesOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaClickhouses) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaClickhousesOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaClickhouses) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaCloudflareRecords struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaCloudflareRecordsInput is an input type that accepts GetQuotaCloudflareRecordsArgs and GetQuotaCloudflareRecordsOutput values.
+// You can construct a concrete instance of `GetQuotaCloudflareRecordsInput` via:
+//
+//	GetQuotaCloudflareRecordsArgs{...}
+type GetQuotaCloudflareRecordsInput interface {
+	pulumi.Input
+
+	ToGetQuotaCloudflareRecordsOutput() GetQuotaCloudflareRecordsOutput
+	ToGetQuotaCloudflareRecordsOutputWithContext(context.Context) GetQuotaCloudflareRecordsOutput
+}
+
+type GetQuotaCloudflareRecordsArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaCloudflareRecordsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaCloudflareRecords)(nil)).Elem()
+}
+
+func (i GetQuotaCloudflareRecordsArgs) ToGetQuotaCloudflareRecordsOutput() GetQuotaCloudflareRecordsOutput {
+	return i.ToGetQuotaCloudflareRecordsOutputWithContext(context.Background())
+}
+
+func (i GetQuotaCloudflareRecordsArgs) ToGetQuotaCloudflareRecordsOutputWithContext(ctx context.Context) GetQuotaCloudflareRecordsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaCloudflareRecordsOutput)
+}
+
+type GetQuotaCloudflareRecordsOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaCloudflareRecordsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaCloudflareRecords)(nil)).Elem()
+}
+
+func (o GetQuotaCloudflareRecordsOutput) ToGetQuotaCloudflareRecordsOutput() GetQuotaCloudflareRecordsOutput {
+	return o
+}
+
+func (o GetQuotaCloudflareRecordsOutput) ToGetQuotaCloudflareRecordsOutputWithContext(ctx context.Context) GetQuotaCloudflareRecordsOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaCloudflareRecordsOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaCloudflareRecords) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaCloudflareRecordsOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaCloudflareRecords) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaCloudflareRecordsOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaCloudflareRecords) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaConsoleSessions struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaConsoleSessionsInput is an input type that accepts GetQuotaConsoleSessionsArgs and GetQuotaConsoleSessionsOutput values.
+// You can construct a concrete instance of `GetQuotaConsoleSessionsInput` via:
+//
+//	GetQuotaConsoleSessionsArgs{...}
+type GetQuotaConsoleSessionsInput interface {
+	pulumi.Input
+
+	ToGetQuotaConsoleSessionsOutput() GetQuotaConsoleSessionsOutput
+	ToGetQuotaConsoleSessionsOutputWithContext(context.Context) GetQuotaConsoleSessionsOutput
+}
+
+type GetQuotaConsoleSessionsArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaConsoleSessionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaConsoleSessions)(nil)).Elem()
+}
+
+func (i GetQuotaConsoleSessionsArgs) ToGetQuotaConsoleSessionsOutput() GetQuotaConsoleSessionsOutput {
+	return i.ToGetQuotaConsoleSessionsOutputWithContext(context.Background())
+}
+
+func (i GetQuotaConsoleSessionsArgs) ToGetQuotaConsoleSessionsOutputWithContext(ctx context.Context) GetQuotaConsoleSessionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaConsoleSessionsOutput)
+}
+
+type GetQuotaConsoleSessionsOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaConsoleSessionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaConsoleSessions)(nil)).Elem()
+}
+
+func (o GetQuotaConsoleSessionsOutput) ToGetQuotaConsoleSessionsOutput() GetQuotaConsoleSessionsOutput {
+	return o
+}
+
+func (o GetQuotaConsoleSessionsOutput) ToGetQuotaConsoleSessionsOutputWithContext(ctx context.Context) GetQuotaConsoleSessionsOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaConsoleSessionsOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaConsoleSessions) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaConsoleSessionsOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaConsoleSessions) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaConsoleSessionsOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaConsoleSessions) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaDedicatedServers struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaDedicatedServersInput is an input type that accepts GetQuotaDedicatedServersArgs and GetQuotaDedicatedServersOutput values.
+// You can construct a concrete instance of `GetQuotaDedicatedServersInput` via:
+//
+//	GetQuotaDedicatedServersArgs{...}
+type GetQuotaDedicatedServersInput interface {
+	pulumi.Input
+
+	ToGetQuotaDedicatedServersOutput() GetQuotaDedicatedServersOutput
+	ToGetQuotaDedicatedServersOutputWithContext(context.Context) GetQuotaDedicatedServersOutput
+}
+
+type GetQuotaDedicatedServersArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaDedicatedServersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaDedicatedServers)(nil)).Elem()
+}
+
+func (i GetQuotaDedicatedServersArgs) ToGetQuotaDedicatedServersOutput() GetQuotaDedicatedServersOutput {
+	return i.ToGetQuotaDedicatedServersOutputWithContext(context.Background())
+}
+
+func (i GetQuotaDedicatedServersArgs) ToGetQuotaDedicatedServersOutputWithContext(ctx context.Context) GetQuotaDedicatedServersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaDedicatedServersOutput)
+}
+
+type GetQuotaDedicatedServersOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaDedicatedServersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaDedicatedServers)(nil)).Elem()
+}
+
+func (o GetQuotaDedicatedServersOutput) ToGetQuotaDedicatedServersOutput() GetQuotaDedicatedServersOutput {
+	return o
+}
+
+func (o GetQuotaDedicatedServersOutput) ToGetQuotaDedicatedServersOutputWithContext(ctx context.Context) GetQuotaDedicatedServersOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaDedicatedServersOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaDedicatedServers) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaDedicatedServersOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaDedicatedServers) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaDedicatedServersOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaDedicatedServers) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaDedicatedVcpus struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaDedicatedVcpusInput is an input type that accepts GetQuotaDedicatedVcpusArgs and GetQuotaDedicatedVcpusOutput values.
+// You can construct a concrete instance of `GetQuotaDedicatedVcpusInput` via:
+//
+//	GetQuotaDedicatedVcpusArgs{...}
+type GetQuotaDedicatedVcpusInput interface {
+	pulumi.Input
+
+	ToGetQuotaDedicatedVcpusOutput() GetQuotaDedicatedVcpusOutput
+	ToGetQuotaDedicatedVcpusOutputWithContext(context.Context) GetQuotaDedicatedVcpusOutput
+}
+
+type GetQuotaDedicatedVcpusArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaDedicatedVcpusArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaDedicatedVcpus)(nil)).Elem()
+}
+
+func (i GetQuotaDedicatedVcpusArgs) ToGetQuotaDedicatedVcpusOutput() GetQuotaDedicatedVcpusOutput {
+	return i.ToGetQuotaDedicatedVcpusOutputWithContext(context.Background())
+}
+
+func (i GetQuotaDedicatedVcpusArgs) ToGetQuotaDedicatedVcpusOutputWithContext(ctx context.Context) GetQuotaDedicatedVcpusOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaDedicatedVcpusOutput)
+}
+
+type GetQuotaDedicatedVcpusOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaDedicatedVcpusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaDedicatedVcpus)(nil)).Elem()
+}
+
+func (o GetQuotaDedicatedVcpusOutput) ToGetQuotaDedicatedVcpusOutput() GetQuotaDedicatedVcpusOutput {
+	return o
+}
+
+func (o GetQuotaDedicatedVcpusOutput) ToGetQuotaDedicatedVcpusOutputWithContext(ctx context.Context) GetQuotaDedicatedVcpusOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaDedicatedVcpusOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaDedicatedVcpus) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaDedicatedVcpusOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaDedicatedVcpus) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaDedicatedVcpusOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaDedicatedVcpus) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaFirewallRules struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaFirewallRulesInput is an input type that accepts GetQuotaFirewallRulesArgs and GetQuotaFirewallRulesOutput values.
+// You can construct a concrete instance of `GetQuotaFirewallRulesInput` via:
+//
+//	GetQuotaFirewallRulesArgs{...}
+type GetQuotaFirewallRulesInput interface {
+	pulumi.Input
+
+	ToGetQuotaFirewallRulesOutput() GetQuotaFirewallRulesOutput
+	ToGetQuotaFirewallRulesOutputWithContext(context.Context) GetQuotaFirewallRulesOutput
+}
+
+type GetQuotaFirewallRulesArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaFirewallRulesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaFirewallRules)(nil)).Elem()
+}
+
+func (i GetQuotaFirewallRulesArgs) ToGetQuotaFirewallRulesOutput() GetQuotaFirewallRulesOutput {
+	return i.ToGetQuotaFirewallRulesOutputWithContext(context.Background())
+}
+
+func (i GetQuotaFirewallRulesArgs) ToGetQuotaFirewallRulesOutputWithContext(ctx context.Context) GetQuotaFirewallRulesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaFirewallRulesOutput)
+}
+
+type GetQuotaFirewallRulesOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaFirewallRulesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaFirewallRules)(nil)).Elem()
+}
+
+func (o GetQuotaFirewallRulesOutput) ToGetQuotaFirewallRulesOutput() GetQuotaFirewallRulesOutput {
+	return o
+}
+
+func (o GetQuotaFirewallRulesOutput) ToGetQuotaFirewallRulesOutputWithContext(ctx context.Context) GetQuotaFirewallRulesOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaFirewallRulesOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaFirewallRules) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaFirewallRulesOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaFirewallRules) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaFirewallRulesOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaFirewallRules) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaFirewalls struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaFirewallsInput is an input type that accepts GetQuotaFirewallsArgs and GetQuotaFirewallsOutput values.
+// You can construct a concrete instance of `GetQuotaFirewallsInput` via:
+//
+//	GetQuotaFirewallsArgs{...}
+type GetQuotaFirewallsInput interface {
+	pulumi.Input
+
+	ToGetQuotaFirewallsOutput() GetQuotaFirewallsOutput
+	ToGetQuotaFirewallsOutputWithContext(context.Context) GetQuotaFirewallsOutput
+}
+
+type GetQuotaFirewallsArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaFirewallsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaFirewalls)(nil)).Elem()
+}
+
+func (i GetQuotaFirewallsArgs) ToGetQuotaFirewallsOutput() GetQuotaFirewallsOutput {
+	return i.ToGetQuotaFirewallsOutputWithContext(context.Background())
+}
+
+func (i GetQuotaFirewallsArgs) ToGetQuotaFirewallsOutputWithContext(ctx context.Context) GetQuotaFirewallsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaFirewallsOutput)
+}
+
+type GetQuotaFirewallsOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaFirewallsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaFirewalls)(nil)).Elem()
+}
+
+func (o GetQuotaFirewallsOutput) ToGetQuotaFirewallsOutput() GetQuotaFirewallsOutput {
+	return o
+}
+
+func (o GetQuotaFirewallsOutput) ToGetQuotaFirewallsOutputWithContext(ctx context.Context) GetQuotaFirewallsOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaFirewallsOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaFirewalls) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaFirewallsOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaFirewalls) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaFirewallsOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaFirewalls) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaKafkas struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaKafkasInput is an input type that accepts GetQuotaKafkasArgs and GetQuotaKafkasOutput values.
+// You can construct a concrete instance of `GetQuotaKafkasInput` via:
+//
+//	GetQuotaKafkasArgs{...}
+type GetQuotaKafkasInput interface {
+	pulumi.Input
+
+	ToGetQuotaKafkasOutput() GetQuotaKafkasOutput
+	ToGetQuotaKafkasOutputWithContext(context.Context) GetQuotaKafkasOutput
+}
+
+type GetQuotaKafkasArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaKafkasArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaKafkas)(nil)).Elem()
+}
+
+func (i GetQuotaKafkasArgs) ToGetQuotaKafkasOutput() GetQuotaKafkasOutput {
+	return i.ToGetQuotaKafkasOutputWithContext(context.Background())
+}
+
+func (i GetQuotaKafkasArgs) ToGetQuotaKafkasOutputWithContext(ctx context.Context) GetQuotaKafkasOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaKafkasOutput)
+}
+
+type GetQuotaKafkasOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaKafkasOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaKafkas)(nil)).Elem()
+}
+
+func (o GetQuotaKafkasOutput) ToGetQuotaKafkasOutput() GetQuotaKafkasOutput {
+	return o
+}
+
+func (o GetQuotaKafkasOutput) ToGetQuotaKafkasOutputWithContext(ctx context.Context) GetQuotaKafkasOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaKafkasOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaKafkas) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaKafkasOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaKafkas) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaKafkasOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaKafkas) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaKubernetesControlPlanes struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaKubernetesControlPlanesInput is an input type that accepts GetQuotaKubernetesControlPlanesArgs and GetQuotaKubernetesControlPlanesOutput values.
+// You can construct a concrete instance of `GetQuotaKubernetesControlPlanesInput` via:
+//
+//	GetQuotaKubernetesControlPlanesArgs{...}
+type GetQuotaKubernetesControlPlanesInput interface {
+	pulumi.Input
+
+	ToGetQuotaKubernetesControlPlanesOutput() GetQuotaKubernetesControlPlanesOutput
+	ToGetQuotaKubernetesControlPlanesOutputWithContext(context.Context) GetQuotaKubernetesControlPlanesOutput
+}
+
+type GetQuotaKubernetesControlPlanesArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaKubernetesControlPlanesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaKubernetesControlPlanes)(nil)).Elem()
+}
+
+func (i GetQuotaKubernetesControlPlanesArgs) ToGetQuotaKubernetesControlPlanesOutput() GetQuotaKubernetesControlPlanesOutput {
+	return i.ToGetQuotaKubernetesControlPlanesOutputWithContext(context.Background())
+}
+
+func (i GetQuotaKubernetesControlPlanesArgs) ToGetQuotaKubernetesControlPlanesOutputWithContext(ctx context.Context) GetQuotaKubernetesControlPlanesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaKubernetesControlPlanesOutput)
+}
+
+type GetQuotaKubernetesControlPlanesOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaKubernetesControlPlanesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaKubernetesControlPlanes)(nil)).Elem()
+}
+
+func (o GetQuotaKubernetesControlPlanesOutput) ToGetQuotaKubernetesControlPlanesOutput() GetQuotaKubernetesControlPlanesOutput {
+	return o
+}
+
+func (o GetQuotaKubernetesControlPlanesOutput) ToGetQuotaKubernetesControlPlanesOutputWithContext(ctx context.Context) GetQuotaKubernetesControlPlanesOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaKubernetesControlPlanesOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaKubernetesControlPlanes) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaKubernetesControlPlanesOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaKubernetesControlPlanes) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaKubernetesControlPlanesOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaKubernetesControlPlanes) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaLoadBalancers struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaLoadBalancersInput is an input type that accepts GetQuotaLoadBalancersArgs and GetQuotaLoadBalancersOutput values.
+// You can construct a concrete instance of `GetQuotaLoadBalancersInput` via:
+//
+//	GetQuotaLoadBalancersArgs{...}
+type GetQuotaLoadBalancersInput interface {
+	pulumi.Input
+
+	ToGetQuotaLoadBalancersOutput() GetQuotaLoadBalancersOutput
+	ToGetQuotaLoadBalancersOutputWithContext(context.Context) GetQuotaLoadBalancersOutput
+}
+
+type GetQuotaLoadBalancersArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaLoadBalancersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaLoadBalancers)(nil)).Elem()
+}
+
+func (i GetQuotaLoadBalancersArgs) ToGetQuotaLoadBalancersOutput() GetQuotaLoadBalancersOutput {
+	return i.ToGetQuotaLoadBalancersOutputWithContext(context.Background())
+}
+
+func (i GetQuotaLoadBalancersArgs) ToGetQuotaLoadBalancersOutputWithContext(ctx context.Context) GetQuotaLoadBalancersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaLoadBalancersOutput)
+}
+
+type GetQuotaLoadBalancersOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaLoadBalancersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaLoadBalancers)(nil)).Elem()
+}
+
+func (o GetQuotaLoadBalancersOutput) ToGetQuotaLoadBalancersOutput() GetQuotaLoadBalancersOutput {
+	return o
+}
+
+func (o GetQuotaLoadBalancersOutput) ToGetQuotaLoadBalancersOutputWithContext(ctx context.Context) GetQuotaLoadBalancersOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaLoadBalancersOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaLoadBalancers) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaLoadBalancersOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaLoadBalancers) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaLoadBalancersOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaLoadBalancers) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaMysqls struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaMysqlsInput is an input type that accepts GetQuotaMysqlsArgs and GetQuotaMysqlsOutput values.
+// You can construct a concrete instance of `GetQuotaMysqlsInput` via:
+//
+//	GetQuotaMysqlsArgs{...}
+type GetQuotaMysqlsInput interface {
+	pulumi.Input
+
+	ToGetQuotaMysqlsOutput() GetQuotaMysqlsOutput
+	ToGetQuotaMysqlsOutputWithContext(context.Context) GetQuotaMysqlsOutput
+}
+
+type GetQuotaMysqlsArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaMysqlsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaMysqls)(nil)).Elem()
+}
+
+func (i GetQuotaMysqlsArgs) ToGetQuotaMysqlsOutput() GetQuotaMysqlsOutput {
+	return i.ToGetQuotaMysqlsOutputWithContext(context.Background())
+}
+
+func (i GetQuotaMysqlsArgs) ToGetQuotaMysqlsOutputWithContext(ctx context.Context) GetQuotaMysqlsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaMysqlsOutput)
+}
+
+type GetQuotaMysqlsOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaMysqlsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaMysqls)(nil)).Elem()
+}
+
+func (o GetQuotaMysqlsOutput) ToGetQuotaMysqlsOutput() GetQuotaMysqlsOutput {
+	return o
+}
+
+func (o GetQuotaMysqlsOutput) ToGetQuotaMysqlsOutputWithContext(ctx context.Context) GetQuotaMysqlsOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaMysqlsOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaMysqls) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaMysqlsOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaMysqls) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaMysqlsOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaMysqls) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaNetworks struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaNetworksInput is an input type that accepts GetQuotaNetworksArgs and GetQuotaNetworksOutput values.
+// You can construct a concrete instance of `GetQuotaNetworksInput` via:
+//
+//	GetQuotaNetworksArgs{...}
+type GetQuotaNetworksInput interface {
+	pulumi.Input
+
+	ToGetQuotaNetworksOutput() GetQuotaNetworksOutput
+	ToGetQuotaNetworksOutputWithContext(context.Context) GetQuotaNetworksOutput
+}
+
+type GetQuotaNetworksArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaNetworksArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaNetworks)(nil)).Elem()
+}
+
+func (i GetQuotaNetworksArgs) ToGetQuotaNetworksOutput() GetQuotaNetworksOutput {
+	return i.ToGetQuotaNetworksOutputWithContext(context.Background())
+}
+
+func (i GetQuotaNetworksArgs) ToGetQuotaNetworksOutputWithContext(ctx context.Context) GetQuotaNetworksOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaNetworksOutput)
+}
+
+type GetQuotaNetworksOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaNetworksOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaNetworks)(nil)).Elem()
+}
+
+func (o GetQuotaNetworksOutput) ToGetQuotaNetworksOutput() GetQuotaNetworksOutput {
+	return o
+}
+
+func (o GetQuotaNetworksOutput) ToGetQuotaNetworksOutputWithContext(ctx context.Context) GetQuotaNetworksOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaNetworksOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaNetworks) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaNetworksOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaNetworks) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaNetworksOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaNetworks) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaObjectProxies struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaObjectProxiesInput is an input type that accepts GetQuotaObjectProxiesArgs and GetQuotaObjectProxiesOutput values.
+// You can construct a concrete instance of `GetQuotaObjectProxiesInput` via:
+//
+//	GetQuotaObjectProxiesArgs{...}
+type GetQuotaObjectProxiesInput interface {
+	pulumi.Input
+
+	ToGetQuotaObjectProxiesOutput() GetQuotaObjectProxiesOutput
+	ToGetQuotaObjectProxiesOutputWithContext(context.Context) GetQuotaObjectProxiesOutput
+}
+
+type GetQuotaObjectProxiesArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaObjectProxiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaObjectProxies)(nil)).Elem()
+}
+
+func (i GetQuotaObjectProxiesArgs) ToGetQuotaObjectProxiesOutput() GetQuotaObjectProxiesOutput {
+	return i.ToGetQuotaObjectProxiesOutputWithContext(context.Background())
+}
+
+func (i GetQuotaObjectProxiesArgs) ToGetQuotaObjectProxiesOutputWithContext(ctx context.Context) GetQuotaObjectProxiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaObjectProxiesOutput)
+}
+
+type GetQuotaObjectProxiesOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaObjectProxiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaObjectProxies)(nil)).Elem()
+}
+
+func (o GetQuotaObjectProxiesOutput) ToGetQuotaObjectProxiesOutput() GetQuotaObjectProxiesOutput {
+	return o
+}
+
+func (o GetQuotaObjectProxiesOutput) ToGetQuotaObjectProxiesOutputWithContext(ctx context.Context) GetQuotaObjectProxiesOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaObjectProxiesOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaObjectProxies) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaObjectProxiesOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaObjectProxies) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaObjectProxiesOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaObjectProxies) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaOtlps struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaOtlpsInput is an input type that accepts GetQuotaOtlpsArgs and GetQuotaOtlpsOutput values.
+// You can construct a concrete instance of `GetQuotaOtlpsInput` via:
+//
+//	GetQuotaOtlpsArgs{...}
+type GetQuotaOtlpsInput interface {
+	pulumi.Input
+
+	ToGetQuotaOtlpsOutput() GetQuotaOtlpsOutput
+	ToGetQuotaOtlpsOutputWithContext(context.Context) GetQuotaOtlpsOutput
+}
+
+type GetQuotaOtlpsArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaOtlpsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaOtlps)(nil)).Elem()
+}
+
+func (i GetQuotaOtlpsArgs) ToGetQuotaOtlpsOutput() GetQuotaOtlpsOutput {
+	return i.ToGetQuotaOtlpsOutputWithContext(context.Background())
+}
+
+func (i GetQuotaOtlpsArgs) ToGetQuotaOtlpsOutputWithContext(ctx context.Context) GetQuotaOtlpsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaOtlpsOutput)
+}
+
+type GetQuotaOtlpsOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaOtlpsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaOtlps)(nil)).Elem()
+}
+
+func (o GetQuotaOtlpsOutput) ToGetQuotaOtlpsOutput() GetQuotaOtlpsOutput {
+	return o
+}
+
+func (o GetQuotaOtlpsOutput) ToGetQuotaOtlpsOutputWithContext(ctx context.Context) GetQuotaOtlpsOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaOtlpsOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaOtlps) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaOtlpsOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaOtlps) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaOtlpsOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaOtlps) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaPlacementGroupCount struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaPlacementGroupCountInput is an input type that accepts GetQuotaPlacementGroupCountArgs and GetQuotaPlacementGroupCountOutput values.
+// You can construct a concrete instance of `GetQuotaPlacementGroupCountInput` via:
+//
+//	GetQuotaPlacementGroupCountArgs{...}
+type GetQuotaPlacementGroupCountInput interface {
+	pulumi.Input
+
+	ToGetQuotaPlacementGroupCountOutput() GetQuotaPlacementGroupCountOutput
+	ToGetQuotaPlacementGroupCountOutputWithContext(context.Context) GetQuotaPlacementGroupCountOutput
+}
+
+type GetQuotaPlacementGroupCountArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaPlacementGroupCountArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaPlacementGroupCount)(nil)).Elem()
+}
+
+func (i GetQuotaPlacementGroupCountArgs) ToGetQuotaPlacementGroupCountOutput() GetQuotaPlacementGroupCountOutput {
+	return i.ToGetQuotaPlacementGroupCountOutputWithContext(context.Background())
+}
+
+func (i GetQuotaPlacementGroupCountArgs) ToGetQuotaPlacementGroupCountOutputWithContext(ctx context.Context) GetQuotaPlacementGroupCountOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaPlacementGroupCountOutput)
+}
+
+type GetQuotaPlacementGroupCountOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaPlacementGroupCountOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaPlacementGroupCount)(nil)).Elem()
+}
+
+func (o GetQuotaPlacementGroupCountOutput) ToGetQuotaPlacementGroupCountOutput() GetQuotaPlacementGroupCountOutput {
+	return o
+}
+
+func (o GetQuotaPlacementGroupCountOutput) ToGetQuotaPlacementGroupCountOutputWithContext(ctx context.Context) GetQuotaPlacementGroupCountOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaPlacementGroupCountOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaPlacementGroupCount) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaPlacementGroupCountOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaPlacementGroupCount) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaPlacementGroupCountOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaPlacementGroupCount) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaPlacementGroupServers struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaPlacementGroupServersInput is an input type that accepts GetQuotaPlacementGroupServersArgs and GetQuotaPlacementGroupServersOutput values.
+// You can construct a concrete instance of `GetQuotaPlacementGroupServersInput` via:
+//
+//	GetQuotaPlacementGroupServersArgs{...}
+type GetQuotaPlacementGroupServersInput interface {
+	pulumi.Input
+
+	ToGetQuotaPlacementGroupServersOutput() GetQuotaPlacementGroupServersOutput
+	ToGetQuotaPlacementGroupServersOutputWithContext(context.Context) GetQuotaPlacementGroupServersOutput
+}
+
+type GetQuotaPlacementGroupServersArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaPlacementGroupServersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaPlacementGroupServers)(nil)).Elem()
+}
+
+func (i GetQuotaPlacementGroupServersArgs) ToGetQuotaPlacementGroupServersOutput() GetQuotaPlacementGroupServersOutput {
+	return i.ToGetQuotaPlacementGroupServersOutputWithContext(context.Background())
+}
+
+func (i GetQuotaPlacementGroupServersArgs) ToGetQuotaPlacementGroupServersOutputWithContext(ctx context.Context) GetQuotaPlacementGroupServersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaPlacementGroupServersOutput)
+}
+
+type GetQuotaPlacementGroupServersOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaPlacementGroupServersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaPlacementGroupServers)(nil)).Elem()
+}
+
+func (o GetQuotaPlacementGroupServersOutput) ToGetQuotaPlacementGroupServersOutput() GetQuotaPlacementGroupServersOutput {
+	return o
+}
+
+func (o GetQuotaPlacementGroupServersOutput) ToGetQuotaPlacementGroupServersOutputWithContext(ctx context.Context) GetQuotaPlacementGroupServersOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaPlacementGroupServersOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaPlacementGroupServers) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaPlacementGroupServersOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaPlacementGroupServers) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaPlacementGroupServersOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaPlacementGroupServers) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaPostgresInstances struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaPostgresInstancesInput is an input type that accepts GetQuotaPostgresInstancesArgs and GetQuotaPostgresInstancesOutput values.
+// You can construct a concrete instance of `GetQuotaPostgresInstancesInput` via:
+//
+//	GetQuotaPostgresInstancesArgs{...}
+type GetQuotaPostgresInstancesInput interface {
+	pulumi.Input
+
+	ToGetQuotaPostgresInstancesOutput() GetQuotaPostgresInstancesOutput
+	ToGetQuotaPostgresInstancesOutputWithContext(context.Context) GetQuotaPostgresInstancesOutput
+}
+
+type GetQuotaPostgresInstancesArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaPostgresInstancesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaPostgresInstances)(nil)).Elem()
+}
+
+func (i GetQuotaPostgresInstancesArgs) ToGetQuotaPostgresInstancesOutput() GetQuotaPostgresInstancesOutput {
+	return i.ToGetQuotaPostgresInstancesOutputWithContext(context.Background())
+}
+
+func (i GetQuotaPostgresInstancesArgs) ToGetQuotaPostgresInstancesOutputWithContext(ctx context.Context) GetQuotaPostgresInstancesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaPostgresInstancesOutput)
+}
+
+type GetQuotaPostgresInstancesOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaPostgresInstancesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaPostgresInstances)(nil)).Elem()
+}
+
+func (o GetQuotaPostgresInstancesOutput) ToGetQuotaPostgresInstancesOutput() GetQuotaPostgresInstancesOutput {
+	return o
+}
+
+func (o GetQuotaPostgresInstancesOutput) ToGetQuotaPostgresInstancesOutputWithContext(ctx context.Context) GetQuotaPostgresInstancesOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaPostgresInstancesOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaPostgresInstances) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaPostgresInstancesOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaPostgresInstances) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaPostgresInstancesOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaPostgresInstances) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaPrivateIpsPerServerPerNetwork struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaPrivateIpsPerServerPerNetworkInput is an input type that accepts GetQuotaPrivateIpsPerServerPerNetworkArgs and GetQuotaPrivateIpsPerServerPerNetworkOutput values.
+// You can construct a concrete instance of `GetQuotaPrivateIpsPerServerPerNetworkInput` via:
+//
+//	GetQuotaPrivateIpsPerServerPerNetworkArgs{...}
+type GetQuotaPrivateIpsPerServerPerNetworkInput interface {
+	pulumi.Input
+
+	ToGetQuotaPrivateIpsPerServerPerNetworkOutput() GetQuotaPrivateIpsPerServerPerNetworkOutput
+	ToGetQuotaPrivateIpsPerServerPerNetworkOutputWithContext(context.Context) GetQuotaPrivateIpsPerServerPerNetworkOutput
+}
+
+type GetQuotaPrivateIpsPerServerPerNetworkArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaPrivateIpsPerServerPerNetworkArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaPrivateIpsPerServerPerNetwork)(nil)).Elem()
+}
+
+func (i GetQuotaPrivateIpsPerServerPerNetworkArgs) ToGetQuotaPrivateIpsPerServerPerNetworkOutput() GetQuotaPrivateIpsPerServerPerNetworkOutput {
+	return i.ToGetQuotaPrivateIpsPerServerPerNetworkOutputWithContext(context.Background())
+}
+
+func (i GetQuotaPrivateIpsPerServerPerNetworkArgs) ToGetQuotaPrivateIpsPerServerPerNetworkOutputWithContext(ctx context.Context) GetQuotaPrivateIpsPerServerPerNetworkOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaPrivateIpsPerServerPerNetworkOutput)
+}
+
+type GetQuotaPrivateIpsPerServerPerNetworkOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaPrivateIpsPerServerPerNetworkOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaPrivateIpsPerServerPerNetwork)(nil)).Elem()
+}
+
+func (o GetQuotaPrivateIpsPerServerPerNetworkOutput) ToGetQuotaPrivateIpsPerServerPerNetworkOutput() GetQuotaPrivateIpsPerServerPerNetworkOutput {
+	return o
+}
+
+func (o GetQuotaPrivateIpsPerServerPerNetworkOutput) ToGetQuotaPrivateIpsPerServerPerNetworkOutputWithContext(ctx context.Context) GetQuotaPrivateIpsPerServerPerNetworkOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaPrivateIpsPerServerPerNetworkOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaPrivateIpsPerServerPerNetwork) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaPrivateIpsPerServerPerNetworkOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaPrivateIpsPerServerPerNetwork) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaPrivateIpsPerServerPerNetworkOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaPrivateIpsPerServerPerNetwork) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaPublicIpv4Addresses struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaPublicIpv4AddressesInput is an input type that accepts GetQuotaPublicIpv4AddressesArgs and GetQuotaPublicIpv4AddressesOutput values.
+// You can construct a concrete instance of `GetQuotaPublicIpv4AddressesInput` via:
+//
+//	GetQuotaPublicIpv4AddressesArgs{...}
+type GetQuotaPublicIpv4AddressesInput interface {
+	pulumi.Input
+
+	ToGetQuotaPublicIpv4AddressesOutput() GetQuotaPublicIpv4AddressesOutput
+	ToGetQuotaPublicIpv4AddressesOutputWithContext(context.Context) GetQuotaPublicIpv4AddressesOutput
+}
+
+type GetQuotaPublicIpv4AddressesArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaPublicIpv4AddressesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaPublicIpv4Addresses)(nil)).Elem()
+}
+
+func (i GetQuotaPublicIpv4AddressesArgs) ToGetQuotaPublicIpv4AddressesOutput() GetQuotaPublicIpv4AddressesOutput {
+	return i.ToGetQuotaPublicIpv4AddressesOutputWithContext(context.Background())
+}
+
+func (i GetQuotaPublicIpv4AddressesArgs) ToGetQuotaPublicIpv4AddressesOutputWithContext(ctx context.Context) GetQuotaPublicIpv4AddressesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaPublicIpv4AddressesOutput)
+}
+
+type GetQuotaPublicIpv4AddressesOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaPublicIpv4AddressesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaPublicIpv4Addresses)(nil)).Elem()
+}
+
+func (o GetQuotaPublicIpv4AddressesOutput) ToGetQuotaPublicIpv4AddressesOutput() GetQuotaPublicIpv4AddressesOutput {
+	return o
+}
+
+func (o GetQuotaPublicIpv4AddressesOutput) ToGetQuotaPublicIpv4AddressesOutputWithContext(ctx context.Context) GetQuotaPublicIpv4AddressesOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaPublicIpv4AddressesOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaPublicIpv4Addresses) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaPublicIpv4AddressesOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaPublicIpv4Addresses) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaPublicIpv4AddressesOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaPublicIpv4Addresses) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaPublicIpv6Addresses struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaPublicIpv6AddressesInput is an input type that accepts GetQuotaPublicIpv6AddressesArgs and GetQuotaPublicIpv6AddressesOutput values.
+// You can construct a concrete instance of `GetQuotaPublicIpv6AddressesInput` via:
+//
+//	GetQuotaPublicIpv6AddressesArgs{...}
+type GetQuotaPublicIpv6AddressesInput interface {
+	pulumi.Input
+
+	ToGetQuotaPublicIpv6AddressesOutput() GetQuotaPublicIpv6AddressesOutput
+	ToGetQuotaPublicIpv6AddressesOutputWithContext(context.Context) GetQuotaPublicIpv6AddressesOutput
+}
+
+type GetQuotaPublicIpv6AddressesArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaPublicIpv6AddressesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaPublicIpv6Addresses)(nil)).Elem()
+}
+
+func (i GetQuotaPublicIpv6AddressesArgs) ToGetQuotaPublicIpv6AddressesOutput() GetQuotaPublicIpv6AddressesOutput {
+	return i.ToGetQuotaPublicIpv6AddressesOutputWithContext(context.Background())
+}
+
+func (i GetQuotaPublicIpv6AddressesArgs) ToGetQuotaPublicIpv6AddressesOutputWithContext(ctx context.Context) GetQuotaPublicIpv6AddressesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaPublicIpv6AddressesOutput)
+}
+
+type GetQuotaPublicIpv6AddressesOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaPublicIpv6AddressesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaPublicIpv6Addresses)(nil)).Elem()
+}
+
+func (o GetQuotaPublicIpv6AddressesOutput) ToGetQuotaPublicIpv6AddressesOutput() GetQuotaPublicIpv6AddressesOutput {
+	return o
+}
+
+func (o GetQuotaPublicIpv6AddressesOutput) ToGetQuotaPublicIpv6AddressesOutputWithContext(ctx context.Context) GetQuotaPublicIpv6AddressesOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaPublicIpv6AddressesOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaPublicIpv6Addresses) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaPublicIpv6AddressesOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaPublicIpv6Addresses) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaPublicIpv6AddressesOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaPublicIpv6Addresses) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaRamGb struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaRamGbInput is an input type that accepts GetQuotaRamGbArgs and GetQuotaRamGbOutput values.
+// You can construct a concrete instance of `GetQuotaRamGbInput` via:
+//
+//	GetQuotaRamGbArgs{...}
+type GetQuotaRamGbInput interface {
+	pulumi.Input
+
+	ToGetQuotaRamGbOutput() GetQuotaRamGbOutput
+	ToGetQuotaRamGbOutputWithContext(context.Context) GetQuotaRamGbOutput
+}
+
+type GetQuotaRamGbArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaRamGbArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaRamGb)(nil)).Elem()
+}
+
+func (i GetQuotaRamGbArgs) ToGetQuotaRamGbOutput() GetQuotaRamGbOutput {
+	return i.ToGetQuotaRamGbOutputWithContext(context.Background())
+}
+
+func (i GetQuotaRamGbArgs) ToGetQuotaRamGbOutputWithContext(ctx context.Context) GetQuotaRamGbOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaRamGbOutput)
+}
+
+type GetQuotaRamGbOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaRamGbOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaRamGb)(nil)).Elem()
+}
+
+func (o GetQuotaRamGbOutput) ToGetQuotaRamGbOutput() GetQuotaRamGbOutput {
+	return o
+}
+
+func (o GetQuotaRamGbOutput) ToGetQuotaRamGbOutputWithContext(ctx context.Context) GetQuotaRamGbOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaRamGbOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaRamGb) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaRamGbOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaRamGb) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaRamGbOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaRamGb) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaRegularServers struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaRegularServersInput is an input type that accepts GetQuotaRegularServersArgs and GetQuotaRegularServersOutput values.
+// You can construct a concrete instance of `GetQuotaRegularServersInput` via:
+//
+//	GetQuotaRegularServersArgs{...}
+type GetQuotaRegularServersInput interface {
+	pulumi.Input
+
+	ToGetQuotaRegularServersOutput() GetQuotaRegularServersOutput
+	ToGetQuotaRegularServersOutputWithContext(context.Context) GetQuotaRegularServersOutput
+}
+
+type GetQuotaRegularServersArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaRegularServersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaRegularServers)(nil)).Elem()
+}
+
+func (i GetQuotaRegularServersArgs) ToGetQuotaRegularServersOutput() GetQuotaRegularServersOutput {
+	return i.ToGetQuotaRegularServersOutputWithContext(context.Background())
+}
+
+func (i GetQuotaRegularServersArgs) ToGetQuotaRegularServersOutputWithContext(ctx context.Context) GetQuotaRegularServersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaRegularServersOutput)
+}
+
+type GetQuotaRegularServersOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaRegularServersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaRegularServers)(nil)).Elem()
+}
+
+func (o GetQuotaRegularServersOutput) ToGetQuotaRegularServersOutput() GetQuotaRegularServersOutput {
+	return o
+}
+
+func (o GetQuotaRegularServersOutput) ToGetQuotaRegularServersOutputWithContext(ctx context.Context) GetQuotaRegularServersOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaRegularServersOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaRegularServers) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaRegularServersOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaRegularServers) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaRegularServersOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaRegularServers) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaRegularVcpus struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaRegularVcpusInput is an input type that accepts GetQuotaRegularVcpusArgs and GetQuotaRegularVcpusOutput values.
+// You can construct a concrete instance of `GetQuotaRegularVcpusInput` via:
+//
+//	GetQuotaRegularVcpusArgs{...}
+type GetQuotaRegularVcpusInput interface {
+	pulumi.Input
+
+	ToGetQuotaRegularVcpusOutput() GetQuotaRegularVcpusOutput
+	ToGetQuotaRegularVcpusOutputWithContext(context.Context) GetQuotaRegularVcpusOutput
+}
+
+type GetQuotaRegularVcpusArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaRegularVcpusArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaRegularVcpus)(nil)).Elem()
+}
+
+func (i GetQuotaRegularVcpusArgs) ToGetQuotaRegularVcpusOutput() GetQuotaRegularVcpusOutput {
+	return i.ToGetQuotaRegularVcpusOutputWithContext(context.Background())
+}
+
+func (i GetQuotaRegularVcpusArgs) ToGetQuotaRegularVcpusOutputWithContext(ctx context.Context) GetQuotaRegularVcpusOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaRegularVcpusOutput)
+}
+
+type GetQuotaRegularVcpusOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaRegularVcpusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaRegularVcpus)(nil)).Elem()
+}
+
+func (o GetQuotaRegularVcpusOutput) ToGetQuotaRegularVcpusOutput() GetQuotaRegularVcpusOutput {
+	return o
+}
+
+func (o GetQuotaRegularVcpusOutput) ToGetQuotaRegularVcpusOutputWithContext(ctx context.Context) GetQuotaRegularVcpusOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaRegularVcpusOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaRegularVcpus) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaRegularVcpusOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaRegularVcpus) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaRegularVcpusOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaRegularVcpus) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaRescalesPerMinute struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaRescalesPerMinuteInput is an input type that accepts GetQuotaRescalesPerMinuteArgs and GetQuotaRescalesPerMinuteOutput values.
+// You can construct a concrete instance of `GetQuotaRescalesPerMinuteInput` via:
+//
+//	GetQuotaRescalesPerMinuteArgs{...}
+type GetQuotaRescalesPerMinuteInput interface {
+	pulumi.Input
+
+	ToGetQuotaRescalesPerMinuteOutput() GetQuotaRescalesPerMinuteOutput
+	ToGetQuotaRescalesPerMinuteOutputWithContext(context.Context) GetQuotaRescalesPerMinuteOutput
+}
+
+type GetQuotaRescalesPerMinuteArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaRescalesPerMinuteArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaRescalesPerMinute)(nil)).Elem()
+}
+
+func (i GetQuotaRescalesPerMinuteArgs) ToGetQuotaRescalesPerMinuteOutput() GetQuotaRescalesPerMinuteOutput {
+	return i.ToGetQuotaRescalesPerMinuteOutputWithContext(context.Background())
+}
+
+func (i GetQuotaRescalesPerMinuteArgs) ToGetQuotaRescalesPerMinuteOutputWithContext(ctx context.Context) GetQuotaRescalesPerMinuteOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaRescalesPerMinuteOutput)
+}
+
+type GetQuotaRescalesPerMinuteOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaRescalesPerMinuteOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaRescalesPerMinute)(nil)).Elem()
+}
+
+func (o GetQuotaRescalesPerMinuteOutput) ToGetQuotaRescalesPerMinuteOutput() GetQuotaRescalesPerMinuteOutput {
+	return o
+}
+
+func (o GetQuotaRescalesPerMinuteOutput) ToGetQuotaRescalesPerMinuteOutputWithContext(ctx context.Context) GetQuotaRescalesPerMinuteOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaRescalesPerMinuteOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaRescalesPerMinute) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaRescalesPerMinuteOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaRescalesPerMinute) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaRescalesPerMinuteOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaRescalesPerMinute) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaReservedIpv4Addresses struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaReservedIpv4AddressesInput is an input type that accepts GetQuotaReservedIpv4AddressesArgs and GetQuotaReservedIpv4AddressesOutput values.
+// You can construct a concrete instance of `GetQuotaReservedIpv4AddressesInput` via:
+//
+//	GetQuotaReservedIpv4AddressesArgs{...}
+type GetQuotaReservedIpv4AddressesInput interface {
+	pulumi.Input
+
+	ToGetQuotaReservedIpv4AddressesOutput() GetQuotaReservedIpv4AddressesOutput
+	ToGetQuotaReservedIpv4AddressesOutputWithContext(context.Context) GetQuotaReservedIpv4AddressesOutput
+}
+
+type GetQuotaReservedIpv4AddressesArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaReservedIpv4AddressesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaReservedIpv4Addresses)(nil)).Elem()
+}
+
+func (i GetQuotaReservedIpv4AddressesArgs) ToGetQuotaReservedIpv4AddressesOutput() GetQuotaReservedIpv4AddressesOutput {
+	return i.ToGetQuotaReservedIpv4AddressesOutputWithContext(context.Background())
+}
+
+func (i GetQuotaReservedIpv4AddressesArgs) ToGetQuotaReservedIpv4AddressesOutputWithContext(ctx context.Context) GetQuotaReservedIpv4AddressesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaReservedIpv4AddressesOutput)
+}
+
+type GetQuotaReservedIpv4AddressesOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaReservedIpv4AddressesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaReservedIpv4Addresses)(nil)).Elem()
+}
+
+func (o GetQuotaReservedIpv4AddressesOutput) ToGetQuotaReservedIpv4AddressesOutput() GetQuotaReservedIpv4AddressesOutput {
+	return o
+}
+
+func (o GetQuotaReservedIpv4AddressesOutput) ToGetQuotaReservedIpv4AddressesOutputWithContext(ctx context.Context) GetQuotaReservedIpv4AddressesOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaReservedIpv4AddressesOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaReservedIpv4Addresses) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaReservedIpv4AddressesOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaReservedIpv4Addresses) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaReservedIpv4AddressesOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaReservedIpv4Addresses) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaReservedIpv6Addresses struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaReservedIpv6AddressesInput is an input type that accepts GetQuotaReservedIpv6AddressesArgs and GetQuotaReservedIpv6AddressesOutput values.
+// You can construct a concrete instance of `GetQuotaReservedIpv6AddressesInput` via:
+//
+//	GetQuotaReservedIpv6AddressesArgs{...}
+type GetQuotaReservedIpv6AddressesInput interface {
+	pulumi.Input
+
+	ToGetQuotaReservedIpv6AddressesOutput() GetQuotaReservedIpv6AddressesOutput
+	ToGetQuotaReservedIpv6AddressesOutputWithContext(context.Context) GetQuotaReservedIpv6AddressesOutput
+}
+
+type GetQuotaReservedIpv6AddressesArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaReservedIpv6AddressesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaReservedIpv6Addresses)(nil)).Elem()
+}
+
+func (i GetQuotaReservedIpv6AddressesArgs) ToGetQuotaReservedIpv6AddressesOutput() GetQuotaReservedIpv6AddressesOutput {
+	return i.ToGetQuotaReservedIpv6AddressesOutputWithContext(context.Background())
+}
+
+func (i GetQuotaReservedIpv6AddressesArgs) ToGetQuotaReservedIpv6AddressesOutputWithContext(ctx context.Context) GetQuotaReservedIpv6AddressesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaReservedIpv6AddressesOutput)
+}
+
+type GetQuotaReservedIpv6AddressesOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaReservedIpv6AddressesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaReservedIpv6Addresses)(nil)).Elem()
+}
+
+func (o GetQuotaReservedIpv6AddressesOutput) ToGetQuotaReservedIpv6AddressesOutput() GetQuotaReservedIpv6AddressesOutput {
+	return o
+}
+
+func (o GetQuotaReservedIpv6AddressesOutput) ToGetQuotaReservedIpv6AddressesOutputWithContext(ctx context.Context) GetQuotaReservedIpv6AddressesOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaReservedIpv6AddressesOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaReservedIpv6Addresses) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaReservedIpv6AddressesOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaReservedIpv6Addresses) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaReservedIpv6AddressesOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaReservedIpv6Addresses) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaScheduledSnapshots struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaScheduledSnapshotsInput is an input type that accepts GetQuotaScheduledSnapshotsArgs and GetQuotaScheduledSnapshotsOutput values.
+// You can construct a concrete instance of `GetQuotaScheduledSnapshotsInput` via:
+//
+//	GetQuotaScheduledSnapshotsArgs{...}
+type GetQuotaScheduledSnapshotsInput interface {
+	pulumi.Input
+
+	ToGetQuotaScheduledSnapshotsOutput() GetQuotaScheduledSnapshotsOutput
+	ToGetQuotaScheduledSnapshotsOutputWithContext(context.Context) GetQuotaScheduledSnapshotsOutput
+}
+
+type GetQuotaScheduledSnapshotsArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaScheduledSnapshotsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaScheduledSnapshots)(nil)).Elem()
+}
+
+func (i GetQuotaScheduledSnapshotsArgs) ToGetQuotaScheduledSnapshotsOutput() GetQuotaScheduledSnapshotsOutput {
+	return i.ToGetQuotaScheduledSnapshotsOutputWithContext(context.Background())
+}
+
+func (i GetQuotaScheduledSnapshotsArgs) ToGetQuotaScheduledSnapshotsOutputWithContext(ctx context.Context) GetQuotaScheduledSnapshotsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaScheduledSnapshotsOutput)
+}
+
+type GetQuotaScheduledSnapshotsOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaScheduledSnapshotsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaScheduledSnapshots)(nil)).Elem()
+}
+
+func (o GetQuotaScheduledSnapshotsOutput) ToGetQuotaScheduledSnapshotsOutput() GetQuotaScheduledSnapshotsOutput {
+	return o
+}
+
+func (o GetQuotaScheduledSnapshotsOutput) ToGetQuotaScheduledSnapshotsOutputWithContext(ctx context.Context) GetQuotaScheduledSnapshotsOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaScheduledSnapshotsOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaScheduledSnapshots) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaScheduledSnapshotsOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaScheduledSnapshots) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaScheduledSnapshotsOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaScheduledSnapshots) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaScheduledVolumeSnapshots struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaScheduledVolumeSnapshotsInput is an input type that accepts GetQuotaScheduledVolumeSnapshotsArgs and GetQuotaScheduledVolumeSnapshotsOutput values.
+// You can construct a concrete instance of `GetQuotaScheduledVolumeSnapshotsInput` via:
+//
+//	GetQuotaScheduledVolumeSnapshotsArgs{...}
+type GetQuotaScheduledVolumeSnapshotsInput interface {
+	pulumi.Input
+
+	ToGetQuotaScheduledVolumeSnapshotsOutput() GetQuotaScheduledVolumeSnapshotsOutput
+	ToGetQuotaScheduledVolumeSnapshotsOutputWithContext(context.Context) GetQuotaScheduledVolumeSnapshotsOutput
+}
+
+type GetQuotaScheduledVolumeSnapshotsArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaScheduledVolumeSnapshotsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaScheduledVolumeSnapshots)(nil)).Elem()
+}
+
+func (i GetQuotaScheduledVolumeSnapshotsArgs) ToGetQuotaScheduledVolumeSnapshotsOutput() GetQuotaScheduledVolumeSnapshotsOutput {
+	return i.ToGetQuotaScheduledVolumeSnapshotsOutputWithContext(context.Background())
+}
+
+func (i GetQuotaScheduledVolumeSnapshotsArgs) ToGetQuotaScheduledVolumeSnapshotsOutputWithContext(ctx context.Context) GetQuotaScheduledVolumeSnapshotsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaScheduledVolumeSnapshotsOutput)
+}
+
+type GetQuotaScheduledVolumeSnapshotsOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaScheduledVolumeSnapshotsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaScheduledVolumeSnapshots)(nil)).Elem()
+}
+
+func (o GetQuotaScheduledVolumeSnapshotsOutput) ToGetQuotaScheduledVolumeSnapshotsOutput() GetQuotaScheduledVolumeSnapshotsOutput {
+	return o
+}
+
+func (o GetQuotaScheduledVolumeSnapshotsOutput) ToGetQuotaScheduledVolumeSnapshotsOutputWithContext(ctx context.Context) GetQuotaScheduledVolumeSnapshotsOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaScheduledVolumeSnapshotsOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaScheduledVolumeSnapshots) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaScheduledVolumeSnapshotsOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaScheduledVolumeSnapshots) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaScheduledVolumeSnapshotsOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaScheduledVolumeSnapshots) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaServerPoolSize struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaServerPoolSizeInput is an input type that accepts GetQuotaServerPoolSizeArgs and GetQuotaServerPoolSizeOutput values.
+// You can construct a concrete instance of `GetQuotaServerPoolSizeInput` via:
+//
+//	GetQuotaServerPoolSizeArgs{...}
+type GetQuotaServerPoolSizeInput interface {
+	pulumi.Input
+
+	ToGetQuotaServerPoolSizeOutput() GetQuotaServerPoolSizeOutput
+	ToGetQuotaServerPoolSizeOutputWithContext(context.Context) GetQuotaServerPoolSizeOutput
+}
+
+type GetQuotaServerPoolSizeArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaServerPoolSizeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaServerPoolSize)(nil)).Elem()
+}
+
+func (i GetQuotaServerPoolSizeArgs) ToGetQuotaServerPoolSizeOutput() GetQuotaServerPoolSizeOutput {
+	return i.ToGetQuotaServerPoolSizeOutputWithContext(context.Background())
+}
+
+func (i GetQuotaServerPoolSizeArgs) ToGetQuotaServerPoolSizeOutputWithContext(ctx context.Context) GetQuotaServerPoolSizeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaServerPoolSizeOutput)
+}
+
+type GetQuotaServerPoolSizeOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaServerPoolSizeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaServerPoolSize)(nil)).Elem()
+}
+
+func (o GetQuotaServerPoolSizeOutput) ToGetQuotaServerPoolSizeOutput() GetQuotaServerPoolSizeOutput {
+	return o
+}
+
+func (o GetQuotaServerPoolSizeOutput) ToGetQuotaServerPoolSizeOutputWithContext(ctx context.Context) GetQuotaServerPoolSizeOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaServerPoolSizeOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaServerPoolSize) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaServerPoolSizeOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaServerPoolSize) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaServerPoolSizeOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaServerPoolSize) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaServersPerMinute struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaServersPerMinuteInput is an input type that accepts GetQuotaServersPerMinuteArgs and GetQuotaServersPerMinuteOutput values.
+// You can construct a concrete instance of `GetQuotaServersPerMinuteInput` via:
+//
+//	GetQuotaServersPerMinuteArgs{...}
+type GetQuotaServersPerMinuteInput interface {
+	pulumi.Input
+
+	ToGetQuotaServersPerMinuteOutput() GetQuotaServersPerMinuteOutput
+	ToGetQuotaServersPerMinuteOutputWithContext(context.Context) GetQuotaServersPerMinuteOutput
+}
+
+type GetQuotaServersPerMinuteArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaServersPerMinuteArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaServersPerMinute)(nil)).Elem()
+}
+
+func (i GetQuotaServersPerMinuteArgs) ToGetQuotaServersPerMinuteOutput() GetQuotaServersPerMinuteOutput {
+	return i.ToGetQuotaServersPerMinuteOutputWithContext(context.Background())
+}
+
+func (i GetQuotaServersPerMinuteArgs) ToGetQuotaServersPerMinuteOutputWithContext(ctx context.Context) GetQuotaServersPerMinuteOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaServersPerMinuteOutput)
+}
+
+type GetQuotaServersPerMinuteOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaServersPerMinuteOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaServersPerMinute)(nil)).Elem()
+}
+
+func (o GetQuotaServersPerMinuteOutput) ToGetQuotaServersPerMinuteOutput() GetQuotaServersPerMinuteOutput {
+	return o
+}
+
+func (o GetQuotaServersPerMinuteOutput) ToGetQuotaServersPerMinuteOutputWithContext(ctx context.Context) GetQuotaServersPerMinuteOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaServersPerMinuteOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaServersPerMinute) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaServersPerMinuteOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaServersPerMinute) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaServersPerMinuteOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaServersPerMinute) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaSnapshotStorageGb struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaSnapshotStorageGbInput is an input type that accepts GetQuotaSnapshotStorageGbArgs and GetQuotaSnapshotStorageGbOutput values.
+// You can construct a concrete instance of `GetQuotaSnapshotStorageGbInput` via:
+//
+//	GetQuotaSnapshotStorageGbArgs{...}
+type GetQuotaSnapshotStorageGbInput interface {
+	pulumi.Input
+
+	ToGetQuotaSnapshotStorageGbOutput() GetQuotaSnapshotStorageGbOutput
+	ToGetQuotaSnapshotStorageGbOutputWithContext(context.Context) GetQuotaSnapshotStorageGbOutput
+}
+
+type GetQuotaSnapshotStorageGbArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaSnapshotStorageGbArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaSnapshotStorageGb)(nil)).Elem()
+}
+
+func (i GetQuotaSnapshotStorageGbArgs) ToGetQuotaSnapshotStorageGbOutput() GetQuotaSnapshotStorageGbOutput {
+	return i.ToGetQuotaSnapshotStorageGbOutputWithContext(context.Background())
+}
+
+func (i GetQuotaSnapshotStorageGbArgs) ToGetQuotaSnapshotStorageGbOutputWithContext(ctx context.Context) GetQuotaSnapshotStorageGbOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaSnapshotStorageGbOutput)
+}
+
+type GetQuotaSnapshotStorageGbOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaSnapshotStorageGbOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaSnapshotStorageGb)(nil)).Elem()
+}
+
+func (o GetQuotaSnapshotStorageGbOutput) ToGetQuotaSnapshotStorageGbOutput() GetQuotaSnapshotStorageGbOutput {
+	return o
+}
+
+func (o GetQuotaSnapshotStorageGbOutput) ToGetQuotaSnapshotStorageGbOutputWithContext(ctx context.Context) GetQuotaSnapshotStorageGbOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaSnapshotStorageGbOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaSnapshotStorageGb) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaSnapshotStorageGbOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaSnapshotStorageGb) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaSnapshotStorageGbOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaSnapshotStorageGb) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaSnapshots struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaSnapshotsInput is an input type that accepts GetQuotaSnapshotsArgs and GetQuotaSnapshotsOutput values.
+// You can construct a concrete instance of `GetQuotaSnapshotsInput` via:
+//
+//	GetQuotaSnapshotsArgs{...}
+type GetQuotaSnapshotsInput interface {
+	pulumi.Input
+
+	ToGetQuotaSnapshotsOutput() GetQuotaSnapshotsOutput
+	ToGetQuotaSnapshotsOutputWithContext(context.Context) GetQuotaSnapshotsOutput
+}
+
+type GetQuotaSnapshotsArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaSnapshotsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaSnapshots)(nil)).Elem()
+}
+
+func (i GetQuotaSnapshotsArgs) ToGetQuotaSnapshotsOutput() GetQuotaSnapshotsOutput {
+	return i.ToGetQuotaSnapshotsOutputWithContext(context.Background())
+}
+
+func (i GetQuotaSnapshotsArgs) ToGetQuotaSnapshotsOutputWithContext(ctx context.Context) GetQuotaSnapshotsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaSnapshotsOutput)
+}
+
+type GetQuotaSnapshotsOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaSnapshotsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaSnapshots)(nil)).Elem()
+}
+
+func (o GetQuotaSnapshotsOutput) ToGetQuotaSnapshotsOutput() GetQuotaSnapshotsOutput {
+	return o
+}
+
+func (o GetQuotaSnapshotsOutput) ToGetQuotaSnapshotsOutputWithContext(ctx context.Context) GetQuotaSnapshotsOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaSnapshotsOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaSnapshots) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaSnapshotsOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaSnapshots) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaSnapshotsOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaSnapshots) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaSnapshotsPerMinute struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaSnapshotsPerMinuteInput is an input type that accepts GetQuotaSnapshotsPerMinuteArgs and GetQuotaSnapshotsPerMinuteOutput values.
+// You can construct a concrete instance of `GetQuotaSnapshotsPerMinuteInput` via:
+//
+//	GetQuotaSnapshotsPerMinuteArgs{...}
+type GetQuotaSnapshotsPerMinuteInput interface {
+	pulumi.Input
+
+	ToGetQuotaSnapshotsPerMinuteOutput() GetQuotaSnapshotsPerMinuteOutput
+	ToGetQuotaSnapshotsPerMinuteOutputWithContext(context.Context) GetQuotaSnapshotsPerMinuteOutput
+}
+
+type GetQuotaSnapshotsPerMinuteArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaSnapshotsPerMinuteArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaSnapshotsPerMinute)(nil)).Elem()
+}
+
+func (i GetQuotaSnapshotsPerMinuteArgs) ToGetQuotaSnapshotsPerMinuteOutput() GetQuotaSnapshotsPerMinuteOutput {
+	return i.ToGetQuotaSnapshotsPerMinuteOutputWithContext(context.Background())
+}
+
+func (i GetQuotaSnapshotsPerMinuteArgs) ToGetQuotaSnapshotsPerMinuteOutputWithContext(ctx context.Context) GetQuotaSnapshotsPerMinuteOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaSnapshotsPerMinuteOutput)
+}
+
+type GetQuotaSnapshotsPerMinuteOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaSnapshotsPerMinuteOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaSnapshotsPerMinute)(nil)).Elem()
+}
+
+func (o GetQuotaSnapshotsPerMinuteOutput) ToGetQuotaSnapshotsPerMinuteOutput() GetQuotaSnapshotsPerMinuteOutput {
+	return o
+}
+
+func (o GetQuotaSnapshotsPerMinuteOutput) ToGetQuotaSnapshotsPerMinuteOutputWithContext(ctx context.Context) GetQuotaSnapshotsPerMinuteOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaSnapshotsPerMinuteOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaSnapshotsPerMinute) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaSnapshotsPerMinuteOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaSnapshotsPerMinute) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaSnapshotsPerMinuteOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaSnapshotsPerMinute) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaSpotServers struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaSpotServersInput is an input type that accepts GetQuotaSpotServersArgs and GetQuotaSpotServersOutput values.
+// You can construct a concrete instance of `GetQuotaSpotServersInput` via:
+//
+//	GetQuotaSpotServersArgs{...}
+type GetQuotaSpotServersInput interface {
+	pulumi.Input
+
+	ToGetQuotaSpotServersOutput() GetQuotaSpotServersOutput
+	ToGetQuotaSpotServersOutputWithContext(context.Context) GetQuotaSpotServersOutput
+}
+
+type GetQuotaSpotServersArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaSpotServersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaSpotServers)(nil)).Elem()
+}
+
+func (i GetQuotaSpotServersArgs) ToGetQuotaSpotServersOutput() GetQuotaSpotServersOutput {
+	return i.ToGetQuotaSpotServersOutputWithContext(context.Background())
+}
+
+func (i GetQuotaSpotServersArgs) ToGetQuotaSpotServersOutputWithContext(ctx context.Context) GetQuotaSpotServersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaSpotServersOutput)
+}
+
+type GetQuotaSpotServersOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaSpotServersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaSpotServers)(nil)).Elem()
+}
+
+func (o GetQuotaSpotServersOutput) ToGetQuotaSpotServersOutput() GetQuotaSpotServersOutput {
+	return o
+}
+
+func (o GetQuotaSpotServersOutput) ToGetQuotaSpotServersOutputWithContext(ctx context.Context) GetQuotaSpotServersOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaSpotServersOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaSpotServers) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaSpotServersOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaSpotServers) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaSpotServersOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaSpotServers) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaSpotVcpus struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaSpotVcpusInput is an input type that accepts GetQuotaSpotVcpusArgs and GetQuotaSpotVcpusOutput values.
+// You can construct a concrete instance of `GetQuotaSpotVcpusInput` via:
+//
+//	GetQuotaSpotVcpusArgs{...}
+type GetQuotaSpotVcpusInput interface {
+	pulumi.Input
+
+	ToGetQuotaSpotVcpusOutput() GetQuotaSpotVcpusOutput
+	ToGetQuotaSpotVcpusOutputWithContext(context.Context) GetQuotaSpotVcpusOutput
+}
+
+type GetQuotaSpotVcpusArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaSpotVcpusArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaSpotVcpus)(nil)).Elem()
+}
+
+func (i GetQuotaSpotVcpusArgs) ToGetQuotaSpotVcpusOutput() GetQuotaSpotVcpusOutput {
+	return i.ToGetQuotaSpotVcpusOutputWithContext(context.Background())
+}
+
+func (i GetQuotaSpotVcpusArgs) ToGetQuotaSpotVcpusOutputWithContext(ctx context.Context) GetQuotaSpotVcpusOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaSpotVcpusOutput)
+}
+
+type GetQuotaSpotVcpusOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaSpotVcpusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaSpotVcpus)(nil)).Elem()
+}
+
+func (o GetQuotaSpotVcpusOutput) ToGetQuotaSpotVcpusOutput() GetQuotaSpotVcpusOutput {
+	return o
+}
+
+func (o GetQuotaSpotVcpusOutput) ToGetQuotaSpotVcpusOutputWithContext(ctx context.Context) GetQuotaSpotVcpusOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaSpotVcpusOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaSpotVcpus) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaSpotVcpusOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaSpotVcpus) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaSpotVcpusOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaSpotVcpus) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaSshKeys struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaSshKeysInput is an input type that accepts GetQuotaSshKeysArgs and GetQuotaSshKeysOutput values.
+// You can construct a concrete instance of `GetQuotaSshKeysInput` via:
+//
+//	GetQuotaSshKeysArgs{...}
+type GetQuotaSshKeysInput interface {
+	pulumi.Input
+
+	ToGetQuotaSshKeysOutput() GetQuotaSshKeysOutput
+	ToGetQuotaSshKeysOutputWithContext(context.Context) GetQuotaSshKeysOutput
+}
+
+type GetQuotaSshKeysArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaSshKeysArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaSshKeys)(nil)).Elem()
+}
+
+func (i GetQuotaSshKeysArgs) ToGetQuotaSshKeysOutput() GetQuotaSshKeysOutput {
+	return i.ToGetQuotaSshKeysOutputWithContext(context.Background())
+}
+
+func (i GetQuotaSshKeysArgs) ToGetQuotaSshKeysOutputWithContext(ctx context.Context) GetQuotaSshKeysOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaSshKeysOutput)
+}
+
+type GetQuotaSshKeysOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaSshKeysOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaSshKeys)(nil)).Elem()
+}
+
+func (o GetQuotaSshKeysOutput) ToGetQuotaSshKeysOutput() GetQuotaSshKeysOutput {
+	return o
+}
+
+func (o GetQuotaSshKeysOutput) ToGetQuotaSshKeysOutputWithContext(ctx context.Context) GetQuotaSshKeysOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaSshKeysOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaSshKeys) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaSshKeysOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaSshKeys) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaSshKeysOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaSshKeys) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaValkeys struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaValkeysInput is an input type that accepts GetQuotaValkeysArgs and GetQuotaValkeysOutput values.
+// You can construct a concrete instance of `GetQuotaValkeysInput` via:
+//
+//	GetQuotaValkeysArgs{...}
+type GetQuotaValkeysInput interface {
+	pulumi.Input
+
+	ToGetQuotaValkeysOutput() GetQuotaValkeysOutput
+	ToGetQuotaValkeysOutputWithContext(context.Context) GetQuotaValkeysOutput
+}
+
+type GetQuotaValkeysArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaValkeysArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaValkeys)(nil)).Elem()
+}
+
+func (i GetQuotaValkeysArgs) ToGetQuotaValkeysOutput() GetQuotaValkeysOutput {
+	return i.ToGetQuotaValkeysOutputWithContext(context.Background())
+}
+
+func (i GetQuotaValkeysArgs) ToGetQuotaValkeysOutputWithContext(ctx context.Context) GetQuotaValkeysOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaValkeysOutput)
+}
+
+type GetQuotaValkeysOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaValkeysOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaValkeys)(nil)).Elem()
+}
+
+func (o GetQuotaValkeysOutput) ToGetQuotaValkeysOutput() GetQuotaValkeysOutput {
+	return o
+}
+
+func (o GetQuotaValkeysOutput) ToGetQuotaValkeysOutputWithContext(ctx context.Context) GetQuotaValkeysOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaValkeysOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaValkeys) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaValkeysOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaValkeys) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaValkeysOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaValkeys) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaVolumeSnapshotStorageGb struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaVolumeSnapshotStorageGbInput is an input type that accepts GetQuotaVolumeSnapshotStorageGbArgs and GetQuotaVolumeSnapshotStorageGbOutput values.
+// You can construct a concrete instance of `GetQuotaVolumeSnapshotStorageGbInput` via:
+//
+//	GetQuotaVolumeSnapshotStorageGbArgs{...}
+type GetQuotaVolumeSnapshotStorageGbInput interface {
+	pulumi.Input
+
+	ToGetQuotaVolumeSnapshotStorageGbOutput() GetQuotaVolumeSnapshotStorageGbOutput
+	ToGetQuotaVolumeSnapshotStorageGbOutputWithContext(context.Context) GetQuotaVolumeSnapshotStorageGbOutput
+}
+
+type GetQuotaVolumeSnapshotStorageGbArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaVolumeSnapshotStorageGbArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaVolumeSnapshotStorageGb)(nil)).Elem()
+}
+
+func (i GetQuotaVolumeSnapshotStorageGbArgs) ToGetQuotaVolumeSnapshotStorageGbOutput() GetQuotaVolumeSnapshotStorageGbOutput {
+	return i.ToGetQuotaVolumeSnapshotStorageGbOutputWithContext(context.Background())
+}
+
+func (i GetQuotaVolumeSnapshotStorageGbArgs) ToGetQuotaVolumeSnapshotStorageGbOutputWithContext(ctx context.Context) GetQuotaVolumeSnapshotStorageGbOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaVolumeSnapshotStorageGbOutput)
+}
+
+type GetQuotaVolumeSnapshotStorageGbOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaVolumeSnapshotStorageGbOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaVolumeSnapshotStorageGb)(nil)).Elem()
+}
+
+func (o GetQuotaVolumeSnapshotStorageGbOutput) ToGetQuotaVolumeSnapshotStorageGbOutput() GetQuotaVolumeSnapshotStorageGbOutput {
+	return o
+}
+
+func (o GetQuotaVolumeSnapshotStorageGbOutput) ToGetQuotaVolumeSnapshotStorageGbOutputWithContext(ctx context.Context) GetQuotaVolumeSnapshotStorageGbOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaVolumeSnapshotStorageGbOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaVolumeSnapshotStorageGb) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaVolumeSnapshotStorageGbOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaVolumeSnapshotStorageGb) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaVolumeSnapshotStorageGbOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaVolumeSnapshotStorageGb) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaVolumeSnapshots struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaVolumeSnapshotsInput is an input type that accepts GetQuotaVolumeSnapshotsArgs and GetQuotaVolumeSnapshotsOutput values.
+// You can construct a concrete instance of `GetQuotaVolumeSnapshotsInput` via:
+//
+//	GetQuotaVolumeSnapshotsArgs{...}
+type GetQuotaVolumeSnapshotsInput interface {
+	pulumi.Input
+
+	ToGetQuotaVolumeSnapshotsOutput() GetQuotaVolumeSnapshotsOutput
+	ToGetQuotaVolumeSnapshotsOutputWithContext(context.Context) GetQuotaVolumeSnapshotsOutput
+}
+
+type GetQuotaVolumeSnapshotsArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaVolumeSnapshotsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaVolumeSnapshots)(nil)).Elem()
+}
+
+func (i GetQuotaVolumeSnapshotsArgs) ToGetQuotaVolumeSnapshotsOutput() GetQuotaVolumeSnapshotsOutput {
+	return i.ToGetQuotaVolumeSnapshotsOutputWithContext(context.Background())
+}
+
+func (i GetQuotaVolumeSnapshotsArgs) ToGetQuotaVolumeSnapshotsOutputWithContext(ctx context.Context) GetQuotaVolumeSnapshotsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaVolumeSnapshotsOutput)
+}
+
+type GetQuotaVolumeSnapshotsOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaVolumeSnapshotsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaVolumeSnapshots)(nil)).Elem()
+}
+
+func (o GetQuotaVolumeSnapshotsOutput) ToGetQuotaVolumeSnapshotsOutput() GetQuotaVolumeSnapshotsOutput {
+	return o
+}
+
+func (o GetQuotaVolumeSnapshotsOutput) ToGetQuotaVolumeSnapshotsOutputWithContext(ctx context.Context) GetQuotaVolumeSnapshotsOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaVolumeSnapshotsOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaVolumeSnapshots) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaVolumeSnapshotsOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaVolumeSnapshots) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaVolumeSnapshotsOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaVolumeSnapshots) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaVolumeSnapshotsPerMinute struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaVolumeSnapshotsPerMinuteInput is an input type that accepts GetQuotaVolumeSnapshotsPerMinuteArgs and GetQuotaVolumeSnapshotsPerMinuteOutput values.
+// You can construct a concrete instance of `GetQuotaVolumeSnapshotsPerMinuteInput` via:
+//
+//	GetQuotaVolumeSnapshotsPerMinuteArgs{...}
+type GetQuotaVolumeSnapshotsPerMinuteInput interface {
+	pulumi.Input
+
+	ToGetQuotaVolumeSnapshotsPerMinuteOutput() GetQuotaVolumeSnapshotsPerMinuteOutput
+	ToGetQuotaVolumeSnapshotsPerMinuteOutputWithContext(context.Context) GetQuotaVolumeSnapshotsPerMinuteOutput
+}
+
+type GetQuotaVolumeSnapshotsPerMinuteArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaVolumeSnapshotsPerMinuteArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaVolumeSnapshotsPerMinute)(nil)).Elem()
+}
+
+func (i GetQuotaVolumeSnapshotsPerMinuteArgs) ToGetQuotaVolumeSnapshotsPerMinuteOutput() GetQuotaVolumeSnapshotsPerMinuteOutput {
+	return i.ToGetQuotaVolumeSnapshotsPerMinuteOutputWithContext(context.Background())
+}
+
+func (i GetQuotaVolumeSnapshotsPerMinuteArgs) ToGetQuotaVolumeSnapshotsPerMinuteOutputWithContext(ctx context.Context) GetQuotaVolumeSnapshotsPerMinuteOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaVolumeSnapshotsPerMinuteOutput)
+}
+
+type GetQuotaVolumeSnapshotsPerMinuteOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaVolumeSnapshotsPerMinuteOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaVolumeSnapshotsPerMinute)(nil)).Elem()
+}
+
+func (o GetQuotaVolumeSnapshotsPerMinuteOutput) ToGetQuotaVolumeSnapshotsPerMinuteOutput() GetQuotaVolumeSnapshotsPerMinuteOutput {
+	return o
+}
+
+func (o GetQuotaVolumeSnapshotsPerMinuteOutput) ToGetQuotaVolumeSnapshotsPerMinuteOutputWithContext(ctx context.Context) GetQuotaVolumeSnapshotsPerMinuteOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaVolumeSnapshotsPerMinuteOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaVolumeSnapshotsPerMinute) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaVolumeSnapshotsPerMinuteOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaVolumeSnapshotsPerMinute) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaVolumeSnapshotsPerMinuteOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaVolumeSnapshotsPerMinute) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaVolumeStorageGb struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaVolumeStorageGbInput is an input type that accepts GetQuotaVolumeStorageGbArgs and GetQuotaVolumeStorageGbOutput values.
+// You can construct a concrete instance of `GetQuotaVolumeStorageGbInput` via:
+//
+//	GetQuotaVolumeStorageGbArgs{...}
+type GetQuotaVolumeStorageGbInput interface {
+	pulumi.Input
+
+	ToGetQuotaVolumeStorageGbOutput() GetQuotaVolumeStorageGbOutput
+	ToGetQuotaVolumeStorageGbOutputWithContext(context.Context) GetQuotaVolumeStorageGbOutput
+}
+
+type GetQuotaVolumeStorageGbArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaVolumeStorageGbArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaVolumeStorageGb)(nil)).Elem()
+}
+
+func (i GetQuotaVolumeStorageGbArgs) ToGetQuotaVolumeStorageGbOutput() GetQuotaVolumeStorageGbOutput {
+	return i.ToGetQuotaVolumeStorageGbOutputWithContext(context.Background())
+}
+
+func (i GetQuotaVolumeStorageGbArgs) ToGetQuotaVolumeStorageGbOutputWithContext(ctx context.Context) GetQuotaVolumeStorageGbOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaVolumeStorageGbOutput)
+}
+
+type GetQuotaVolumeStorageGbOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaVolumeStorageGbOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaVolumeStorageGb)(nil)).Elem()
+}
+
+func (o GetQuotaVolumeStorageGbOutput) ToGetQuotaVolumeStorageGbOutput() GetQuotaVolumeStorageGbOutput {
+	return o
+}
+
+func (o GetQuotaVolumeStorageGbOutput) ToGetQuotaVolumeStorageGbOutputWithContext(ctx context.Context) GetQuotaVolumeStorageGbOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaVolumeStorageGbOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaVolumeStorageGb) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaVolumeStorageGbOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaVolumeStorageGb) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaVolumeStorageGbOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaVolumeStorageGb) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaVolumes struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaVolumesInput is an input type that accepts GetQuotaVolumesArgs and GetQuotaVolumesOutput values.
+// You can construct a concrete instance of `GetQuotaVolumesInput` via:
+//
+//	GetQuotaVolumesArgs{...}
+type GetQuotaVolumesInput interface {
+	pulumi.Input
+
+	ToGetQuotaVolumesOutput() GetQuotaVolumesOutput
+	ToGetQuotaVolumesOutputWithContext(context.Context) GetQuotaVolumesOutput
+}
+
+type GetQuotaVolumesArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaVolumesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaVolumes)(nil)).Elem()
+}
+
+func (i GetQuotaVolumesArgs) ToGetQuotaVolumesOutput() GetQuotaVolumesOutput {
+	return i.ToGetQuotaVolumesOutputWithContext(context.Background())
+}
+
+func (i GetQuotaVolumesArgs) ToGetQuotaVolumesOutputWithContext(ctx context.Context) GetQuotaVolumesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaVolumesOutput)
+}
+
+type GetQuotaVolumesOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaVolumesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaVolumes)(nil)).Elem()
+}
+
+func (o GetQuotaVolumesOutput) ToGetQuotaVolumesOutput() GetQuotaVolumesOutput {
+	return o
+}
+
+func (o GetQuotaVolumesOutput) ToGetQuotaVolumesOutputWithContext(ctx context.Context) GetQuotaVolumesOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaVolumesOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaVolumes) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaVolumesOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaVolumes) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaVolumesOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaVolumes) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetQuotaWebhooks struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaWebhooksInput is an input type that accepts GetQuotaWebhooksArgs and GetQuotaWebhooksOutput values.
+// You can construct a concrete instance of `GetQuotaWebhooksInput` via:
+//
+//	GetQuotaWebhooksArgs{...}
+type GetQuotaWebhooksInput interface {
+	pulumi.Input
+
+	ToGetQuotaWebhooksOutput() GetQuotaWebhooksOutput
+	ToGetQuotaWebhooksOutputWithContext(context.Context) GetQuotaWebhooksOutput
+}
+
+type GetQuotaWebhooksArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaWebhooksArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaWebhooks)(nil)).Elem()
+}
+
+func (i GetQuotaWebhooksArgs) ToGetQuotaWebhooksOutput() GetQuotaWebhooksOutput {
+	return i.ToGetQuotaWebhooksOutputWithContext(context.Background())
+}
+
+func (i GetQuotaWebhooksArgs) ToGetQuotaWebhooksOutputWithContext(ctx context.Context) GetQuotaWebhooksOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaWebhooksOutput)
+}
+
+type GetQuotaWebhooksOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaWebhooksOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaWebhooks)(nil)).Elem()
+}
+
+func (o GetQuotaWebhooksOutput) ToGetQuotaWebhooksOutput() GetQuotaWebhooksOutput {
+	return o
+}
+
+func (o GetQuotaWebhooksOutput) ToGetQuotaWebhooksOutputWithContext(ctx context.Context) GetQuotaWebhooksOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaWebhooksOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaWebhooks) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaWebhooksOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaWebhooks) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaWebhooksOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaWebhooks) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
+type GetReservedIpServer struct {
+	// The server's ID.
+	Id string `pulumi:"id"`
+	// The server's name.
+	Name string `pulumi:"name"`
+	// The server's status, such as 'running'.
+	Status string `pulumi:"status"`
+}
+
+// GetReservedIpServerInput is an input type that accepts GetReservedIpServerArgs and GetReservedIpServerOutput values.
+// You can construct a concrete instance of `GetReservedIpServerInput` via:
+//
+//	GetReservedIpServerArgs{...}
+type GetReservedIpServerInput interface {
+	pulumi.Input
+
+	ToGetReservedIpServerOutput() GetReservedIpServerOutput
+	ToGetReservedIpServerOutputWithContext(context.Context) GetReservedIpServerOutput
+}
+
+type GetReservedIpServerArgs struct {
+	// The server's ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The server's name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The server's status, such as 'running'.
+	Status pulumi.StringInput `pulumi:"status"`
+}
+
+func (GetReservedIpServerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetReservedIpServer)(nil)).Elem()
+}
+
+func (i GetReservedIpServerArgs) ToGetReservedIpServerOutput() GetReservedIpServerOutput {
+	return i.ToGetReservedIpServerOutputWithContext(context.Background())
+}
+
+func (i GetReservedIpServerArgs) ToGetReservedIpServerOutputWithContext(ctx context.Context) GetReservedIpServerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetReservedIpServerOutput)
+}
+
+type GetReservedIpServerOutput struct{ *pulumi.OutputState }
+
+func (GetReservedIpServerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetReservedIpServer)(nil)).Elem()
+}
+
+func (o GetReservedIpServerOutput) ToGetReservedIpServerOutput() GetReservedIpServerOutput {
+	return o
+}
+
+func (o GetReservedIpServerOutput) ToGetReservedIpServerOutputWithContext(ctx context.Context) GetReservedIpServerOutput {
+	return o
+}
+
+// The server's ID.
+func (o GetReservedIpServerOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetReservedIpServer) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The server's name.
+func (o GetReservedIpServerOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetReservedIpServer) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The server's status, such as 'running'.
+func (o GetReservedIpServerOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetReservedIpServer) string { return v.Status }).(pulumi.StringOutput)
+}
+
+type GetServerCloudflareRecord struct {
+	// The record's name.
+	ARecord string `pulumi:"aRecord"`
+	// The Cloudflare zone of the record.
+	Domain string `pulumi:"domain"`
+	// The record's ID.
+	Id string `pulumi:"id"`
+	// Whether Cloudflare proxies the record.
+	Proxied bool `pulumi:"proxied"`
+	// Whether we've created the record, 'pending', 'created' or 'failed'.
+	Status string `pulumi:"status"`
+	// The record's TTL in seconds. '1' means automatic.
+	Ttl int `pulumi:"ttl"`
+	// The record type, `A`, `AAAA` or `CNAME`.
+	Type string `pulumi:"type"`
+}
+
+// GetServerCloudflareRecordInput is an input type that accepts GetServerCloudflareRecordArgs and GetServerCloudflareRecordOutput values.
+// You can construct a concrete instance of `GetServerCloudflareRecordInput` via:
+//
+//	GetServerCloudflareRecordArgs{...}
+type GetServerCloudflareRecordInput interface {
+	pulumi.Input
+
+	ToGetServerCloudflareRecordOutput() GetServerCloudflareRecordOutput
+	ToGetServerCloudflareRecordOutputWithContext(context.Context) GetServerCloudflareRecordOutput
+}
+
+type GetServerCloudflareRecordArgs struct {
+	// The record's name.
+	ARecord pulumi.StringInput `pulumi:"aRecord"`
+	// The Cloudflare zone of the record.
+	Domain pulumi.StringInput `pulumi:"domain"`
+	// The record's ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Whether Cloudflare proxies the record.
+	Proxied pulumi.BoolInput `pulumi:"proxied"`
+	// Whether we've created the record, 'pending', 'created' or 'failed'.
+	Status pulumi.StringInput `pulumi:"status"`
+	// The record's TTL in seconds. '1' means automatic.
+	Ttl pulumi.IntInput `pulumi:"ttl"`
+	// The record type, `A`, `AAAA` or `CNAME`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetServerCloudflareRecordArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetServerCloudflareRecord)(nil)).Elem()
+}
+
+func (i GetServerCloudflareRecordArgs) ToGetServerCloudflareRecordOutput() GetServerCloudflareRecordOutput {
+	return i.ToGetServerCloudflareRecordOutputWithContext(context.Background())
+}
+
+func (i GetServerCloudflareRecordArgs) ToGetServerCloudflareRecordOutputWithContext(ctx context.Context) GetServerCloudflareRecordOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServerCloudflareRecordOutput)
+}
+
+// GetServerCloudflareRecordArrayInput is an input type that accepts GetServerCloudflareRecordArray and GetServerCloudflareRecordArrayOutput values.
+// You can construct a concrete instance of `GetServerCloudflareRecordArrayInput` via:
+//
+//	GetServerCloudflareRecordArray{ GetServerCloudflareRecordArgs{...} }
+type GetServerCloudflareRecordArrayInput interface {
+	pulumi.Input
+
+	ToGetServerCloudflareRecordArrayOutput() GetServerCloudflareRecordArrayOutput
+	ToGetServerCloudflareRecordArrayOutputWithContext(context.Context) GetServerCloudflareRecordArrayOutput
+}
+
+type GetServerCloudflareRecordArray []GetServerCloudflareRecordInput
+
+func (GetServerCloudflareRecordArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetServerCloudflareRecord)(nil)).Elem()
+}
+
+func (i GetServerCloudflareRecordArray) ToGetServerCloudflareRecordArrayOutput() GetServerCloudflareRecordArrayOutput {
+	return i.ToGetServerCloudflareRecordArrayOutputWithContext(context.Background())
+}
+
+func (i GetServerCloudflareRecordArray) ToGetServerCloudflareRecordArrayOutputWithContext(ctx context.Context) GetServerCloudflareRecordArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServerCloudflareRecordArrayOutput)
+}
+
+type GetServerCloudflareRecordOutput struct{ *pulumi.OutputState }
+
+func (GetServerCloudflareRecordOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetServerCloudflareRecord)(nil)).Elem()
+}
+
+func (o GetServerCloudflareRecordOutput) ToGetServerCloudflareRecordOutput() GetServerCloudflareRecordOutput {
+	return o
+}
+
+func (o GetServerCloudflareRecordOutput) ToGetServerCloudflareRecordOutputWithContext(ctx context.Context) GetServerCloudflareRecordOutput {
+	return o
+}
+
+// The record's name.
+func (o GetServerCloudflareRecordOutput) ARecord() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerCloudflareRecord) string { return v.ARecord }).(pulumi.StringOutput)
+}
+
+// The Cloudflare zone of the record.
+func (o GetServerCloudflareRecordOutput) Domain() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerCloudflareRecord) string { return v.Domain }).(pulumi.StringOutput)
+}
+
+// The record's ID.
+func (o GetServerCloudflareRecordOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerCloudflareRecord) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Whether Cloudflare proxies the record.
+func (o GetServerCloudflareRecordOutput) Proxied() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServerCloudflareRecord) bool { return v.Proxied }).(pulumi.BoolOutput)
+}
+
+// Whether we've created the record, 'pending', 'created' or 'failed'.
+func (o GetServerCloudflareRecordOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerCloudflareRecord) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// The record's TTL in seconds. '1' means automatic.
+func (o GetServerCloudflareRecordOutput) Ttl() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServerCloudflareRecord) int { return v.Ttl }).(pulumi.IntOutput)
+}
+
+// The record type, `A`, `AAAA` or `CNAME`.
+func (o GetServerCloudflareRecordOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerCloudflareRecord) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetServerCloudflareRecordArrayOutput struct{ *pulumi.OutputState }
+
+func (GetServerCloudflareRecordArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetServerCloudflareRecord)(nil)).Elem()
+}
+
+func (o GetServerCloudflareRecordArrayOutput) ToGetServerCloudflareRecordArrayOutput() GetServerCloudflareRecordArrayOutput {
+	return o
+}
+
+func (o GetServerCloudflareRecordArrayOutput) ToGetServerCloudflareRecordArrayOutputWithContext(ctx context.Context) GetServerCloudflareRecordArrayOutput {
+	return o
+}
+
+func (o GetServerCloudflareRecordArrayOutput) Index(i pulumi.IntInput) GetServerCloudflareRecordOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetServerCloudflareRecord {
+		return vs[0].([]GetServerCloudflareRecord)[vs[1].(int)]
+	}).(GetServerCloudflareRecordOutput)
+}
+
+type GetServerConnectionTracking struct {
+	// The most connections the server can have at once, 60,000 per vCPU of its type.
+	Budget int `pulumi:"budget"`
+	// How many connections the server had at the last count, or null before the first count.
+	Entries int `pulumi:"entries"`
+	// When we last counted the connections. We count once a minute.
+	MeasuredAt string `pulumi:"measuredAt"`
+	// Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget.
+	OverBudget bool `pulumi:"overBudget"`
+}
+
+// GetServerConnectionTrackingInput is an input type that accepts GetServerConnectionTrackingArgs and GetServerConnectionTrackingOutput values.
+// You can construct a concrete instance of `GetServerConnectionTrackingInput` via:
+//
+//	GetServerConnectionTrackingArgs{...}
+type GetServerConnectionTrackingInput interface {
+	pulumi.Input
+
+	ToGetServerConnectionTrackingOutput() GetServerConnectionTrackingOutput
+	ToGetServerConnectionTrackingOutputWithContext(context.Context) GetServerConnectionTrackingOutput
+}
+
+type GetServerConnectionTrackingArgs struct {
+	// The most connections the server can have at once, 60,000 per vCPU of its type.
+	Budget pulumi.IntInput `pulumi:"budget"`
+	// How many connections the server had at the last count, or null before the first count.
+	Entries pulumi.IntInput `pulumi:"entries"`
+	// When we last counted the connections. We count once a minute.
+	MeasuredAt pulumi.StringInput `pulumi:"measuredAt"`
+	// Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget.
+	OverBudget pulumi.BoolInput `pulumi:"overBudget"`
+}
+
+func (GetServerConnectionTrackingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetServerConnectionTracking)(nil)).Elem()
+}
+
+func (i GetServerConnectionTrackingArgs) ToGetServerConnectionTrackingOutput() GetServerConnectionTrackingOutput {
+	return i.ToGetServerConnectionTrackingOutputWithContext(context.Background())
+}
+
+func (i GetServerConnectionTrackingArgs) ToGetServerConnectionTrackingOutputWithContext(ctx context.Context) GetServerConnectionTrackingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServerConnectionTrackingOutput)
+}
+
+type GetServerConnectionTrackingOutput struct{ *pulumi.OutputState }
+
+func (GetServerConnectionTrackingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetServerConnectionTracking)(nil)).Elem()
+}
+
+func (o GetServerConnectionTrackingOutput) ToGetServerConnectionTrackingOutput() GetServerConnectionTrackingOutput {
+	return o
+}
+
+func (o GetServerConnectionTrackingOutput) ToGetServerConnectionTrackingOutputWithContext(ctx context.Context) GetServerConnectionTrackingOutput {
+	return o
+}
+
+// The most connections the server can have at once, 60,000 per vCPU of its type.
+func (o GetServerConnectionTrackingOutput) Budget() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServerConnectionTracking) int { return v.Budget }).(pulumi.IntOutput)
+}
+
+// How many connections the server had at the last count, or null before the first count.
+func (o GetServerConnectionTrackingOutput) Entries() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServerConnectionTracking) int { return v.Entries }).(pulumi.IntOutput)
+}
+
+// When we last counted the connections. We count once a minute.
+func (o GetServerConnectionTrackingOutput) MeasuredAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerConnectionTracking) string { return v.MeasuredAt }).(pulumi.StringOutput)
+}
+
+// Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget.
+func (o GetServerConnectionTrackingOutput) OverBudget() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServerConnectionTracking) bool { return v.OverBudget }).(pulumi.BoolOutput)
+}
+
+type GetServerIpAddress struct {
+	// The ID of the address on the server.
+	Id string `pulumi:"id"`
+	// The address.
+	Ip string `pulumi:"ip"`
+	// The reverse DNS name, or null.
+	PtrRecord string `pulumi:"ptrRecord"`
+	// Whether it's a reserved IP.
+	ReservedIp bool `pulumi:"reservedIp"`
+	// Whether it's an 'ipv4' or 'ipv6' address.
+	Type string `pulumi:"type"`
+}
+
+// GetServerIpAddressInput is an input type that accepts GetServerIpAddressArgs and GetServerIpAddressOutput values.
+// You can construct a concrete instance of `GetServerIpAddressInput` via:
+//
+//	GetServerIpAddressArgs{...}
+type GetServerIpAddressInput interface {
+	pulumi.Input
+
+	ToGetServerIpAddressOutput() GetServerIpAddressOutput
+	ToGetServerIpAddressOutputWithContext(context.Context) GetServerIpAddressOutput
+}
+
+type GetServerIpAddressArgs struct {
+	// The ID of the address on the server.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The address.
+	Ip pulumi.StringInput `pulumi:"ip"`
+	// The reverse DNS name, or null.
+	PtrRecord pulumi.StringInput `pulumi:"ptrRecord"`
+	// Whether it's a reserved IP.
+	ReservedIp pulumi.BoolInput `pulumi:"reservedIp"`
+	// Whether it's an 'ipv4' or 'ipv6' address.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetServerIpAddressArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetServerIpAddress)(nil)).Elem()
+}
+
+func (i GetServerIpAddressArgs) ToGetServerIpAddressOutput() GetServerIpAddressOutput {
+	return i.ToGetServerIpAddressOutputWithContext(context.Background())
+}
+
+func (i GetServerIpAddressArgs) ToGetServerIpAddressOutputWithContext(ctx context.Context) GetServerIpAddressOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServerIpAddressOutput)
+}
+
+// GetServerIpAddressArrayInput is an input type that accepts GetServerIpAddressArray and GetServerIpAddressArrayOutput values.
+// You can construct a concrete instance of `GetServerIpAddressArrayInput` via:
+//
+//	GetServerIpAddressArray{ GetServerIpAddressArgs{...} }
+type GetServerIpAddressArrayInput interface {
+	pulumi.Input
+
+	ToGetServerIpAddressArrayOutput() GetServerIpAddressArrayOutput
+	ToGetServerIpAddressArrayOutputWithContext(context.Context) GetServerIpAddressArrayOutput
+}
+
+type GetServerIpAddressArray []GetServerIpAddressInput
+
+func (GetServerIpAddressArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetServerIpAddress)(nil)).Elem()
+}
+
+func (i GetServerIpAddressArray) ToGetServerIpAddressArrayOutput() GetServerIpAddressArrayOutput {
+	return i.ToGetServerIpAddressArrayOutputWithContext(context.Background())
+}
+
+func (i GetServerIpAddressArray) ToGetServerIpAddressArrayOutputWithContext(ctx context.Context) GetServerIpAddressArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServerIpAddressArrayOutput)
+}
+
+type GetServerIpAddressOutput struct{ *pulumi.OutputState }
+
+func (GetServerIpAddressOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetServerIpAddress)(nil)).Elem()
+}
+
+func (o GetServerIpAddressOutput) ToGetServerIpAddressOutput() GetServerIpAddressOutput {
+	return o
+}
+
+func (o GetServerIpAddressOutput) ToGetServerIpAddressOutputWithContext(ctx context.Context) GetServerIpAddressOutput {
+	return o
+}
+
+// The ID of the address on the server.
+func (o GetServerIpAddressOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerIpAddress) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The address.
+func (o GetServerIpAddressOutput) Ip() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerIpAddress) string { return v.Ip }).(pulumi.StringOutput)
+}
+
+// The reverse DNS name, or null.
+func (o GetServerIpAddressOutput) PtrRecord() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerIpAddress) string { return v.PtrRecord }).(pulumi.StringOutput)
+}
+
+// Whether it's a reserved IP.
+func (o GetServerIpAddressOutput) ReservedIp() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServerIpAddress) bool { return v.ReservedIp }).(pulumi.BoolOutput)
+}
+
+// Whether it's an 'ipv4' or 'ipv6' address.
+func (o GetServerIpAddressOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerIpAddress) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetServerIpAddressArrayOutput struct{ *pulumi.OutputState }
+
+func (GetServerIpAddressArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetServerIpAddress)(nil)).Elem()
+}
+
+func (o GetServerIpAddressArrayOutput) ToGetServerIpAddressArrayOutput() GetServerIpAddressArrayOutput {
+	return o
+}
+
+func (o GetServerIpAddressArrayOutput) ToGetServerIpAddressArrayOutputWithContext(ctx context.Context) GetServerIpAddressArrayOutput {
+	return o
+}
+
+func (o GetServerIpAddressArrayOutput) Index(i pulumi.IntInput) GetServerIpAddressOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetServerIpAddress {
+		return vs[0].([]GetServerIpAddress)[vs[1].(int)]
+	}).(GetServerIpAddressOutput)
+}
+
+type GetServerLock struct {
+	// More about the lock, or null.
+	Details string `pulumi:"details"`
+	// When we locked the server.
+	LockedAt string `pulumi:"lockedAt"`
+	// Why we locked the server. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+	Reason string `pulumi:"reason"`
+}
+
+// GetServerLockInput is an input type that accepts GetServerLockArgs and GetServerLockOutput values.
+// You can construct a concrete instance of `GetServerLockInput` via:
+//
+//	GetServerLockArgs{...}
+type GetServerLockInput interface {
+	pulumi.Input
+
+	ToGetServerLockOutput() GetServerLockOutput
+	ToGetServerLockOutputWithContext(context.Context) GetServerLockOutput
+}
+
+type GetServerLockArgs struct {
+	// More about the lock, or null.
+	Details pulumi.StringInput `pulumi:"details"`
+	// When we locked the server.
+	LockedAt pulumi.StringInput `pulumi:"lockedAt"`
+	// Why we locked the server. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+	Reason pulumi.StringInput `pulumi:"reason"`
+}
+
+func (GetServerLockArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetServerLock)(nil)).Elem()
+}
+
+func (i GetServerLockArgs) ToGetServerLockOutput() GetServerLockOutput {
+	return i.ToGetServerLockOutputWithContext(context.Background())
+}
+
+func (i GetServerLockArgs) ToGetServerLockOutputWithContext(ctx context.Context) GetServerLockOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServerLockOutput)
+}
+
+type GetServerLockOutput struct{ *pulumi.OutputState }
+
+func (GetServerLockOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetServerLock)(nil)).Elem()
+}
+
+func (o GetServerLockOutput) ToGetServerLockOutput() GetServerLockOutput {
+	return o
+}
+
+func (o GetServerLockOutput) ToGetServerLockOutputWithContext(ctx context.Context) GetServerLockOutput {
+	return o
+}
+
+// More about the lock, or null.
+func (o GetServerLockOutput) Details() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerLock) string { return v.Details }).(pulumi.StringOutput)
+}
+
+// When we locked the server.
+func (o GetServerLockOutput) LockedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerLock) string { return v.LockedAt }).(pulumi.StringOutput)
+}
+
+// Why we locked the server. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+func (o GetServerLockOutput) Reason() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerLock) string { return v.Reason }).(pulumi.StringOutput)
+}
+
+type GetServerPoolDefaults struct {
+	// The IDs of the firewalls to attach.
+	FirewallIds []string `pulumi:"firewallIds"`
+	// Tags as string pairs. Written as JSON, with jsonencode().
+	Metadata string `pulumi:"metadata"`
+	// The IDs of the private networks to join.
+	NetworkIds []string `pulumi:"networkIds"`
+	// The slugs of the SSH keys to add.
+	SshKeys []string `pulumi:"sshKeys"`
+}
+
+// GetServerPoolDefaultsInput is an input type that accepts GetServerPoolDefaultsArgs and GetServerPoolDefaultsOutput values.
+// You can construct a concrete instance of `GetServerPoolDefaultsInput` via:
+//
+//	GetServerPoolDefaultsArgs{...}
+type GetServerPoolDefaultsInput interface {
+	pulumi.Input
+
+	ToGetServerPoolDefaultsOutput() GetServerPoolDefaultsOutput
+	ToGetServerPoolDefaultsOutputWithContext(context.Context) GetServerPoolDefaultsOutput
+}
+
+type GetServerPoolDefaultsArgs struct {
+	// The IDs of the firewalls to attach.
+	FirewallIds pulumi.StringArrayInput `pulumi:"firewallIds"`
+	// Tags as string pairs. Written as JSON, with jsonencode().
+	Metadata pulumi.StringInput `pulumi:"metadata"`
+	// The IDs of the private networks to join.
+	NetworkIds pulumi.StringArrayInput `pulumi:"networkIds"`
+	// The slugs of the SSH keys to add.
+	SshKeys pulumi.StringArrayInput `pulumi:"sshKeys"`
+}
+
+func (GetServerPoolDefaultsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetServerPoolDefaults)(nil)).Elem()
+}
+
+func (i GetServerPoolDefaultsArgs) ToGetServerPoolDefaultsOutput() GetServerPoolDefaultsOutput {
+	return i.ToGetServerPoolDefaultsOutputWithContext(context.Background())
+}
+
+func (i GetServerPoolDefaultsArgs) ToGetServerPoolDefaultsOutputWithContext(ctx context.Context) GetServerPoolDefaultsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServerPoolDefaultsOutput)
+}
+
+type GetServerPoolDefaultsOutput struct{ *pulumi.OutputState }
+
+func (GetServerPoolDefaultsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetServerPoolDefaults)(nil)).Elem()
+}
+
+func (o GetServerPoolDefaultsOutput) ToGetServerPoolDefaultsOutput() GetServerPoolDefaultsOutput {
+	return o
+}
+
+func (o GetServerPoolDefaultsOutput) ToGetServerPoolDefaultsOutputWithContext(ctx context.Context) GetServerPoolDefaultsOutput {
+	return o
+}
+
+// The IDs of the firewalls to attach.
+func (o GetServerPoolDefaultsOutput) FirewallIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetServerPoolDefaults) []string { return v.FirewallIds }).(pulumi.StringArrayOutput)
+}
+
+// Tags as string pairs. Written as JSON, with jsonencode().
+func (o GetServerPoolDefaultsOutput) Metadata() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerPoolDefaults) string { return v.Metadata }).(pulumi.StringOutput)
+}
+
+// The IDs of the private networks to join.
+func (o GetServerPoolDefaultsOutput) NetworkIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetServerPoolDefaults) []string { return v.NetworkIds }).(pulumi.StringArrayOutput)
+}
+
+// The slugs of the SSH keys to add.
+func (o GetServerPoolDefaultsOutput) SshKeys() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetServerPoolDefaults) []string { return v.SshKeys }).(pulumi.StringArrayOutput)
+}
+
+type GetServerPrivateIpItem struct {
+	// The ID of the address on the server.
+	Id string `pulumi:"id"`
+	// The address in that network.
+	Ip string `pulumi:"ip"`
+	// The ID of the network.
+	NetworkId string `pulumi:"networkId"`
+}
+
+// GetServerPrivateIpItemInput is an input type that accepts GetServerPrivateIpItemArgs and GetServerPrivateIpItemOutput values.
+// You can construct a concrete instance of `GetServerPrivateIpItemInput` via:
+//
+//	GetServerPrivateIpItemArgs{...}
+type GetServerPrivateIpItemInput interface {
+	pulumi.Input
+
+	ToGetServerPrivateIpItemOutput() GetServerPrivateIpItemOutput
+	ToGetServerPrivateIpItemOutputWithContext(context.Context) GetServerPrivateIpItemOutput
+}
+
+type GetServerPrivateIpItemArgs struct {
+	// The ID of the address on the server.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The address in that network.
+	Ip pulumi.StringInput `pulumi:"ip"`
+	// The ID of the network.
+	NetworkId pulumi.StringInput `pulumi:"networkId"`
+}
+
+func (GetServerPrivateIpItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetServerPrivateIpItem)(nil)).Elem()
+}
+
+func (i GetServerPrivateIpItemArgs) ToGetServerPrivateIpItemOutput() GetServerPrivateIpItemOutput {
+	return i.ToGetServerPrivateIpItemOutputWithContext(context.Background())
+}
+
+func (i GetServerPrivateIpItemArgs) ToGetServerPrivateIpItemOutputWithContext(ctx context.Context) GetServerPrivateIpItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServerPrivateIpItemOutput)
+}
+
+// GetServerPrivateIpItemArrayInput is an input type that accepts GetServerPrivateIpItemArray and GetServerPrivateIpItemArrayOutput values.
+// You can construct a concrete instance of `GetServerPrivateIpItemArrayInput` via:
+//
+//	GetServerPrivateIpItemArray{ GetServerPrivateIpItemArgs{...} }
+type GetServerPrivateIpItemArrayInput interface {
+	pulumi.Input
+
+	ToGetServerPrivateIpItemArrayOutput() GetServerPrivateIpItemArrayOutput
+	ToGetServerPrivateIpItemArrayOutputWithContext(context.Context) GetServerPrivateIpItemArrayOutput
+}
+
+type GetServerPrivateIpItemArray []GetServerPrivateIpItemInput
+
+func (GetServerPrivateIpItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetServerPrivateIpItem)(nil)).Elem()
+}
+
+func (i GetServerPrivateIpItemArray) ToGetServerPrivateIpItemArrayOutput() GetServerPrivateIpItemArrayOutput {
+	return i.ToGetServerPrivateIpItemArrayOutputWithContext(context.Background())
+}
+
+func (i GetServerPrivateIpItemArray) ToGetServerPrivateIpItemArrayOutputWithContext(ctx context.Context) GetServerPrivateIpItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServerPrivateIpItemArrayOutput)
+}
+
+type GetServerPrivateIpItemOutput struct{ *pulumi.OutputState }
+
+func (GetServerPrivateIpItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetServerPrivateIpItem)(nil)).Elem()
+}
+
+func (o GetServerPrivateIpItemOutput) ToGetServerPrivateIpItemOutput() GetServerPrivateIpItemOutput {
+	return o
+}
+
+func (o GetServerPrivateIpItemOutput) ToGetServerPrivateIpItemOutputWithContext(ctx context.Context) GetServerPrivateIpItemOutput {
+	return o
+}
+
+// The ID of the address on the server.
+func (o GetServerPrivateIpItemOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerPrivateIpItem) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The address in that network.
+func (o GetServerPrivateIpItemOutput) Ip() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerPrivateIpItem) string { return v.Ip }).(pulumi.StringOutput)
+}
+
+// The ID of the network.
+func (o GetServerPrivateIpItemOutput) NetworkId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServerPrivateIpItem) string { return v.NetworkId }).(pulumi.StringOutput)
+}
+
+type GetServerPrivateIpItemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetServerPrivateIpItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetServerPrivateIpItem)(nil)).Elem()
+}
+
+func (o GetServerPrivateIpItemArrayOutput) ToGetServerPrivateIpItemArrayOutput() GetServerPrivateIpItemArrayOutput {
+	return o
+}
+
+func (o GetServerPrivateIpItemArrayOutput) ToGetServerPrivateIpItemArrayOutputWithContext(ctx context.Context) GetServerPrivateIpItemArrayOutput {
+	return o
+}
+
+func (o GetServerPrivateIpItemArrayOutput) Index(i pulumi.IntInput) GetServerPrivateIpItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetServerPrivateIpItem {
+		return vs[0].([]GetServerPrivateIpItem)[vs[1].(int)]
+	}).(GetServerPrivateIpItemOutput)
+}
+
 type GetSourceCustomBucket struct {
 	// The access key ID Better Stack uses to write to the bucket.
 	AccessKeyId string `pulumi:"accessKeyId"`
@@ -50146,7 +69395,7 @@ type GetStatusPageSectionResource struct {
 	PublicName string `pulumi:"publicName"`
 	// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
 	ResourceId string `pulumi:"resourceId"`
-	// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
+	// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that creates incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
 	ResourceType string `pulumi:"resourceType"`
 	// How the resource is shown on the page. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
 	WidgetType string `pulumi:"widgetType"`
@@ -50184,7 +69433,7 @@ type GetStatusPageSectionResourceArgs struct {
 	PublicName pulumi.StringInput `pulumi:"publicName"`
 	// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
 	ResourceId pulumi.StringInput `pulumi:"resourceId"`
-	// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
+	// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that creates incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
 	ResourceType pulumi.StringInput `pulumi:"resourceType"`
 	// How the resource is shown on the page. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
 	WidgetType pulumi.StringInput `pulumi:"widgetType"`
@@ -50297,7 +69546,7 @@ func (o GetStatusPageSectionResourceOutput) ResourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStatusPageSectionResource) string { return v.ResourceId }).(pulumi.StringOutput)
 }
 
-// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that opens incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
+// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that creates incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
 func (o GetStatusPageSectionResourceOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStatusPageSectionResource) string { return v.ResourceType }).(pulumi.StringOutput)
 }
@@ -50870,6 +70119,633 @@ func (o GetStatusPageSectionResourceMarkAsDownMetadataRuleValueArrayOutput) Inde
 	}).(GetStatusPageSectionResourceMarkAsDownMetadataRuleValueOutput)
 }
 
+type GetValkeyEndpoint struct {
+	// The hostname to connect to from your private networks. Always points at the current primary's addresses in those networks.
+	Hostname string `pulumi:"hostname"`
+	// The port without TLS on private networks, '6379'.
+	Port int `pulumi:"port"`
+	// The primary's addresses in the attached private networks.
+	PrivateIps []GetValkeyEndpointPrivateIp `pulumi:"privateIps"`
+	// The hostname to connect to from the internet, on the public TLS endpoint, or null when `publicAccess` is off. Always points at the current primary's public IP addresses.
+	PublicHostname string `pulumi:"publicHostname"`
+	// The primary's public IP addresses, empty when `publicAccess` is off.
+	PublicIps []GetValkeyEndpointPublicIp `pulumi:"publicIps"`
+	// The public TLS port, '6380', or null when `publicAccess` is off.
+	TlsPort int `pulumi:"tlsPort"`
+}
+
+// GetValkeyEndpointInput is an input type that accepts GetValkeyEndpointArgs and GetValkeyEndpointOutput values.
+// You can construct a concrete instance of `GetValkeyEndpointInput` via:
+//
+//	GetValkeyEndpointArgs{...}
+type GetValkeyEndpointInput interface {
+	pulumi.Input
+
+	ToGetValkeyEndpointOutput() GetValkeyEndpointOutput
+	ToGetValkeyEndpointOutputWithContext(context.Context) GetValkeyEndpointOutput
+}
+
+type GetValkeyEndpointArgs struct {
+	// The hostname to connect to from your private networks. Always points at the current primary's addresses in those networks.
+	Hostname pulumi.StringInput `pulumi:"hostname"`
+	// The port without TLS on private networks, '6379'.
+	Port pulumi.IntInput `pulumi:"port"`
+	// The primary's addresses in the attached private networks.
+	PrivateIps GetValkeyEndpointPrivateIpArrayInput `pulumi:"privateIps"`
+	// The hostname to connect to from the internet, on the public TLS endpoint, or null when `publicAccess` is off. Always points at the current primary's public IP addresses.
+	PublicHostname pulumi.StringInput `pulumi:"publicHostname"`
+	// The primary's public IP addresses, empty when `publicAccess` is off.
+	PublicIps GetValkeyEndpointPublicIpArrayInput `pulumi:"publicIps"`
+	// The public TLS port, '6380', or null when `publicAccess` is off.
+	TlsPort pulumi.IntInput `pulumi:"tlsPort"`
+}
+
+func (GetValkeyEndpointArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetValkeyEndpoint)(nil)).Elem()
+}
+
+func (i GetValkeyEndpointArgs) ToGetValkeyEndpointOutput() GetValkeyEndpointOutput {
+	return i.ToGetValkeyEndpointOutputWithContext(context.Background())
+}
+
+func (i GetValkeyEndpointArgs) ToGetValkeyEndpointOutputWithContext(ctx context.Context) GetValkeyEndpointOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetValkeyEndpointOutput)
+}
+
+type GetValkeyEndpointOutput struct{ *pulumi.OutputState }
+
+func (GetValkeyEndpointOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetValkeyEndpoint)(nil)).Elem()
+}
+
+func (o GetValkeyEndpointOutput) ToGetValkeyEndpointOutput() GetValkeyEndpointOutput {
+	return o
+}
+
+func (o GetValkeyEndpointOutput) ToGetValkeyEndpointOutputWithContext(ctx context.Context) GetValkeyEndpointOutput {
+	return o
+}
+
+// The hostname to connect to from your private networks. Always points at the current primary's addresses in those networks.
+func (o GetValkeyEndpointOutput) Hostname() pulumi.StringOutput {
+	return o.ApplyT(func(v GetValkeyEndpoint) string { return v.Hostname }).(pulumi.StringOutput)
+}
+
+// The port without TLS on private networks, '6379'.
+func (o GetValkeyEndpointOutput) Port() pulumi.IntOutput {
+	return o.ApplyT(func(v GetValkeyEndpoint) int { return v.Port }).(pulumi.IntOutput)
+}
+
+// The primary's addresses in the attached private networks.
+func (o GetValkeyEndpointOutput) PrivateIps() GetValkeyEndpointPrivateIpArrayOutput {
+	return o.ApplyT(func(v GetValkeyEndpoint) []GetValkeyEndpointPrivateIp { return v.PrivateIps }).(GetValkeyEndpointPrivateIpArrayOutput)
+}
+
+// The hostname to connect to from the internet, on the public TLS endpoint, or null when `publicAccess` is off. Always points at the current primary's public IP addresses.
+func (o GetValkeyEndpointOutput) PublicHostname() pulumi.StringOutput {
+	return o.ApplyT(func(v GetValkeyEndpoint) string { return v.PublicHostname }).(pulumi.StringOutput)
+}
+
+// The primary's public IP addresses, empty when `publicAccess` is off.
+func (o GetValkeyEndpointOutput) PublicIps() GetValkeyEndpointPublicIpArrayOutput {
+	return o.ApplyT(func(v GetValkeyEndpoint) []GetValkeyEndpointPublicIp { return v.PublicIps }).(GetValkeyEndpointPublicIpArrayOutput)
+}
+
+// The public TLS port, '6380', or null when `publicAccess` is off.
+func (o GetValkeyEndpointOutput) TlsPort() pulumi.IntOutput {
+	return o.ApplyT(func(v GetValkeyEndpoint) int { return v.TlsPort }).(pulumi.IntOutput)
+}
+
+type GetValkeyEndpointPrivateIp struct {
+	// The primary's IP address in that network.
+	IpAddress string `pulumi:"ipAddress"`
+	// The ID of the private network.
+	NetworkId string `pulumi:"networkId"`
+}
+
+// GetValkeyEndpointPrivateIpInput is an input type that accepts GetValkeyEndpointPrivateIpArgs and GetValkeyEndpointPrivateIpOutput values.
+// You can construct a concrete instance of `GetValkeyEndpointPrivateIpInput` via:
+//
+//	GetValkeyEndpointPrivateIpArgs{...}
+type GetValkeyEndpointPrivateIpInput interface {
+	pulumi.Input
+
+	ToGetValkeyEndpointPrivateIpOutput() GetValkeyEndpointPrivateIpOutput
+	ToGetValkeyEndpointPrivateIpOutputWithContext(context.Context) GetValkeyEndpointPrivateIpOutput
+}
+
+type GetValkeyEndpointPrivateIpArgs struct {
+	// The primary's IP address in that network.
+	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
+	// The ID of the private network.
+	NetworkId pulumi.StringInput `pulumi:"networkId"`
+}
+
+func (GetValkeyEndpointPrivateIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetValkeyEndpointPrivateIp)(nil)).Elem()
+}
+
+func (i GetValkeyEndpointPrivateIpArgs) ToGetValkeyEndpointPrivateIpOutput() GetValkeyEndpointPrivateIpOutput {
+	return i.ToGetValkeyEndpointPrivateIpOutputWithContext(context.Background())
+}
+
+func (i GetValkeyEndpointPrivateIpArgs) ToGetValkeyEndpointPrivateIpOutputWithContext(ctx context.Context) GetValkeyEndpointPrivateIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetValkeyEndpointPrivateIpOutput)
+}
+
+// GetValkeyEndpointPrivateIpArrayInput is an input type that accepts GetValkeyEndpointPrivateIpArray and GetValkeyEndpointPrivateIpArrayOutput values.
+// You can construct a concrete instance of `GetValkeyEndpointPrivateIpArrayInput` via:
+//
+//	GetValkeyEndpointPrivateIpArray{ GetValkeyEndpointPrivateIpArgs{...} }
+type GetValkeyEndpointPrivateIpArrayInput interface {
+	pulumi.Input
+
+	ToGetValkeyEndpointPrivateIpArrayOutput() GetValkeyEndpointPrivateIpArrayOutput
+	ToGetValkeyEndpointPrivateIpArrayOutputWithContext(context.Context) GetValkeyEndpointPrivateIpArrayOutput
+}
+
+type GetValkeyEndpointPrivateIpArray []GetValkeyEndpointPrivateIpInput
+
+func (GetValkeyEndpointPrivateIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetValkeyEndpointPrivateIp)(nil)).Elem()
+}
+
+func (i GetValkeyEndpointPrivateIpArray) ToGetValkeyEndpointPrivateIpArrayOutput() GetValkeyEndpointPrivateIpArrayOutput {
+	return i.ToGetValkeyEndpointPrivateIpArrayOutputWithContext(context.Background())
+}
+
+func (i GetValkeyEndpointPrivateIpArray) ToGetValkeyEndpointPrivateIpArrayOutputWithContext(ctx context.Context) GetValkeyEndpointPrivateIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetValkeyEndpointPrivateIpArrayOutput)
+}
+
+type GetValkeyEndpointPrivateIpOutput struct{ *pulumi.OutputState }
+
+func (GetValkeyEndpointPrivateIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetValkeyEndpointPrivateIp)(nil)).Elem()
+}
+
+func (o GetValkeyEndpointPrivateIpOutput) ToGetValkeyEndpointPrivateIpOutput() GetValkeyEndpointPrivateIpOutput {
+	return o
+}
+
+func (o GetValkeyEndpointPrivateIpOutput) ToGetValkeyEndpointPrivateIpOutputWithContext(ctx context.Context) GetValkeyEndpointPrivateIpOutput {
+	return o
+}
+
+// The primary's IP address in that network.
+func (o GetValkeyEndpointPrivateIpOutput) IpAddress() pulumi.StringOutput {
+	return o.ApplyT(func(v GetValkeyEndpointPrivateIp) string { return v.IpAddress }).(pulumi.StringOutput)
+}
+
+// The ID of the private network.
+func (o GetValkeyEndpointPrivateIpOutput) NetworkId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetValkeyEndpointPrivateIp) string { return v.NetworkId }).(pulumi.StringOutput)
+}
+
+type GetValkeyEndpointPrivateIpArrayOutput struct{ *pulumi.OutputState }
+
+func (GetValkeyEndpointPrivateIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetValkeyEndpointPrivateIp)(nil)).Elem()
+}
+
+func (o GetValkeyEndpointPrivateIpArrayOutput) ToGetValkeyEndpointPrivateIpArrayOutput() GetValkeyEndpointPrivateIpArrayOutput {
+	return o
+}
+
+func (o GetValkeyEndpointPrivateIpArrayOutput) ToGetValkeyEndpointPrivateIpArrayOutputWithContext(ctx context.Context) GetValkeyEndpointPrivateIpArrayOutput {
+	return o
+}
+
+func (o GetValkeyEndpointPrivateIpArrayOutput) Index(i pulumi.IntInput) GetValkeyEndpointPrivateIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetValkeyEndpointPrivateIp {
+		return vs[0].([]GetValkeyEndpointPrivateIp)[vs[1].(int)]
+	}).(GetValkeyEndpointPrivateIpOutput)
+}
+
+type GetValkeyEndpointPublicIp struct {
+	// The public IP address.
+	Ip string `pulumi:"ip"`
+	// The address type, 'ipv4' or 'ipv6'.
+	Type string `pulumi:"type"`
+}
+
+// GetValkeyEndpointPublicIpInput is an input type that accepts GetValkeyEndpointPublicIpArgs and GetValkeyEndpointPublicIpOutput values.
+// You can construct a concrete instance of `GetValkeyEndpointPublicIpInput` via:
+//
+//	GetValkeyEndpointPublicIpArgs{...}
+type GetValkeyEndpointPublicIpInput interface {
+	pulumi.Input
+
+	ToGetValkeyEndpointPublicIpOutput() GetValkeyEndpointPublicIpOutput
+	ToGetValkeyEndpointPublicIpOutputWithContext(context.Context) GetValkeyEndpointPublicIpOutput
+}
+
+type GetValkeyEndpointPublicIpArgs struct {
+	// The public IP address.
+	Ip pulumi.StringInput `pulumi:"ip"`
+	// The address type, 'ipv4' or 'ipv6'.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetValkeyEndpointPublicIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetValkeyEndpointPublicIp)(nil)).Elem()
+}
+
+func (i GetValkeyEndpointPublicIpArgs) ToGetValkeyEndpointPublicIpOutput() GetValkeyEndpointPublicIpOutput {
+	return i.ToGetValkeyEndpointPublicIpOutputWithContext(context.Background())
+}
+
+func (i GetValkeyEndpointPublicIpArgs) ToGetValkeyEndpointPublicIpOutputWithContext(ctx context.Context) GetValkeyEndpointPublicIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetValkeyEndpointPublicIpOutput)
+}
+
+// GetValkeyEndpointPublicIpArrayInput is an input type that accepts GetValkeyEndpointPublicIpArray and GetValkeyEndpointPublicIpArrayOutput values.
+// You can construct a concrete instance of `GetValkeyEndpointPublicIpArrayInput` via:
+//
+//	GetValkeyEndpointPublicIpArray{ GetValkeyEndpointPublicIpArgs{...} }
+type GetValkeyEndpointPublicIpArrayInput interface {
+	pulumi.Input
+
+	ToGetValkeyEndpointPublicIpArrayOutput() GetValkeyEndpointPublicIpArrayOutput
+	ToGetValkeyEndpointPublicIpArrayOutputWithContext(context.Context) GetValkeyEndpointPublicIpArrayOutput
+}
+
+type GetValkeyEndpointPublicIpArray []GetValkeyEndpointPublicIpInput
+
+func (GetValkeyEndpointPublicIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetValkeyEndpointPublicIp)(nil)).Elem()
+}
+
+func (i GetValkeyEndpointPublicIpArray) ToGetValkeyEndpointPublicIpArrayOutput() GetValkeyEndpointPublicIpArrayOutput {
+	return i.ToGetValkeyEndpointPublicIpArrayOutputWithContext(context.Background())
+}
+
+func (i GetValkeyEndpointPublicIpArray) ToGetValkeyEndpointPublicIpArrayOutputWithContext(ctx context.Context) GetValkeyEndpointPublicIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetValkeyEndpointPublicIpArrayOutput)
+}
+
+type GetValkeyEndpointPublicIpOutput struct{ *pulumi.OutputState }
+
+func (GetValkeyEndpointPublicIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetValkeyEndpointPublicIp)(nil)).Elem()
+}
+
+func (o GetValkeyEndpointPublicIpOutput) ToGetValkeyEndpointPublicIpOutput() GetValkeyEndpointPublicIpOutput {
+	return o
+}
+
+func (o GetValkeyEndpointPublicIpOutput) ToGetValkeyEndpointPublicIpOutputWithContext(ctx context.Context) GetValkeyEndpointPublicIpOutput {
+	return o
+}
+
+// The public IP address.
+func (o GetValkeyEndpointPublicIpOutput) Ip() pulumi.StringOutput {
+	return o.ApplyT(func(v GetValkeyEndpointPublicIp) string { return v.Ip }).(pulumi.StringOutput)
+}
+
+// The address type, 'ipv4' or 'ipv6'.
+func (o GetValkeyEndpointPublicIpOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetValkeyEndpointPublicIp) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetValkeyEndpointPublicIpArrayOutput struct{ *pulumi.OutputState }
+
+func (GetValkeyEndpointPublicIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetValkeyEndpointPublicIp)(nil)).Elem()
+}
+
+func (o GetValkeyEndpointPublicIpArrayOutput) ToGetValkeyEndpointPublicIpArrayOutput() GetValkeyEndpointPublicIpArrayOutput {
+	return o
+}
+
+func (o GetValkeyEndpointPublicIpArrayOutput) ToGetValkeyEndpointPublicIpArrayOutputWithContext(ctx context.Context) GetValkeyEndpointPublicIpArrayOutput {
+	return o
+}
+
+func (o GetValkeyEndpointPublicIpArrayOutput) Index(i pulumi.IntInput) GetValkeyEndpointPublicIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetValkeyEndpointPublicIp {
+		return vs[0].([]GetValkeyEndpointPublicIp)[vs[1].(int)]
+	}).(GetValkeyEndpointPublicIpOutput)
+}
+
+type GetValkeyMember struct {
+	// When the member was created.
+	CreatedAt string `pulumi:"createdAt"`
+	// The member's ID.
+	Id string `pulumi:"id"`
+	// The member's addresses in the attached private networks.
+	PrivateIps []GetValkeyMemberPrivateIp `pulumi:"privateIps"`
+	// How far the replica is behind the primary, in bytes, or null for the primary.
+	ReplicationLagBytes int `pulumi:"replicationLagBytes"`
+	// The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
+	Role string `pulumi:"role"`
+	// The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+	Status string `pulumi:"status"`
+}
+
+// GetValkeyMemberInput is an input type that accepts GetValkeyMemberArgs and GetValkeyMemberOutput values.
+// You can construct a concrete instance of `GetValkeyMemberInput` via:
+//
+//	GetValkeyMemberArgs{...}
+type GetValkeyMemberInput interface {
+	pulumi.Input
+
+	ToGetValkeyMemberOutput() GetValkeyMemberOutput
+	ToGetValkeyMemberOutputWithContext(context.Context) GetValkeyMemberOutput
+}
+
+type GetValkeyMemberArgs struct {
+	// When the member was created.
+	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
+	// The member's ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The member's addresses in the attached private networks.
+	PrivateIps GetValkeyMemberPrivateIpArrayInput `pulumi:"privateIps"`
+	// How far the replica is behind the primary, in bytes, or null for the primary.
+	ReplicationLagBytes pulumi.IntInput `pulumi:"replicationLagBytes"`
+	// The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
+	Role pulumi.StringInput `pulumi:"role"`
+	// The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+	Status pulumi.StringInput `pulumi:"status"`
+}
+
+func (GetValkeyMemberArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetValkeyMember)(nil)).Elem()
+}
+
+func (i GetValkeyMemberArgs) ToGetValkeyMemberOutput() GetValkeyMemberOutput {
+	return i.ToGetValkeyMemberOutputWithContext(context.Background())
+}
+
+func (i GetValkeyMemberArgs) ToGetValkeyMemberOutputWithContext(ctx context.Context) GetValkeyMemberOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetValkeyMemberOutput)
+}
+
+// GetValkeyMemberArrayInput is an input type that accepts GetValkeyMemberArray and GetValkeyMemberArrayOutput values.
+// You can construct a concrete instance of `GetValkeyMemberArrayInput` via:
+//
+//	GetValkeyMemberArray{ GetValkeyMemberArgs{...} }
+type GetValkeyMemberArrayInput interface {
+	pulumi.Input
+
+	ToGetValkeyMemberArrayOutput() GetValkeyMemberArrayOutput
+	ToGetValkeyMemberArrayOutputWithContext(context.Context) GetValkeyMemberArrayOutput
+}
+
+type GetValkeyMemberArray []GetValkeyMemberInput
+
+func (GetValkeyMemberArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetValkeyMember)(nil)).Elem()
+}
+
+func (i GetValkeyMemberArray) ToGetValkeyMemberArrayOutput() GetValkeyMemberArrayOutput {
+	return i.ToGetValkeyMemberArrayOutputWithContext(context.Background())
+}
+
+func (i GetValkeyMemberArray) ToGetValkeyMemberArrayOutputWithContext(ctx context.Context) GetValkeyMemberArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetValkeyMemberArrayOutput)
+}
+
+type GetValkeyMemberOutput struct{ *pulumi.OutputState }
+
+func (GetValkeyMemberOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetValkeyMember)(nil)).Elem()
+}
+
+func (o GetValkeyMemberOutput) ToGetValkeyMemberOutput() GetValkeyMemberOutput {
+	return o
+}
+
+func (o GetValkeyMemberOutput) ToGetValkeyMemberOutputWithContext(ctx context.Context) GetValkeyMemberOutput {
+	return o
+}
+
+// When the member was created.
+func (o GetValkeyMemberOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetValkeyMember) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+// The member's ID.
+func (o GetValkeyMemberOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetValkeyMember) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The member's addresses in the attached private networks.
+func (o GetValkeyMemberOutput) PrivateIps() GetValkeyMemberPrivateIpArrayOutput {
+	return o.ApplyT(func(v GetValkeyMember) []GetValkeyMemberPrivateIp { return v.PrivateIps }).(GetValkeyMemberPrivateIpArrayOutput)
+}
+
+// How far the replica is behind the primary, in bytes, or null for the primary.
+func (o GetValkeyMemberOutput) ReplicationLagBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetValkeyMember) int { return v.ReplicationLagBytes }).(pulumi.IntOutput)
+}
+
+// The member's role. 'primary': The member accepts writes. 'replica': The member copies the primary and serves reads.
+func (o GetValkeyMemberOutput) Role() pulumi.StringOutput {
+	return o.ApplyT(func(v GetValkeyMember) string { return v.Role }).(pulumi.StringOutput)
+}
+
+// The member's state. Send traffic to a member only while it's 'running'. 'provisioning': We're creating the member. 'syncing': The replica is copying the primary's data. 'running': The member serves traffic. 'down': The member doesn't respond.
+func (o GetValkeyMemberOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetValkeyMember) string { return v.Status }).(pulumi.StringOutput)
+}
+
+type GetValkeyMemberArrayOutput struct{ *pulumi.OutputState }
+
+func (GetValkeyMemberArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetValkeyMember)(nil)).Elem()
+}
+
+func (o GetValkeyMemberArrayOutput) ToGetValkeyMemberArrayOutput() GetValkeyMemberArrayOutput {
+	return o
+}
+
+func (o GetValkeyMemberArrayOutput) ToGetValkeyMemberArrayOutputWithContext(ctx context.Context) GetValkeyMemberArrayOutput {
+	return o
+}
+
+func (o GetValkeyMemberArrayOutput) Index(i pulumi.IntInput) GetValkeyMemberOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetValkeyMember {
+		return vs[0].([]GetValkeyMember)[vs[1].(int)]
+	}).(GetValkeyMemberOutput)
+}
+
+type GetValkeyMemberPrivateIp struct {
+	// The member's IP address in that network.
+	IpAddress string `pulumi:"ipAddress"`
+	// The ID of the private network.
+	NetworkId string `pulumi:"networkId"`
+}
+
+// GetValkeyMemberPrivateIpInput is an input type that accepts GetValkeyMemberPrivateIpArgs and GetValkeyMemberPrivateIpOutput values.
+// You can construct a concrete instance of `GetValkeyMemberPrivateIpInput` via:
+//
+//	GetValkeyMemberPrivateIpArgs{...}
+type GetValkeyMemberPrivateIpInput interface {
+	pulumi.Input
+
+	ToGetValkeyMemberPrivateIpOutput() GetValkeyMemberPrivateIpOutput
+	ToGetValkeyMemberPrivateIpOutputWithContext(context.Context) GetValkeyMemberPrivateIpOutput
+}
+
+type GetValkeyMemberPrivateIpArgs struct {
+	// The member's IP address in that network.
+	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
+	// The ID of the private network.
+	NetworkId pulumi.StringInput `pulumi:"networkId"`
+}
+
+func (GetValkeyMemberPrivateIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetValkeyMemberPrivateIp)(nil)).Elem()
+}
+
+func (i GetValkeyMemberPrivateIpArgs) ToGetValkeyMemberPrivateIpOutput() GetValkeyMemberPrivateIpOutput {
+	return i.ToGetValkeyMemberPrivateIpOutputWithContext(context.Background())
+}
+
+func (i GetValkeyMemberPrivateIpArgs) ToGetValkeyMemberPrivateIpOutputWithContext(ctx context.Context) GetValkeyMemberPrivateIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetValkeyMemberPrivateIpOutput)
+}
+
+// GetValkeyMemberPrivateIpArrayInput is an input type that accepts GetValkeyMemberPrivateIpArray and GetValkeyMemberPrivateIpArrayOutput values.
+// You can construct a concrete instance of `GetValkeyMemberPrivateIpArrayInput` via:
+//
+//	GetValkeyMemberPrivateIpArray{ GetValkeyMemberPrivateIpArgs{...} }
+type GetValkeyMemberPrivateIpArrayInput interface {
+	pulumi.Input
+
+	ToGetValkeyMemberPrivateIpArrayOutput() GetValkeyMemberPrivateIpArrayOutput
+	ToGetValkeyMemberPrivateIpArrayOutputWithContext(context.Context) GetValkeyMemberPrivateIpArrayOutput
+}
+
+type GetValkeyMemberPrivateIpArray []GetValkeyMemberPrivateIpInput
+
+func (GetValkeyMemberPrivateIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetValkeyMemberPrivateIp)(nil)).Elem()
+}
+
+func (i GetValkeyMemberPrivateIpArray) ToGetValkeyMemberPrivateIpArrayOutput() GetValkeyMemberPrivateIpArrayOutput {
+	return i.ToGetValkeyMemberPrivateIpArrayOutputWithContext(context.Background())
+}
+
+func (i GetValkeyMemberPrivateIpArray) ToGetValkeyMemberPrivateIpArrayOutputWithContext(ctx context.Context) GetValkeyMemberPrivateIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetValkeyMemberPrivateIpArrayOutput)
+}
+
+type GetValkeyMemberPrivateIpOutput struct{ *pulumi.OutputState }
+
+func (GetValkeyMemberPrivateIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetValkeyMemberPrivateIp)(nil)).Elem()
+}
+
+func (o GetValkeyMemberPrivateIpOutput) ToGetValkeyMemberPrivateIpOutput() GetValkeyMemberPrivateIpOutput {
+	return o
+}
+
+func (o GetValkeyMemberPrivateIpOutput) ToGetValkeyMemberPrivateIpOutputWithContext(ctx context.Context) GetValkeyMemberPrivateIpOutput {
+	return o
+}
+
+// The member's IP address in that network.
+func (o GetValkeyMemberPrivateIpOutput) IpAddress() pulumi.StringOutput {
+	return o.ApplyT(func(v GetValkeyMemberPrivateIp) string { return v.IpAddress }).(pulumi.StringOutput)
+}
+
+// The ID of the private network.
+func (o GetValkeyMemberPrivateIpOutput) NetworkId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetValkeyMemberPrivateIp) string { return v.NetworkId }).(pulumi.StringOutput)
+}
+
+type GetValkeyMemberPrivateIpArrayOutput struct{ *pulumi.OutputState }
+
+func (GetValkeyMemberPrivateIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetValkeyMemberPrivateIp)(nil)).Elem()
+}
+
+func (o GetValkeyMemberPrivateIpArrayOutput) ToGetValkeyMemberPrivateIpArrayOutput() GetValkeyMemberPrivateIpArrayOutput {
+	return o
+}
+
+func (o GetValkeyMemberPrivateIpArrayOutput) ToGetValkeyMemberPrivateIpArrayOutputWithContext(ctx context.Context) GetValkeyMemberPrivateIpArrayOutput {
+	return o
+}
+
+func (o GetValkeyMemberPrivateIpArrayOutput) Index(i pulumi.IntInput) GetValkeyMemberPrivateIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetValkeyMemberPrivateIp {
+		return vs[0].([]GetValkeyMemberPrivateIp)[vs[1].(int)]
+	}).(GetValkeyMemberPrivateIpOutput)
+}
+
+type GetVolumeLock struct {
+	// More about the lock, or null.
+	Details string `pulumi:"details"`
+	// When we locked the volume.
+	LockedAt string `pulumi:"lockedAt"`
+	// Why we locked the volume. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+	Reason string `pulumi:"reason"`
+}
+
+// GetVolumeLockInput is an input type that accepts GetVolumeLockArgs and GetVolumeLockOutput values.
+// You can construct a concrete instance of `GetVolumeLockInput` via:
+//
+//	GetVolumeLockArgs{...}
+type GetVolumeLockInput interface {
+	pulumi.Input
+
+	ToGetVolumeLockOutput() GetVolumeLockOutput
+	ToGetVolumeLockOutputWithContext(context.Context) GetVolumeLockOutput
+}
+
+type GetVolumeLockArgs struct {
+	// More about the lock, or null.
+	Details pulumi.StringInput `pulumi:"details"`
+	// When we locked the volume.
+	LockedAt pulumi.StringInput `pulumi:"lockedAt"`
+	// Why we locked the volume. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+	Reason pulumi.StringInput `pulumi:"reason"`
+}
+
+func (GetVolumeLockArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVolumeLock)(nil)).Elem()
+}
+
+func (i GetVolumeLockArgs) ToGetVolumeLockOutput() GetVolumeLockOutput {
+	return i.ToGetVolumeLockOutputWithContext(context.Background())
+}
+
+func (i GetVolumeLockArgs) ToGetVolumeLockOutputWithContext(ctx context.Context) GetVolumeLockOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVolumeLockOutput)
+}
+
+type GetVolumeLockOutput struct{ *pulumi.OutputState }
+
+func (GetVolumeLockOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVolumeLock)(nil)).Elem()
+}
+
+func (o GetVolumeLockOutput) ToGetVolumeLockOutput() GetVolumeLockOutput {
+	return o
+}
+
+func (o GetVolumeLockOutput) ToGetVolumeLockOutputWithContext(ctx context.Context) GetVolumeLockOutput {
+	return o
+}
+
+// More about the lock, or null.
+func (o GetVolumeLockOutput) Details() pulumi.StringOutput {
+	return o.ApplyT(func(v GetVolumeLock) string { return v.Details }).(pulumi.StringOutput)
+}
+
+// When we locked the volume.
+func (o GetVolumeLockOutput) LockedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetVolumeLock) string { return v.LockedAt }).(pulumi.StringOutput)
+}
+
+// Why we locked the volume. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
+func (o GetVolumeLockOutput) Reason() pulumi.StringOutput {
+	return o.ApplyT(func(v GetVolumeLock) string { return v.Reason }).(pulumi.StringOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertAdditionalConditionInput)(nil)).Elem(), AlertAdditionalConditionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertAdditionalConditionArrayInput)(nil)).Elem(), AlertAdditionalConditionArray{})
@@ -50894,6 +70770,18 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*CatalogRecordAttributeValueArrayInput)(nil)).Elem(), CatalogRecordAttributeValueArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CatalogRelationAttributeInput)(nil)).Elem(), CatalogRelationAttributeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CatalogRelationAttributeArrayInput)(nil)).Elem(), CatalogRelationAttributeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClickHouseEndpointInput)(nil)).Elem(), ClickHouseEndpointArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClickHouseEndpointPtrInput)(nil)).Elem(), ClickHouseEndpointArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClickHouseEndpointPortsInput)(nil)).Elem(), ClickHouseEndpointPortsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClickHouseEndpointPortsPtrInput)(nil)).Elem(), ClickHouseEndpointPortsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClickHouseEndpointPrivateIpInput)(nil)).Elem(), ClickHouseEndpointPrivateIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClickHouseEndpointPrivateIpArrayInput)(nil)).Elem(), ClickHouseEndpointPrivateIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClickHouseEndpointPublicIpInput)(nil)).Elem(), ClickHouseEndpointPublicIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClickHouseEndpointPublicIpArrayInput)(nil)).Elem(), ClickHouseEndpointPublicIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClickHouseMemberInput)(nil)).Elem(), ClickHouseMemberArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClickHouseMemberArrayInput)(nil)).Elem(), ClickHouseMemberArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClickHouseMemberPrivateIpInput)(nil)).Elem(), ClickHouseMemberPrivateIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClickHouseMemberPrivateIpArrayInput)(nil)).Elem(), ClickHouseMemberPrivateIpArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CollectorConfigurationInput)(nil)).Elem(), CollectorConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CollectorConfigurationPtrInput)(nil)).Elem(), CollectorConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CollectorConfigurationComponentsInput)(nil)).Elem(), CollectorConfigurationComponentsArgs{})
@@ -50906,6 +70794,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*CollectorCustomBucketPtrInput)(nil)).Elem(), CollectorCustomBucketArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CollectorServiceFieldInput)(nil)).Elem(), CollectorServiceFieldArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CollectorServiceFieldArrayInput)(nil)).Elem(), CollectorServiceFieldArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CollectorTargetAnnotationsInput)(nil)).Elem(), CollectorTargetAnnotationsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CollectorTargetAnnotationsPtrInput)(nil)).Elem(), CollectorTargetAnnotationsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CollectorTargetAnnotationsApiKeyInput)(nil)).Elem(), CollectorTargetAnnotationsApiKeyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CollectorTargetAnnotationsApiKeyPtrInput)(nil)).Elem(), CollectorTargetAnnotationsApiKeyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CollectorTargetAnnotationsKeyInput)(nil)).Elem(), CollectorTargetAnnotationsKeyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CollectorTargetAnnotationsKeyArrayInput)(nil)).Elem(), CollectorTargetAnnotationsKeyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CollectorTargetAnnotationsPasswordInput)(nil)).Elem(), CollectorTargetAnnotationsPasswordArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CollectorTargetAnnotationsPasswordPtrInput)(nil)).Elem(), CollectorTargetAnnotationsPasswordArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CollectorTargetAnnotationsUsernameInput)(nil)).Elem(), CollectorTargetAnnotationsUsernameArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CollectorTargetAnnotationsUsernamePtrInput)(nil)).Elem(), CollectorTargetAnnotationsUsernameArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ConnectionClusterInput)(nil)).Elem(), ConnectionClusterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ConnectionClusterArrayInput)(nil)).Elem(), ConnectionClusterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ConnectionCreatedByInput)(nil)).Elem(), ConnectionCreatedByArgs{})
@@ -51040,6 +70938,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ExplorationVariableStructuredValuePtrInput)(nil)).Elem(), ExplorationVariableStructuredValueArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ExplorationVariableStructuredValueFilterInput)(nil)).Elem(), ExplorationVariableStructuredValueFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ExplorationVariableStructuredValueFilterArrayInput)(nil)).Elem(), ExplorationVariableStructuredValueFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FirewallRuleSummaryInput)(nil)).Elem(), FirewallRuleSummaryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FirewallRuleSummaryArrayInput)(nil)).Elem(), FirewallRuleSummaryArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*HeartbeatMetadataInput)(nil)).Elem(), HeartbeatMetadataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*HeartbeatMetadataMapInput)(nil)).Elem(), HeartbeatMetadataMap{})
 	pulumi.RegisterInputType(reflect.TypeOf((*HeartbeatMetadataValueInput)(nil)).Elem(), HeartbeatMetadataValueArgs{})
@@ -51136,6 +71036,56 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesHeadersTemplateArrayInput)(nil)).Elem(), IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesHeadersTemplateArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateHeadersTemplateInput)(nil)).Elem(), IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateHeadersTemplateArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateHeadersTemplateArrayInput)(nil)).Elem(), IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateHeadersTemplateArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaBrokerInput)(nil)).Elem(), KafkaBrokerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaBrokerArrayInput)(nil)).Elem(), KafkaBrokerArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaBrokerPrivateIpInput)(nil)).Elem(), KafkaBrokerPrivateIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaBrokerPrivateIpArrayInput)(nil)).Elem(), KafkaBrokerPrivateIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaEndpointInput)(nil)).Elem(), KafkaEndpointArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaEndpointPtrInput)(nil)).Elem(), KafkaEndpointArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaEndpointBrokerInput)(nil)).Elem(), KafkaEndpointBrokerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaEndpointBrokerArrayInput)(nil)).Elem(), KafkaEndpointBrokerArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaEndpointPublicBrokerInput)(nil)).Elem(), KafkaEndpointPublicBrokerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaEndpointPublicBrokerArrayInput)(nil)).Elem(), KafkaEndpointPublicBrokerArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaTopicSummaryInput)(nil)).Elem(), KafkaTopicSummaryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaTopicSummaryArrayInput)(nil)).Elem(), KafkaTopicSummaryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaUserPrivilegeInput)(nil)).Elem(), KafkaUserPrivilegeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaUserPrivilegeArrayInput)(nil)).Elem(), KafkaUserPrivilegeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaUserSummaryInput)(nil)).Elem(), KafkaUserSummaryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaUserSummaryArrayInput)(nil)).Elem(), KafkaUserSummaryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaUserSummaryPrivilegeInput)(nil)).Elem(), KafkaUserSummaryPrivilegeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaUserSummaryPrivilegeArrayInput)(nil)).Elem(), KafkaUserSummaryPrivilegeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterEndpointInput)(nil)).Elem(), KubernetesClusterEndpointArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterEndpointPtrInput)(nil)).Elem(), KubernetesClusterEndpointArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterNodePoolInput)(nil)).Elem(), KubernetesClusterNodePoolArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterNodePoolArrayInput)(nil)).Elem(), KubernetesClusterNodePoolArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterNodePoolNodeInput)(nil)).Elem(), KubernetesClusterNodePoolNodeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterNodePoolNodeArrayInput)(nil)).Elem(), KubernetesClusterNodePoolNodeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterNodePoolScalingInput)(nil)).Elem(), KubernetesClusterNodePoolScalingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterNodePoolScalingPtrInput)(nil)).Elem(), KubernetesClusterNodePoolScalingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterNodePoolTaintInput)(nil)).Elem(), KubernetesClusterNodePoolTaintArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterNodePoolTaintArrayInput)(nil)).Elem(), KubernetesClusterNodePoolTaintArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesNodePoolNodeInput)(nil)).Elem(), KubernetesNodePoolNodeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesNodePoolNodeArrayInput)(nil)).Elem(), KubernetesNodePoolNodeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesNodePoolScalingInput)(nil)).Elem(), KubernetesNodePoolScalingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesNodePoolScalingPtrInput)(nil)).Elem(), KubernetesNodePoolScalingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesNodePoolTaintInput)(nil)).Elem(), KubernetesNodePoolTaintArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesNodePoolTaintArrayInput)(nil)).Elem(), KubernetesNodePoolTaintArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerPrivateIpInput)(nil)).Elem(), LoadBalancerPrivateIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerPrivateIpArrayInput)(nil)).Elem(), LoadBalancerPrivateIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerPublicIpInput)(nil)).Elem(), LoadBalancerPublicIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerPublicIpArrayInput)(nil)).Elem(), LoadBalancerPublicIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerServiceHealthCheckInput)(nil)).Elem(), LoadBalancerServiceHealthCheckArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerServiceHealthCheckPtrInput)(nil)).Elem(), LoadBalancerServiceHealthCheckArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerServiceSummaryInput)(nil)).Elem(), LoadBalancerServiceSummaryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerServiceSummaryArrayInput)(nil)).Elem(), LoadBalancerServiceSummaryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerServiceSummaryHealthCheckInput)(nil)).Elem(), LoadBalancerServiceSummaryHealthCheckArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerServiceSummaryHealthCheckPtrInput)(nil)).Elem(), LoadBalancerServiceSummaryHealthCheckArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerServiceSummaryTargetHealthInput)(nil)).Elem(), LoadBalancerServiceSummaryTargetHealthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerServiceSummaryTargetHealthArrayInput)(nil)).Elem(), LoadBalancerServiceSummaryTargetHealthArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerServiceTargetHealthInput)(nil)).Elem(), LoadBalancerServiceTargetHealthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerServiceTargetHealthArrayInput)(nil)).Elem(), LoadBalancerServiceTargetHealthArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerTargetSummaryInput)(nil)).Elem(), LoadBalancerTargetSummaryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerTargetSummaryArrayInput)(nil)).Elem(), LoadBalancerTargetSummaryArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MetadataValueInput)(nil)).Elem(), MetadataValueArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MetadataValueArrayInput)(nil)).Elem(), MetadataValueArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MonitorMetadataInput)(nil)).Elem(), MonitorMetadataArgs{})
@@ -51144,6 +71094,24 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*MonitorMetadataValueArrayInput)(nil)).Elem(), MonitorMetadataValueArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MonitorRequestHeaderInput)(nil)).Elem(), MonitorRequestHeaderArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MonitorRequestHeaderArrayInput)(nil)).Elem(), MonitorRequestHeaderArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MySQLEndpointInput)(nil)).Elem(), MySQLEndpointArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MySQLEndpointPtrInput)(nil)).Elem(), MySQLEndpointArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MySQLEndpointPrivateIpInput)(nil)).Elem(), MySQLEndpointPrivateIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MySQLEndpointPrivateIpArrayInput)(nil)).Elem(), MySQLEndpointPrivateIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MySQLEndpointPublicIpInput)(nil)).Elem(), MySQLEndpointPublicIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MySQLEndpointPublicIpArrayInput)(nil)).Elem(), MySQLEndpointPublicIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MySQLMemberInput)(nil)).Elem(), MySQLMemberArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MySQLMemberArrayInput)(nil)).Elem(), MySQLMemberArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MySQLMemberPrivateIpInput)(nil)).Elem(), MySQLMemberPrivateIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MySQLMemberPrivateIpArrayInput)(nil)).Elem(), MySQLMemberPrivateIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObjectCacheBucketSummaryInput)(nil)).Elem(), ObjectCacheBucketSummaryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObjectCacheBucketSummaryArrayInput)(nil)).Elem(), ObjectCacheBucketSummaryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObjectCacheEndpointsInput)(nil)).Elem(), ObjectCacheEndpointsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObjectCacheEndpointsPtrInput)(nil)).Elem(), ObjectCacheEndpointsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObjectCacheEndpointsPrivateInput)(nil)).Elem(), ObjectCacheEndpointsPrivateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObjectCacheEndpointsPrivateArrayInput)(nil)).Elem(), ObjectCacheEndpointsPrivateArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObjectCacheEndpointsPublicInput)(nil)).Elem(), ObjectCacheEndpointsPublicArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ObjectCacheEndpointsPublicPtrInput)(nil)).Elem(), ObjectCacheEndpointsPublicArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OnCallRotationWorkingHourInput)(nil)).Elem(), OnCallRotationWorkingHourArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OnCallRotationWorkingHourArrayInput)(nil)).Elem(), OnCallRotationWorkingHourArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OnCallScheduleOnCallUserInput)(nil)).Elem(), OnCallScheduleOnCallUserArgs{})
@@ -51156,6 +71124,32 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OnCallScheduleSlackGroupArrayInput)(nil)).Elem(), OnCallScheduleSlackGroupArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OnCallScheduleSlackGroupUnconnectedUserInput)(nil)).Elem(), OnCallScheduleSlackGroupUnconnectedUserArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OnCallScheduleSlackGroupUnconnectedUserArrayInput)(nil)).Elem(), OnCallScheduleSlackGroupUnconnectedUserArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresEndpointInput)(nil)).Elem(), PostgresEndpointArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresEndpointPtrInput)(nil)).Elem(), PostgresEndpointArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresEndpointPrivateIpInput)(nil)).Elem(), PostgresEndpointPrivateIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresEndpointPrivateIpArrayInput)(nil)).Elem(), PostgresEndpointPrivateIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresEndpointPublicIpInput)(nil)).Elem(), PostgresEndpointPublicIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresEndpointPublicIpArrayInput)(nil)).Elem(), PostgresEndpointPublicIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresMemberInput)(nil)).Elem(), PostgresMemberArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresMemberArrayInput)(nil)).Elem(), PostgresMemberArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresMemberPrivateIpInput)(nil)).Elem(), PostgresMemberPrivateIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresMemberPrivateIpArrayInput)(nil)).Elem(), PostgresMemberPrivateIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresUserSummaryInput)(nil)).Elem(), PostgresUserSummaryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresUserSummaryArrayInput)(nil)).Elem(), PostgresUserSummaryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ReservedIpServerInput)(nil)).Elem(), ReservedIpServerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ReservedIpServerPtrInput)(nil)).Elem(), ReservedIpServerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServerCloudflareRecordInput)(nil)).Elem(), ServerCloudflareRecordArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServerCloudflareRecordArrayInput)(nil)).Elem(), ServerCloudflareRecordArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServerConnectionTrackingInput)(nil)).Elem(), ServerConnectionTrackingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServerConnectionTrackingPtrInput)(nil)).Elem(), ServerConnectionTrackingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServerIpAddressInput)(nil)).Elem(), ServerIpAddressArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServerIpAddressArrayInput)(nil)).Elem(), ServerIpAddressArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServerLockInput)(nil)).Elem(), ServerLockArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServerLockPtrInput)(nil)).Elem(), ServerLockArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServerPoolDefaultsInput)(nil)).Elem(), ServerPoolDefaultsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServerPoolDefaultsPtrInput)(nil)).Elem(), ServerPoolDefaultsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServerPrivateIpItemInput)(nil)).Elem(), ServerPrivateIpItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServerPrivateIpItemArrayInput)(nil)).Elem(), ServerPrivateIpItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SourceCustomBucketInput)(nil)).Elem(), SourceCustomBucketArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SourceCustomBucketPtrInput)(nil)).Elem(), SourceCustomBucketArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SourceGcpMetricsFilterInput)(nil)).Elem(), SourceGcpMetricsFilterArgs{})
@@ -51184,6 +71178,18 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*StatusPageSectionResourceMarkAsDownMetadataRulePtrInput)(nil)).Elem(), StatusPageSectionResourceMarkAsDownMetadataRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StatusPageSectionResourceMarkAsDownMetadataRuleValueInput)(nil)).Elem(), StatusPageSectionResourceMarkAsDownMetadataRuleValueArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StatusPageSectionResourceMarkAsDownMetadataRuleValueArrayInput)(nil)).Elem(), StatusPageSectionResourceMarkAsDownMetadataRuleValueArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ValkeyEndpointInput)(nil)).Elem(), ValkeyEndpointArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ValkeyEndpointPtrInput)(nil)).Elem(), ValkeyEndpointArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ValkeyEndpointPrivateIpInput)(nil)).Elem(), ValkeyEndpointPrivateIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ValkeyEndpointPrivateIpArrayInput)(nil)).Elem(), ValkeyEndpointPrivateIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ValkeyEndpointPublicIpInput)(nil)).Elem(), ValkeyEndpointPublicIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ValkeyEndpointPublicIpArrayInput)(nil)).Elem(), ValkeyEndpointPublicIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ValkeyMemberInput)(nil)).Elem(), ValkeyMemberArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ValkeyMemberArrayInput)(nil)).Elem(), ValkeyMemberArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ValkeyMemberPrivateIpInput)(nil)).Elem(), ValkeyMemberPrivateIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ValkeyMemberPrivateIpArrayInput)(nil)).Elem(), ValkeyMemberPrivateIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VolumeLockInput)(nil)).Elem(), VolumeLockArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VolumeLockPtrInput)(nil)).Elem(), VolumeLockArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertAdditionalConditionInput)(nil)).Elem(), GetAlertAdditionalConditionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertAdditionalConditionArrayInput)(nil)).Elem(), GetAlertAdditionalConditionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertEscalationTargetInput)(nil)).Elem(), GetAlertEscalationTargetArgs{})
@@ -51201,6 +71207,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCatalogRecordAttributeValueArrayInput)(nil)).Elem(), GetCatalogRecordAttributeValueArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCatalogRelationAttributeInput)(nil)).Elem(), GetCatalogRelationAttributeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCatalogRelationAttributeArrayInput)(nil)).Elem(), GetCatalogRelationAttributeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClickHouseEndpointInput)(nil)).Elem(), GetClickHouseEndpointArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClickHouseEndpointPortsInput)(nil)).Elem(), GetClickHouseEndpointPortsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClickHouseEndpointPrivateIpInput)(nil)).Elem(), GetClickHouseEndpointPrivateIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClickHouseEndpointPrivateIpArrayInput)(nil)).Elem(), GetClickHouseEndpointPrivateIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClickHouseEndpointPublicIpInput)(nil)).Elem(), GetClickHouseEndpointPublicIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClickHouseEndpointPublicIpArrayInput)(nil)).Elem(), GetClickHouseEndpointPublicIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClickHouseMemberInput)(nil)).Elem(), GetClickHouseMemberArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClickHouseMemberArrayInput)(nil)).Elem(), GetClickHouseMemberArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClickHouseMemberPrivateIpInput)(nil)).Elem(), GetClickHouseMemberPrivateIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClickHouseMemberPrivateIpArrayInput)(nil)).Elem(), GetClickHouseMemberPrivateIpArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCollectorConfigurationInput)(nil)).Elem(), GetCollectorConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCollectorConfigurationComponentsInput)(nil)).Elem(), GetCollectorConfigurationComponentsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCollectorConfigurationNamespacesOptionsInput)(nil)).Elem(), GetCollectorConfigurationNamespacesOptionsArgs{})
@@ -51210,6 +71226,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCollectorCustomBucketInput)(nil)).Elem(), GetCollectorCustomBucketArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCollectorServiceFieldInput)(nil)).Elem(), GetCollectorServiceFieldArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCollectorServiceFieldArrayInput)(nil)).Elem(), GetCollectorServiceFieldArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCollectorTargetAnnotationsInput)(nil)).Elem(), GetCollectorTargetAnnotationsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCollectorTargetAnnotationsApiKeyInput)(nil)).Elem(), GetCollectorTargetAnnotationsApiKeyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCollectorTargetAnnotationsKeyInput)(nil)).Elem(), GetCollectorTargetAnnotationsKeyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCollectorTargetAnnotationsKeyArrayInput)(nil)).Elem(), GetCollectorTargetAnnotationsKeyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCollectorTargetAnnotationsPasswordInput)(nil)).Elem(), GetCollectorTargetAnnotationsPasswordArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCollectorTargetAnnotationsUsernameInput)(nil)).Elem(), GetCollectorTargetAnnotationsUsernameArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionClusterInput)(nil)).Elem(), GetConnectionClusterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionClusterArrayInput)(nil)).Elem(), GetConnectionClusterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionCreatedByInput)(nil)).Elem(), GetConnectionCreatedByArgs{})
@@ -51332,6 +71354,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetExplorationVariableStructuredValueInput)(nil)).Elem(), GetExplorationVariableStructuredValueArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetExplorationVariableStructuredValueFilterInput)(nil)).Elem(), GetExplorationVariableStructuredValueFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetExplorationVariableStructuredValueFilterArrayInput)(nil)).Elem(), GetExplorationVariableStructuredValueFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFirewallRuleSummaryInput)(nil)).Elem(), GetFirewallRuleSummaryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFirewallRuleSummaryArrayInput)(nil)).Elem(), GetFirewallRuleSummaryArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetHeartbeatMetadataInput)(nil)).Elem(), GetHeartbeatMetadataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetHeartbeatMetadataMapInput)(nil)).Elem(), GetHeartbeatMetadataMap{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetHeartbeatMetadataValueInput)(nil)).Elem(), GetHeartbeatMetadataValueArgs{})
@@ -51417,6 +71441,50 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIncidentsSlackIntegrationChannelInviteeArrayInput)(nil)).Elem(), GetIncidentsSlackIntegrationChannelInviteeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIncidentsSlackIntegrationStatusPageUpdateResourceInput)(nil)).Elem(), GetIncidentsSlackIntegrationStatusPageUpdateResourceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIncidentsSlackIntegrationStatusPageUpdateResourceArrayInput)(nil)).Elem(), GetIncidentsSlackIntegrationStatusPageUpdateResourceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKafkaBrokerInput)(nil)).Elem(), GetKafkaBrokerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKafkaBrokerArrayInput)(nil)).Elem(), GetKafkaBrokerArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKafkaBrokerPrivateIpInput)(nil)).Elem(), GetKafkaBrokerPrivateIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKafkaBrokerPrivateIpArrayInput)(nil)).Elem(), GetKafkaBrokerPrivateIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKafkaEndpointInput)(nil)).Elem(), GetKafkaEndpointArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKafkaEndpointBrokerInput)(nil)).Elem(), GetKafkaEndpointBrokerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKafkaEndpointBrokerArrayInput)(nil)).Elem(), GetKafkaEndpointBrokerArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKafkaEndpointPublicBrokerInput)(nil)).Elem(), GetKafkaEndpointPublicBrokerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKafkaEndpointPublicBrokerArrayInput)(nil)).Elem(), GetKafkaEndpointPublicBrokerArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKafkaTopicSummaryInput)(nil)).Elem(), GetKafkaTopicSummaryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKafkaTopicSummaryArrayInput)(nil)).Elem(), GetKafkaTopicSummaryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKafkaUserPrivilegeInput)(nil)).Elem(), GetKafkaUserPrivilegeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKafkaUserPrivilegeArrayInput)(nil)).Elem(), GetKafkaUserPrivilegeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKafkaUserSummaryInput)(nil)).Elem(), GetKafkaUserSummaryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKafkaUserSummaryArrayInput)(nil)).Elem(), GetKafkaUserSummaryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKafkaUserSummaryPrivilegeInput)(nil)).Elem(), GetKafkaUserSummaryPrivilegeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKafkaUserSummaryPrivilegeArrayInput)(nil)).Elem(), GetKafkaUserSummaryPrivilegeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesClusterEndpointInput)(nil)).Elem(), GetKubernetesClusterEndpointArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesClusterNodePoolInput)(nil)).Elem(), GetKubernetesClusterNodePoolArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesClusterNodePoolArrayInput)(nil)).Elem(), GetKubernetesClusterNodePoolArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesClusterNodePoolNodeInput)(nil)).Elem(), GetKubernetesClusterNodePoolNodeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesClusterNodePoolNodeArrayInput)(nil)).Elem(), GetKubernetesClusterNodePoolNodeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesClusterNodePoolScalingInput)(nil)).Elem(), GetKubernetesClusterNodePoolScalingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesClusterNodePoolTaintInput)(nil)).Elem(), GetKubernetesClusterNodePoolTaintArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesClusterNodePoolTaintArrayInput)(nil)).Elem(), GetKubernetesClusterNodePoolTaintArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolNodeInput)(nil)).Elem(), GetKubernetesNodePoolNodeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolNodeArrayInput)(nil)).Elem(), GetKubernetesNodePoolNodeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolScalingInput)(nil)).Elem(), GetKubernetesNodePoolScalingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolTaintInput)(nil)).Elem(), GetKubernetesNodePoolTaintArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolTaintArrayInput)(nil)).Elem(), GetKubernetesNodePoolTaintArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancerPrivateIpInput)(nil)).Elem(), GetLoadBalancerPrivateIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancerPrivateIpArrayInput)(nil)).Elem(), GetLoadBalancerPrivateIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancerPublicIpInput)(nil)).Elem(), GetLoadBalancerPublicIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancerPublicIpArrayInput)(nil)).Elem(), GetLoadBalancerPublicIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancerServiceHealthCheckInput)(nil)).Elem(), GetLoadBalancerServiceHealthCheckArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancerServiceSummaryInput)(nil)).Elem(), GetLoadBalancerServiceSummaryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancerServiceSummaryArrayInput)(nil)).Elem(), GetLoadBalancerServiceSummaryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancerServiceSummaryHealthCheckInput)(nil)).Elem(), GetLoadBalancerServiceSummaryHealthCheckArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancerServiceSummaryTargetHealthInput)(nil)).Elem(), GetLoadBalancerServiceSummaryTargetHealthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancerServiceSummaryTargetHealthArrayInput)(nil)).Elem(), GetLoadBalancerServiceSummaryTargetHealthArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancerServiceTargetHealthInput)(nil)).Elem(), GetLoadBalancerServiceTargetHealthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancerServiceTargetHealthArrayInput)(nil)).Elem(), GetLoadBalancerServiceTargetHealthArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancerTargetSummaryInput)(nil)).Elem(), GetLoadBalancerTargetSummaryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancerTargetSummaryArrayInput)(nil)).Elem(), GetLoadBalancerTargetSummaryArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMetadataValueInput)(nil)).Elem(), GetMetadataValueArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMetadataValueArrayInput)(nil)).Elem(), GetMetadataValueArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorMetadataInput)(nil)).Elem(), GetMonitorMetadataArgs{})
@@ -51425,6 +71493,21 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorMetadataValueArrayInput)(nil)).Elem(), GetMonitorMetadataValueArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorRequestHeaderInput)(nil)).Elem(), GetMonitorRequestHeaderArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorRequestHeaderArrayInput)(nil)).Elem(), GetMonitorRequestHeaderArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMySQLEndpointInput)(nil)).Elem(), GetMySQLEndpointArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMySQLEndpointPrivateIpInput)(nil)).Elem(), GetMySQLEndpointPrivateIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMySQLEndpointPrivateIpArrayInput)(nil)).Elem(), GetMySQLEndpointPrivateIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMySQLEndpointPublicIpInput)(nil)).Elem(), GetMySQLEndpointPublicIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMySQLEndpointPublicIpArrayInput)(nil)).Elem(), GetMySQLEndpointPublicIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMySQLMemberInput)(nil)).Elem(), GetMySQLMemberArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMySQLMemberArrayInput)(nil)).Elem(), GetMySQLMemberArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMySQLMemberPrivateIpInput)(nil)).Elem(), GetMySQLMemberPrivateIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMySQLMemberPrivateIpArrayInput)(nil)).Elem(), GetMySQLMemberPrivateIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetObjectCacheBucketSummaryInput)(nil)).Elem(), GetObjectCacheBucketSummaryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetObjectCacheBucketSummaryArrayInput)(nil)).Elem(), GetObjectCacheBucketSummaryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetObjectCacheEndpointsInput)(nil)).Elem(), GetObjectCacheEndpointsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetObjectCacheEndpointsPrivateInput)(nil)).Elem(), GetObjectCacheEndpointsPrivateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetObjectCacheEndpointsPrivateArrayInput)(nil)).Elem(), GetObjectCacheEndpointsPrivateArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetObjectCacheEndpointsPublicInput)(nil)).Elem(), GetObjectCacheEndpointsPublicArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOnCallRotationWorkingHourInput)(nil)).Elem(), GetOnCallRotationWorkingHourArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOnCallRotationWorkingHourArrayInput)(nil)).Elem(), GetOnCallRotationWorkingHourArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOnCallScheduleOnCallUserInput)(nil)).Elem(), GetOnCallScheduleOnCallUserArgs{})
@@ -51437,6 +71520,72 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOnCallScheduleSlackGroupArrayInput)(nil)).Elem(), GetOnCallScheduleSlackGroupArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOnCallScheduleSlackGroupUnconnectedUserInput)(nil)).Elem(), GetOnCallScheduleSlackGroupUnconnectedUserArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOnCallScheduleSlackGroupUnconnectedUserArrayInput)(nil)).Elem(), GetOnCallScheduleSlackGroupUnconnectedUserArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPostgresEndpointInput)(nil)).Elem(), GetPostgresEndpointArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPostgresEndpointPrivateIpInput)(nil)).Elem(), GetPostgresEndpointPrivateIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPostgresEndpointPrivateIpArrayInput)(nil)).Elem(), GetPostgresEndpointPrivateIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPostgresEndpointPublicIpInput)(nil)).Elem(), GetPostgresEndpointPublicIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPostgresEndpointPublicIpArrayInput)(nil)).Elem(), GetPostgresEndpointPublicIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPostgresMemberInput)(nil)).Elem(), GetPostgresMemberArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPostgresMemberArrayInput)(nil)).Elem(), GetPostgresMemberArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPostgresMemberPrivateIpInput)(nil)).Elem(), GetPostgresMemberPrivateIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPostgresMemberPrivateIpArrayInput)(nil)).Elem(), GetPostgresMemberPrivateIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPostgresUserSummaryInput)(nil)).Elem(), GetPostgresUserSummaryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPostgresUserSummaryArrayInput)(nil)).Elem(), GetPostgresUserSummaryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaApiRequestsPerMinuteInput)(nil)).Elem(), GetQuotaApiRequestsPerMinuteArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaCertificatesInput)(nil)).Elem(), GetQuotaCertificatesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaClickhousesInput)(nil)).Elem(), GetQuotaClickhousesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaCloudflareRecordsInput)(nil)).Elem(), GetQuotaCloudflareRecordsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaConsoleSessionsInput)(nil)).Elem(), GetQuotaConsoleSessionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaDedicatedServersInput)(nil)).Elem(), GetQuotaDedicatedServersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaDedicatedVcpusInput)(nil)).Elem(), GetQuotaDedicatedVcpusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaFirewallRulesInput)(nil)).Elem(), GetQuotaFirewallRulesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaFirewallsInput)(nil)).Elem(), GetQuotaFirewallsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaKafkasInput)(nil)).Elem(), GetQuotaKafkasArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaKubernetesControlPlanesInput)(nil)).Elem(), GetQuotaKubernetesControlPlanesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaLoadBalancersInput)(nil)).Elem(), GetQuotaLoadBalancersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaMysqlsInput)(nil)).Elem(), GetQuotaMysqlsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaNetworksInput)(nil)).Elem(), GetQuotaNetworksArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaObjectProxiesInput)(nil)).Elem(), GetQuotaObjectProxiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaOtlpsInput)(nil)).Elem(), GetQuotaOtlpsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaPlacementGroupCountInput)(nil)).Elem(), GetQuotaPlacementGroupCountArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaPlacementGroupServersInput)(nil)).Elem(), GetQuotaPlacementGroupServersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaPostgresInstancesInput)(nil)).Elem(), GetQuotaPostgresInstancesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaPrivateIpsPerServerPerNetworkInput)(nil)).Elem(), GetQuotaPrivateIpsPerServerPerNetworkArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaPublicIpv4AddressesInput)(nil)).Elem(), GetQuotaPublicIpv4AddressesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaPublicIpv6AddressesInput)(nil)).Elem(), GetQuotaPublicIpv6AddressesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaRamGbInput)(nil)).Elem(), GetQuotaRamGbArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaRegularServersInput)(nil)).Elem(), GetQuotaRegularServersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaRegularVcpusInput)(nil)).Elem(), GetQuotaRegularVcpusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaRescalesPerMinuteInput)(nil)).Elem(), GetQuotaRescalesPerMinuteArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaReservedIpv4AddressesInput)(nil)).Elem(), GetQuotaReservedIpv4AddressesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaReservedIpv6AddressesInput)(nil)).Elem(), GetQuotaReservedIpv6AddressesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaScheduledSnapshotsInput)(nil)).Elem(), GetQuotaScheduledSnapshotsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaScheduledVolumeSnapshotsInput)(nil)).Elem(), GetQuotaScheduledVolumeSnapshotsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaServerPoolSizeInput)(nil)).Elem(), GetQuotaServerPoolSizeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaServersPerMinuteInput)(nil)).Elem(), GetQuotaServersPerMinuteArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaSnapshotStorageGbInput)(nil)).Elem(), GetQuotaSnapshotStorageGbArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaSnapshotsInput)(nil)).Elem(), GetQuotaSnapshotsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaSnapshotsPerMinuteInput)(nil)).Elem(), GetQuotaSnapshotsPerMinuteArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaSpotServersInput)(nil)).Elem(), GetQuotaSpotServersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaSpotVcpusInput)(nil)).Elem(), GetQuotaSpotVcpusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaSshKeysInput)(nil)).Elem(), GetQuotaSshKeysArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaValkeysInput)(nil)).Elem(), GetQuotaValkeysArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaVolumeSnapshotStorageGbInput)(nil)).Elem(), GetQuotaVolumeSnapshotStorageGbArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaVolumeSnapshotsInput)(nil)).Elem(), GetQuotaVolumeSnapshotsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaVolumeSnapshotsPerMinuteInput)(nil)).Elem(), GetQuotaVolumeSnapshotsPerMinuteArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaVolumeStorageGbInput)(nil)).Elem(), GetQuotaVolumeStorageGbArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaVolumesInput)(nil)).Elem(), GetQuotaVolumesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaWebhooksInput)(nil)).Elem(), GetQuotaWebhooksArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetReservedIpServerInput)(nil)).Elem(), GetReservedIpServerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetServerCloudflareRecordInput)(nil)).Elem(), GetServerCloudflareRecordArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetServerCloudflareRecordArrayInput)(nil)).Elem(), GetServerCloudflareRecordArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetServerConnectionTrackingInput)(nil)).Elem(), GetServerConnectionTrackingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetServerIpAddressInput)(nil)).Elem(), GetServerIpAddressArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetServerIpAddressArrayInput)(nil)).Elem(), GetServerIpAddressArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetServerLockInput)(nil)).Elem(), GetServerLockArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetServerPoolDefaultsInput)(nil)).Elem(), GetServerPoolDefaultsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetServerPrivateIpItemInput)(nil)).Elem(), GetServerPrivateIpItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetServerPrivateIpItemArrayInput)(nil)).Elem(), GetServerPrivateIpItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSourceCustomBucketInput)(nil)).Elem(), GetSourceCustomBucketArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSourceGcpMetricsFilterInput)(nil)).Elem(), GetSourceGcpMetricsFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSourceGcpMetricsFilterArrayInput)(nil)).Elem(), GetSourceGcpMetricsFilterArray{})
@@ -51459,6 +71608,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetStatusPageSectionResourceMarkAsDownMetadataRuleInput)(nil)).Elem(), GetStatusPageSectionResourceMarkAsDownMetadataRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetStatusPageSectionResourceMarkAsDownMetadataRuleValueInput)(nil)).Elem(), GetStatusPageSectionResourceMarkAsDownMetadataRuleValueArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetStatusPageSectionResourceMarkAsDownMetadataRuleValueArrayInput)(nil)).Elem(), GetStatusPageSectionResourceMarkAsDownMetadataRuleValueArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyEndpointInput)(nil)).Elem(), GetValkeyEndpointArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyEndpointPrivateIpInput)(nil)).Elem(), GetValkeyEndpointPrivateIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyEndpointPrivateIpArrayInput)(nil)).Elem(), GetValkeyEndpointPrivateIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyEndpointPublicIpInput)(nil)).Elem(), GetValkeyEndpointPublicIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyEndpointPublicIpArrayInput)(nil)).Elem(), GetValkeyEndpointPublicIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyMemberInput)(nil)).Elem(), GetValkeyMemberArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyMemberArrayInput)(nil)).Elem(), GetValkeyMemberArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyMemberPrivateIpInput)(nil)).Elem(), GetValkeyMemberPrivateIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyMemberPrivateIpArrayInput)(nil)).Elem(), GetValkeyMemberPrivateIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVolumeLockInput)(nil)).Elem(), GetVolumeLockArgs{})
 	pulumi.RegisterOutputType(AlertAdditionalConditionOutput{})
 	pulumi.RegisterOutputType(AlertAdditionalConditionArrayOutput{})
 	pulumi.RegisterOutputType(AlertEscalationTargetOutput{})
@@ -51482,6 +71641,18 @@ func init() {
 	pulumi.RegisterOutputType(CatalogRecordAttributeValueArrayOutput{})
 	pulumi.RegisterOutputType(CatalogRelationAttributeOutput{})
 	pulumi.RegisterOutputType(CatalogRelationAttributeArrayOutput{})
+	pulumi.RegisterOutputType(ClickHouseEndpointOutput{})
+	pulumi.RegisterOutputType(ClickHouseEndpointPtrOutput{})
+	pulumi.RegisterOutputType(ClickHouseEndpointPortsOutput{})
+	pulumi.RegisterOutputType(ClickHouseEndpointPortsPtrOutput{})
+	pulumi.RegisterOutputType(ClickHouseEndpointPrivateIpOutput{})
+	pulumi.RegisterOutputType(ClickHouseEndpointPrivateIpArrayOutput{})
+	pulumi.RegisterOutputType(ClickHouseEndpointPublicIpOutput{})
+	pulumi.RegisterOutputType(ClickHouseEndpointPublicIpArrayOutput{})
+	pulumi.RegisterOutputType(ClickHouseMemberOutput{})
+	pulumi.RegisterOutputType(ClickHouseMemberArrayOutput{})
+	pulumi.RegisterOutputType(ClickHouseMemberPrivateIpOutput{})
+	pulumi.RegisterOutputType(ClickHouseMemberPrivateIpArrayOutput{})
 	pulumi.RegisterOutputType(CollectorConfigurationOutput{})
 	pulumi.RegisterOutputType(CollectorConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(CollectorConfigurationComponentsOutput{})
@@ -51494,6 +71665,16 @@ func init() {
 	pulumi.RegisterOutputType(CollectorCustomBucketPtrOutput{})
 	pulumi.RegisterOutputType(CollectorServiceFieldOutput{})
 	pulumi.RegisterOutputType(CollectorServiceFieldArrayOutput{})
+	pulumi.RegisterOutputType(CollectorTargetAnnotationsOutput{})
+	pulumi.RegisterOutputType(CollectorTargetAnnotationsPtrOutput{})
+	pulumi.RegisterOutputType(CollectorTargetAnnotationsApiKeyOutput{})
+	pulumi.RegisterOutputType(CollectorTargetAnnotationsApiKeyPtrOutput{})
+	pulumi.RegisterOutputType(CollectorTargetAnnotationsKeyOutput{})
+	pulumi.RegisterOutputType(CollectorTargetAnnotationsKeyArrayOutput{})
+	pulumi.RegisterOutputType(CollectorTargetAnnotationsPasswordOutput{})
+	pulumi.RegisterOutputType(CollectorTargetAnnotationsPasswordPtrOutput{})
+	pulumi.RegisterOutputType(CollectorTargetAnnotationsUsernameOutput{})
+	pulumi.RegisterOutputType(CollectorTargetAnnotationsUsernamePtrOutput{})
 	pulumi.RegisterOutputType(ConnectionClusterOutput{})
 	pulumi.RegisterOutputType(ConnectionClusterArrayOutput{})
 	pulumi.RegisterOutputType(ConnectionCreatedByOutput{})
@@ -51628,6 +71809,8 @@ func init() {
 	pulumi.RegisterOutputType(ExplorationVariableStructuredValuePtrOutput{})
 	pulumi.RegisterOutputType(ExplorationVariableStructuredValueFilterOutput{})
 	pulumi.RegisterOutputType(ExplorationVariableStructuredValueFilterArrayOutput{})
+	pulumi.RegisterOutputType(FirewallRuleSummaryOutput{})
+	pulumi.RegisterOutputType(FirewallRuleSummaryArrayOutput{})
 	pulumi.RegisterOutputType(HeartbeatMetadataOutput{})
 	pulumi.RegisterOutputType(HeartbeatMetadataMapOutput{})
 	pulumi.RegisterOutputType(HeartbeatMetadataValueOutput{})
@@ -51724,6 +71907,56 @@ func init() {
 	pulumi.RegisterOutputType(IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesHeadersTemplateArrayOutput{})
 	pulumi.RegisterOutputType(IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateHeadersTemplateOutput{})
 	pulumi.RegisterOutputType(IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateHeadersTemplateArrayOutput{})
+	pulumi.RegisterOutputType(KafkaBrokerOutput{})
+	pulumi.RegisterOutputType(KafkaBrokerArrayOutput{})
+	pulumi.RegisterOutputType(KafkaBrokerPrivateIpOutput{})
+	pulumi.RegisterOutputType(KafkaBrokerPrivateIpArrayOutput{})
+	pulumi.RegisterOutputType(KafkaEndpointOutput{})
+	pulumi.RegisterOutputType(KafkaEndpointPtrOutput{})
+	pulumi.RegisterOutputType(KafkaEndpointBrokerOutput{})
+	pulumi.RegisterOutputType(KafkaEndpointBrokerArrayOutput{})
+	pulumi.RegisterOutputType(KafkaEndpointPublicBrokerOutput{})
+	pulumi.RegisterOutputType(KafkaEndpointPublicBrokerArrayOutput{})
+	pulumi.RegisterOutputType(KafkaTopicSummaryOutput{})
+	pulumi.RegisterOutputType(KafkaTopicSummaryArrayOutput{})
+	pulumi.RegisterOutputType(KafkaUserPrivilegeOutput{})
+	pulumi.RegisterOutputType(KafkaUserPrivilegeArrayOutput{})
+	pulumi.RegisterOutputType(KafkaUserSummaryOutput{})
+	pulumi.RegisterOutputType(KafkaUserSummaryArrayOutput{})
+	pulumi.RegisterOutputType(KafkaUserSummaryPrivilegeOutput{})
+	pulumi.RegisterOutputType(KafkaUserSummaryPrivilegeArrayOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterEndpointOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterEndpointPtrOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterNodePoolOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterNodePoolArrayOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterNodePoolNodeOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterNodePoolNodeArrayOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterNodePoolScalingOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterNodePoolScalingPtrOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterNodePoolTaintOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterNodePoolTaintArrayOutput{})
+	pulumi.RegisterOutputType(KubernetesNodePoolNodeOutput{})
+	pulumi.RegisterOutputType(KubernetesNodePoolNodeArrayOutput{})
+	pulumi.RegisterOutputType(KubernetesNodePoolScalingOutput{})
+	pulumi.RegisterOutputType(KubernetesNodePoolScalingPtrOutput{})
+	pulumi.RegisterOutputType(KubernetesNodePoolTaintOutput{})
+	pulumi.RegisterOutputType(KubernetesNodePoolTaintArrayOutput{})
+	pulumi.RegisterOutputType(LoadBalancerPrivateIpOutput{})
+	pulumi.RegisterOutputType(LoadBalancerPrivateIpArrayOutput{})
+	pulumi.RegisterOutputType(LoadBalancerPublicIpOutput{})
+	pulumi.RegisterOutputType(LoadBalancerPublicIpArrayOutput{})
+	pulumi.RegisterOutputType(LoadBalancerServiceHealthCheckOutput{})
+	pulumi.RegisterOutputType(LoadBalancerServiceHealthCheckPtrOutput{})
+	pulumi.RegisterOutputType(LoadBalancerServiceSummaryOutput{})
+	pulumi.RegisterOutputType(LoadBalancerServiceSummaryArrayOutput{})
+	pulumi.RegisterOutputType(LoadBalancerServiceSummaryHealthCheckOutput{})
+	pulumi.RegisterOutputType(LoadBalancerServiceSummaryHealthCheckPtrOutput{})
+	pulumi.RegisterOutputType(LoadBalancerServiceSummaryTargetHealthOutput{})
+	pulumi.RegisterOutputType(LoadBalancerServiceSummaryTargetHealthArrayOutput{})
+	pulumi.RegisterOutputType(LoadBalancerServiceTargetHealthOutput{})
+	pulumi.RegisterOutputType(LoadBalancerServiceTargetHealthArrayOutput{})
+	pulumi.RegisterOutputType(LoadBalancerTargetSummaryOutput{})
+	pulumi.RegisterOutputType(LoadBalancerTargetSummaryArrayOutput{})
 	pulumi.RegisterOutputType(MetadataValueOutput{})
 	pulumi.RegisterOutputType(MetadataValueArrayOutput{})
 	pulumi.RegisterOutputType(MonitorMetadataOutput{})
@@ -51732,6 +71965,24 @@ func init() {
 	pulumi.RegisterOutputType(MonitorMetadataValueArrayOutput{})
 	pulumi.RegisterOutputType(MonitorRequestHeaderOutput{})
 	pulumi.RegisterOutputType(MonitorRequestHeaderArrayOutput{})
+	pulumi.RegisterOutputType(MySQLEndpointOutput{})
+	pulumi.RegisterOutputType(MySQLEndpointPtrOutput{})
+	pulumi.RegisterOutputType(MySQLEndpointPrivateIpOutput{})
+	pulumi.RegisterOutputType(MySQLEndpointPrivateIpArrayOutput{})
+	pulumi.RegisterOutputType(MySQLEndpointPublicIpOutput{})
+	pulumi.RegisterOutputType(MySQLEndpointPublicIpArrayOutput{})
+	pulumi.RegisterOutputType(MySQLMemberOutput{})
+	pulumi.RegisterOutputType(MySQLMemberArrayOutput{})
+	pulumi.RegisterOutputType(MySQLMemberPrivateIpOutput{})
+	pulumi.RegisterOutputType(MySQLMemberPrivateIpArrayOutput{})
+	pulumi.RegisterOutputType(ObjectCacheBucketSummaryOutput{})
+	pulumi.RegisterOutputType(ObjectCacheBucketSummaryArrayOutput{})
+	pulumi.RegisterOutputType(ObjectCacheEndpointsOutput{})
+	pulumi.RegisterOutputType(ObjectCacheEndpointsPtrOutput{})
+	pulumi.RegisterOutputType(ObjectCacheEndpointsPrivateOutput{})
+	pulumi.RegisterOutputType(ObjectCacheEndpointsPrivateArrayOutput{})
+	pulumi.RegisterOutputType(ObjectCacheEndpointsPublicOutput{})
+	pulumi.RegisterOutputType(ObjectCacheEndpointsPublicPtrOutput{})
 	pulumi.RegisterOutputType(OnCallRotationWorkingHourOutput{})
 	pulumi.RegisterOutputType(OnCallRotationWorkingHourArrayOutput{})
 	pulumi.RegisterOutputType(OnCallScheduleOnCallUserOutput{})
@@ -51744,6 +71995,32 @@ func init() {
 	pulumi.RegisterOutputType(OnCallScheduleSlackGroupArrayOutput{})
 	pulumi.RegisterOutputType(OnCallScheduleSlackGroupUnconnectedUserOutput{})
 	pulumi.RegisterOutputType(OnCallScheduleSlackGroupUnconnectedUserArrayOutput{})
+	pulumi.RegisterOutputType(PostgresEndpointOutput{})
+	pulumi.RegisterOutputType(PostgresEndpointPtrOutput{})
+	pulumi.RegisterOutputType(PostgresEndpointPrivateIpOutput{})
+	pulumi.RegisterOutputType(PostgresEndpointPrivateIpArrayOutput{})
+	pulumi.RegisterOutputType(PostgresEndpointPublicIpOutput{})
+	pulumi.RegisterOutputType(PostgresEndpointPublicIpArrayOutput{})
+	pulumi.RegisterOutputType(PostgresMemberOutput{})
+	pulumi.RegisterOutputType(PostgresMemberArrayOutput{})
+	pulumi.RegisterOutputType(PostgresMemberPrivateIpOutput{})
+	pulumi.RegisterOutputType(PostgresMemberPrivateIpArrayOutput{})
+	pulumi.RegisterOutputType(PostgresUserSummaryOutput{})
+	pulumi.RegisterOutputType(PostgresUserSummaryArrayOutput{})
+	pulumi.RegisterOutputType(ReservedIpServerOutput{})
+	pulumi.RegisterOutputType(ReservedIpServerPtrOutput{})
+	pulumi.RegisterOutputType(ServerCloudflareRecordOutput{})
+	pulumi.RegisterOutputType(ServerCloudflareRecordArrayOutput{})
+	pulumi.RegisterOutputType(ServerConnectionTrackingOutput{})
+	pulumi.RegisterOutputType(ServerConnectionTrackingPtrOutput{})
+	pulumi.RegisterOutputType(ServerIpAddressOutput{})
+	pulumi.RegisterOutputType(ServerIpAddressArrayOutput{})
+	pulumi.RegisterOutputType(ServerLockOutput{})
+	pulumi.RegisterOutputType(ServerLockPtrOutput{})
+	pulumi.RegisterOutputType(ServerPoolDefaultsOutput{})
+	pulumi.RegisterOutputType(ServerPoolDefaultsPtrOutput{})
+	pulumi.RegisterOutputType(ServerPrivateIpItemOutput{})
+	pulumi.RegisterOutputType(ServerPrivateIpItemArrayOutput{})
 	pulumi.RegisterOutputType(SourceCustomBucketOutput{})
 	pulumi.RegisterOutputType(SourceCustomBucketPtrOutput{})
 	pulumi.RegisterOutputType(SourceGcpMetricsFilterOutput{})
@@ -51772,6 +72049,18 @@ func init() {
 	pulumi.RegisterOutputType(StatusPageSectionResourceMarkAsDownMetadataRulePtrOutput{})
 	pulumi.RegisterOutputType(StatusPageSectionResourceMarkAsDownMetadataRuleValueOutput{})
 	pulumi.RegisterOutputType(StatusPageSectionResourceMarkAsDownMetadataRuleValueArrayOutput{})
+	pulumi.RegisterOutputType(ValkeyEndpointOutput{})
+	pulumi.RegisterOutputType(ValkeyEndpointPtrOutput{})
+	pulumi.RegisterOutputType(ValkeyEndpointPrivateIpOutput{})
+	pulumi.RegisterOutputType(ValkeyEndpointPrivateIpArrayOutput{})
+	pulumi.RegisterOutputType(ValkeyEndpointPublicIpOutput{})
+	pulumi.RegisterOutputType(ValkeyEndpointPublicIpArrayOutput{})
+	pulumi.RegisterOutputType(ValkeyMemberOutput{})
+	pulumi.RegisterOutputType(ValkeyMemberArrayOutput{})
+	pulumi.RegisterOutputType(ValkeyMemberPrivateIpOutput{})
+	pulumi.RegisterOutputType(ValkeyMemberPrivateIpArrayOutput{})
+	pulumi.RegisterOutputType(VolumeLockOutput{})
+	pulumi.RegisterOutputType(VolumeLockPtrOutput{})
 	pulumi.RegisterOutputType(GetAlertAdditionalConditionOutput{})
 	pulumi.RegisterOutputType(GetAlertAdditionalConditionArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertEscalationTargetOutput{})
@@ -51789,6 +72078,16 @@ func init() {
 	pulumi.RegisterOutputType(GetCatalogRecordAttributeValueArrayOutput{})
 	pulumi.RegisterOutputType(GetCatalogRelationAttributeOutput{})
 	pulumi.RegisterOutputType(GetCatalogRelationAttributeArrayOutput{})
+	pulumi.RegisterOutputType(GetClickHouseEndpointOutput{})
+	pulumi.RegisterOutputType(GetClickHouseEndpointPortsOutput{})
+	pulumi.RegisterOutputType(GetClickHouseEndpointPrivateIpOutput{})
+	pulumi.RegisterOutputType(GetClickHouseEndpointPrivateIpArrayOutput{})
+	pulumi.RegisterOutputType(GetClickHouseEndpointPublicIpOutput{})
+	pulumi.RegisterOutputType(GetClickHouseEndpointPublicIpArrayOutput{})
+	pulumi.RegisterOutputType(GetClickHouseMemberOutput{})
+	pulumi.RegisterOutputType(GetClickHouseMemberArrayOutput{})
+	pulumi.RegisterOutputType(GetClickHouseMemberPrivateIpOutput{})
+	pulumi.RegisterOutputType(GetClickHouseMemberPrivateIpArrayOutput{})
 	pulumi.RegisterOutputType(GetCollectorConfigurationOutput{})
 	pulumi.RegisterOutputType(GetCollectorConfigurationComponentsOutput{})
 	pulumi.RegisterOutputType(GetCollectorConfigurationNamespacesOptionsOutput{})
@@ -51798,6 +72097,12 @@ func init() {
 	pulumi.RegisterOutputType(GetCollectorCustomBucketOutput{})
 	pulumi.RegisterOutputType(GetCollectorServiceFieldOutput{})
 	pulumi.RegisterOutputType(GetCollectorServiceFieldArrayOutput{})
+	pulumi.RegisterOutputType(GetCollectorTargetAnnotationsOutput{})
+	pulumi.RegisterOutputType(GetCollectorTargetAnnotationsApiKeyOutput{})
+	pulumi.RegisterOutputType(GetCollectorTargetAnnotationsKeyOutput{})
+	pulumi.RegisterOutputType(GetCollectorTargetAnnotationsKeyArrayOutput{})
+	pulumi.RegisterOutputType(GetCollectorTargetAnnotationsPasswordOutput{})
+	pulumi.RegisterOutputType(GetCollectorTargetAnnotationsUsernameOutput{})
 	pulumi.RegisterOutputType(GetConnectionClusterOutput{})
 	pulumi.RegisterOutputType(GetConnectionClusterArrayOutput{})
 	pulumi.RegisterOutputType(GetConnectionCreatedByOutput{})
@@ -51920,6 +72225,8 @@ func init() {
 	pulumi.RegisterOutputType(GetExplorationVariableStructuredValueOutput{})
 	pulumi.RegisterOutputType(GetExplorationVariableStructuredValueFilterOutput{})
 	pulumi.RegisterOutputType(GetExplorationVariableStructuredValueFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetFirewallRuleSummaryOutput{})
+	pulumi.RegisterOutputType(GetFirewallRuleSummaryArrayOutput{})
 	pulumi.RegisterOutputType(GetHeartbeatMetadataOutput{})
 	pulumi.RegisterOutputType(GetHeartbeatMetadataMapOutput{})
 	pulumi.RegisterOutputType(GetHeartbeatMetadataValueOutput{})
@@ -52005,6 +72312,50 @@ func init() {
 	pulumi.RegisterOutputType(GetIncidentsSlackIntegrationChannelInviteeArrayOutput{})
 	pulumi.RegisterOutputType(GetIncidentsSlackIntegrationStatusPageUpdateResourceOutput{})
 	pulumi.RegisterOutputType(GetIncidentsSlackIntegrationStatusPageUpdateResourceArrayOutput{})
+	pulumi.RegisterOutputType(GetKafkaBrokerOutput{})
+	pulumi.RegisterOutputType(GetKafkaBrokerArrayOutput{})
+	pulumi.RegisterOutputType(GetKafkaBrokerPrivateIpOutput{})
+	pulumi.RegisterOutputType(GetKafkaBrokerPrivateIpArrayOutput{})
+	pulumi.RegisterOutputType(GetKafkaEndpointOutput{})
+	pulumi.RegisterOutputType(GetKafkaEndpointBrokerOutput{})
+	pulumi.RegisterOutputType(GetKafkaEndpointBrokerArrayOutput{})
+	pulumi.RegisterOutputType(GetKafkaEndpointPublicBrokerOutput{})
+	pulumi.RegisterOutputType(GetKafkaEndpointPublicBrokerArrayOutput{})
+	pulumi.RegisterOutputType(GetKafkaTopicSummaryOutput{})
+	pulumi.RegisterOutputType(GetKafkaTopicSummaryArrayOutput{})
+	pulumi.RegisterOutputType(GetKafkaUserPrivilegeOutput{})
+	pulumi.RegisterOutputType(GetKafkaUserPrivilegeArrayOutput{})
+	pulumi.RegisterOutputType(GetKafkaUserSummaryOutput{})
+	pulumi.RegisterOutputType(GetKafkaUserSummaryArrayOutput{})
+	pulumi.RegisterOutputType(GetKafkaUserSummaryPrivilegeOutput{})
+	pulumi.RegisterOutputType(GetKafkaUserSummaryPrivilegeArrayOutput{})
+	pulumi.RegisterOutputType(GetKubernetesClusterEndpointOutput{})
+	pulumi.RegisterOutputType(GetKubernetesClusterNodePoolOutput{})
+	pulumi.RegisterOutputType(GetKubernetesClusterNodePoolArrayOutput{})
+	pulumi.RegisterOutputType(GetKubernetesClusterNodePoolNodeOutput{})
+	pulumi.RegisterOutputType(GetKubernetesClusterNodePoolNodeArrayOutput{})
+	pulumi.RegisterOutputType(GetKubernetesClusterNodePoolScalingOutput{})
+	pulumi.RegisterOutputType(GetKubernetesClusterNodePoolTaintOutput{})
+	pulumi.RegisterOutputType(GetKubernetesClusterNodePoolTaintArrayOutput{})
+	pulumi.RegisterOutputType(GetKubernetesNodePoolNodeOutput{})
+	pulumi.RegisterOutputType(GetKubernetesNodePoolNodeArrayOutput{})
+	pulumi.RegisterOutputType(GetKubernetesNodePoolScalingOutput{})
+	pulumi.RegisterOutputType(GetKubernetesNodePoolTaintOutput{})
+	pulumi.RegisterOutputType(GetKubernetesNodePoolTaintArrayOutput{})
+	pulumi.RegisterOutputType(GetLoadBalancerPrivateIpOutput{})
+	pulumi.RegisterOutputType(GetLoadBalancerPrivateIpArrayOutput{})
+	pulumi.RegisterOutputType(GetLoadBalancerPublicIpOutput{})
+	pulumi.RegisterOutputType(GetLoadBalancerPublicIpArrayOutput{})
+	pulumi.RegisterOutputType(GetLoadBalancerServiceHealthCheckOutput{})
+	pulumi.RegisterOutputType(GetLoadBalancerServiceSummaryOutput{})
+	pulumi.RegisterOutputType(GetLoadBalancerServiceSummaryArrayOutput{})
+	pulumi.RegisterOutputType(GetLoadBalancerServiceSummaryHealthCheckOutput{})
+	pulumi.RegisterOutputType(GetLoadBalancerServiceSummaryTargetHealthOutput{})
+	pulumi.RegisterOutputType(GetLoadBalancerServiceSummaryTargetHealthArrayOutput{})
+	pulumi.RegisterOutputType(GetLoadBalancerServiceTargetHealthOutput{})
+	pulumi.RegisterOutputType(GetLoadBalancerServiceTargetHealthArrayOutput{})
+	pulumi.RegisterOutputType(GetLoadBalancerTargetSummaryOutput{})
+	pulumi.RegisterOutputType(GetLoadBalancerTargetSummaryArrayOutput{})
 	pulumi.RegisterOutputType(GetMetadataValueOutput{})
 	pulumi.RegisterOutputType(GetMetadataValueArrayOutput{})
 	pulumi.RegisterOutputType(GetMonitorMetadataOutput{})
@@ -52013,6 +72364,21 @@ func init() {
 	pulumi.RegisterOutputType(GetMonitorMetadataValueArrayOutput{})
 	pulumi.RegisterOutputType(GetMonitorRequestHeaderOutput{})
 	pulumi.RegisterOutputType(GetMonitorRequestHeaderArrayOutput{})
+	pulumi.RegisterOutputType(GetMySQLEndpointOutput{})
+	pulumi.RegisterOutputType(GetMySQLEndpointPrivateIpOutput{})
+	pulumi.RegisterOutputType(GetMySQLEndpointPrivateIpArrayOutput{})
+	pulumi.RegisterOutputType(GetMySQLEndpointPublicIpOutput{})
+	pulumi.RegisterOutputType(GetMySQLEndpointPublicIpArrayOutput{})
+	pulumi.RegisterOutputType(GetMySQLMemberOutput{})
+	pulumi.RegisterOutputType(GetMySQLMemberArrayOutput{})
+	pulumi.RegisterOutputType(GetMySQLMemberPrivateIpOutput{})
+	pulumi.RegisterOutputType(GetMySQLMemberPrivateIpArrayOutput{})
+	pulumi.RegisterOutputType(GetObjectCacheBucketSummaryOutput{})
+	pulumi.RegisterOutputType(GetObjectCacheBucketSummaryArrayOutput{})
+	pulumi.RegisterOutputType(GetObjectCacheEndpointsOutput{})
+	pulumi.RegisterOutputType(GetObjectCacheEndpointsPrivateOutput{})
+	pulumi.RegisterOutputType(GetObjectCacheEndpointsPrivateArrayOutput{})
+	pulumi.RegisterOutputType(GetObjectCacheEndpointsPublicOutput{})
 	pulumi.RegisterOutputType(GetOnCallRotationWorkingHourOutput{})
 	pulumi.RegisterOutputType(GetOnCallRotationWorkingHourArrayOutput{})
 	pulumi.RegisterOutputType(GetOnCallScheduleOnCallUserOutput{})
@@ -52025,6 +72391,72 @@ func init() {
 	pulumi.RegisterOutputType(GetOnCallScheduleSlackGroupArrayOutput{})
 	pulumi.RegisterOutputType(GetOnCallScheduleSlackGroupUnconnectedUserOutput{})
 	pulumi.RegisterOutputType(GetOnCallScheduleSlackGroupUnconnectedUserArrayOutput{})
+	pulumi.RegisterOutputType(GetPostgresEndpointOutput{})
+	pulumi.RegisterOutputType(GetPostgresEndpointPrivateIpOutput{})
+	pulumi.RegisterOutputType(GetPostgresEndpointPrivateIpArrayOutput{})
+	pulumi.RegisterOutputType(GetPostgresEndpointPublicIpOutput{})
+	pulumi.RegisterOutputType(GetPostgresEndpointPublicIpArrayOutput{})
+	pulumi.RegisterOutputType(GetPostgresMemberOutput{})
+	pulumi.RegisterOutputType(GetPostgresMemberArrayOutput{})
+	pulumi.RegisterOutputType(GetPostgresMemberPrivateIpOutput{})
+	pulumi.RegisterOutputType(GetPostgresMemberPrivateIpArrayOutput{})
+	pulumi.RegisterOutputType(GetPostgresUserSummaryOutput{})
+	pulumi.RegisterOutputType(GetPostgresUserSummaryArrayOutput{})
+	pulumi.RegisterOutputType(GetQuotaApiRequestsPerMinuteOutput{})
+	pulumi.RegisterOutputType(GetQuotaCertificatesOutput{})
+	pulumi.RegisterOutputType(GetQuotaClickhousesOutput{})
+	pulumi.RegisterOutputType(GetQuotaCloudflareRecordsOutput{})
+	pulumi.RegisterOutputType(GetQuotaConsoleSessionsOutput{})
+	pulumi.RegisterOutputType(GetQuotaDedicatedServersOutput{})
+	pulumi.RegisterOutputType(GetQuotaDedicatedVcpusOutput{})
+	pulumi.RegisterOutputType(GetQuotaFirewallRulesOutput{})
+	pulumi.RegisterOutputType(GetQuotaFirewallsOutput{})
+	pulumi.RegisterOutputType(GetQuotaKafkasOutput{})
+	pulumi.RegisterOutputType(GetQuotaKubernetesControlPlanesOutput{})
+	pulumi.RegisterOutputType(GetQuotaLoadBalancersOutput{})
+	pulumi.RegisterOutputType(GetQuotaMysqlsOutput{})
+	pulumi.RegisterOutputType(GetQuotaNetworksOutput{})
+	pulumi.RegisterOutputType(GetQuotaObjectProxiesOutput{})
+	pulumi.RegisterOutputType(GetQuotaOtlpsOutput{})
+	pulumi.RegisterOutputType(GetQuotaPlacementGroupCountOutput{})
+	pulumi.RegisterOutputType(GetQuotaPlacementGroupServersOutput{})
+	pulumi.RegisterOutputType(GetQuotaPostgresInstancesOutput{})
+	pulumi.RegisterOutputType(GetQuotaPrivateIpsPerServerPerNetworkOutput{})
+	pulumi.RegisterOutputType(GetQuotaPublicIpv4AddressesOutput{})
+	pulumi.RegisterOutputType(GetQuotaPublicIpv6AddressesOutput{})
+	pulumi.RegisterOutputType(GetQuotaRamGbOutput{})
+	pulumi.RegisterOutputType(GetQuotaRegularServersOutput{})
+	pulumi.RegisterOutputType(GetQuotaRegularVcpusOutput{})
+	pulumi.RegisterOutputType(GetQuotaRescalesPerMinuteOutput{})
+	pulumi.RegisterOutputType(GetQuotaReservedIpv4AddressesOutput{})
+	pulumi.RegisterOutputType(GetQuotaReservedIpv6AddressesOutput{})
+	pulumi.RegisterOutputType(GetQuotaScheduledSnapshotsOutput{})
+	pulumi.RegisterOutputType(GetQuotaScheduledVolumeSnapshotsOutput{})
+	pulumi.RegisterOutputType(GetQuotaServerPoolSizeOutput{})
+	pulumi.RegisterOutputType(GetQuotaServersPerMinuteOutput{})
+	pulumi.RegisterOutputType(GetQuotaSnapshotStorageGbOutput{})
+	pulumi.RegisterOutputType(GetQuotaSnapshotsOutput{})
+	pulumi.RegisterOutputType(GetQuotaSnapshotsPerMinuteOutput{})
+	pulumi.RegisterOutputType(GetQuotaSpotServersOutput{})
+	pulumi.RegisterOutputType(GetQuotaSpotVcpusOutput{})
+	pulumi.RegisterOutputType(GetQuotaSshKeysOutput{})
+	pulumi.RegisterOutputType(GetQuotaValkeysOutput{})
+	pulumi.RegisterOutputType(GetQuotaVolumeSnapshotStorageGbOutput{})
+	pulumi.RegisterOutputType(GetQuotaVolumeSnapshotsOutput{})
+	pulumi.RegisterOutputType(GetQuotaVolumeSnapshotsPerMinuteOutput{})
+	pulumi.RegisterOutputType(GetQuotaVolumeStorageGbOutput{})
+	pulumi.RegisterOutputType(GetQuotaVolumesOutput{})
+	pulumi.RegisterOutputType(GetQuotaWebhooksOutput{})
+	pulumi.RegisterOutputType(GetReservedIpServerOutput{})
+	pulumi.RegisterOutputType(GetServerCloudflareRecordOutput{})
+	pulumi.RegisterOutputType(GetServerCloudflareRecordArrayOutput{})
+	pulumi.RegisterOutputType(GetServerConnectionTrackingOutput{})
+	pulumi.RegisterOutputType(GetServerIpAddressOutput{})
+	pulumi.RegisterOutputType(GetServerIpAddressArrayOutput{})
+	pulumi.RegisterOutputType(GetServerLockOutput{})
+	pulumi.RegisterOutputType(GetServerPoolDefaultsOutput{})
+	pulumi.RegisterOutputType(GetServerPrivateIpItemOutput{})
+	pulumi.RegisterOutputType(GetServerPrivateIpItemArrayOutput{})
 	pulumi.RegisterOutputType(GetSourceCustomBucketOutput{})
 	pulumi.RegisterOutputType(GetSourceGcpMetricsFilterOutput{})
 	pulumi.RegisterOutputType(GetSourceGcpMetricsFilterArrayOutput{})
@@ -52047,4 +72479,14 @@ func init() {
 	pulumi.RegisterOutputType(GetStatusPageSectionResourceMarkAsDownMetadataRuleOutput{})
 	pulumi.RegisterOutputType(GetStatusPageSectionResourceMarkAsDownMetadataRuleValueOutput{})
 	pulumi.RegisterOutputType(GetStatusPageSectionResourceMarkAsDownMetadataRuleValueArrayOutput{})
+	pulumi.RegisterOutputType(GetValkeyEndpointOutput{})
+	pulumi.RegisterOutputType(GetValkeyEndpointPrivateIpOutput{})
+	pulumi.RegisterOutputType(GetValkeyEndpointPrivateIpArrayOutput{})
+	pulumi.RegisterOutputType(GetValkeyEndpointPublicIpOutput{})
+	pulumi.RegisterOutputType(GetValkeyEndpointPublicIpArrayOutput{})
+	pulumi.RegisterOutputType(GetValkeyMemberOutput{})
+	pulumi.RegisterOutputType(GetValkeyMemberArrayOutput{})
+	pulumi.RegisterOutputType(GetValkeyMemberPrivateIpOutput{})
+	pulumi.RegisterOutputType(GetValkeyMemberPrivateIpArrayOutput{})
+	pulumi.RegisterOutputType(GetVolumeLockOutput{})
 }

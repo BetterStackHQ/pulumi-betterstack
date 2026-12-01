@@ -18,7 +18,7 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as betterstack from "@better_stack/pulumi";
  *
- * const trackWhoOwnsEachService = new betterstack.CatalogRelation("track_who_owns_each_service", {
+ * const services = new betterstack.CatalogRelation("services", {
  *     name: "Services",
  *     attributes: [
  *         {
@@ -38,7 +38,7 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as betterstack from "@better_stack/pulumi";
  *
- * const matchAlertsByServiceAndEnvironmentTogether = new betterstack.CatalogRelation("match_alerts_by_service_and_environment_together", {
+ * const serviceEnvironments = new betterstack.CatalogRelation("service_environments", {
  *     name: "Service environments",
  *     description: "Who owns each service in each environment",
  *     matchMode: betterstack.CatalogRelationMatchMode.All,

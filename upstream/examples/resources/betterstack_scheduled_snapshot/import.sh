@@ -1,0 +1,1 @@
+terraform import betterstack_scheduled_snapshot.example 12345

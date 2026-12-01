@@ -49,7 +49,7 @@ resource "betterstack_source" "otel" {
 
 ### Optional
 
-- `data_region` (String, Forces replacement) The data region, `europe`, `us`, `singapore` or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Returned as that name. Can't be changed after the source is created. Defaults to the organization's default data region.
+- `data_region` (String, Forces replacement) The data region, `europe`, `us`, `singapore` or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
 - `source_group_id` (String) Source group this source belongs to, or `null` when it's in no group. Get the IDs via [List source groups](https://betterstack.com/docs/logs/api/list-all-existing-source-groups/).
 - `ingesting_paused` (Boolean) Whether ingestion is paused for this source. Defaults to `false`.
 - `logs_retention` (Number, Computed) Days logs are kept, one of the retention periods your plan offers.
@@ -70,7 +70,7 @@ resource "betterstack_source" "otel" {
 - `custom_bucket` (Attributes) Your own S3-compatible bucket to archive data in, or `null` when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `access_key_id` and `secret_access_key`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource. (see [below for nested schema](#nestedatt--custom_bucket))
 - `connected_source_ids` (List of String, Computed) IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
 - `service_fields` (Attributes List, Computed) Log fields that break data down by service. Each entry needs a `name_key`, and `type_key` can be `null` to skip it. An update replaces the existing list, and `[]` removes them all. (see [below for nested schema](#nestedatt--service_fields))
-- `deletion_protection` (Boolean) Whether destroying or replacing this source is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+- `deletion_protection` (Boolean) Whether destroying or replacing this source is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 
 ### Read-Only
 
@@ -80,7 +80,7 @@ resource "betterstack_source" "otel" {
 - `parent_source_id` (String) The source whose table this source shares, when it's connected to one. `query_collections` then names that source's collections. `null` otherwise.
 - `query_collections` (Attributes) ClickHouse names to query the source's data by. A connected source's data is in its parent's collections, and `app_filter` and `metrics_app_filter` keep only its own rows. (see [below for nested schema](#nestedatt--query_collections))
 - `token` (String, Sensitive) Ingestion token. Returned in every response. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
-- `table_name` (String) The name you query the source's data by, such as `nginx`.
+- `table_name` (String) The name you query the source's data by, such as `prometheus`.
 - `ingesting_host` (String) Host to send data to. `null` for the `prometheus_scrape` and `cloudflare_prometheus_exporter` platforms, whose data Better Stack scrapes.
 - `created_at` (String (RFC 3339)) When the source was created.
 - `updated_at` (String (RFC 3339)) When the source was last updated.

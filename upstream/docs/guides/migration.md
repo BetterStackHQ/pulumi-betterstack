@@ -8,7 +8,7 @@ description: |-
 
 The `betterstack` provider replaces the `better-uptime` and `logtail` providers with one provider and one API token. The old providers keep working and get bug fixes, but no new features. There is no deadline to move.
 
-The Better Stack CLI moves your resources over without recreating them. It reads your Terraform state, moves your configuration to the new provider, and writes the blocks that carry the state over. The migration only changes which provider manages each resource. Nothing changes in Better Stack.
+The Better Stack CLI moves your resources over without recreating them. The CLI reads your Terraform state, moves your configuration to the new provider, and writes the blocks that carry the state over. The migration only changes which provider manages each resource. Nothing changes in Better Stack.
 
 ## Migrate your configuration
 
@@ -28,26 +28,26 @@ You need Terraform 1.8 or newer.
     betterstack signin
     ```
 
-3. In your configuration's directory, refresh the state with the old providers. This brings changes made in the Better Stack web app into the state, so the new configuration matches what is in Better Stack.
+3. In your configuration's directory, refresh the state with the old providers. The refresh brings changes made in the Better Stack web app into the state, so the new configuration matches what is in Better Stack.
 
     ```sh
     terraform apply -refresh-only
     ```
 
-4. Run the migration in the same directory, a git repository with nothing uncommitted.
+4. Run the migration in the same directory, a git repository with its `.tf` files committed. Other files, such as logs, can stay uncommitted.
 
     ```sh
     betterstack terraform migrate
     ```
 
-    It asks once before it edits anything, and once before it applies:
+    The CLI asks once before it edits anything, and once before it applies:
 
     - Each `betteruptime_*` and `logtail_*` resource block becomes its `betterstack_*` block where it stands, in its modules too, with the settings, expressions and comments you wrote. A setting you never wrote is left out, so the provider keeps what Better Stack has. With resources in several teams, each block names its team with `team_id`.
     - A module from a registry or another repository is copied into `./modules/<name>` first, and its call points there: the question names each one. The copy no longer gets updates from its source.
     - Every reference to an old address names the new one. An output that reads a value the new provider treats as secret, such as a source's `token`, gets `sensitive = true`.
     - The `betterstack` provider is added with the API token input the old provider used.
-    - `terraform plan` must only move and import your resources. It shows what each resource does, and a plan that would add, change or destroy anything is never applied.
-    - It saves a copy of your state, applies the plan, removes the old providers and `migration.tf`, and checks that the next `terraform plan` shows no changes.
+    - `terraform plan` must only move and import your resources. The plan shows what each resource does, and a plan that would add, change or destroy anything is never applied.
+    - The CLI saves a copy of your state, applies the plan, removes the old providers and `migration.tf`, and checks that the next `terraform plan` shows no changes.
 
     In a script, add `--yes` to answer both questions. `--plan` edits the files and checks the plan without applying it, and `betterstack terraform migrate --yes` then finishes it. With neither, and nobody to ask, nothing changes.
 
@@ -55,7 +55,7 @@ You need Terraform 1.8 or newer.
 
 ## Migrate without editing in place
 
-Outside a git repository with nothing uncommitted, or with `--no-rewrite`, the migration leaves your `.tf` files as they are. It writes `migration.tf`, which hands each resource to the new provider with `moved` blocks, and `removed` plus `import` blocks for the few types that can't be moved. It also writes `betterstack.tf`, with a `betterstack_*` resource block for each migrated resource and the values from your state. Then:
+Outside a git repository with its `.tf` files committed, or with `--no-rewrite`, the migration leaves your `.tf` files as they are. The migration writes `migration.tf`, which hands each resource to the new provider with `moved` blocks, and `removed` plus `import` blocks for the few types that can't be moved. The migration also writes `betterstack.tf`, with a `betterstack_*` resource block for each migrated resource and the values from your state. Then:
 
 1. Add the `betterstack` provider next to the old ones. Keep the old providers until step 5, because Terraform needs them to apply `migration.tf`. Copy `team_id` and the `version` from the commented provider block at the top of `betterstack.tf`. The version is the oldest provider that can take over every resource in your state.
 
@@ -95,7 +95,7 @@ Outside a git repository with nothing uncommitted, or with `--no-rewrite`, the m
     terraform plan
     ```
 
-    The plan lists resources that have moved, resources to import and old addresses Terraform will no longer manage. It must not add, change or destroy anything:
+    The plan lists resources that have moved, resources to import and old addresses Terraform will no longer manage. The plan must not add, change or destroy anything:
 
     ```text
     Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.
@@ -109,7 +109,7 @@ Outside a git repository with nothing uncommitted, or with `--no-rewrite`, the m
     terraform apply
     ```
 
-5. Remove the old providers from `required_providers` and delete their `provider` blocks. Then run the plan again. It should say `No changes`. You can delete `migration.tf` now.
+5. Remove the old providers from `required_providers` and delete their `provider` blocks. Then run the plan again. The plan should say `No changes`. You can delete `migration.tf` now.
 
     ```sh
     terraform init
@@ -120,21 +120,21 @@ Outside a git repository with nothing uncommitted, or with `--no-rewrite`, the m
 
 Don't apply a plan that adds, changes or destroys a resource. Find the cause, fix the configuration and run `terraform plan` again:
 
-- **A setting changed in the web app.** Run step 3 again, run `git checkout .` and delete `migration.tf` (or delete `migration.tf` and `betterstack.tf`), and run the migration again.
+- **A setting changed in the web app.** Run step 3 again, run the undo command the CLI printed or delete `migration.tf` and `betterstack.tf`, and run the migration again.
 - **A value differs from `betterstack.tf`.** Your own variable or expression gives another value than the state held. Compare the planned change with the generated block.
 - **A setting is missing.** The new provider plans its default for every setting your configuration leaves out. Write every setting you want to keep, as `betterstack.tf` does.
 - **A reference still names an old address.** Terraform stops with an error on it. Point it at the new address.
 
-The CLI never replaces a file. To run it again, delete `migration.tf` and `betterstack.tf` first. After an edit in place, run `git checkout .` and delete `migration.tf`.
+The CLI never replaces a file. To run it again, delete `migration.tf` and `betterstack.tf` first. After an edit in place, run the undo command the CLI printed, such as `git checkout -- "*.tf" && git clean -fd -- "migration.tf"`.
 
 ## The state doesn't match Better Stack
 
-The CLI migrates every resource type. It skips a resource only when the state doesn't match what's in Better Stack, for example a resource deleted in the web app. It then exits with status 3 instead of 0, and the top of `migration.tf` lists each skipped resource with the reason.
+The CLI migrates every resource type. The CLI skips a resource only when the state doesn't match what's in Better Stack, for example a resource deleted in the web app. The CLI then exits with status 3 instead of 0, and the top of `migration.tf` lists each skipped resource with the reason.
 
 1. Migrate everything else with steps 1 to 4 of [Migrate without editing in place](#migrate-without-editing-in-place). Leave step 5 for later, since the skipped resources still need the old providers.
 2. Fix the cause. Refresh the state with `terraform apply -refresh-only`, or remove a resource that no longer exists from your configuration.
 3. Delete `migration.tf`, and rename `betterstack.tf`, for example to `main-betterstack.tf`. The CLI never replaces a file.
-4. Run the migration again. It picks up only the resources still on the old providers. Then follow the same steps, including step 5.
+4. Run the migration again. The migration picks up only the resources still on the old providers. Then follow the same steps, including step 5.
 
 A `for_each` or `count` resource is moved as a whole, so when one instance is skipped, all its instances are.
 
@@ -151,7 +151,7 @@ Fix the problem and run the migration again.
 
 ## Resources in several teams
 
-The CLI handles a state with resources in several teams of one organization, as written by the old providers' `team_name`. It checks each resource in its own team. It sets the provider's `team_id` to the first of the teams, and `team_id` on every resource block, so one provider manages all of them. The token the old providers used, a global API token, reaches every team.
+The CLI handles a state with resources in several teams of one organization, as written by the old providers' `team_name`. The CLI checks each resource in its own team. The CLI sets the provider's `team_id` to the first of the teams, and `team_id` on every resource block, so one provider manages all of them. The token the old providers used, a global API token, reaches every team.
 
 A few resource types can't set `team_id`. For a resource of such a type in another team, the CLI adds a provider with an alias for that team, such as `betterstack.t456`, and sets `provider = betterstack.t456` on the resource block. With `--no-rewrite`, copy those provider blocks from the top of `betterstack.tf` too.
 
@@ -218,7 +218,7 @@ The CLI never copies a secret from the state into either file:
 - **Secrets you set**, such as a bucket's secret key, become a sensitive `variable` in `betterstack.tf`. Set it from the same input your old configuration used, so the plan shows no change.
 - **Settings the state doesn't fully record**, such as an outgoing webhook's custom template, are left out with a comment that says so. Leaving them out changes nothing. To keep managing one, copy it from your old block, with its password input.
 - **Write-only values** that Better Stack never returns, such as collector database passwords, are left out with a comment. Better Stack keeps them, and leaving them out doesn't change them.
-- **A source's `data_region`** is left out with a comment when Better Stack names the region differently from the old state. It can't change after the source is created, and leaving it out keeps it.
+- **A source's `data_region`** is left out with a comment when Better Stack names the region differently from the old state. A source's data region can't change after the source is created, and leaving it out keeps it.
 
 ## Status page sections and resources
 
@@ -236,9 +236,9 @@ Monitors, heartbeats, sources, applications, collectors, status pages, teams and
 
 ## Undo the migration
 
-Before the apply, nothing has changed. Run `git checkout .` and delete `migration.tf`, or delete `migration.tf` and `betterstack.tf` and put your old resource blocks back.
+Before the apply, nothing has changed. Run the undo command the CLI printed, such as `git checkout -- "*.tf" && git clean -fd -- "migration.tf"`, or delete `migration.tf` and `betterstack.tf` and put your old resource blocks back.
 
-After the apply, restore the state the migration saved before it applied. Its path is in the migration's output, in the Better Stack CLI's cache folder.
+After the apply, restore the state the migration saved before it applied. The saved state's path is in the migration's output, in the Better Stack CLI's cache folder.
 
 1. Put your old configuration back, without `migration.tf` and `betterstack.tf`.
 2. Push the saved state. `-force` is needed, because the saved state is older than the current one. Make sure no other Terraform run changed the state since the migration.
@@ -248,7 +248,7 @@ After the apply, restore the state the migration saved before it applied. Its pa
     terraform state push -force PATH-FROM-THE-OUTPUT.tfstate
     ```
 
-3. Run `terraform plan`. It should say `No changes`.
+3. Run `terraform plan`. The plan should say `No changes`.
 
 ## Reference for each resource type
 
@@ -351,7 +351,7 @@ Replace the data source type, retain slack_channel_name and all computed-output 
 - Supported state schema versions: `0`.
 - Handling: guided configuration/state transition.
 - Rename `email` to `id` in configuration and dependent expressions.
-- Change the data-source type to betterstack_team_member and look it up by id, set to the e-mail address the old email argument held. Move team_name to the provider's team_id (or a provider alias for that team).
+- Change the data-source type to betterstack_team_member and look it up by id, set to the e-mail address the old email argument held. Move team_name to the provider's team_id, or to a provider alias for that team.
 
 Replace the data-source type and refresh under the same team. The e-mail address is the lookup: set it as id. Data-source state is not imported or moved.
 
@@ -403,7 +403,7 @@ A catalog attribute becomes an entry of its relation's `attributes` list, since 
 - Source provider: `registry.terraform.io/BetterStackHQ/better-uptime`.
 - Destination: `betterstack_catalog_record`.
 - Supported state schema versions: `0`.
-- Handling: guided configuration; `betterstack terraform migrate` verifies the current ID and emits `removed` (state-only) plus `import` blocks.
+- Handling: guided configuration; `betterstack terraform migrate` verifies the current ID and emits state-only `removed` blocks plus `import` blocks.
 - Conversion: `{"op":"rename","path":"relation_id","to":"catalog_relation_id"}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
 - Conversion: `{"op":"group_by","path":"attribute","to":"attributes","key":"attribute","into":"values"}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
 - Conversion: `{"op":"map_values","path":"attributes[].values[].type","value":{"Endpoint":"Monitor","Schedule":"OnCallSchedule","Policy":"EscalationPolicy","NativeWebhook":"OutgoingWebhook","PagerDutyWebhook":"PagerDutyIntegration","MicrosoftTeamsWebhook":"MicrosoftTeamsIntegration","ZapierWebhook":"ZapierZap"}}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
@@ -444,7 +444,7 @@ Run `betterstack catalog-record get ID --catalog-relation-id RELATION_ID` with t
 - Source provider: `registry.terraform.io/BetterStackHQ/better-uptime`.
 - Destination: `betterstack_incidents_incoming_email_integration`.
 - Supported state schema versions: `0`.
-- Handling: guided configuration; `betterstack terraform migrate` verifies the current ID and emits `removed` (state-only) plus `import` blocks.
+- Handling: guided configuration; `betterstack terraform migrate` verifies the current ID and emits state-only `removed` blocks plus `import` blocks.
 - Rename `policy_id` to `escalation_policy_id` in configuration and dependent expressions.
 - Conversion: `{"op":"singleton","path":"cause_field"}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
 - Conversion: `{"op":"singleton","path":"acknowledged_alert_id_field"}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
@@ -521,7 +521,7 @@ Back up state and stop other applies. Run `betterstack incidents-incoming-email-
 - Source provider: `registry.terraform.io/BetterStackHQ/better-uptime`.
 - Destination: `betterstack_metadata`.
 - Supported state schema versions: `0`.
-- Handling: guided configuration; `betterstack terraform migrate` verifies the current ID and emits `removed` (state-only) plus `import` blocks.
+- Handling: guided configuration; `betterstack terraform migrate` verifies the current ID and emits state-only `removed` blocks plus `import` blocks.
 - Rename `metadata_value` to `values` in configuration and dependent expressions.
 - Conversion: `{"op":"map_values","path":"values[].type","value":{"Endpoint":"Monitor","Schedule":"OnCallSchedule","Policy":"EscalationPolicy","NativeWebhook":"OutgoingWebhook","PagerDutyWebhook":"PagerDutyIntegration","MicrosoftTeamsWebhook":"MicrosoftTeamsIntegration","ZapierWebhook":"ZapierZap"}}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
 - The identity is the owner_type, owner_id and key group the legacy provider already used. Rename metadata_value blocks to values without losing order, string contents or item references. A deprecated scalar value becomes one {type = "String", value = ...} entry. Item types take their current names: Endpoint becomes Monitor, Schedule OnCallSchedule, Policy EscalationPolicy, NativeWebhook OutgoingWebhook, PagerDutyWebhook PagerDutyIntegration, MicrosoftTeamsWebhook MicrosoftTeamsIntegration and ZapierWebhook ZapierZap. A Team reference's item_id now reads back as the t-prefixed ID and a User reference's as u123: write them that way, since either one without its prefix is refused. Keep owner IDs and other referenced IDs as they are.
@@ -538,7 +538,7 @@ Run `betterstack metadata list --owner-type TYPE --owner-id OWNER --team t123` w
 - Rename `policy_id` to `escalation_policy_id` in configuration and dependent expressions.
 - Conversion: `{"op":"sentinel_null","path":"monitor_group_id","value":0}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
 - Conversion: `{"op":"sentinel_null","path":"expiration_escalation_policy_id","value":0}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
-- Keep every attribute. Rename policy_id to escalation_policy_id and expiration_policy_id to expiration_escalation_policy_id. Its 0 for an unset monitor_group_id or expiration_policy_id becomes null, as Better Stack reads it back. Move team_name to the provider's team_id, or to the resource's own team_id for an object in another team. Preserve all request headers by name/value, dropping only the obsolete header row ids. Import uses the existing id.
+- Keep every attribute. Rename policy_id to escalation_policy_id and expiration_policy_id to expiration_escalation_policy_id. A 0 for an unset monitor_group_id or expiration_policy_id becomes null, as Better Stack reads it back. Move team_name to the provider's team_id, or to the resource's own team_id for an object in another team. Preserve all request headers by name/value, dropping only the obsolete header row ids. Import uses the existing id.
 
 ### Resource: `betteruptime_monitor_group`
 
@@ -563,7 +563,7 @@ Run `betterstack metadata list --owner-type TYPE --owner-id OWNER --team t123` w
 - Source provider: `registry.terraform.io/BetterStackHQ/better-uptime`.
 - Destination: `betterstack_on_call_schedule`.
 - Supported state schema versions: `0`.
-- Handling: guided configuration; `betterstack terraform migrate` verifies the current ID and emits `removed` (state-only) plus `import` blocks.
+- Handling: guided configuration; `betterstack terraform migrate` verifies the current ID and emits state-only `removed` blocks plus `import` blocks.
 - Rename `default_calendar` to `default_schedule` in configuration and dependent expressions.
 - Keep the existing schedule id and name. Rename default_calendar to default_schedule. Move team_name to the provider's team_id, or to the resource's own team_id for an object in another team. Split the legacy on_call_rotation block into a betterstack_on_call_rotation resource addressed by the schedule id. Preserve user ordering, length, rotation_start, rotation_end, timezone and working_hours. Preserve an omitted rotation rather than creating one.
 
@@ -591,7 +591,7 @@ Back up state and stop other applies. Run `betterstack on-call-schedule get ID` 
 - Source provider: `registry.terraform.io/BetterStackHQ/better-uptime`.
 - Destination: `betterstack_escalation_policy`.
 - Supported state schema versions: `0`.
-- Handling: guided configuration; `betterstack terraform migrate` verifies the current ID and emits `removed` (state-only) plus `import` blocks.
+- Handling: guided configuration; `betterstack terraform migrate` verifies the current ID and emits state-only `removed` blocks plus `import` blocks.
 - Rename `fallback_policy_id` to `fallback_escalation_policy_id` in configuration and dependent expressions.
 - Rename `policy_group_id` to `escalation_policy_group_id` in configuration and dependent expressions.
 - Conversion: `{"op":"rename","path":"steps[].urgency_id","to":"steps[].severity_id"}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
@@ -601,7 +601,7 @@ Back up state and stop other applies. Run `betterstack on-call-schedule get ID` 
 - Conversion: `{"op":"rename","path":"steps[].reminder_interval_hours","to":"steps[].instructions_reminder_interval_hours"}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
 - Conversion: `{"op":"sentinel_omit","path":"steps[].instructions_reminder_enabled","value":false}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
 - Conversion: `{"op":"sentinel_omit","path":"steps[].instructions_reminder_interval_hours","value":0}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
-- Rename to betterstack_escalation_policy and keep every policy attribute. Rename policy_group_id to escalation_policy_group_id and fallback_policy_id to fallback_escalation_policy_id. In ordered steps rename urgency_id to severity_id, policy_id to escalation_policy_id, and comment/reminder_enabled/reminder_interval_hours to instructions_comment/instructions_reminder_enabled/instructions_reminder_interval_hours. An entire_team member that names a team now reads its id as the t-prefixed team id (t123) instead of the local number. Move team_name to the provider's team_id, or to the resource's own team_id for an object in another team. Remove a step member's team_id: the old provider's member team_id was stored but never read, so the member paged the policy's own team; to page another team, use an entire_team member whose id is that team's t-prefixed id.
+- Rename to betterstack_escalation_policy and keep every policy attribute. Rename policy_group_id to escalation_policy_group_id and fallback_policy_id to fallback_escalation_policy_id. In ordered steps rename urgency_id to severity_id, policy_id to escalation_policy_id, and comment/reminder_enabled/reminder_interval_hours to instructions_comment/instructions_reminder_enabled/instructions_reminder_interval_hours. An entire_team member that names a team now reads its id as the t-prefixed team id, such as t123, instead of the local number. Move team_name to the provider's team_id, or to the resource's own team_id for an object in another team. Remove a step member's team_id: the old provider's member team_id was stored but never read, so the member paged the policy's own team; to page another team, use an entire_team member whose id is that team's t-prefixed id.
 
 Run `betterstack escalation-policy get ID` and compare its ordered steps to the translated HCL. Keep wait-until timezones, time-branch windows, resolved action_type, typed metadata_values and no_value conditions and instruction reminders. Rewrite an entire_team member's numeric id to the t-prefixed team ID the policy shows. A member that pages the policy's own team keeps no id. Convert deprecated metadata_values strings or metadata_value blocks to typed metadata_values, with Team references as t-prefixed IDs and item types under their current names: Endpoint becomes Monitor, Schedule OnCallSchedule, Policy EscalationPolicy, NativeWebhook OutgoingWebhook, PagerDutyWebhook PagerDutyIntegration, MicrosoftTeamsWebhook MicrosoftTeamsIntegration and ZapierWebhook ZapierZap. Back up state, stop other applies, then review the state-only removal of the old address and the import at the same ID. The plan must neither update nor destroy the policy: an update rewrites its steps. Require a plan with no changes.
 
@@ -654,7 +654,7 @@ Run `betterstack escalation-policy get ID` and compare its ordered steps to the 
 - Supported state schema versions: `0`.
 - Handling: one-to-one moved state, subject to whole-state and ownership validation.
 - Conversion: `{"op":"sentinel_null","path":"status_page_group_id","value":0}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
-- Keep every attribute. Its status_page_group_id of zero means no group and becomes null. Keep password in its original sensitive input expression, never copy it into migration output; read refresh must retain the write-only value. Import uses the existing page id.
+- Keep every attribute. A status_page_group_id of zero means no group and becomes null. Keep password in its original sensitive input expression, never copy it into migration output; read refresh must retain the write-only value. Import uses the existing page id.
 - The page's betteruptime_status_page_section and betteruptime_status_page_resource blocks fold into its sections list: the refresh after the move reads them into state, and the list written with the same section names and resources keeps every id.
 
 ### Resource: `betteruptime_status_page_group`
@@ -662,7 +662,7 @@ Run `betterstack escalation-policy get ID` and compare its ordered steps to the 
 - Source provider: `registry.terraform.io/BetterStackHQ/better-uptime`.
 - Destination: `betterstack_status_page_group`.
 - Supported state schema versions: `0`.
-- Handling: guided configuration; `betterstack terraform migrate` verifies the current ID and emits `removed` (state-only) plus `import` blocks.
+- Handling: guided configuration; `betterstack terraform migrate` verifies the current ID and emits state-only `removed` blocks plus `import` blocks.
 - Keep name and sort_index. Drop team_name, which status page groups never used: they belong to an organization, and organization ids are not team ids.
 
 Run `betterstack status-page-group get ID` with the token the provider will use. Back up state, stop other applies, remove only the old state address without destroying the group, then import betterstack_status_page_group at the same ID. Check that the plan changes nothing in Better Stack before applying the state operations, then require a plan with no changes.
@@ -674,7 +674,7 @@ Run `betterstack status-page-group get ID` with the token the provider will use.
 - Supported state schema versions: `0`.
 - Handling: guided configuration/state transition.
 
-A status page resource becomes an entry of the resources list of its section in its page's sections list: betterstack_status_page has no standalone resource, and moved can't target a list entry. Move the page and write its sections as the betteruptime_status_page_section recipe says, then add this item to the resources of the section whose id equals status_page_section_id (or the page's first section when it is 0), in position order. Keep resource_type, resource_id, public_name, explanation, widget_type and the mark_as_down/mark_as_degraded settings. Write each metadata rule block as an object, with its metadata_value blocks as values. A Team value is t123 and a User value u123, as they read back now, where the legacy provider stored the internal number. Write item types as v5 reads them back: Endpoint becomes Monitor, Schedule OnCallSchedule, Policy EscalationPolicy, NativeWebhook OutgoingWebhook, PagerDutyWebhook PagerDutyIntegration, MicrosoftTeamsWebhook MicrosoftTeamsIntegration and ZapierWebhook ZapierZap. An entry without an id keeps the id of the item with the same resource_type and resource_id, or else the same resource_type and public_name, so the item and its subscribers are kept. Drop fixed_position and position: the list order is the position. Forget only betteruptime_status_page_resource.NAME with removed { from = betteruptime_status_page_resource.NAME lifecycle { destroy = false } }; never destroy it through the legacy provider. Require a plan with no create, update, delete or replacement.
+A status page resource becomes an entry of the resources list of its section in its page's sections list: betterstack_status_page has no standalone resource, and moved can't target a list entry. Move the page and write its sections as the betteruptime_status_page_section recipe says, then add this item to the resources of the section whose id equals status_page_section_id, or to the page's first section when it is 0, in position order. Keep resource_type, resource_id, public_name, explanation, widget_type and the mark_as_down/mark_as_degraded settings. Write each metadata rule block as an object, with its metadata_value blocks as values. A Team value is t123 and a User value u123, as they read back now, where the legacy provider stored the internal number. Write item types as v5 reads them back: Endpoint becomes Monitor, Schedule OnCallSchedule, Policy EscalationPolicy, NativeWebhook OutgoingWebhook, PagerDutyWebhook PagerDutyIntegration, MicrosoftTeamsWebhook MicrosoftTeamsIntegration and ZapierWebhook ZapierZap. An entry without an id keeps the id of the item with the same resource_type and resource_id, or else the same resource_type and public_name, so the item and its subscribers are kept. Drop fixed_position and position: the list order is the position. Forget only betteruptime_status_page_resource.NAME with removed { from = betteruptime_status_page_resource.NAME lifecycle { destroy = false } }; never destroy it through the legacy provider. Require a plan with no create, update, delete or replacement.
 
 ### Resource: `betteruptime_status_page_section`
 
@@ -683,17 +683,17 @@ A status page resource becomes an entry of the resources list of its section in 
 - Supported state schema versions: `0`.
 - Handling: guided configuration/state transition.
 
-A section becomes an entry of its page's sections list: betterstack_status_page has no standalone section resource, and moved can't target a list entry. Move the betteruptime_status_page whose id equals status_page_id first, or import the page as betterstack_status_page when the legacy configuration didn't manage it, then refresh it: the refresh reads the page's sections, with their ids, into state. Add a sections entry for this section with the same name, in the page's display order (position ascending), and nest its resources there. Sent, sections replaces the page's whole structure, so list every section and resource the refresh read, including ones added in the web app and never managed by Terraform: one left out is deleted. An entry without an id keeps the id of the section with the same name, so the section and its resources are kept. Forget only betteruptime_status_page_section.NAME with removed { from = betteruptime_status_page_section.NAME lifecycle { destroy = false } }; never destroy it through the legacy provider, since that deletes the section and the resources in it. Replace references to its id with the page's sections entry and require a plan with no create, update, delete or replacement.
+A section becomes an entry of its page's sections list: betterstack_status_page has no standalone section resource, and moved can't target a list entry. Move the betteruptime_status_page whose id equals status_page_id first, or import the page as betterstack_status_page when the legacy configuration didn't manage it, then refresh it: the refresh reads the page's sections, with their ids, into state. Add a sections entry for this section with the same name, in the page's display order, by ascending position, and nest its resources there. Sent, sections replaces the page's whole structure, so list every section and resource the refresh read, including ones added in the web app and never managed by Terraform: one left out is deleted. An entry without an id keeps the id of the section with the same name, so the section and its resources are kept. Forget only betteruptime_status_page_section.NAME with removed { from = betteruptime_status_page_section.NAME lifecycle { destroy = false } }; never destroy it through the legacy provider, since that deletes the section and the resources in it. Replace references to its id with the page's sections entry and require a plan with no create, update, delete or replacement.
 
 ### Resource: `betteruptime_team_member`
 
 - Source provider: `registry.terraform.io/BetterStackHQ/better-uptime`.
 - Destination: `betterstack_team_member`.
 - Supported state schema versions: `0`.
-- Handling: guided configuration; `betterstack terraform migrate` verifies the current ID and emits `removed` (state-only) plus `import` blocks.
-- Change the resource type to betterstack_team_member and keep email, role and role_id. Remove member_id: `betterstack team-member list` shows the member's user ID if you need it. Move team_name to the provider's team_id (or a provider alias for that team).
+- Handling: guided configuration; `betterstack terraform migrate` verifies the current ID and emits state-only `removed` blocks plus `import` blocks.
+- Change the resource type to betterstack_team_member and keep email, role and role_id. Remove member_id: `betterstack team-member list` shows the member's user ID if you need it. Move team_name to the provider's team_id, or to a provider alias for that team.
 
-Back up state and stop concurrent applies. Remove the old resource from state without destroying it (a removed block with lifecycle { destroy = false }), then import betterstack_team_member by the same e-mail address, the id both providers use. Never apply a destroy of the old resource: it removes the member or cancels the invitation. Require a no-op plan afterward, apart from deletion_protection, which starts true.
+Back up state and stop concurrent applies. Remove the old resource from state without destroying it, using a removed block with `lifecycle { destroy = false }`, then import betterstack_team_member by the same e-mail address, the id both providers use. Never apply a destroy of the old resource: it removes the member or cancels the invitation. Require a no-op plan afterward, apart from deletion_protection, which starts true.
 
 ### Data source: `logtail_collector`
 
@@ -702,7 +702,7 @@ Back up state and stop concurrent applies. Remove the old resource from state wi
 - Supported state schema versions: `0`.
 - Handling: guided configuration/state transition.
 
-Rename to data.betterstack_collector with the same exact name and verified team (or existing id for duplicate names). Convert configuration/custom_bucket singleton references to objects and service/namespace options to maps. The databases, databases_count, hosts_count and hosts_up_count outputs are gone: read targets through collector_target and hosts through the hosts action. Refresh only, never import or recreate the collector.
+Rename to data.betterstack_collector with the same exact name and verified team, or the existing id for duplicate names. Convert configuration/custom_bucket singleton references to objects and service/namespace options to maps. The databases, databases_count, hosts_count and hosts_up_count outputs are gone: read targets through collector_target and hosts through the hosts action. Refresh only, never import or recreate the collector.
 
 ### Data source: `logtail_connection`
 
@@ -765,7 +765,7 @@ Rename to data.betterstack_dashboard_section with the same dashboard_id and exac
 - Supported state schema versions: `0`.
 - Handling: guided configuration/state transition.
 
-Rename to data.betterstack_dashboard_template, retaining the template id or exact catalog name (case-only differences should use the known id). Duplicate names require an explicit ID. The id is the template's backing dashboard id, as before. data is no longer an output here: read the document with data.betterstack_dashboard on the same id (its data output, from the export action) and pass it to the dashboard import, or jsonencode it for consumers needing JSON text. Refresh only and never import a data source.
+Rename to data.betterstack_dashboard_template, retaining the template id or exact catalog name. Use the known id when names differ only in case. Duplicate names require an explicit ID. The id is the template's backing dashboard id, as before. data is no longer an output here: read the document from the data output of data.betterstack_dashboard on the same id, which comes from the export action, and pass it to the dashboard import, or jsonencode it for consumers needing JSON text. Refresh only and never import a data source.
 
 ### Data source: `logtail_errors_application`
 
@@ -792,7 +792,7 @@ Rename to data.betterstack_application_group and retain the exact name lookup in
 - Supported state schema versions: `0`.
 - Handling: guided configuration/state transition.
 
-Rename to data.betterstack_exploration, retaining exact name lookup in the verified team (or the known ID for ambiguous names). Replace chart[0] with chart, query with queries, variable with variables, and JSON string decoding of chart.settings with its typed object. Keep settings, SQL, variable defaults/selections and group/date-range outputs. Refresh only; do not import or recreate it.
+Rename to data.betterstack_exploration, retaining exact name lookup in the verified team, or the known ID for ambiguous names. Replace chart[0] with chart, query with queries, variable with variables, and JSON string decoding of chart.settings with its typed object. Keep settings, SQL, variable defaults/selections and group/date-range outputs. Refresh only; do not import or recreate it.
 
 ### Data source: `logtail_exploration_alert`
 
@@ -863,7 +863,7 @@ Rename to data.betterstack_source_group and keep the exact name lookup in the ve
 - A populated databases list becomes one betterstack_collector_target per row, imported at its existing target ID next to the moved collector, with collector_id referencing it. Leave password and api_key out: they are write-only: Better Stack keeps them and never returns them. Never apply removal of inline blocks through the legacy provider, which deletes targets.
 - Preserve source_id, source_group_id, live_tail_pattern, retention, Vector configuration, component flags and both VRL programs. Migration must produce no remote create, update or delete, including credential reassertion. Remove name from custom_bucket: Better Stack reads the bucket name from its endpoint.
 
-betterstack terraform migrate moves the collector and imports one betterstack_collector_target per legacy databases row when the collector's targets, as `betterstack collector-target list --collector-id COLLECTOR_ID --team t123` lists them, hold exactly one target with the same ID, kind (legacy service_type), host and port for each row. Otherwise the collector stays on the legacy provider: fix missing, duplicate or mismatched targets and run it again, and never match targets by their position. By hand: stop other applies and keep a raw `terraform state pull` backup outside the repository. Move logtail_collector.NAME to betterstack_collector.NAME with a moved block. Never import or recreate the collector, whose bucket credentials live only in state. Configure one betterstack_collector_target per database with collector_id = betterstack_collector.NAME.id and the existing kind, host, port, username, ssl_mode and tls, leaving password and api_key out (Better Stack keeps them and never returns them), and import each at its target ID with an import block. Never apply a removal of the inline databases through the legacy provider: it deletes the targets. Require a plan with no create, update, delete or credential change.
+betterstack terraform migrate moves the collector and imports one betterstack_collector_target per legacy databases row when the collector's targets, as `betterstack collector-target list --collector-id COLLECTOR_ID --team t123` lists them, hold exactly one target with the same ID, host and port, and a kind equal to the legacy service_type for each row. Otherwise the collector stays on the legacy provider: fix missing, duplicate or mismatched targets and run it again, and never match targets by their position. By hand: stop other applies and keep a raw `terraform state pull` backup outside the repository. Move logtail_collector.NAME to betterstack_collector.NAME with a moved block. Never import or recreate the collector, whose bucket credentials live only in state. Configure one betterstack_collector_target per database with collector_id = betterstack_collector.NAME.id and the existing kind, host, port, username, ssl_mode and tls, leaving out password and api_key, which Better Stack keeps and never returns, and import each at its target ID with an import block. Never apply a removal of the inline databases through the legacy provider: it deletes the targets. Require a plan with no create, update, delete or credential change.
 
 ### Resource: `logtail_collector_target`
 
@@ -899,19 +899,19 @@ betterstack terraform migrate moves the collector and imports one betterstack_co
 - Conversion: `{"op":"sentinel_omit","path":"variables[].sql_definition","value":""}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
 - Conversion: `{"op":"sentinel_omit","path":"variables[].default_values","value":[]}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
 - Keep every attribute. Rename variable blocks to the variables object list, and a dashboard_group_id of 0 to null. Move team_name to the provider's team_id, or to the resource's own team_id for an object in another team; team_id now reads back as the t-prefixed id. Import uses the existing id.
-- A dashboard the legacy provider created from data (an imported dashboard) keeps its id, charts, queries, alerts, sections and variables: drop data from the configuration, since this resource takes no exported document and must not import it again. Its charts and sections stay unmanaged unless imported as their own resources, and no child may be imported twice.
+- A dashboard the legacy provider created from data, an imported dashboard, keeps its id, charts, queries, alerts, sections and variables: drop data from the configuration, since this resource takes no exported document and must not import it again. The dashboard's charts and sections stay unmanaged unless imported as their own resources, and no child may be imported twice.
 
 ### Resource: `logtail_dashboard_alert`
 
 - Source provider: `registry.terraform.io/BetterStackHQ/logtail`.
 - Destination: `betterstack_alert`.
 - Supported state schema versions: `0`.
-- Handling: guided configuration; `betterstack terraform migrate` verifies the current ID and emits `removed` (state-only) plus `import` blocks.
+- Handling: guided configuration; `betterstack terraform migrate` verifies the current ID and emits state-only `removed` blocks plus `import` blocks.
 - Rename `variable_value` to `variable_values` in configuration and dependent expressions.
 - Conversion: `{"op":"sentinel_omit","path":"paused","value":false}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
 - Conversion: `{"op":"singleton","path":"escalation_target"}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
 
-Back up state with `terraform state pull`. Find the alert with `betterstack alert list --dashboard-id DASHBOARD_ID --chart-id CHART_ID --team t123`, using the bare chart ID, and check that exactly one alert has the old name. Rename to betterstack_alert, keeping the same dashboard_id, bare chart_id and alert ID. Remove the old address from state only, with a `removed` block, and import the same alert at its ID. Never let a plan destroy or create the alert: destroying it resolves its open incidents and removes its link to past ones. Every attribute keeps its name. Keep recovery_period = -1: the provider stores it as null, which means the incident never resolves on its own. Keep 0 for immediate recovery and every positive duration as it is. Rename the variable_value blocks to variable_values, keeping selected_label, values and additional_conditions. Turn the escalation_target block into an object with policy_id or policy_name, or with team_id set to the team's Better Stack ID, such as t123, as `betterstack alert list` shows it (never add t to the legacy number, which is the app's own and can differ), or {} when no block was set, which sends to the current team. A legacy team_name becomes that team's team_id, since team_name is only read back now. When the old target is unknown or stale, find the real target first and never fall back to the current team. Write each metadata value as a list of strings: a legacy env = "prod" becomes env = ["prod"]. Keep the source modes, platforms and variables, incident cause and per-series setting, notification flags, anomaly settings, missing-data behaviour and paused state. Run terraform plan, check every value it reads back, and after applying require a second plan with no changes.
+Back up state with `terraform state pull`. Find the alert with `betterstack alert list --dashboard-id DASHBOARD_ID --chart-id CHART_ID --team t123`, using the bare chart ID, and check that exactly one alert has the old name. Rename to betterstack_alert, keeping the same dashboard_id, bare chart_id and alert ID. Remove the old address from state only, with a `removed` block, and import the same alert at its ID. Never let a plan destroy or create the alert: destroying it resolves its open incidents and removes its link to past ones. Every attribute keeps its name. Keep recovery_period = -1: the provider stores it as null, which means the incident never resolves on its own. Keep 0 for immediate recovery and every positive duration as it is. Rename the variable_value blocks to variable_values, keeping selected_label, values and additional_conditions. Turn the escalation_target block into an object with policy_id or policy_name, or with team_id set to the team's Better Stack ID, such as t123, as `betterstack alert list` shows it, or {} when no block was set, which sends to the current team. Never add t to the legacy number, which is the app's own and can differ. A legacy team_name becomes that team's team_id, since team_name is only read back now. When the old target is unknown or stale, find the real target first and never fall back to the current team. Write each metadata value as a list of strings: a legacy env = "prod" becomes env = ["prod"]. Keep the source modes, platforms and variables, incident cause and per-series setting, notification flags, anomaly settings, missing-data behaviour and paused state. Run terraform plan, check every value it reads back, and after applying require a second plan with no changes.
 
 ### Resource: `logtail_dashboard_chart`
 
@@ -926,7 +926,7 @@ Back up state with `terraform state pull`. Find the alert with `betterstack aler
 - Conversion: `{"op":"sentinel_omit","path":"queries[].where_condition","value":""}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
 - Conversion: `{"op":"sentinel_omit","path":"queries[].static_text","value":""}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
 - Conversion: `{"op":"sentinel_omit","path":"queries[].source_variable","value":""}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
-- Keep every attribute. Convert query blocks to queries preserving SQL, source variables and the x/y/w/h layout. The legacy settings JSON string becomes the typed settings object: write each setting you manage as an attribute (for example unit, decimal_places, legend). The move leaves settings out of the moved state, and the first refresh reads them, so nothing on the chart changes. The legacy dashboard_id/chart_id composite id becomes the bare chart id with dashboard_id beside it. created_at and updated_at are gone: Better Stack never returned them. Never recreate a chart: that deletes its alerts. Keep read-only query-builder/PQL/funnel payloads unchanged.
+- Keep every attribute. Convert query blocks to queries preserving SQL, source variables and the x/y/w/h layout. The legacy settings JSON string becomes the typed settings object: write each setting you manage as an attribute, such as unit, decimal_places or legend. The move leaves settings out of the moved state, and the first refresh reads them, so nothing on the chart changes. The legacy dashboard_id/chart_id composite id becomes the bare chart id with dashboard_id beside it. created_at and updated_at are gone: Better Stack never returned them. Never recreate a chart: that deletes its alerts. Keep read-only query-builder/PQL/funnel payloads unchanged.
 
 ### Resource: `logtail_dashboard_group`
 
@@ -1004,7 +1004,7 @@ Back up state with `terraform state pull`. Find the alert with `betterstack aler
 - Destination: `betterstack_release`.
 - Supported state schema versions: `0`.
 - Handling: one-to-one moved state, subject to whole-state and ownership validation.
-- Rename to betterstack_release and preserve the existing release ID, application_id, version and configured environments (Better Stack adds environments to the ones the release already has, and Terraform manages only the ones it sets).
+- Rename to betterstack_release and preserve the existing release ID, application_id, version and configured environments. Better Stack adds environments to the ones the release already has, and Terraform manages only the ones it sets.
 - This resource registers exactly one application and version. Changing the version, application or environment registers a replacement and keeps the earlier releases. Destroying it only removes it from Terraform state: the release stays in Better Stack.
 
 ### Resource: `logtail_errors_slack_integration`
@@ -1032,7 +1032,7 @@ Back up state with `terraform state pull`. Find the alert with `betterstack aler
 - Conversion: `{"op":"sentinel_omit","path":"queries[].static_text","value":""}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
 - Conversion: `{"op":"sentinel_omit","path":"queries[].source_variable","value":""}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
 - Conversion: `{"op":"sentinel_null","path":"exploration_group_id","value":0}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
-- Keep every attribute under its current name. Check the exploration's team with `betterstack exploration get ID`, move the existing exploration ID and select that team on the provider instead of team_name. Turn the chart block into an object, write the settings you manage as attributes of the typed chart.settings object (the move leaves them out of the moved state and the first refresh reads them), and rename the query and variable blocks to queries and variables. Keep every SQL, source variable, date range, group and selection setting. Leave out only the empty optional query strings that the legacy provider left out too. chart.name stays a computed output.
+- Keep every attribute under its current name. Check the exploration's team with `betterstack exploration get ID`, move the existing exploration ID and select that team on the provider instead of team_name. Turn the chart block into an object, write the settings you manage as attributes of the typed chart.settings object, which the move leaves out of the moved state and the first refresh reads, and rename the query and variable blocks to queries and variables. Keep every SQL, source variable, date range, group and selection setting. Leave out only the empty optional query strings that the legacy provider left out too. chart.name stays a computed output.
 - Preserve existing query-builder/PQL/funnel payloads without rewriting them; name-only updates must not replace the queries. Migration does not recreate the exploration or its alert history.
 
 ### Resource: `logtail_exploration_alert`
@@ -1040,7 +1040,7 @@ Back up state with `terraform state pull`. Find the alert with `betterstack aler
 - Source provider: `registry.terraform.io/BetterStackHQ/logtail`.
 - Destination: `betterstack_alert`.
 - Supported state schema versions: `0`.
-- Handling: guided configuration; `betterstack terraform migrate` verifies the current ID and emits `removed` (state-only) plus `import` blocks.
+- Handling: guided configuration; `betterstack terraform migrate` verifies the current ID and emits state-only `removed` blocks plus `import` blocks.
 - Rename `variable_value` to `variable_values` in configuration and dependent expressions.
 - Conversion: `{"op":"sentinel_omit","path":"paused","value":false}`. Follow the configuration instructions below; state conversion does not rewrite HCL.
 - Conversion: `{"op":"singleton","path":"escalation_target"}`. Follow the configuration instructions below; state conversion does not rewrite HCL.

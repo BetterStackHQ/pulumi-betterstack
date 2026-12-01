@@ -15,7 +15,7 @@ A role in the organization, either a system role or a custom role built in the r
 
 ```terraform
 data "betterstack_role" "example" {
-  name = "On-call lead"
+  name = "Team lead"
 }
 ```
 

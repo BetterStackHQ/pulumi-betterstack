@@ -26,15 +26,17 @@ import javax.annotation.Nullable;
  * 
  * ## Example Usage
  * 
- * ### Create a release
+ * ### Register a release of an application
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.betterstack.pulumi.Application;
+ * import com.betterstack.pulumi.ApplicationArgs;
  * import com.betterstack.pulumi.Release;
  * import com.betterstack.pulumi.ReleaseArgs;
  * import java.util.ArrayList;
@@ -50,9 +52,14 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var example = new Release("example", ReleaseArgs.builder()
+ *         var web = new Application("web", ApplicationArgs.builder()
+ *             .name("web-app")
+ *             .platform("ruby_errors")
+ *             .build());
+ * 
+ *         var v123 = new Release("v123", ReleaseArgs.builder()
  *             .version("v1.2.3")
- *             .applicationId("123")
+ *             .applicationId(web.id())
  *             .environments(Arrays.asList("production"))
  *             .build());
  * 
@@ -65,11 +72,13 @@ import javax.annotation.Nullable;
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.betterstack.pulumi.Application;
+ * import com.betterstack.pulumi.ApplicationArgs;
  * import com.betterstack.pulumi.Release;
  * import com.betterstack.pulumi.ReleaseArgs;
  * import java.util.ArrayList;
@@ -85,9 +94,14 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var registerACommitDeployedToStaging = new Release("registerACommitDeployedToStaging", ReleaseArgs.builder()
+ *         var web = new Application("web", ApplicationArgs.builder()
+ *             .name("web-app")
+ *             .platform("ruby_errors")
+ *             .build());
+ * 
+ *         var staging = new Release("staging", ReleaseArgs.builder()
  *             .version("9f3c2a1")
- *             .applicationId("123")
+ *             .applicationId(web.id())
  *             .environments(Arrays.asList("staging"))
  *             .build());
  * 

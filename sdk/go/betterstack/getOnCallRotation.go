@@ -58,9 +58,9 @@ type LookupOnCallRotationArgs struct {
 
 // A collection of values returned by getOnCallRotation.
 type LookupOnCallRotationResult struct {
-	// When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now.
+	// The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now.
 	ApplyFrom string `pulumi:"applyFrom"`
-	// Time zone that `applyFrom` is read in when it has no UTC offset. Defaults to UTC.
+	// Time zone for `applyFrom`. Ignored when `applyFrom` has a UTC offset.
 	ApplyFromTimezone string `pulumi:"applyFromTimezone"`
 	// The time zone `workingHours` are read in. Same as `timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set.
 	EffectiveTimezone string `pulumi:"effectiveTimezone"`
@@ -116,12 +116,12 @@ func (o LookupOnCallRotationResultOutput) ToLookupOnCallRotationResultOutputWith
 	return o
 }
 
-// When this change applies, as **Apply changes from** in the web app. Shifts before it are kept. Leave it out to apply the change now.
+// The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now.
 func (o LookupOnCallRotationResultOutput) ApplyFrom() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupOnCallRotationResult) string { return v.ApplyFrom }).(pulumi.StringOutput)
 }
 
-// Time zone that `applyFrom` is read in when it has no UTC offset. Defaults to UTC.
+// Time zone for `applyFrom`. Ignored when `applyFrom` has a UTC offset.
 func (o LookupOnCallRotationResultOutput) ApplyFromTimezone() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupOnCallRotationResult) string { return v.ApplyFromTimezone }).(pulumi.StringOutput)
 }

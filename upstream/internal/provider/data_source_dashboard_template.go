@@ -67,8 +67,8 @@ func (d *DashboardTemplateDataSource) Metadata(ctx context.Context, req datasour
 
 func (d *DashboardTemplateDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A prebuilt dashboard template that can be exported and imported to create a dashboard.",
-		MarkdownDescription: "A prebuilt dashboard template that can be exported and imported to create a dashboard.",
+		Description:         "A prebuilt dashboard template you can create a dashboard from.",
+		MarkdownDescription: "A prebuilt dashboard template you can create a dashboard from.",
 		Attributes: map[string]schema.Attribute{
 			"id":          schema.StringAttribute{Optional: true, Computed: true, Description: "Look up by id, or by name."},
 			"categories":  schema.ListAttribute{Computed: true, ElementType: types.StringType, Description: "Categories the template is filed under."},
@@ -163,6 +163,18 @@ func (d *DashboardTemplateDataSource) Read(ctx context.Context, req datasource.R
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("dashboard_template not found", "no dashboard_template matched the lookup attributes")
 			return
+		}
+		// A list can return one record more than once (a dashboard template under each of its
+		// categories): matches that share one ID are one record.
+		if len(matches) > 1 {
+			unique := matches[:1]
+			for _, m := range matches[1:] {
+				if stringifyScalar(m["id"]) != stringifyScalar(unique[0]["id"]) {
+					unique = matches
+					break
+				}
+			}
+			matches = unique
 		}
 		if len(matches) > 1 {
 			resp.Diagnostics.AddError("dashboard_template lookup is ambiguous", fmt.Sprintf("%d dashboard_template records matched; look up by id instead", len(matches)))

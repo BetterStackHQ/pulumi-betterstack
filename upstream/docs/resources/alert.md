@@ -162,8 +162,6 @@ Optional:
 
 -> The `escalation_target` attribute holds the ID of an escalation policy in Incidents.
 
--> With an OAuth token, the user needs the dashboards permission, and the alert's resource group can also deny access.
-
 ## Import
 
 Import an existing alert by its ID. Get the ID from the [`betterstack_alert` data source](../data-sources/alert.md), which finds it by `dashboard_id`, `chart_id`, `exploration_id` or `name`. `terraform query` with the [`betterstack_alert` list resource](../list-resources/alert.md) lists them all, ready to import.

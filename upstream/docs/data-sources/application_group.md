@@ -13,7 +13,7 @@ A group that organizes related error-tracking applications together.
 
 ```terraform
 data "betterstack_application_group" "example" {
-  name = "production-apps"
+  name = "Production apps"
 }
 ```
 

@@ -632,7 +632,7 @@ func TestProtectedCollectorIsNotDeletedByADestroy(t *testing.T) {
 		t.Fatalf("Delete of a protected collector must fail with the deletion protection error, got %v", err)
 	}
 	// Pulumi's own words for turning it off, not Terraform's.
-	for _, want := range []string{"This update destroys collector \"collector\" which is an irreversible action.", "Set deletionProtection: false and run pulumi up to allow destroying it."} {
+	for _, want := range []string{"This update destroys collector \"collector\" which is an irreversible action.", "Set deletionProtection to false (DeletionProtection in Go and C#, deletion_protection in Python) and run pulumi up to allow destroying it."} {
 		if !strings.Contains(status.Convert(err).Message(), want) {
 			t.Errorf("the deletion protection error must name %q under Pulumi, got %q", want, status.Convert(err).Message())
 		}

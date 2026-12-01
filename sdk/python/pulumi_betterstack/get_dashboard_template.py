@@ -77,7 +77,7 @@ def get_dashboard_template(id: Optional[_builtins.str] = None,
                            name: Optional[_builtins.str] = None,
                            opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetDashboardTemplateResult:
     """
-    A prebuilt dashboard template that can be exported and imported to create a dashboard.
+    A prebuilt dashboard template you can create a dashboard from.
 
     > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 
@@ -107,7 +107,7 @@ def get_dashboard_template_output(id: pulumi.Input[Optional[Optional[_builtins.s
                                   name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDashboardTemplateResult]:
     """
-    A prebuilt dashboard template that can be exported and imported to create a dashboard.
+    A prebuilt dashboard template you can create a dashboard from.
 
     > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 

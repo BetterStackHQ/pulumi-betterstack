@@ -16,7 +16,7 @@ import (
 //
 // ## Example Usage
 //
-// ### Create a dashboard chart
+// ### Chart errors over time
 //
 // ```go
 // package main
@@ -30,16 +30,20 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewDashboardChart(ctx, "example", &betterstack.DashboardChartArgs{
-//				DashboardId: pulumi.String("1234"),
+//			app, err := betterstack.NewDashboard(ctx, "app", &betterstack.DashboardArgs{
+//				Name: pulumi.String("Production app"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = betterstack.NewDashboardChart(ctx, "errors", &betterstack.DashboardChartArgs{
+//				DashboardId: app.ID(),
 //				ChartType:   pulumi.String(betterstack.DashboardChartChartTypeLineChart),
-//				Name:        pulumi.String("Log volume"),
-//				X:           pulumi.Int(0),
-//				Y:           pulumi.Int(4),
+//				Name:        pulumi.String("Errors"),
 //				Queries: betterstack.DashboardChartQueryArray{
 //					&betterstack.DashboardChartQueryArgs{
 //						QueryType: pulumi.String("sql_expression"),
-//						SqlQuery:  pulumi.String("SELECT {{time}} as time, count(*) as value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} GROUP BY time"),
+//						SqlQuery:  pulumi.String("SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time"),
 //					},
 //				},
 //			})
@@ -52,7 +56,7 @@ import (
 //
 // ```
 //
-// ### Error count, red above 100
+// ### Show the error count in red above 100
 //
 // ```go
 // package main
@@ -66,8 +70,14 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewDashboardChart(ctx, "error_count_red_above_100", &betterstack.DashboardChartArgs{
-//				DashboardId: pulumi.String("1234"),
+//			app, err := betterstack.NewDashboard(ctx, "app", &betterstack.DashboardArgs{
+//				Name: pulumi.String("Production app"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = betterstack.NewDashboardChart(ctx, "error_count", &betterstack.DashboardChartArgs{
+//				DashboardId: app.ID(),
 //				ChartType:   pulumi.String(betterstack.DashboardChartChartTypeNumberChart),
 //				Name:        pulumi.String("Errors"),
 //				W:           pulumi.Int(3),
@@ -92,7 +102,7 @@ import (
 //
 // ```
 //
-// ### Runbook link as text
+// ### Link a runbook in a text chart
 //
 // ```go
 // package main
@@ -106,8 +116,14 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := betterstack.NewDashboardChart(ctx, "runbook_link_as_text", &betterstack.DashboardChartArgs{
-//				DashboardId: pulumi.String("1234"),
+//			app, err := betterstack.NewDashboard(ctx, "app", &betterstack.DashboardArgs{
+//				Name: pulumi.String("Production app"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = betterstack.NewDashboardChart(ctx, "runbook", &betterstack.DashboardChartArgs{
+//				DashboardId: app.ID(),
 //				ChartType:   pulumi.String(betterstack.DashboardChartChartTypeStaticTextChart),
 //				Name:        pulumi.String("Runbook"),
 //				X:           pulumi.Int(0),

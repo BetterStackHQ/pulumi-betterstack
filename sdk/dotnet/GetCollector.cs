@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetCollector.Invoke(new()
         ///     {
-        ///         Name = "Production Kubernetes",
+        ///         Name = "Configured K8s Collector",
         ///     });
         /// 
         /// });
@@ -52,7 +52,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetCollector.Invoke(new()
         ///     {
-        ///         Name = "Production Kubernetes",
+        ///         Name = "Configured K8s Collector",
         ///     });
         /// 
         /// });
@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetCollector.Invoke(new()
         ///     {
-        ///         Name = "Production Kubernetes",
+        ///         Name = "Configured K8s Collector",
         ///     });
         /// 
         /// });

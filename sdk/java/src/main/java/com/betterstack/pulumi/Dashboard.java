@@ -17,7 +17,6 @@ import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
-import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
@@ -25,15 +24,17 @@ import javax.annotation.Nullable;
  * 
  * ## Example Usage
  * 
- * ### Create a dashboard
+ * ### Put a dashboard in a group, with variables
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.betterstack.pulumi.DashboardGroup;
+ * import com.betterstack.pulumi.DashboardGroupArgs;
  * import com.betterstack.pulumi.Dashboard;
  * import com.betterstack.pulumi.DashboardArgs;
  * import com.betterstack.pulumi.inputs.DashboardVariableArgs;
@@ -50,9 +51,13 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var example = new Dashboard("example", DashboardArgs.builder()
+ *         var services = new DashboardGroup("services", DashboardGroupArgs.builder()
+ *             .name("Services")
+ *             .build());
+ * 
+ *         var checkout = new Dashboard("checkout", DashboardArgs.builder()
  *             .name("Checkout service")
- *             .dashboardGroupId("789")
+ *             .dashboardGroupId(services.id())
  *             .refreshInterval(60)
  *             .dateRangeFrom("now-1h")
  *             .dateRangeTo("now")
@@ -76,15 +81,19 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * ### From the PostgreSQL template for a source
+ * ### Set up the PostgreSQL template for a source
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.betterstack.pulumi.Source;
+ * import com.betterstack.pulumi.SourceArgs;
+ * import com.betterstack.pulumi.BetterstackFunctions;
+ * import com.betterstack.pulumi.inputs.GetDashboardTemplateArgs;
  * import com.betterstack.pulumi.Dashboard;
  * import com.betterstack.pulumi.DashboardArgs;
  * import java.util.ArrayList;
@@ -100,10 +109,19 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var fromThePostgresqlTemplateForASource = new Dashboard("fromThePostgresqlTemplateForASource", DashboardArgs.builder()
+ *         var ordersDb = new Source("ordersDb", SourceArgs.builder()
  *             .name("Orders database")
- *             .templateId("612064")
- *             .sourceId("67")
+ *             .platform("postgresql")
+ *             .build());
+ * 
+ *         final var postgresql = BetterstackFunctions.getDashboardTemplate(GetDashboardTemplateArgs.builder()
+ *             .name("PostgreSQL")
+ *             .build());
+ * 
+ *         var ordersDbDashboard = new Dashboard("ordersDbDashboard", DashboardArgs.builder()
+ *             .name("Orders database")
+ *             .templateId(postgresql.id())
+ *             .sourceId(ordersDb.id())
  *             .resourceGroupName("Databases")
  *             .build());
  * 
@@ -162,14 +180,14 @@ public class Dashboard extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="dashboardGroupId", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> dashboardGroupId;
+    private Output<String> dashboardGroupId;
 
     /**
      * @return Group this dashboard belongs to. Remove the argument or set it to &#39;0&#39; to clear it from its group.
      * 
      */
-    public Output<Optional<String>> dashboardGroupId() {
-        return Codegen.optional(this.dashboardGroupId);
+    public Output<String> dashboardGroupId() {
+        return this.dashboardGroupId;
     }
     /**
      * Default range start, for example now-3h. Defaults to `now-3h`.
@@ -382,14 +400,14 @@ public class Dashboard extends com.pulumi.resources.CustomResource {
         return this.url;
     }
     /**
-     * The dashboard&#39;s variables, which chart queries use by name, such as `{{source}}`. Returned when you get one dashboard. See [Query variables](https://betterstack.com/docs/logs/dashboards/variables/). Every dashboard has the built-in &#39;time&#39;, &#39;start_time&#39;, &#39;end_time&#39; and &#39;source&#39; variables, which are added when you leave them out and keep their own type. An update replaces all variables, so a variable you leave out is removed, except the built-in ones. For a variable that already exists, any of `variableType`, `defaultValues`, `sqlDefinition`, `structuredValue` and `allowMultipleValues` you leave out keeps its value, and null clears any of them except `variableType`. A variable&#39;s `values` aren&#39;t kept between updates, so send them again. A &#39;source&#39; variable keeps its sources when you leave out both `values` and `structuredValue`. Changing `variableType` clears the old `defaultValues`, `sqlDefinition` and `structuredValue`. `sqlDefinition` is accepted only on &#39;select_with_sql&#39; and &#39;multi_select_with_sql&#39; variables. When a variable is saved with empty `values`, a &#39;select_value&#39; variable gets the first of its `defaultValues`, and a &#39;string&#39;, &#39;number&#39;, &#39;boolean&#39; or &#39;sql_expression&#39; variable gets all of them. A &#39;select_with_sql&#39; variable whose `sqlDefinition` is new or changed gets the first option its SQL returns. An ISO 8601 date in a &#39;date&#39; or &#39;datetime&#39; variable is saved in `values` as a Unix timestamp in microseconds. A new or changed `sqlDefinition` or filter `sql` runs against the selected source, and the change is refused when the query fails.
+     * The dashboard&#39;s variables, which chart queries use by name, such as `{{source}}`. Returned when you get one dashboard. See [Query variables](https://betterstack.com/docs/logs/dashboards/variables/).  Built-in variables: Every dashboard has the built-in &#39;time&#39;, &#39;start_time&#39;, &#39;end_time&#39; and &#39;source&#39; variables, which are added when you leave them out and keep their own type. Updating: An update replaces all variables, so a variable you leave out is removed, except the built-in ones. Fields you leave out: For a variable that already exists, any of `variableType`, `defaultValues`, `sqlDefinition`, `structuredValue` and `allowMultipleValues` you leave out keeps its value, and null clears any of them except `variableType`. `values`: A variable&#39;s `values` aren&#39;t kept between updates, so send them again. A &#39;source&#39; variable keeps its sources when you leave out both `values` and `structuredValue`. Empty `values`: A &#39;select_value&#39; variable gets the first of its `defaultValues`, and a &#39;string&#39;, &#39;number&#39;, &#39;boolean&#39; or &#39;sql_expression&#39; variable gets all of them. A &#39;select_with_sql&#39; variable whose `sqlDefinition` is new or changed gets the first option its SQL returns. Changing `variableType`: The old `defaultValues`, `sqlDefinition` and `structuredValue` are cleared. `sqlDefinition`: Only &#39;select_with_sql&#39; and &#39;multi_select_with_sql&#39; variables accept a `sqlDefinition`. A new or changed `sqlDefinition` or filter `sql` runs against the selected source, and the change is refused when the query fails. Dates: An ISO 8601 date in a &#39;date&#39; or &#39;datetime&#39; variable is saved in `values` as a Unix timestamp in microseconds.
      * 
      */
     @Export(name="variables", refs={List.class,DashboardVariable.class}, tree="[0,1]")
     private Output<List<DashboardVariable>> variables;
 
     /**
-     * @return The dashboard&#39;s variables, which chart queries use by name, such as `{{source}}`. Returned when you get one dashboard. See [Query variables](https://betterstack.com/docs/logs/dashboards/variables/). Every dashboard has the built-in &#39;time&#39;, &#39;start_time&#39;, &#39;end_time&#39; and &#39;source&#39; variables, which are added when you leave them out and keep their own type. An update replaces all variables, so a variable you leave out is removed, except the built-in ones. For a variable that already exists, any of `variableType`, `defaultValues`, `sqlDefinition`, `structuredValue` and `allowMultipleValues` you leave out keeps its value, and null clears any of them except `variableType`. A variable&#39;s `values` aren&#39;t kept between updates, so send them again. A &#39;source&#39; variable keeps its sources when you leave out both `values` and `structuredValue`. Changing `variableType` clears the old `defaultValues`, `sqlDefinition` and `structuredValue`. `sqlDefinition` is accepted only on &#39;select_with_sql&#39; and &#39;multi_select_with_sql&#39; variables. When a variable is saved with empty `values`, a &#39;select_value&#39; variable gets the first of its `defaultValues`, and a &#39;string&#39;, &#39;number&#39;, &#39;boolean&#39; or &#39;sql_expression&#39; variable gets all of them. A &#39;select_with_sql&#39; variable whose `sqlDefinition` is new or changed gets the first option its SQL returns. An ISO 8601 date in a &#39;date&#39; or &#39;datetime&#39; variable is saved in `values` as a Unix timestamp in microseconds. A new or changed `sqlDefinition` or filter `sql` runs against the selected source, and the change is refused when the query fails.
+     * @return The dashboard&#39;s variables, which chart queries use by name, such as `{{source}}`. Returned when you get one dashboard. See [Query variables](https://betterstack.com/docs/logs/dashboards/variables/).  Built-in variables: Every dashboard has the built-in &#39;time&#39;, &#39;start_time&#39;, &#39;end_time&#39; and &#39;source&#39; variables, which are added when you leave them out and keep their own type. Updating: An update replaces all variables, so a variable you leave out is removed, except the built-in ones. Fields you leave out: For a variable that already exists, any of `variableType`, `defaultValues`, `sqlDefinition`, `structuredValue` and `allowMultipleValues` you leave out keeps its value, and null clears any of them except `variableType`. `values`: A variable&#39;s `values` aren&#39;t kept between updates, so send them again. A &#39;source&#39; variable keeps its sources when you leave out both `values` and `structuredValue`. Empty `values`: A &#39;select_value&#39; variable gets the first of its `defaultValues`, and a &#39;string&#39;, &#39;number&#39;, &#39;boolean&#39; or &#39;sql_expression&#39; variable gets all of them. A &#39;select_with_sql&#39; variable whose `sqlDefinition` is new or changed gets the first option its SQL returns. Changing `variableType`: The old `defaultValues`, `sqlDefinition` and `structuredValue` are cleared. `sqlDefinition`: Only &#39;select_with_sql&#39; and &#39;multi_select_with_sql&#39; variables accept a `sqlDefinition`. A new or changed `sqlDefinition` or filter `sql` runs against the selected source, and the change is refused when the query fails. Dates: An ISO 8601 date in a &#39;date&#39; or &#39;datetime&#39; variable is saved in `values` as a Unix timestamp in microseconds.
      * 
      */
     public Output<List<DashboardVariable>> variables() {

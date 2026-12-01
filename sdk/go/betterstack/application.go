@@ -135,14 +135,14 @@ type Application struct {
 	// The absolute path to the root of the stack trace on your server, such as `/usr/src/app/`. Stack frames under it are mapped to files in the linked repository.
 	CodeMappingStackRoot pulumi.StringPtrOutput `pulumi:"codeMappingStackRoot"`
 	// The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
-	CorrelateWithSourceId pulumi.StringPtrOutput `pulumi:"correlateWithSourceId"`
+	CorrelateWithSourceId pulumi.StringOutput `pulumi:"correlateWithSourceId"`
 	// When the application was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Your own S3-compatible bucket to archive data in, or null when the application uses Better Stack storage. Changing only `accessKeyId` and `secretAccessKey` rotates the bucket's key pair. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket ApplicationCustomBucketPtrOutput `pulumi:"customBucket"`
 	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
 	DataRegion pulumi.StringOutput `pulumi:"dataRegion"`
-	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
 	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
 	ErrorsRetention pulumi.IntOutput `pulumi:"errorsRetention"`
@@ -255,7 +255,7 @@ type applicationState struct {
 	CustomBucket *ApplicationCustomBucket `pulumi:"customBucket"`
 	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
 	DataRegion *string `pulumi:"dataRegion"`
-	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
 	ErrorsRetention *int `pulumi:"errorsRetention"`
@@ -328,7 +328,7 @@ type ApplicationState struct {
 	CustomBucket ApplicationCustomBucketPtrInput
 	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
 	DataRegion pulumi.StringPtrInput
-	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
 	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
 	ErrorsRetention pulumi.IntPtrInput
@@ -403,7 +403,7 @@ type applicationArgs struct {
 	CustomBucket *ApplicationCustomBucket `pulumi:"customBucket"`
 	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
 	DataRegion *string `pulumi:"dataRegion"`
-	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
 	ErrorsRetention *int `pulumi:"errorsRetention"`
@@ -455,7 +455,7 @@ type ApplicationArgs struct {
 	CustomBucket ApplicationCustomBucketPtrInput
 	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
 	DataRegion pulumi.StringPtrInput
-	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
 	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
 	ErrorsRetention pulumi.IntPtrInput
@@ -599,8 +599,8 @@ func (o ApplicationOutput) CodeMappingStackRoot() pulumi.StringPtrOutput {
 }
 
 // The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
-func (o ApplicationOutput) CorrelateWithSourceId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Application) pulumi.StringPtrOutput { return v.CorrelateWithSourceId }).(pulumi.StringPtrOutput)
+func (o ApplicationOutput) CorrelateWithSourceId() pulumi.StringOutput {
+	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.CorrelateWithSourceId }).(pulumi.StringOutput)
 }
 
 // When the application was created.
@@ -618,7 +618,7 @@ func (o ApplicationOutput) DataRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.DataRegion }).(pulumi.StringOutput)
 }
 
-// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 func (o ApplicationOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Application) pulumi.BoolOutput { return v.DeletionProtection }).(pulumi.BoolOutput)
 }

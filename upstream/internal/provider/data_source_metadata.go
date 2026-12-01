@@ -32,8 +32,8 @@ func (d *MetadataDataSource) Schema(ctx context.Context, req datasource.SchemaRe
 		Description:         "Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.",
 		MarkdownDescription: "Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.",
 		Attributes: map[string]schema.Attribute{
-			"id":         schema.StringAttribute{Optional: true, Computed: true, Description: "Look up by id, or by owner_type / owner_id."},
-			"key":        schema.StringAttribute{Computed: true, Description: "Metadata key. Renaming it keeps the entry's ID and values."},
+			"id":         schema.StringAttribute{Optional: true, Computed: true, Description: "Look up by id, or by owner_type / owner_id / key."},
+			"key":        schema.StringAttribute{Optional: true, Computed: true, Description: "Metadata key. Renaming it keeps the entry's ID and values."},
 			"mode":       schema.StringAttribute{Computed: true, Description: "What create does when the object already has this key.\n\n- replace: Overwrites the key's values.\n- merge: Adds the new values to the key and skips duplicates.", MarkdownDescription: "What create does when the object already has this key.\n\n- `replace`: Overwrites the key's values.\n- `merge`: Adds the new values to the key and skips duplicates."},
 			"owner_id":   schema.StringAttribute{Optional: true, Computed: true, Description: "ID of the object this metadata is attached to."},
 			"owner_type": schema.StringAttribute{Optional: true, Computed: true, Description: "Type of object this metadata is attached to, one of Monitor, Heartbeat, Incident, WebhookIntegration, EmailIntegration, IncomingWebhook, AmazonSnsIntegration or CallRouting. Create and update accept every type except CallRouting. Changing it together with owner_id moves the key to another object.", MarkdownDescription: "Type of object this metadata is attached to, one of `Monitor`, `Heartbeat`, `Incident`, `WebhookIntegration`, `EmailIntegration`, `IncomingWebhook`, `AmazonSnsIntegration` or `CallRouting`. Create and update accept every type except `CallRouting`. Changing it together with `owner_id` moves the key to another object."},
@@ -99,6 +99,19 @@ func (d *MetadataDataSource) Read(ctx context.Context, req datasource.ReadReques
 				return
 			}
 		}
+		if !data.Key.IsNull() && !data.Key.IsUnknown() && data.Key.ValueString() != "" {
+			matched := false
+			for _, field := range []string{"key"} {
+				if stringifyScalar(out[field]) == data.Key.ValueString() {
+					matched = true
+					break
+				}
+			}
+			if !matched {
+				resp.Diagnostics.AddError("metadata lookup conflicts with id", "The selected object does not match configured key.")
+				return
+			}
+		}
 	} else {
 		// Lookup by filter: narrow server-side with the filters the list endpoint declares, then
 		// require an exact, unambiguous client-side match.
@@ -108,6 +121,7 @@ func (d *MetadataDataSource) Read(ctx context.Context, req datasource.ReadReques
 		alternatives := map[string][]string{
 			"owner_type": {"owner_type"},
 			"owner_id":   {"owner_id"},
+			"key":        {"key"},
 		}
 		if !data.OwnerType.IsNull() && !data.OwnerType.IsUnknown() && data.OwnerType.ValueString() != "" {
 			q.Set("owner_type", data.OwnerType.ValueString())
@@ -117,8 +131,11 @@ func (d *MetadataDataSource) Read(ctx context.Context, req datasource.ReadReques
 			q.Set("owner_id", data.OwnerId.ValueString())
 			want["owner_id"] = data.OwnerId.ValueString()
 		}
+		if !data.Key.IsNull() && !data.Key.IsUnknown() && data.Key.ValueString() != "" {
+			want["key"] = data.Key.ValueString()
+		}
 		if len(want) == 0 {
-			resp.Diagnostics.AddError("missing metadata lookup", "Set id or one of: owner_type, owner_id.")
+			resp.Diagnostics.AddError("missing metadata lookup", "Set id or one of: owner_type, owner_id, key.")
 			return
 		}
 		records, err := d.client.List(ctx, metadataBinding, vars, q)
@@ -149,6 +166,18 @@ func (d *MetadataDataSource) Read(ctx context.Context, req datasource.ReadReques
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("metadata not found", "no metadata matched the lookup attributes")
 			return
+		}
+		// A list can return one record more than once (a dashboard template under each of its
+		// categories): matches that share one ID are one record.
+		if len(matches) > 1 {
+			unique := matches[:1]
+			for _, m := range matches[1:] {
+				if stringifyScalar(m["id"]) != stringifyScalar(unique[0]["id"]) {
+					unique = matches
+					break
+				}
+			}
+			matches = unique
 		}
 		if len(matches) > 1 {
 			resp.Diagnostics.AddError("metadata lookup is ambiguous", fmt.Sprintf("%d metadata records matched; look up by id instead", len(matches)))

@@ -14,15 +14,15 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class GetIncidentsSlackIntegrationAlertOptionResult
     {
         /// <summary>
-        /// Whether to alert the team by phone call. Only on 'team' entries.
+        /// Whether to notify the team by phone call. Only on 'team' entries.
         /// </summary>
         public readonly bool Call;
         /// <summary>
-        /// Whether to alert the team by critical push notification. Only on 'team' entries.
+        /// Whether to send the team a critical alert. Only on 'team' entries.
         /// </summary>
         public readonly bool CriticalAlert;
         /// <summary>
-        /// Whether to alert the team by e-mail. Only on 'team' entries.
+        /// Whether to notify the team by e-mail. Only on 'team' entries.
         /// </summary>
         public readonly bool Email;
         /// <summary>
@@ -34,11 +34,11 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Whether to alert the team by push notification. Only on 'team' entries.
+        /// Whether to send the team a push notification. Only on 'team' entries.
         /// </summary>
         public readonly bool Push;
         /// <summary>
-        /// Whether to alert the team by SMS. Only on 'team' entries.
+        /// Whether to notify the team by SMS. Only on 'team' entries.
         /// </summary>
         public readonly bool Sms;
         /// <summary>
@@ -50,7 +50,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string TeamName;
         /// <summary>
-        /// Type of routing target. 'team': A team, alerted through the channels turned on in this entry. 'policy': An escalation policy. Responses use this value. 'escalation_policy': An escalation policy. Requests accept it as well as 'policy'.
+        /// Type of routing target. 'team': A team, notified through the channels turned on in this entry. 'policy': An escalation policy. 'escalation_policy': An escalation policy, the same as 'policy'.
         /// </summary>
         public readonly string Type;
 

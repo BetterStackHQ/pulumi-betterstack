@@ -12,101 +12,41 @@ import * as utilities from "./utilities";
  *
  * ## Example Usage
  *
- * ### Create an exploration
+ * ### Chart the error rate
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as betterstack from "@better_stack/pulumi";
  *
- * const example = new betterstack.Exploration("example", {
+ * const errors = new betterstack.Exploration("errors", {
  *     name: "Error Rate Analysis",
- *     dateRangeFrom: "now-3h",
- *     dateRangeTo: "now",
  *     chart: {
  *         chartType: "line_chart",
- *         description: "Shows error rates across all services",
- *         settings: {
- *             unit: "auto",
- *             decimalPlaces: 0,
- *             legend: "shown_below",
- *             stacking: "dont_stack",
- *         },
  *     },
  *     queries: [{
- *         name: "Main Query",
  *         queryType: "sql_expression",
- *         sqlQuery: `SELECT {{time}} AS time, count(*) AS value
- * FROM {{source}}
- * WHERE dt BETWEEN {{start_time}} AND {{end_time}}
- *   [[ AND match(JSONExtractString(raw, 'level'), {{level}}) ]]
- * GROUP BY time`,
- *         sourceVariable: "source",
+ *         sqlQuery: "SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time",
  *     }],
- *     variables: [
- *         {
- *             name: "source",
- *             variableType: "source",
- *             values: ["123"],
- *         },
- *         {
- *             name: "level",
- *             variableType: "select_with_sql",
- *             values: [],
- *             defaultValues: [],
- *             sqlDefinition: "JSONExtractString(raw, 'level')",
- *             allowMultipleValues: true,
- *         },
- *     ],
  * });
  * ```
  *
- * ### In an exploration group
+ * ### Keep an exploration in a group
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as betterstack from "@better_stack/pulumi";
  *
- * const example = new betterstack.ExplorationGroup("example", {name: "Production Monitoring"});
- * const inExplorationGroup = new betterstack.Exploration("in_exploration_group", {
+ * const production = new betterstack.ExplorationGroup("production", {name: "Production Monitoring"});
+ * const groupedErrors = new betterstack.Exploration("grouped_errors", {
  *     name: "Error Rate Analysis",
- *     dateRangeFrom: "now-3h",
- *     dateRangeTo: "now",
+ *     explorationGroupId: production.id,
  *     chart: {
  *         chartType: "line_chart",
- *         description: "Shows error rates across all services",
- *         settings: {
- *             unit: "auto",
- *             decimalPlaces: 0,
- *             legend: "shown_below",
- *             stacking: "dont_stack",
- *         },
  *     },
  *     queries: [{
- *         name: "Main Query",
  *         queryType: "sql_expression",
- *         sqlQuery: `SELECT {{time}} AS time, count(*) AS value
- * FROM {{source}}
- * WHERE dt BETWEEN {{start_time}} AND {{end_time}}
- *   [[ AND match(JSONExtractString(raw, 'level'), {{level}}) ]]
- * GROUP BY time`,
- *         sourceVariable: "source",
+ *         sqlQuery: "SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time",
  *     }],
- *     variables: [
- *         {
- *             name: "source",
- *             variableType: "source",
- *             values: ["123"],
- *         },
- *         {
- *             name: "level",
- *             variableType: "select_with_sql",
- *             values: [],
- *             defaultValues: [],
- *             sqlDefinition: "JSONExtractString(raw, 'level')",
- *             allowMultipleValues: true,
- *         },
- *     ],
- *     explorationGroupId: example.id,
  * });
  * ```
  *
@@ -179,7 +119,7 @@ export class Exploration extends pulumi.CustomResource {
      */
     declare public readonly product: pulumi.Output<string>;
     /**
-     * The chart's queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A 'sql_expression' query uses `sqlQuery` and `sourceVariable`. A 'tail_query' uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
+     * The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A 'sql_expression' query uses `sqlQuery` and `sourceVariable`. A 'tail_query' uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
      */
     declare public readonly queries: pulumi.Output<outputs.ExplorationQuery[]>;
     /**
@@ -298,7 +238,7 @@ export interface ExplorationState {
      */
     product?: pulumi.Input<string | enums.ExplorationProduct | undefined>;
     /**
-     * The chart's queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A 'sql_expression' query uses `sqlQuery` and `sourceVariable`. A 'tail_query' uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
+     * The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A 'sql_expression' query uses `sqlQuery` and `sourceVariable`. A 'tail_query' uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
      */
     queries?: pulumi.Input<pulumi.Input<inputs.ExplorationQuery>[] | undefined>;
     /**
@@ -356,7 +296,7 @@ export interface ExplorationArgs {
      */
     product?: pulumi.Input<string | enums.ExplorationProduct | undefined>;
     /**
-     * The chart's queries, in ID order. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A 'sql_expression' query uses `sqlQuery` and `sourceVariable`. A 'tail_query' uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
+     * The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A 'sql_expression' query uses `sqlQuery` and `sourceVariable`. A 'tail_query' uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
      */
     queries: pulumi.Input<pulumi.Input<inputs.ExplorationQuery>[]>;
     /**

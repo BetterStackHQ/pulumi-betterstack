@@ -339,7 +339,7 @@ def get_collector(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_collector(name="Production Kubernetes")
+    example = betterstack.get_collector(name="Configured K8s Collector")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -397,7 +397,7 @@ def get_collector_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = N
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_collector(name="Production Kubernetes")
+    example = betterstack.get_collector(name="Configured K8s Collector")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

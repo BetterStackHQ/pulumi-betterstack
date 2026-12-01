@@ -16,6 +16,16 @@ import com.betterstack.pulumi.inputs.GetCatalogRecordArgs;
 import com.betterstack.pulumi.inputs.GetCatalogRecordPlainArgs;
 import com.betterstack.pulumi.inputs.GetCatalogRelationArgs;
 import com.betterstack.pulumi.inputs.GetCatalogRelationPlainArgs;
+import com.betterstack.pulumi.inputs.GetCertificateArgs;
+import com.betterstack.pulumi.inputs.GetCertificatePlainArgs;
+import com.betterstack.pulumi.inputs.GetClickHouseArgs;
+import com.betterstack.pulumi.inputs.GetClickHousePlainArgs;
+import com.betterstack.pulumi.inputs.GetClickHouseScheduledSnapshotArgs;
+import com.betterstack.pulumi.inputs.GetClickHouseScheduledSnapshotPlainArgs;
+import com.betterstack.pulumi.inputs.GetClickHouseTypeArgs;
+import com.betterstack.pulumi.inputs.GetClickHouseTypePlainArgs;
+import com.betterstack.pulumi.inputs.GetClickHouseVersionArgs;
+import com.betterstack.pulumi.inputs.GetClickHouseVersionPlainArgs;
 import com.betterstack.pulumi.inputs.GetCollectorArgs;
 import com.betterstack.pulumi.inputs.GetCollectorPlainArgs;
 import com.betterstack.pulumi.inputs.GetCollectorTargetArgs;
@@ -52,12 +62,18 @@ import com.betterstack.pulumi.inputs.GetExplorationGroupPlainArgs;
 import com.betterstack.pulumi.inputs.GetExplorationPlainArgs;
 import com.betterstack.pulumi.inputs.GetExtractedMetricArgs;
 import com.betterstack.pulumi.inputs.GetExtractedMetricPlainArgs;
+import com.betterstack.pulumi.inputs.GetFirewallArgs;
+import com.betterstack.pulumi.inputs.GetFirewallPlainArgs;
+import com.betterstack.pulumi.inputs.GetFirewallRuleArgs;
+import com.betterstack.pulumi.inputs.GetFirewallRulePlainArgs;
 import com.betterstack.pulumi.inputs.GetGcpMetricArgs;
 import com.betterstack.pulumi.inputs.GetGcpMetricPlainArgs;
 import com.betterstack.pulumi.inputs.GetHeartbeatArgs;
 import com.betterstack.pulumi.inputs.GetHeartbeatGroupArgs;
 import com.betterstack.pulumi.inputs.GetHeartbeatGroupPlainArgs;
 import com.betterstack.pulumi.inputs.GetHeartbeatPlainArgs;
+import com.betterstack.pulumi.inputs.GetImageArgs;
+import com.betterstack.pulumi.inputs.GetImagePlainArgs;
 import com.betterstack.pulumi.inputs.GetIncidentsAmazonSnsIntegrationArgs;
 import com.betterstack.pulumi.inputs.GetIncidentsAmazonSnsIntegrationPlainArgs;
 import com.betterstack.pulumi.inputs.GetIncidentsAwsCloudWatchIntegrationArgs;
@@ -96,20 +112,92 @@ import com.betterstack.pulumi.inputs.GetIncidentsSplunkOnCallIntegrationArgs;
 import com.betterstack.pulumi.inputs.GetIncidentsSplunkOnCallIntegrationPlainArgs;
 import com.betterstack.pulumi.inputs.GetIpListArgs;
 import com.betterstack.pulumi.inputs.GetIpListPlainArgs;
+import com.betterstack.pulumi.inputs.GetKafkaArgs;
+import com.betterstack.pulumi.inputs.GetKafkaPlainArgs;
+import com.betterstack.pulumi.inputs.GetKafkaTopicArgs;
+import com.betterstack.pulumi.inputs.GetKafkaTopicPlainArgs;
+import com.betterstack.pulumi.inputs.GetKafkaTypeArgs;
+import com.betterstack.pulumi.inputs.GetKafkaTypePlainArgs;
+import com.betterstack.pulumi.inputs.GetKafkaUserArgs;
+import com.betterstack.pulumi.inputs.GetKafkaUserPlainArgs;
+import com.betterstack.pulumi.inputs.GetKafkaVersionArgs;
+import com.betterstack.pulumi.inputs.GetKafkaVersionPlainArgs;
+import com.betterstack.pulumi.inputs.GetKubernetesClusterArgs;
+import com.betterstack.pulumi.inputs.GetKubernetesClusterPlainArgs;
+import com.betterstack.pulumi.inputs.GetKubernetesNodePoolArgs;
+import com.betterstack.pulumi.inputs.GetKubernetesNodePoolPlainArgs;
+import com.betterstack.pulumi.inputs.GetKubernetesScheduledSnapshotArgs;
+import com.betterstack.pulumi.inputs.GetKubernetesScheduledSnapshotPlainArgs;
+import com.betterstack.pulumi.inputs.GetKubernetesVersionArgs;
+import com.betterstack.pulumi.inputs.GetKubernetesVersionPlainArgs;
+import com.betterstack.pulumi.inputs.GetLoadBalancerArgs;
+import com.betterstack.pulumi.inputs.GetLoadBalancerPlainArgs;
+import com.betterstack.pulumi.inputs.GetLoadBalancerServiceArgs;
+import com.betterstack.pulumi.inputs.GetLoadBalancerServicePlainArgs;
+import com.betterstack.pulumi.inputs.GetLoadBalancerTargetArgs;
+import com.betterstack.pulumi.inputs.GetLoadBalancerTargetPlainArgs;
+import com.betterstack.pulumi.inputs.GetLoadBalancerTypeArgs;
+import com.betterstack.pulumi.inputs.GetLoadBalancerTypePlainArgs;
 import com.betterstack.pulumi.inputs.GetMetadataArgs;
 import com.betterstack.pulumi.inputs.GetMetadataPlainArgs;
 import com.betterstack.pulumi.inputs.GetMonitorArgs;
 import com.betterstack.pulumi.inputs.GetMonitorGroupArgs;
 import com.betterstack.pulumi.inputs.GetMonitorGroupPlainArgs;
 import com.betterstack.pulumi.inputs.GetMonitorPlainArgs;
+import com.betterstack.pulumi.inputs.GetMySQLArgs;
+import com.betterstack.pulumi.inputs.GetMySQLPlainArgs;
+import com.betterstack.pulumi.inputs.GetMySQLScheduledSnapshotArgs;
+import com.betterstack.pulumi.inputs.GetMySQLScheduledSnapshotPlainArgs;
+import com.betterstack.pulumi.inputs.GetMySQLTypeArgs;
+import com.betterstack.pulumi.inputs.GetMySQLTypePlainArgs;
+import com.betterstack.pulumi.inputs.GetMySQLVersionArgs;
+import com.betterstack.pulumi.inputs.GetMySQLVersionPlainArgs;
+import com.betterstack.pulumi.inputs.GetNetworkArgs;
+import com.betterstack.pulumi.inputs.GetNetworkPlainArgs;
+import com.betterstack.pulumi.inputs.GetObjectCacheArgs;
+import com.betterstack.pulumi.inputs.GetObjectCacheBucketArgs;
+import com.betterstack.pulumi.inputs.GetObjectCacheBucketPlainArgs;
+import com.betterstack.pulumi.inputs.GetObjectCachePlainArgs;
+import com.betterstack.pulumi.inputs.GetObjectCacheTypeArgs;
+import com.betterstack.pulumi.inputs.GetObjectCacheTypePlainArgs;
 import com.betterstack.pulumi.inputs.GetOnCallRotationArgs;
 import com.betterstack.pulumi.inputs.GetOnCallRotationPlainArgs;
 import com.betterstack.pulumi.inputs.GetOnCallScheduleArgs;
 import com.betterstack.pulumi.inputs.GetOnCallSchedulePlainArgs;
+import com.betterstack.pulumi.inputs.GetOtlpArgs;
+import com.betterstack.pulumi.inputs.GetOtlpPlainArgs;
+import com.betterstack.pulumi.inputs.GetPlacementGroupArgs;
+import com.betterstack.pulumi.inputs.GetPlacementGroupPlainArgs;
+import com.betterstack.pulumi.inputs.GetPostgresArgs;
+import com.betterstack.pulumi.inputs.GetPostgresDatabaseArgs;
+import com.betterstack.pulumi.inputs.GetPostgresDatabasePlainArgs;
+import com.betterstack.pulumi.inputs.GetPostgresPlainArgs;
+import com.betterstack.pulumi.inputs.GetPostgresScheduledSnapshotArgs;
+import com.betterstack.pulumi.inputs.GetPostgresScheduledSnapshotPlainArgs;
+import com.betterstack.pulumi.inputs.GetPostgresTypeArgs;
+import com.betterstack.pulumi.inputs.GetPostgresTypePlainArgs;
+import com.betterstack.pulumi.inputs.GetPostgresUserArgs;
+import com.betterstack.pulumi.inputs.GetPostgresUserPlainArgs;
+import com.betterstack.pulumi.inputs.GetPostgresVersionArgs;
+import com.betterstack.pulumi.inputs.GetPostgresVersionPlainArgs;
 import com.betterstack.pulumi.inputs.GetReleaseArgs;
 import com.betterstack.pulumi.inputs.GetReleasePlainArgs;
+import com.betterstack.pulumi.inputs.GetReservedIpArgs;
+import com.betterstack.pulumi.inputs.GetReservedIpPlainArgs;
 import com.betterstack.pulumi.inputs.GetRoleArgs;
 import com.betterstack.pulumi.inputs.GetRolePlainArgs;
+import com.betterstack.pulumi.inputs.GetScheduledSnapshotArgs;
+import com.betterstack.pulumi.inputs.GetScheduledSnapshotPlainArgs;
+import com.betterstack.pulumi.inputs.GetScheduledVolumeSnapshotArgs;
+import com.betterstack.pulumi.inputs.GetScheduledVolumeSnapshotPlainArgs;
+import com.betterstack.pulumi.inputs.GetServerArgs;
+import com.betterstack.pulumi.inputs.GetServerPlainArgs;
+import com.betterstack.pulumi.inputs.GetServerPoolArgs;
+import com.betterstack.pulumi.inputs.GetServerPoolPlainArgs;
+import com.betterstack.pulumi.inputs.GetServerPrivateIpArgs;
+import com.betterstack.pulumi.inputs.GetServerPrivateIpPlainArgs;
+import com.betterstack.pulumi.inputs.GetServerTypeArgs;
+import com.betterstack.pulumi.inputs.GetServerTypePlainArgs;
 import com.betterstack.pulumi.inputs.GetSeverityArgs;
 import com.betterstack.pulumi.inputs.GetSeverityGroupArgs;
 import com.betterstack.pulumi.inputs.GetSeverityGroupPlainArgs;
@@ -118,6 +206,8 @@ import com.betterstack.pulumi.inputs.GetSourceArgs;
 import com.betterstack.pulumi.inputs.GetSourceGroupArgs;
 import com.betterstack.pulumi.inputs.GetSourceGroupPlainArgs;
 import com.betterstack.pulumi.inputs.GetSourcePlainArgs;
+import com.betterstack.pulumi.inputs.GetSshKeyArgs;
+import com.betterstack.pulumi.inputs.GetSshKeyPlainArgs;
 import com.betterstack.pulumi.inputs.GetStatusPageArgs;
 import com.betterstack.pulumi.inputs.GetStatusPageGroupArgs;
 import com.betterstack.pulumi.inputs.GetStatusPageGroupPlainArgs;
@@ -126,12 +216,29 @@ import com.betterstack.pulumi.inputs.GetTeamArgs;
 import com.betterstack.pulumi.inputs.GetTeamMemberArgs;
 import com.betterstack.pulumi.inputs.GetTeamMemberPlainArgs;
 import com.betterstack.pulumi.inputs.GetTeamPlainArgs;
+import com.betterstack.pulumi.inputs.GetValkeyArgs;
+import com.betterstack.pulumi.inputs.GetValkeyPlainArgs;
+import com.betterstack.pulumi.inputs.GetValkeyScheduledSnapshotArgs;
+import com.betterstack.pulumi.inputs.GetValkeyScheduledSnapshotPlainArgs;
+import com.betterstack.pulumi.inputs.GetValkeyTypeArgs;
+import com.betterstack.pulumi.inputs.GetValkeyTypePlainArgs;
+import com.betterstack.pulumi.inputs.GetValkeyVersionArgs;
+import com.betterstack.pulumi.inputs.GetValkeyVersionPlainArgs;
+import com.betterstack.pulumi.inputs.GetVolumeArgs;
+import com.betterstack.pulumi.inputs.GetVolumePlainArgs;
+import com.betterstack.pulumi.inputs.GetWebhookArgs;
+import com.betterstack.pulumi.inputs.GetWebhookPlainArgs;
 import com.betterstack.pulumi.outputs.GetAlertResult;
 import com.betterstack.pulumi.outputs.GetApplicationGroupResult;
 import com.betterstack.pulumi.outputs.GetApplicationResult;
 import com.betterstack.pulumi.outputs.GetAwsLogGroupSubscriptionResult;
 import com.betterstack.pulumi.outputs.GetCatalogRecordResult;
 import com.betterstack.pulumi.outputs.GetCatalogRelationResult;
+import com.betterstack.pulumi.outputs.GetCertificateResult;
+import com.betterstack.pulumi.outputs.GetClickHouseResult;
+import com.betterstack.pulumi.outputs.GetClickHouseScheduledSnapshotResult;
+import com.betterstack.pulumi.outputs.GetClickHouseTypeResult;
+import com.betterstack.pulumi.outputs.GetClickHouseVersionResult;
 import com.betterstack.pulumi.outputs.GetCollectorResult;
 import com.betterstack.pulumi.outputs.GetCollectorTargetResult;
 import com.betterstack.pulumi.outputs.GetConnectionResult;
@@ -150,9 +257,12 @@ import com.betterstack.pulumi.outputs.GetEscalationPolicyResult;
 import com.betterstack.pulumi.outputs.GetExplorationGroupResult;
 import com.betterstack.pulumi.outputs.GetExplorationResult;
 import com.betterstack.pulumi.outputs.GetExtractedMetricResult;
+import com.betterstack.pulumi.outputs.GetFirewallResult;
+import com.betterstack.pulumi.outputs.GetFirewallRuleResult;
 import com.betterstack.pulumi.outputs.GetGcpMetricResult;
 import com.betterstack.pulumi.outputs.GetHeartbeatGroupResult;
 import com.betterstack.pulumi.outputs.GetHeartbeatResult;
+import com.betterstack.pulumi.outputs.GetImageResult;
 import com.betterstack.pulumi.outputs.GetIncidentsAmazonSnsIntegrationResult;
 import com.betterstack.pulumi.outputs.GetIncidentsAwsCloudWatchIntegrationResult;
 import com.betterstack.pulumi.outputs.GetIncidentsAzureIntegrationResult;
@@ -172,26 +282,71 @@ import com.betterstack.pulumi.outputs.GetIncidentsPrometheusIntegrationResult;
 import com.betterstack.pulumi.outputs.GetIncidentsSlackIntegrationResult;
 import com.betterstack.pulumi.outputs.GetIncidentsSplunkOnCallIntegrationResult;
 import com.betterstack.pulumi.outputs.GetIpListResult;
+import com.betterstack.pulumi.outputs.GetKafkaResult;
+import com.betterstack.pulumi.outputs.GetKafkaTopicResult;
+import com.betterstack.pulumi.outputs.GetKafkaTypeResult;
+import com.betterstack.pulumi.outputs.GetKafkaUserResult;
+import com.betterstack.pulumi.outputs.GetKafkaVersionResult;
+import com.betterstack.pulumi.outputs.GetKubernetesClusterResult;
+import com.betterstack.pulumi.outputs.GetKubernetesNodePoolResult;
+import com.betterstack.pulumi.outputs.GetKubernetesScheduledSnapshotResult;
+import com.betterstack.pulumi.outputs.GetKubernetesVersionResult;
+import com.betterstack.pulumi.outputs.GetLoadBalancerResult;
+import com.betterstack.pulumi.outputs.GetLoadBalancerServiceResult;
+import com.betterstack.pulumi.outputs.GetLoadBalancerTargetResult;
+import com.betterstack.pulumi.outputs.GetLoadBalancerTypeResult;
 import com.betterstack.pulumi.outputs.GetMetadataResult;
 import com.betterstack.pulumi.outputs.GetMonitorGroupResult;
 import com.betterstack.pulumi.outputs.GetMonitorResult;
+import com.betterstack.pulumi.outputs.GetMySQLResult;
+import com.betterstack.pulumi.outputs.GetMySQLScheduledSnapshotResult;
+import com.betterstack.pulumi.outputs.GetMySQLTypeResult;
+import com.betterstack.pulumi.outputs.GetMySQLVersionResult;
+import com.betterstack.pulumi.outputs.GetNetworkResult;
+import com.betterstack.pulumi.outputs.GetObjectCacheBucketResult;
+import com.betterstack.pulumi.outputs.GetObjectCacheResult;
+import com.betterstack.pulumi.outputs.GetObjectCacheTypeResult;
 import com.betterstack.pulumi.outputs.GetOnCallRotationResult;
 import com.betterstack.pulumi.outputs.GetOnCallScheduleResult;
+import com.betterstack.pulumi.outputs.GetOtlpResult;
+import com.betterstack.pulumi.outputs.GetPlacementGroupResult;
+import com.betterstack.pulumi.outputs.GetPostgresDatabaseResult;
+import com.betterstack.pulumi.outputs.GetPostgresResult;
+import com.betterstack.pulumi.outputs.GetPostgresScheduledSnapshotResult;
+import com.betterstack.pulumi.outputs.GetPostgresTypeResult;
+import com.betterstack.pulumi.outputs.GetPostgresUserResult;
+import com.betterstack.pulumi.outputs.GetPostgresVersionResult;
+import com.betterstack.pulumi.outputs.GetQuotaResult;
 import com.betterstack.pulumi.outputs.GetReleaseResult;
+import com.betterstack.pulumi.outputs.GetReservedIpResult;
 import com.betterstack.pulumi.outputs.GetRoleResult;
+import com.betterstack.pulumi.outputs.GetScheduledSnapshotResult;
+import com.betterstack.pulumi.outputs.GetScheduledVolumeSnapshotResult;
+import com.betterstack.pulumi.outputs.GetServerPoolResult;
+import com.betterstack.pulumi.outputs.GetServerPrivateIpResult;
+import com.betterstack.pulumi.outputs.GetServerResult;
+import com.betterstack.pulumi.outputs.GetServerTypeResult;
 import com.betterstack.pulumi.outputs.GetSeverityGroupResult;
 import com.betterstack.pulumi.outputs.GetSeverityResult;
 import com.betterstack.pulumi.outputs.GetSourceGroupResult;
 import com.betterstack.pulumi.outputs.GetSourceResult;
+import com.betterstack.pulumi.outputs.GetSshKeyResult;
 import com.betterstack.pulumi.outputs.GetStatusPageGroupResult;
 import com.betterstack.pulumi.outputs.GetStatusPageResult;
 import com.betterstack.pulumi.outputs.GetTeamMemberResult;
 import com.betterstack.pulumi.outputs.GetTeamResult;
+import com.betterstack.pulumi.outputs.GetValkeyResult;
+import com.betterstack.pulumi.outputs.GetValkeyScheduledSnapshotResult;
+import com.betterstack.pulumi.outputs.GetValkeyTypeResult;
+import com.betterstack.pulumi.outputs.GetValkeyVersionResult;
+import com.betterstack.pulumi.outputs.GetVolumeResult;
+import com.betterstack.pulumi.outputs.GetWebhookResult;
 import com.pulumi.core.Output;
 import com.pulumi.core.TypeShape;
 import com.pulumi.deployment.Deployment;
 import com.pulumi.deployment.InvokeOptions;
 import com.pulumi.deployment.InvokeOutputOptions;
+import com.pulumi.resources.InvokeArgs;
 import java.util.concurrent.CompletableFuture;
 
 public final class BetterstackFunctions {
@@ -202,7 +357,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -244,7 +399,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -286,7 +441,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -328,7 +483,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -370,7 +525,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -412,7 +567,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -454,7 +609,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -496,7 +651,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -517,7 +672,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getApplication(GetApplicationArgs.builder()
-     *             .name("example")
+     *             .name("new-web-app")
      *             .build());
      * 
      *     }
@@ -542,7 +697,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -563,7 +718,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getApplication(GetApplicationArgs.builder()
-     *             .name("example")
+     *             .name("new-web-app")
      *             .build());
      * 
      *     }
@@ -588,7 +743,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -609,7 +764,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getApplication(GetApplicationArgs.builder()
-     *             .name("example")
+     *             .name("new-web-app")
      *             .build());
      * 
      *     }
@@ -634,7 +789,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -655,7 +810,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getApplication(GetApplicationArgs.builder()
-     *             .name("example")
+     *             .name("new-web-app")
      *             .build());
      * 
      *     }
@@ -680,7 +835,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -701,7 +856,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getApplication(GetApplicationArgs.builder()
-     *             .name("example")
+     *             .name("new-web-app")
      *             .build());
      * 
      *     }
@@ -726,7 +881,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -747,7 +902,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getApplication(GetApplicationArgs.builder()
-     *             .name("example")
+     *             .name("new-web-app")
      *             .build());
      * 
      *     }
@@ -772,7 +927,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -793,7 +948,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getApplication(GetApplicationArgs.builder()
-     *             .name("example")
+     *             .name("new-web-app")
      *             .build());
      * 
      *     }
@@ -818,7 +973,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -839,7 +994,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getApplicationGroup(GetApplicationGroupArgs.builder()
-     *             .name("production-apps")
+     *             .name("Production apps")
      *             .build());
      * 
      *     }
@@ -860,7 +1015,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -881,7 +1036,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getApplicationGroup(GetApplicationGroupArgs.builder()
-     *             .name("production-apps")
+     *             .name("Production apps")
      *             .build());
      * 
      *     }
@@ -902,7 +1057,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -923,7 +1078,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getApplicationGroup(GetApplicationGroupArgs.builder()
-     *             .name("production-apps")
+     *             .name("Production apps")
      *             .build());
      * 
      *     }
@@ -944,7 +1099,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -965,7 +1120,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getApplicationGroup(GetApplicationGroupArgs.builder()
-     *             .name("production-apps")
+     *             .name("Production apps")
      *             .build());
      * 
      *     }
@@ -986,7 +1141,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -1007,7 +1162,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getApplicationGroup(GetApplicationGroupArgs.builder()
-     *             .name("production-apps")
+     *             .name("Production apps")
      *             .build());
      * 
      *     }
@@ -1028,7 +1183,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -1049,7 +1204,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getApplicationGroup(GetApplicationGroupArgs.builder()
-     *             .name("production-apps")
+     *             .name("Production apps")
      *             .build());
      * 
      *     }
@@ -1070,7 +1225,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -1091,7 +1246,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getApplicationGroup(GetApplicationGroupArgs.builder()
-     *             .name("production-apps")
+     *             .name("Production apps")
      *             .build());
      * 
      *     }
@@ -1112,7 +1267,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -1153,7 +1308,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -1194,7 +1349,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -1235,7 +1390,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -1276,7 +1431,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -1317,7 +1472,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -1358,7 +1513,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -1399,7 +1554,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -1440,7 +1595,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -1481,7 +1636,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -1522,7 +1677,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -1562,7 +1717,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -1602,7 +1757,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -1642,7 +1797,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -1682,7 +1837,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -1716,13 +1871,1226 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getCatalogRelation:getCatalogRelation", TypeShape.of(GetCatalogRelationResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * A TLS certificate for the &#39;https&#39; services of your load balancers. You either upload the certificate, or we issue and renew it with Let&#39;s Encrypt. A certificate works in every availability zone.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetCertificateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getCertificate(GetCertificateArgs.builder()
+     *             .certificateType("managed")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetCertificateResult> getCertificate() {
+        return getCertificate(GetCertificateArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * A TLS certificate for the &#39;https&#39; services of your load balancers. You either upload the certificate, or we issue and renew it with Let&#39;s Encrypt. A certificate works in every availability zone.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetCertificateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getCertificate(GetCertificateArgs.builder()
+     *             .certificateType("managed")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetCertificateResult> getCertificatePlain() {
+        return getCertificatePlain(GetCertificatePlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * A TLS certificate for the &#39;https&#39; services of your load balancers. You either upload the certificate, or we issue and renew it with Let&#39;s Encrypt. A certificate works in every availability zone.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetCertificateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getCertificate(GetCertificateArgs.builder()
+     *             .certificateType("managed")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetCertificateResult> getCertificate(GetCertificateArgs args) {
+        return getCertificate(args, InvokeOptions.Empty);
+    }
+    /**
+     * A TLS certificate for the &#39;https&#39; services of your load balancers. You either upload the certificate, or we issue and renew it with Let&#39;s Encrypt. A certificate works in every availability zone.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetCertificateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getCertificate(GetCertificateArgs.builder()
+     *             .certificateType("managed")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetCertificateResult> getCertificatePlain(GetCertificatePlainArgs args) {
+        return getCertificatePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A TLS certificate for the &#39;https&#39; services of your load balancers. You either upload the certificate, or we issue and renew it with Let&#39;s Encrypt. A certificate works in every availability zone.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetCertificateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getCertificate(GetCertificateArgs.builder()
+     *             .certificateType("managed")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetCertificateResult> getCertificate(GetCertificateArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getCertificate:getCertificate", TypeShape.of(GetCertificateResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A TLS certificate for the &#39;https&#39; services of your load balancers. You either upload the certificate, or we issue and renew it with Let&#39;s Encrypt. A certificate works in every availability zone.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetCertificateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getCertificate(GetCertificateArgs.builder()
+     *             .certificateType("managed")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetCertificateResult> getCertificate(GetCertificateArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getCertificate:getCertificate", TypeShape.of(GetCertificateResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A TLS certificate for the &#39;https&#39; services of your load balancers. You either upload the certificate, or we issue and renew it with Let&#39;s Encrypt. A certificate works in every availability zone.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetCertificateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getCertificate(GetCertificateArgs.builder()
+     *             .certificateType("managed")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetCertificateResult> getCertificatePlain(GetCertificatePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getCertificate:getCertificate", TypeShape.of(GetCertificateResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetClickHouseArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getClickHouse(GetClickHouseArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetClickHouseResult> getClickHouse() {
+        return getClickHouse(GetClickHouseArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetClickHouseArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getClickHouse(GetClickHouseArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetClickHouseResult> getClickHousePlain() {
+        return getClickHousePlain(GetClickHousePlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetClickHouseArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getClickHouse(GetClickHouseArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetClickHouseResult> getClickHouse(GetClickHouseArgs args) {
+        return getClickHouse(args, InvokeOptions.Empty);
+    }
+    /**
+     * A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetClickHouseArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getClickHouse(GetClickHouseArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetClickHouseResult> getClickHousePlain(GetClickHousePlainArgs args) {
+        return getClickHousePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetClickHouseArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getClickHouse(GetClickHouseArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetClickHouseResult> getClickHouse(GetClickHouseArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getClickHouse:getClickHouse", TypeShape.of(GetClickHouseResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetClickHouseArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getClickHouse(GetClickHouseArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetClickHouseResult> getClickHouse(GetClickHouseArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getClickHouse:getClickHouse", TypeShape.of(GetClickHouseResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A managed ClickHouse instance. An instance runs on one node with no replicas, so snapshots are how you recover from data loss.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetClickHouseArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getClickHouse(GetClickHouseArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetClickHouseResult> getClickHousePlain(GetClickHousePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getClickHouse:getClickHouse", TypeShape.of(GetClickHouseResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetClickHouseScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getClickHouseScheduledSnapshot(GetClickHouseScheduledSnapshotArgs.builder()
+     *             .clickhouseId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetClickHouseScheduledSnapshotResult> getClickHouseScheduledSnapshot(GetClickHouseScheduledSnapshotArgs args) {
+        return getClickHouseScheduledSnapshot(args, InvokeOptions.Empty);
+    }
+    /**
+     * A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetClickHouseScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getClickHouseScheduledSnapshot(GetClickHouseScheduledSnapshotArgs.builder()
+     *             .clickhouseId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetClickHouseScheduledSnapshotResult> getClickHouseScheduledSnapshotPlain(GetClickHouseScheduledSnapshotPlainArgs args) {
+        return getClickHouseScheduledSnapshotPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetClickHouseScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getClickHouseScheduledSnapshot(GetClickHouseScheduledSnapshotArgs.builder()
+     *             .clickhouseId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetClickHouseScheduledSnapshotResult> getClickHouseScheduledSnapshot(GetClickHouseScheduledSnapshotArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getClickHouseScheduledSnapshot:getClickHouseScheduledSnapshot", TypeShape.of(GetClickHouseScheduledSnapshotResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetClickHouseScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getClickHouseScheduledSnapshot(GetClickHouseScheduledSnapshotArgs.builder()
+     *             .clickhouseId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetClickHouseScheduledSnapshotResult> getClickHouseScheduledSnapshot(GetClickHouseScheduledSnapshotArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getClickHouseScheduledSnapshot:getClickHouseScheduledSnapshot", TypeShape.of(GetClickHouseScheduledSnapshotResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A schedule that creates snapshots of a ClickHouse instance at a regular interval.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetClickHouseScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getClickHouseScheduledSnapshot(GetClickHouseScheduledSnapshotArgs.builder()
+     *             .clickhouseId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetClickHouseScheduledSnapshotResult> getClickHouseScheduledSnapshotPlain(GetClickHouseScheduledSnapshotPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getClickHouseScheduledSnapshot:getClickHouseScheduledSnapshot", TypeShape.of(GetClickHouseScheduledSnapshotResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A managed ClickHouse plan you can order.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetClickHouseTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getClickHouseType(GetClickHouseTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetClickHouseTypeResult> getClickHouseType(GetClickHouseTypeArgs args) {
+        return getClickHouseType(args, InvokeOptions.Empty);
+    }
+    /**
+     * A managed ClickHouse plan you can order.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetClickHouseTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getClickHouseType(GetClickHouseTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetClickHouseTypeResult> getClickHouseTypePlain(GetClickHouseTypePlainArgs args) {
+        return getClickHouseTypePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A managed ClickHouse plan you can order.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetClickHouseTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getClickHouseType(GetClickHouseTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetClickHouseTypeResult> getClickHouseType(GetClickHouseTypeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getClickHouseType:getClickHouseType", TypeShape.of(GetClickHouseTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A managed ClickHouse plan you can order.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetClickHouseTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getClickHouseType(GetClickHouseTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetClickHouseTypeResult> getClickHouseType(GetClickHouseTypeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getClickHouseType:getClickHouseType", TypeShape.of(GetClickHouseTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A managed ClickHouse plan you can order.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetClickHouseTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getClickHouseType(GetClickHouseTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetClickHouseTypeResult> getClickHouseTypePlain(GetClickHouseTypePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getClickHouseType:getClickHouseType", TypeShape.of(GetClickHouseTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A ClickHouse LTS version you can run a managed ClickHouse instance on.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetClickHouseVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getClickHouseVersion(GetClickHouseVersionArgs.builder()
+     *             .engineVersion("26.8")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetClickHouseVersionResult> getClickHouseVersion(GetClickHouseVersionArgs args) {
+        return getClickHouseVersion(args, InvokeOptions.Empty);
+    }
+    /**
+     * A ClickHouse LTS version you can run a managed ClickHouse instance on.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetClickHouseVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getClickHouseVersion(GetClickHouseVersionArgs.builder()
+     *             .engineVersion("26.8")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetClickHouseVersionResult> getClickHouseVersionPlain(GetClickHouseVersionPlainArgs args) {
+        return getClickHouseVersionPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A ClickHouse LTS version you can run a managed ClickHouse instance on.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetClickHouseVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getClickHouseVersion(GetClickHouseVersionArgs.builder()
+     *             .engineVersion("26.8")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetClickHouseVersionResult> getClickHouseVersion(GetClickHouseVersionArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getClickHouseVersion:getClickHouseVersion", TypeShape.of(GetClickHouseVersionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A ClickHouse LTS version you can run a managed ClickHouse instance on.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetClickHouseVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getClickHouseVersion(GetClickHouseVersionArgs.builder()
+     *             .engineVersion("26.8")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetClickHouseVersionResult> getClickHouseVersion(GetClickHouseVersionArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getClickHouseVersion:getClickHouseVersion", TypeShape.of(GetClickHouseVersionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A ClickHouse LTS version you can run a managed ClickHouse instance on.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetClickHouseVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getClickHouseVersion(GetClickHouseVersionArgs.builder()
+     *             .engineVersion("26.8")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetClickHouseVersionResult> getClickHouseVersionPlain(GetClickHouseVersionPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getClickHouseVersion:getClickHouseVersion", TypeShape.of(GetClickHouseVersionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * A Better Stack Collector agent that ingests logs, metrics, and traces from a host or cluster.
      * 
      * ## Example Usage
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -1743,7 +3111,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getCollector(GetCollectorArgs.builder()
-     *             .name("Production Kubernetes")
+     *             .name("Configured K8s Collector")
      *             .build());
      * 
      *     }
@@ -1764,7 +3132,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -1785,7 +3153,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getCollector(GetCollectorArgs.builder()
-     *             .name("Production Kubernetes")
+     *             .name("Configured K8s Collector")
      *             .build());
      * 
      *     }
@@ -1806,7 +3174,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -1827,7 +3195,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getCollector(GetCollectorArgs.builder()
-     *             .name("Production Kubernetes")
+     *             .name("Configured K8s Collector")
      *             .build());
      * 
      *     }
@@ -1848,7 +3216,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -1869,7 +3237,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getCollector(GetCollectorArgs.builder()
-     *             .name("Production Kubernetes")
+     *             .name("Configured K8s Collector")
      *             .build());
      * 
      *     }
@@ -1890,7 +3258,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -1911,7 +3279,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getCollector(GetCollectorArgs.builder()
-     *             .name("Production Kubernetes")
+     *             .name("Configured K8s Collector")
      *             .build());
      * 
      *     }
@@ -1932,7 +3300,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -1953,7 +3321,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getCollector(GetCollectorArgs.builder()
-     *             .name("Production Kubernetes")
+     *             .name("Configured K8s Collector")
      *             .build());
      * 
      *     }
@@ -1974,7 +3342,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -1995,7 +3363,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getCollector(GetCollectorArgs.builder()
-     *             .name("Production Kubernetes")
+     *             .name("Configured K8s Collector")
      *             .build());
      * 
      *     }
@@ -2016,7 +3384,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -2057,7 +3425,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -2098,7 +3466,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -2139,7 +3507,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -2180,7 +3548,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -2221,7 +3589,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -2261,7 +3629,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -2301,7 +3669,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -2341,7 +3709,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -2381,7 +3749,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -2421,7 +3789,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -2463,7 +3831,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -2505,7 +3873,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -2547,7 +3915,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -2589,7 +3957,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -2631,7 +3999,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -2673,7 +4041,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -2715,7 +4083,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -2737,7 +4105,7 @@ public final class BetterstackFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getDashboardChart(GetDashboardChartArgs.builder()
      *             .dashboardId("12345")
-     *             .name("CPU Usage")
+     *             .name("Errors")
      *             .build());
      * 
      *     }
@@ -2758,7 +4126,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -2780,7 +4148,7 @@ public final class BetterstackFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getDashboardChart(GetDashboardChartArgs.builder()
      *             .dashboardId("12345")
-     *             .name("CPU Usage")
+     *             .name("Errors")
      *             .build());
      * 
      *     }
@@ -2801,7 +4169,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -2823,7 +4191,7 @@ public final class BetterstackFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getDashboardChart(GetDashboardChartArgs.builder()
      *             .dashboardId("12345")
-     *             .name("CPU Usage")
+     *             .name("Errors")
      *             .build());
      * 
      *     }
@@ -2844,7 +4212,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -2866,7 +4234,7 @@ public final class BetterstackFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getDashboardChart(GetDashboardChartArgs.builder()
      *             .dashboardId("12345")
-     *             .name("CPU Usage")
+     *             .name("Errors")
      *             .build());
      * 
      *     }
@@ -2887,7 +4255,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -2909,7 +4277,7 @@ public final class BetterstackFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getDashboardChart(GetDashboardChartArgs.builder()
      *             .dashboardId("12345")
-     *             .name("CPU Usage")
+     *             .name("Errors")
      *             .build());
      * 
      *     }
@@ -2930,7 +4298,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -2972,7 +4340,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -3014,7 +4382,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -3056,7 +4424,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -3098,7 +4466,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -3140,7 +4508,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -3182,7 +4550,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -3224,7 +4592,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -3246,7 +4614,7 @@ public final class BetterstackFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getDashboardSection(GetDashboardSectionArgs.builder()
      *             .dashboardId("12345")
-     *             .name("Key Metrics")
+     *             .name("Errors")
      *             .build());
      * 
      *     }
@@ -3267,7 +4635,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -3289,7 +4657,7 @@ public final class BetterstackFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getDashboardSection(GetDashboardSectionArgs.builder()
      *             .dashboardId("12345")
-     *             .name("Key Metrics")
+     *             .name("Errors")
      *             .build());
      * 
      *     }
@@ -3310,7 +4678,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -3332,7 +4700,7 @@ public final class BetterstackFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getDashboardSection(GetDashboardSectionArgs.builder()
      *             .dashboardId("12345")
-     *             .name("Key Metrics")
+     *             .name("Errors")
      *             .build());
      * 
      *     }
@@ -3353,7 +4721,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -3375,7 +4743,7 @@ public final class BetterstackFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getDashboardSection(GetDashboardSectionArgs.builder()
      *             .dashboardId("12345")
-     *             .name("Key Metrics")
+     *             .name("Errors")
      *             .build());
      * 
      *     }
@@ -3396,7 +4764,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -3418,7 +4786,7 @@ public final class BetterstackFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getDashboardSection(GetDashboardSectionArgs.builder()
      *             .dashboardId("12345")
-     *             .name("Key Metrics")
+     *             .name("Errors")
      *             .build());
      * 
      *     }
@@ -3433,7 +4801,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getDashboardSection:getDashboardSection", TypeShape.of(GetDashboardSectionResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A prebuilt dashboard template that can be exported and imported to create a dashboard.
+     * A prebuilt dashboard template you can create a dashboard from.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -3441,7 +4809,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -3477,7 +4845,7 @@ public final class BetterstackFunctions {
         return getDashboardTemplate(GetDashboardTemplateArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * A prebuilt dashboard template that can be exported and imported to create a dashboard.
+     * A prebuilt dashboard template you can create a dashboard from.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -3485,7 +4853,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -3521,7 +4889,7 @@ public final class BetterstackFunctions {
         return getDashboardTemplatePlain(GetDashboardTemplatePlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * A prebuilt dashboard template that can be exported and imported to create a dashboard.
+     * A prebuilt dashboard template you can create a dashboard from.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -3529,7 +4897,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -3565,7 +4933,7 @@ public final class BetterstackFunctions {
         return getDashboardTemplate(args, InvokeOptions.Empty);
     }
     /**
-     * A prebuilt dashboard template that can be exported and imported to create a dashboard.
+     * A prebuilt dashboard template you can create a dashboard from.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -3573,7 +4941,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -3609,7 +4977,7 @@ public final class BetterstackFunctions {
         return getDashboardTemplatePlain(args, InvokeOptions.Empty);
     }
     /**
-     * A prebuilt dashboard template that can be exported and imported to create a dashboard.
+     * A prebuilt dashboard template you can create a dashboard from.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -3617,7 +4985,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -3653,7 +5021,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getDashboardTemplate:getDashboardTemplate", TypeShape.of(GetDashboardTemplateResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A prebuilt dashboard template that can be exported and imported to create a dashboard.
+     * A prebuilt dashboard template you can create a dashboard from.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -3661,7 +5029,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -3697,7 +5065,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getDashboardTemplate:getDashboardTemplate", TypeShape.of(GetDashboardTemplateResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A prebuilt dashboard template that can be exported and imported to create a dashboard.
+     * A prebuilt dashboard template you can create a dashboard from.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -3705,7 +5073,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -3749,7 +5117,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -3793,7 +5161,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -3837,7 +5205,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -3881,7 +5249,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -3925,7 +5293,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -3969,7 +5337,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -4013,7 +5381,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -4055,7 +5423,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -4095,7 +5463,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -4135,7 +5503,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -4175,7 +5543,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -4215,7 +5583,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -4255,7 +5623,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -4295,7 +5663,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -4335,7 +5703,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -4375,7 +5743,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -4415,7 +5783,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -4455,7 +5823,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -4495,7 +5863,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -4535,7 +5903,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -4575,7 +5943,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -4615,7 +5983,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -4655,7 +6023,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -4695,7 +6063,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -4735,7 +6103,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -4775,7 +6143,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -4815,7 +6183,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -4855,7 +6223,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -4876,7 +6244,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getEscalationPolicy(GetEscalationPolicyArgs.builder()
-     *             .name("Standard Escalation Policy")
+     *             .name("On-call, then the whole team")
      *             .build());
      * 
      *     }
@@ -4897,7 +6265,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -4918,7 +6286,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getEscalationPolicy(GetEscalationPolicyArgs.builder()
-     *             .name("Standard Escalation Policy")
+     *             .name("On-call, then the whole team")
      *             .build());
      * 
      *     }
@@ -4939,7 +6307,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -4960,7 +6328,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getEscalationPolicy(GetEscalationPolicyArgs.builder()
-     *             .name("Standard Escalation Policy")
+     *             .name("On-call, then the whole team")
      *             .build());
      * 
      *     }
@@ -4981,7 +6349,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -5002,7 +6370,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getEscalationPolicy(GetEscalationPolicyArgs.builder()
-     *             .name("Standard Escalation Policy")
+     *             .name("On-call, then the whole team")
      *             .build());
      * 
      *     }
@@ -5023,7 +6391,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -5044,7 +6412,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getEscalationPolicy(GetEscalationPolicyArgs.builder()
-     *             .name("Standard Escalation Policy")
+     *             .name("On-call, then the whole team")
      *             .build());
      * 
      *     }
@@ -5065,7 +6433,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -5086,7 +6454,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getEscalationPolicy(GetEscalationPolicyArgs.builder()
-     *             .name("Standard Escalation Policy")
+     *             .name("On-call, then the whole team")
      *             .build());
      * 
      *     }
@@ -5107,7 +6475,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -5128,7 +6496,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getEscalationPolicy(GetEscalationPolicyArgs.builder()
-     *             .name("Standard Escalation Policy")
+     *             .name("On-call, then the whole team")
      *             .build());
      * 
      *     }
@@ -5149,7 +6517,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -5189,7 +6557,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -5229,7 +6597,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -5269,7 +6637,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -5309,7 +6677,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -5349,7 +6717,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -5370,7 +6738,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getExploration(GetExplorationArgs.builder()
-     *             .explorationGroupId("456")
+     *             .name("Error Rate Analysis")
      *             .build());
      * 
      *     }
@@ -5391,7 +6759,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -5412,7 +6780,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getExploration(GetExplorationArgs.builder()
-     *             .explorationGroupId("456")
+     *             .name("Error Rate Analysis")
      *             .build());
      * 
      *     }
@@ -5433,7 +6801,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -5454,7 +6822,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getExploration(GetExplorationArgs.builder()
-     *             .explorationGroupId("456")
+     *             .name("Error Rate Analysis")
      *             .build());
      * 
      *     }
@@ -5475,7 +6843,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -5496,7 +6864,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getExploration(GetExplorationArgs.builder()
-     *             .explorationGroupId("456")
+     *             .name("Error Rate Analysis")
      *             .build());
      * 
      *     }
@@ -5517,7 +6885,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -5538,7 +6906,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getExploration(GetExplorationArgs.builder()
-     *             .explorationGroupId("456")
+     *             .name("Error Rate Analysis")
      *             .build());
      * 
      *     }
@@ -5559,7 +6927,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -5580,7 +6948,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getExploration(GetExplorationArgs.builder()
-     *             .explorationGroupId("456")
+     *             .name("Error Rate Analysis")
      *             .build());
      * 
      *     }
@@ -5601,7 +6969,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -5622,7 +6990,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getExploration(GetExplorationArgs.builder()
-     *             .explorationGroupId("456")
+     *             .name("Error Rate Analysis")
      *             .build());
      * 
      *     }
@@ -5643,7 +7011,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -5685,7 +7053,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -5727,7 +7095,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -5769,7 +7137,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -5811,7 +7179,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -5853,7 +7221,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -5895,7 +7263,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -5937,7 +7305,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -5959,7 +7327,7 @@ public final class BetterstackFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getExtractedMetric(GetExtractedMetricArgs.builder()
      *             .sourceId("12345")
-     *             .name("level")
+     *             .name("duration_ms")
      *             .build());
      * 
      *     }
@@ -5980,7 +7348,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -6002,7 +7370,7 @@ public final class BetterstackFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getExtractedMetric(GetExtractedMetricArgs.builder()
      *             .sourceId("12345")
-     *             .name("level")
+     *             .name("duration_ms")
      *             .build());
      * 
      *     }
@@ -6023,7 +7391,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -6045,7 +7413,7 @@ public final class BetterstackFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getExtractedMetric(GetExtractedMetricArgs.builder()
      *             .sourceId("12345")
-     *             .name("level")
+     *             .name("duration_ms")
      *             .build());
      * 
      *     }
@@ -6066,7 +7434,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -6088,7 +7456,7 @@ public final class BetterstackFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getExtractedMetric(GetExtractedMetricArgs.builder()
      *             .sourceId("12345")
-     *             .name("level")
+     *             .name("duration_ms")
      *             .build());
      * 
      *     }
@@ -6109,7 +7477,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -6131,7 +7499,7 @@ public final class BetterstackFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getExtractedMetric(GetExtractedMetricArgs.builder()
      *             .sourceId("12345")
-     *             .name("level")
+     *             .name("duration_ms")
      *             .build());
      * 
      *     }
@@ -6146,6 +7514,411 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getExtractedMetric:getExtractedMetric", TypeShape.of(GetExtractedMetricResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * A firewall is a named set of inbound and outbound rules that you can attach to servers.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetFirewallArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getFirewall(GetFirewallArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetFirewallResult> getFirewall(GetFirewallArgs args) {
+        return getFirewall(args, InvokeOptions.Empty);
+    }
+    /**
+     * A firewall is a named set of inbound and outbound rules that you can attach to servers.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetFirewallArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getFirewall(GetFirewallArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetFirewallResult> getFirewallPlain(GetFirewallPlainArgs args) {
+        return getFirewallPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A firewall is a named set of inbound and outbound rules that you can attach to servers.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetFirewallArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getFirewall(GetFirewallArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetFirewallResult> getFirewall(GetFirewallArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getFirewall:getFirewall", TypeShape.of(GetFirewallResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A firewall is a named set of inbound and outbound rules that you can attach to servers.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetFirewallArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getFirewall(GetFirewallArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetFirewallResult> getFirewall(GetFirewallArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getFirewall:getFirewall", TypeShape.of(GetFirewallResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A firewall is a named set of inbound and outbound rules that you can attach to servers.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetFirewallArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getFirewall(GetFirewallArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetFirewallResult> getFirewallPlain(GetFirewallPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getFirewall:getFirewall", TypeShape.of(GetFirewallResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetFirewallRuleArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getFirewallRule(GetFirewallRuleArgs.builder()
+     *             .firewallId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetFirewallRuleResult> getFirewallRule(GetFirewallRuleArgs args) {
+        return getFirewallRule(args, InvokeOptions.Empty);
+    }
+    /**
+     * A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetFirewallRuleArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getFirewallRule(GetFirewallRuleArgs.builder()
+     *             .firewallId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetFirewallRuleResult> getFirewallRulePlain(GetFirewallRulePlainArgs args) {
+        return getFirewallRulePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetFirewallRuleArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getFirewallRule(GetFirewallRuleArgs.builder()
+     *             .firewallId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetFirewallRuleResult> getFirewallRule(GetFirewallRuleArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getFirewallRule:getFirewallRule", TypeShape.of(GetFirewallRuleResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetFirewallRuleArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getFirewallRule(GetFirewallRuleArgs.builder()
+     *             .firewallId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetFirewallRuleResult> getFirewallRule(GetFirewallRuleArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getFirewallRule:getFirewallRule", TypeShape.of(GetFirewallRuleResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A rule in a firewall, with a direction, a protocol, the addresses it applies to and a port range.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetFirewallRuleArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getFirewallRule(GetFirewallRuleArgs.builder()
+     *             .firewallId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetFirewallRuleResult> getFirewallRulePlain(GetFirewallRulePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getFirewallRule:getFirewallRule", TypeShape.of(GetFirewallRuleResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * A Google Cloud metric a GCP source can collect, and whether its metric filters collect it.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
@@ -6154,7 +7927,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -6199,7 +7972,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -6244,7 +8017,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -6289,7 +8062,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -6334,7 +8107,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -6377,7 +8150,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -6398,7 +8171,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getHeartbeat(GetHeartbeatArgs.builder()
-     *             .name("Testing heartbeat")
+     *             .name("Nightly database backup")
      *             .build());
      * 
      *     }
@@ -6419,7 +8192,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -6440,7 +8213,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getHeartbeat(GetHeartbeatArgs.builder()
-     *             .name("Testing heartbeat")
+     *             .name("Nightly database backup")
      *             .build());
      * 
      *     }
@@ -6461,7 +8234,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -6482,7 +8255,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getHeartbeat(GetHeartbeatArgs.builder()
-     *             .name("Testing heartbeat")
+     *             .name("Nightly database backup")
      *             .build());
      * 
      *     }
@@ -6503,7 +8276,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -6524,7 +8297,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getHeartbeat(GetHeartbeatArgs.builder()
-     *             .name("Testing heartbeat")
+     *             .name("Nightly database backup")
      *             .build());
      * 
      *     }
@@ -6545,7 +8318,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -6566,7 +8339,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getHeartbeat(GetHeartbeatArgs.builder()
-     *             .name("Testing heartbeat")
+     *             .name("Nightly database backup")
      *             .build());
      * 
      *     }
@@ -6587,7 +8360,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -6608,7 +8381,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getHeartbeat(GetHeartbeatArgs.builder()
-     *             .name("Testing heartbeat")
+     *             .name("Nightly database backup")
      *             .build());
      * 
      *     }
@@ -6629,7 +8402,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -6650,7 +8423,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getHeartbeat(GetHeartbeatArgs.builder()
-     *             .name("Testing heartbeat")
+     *             .name("Nightly database backup")
      *             .build());
      * 
      *     }
@@ -6671,7 +8444,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -6711,7 +8484,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -6751,7 +8524,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -6791,7 +8564,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -6831,7 +8604,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -6865,13 +8638,223 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getHeartbeatGroup:getHeartbeatGroup", TypeShape.of(GetHeartbeatGroupResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * An operating system image a server can be created from.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetImageArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getImage(GetImageArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetImageResult> getImage(GetImageArgs args) {
+        return getImage(args, InvokeOptions.Empty);
+    }
+    /**
+     * An operating system image a server can be created from.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetImageArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getImage(GetImageArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetImageResult> getImagePlain(GetImagePlainArgs args) {
+        return getImagePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * An operating system image a server can be created from.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetImageArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getImage(GetImageArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetImageResult> getImage(GetImageArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getImage:getImage", TypeShape.of(GetImageResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * An operating system image a server can be created from.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetImageArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getImage(GetImageArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetImageResult> getImage(GetImageArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getImage:getImage", TypeShape.of(GetImageResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * An operating system image a server can be created from.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetImageArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getImage(GetImageArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetImageResult> getImagePlain(GetImagePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getImage:getImage", TypeShape.of(GetImageResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * An Amazon SNS integration opens incidents from the notifications your Amazon SNS topic sends. Rules you set decide which notifications open, acknowledge or resolve an incident.
      * 
      * ## Example Usage
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -6913,7 +8896,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -6955,7 +8938,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -6997,7 +8980,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -7039,7 +9022,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -7081,7 +9064,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -7123,7 +9106,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -7165,7 +9148,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -7205,7 +9188,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -7245,7 +9228,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -7285,7 +9268,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -7325,7 +9308,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -7365,7 +9348,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -7405,7 +9388,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -7445,7 +9428,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -7485,7 +9468,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -7525,7 +9508,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -7565,7 +9548,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -7605,7 +9588,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -7645,7 +9628,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -7685,7 +9668,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -7725,7 +9708,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -7765,7 +9748,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -7805,7 +9788,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -7845,7 +9828,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -7885,7 +9868,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -7925,7 +9908,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -7965,7 +9948,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -8005,7 +9988,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -8045,7 +10028,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -8085,7 +10068,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -8125,7 +10108,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -8165,7 +10148,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -8205,7 +10188,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -8245,7 +10228,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -8285,7 +10268,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -8325,7 +10308,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -8365,7 +10348,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -8405,7 +10388,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -8445,7 +10428,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -8485,7 +10468,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -8525,7 +10508,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -8565,7 +10548,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -8607,7 +10590,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -8649,7 +10632,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -8691,7 +10674,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -8733,7 +10716,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -8775,7 +10758,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -8817,7 +10800,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -8859,7 +10842,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -8899,7 +10882,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -8939,7 +10922,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -8979,7 +10962,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -9019,7 +11002,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -9059,7 +11042,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -9099,7 +11082,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -9139,7 +11122,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -9179,7 +11162,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -9219,7 +11202,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -9259,7 +11242,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -9299,7 +11282,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -9339,7 +11322,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -9379,7 +11362,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -9419,7 +11402,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -9459,7 +11442,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -9499,7 +11482,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -9539,7 +11522,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -9579,7 +11562,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -9619,7 +11602,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -9659,7 +11642,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -9699,7 +11682,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -9739,7 +11722,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -9779,7 +11762,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -9819,7 +11802,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -9859,7 +11842,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -9899,7 +11882,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -9939,7 +11922,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -9979,7 +11962,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -10019,7 +12002,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -10059,7 +12042,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -10099,7 +12082,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -10139,7 +12122,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -10179,7 +12162,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -10219,7 +12202,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -10261,7 +12244,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -10305,7 +12288,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -10349,7 +12332,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -10393,7 +12376,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -10437,7 +12420,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -10481,7 +12464,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -10525,7 +12508,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -10567,7 +12550,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -10607,7 +12590,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -10647,7 +12630,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -10687,7 +12670,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -10727,7 +12710,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -10769,7 +12752,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -10812,7 +12795,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -10855,7 +12838,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -10898,7 +12881,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -10941,7 +12924,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -10984,7 +12967,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -11027,7 +13010,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -11062,13 +13045,2965 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getIpList:getIpList", TypeShape.of(GetIpListResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * A managed Kafka cluster in KRaft mode, with one or three equal brokers.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafka(GetKafkaArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetKafkaResult> getKafka() {
+        return getKafka(GetKafkaArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * A managed Kafka cluster in KRaft mode, with one or three equal brokers.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafka(GetKafkaArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetKafkaResult> getKafkaPlain() {
+        return getKafkaPlain(GetKafkaPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * A managed Kafka cluster in KRaft mode, with one or three equal brokers.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafka(GetKafkaArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetKafkaResult> getKafka(GetKafkaArgs args) {
+        return getKafka(args, InvokeOptions.Empty);
+    }
+    /**
+     * A managed Kafka cluster in KRaft mode, with one or three equal brokers.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafka(GetKafkaArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetKafkaResult> getKafkaPlain(GetKafkaPlainArgs args) {
+        return getKafkaPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A managed Kafka cluster in KRaft mode, with one or three equal brokers.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafka(GetKafkaArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetKafkaResult> getKafka(GetKafkaArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getKafka:getKafka", TypeShape.of(GetKafkaResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A managed Kafka cluster in KRaft mode, with one or three equal brokers.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafka(GetKafkaArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetKafkaResult> getKafka(GetKafkaArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getKafka:getKafka", TypeShape.of(GetKafkaResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A managed Kafka cluster in KRaft mode, with one or three equal brokers.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafka(GetKafkaArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetKafkaResult> getKafkaPlain(GetKafkaPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getKafka:getKafka", TypeShape.of(GetKafkaResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A topic on a managed Kafka cluster. Create topics here, since clients can&#39;t create them on the cluster.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaTopicArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafkaTopic(GetKafkaTopicArgs.builder()
+     *             .kafkaId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKafkaTopicResult> getKafkaTopic(GetKafkaTopicArgs args) {
+        return getKafkaTopic(args, InvokeOptions.Empty);
+    }
+    /**
+     * A topic on a managed Kafka cluster. Create topics here, since clients can&#39;t create them on the cluster.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaTopicArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafkaTopic(GetKafkaTopicArgs.builder()
+     *             .kafkaId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetKafkaTopicResult> getKafkaTopicPlain(GetKafkaTopicPlainArgs args) {
+        return getKafkaTopicPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A topic on a managed Kafka cluster. Create topics here, since clients can&#39;t create them on the cluster.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaTopicArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafkaTopic(GetKafkaTopicArgs.builder()
+     *             .kafkaId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKafkaTopicResult> getKafkaTopic(GetKafkaTopicArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getKafkaTopic:getKafkaTopic", TypeShape.of(GetKafkaTopicResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A topic on a managed Kafka cluster. Create topics here, since clients can&#39;t create them on the cluster.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaTopicArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafkaTopic(GetKafkaTopicArgs.builder()
+     *             .kafkaId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKafkaTopicResult> getKafkaTopic(GetKafkaTopicArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getKafkaTopic:getKafkaTopic", TypeShape.of(GetKafkaTopicResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A topic on a managed Kafka cluster. Create topics here, since clients can&#39;t create them on the cluster.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaTopicArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafkaTopic(GetKafkaTopicArgs.builder()
+     *             .kafkaId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetKafkaTopicResult> getKafkaTopicPlain(GetKafkaTopicPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getKafkaTopic:getKafkaTopic", TypeShape.of(GetKafkaTopicResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A size of managed Kafka cluster you can order.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafkaType(GetKafkaTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKafkaTypeResult> getKafkaType(GetKafkaTypeArgs args) {
+        return getKafkaType(args, InvokeOptions.Empty);
+    }
+    /**
+     * A size of managed Kafka cluster you can order.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafkaType(GetKafkaTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetKafkaTypeResult> getKafkaTypePlain(GetKafkaTypePlainArgs args) {
+        return getKafkaTypePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A size of managed Kafka cluster you can order.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafkaType(GetKafkaTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKafkaTypeResult> getKafkaType(GetKafkaTypeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getKafkaType:getKafkaType", TypeShape.of(GetKafkaTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A size of managed Kafka cluster you can order.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafkaType(GetKafkaTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKafkaTypeResult> getKafkaType(GetKafkaTypeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getKafkaType:getKafkaType", TypeShape.of(GetKafkaTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A size of managed Kafka cluster you can order.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafkaType(GetKafkaTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetKafkaTypeResult> getKafkaTypePlain(GetKafkaTypePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getKafkaType:getKafkaType", TypeShape.of(GetKafkaTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A user of a Kafka cluster that clients sign in as with SCRAM, with the topics it can use.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaUserArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafkaUser(GetKafkaUserArgs.builder()
+     *             .kafkaId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKafkaUserResult> getKafkaUser(GetKafkaUserArgs args) {
+        return getKafkaUser(args, InvokeOptions.Empty);
+    }
+    /**
+     * A user of a Kafka cluster that clients sign in as with SCRAM, with the topics it can use.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaUserArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafkaUser(GetKafkaUserArgs.builder()
+     *             .kafkaId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetKafkaUserResult> getKafkaUserPlain(GetKafkaUserPlainArgs args) {
+        return getKafkaUserPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A user of a Kafka cluster that clients sign in as with SCRAM, with the topics it can use.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaUserArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafkaUser(GetKafkaUserArgs.builder()
+     *             .kafkaId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKafkaUserResult> getKafkaUser(GetKafkaUserArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getKafkaUser:getKafkaUser", TypeShape.of(GetKafkaUserResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A user of a Kafka cluster that clients sign in as with SCRAM, with the topics it can use.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaUserArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafkaUser(GetKafkaUserArgs.builder()
+     *             .kafkaId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKafkaUserResult> getKafkaUser(GetKafkaUserArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getKafkaUser:getKafkaUser", TypeShape.of(GetKafkaUserResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A user of a Kafka cluster that clients sign in as with SCRAM, with the topics it can use.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaUserArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafkaUser(GetKafkaUserArgs.builder()
+     *             .kafkaId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetKafkaUserResult> getKafkaUserPlain(GetKafkaUserPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getKafkaUser:getKafkaUser", TypeShape.of(GetKafkaUserResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A Kafka version you can run a new cluster on or upgrade to.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafkaVersion(GetKafkaVersionArgs.builder()
+     *             .engineVersion("4.4")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKafkaVersionResult> getKafkaVersion(GetKafkaVersionArgs args) {
+        return getKafkaVersion(args, InvokeOptions.Empty);
+    }
+    /**
+     * A Kafka version you can run a new cluster on or upgrade to.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafkaVersion(GetKafkaVersionArgs.builder()
+     *             .engineVersion("4.4")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetKafkaVersionResult> getKafkaVersionPlain(GetKafkaVersionPlainArgs args) {
+        return getKafkaVersionPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A Kafka version you can run a new cluster on or upgrade to.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafkaVersion(GetKafkaVersionArgs.builder()
+     *             .engineVersion("4.4")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKafkaVersionResult> getKafkaVersion(GetKafkaVersionArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getKafkaVersion:getKafkaVersion", TypeShape.of(GetKafkaVersionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A Kafka version you can run a new cluster on or upgrade to.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafkaVersion(GetKafkaVersionArgs.builder()
+     *             .engineVersion("4.4")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKafkaVersionResult> getKafkaVersion(GetKafkaVersionArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getKafkaVersion:getKafkaVersion", TypeShape.of(GetKafkaVersionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A Kafka version you can run a new cluster on or upgrade to.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKafkaVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKafkaVersion(GetKafkaVersionArgs.builder()
+     *             .engineVersion("4.4")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetKafkaVersionResult> getKafkaVersionPlain(GetKafkaVersionPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getKafkaVersion:getKafkaVersion", TypeShape.of(GetKafkaVersionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A managed Kubernetes cluster, with a control plane and groups of workers in `nodePools`. The control plane runs on a single server.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKubernetesClusterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKubernetesCluster(GetKubernetesClusterArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetKubernetesClusterResult> getKubernetesCluster() {
+        return getKubernetesCluster(GetKubernetesClusterArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * A managed Kubernetes cluster, with a control plane and groups of workers in `nodePools`. The control plane runs on a single server.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKubernetesClusterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKubernetesCluster(GetKubernetesClusterArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetKubernetesClusterResult> getKubernetesClusterPlain() {
+        return getKubernetesClusterPlain(GetKubernetesClusterPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * A managed Kubernetes cluster, with a control plane and groups of workers in `nodePools`. The control plane runs on a single server.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKubernetesClusterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKubernetesCluster(GetKubernetesClusterArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetKubernetesClusterResult> getKubernetesCluster(GetKubernetesClusterArgs args) {
+        return getKubernetesCluster(args, InvokeOptions.Empty);
+    }
+    /**
+     * A managed Kubernetes cluster, with a control plane and groups of workers in `nodePools`. The control plane runs on a single server.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKubernetesClusterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKubernetesCluster(GetKubernetesClusterArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetKubernetesClusterResult> getKubernetesClusterPlain(GetKubernetesClusterPlainArgs args) {
+        return getKubernetesClusterPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A managed Kubernetes cluster, with a control plane and groups of workers in `nodePools`. The control plane runs on a single server.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKubernetesClusterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKubernetesCluster(GetKubernetesClusterArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetKubernetesClusterResult> getKubernetesCluster(GetKubernetesClusterArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getKubernetesCluster:getKubernetesCluster", TypeShape.of(GetKubernetesClusterResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A managed Kubernetes cluster, with a control plane and groups of workers in `nodePools`. The control plane runs on a single server.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKubernetesClusterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKubernetesCluster(GetKubernetesClusterArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetKubernetesClusterResult> getKubernetesCluster(GetKubernetesClusterArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getKubernetesCluster:getKubernetesCluster", TypeShape.of(GetKubernetesClusterResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A managed Kubernetes cluster, with a control plane and groups of workers in `nodePools`. The control plane runs on a single server.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKubernetesClusterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKubernetesCluster(GetKubernetesClusterArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetKubernetesClusterResult> getKubernetesClusterPlain(GetKubernetesClusterPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getKubernetesCluster:getKubernetesCluster", TypeShape.of(GetKubernetesClusterResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A group of workers in a Kubernetes cluster, all of one server type. You add, scale and remove workers through the cluster&#39;s node pools.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKubernetesNodePoolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKubernetesNodePool(GetKubernetesNodePoolArgs.builder()
+     *             .kubernetesClusterId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKubernetesNodePoolResult> getKubernetesNodePool(GetKubernetesNodePoolArgs args) {
+        return getKubernetesNodePool(args, InvokeOptions.Empty);
+    }
+    /**
+     * A group of workers in a Kubernetes cluster, all of one server type. You add, scale and remove workers through the cluster&#39;s node pools.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKubernetesNodePoolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKubernetesNodePool(GetKubernetesNodePoolArgs.builder()
+     *             .kubernetesClusterId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetKubernetesNodePoolResult> getKubernetesNodePoolPlain(GetKubernetesNodePoolPlainArgs args) {
+        return getKubernetesNodePoolPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A group of workers in a Kubernetes cluster, all of one server type. You add, scale and remove workers through the cluster&#39;s node pools.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKubernetesNodePoolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKubernetesNodePool(GetKubernetesNodePoolArgs.builder()
+     *             .kubernetesClusterId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKubernetesNodePoolResult> getKubernetesNodePool(GetKubernetesNodePoolArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getKubernetesNodePool:getKubernetesNodePool", TypeShape.of(GetKubernetesNodePoolResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A group of workers in a Kubernetes cluster, all of one server type. You add, scale and remove workers through the cluster&#39;s node pools.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKubernetesNodePoolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKubernetesNodePool(GetKubernetesNodePoolArgs.builder()
+     *             .kubernetesClusterId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKubernetesNodePoolResult> getKubernetesNodePool(GetKubernetesNodePoolArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getKubernetesNodePool:getKubernetesNodePool", TypeShape.of(GetKubernetesNodePoolResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A group of workers in a Kubernetes cluster, all of one server type. You add, scale and remove workers through the cluster&#39;s node pools.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKubernetesNodePoolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKubernetesNodePool(GetKubernetesNodePoolArgs.builder()
+     *             .kubernetesClusterId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetKubernetesNodePoolResult> getKubernetesNodePoolPlain(GetKubernetesNodePoolPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getKubernetesNodePool:getKubernetesNodePool", TypeShape.of(GetKubernetesNodePoolResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A schedule that creates snapshots of a Kubernetes cluster&#39;s control plane.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKubernetesScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKubernetesScheduledSnapshot(GetKubernetesScheduledSnapshotArgs.builder()
+     *             .kubernetesClusterId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKubernetesScheduledSnapshotResult> getKubernetesScheduledSnapshot(GetKubernetesScheduledSnapshotArgs args) {
+        return getKubernetesScheduledSnapshot(args, InvokeOptions.Empty);
+    }
+    /**
+     * A schedule that creates snapshots of a Kubernetes cluster&#39;s control plane.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKubernetesScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKubernetesScheduledSnapshot(GetKubernetesScheduledSnapshotArgs.builder()
+     *             .kubernetesClusterId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetKubernetesScheduledSnapshotResult> getKubernetesScheduledSnapshotPlain(GetKubernetesScheduledSnapshotPlainArgs args) {
+        return getKubernetesScheduledSnapshotPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A schedule that creates snapshots of a Kubernetes cluster&#39;s control plane.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKubernetesScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKubernetesScheduledSnapshot(GetKubernetesScheduledSnapshotArgs.builder()
+     *             .kubernetesClusterId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKubernetesScheduledSnapshotResult> getKubernetesScheduledSnapshot(GetKubernetesScheduledSnapshotArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getKubernetesScheduledSnapshot:getKubernetesScheduledSnapshot", TypeShape.of(GetKubernetesScheduledSnapshotResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A schedule that creates snapshots of a Kubernetes cluster&#39;s control plane.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKubernetesScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKubernetesScheduledSnapshot(GetKubernetesScheduledSnapshotArgs.builder()
+     *             .kubernetesClusterId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKubernetesScheduledSnapshotResult> getKubernetesScheduledSnapshot(GetKubernetesScheduledSnapshotArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getKubernetesScheduledSnapshot:getKubernetesScheduledSnapshot", TypeShape.of(GetKubernetesScheduledSnapshotResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A schedule that creates snapshots of a Kubernetes cluster&#39;s control plane.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKubernetesScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKubernetesScheduledSnapshot(GetKubernetesScheduledSnapshotArgs.builder()
+     *             .kubernetesClusterId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetKubernetesScheduledSnapshotResult> getKubernetesScheduledSnapshotPlain(GetKubernetesScheduledSnapshotPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getKubernetesScheduledSnapshot:getKubernetesScheduledSnapshot", TypeShape.of(GetKubernetesScheduledSnapshotResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A Kubernetes minor version you can run a cluster on, and the exact build we install for it.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKubernetesVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKubernetesVersion(GetKubernetesVersionArgs.builder()
+     *             .version("1.37")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKubernetesVersionResult> getKubernetesVersion(GetKubernetesVersionArgs args) {
+        return getKubernetesVersion(args, InvokeOptions.Empty);
+    }
+    /**
+     * A Kubernetes minor version you can run a cluster on, and the exact build we install for it.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKubernetesVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKubernetesVersion(GetKubernetesVersionArgs.builder()
+     *             .version("1.37")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetKubernetesVersionResult> getKubernetesVersionPlain(GetKubernetesVersionPlainArgs args) {
+        return getKubernetesVersionPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A Kubernetes minor version you can run a cluster on, and the exact build we install for it.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKubernetesVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKubernetesVersion(GetKubernetesVersionArgs.builder()
+     *             .version("1.37")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKubernetesVersionResult> getKubernetesVersion(GetKubernetesVersionArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getKubernetesVersion:getKubernetesVersion", TypeShape.of(GetKubernetesVersionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A Kubernetes minor version you can run a cluster on, and the exact build we install for it.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKubernetesVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKubernetesVersion(GetKubernetesVersionArgs.builder()
+     *             .version("1.37")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKubernetesVersionResult> getKubernetesVersion(GetKubernetesVersionArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getKubernetesVersion:getKubernetesVersion", TypeShape.of(GetKubernetesVersionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A Kubernetes minor version you can run a cluster on, and the exact build we install for it.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetKubernetesVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getKubernetesVersion(GetKubernetesVersionArgs.builder()
+     *             .version("1.37")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetKubernetesVersionResult> getKubernetesVersionPlain(GetKubernetesVersionPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getKubernetesVersion:getKubernetesVersion", TypeShape.of(GetKubernetesVersionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A managed load balancer that spreads TCP, UDP, HTTP and HTTPS traffic over your servers. A load balancer has services that listen for traffic and targets that receive it.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetLoadBalancerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getLoadBalancer(GetLoadBalancerArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetLoadBalancerResult> getLoadBalancer() {
+        return getLoadBalancer(GetLoadBalancerArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * A managed load balancer that spreads TCP, UDP, HTTP and HTTPS traffic over your servers. A load balancer has services that listen for traffic and targets that receive it.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetLoadBalancerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getLoadBalancer(GetLoadBalancerArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetLoadBalancerResult> getLoadBalancerPlain() {
+        return getLoadBalancerPlain(GetLoadBalancerPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * A managed load balancer that spreads TCP, UDP, HTTP and HTTPS traffic over your servers. A load balancer has services that listen for traffic and targets that receive it.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetLoadBalancerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getLoadBalancer(GetLoadBalancerArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetLoadBalancerResult> getLoadBalancer(GetLoadBalancerArgs args) {
+        return getLoadBalancer(args, InvokeOptions.Empty);
+    }
+    /**
+     * A managed load balancer that spreads TCP, UDP, HTTP and HTTPS traffic over your servers. A load balancer has services that listen for traffic and targets that receive it.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetLoadBalancerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getLoadBalancer(GetLoadBalancerArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetLoadBalancerResult> getLoadBalancerPlain(GetLoadBalancerPlainArgs args) {
+        return getLoadBalancerPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A managed load balancer that spreads TCP, UDP, HTTP and HTTPS traffic over your servers. A load balancer has services that listen for traffic and targets that receive it.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetLoadBalancerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getLoadBalancer(GetLoadBalancerArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetLoadBalancerResult> getLoadBalancer(GetLoadBalancerArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getLoadBalancer:getLoadBalancer", TypeShape.of(GetLoadBalancerResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A managed load balancer that spreads TCP, UDP, HTTP and HTTPS traffic over your servers. A load balancer has services that listen for traffic and targets that receive it.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetLoadBalancerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getLoadBalancer(GetLoadBalancerArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetLoadBalancerResult> getLoadBalancer(GetLoadBalancerArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getLoadBalancer:getLoadBalancer", TypeShape.of(GetLoadBalancerResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A managed load balancer that spreads TCP, UDP, HTTP and HTTPS traffic over your servers. A load balancer has services that listen for traffic and targets that receive it.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetLoadBalancerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getLoadBalancer(GetLoadBalancerArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetLoadBalancerResult> getLoadBalancerPlain(GetLoadBalancerPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getLoadBalancer:getLoadBalancer", TypeShape.of(GetLoadBalancerResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A service of a load balancer. A service listens on one port and forwards the traffic to the load balancer&#39;s targets. Each service checks its targets&#39; health on its own.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetLoadBalancerServiceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getLoadBalancerService(GetLoadBalancerServiceArgs.builder()
+     *             .loadBalancerId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoadBalancerServiceResult> getLoadBalancerService(GetLoadBalancerServiceArgs args) {
+        return getLoadBalancerService(args, InvokeOptions.Empty);
+    }
+    /**
+     * A service of a load balancer. A service listens on one port and forwards the traffic to the load balancer&#39;s targets. Each service checks its targets&#39; health on its own.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetLoadBalancerServiceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getLoadBalancerService(GetLoadBalancerServiceArgs.builder()
+     *             .loadBalancerId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLoadBalancerServiceResult> getLoadBalancerServicePlain(GetLoadBalancerServicePlainArgs args) {
+        return getLoadBalancerServicePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A service of a load balancer. A service listens on one port and forwards the traffic to the load balancer&#39;s targets. Each service checks its targets&#39; health on its own.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetLoadBalancerServiceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getLoadBalancerService(GetLoadBalancerServiceArgs.builder()
+     *             .loadBalancerId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoadBalancerServiceResult> getLoadBalancerService(GetLoadBalancerServiceArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getLoadBalancerService:getLoadBalancerService", TypeShape.of(GetLoadBalancerServiceResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A service of a load balancer. A service listens on one port and forwards the traffic to the load balancer&#39;s targets. Each service checks its targets&#39; health on its own.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetLoadBalancerServiceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getLoadBalancerService(GetLoadBalancerServiceArgs.builder()
+     *             .loadBalancerId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoadBalancerServiceResult> getLoadBalancerService(GetLoadBalancerServiceArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getLoadBalancerService:getLoadBalancerService", TypeShape.of(GetLoadBalancerServiceResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A service of a load balancer. A service listens on one port and forwards the traffic to the load balancer&#39;s targets. Each service checks its targets&#39; health on its own.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetLoadBalancerServiceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getLoadBalancerService(GetLoadBalancerServiceArgs.builder()
+     *             .loadBalancerId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLoadBalancerServiceResult> getLoadBalancerServicePlain(GetLoadBalancerServicePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getLoadBalancerService:getLoadBalancerService", TypeShape.of(GetLoadBalancerServiceResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A server, or every server with a set of tags, that a load balancer sends traffic to.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetLoadBalancerTargetArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getLoadBalancerTarget(GetLoadBalancerTargetArgs.builder()
+     *             .loadBalancerId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoadBalancerTargetResult> getLoadBalancerTarget(GetLoadBalancerTargetArgs args) {
+        return getLoadBalancerTarget(args, InvokeOptions.Empty);
+    }
+    /**
+     * A server, or every server with a set of tags, that a load balancer sends traffic to.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetLoadBalancerTargetArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getLoadBalancerTarget(GetLoadBalancerTargetArgs.builder()
+     *             .loadBalancerId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLoadBalancerTargetResult> getLoadBalancerTargetPlain(GetLoadBalancerTargetPlainArgs args) {
+        return getLoadBalancerTargetPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A server, or every server with a set of tags, that a load balancer sends traffic to.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetLoadBalancerTargetArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getLoadBalancerTarget(GetLoadBalancerTargetArgs.builder()
+     *             .loadBalancerId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoadBalancerTargetResult> getLoadBalancerTarget(GetLoadBalancerTargetArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getLoadBalancerTarget:getLoadBalancerTarget", TypeShape.of(GetLoadBalancerTargetResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A server, or every server with a set of tags, that a load balancer sends traffic to.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetLoadBalancerTargetArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getLoadBalancerTarget(GetLoadBalancerTargetArgs.builder()
+     *             .loadBalancerId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoadBalancerTargetResult> getLoadBalancerTarget(GetLoadBalancerTargetArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getLoadBalancerTarget:getLoadBalancerTarget", TypeShape.of(GetLoadBalancerTargetResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A server, or every server with a set of tags, that a load balancer sends traffic to.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetLoadBalancerTargetArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getLoadBalancerTarget(GetLoadBalancerTargetArgs.builder()
+     *             .loadBalancerId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLoadBalancerTargetResult> getLoadBalancerTargetPlain(GetLoadBalancerTargetPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getLoadBalancerTarget:getLoadBalancerTarget", TypeShape.of(GetLoadBalancerTargetResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A size of load balancer you can order.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetLoadBalancerTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getLoadBalancerType(GetLoadBalancerTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoadBalancerTypeResult> getLoadBalancerType(GetLoadBalancerTypeArgs args) {
+        return getLoadBalancerType(args, InvokeOptions.Empty);
+    }
+    /**
+     * A size of load balancer you can order.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetLoadBalancerTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getLoadBalancerType(GetLoadBalancerTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLoadBalancerTypeResult> getLoadBalancerTypePlain(GetLoadBalancerTypePlainArgs args) {
+        return getLoadBalancerTypePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A size of load balancer you can order.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetLoadBalancerTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getLoadBalancerType(GetLoadBalancerTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoadBalancerTypeResult> getLoadBalancerType(GetLoadBalancerTypeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getLoadBalancerType:getLoadBalancerType", TypeShape.of(GetLoadBalancerTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A size of load balancer you can order.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetLoadBalancerTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getLoadBalancerType(GetLoadBalancerTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoadBalancerTypeResult> getLoadBalancerType(GetLoadBalancerTypeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getLoadBalancerType:getLoadBalancerType", TypeShape.of(GetLoadBalancerTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A size of load balancer you can order.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetLoadBalancerTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getLoadBalancerType(GetLoadBalancerTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLoadBalancerTypeResult> getLoadBalancerTypePlain(GetLoadBalancerTypePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getLoadBalancerType:getLoadBalancerType", TypeShape.of(GetLoadBalancerTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * Metadata is a key with one or more values that you attach to a monitor, heartbeat, incident or integration, such as the team that owns it.
      * 
      * ## Example Usage
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -11090,6 +16025,8 @@ public final class BetterstackFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMetadata(GetMetadataArgs.builder()
      *             .ownerType("Monitor")
+     *             .ownerId("2")
+     *             .key("Owner")
      *             .build());
      * 
      *     }
@@ -11110,7 +16047,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -11132,6 +16069,8 @@ public final class BetterstackFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMetadata(GetMetadataArgs.builder()
      *             .ownerType("Monitor")
+     *             .ownerId("2")
+     *             .key("Owner")
      *             .build());
      * 
      *     }
@@ -11152,7 +16091,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -11174,6 +16113,8 @@ public final class BetterstackFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMetadata(GetMetadataArgs.builder()
      *             .ownerType("Monitor")
+     *             .ownerId("2")
+     *             .key("Owner")
      *             .build());
      * 
      *     }
@@ -11194,7 +16135,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -11216,6 +16157,8 @@ public final class BetterstackFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMetadata(GetMetadataArgs.builder()
      *             .ownerType("Monitor")
+     *             .ownerId("2")
+     *             .key("Owner")
      *             .build());
      * 
      *     }
@@ -11236,7 +16179,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -11258,6 +16201,8 @@ public final class BetterstackFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMetadata(GetMetadataArgs.builder()
      *             .ownerType("Monitor")
+     *             .ownerId("2")
+     *             .key("Owner")
      *             .build());
      * 
      *     }
@@ -11278,7 +16223,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -11300,6 +16245,8 @@ public final class BetterstackFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMetadata(GetMetadataArgs.builder()
      *             .ownerType("Monitor")
+     *             .ownerId("2")
+     *             .key("Owner")
      *             .build());
      * 
      *     }
@@ -11320,7 +16267,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -11342,6 +16289,8 @@ public final class BetterstackFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMetadata(GetMetadataArgs.builder()
      *             .ownerType("Monitor")
+     *             .ownerId("2")
+     *             .key("Owner")
      *             .build());
      * 
      *     }
@@ -11362,7 +16311,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -11383,7 +16332,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMonitor(GetMonitorArgs.builder()
-     *             .url("https://uptime.betterstack.com")
+     *             .pronounceableName("Uptime homepage")
      *             .build());
      * 
      *     }
@@ -11404,7 +16353,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -11425,7 +16374,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMonitor(GetMonitorArgs.builder()
-     *             .url("https://uptime.betterstack.com")
+     *             .pronounceableName("Uptime homepage")
      *             .build());
      * 
      *     }
@@ -11446,7 +16395,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -11467,7 +16416,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMonitor(GetMonitorArgs.builder()
-     *             .url("https://uptime.betterstack.com")
+     *             .pronounceableName("Uptime homepage")
      *             .build());
      * 
      *     }
@@ -11488,7 +16437,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -11509,7 +16458,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMonitor(GetMonitorArgs.builder()
-     *             .url("https://uptime.betterstack.com")
+     *             .pronounceableName("Uptime homepage")
      *             .build());
      * 
      *     }
@@ -11530,7 +16479,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -11551,7 +16500,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMonitor(GetMonitorArgs.builder()
-     *             .url("https://uptime.betterstack.com")
+     *             .pronounceableName("Uptime homepage")
      *             .build());
      * 
      *     }
@@ -11572,7 +16521,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -11593,7 +16542,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMonitor(GetMonitorArgs.builder()
-     *             .url("https://uptime.betterstack.com")
+     *             .pronounceableName("Uptime homepage")
      *             .build());
      * 
      *     }
@@ -11614,7 +16563,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -11635,7 +16584,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMonitor(GetMonitorArgs.builder()
-     *             .url("https://uptime.betterstack.com")
+     *             .pronounceableName("Uptime homepage")
      *             .build());
      * 
      *     }
@@ -11656,7 +16605,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -11696,7 +16645,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -11736,7 +16685,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -11776,7 +16725,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -11816,7 +16765,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -11850,13 +16799,1841 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getMonitorGroup:getMonitorGroup", TypeShape.of(GetMonitorGroupResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * A managed MySQL instance with a primary and up to two read replicas. Replicas copy the primary asynchronously.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetMySQLArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getMySQL(GetMySQLArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetMySQLResult> getMySQL() {
+        return getMySQL(GetMySQLArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * A managed MySQL instance with a primary and up to two read replicas. Replicas copy the primary asynchronously.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetMySQLArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getMySQL(GetMySQLArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetMySQLResult> getMySQLPlain() {
+        return getMySQLPlain(GetMySQLPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * A managed MySQL instance with a primary and up to two read replicas. Replicas copy the primary asynchronously.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetMySQLArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getMySQL(GetMySQLArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetMySQLResult> getMySQL(GetMySQLArgs args) {
+        return getMySQL(args, InvokeOptions.Empty);
+    }
+    /**
+     * A managed MySQL instance with a primary and up to two read replicas. Replicas copy the primary asynchronously.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetMySQLArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getMySQL(GetMySQLArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetMySQLResult> getMySQLPlain(GetMySQLPlainArgs args) {
+        return getMySQLPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A managed MySQL instance with a primary and up to two read replicas. Replicas copy the primary asynchronously.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetMySQLArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getMySQL(GetMySQLArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetMySQLResult> getMySQL(GetMySQLArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getMySQL:getMySQL", TypeShape.of(GetMySQLResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A managed MySQL instance with a primary and up to two read replicas. Replicas copy the primary asynchronously.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetMySQLArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getMySQL(GetMySQLArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetMySQLResult> getMySQL(GetMySQLArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getMySQL:getMySQL", TypeShape.of(GetMySQLResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A managed MySQL instance with a primary and up to two read replicas. Replicas copy the primary asynchronously.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetMySQLArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getMySQL(GetMySQLArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetMySQLResult> getMySQLPlain(GetMySQLPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getMySQL:getMySQL", TypeShape.of(GetMySQLResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A schedule that creates snapshots of a MySQL instance at a regular interval.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetMySQLScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getMySQLScheduledSnapshot(GetMySQLScheduledSnapshotArgs.builder()
+     *             .mysqlId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMySQLScheduledSnapshotResult> getMySQLScheduledSnapshot(GetMySQLScheduledSnapshotArgs args) {
+        return getMySQLScheduledSnapshot(args, InvokeOptions.Empty);
+    }
+    /**
+     * A schedule that creates snapshots of a MySQL instance at a regular interval.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetMySQLScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getMySQLScheduledSnapshot(GetMySQLScheduledSnapshotArgs.builder()
+     *             .mysqlId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMySQLScheduledSnapshotResult> getMySQLScheduledSnapshotPlain(GetMySQLScheduledSnapshotPlainArgs args) {
+        return getMySQLScheduledSnapshotPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A schedule that creates snapshots of a MySQL instance at a regular interval.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetMySQLScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getMySQLScheduledSnapshot(GetMySQLScheduledSnapshotArgs.builder()
+     *             .mysqlId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMySQLScheduledSnapshotResult> getMySQLScheduledSnapshot(GetMySQLScheduledSnapshotArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getMySQLScheduledSnapshot:getMySQLScheduledSnapshot", TypeShape.of(GetMySQLScheduledSnapshotResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A schedule that creates snapshots of a MySQL instance at a regular interval.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetMySQLScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getMySQLScheduledSnapshot(GetMySQLScheduledSnapshotArgs.builder()
+     *             .mysqlId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMySQLScheduledSnapshotResult> getMySQLScheduledSnapshot(GetMySQLScheduledSnapshotArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getMySQLScheduledSnapshot:getMySQLScheduledSnapshot", TypeShape.of(GetMySQLScheduledSnapshotResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A schedule that creates snapshots of a MySQL instance at a regular interval.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetMySQLScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getMySQLScheduledSnapshot(GetMySQLScheduledSnapshotArgs.builder()
+     *             .mysqlId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMySQLScheduledSnapshotResult> getMySQLScheduledSnapshotPlain(GetMySQLScheduledSnapshotPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getMySQLScheduledSnapshot:getMySQLScheduledSnapshot", TypeShape.of(GetMySQLScheduledSnapshotResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A size of managed MySQL instance you can order.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetMySQLTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getMySQLType(GetMySQLTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMySQLTypeResult> getMySQLType(GetMySQLTypeArgs args) {
+        return getMySQLType(args, InvokeOptions.Empty);
+    }
+    /**
+     * A size of managed MySQL instance you can order.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetMySQLTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getMySQLType(GetMySQLTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMySQLTypeResult> getMySQLTypePlain(GetMySQLTypePlainArgs args) {
+        return getMySQLTypePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A size of managed MySQL instance you can order.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetMySQLTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getMySQLType(GetMySQLTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMySQLTypeResult> getMySQLType(GetMySQLTypeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getMySQLType:getMySQLType", TypeShape.of(GetMySQLTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A size of managed MySQL instance you can order.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetMySQLTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getMySQLType(GetMySQLTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMySQLTypeResult> getMySQLType(GetMySQLTypeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getMySQLType:getMySQLType", TypeShape.of(GetMySQLTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A size of managed MySQL instance you can order.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetMySQLTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getMySQLType(GetMySQLTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMySQLTypeResult> getMySQLTypePlain(GetMySQLTypePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getMySQLType:getMySQLType", TypeShape.of(GetMySQLTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A MySQL LTS version you can create an instance with.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetMySQLVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getMySQLVersion(GetMySQLVersionArgs.builder()
+     *             .engineVersion("9.7")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMySQLVersionResult> getMySQLVersion(GetMySQLVersionArgs args) {
+        return getMySQLVersion(args, InvokeOptions.Empty);
+    }
+    /**
+     * A MySQL LTS version you can create an instance with.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetMySQLVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getMySQLVersion(GetMySQLVersionArgs.builder()
+     *             .engineVersion("9.7")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMySQLVersionResult> getMySQLVersionPlain(GetMySQLVersionPlainArgs args) {
+        return getMySQLVersionPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A MySQL LTS version you can create an instance with.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetMySQLVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getMySQLVersion(GetMySQLVersionArgs.builder()
+     *             .engineVersion("9.7")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMySQLVersionResult> getMySQLVersion(GetMySQLVersionArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getMySQLVersion:getMySQLVersion", TypeShape.of(GetMySQLVersionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A MySQL LTS version you can create an instance with.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetMySQLVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getMySQLVersion(GetMySQLVersionArgs.builder()
+     *             .engineVersion("9.7")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMySQLVersionResult> getMySQLVersion(GetMySQLVersionArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getMySQLVersion:getMySQLVersion", TypeShape.of(GetMySQLVersionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A MySQL LTS version you can create an instance with.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetMySQLVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getMySQLVersion(GetMySQLVersionArgs.builder()
+     *             .engineVersion("9.7")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMySQLVersionResult> getMySQLVersionPlain(GetMySQLVersionPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getMySQLVersion:getMySQLVersion", TypeShape.of(GetMySQLVersionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A private network that servers can be attached to. Servers on it get private addresses from its IP range.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetNetworkArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getNetwork(GetNetworkArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNetworkResult> getNetwork(GetNetworkArgs args) {
+        return getNetwork(args, InvokeOptions.Empty);
+    }
+    /**
+     * A private network that servers can be attached to. Servers on it get private addresses from its IP range.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetNetworkArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getNetwork(GetNetworkArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetNetworkResult> getNetworkPlain(GetNetworkPlainArgs args) {
+        return getNetworkPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A private network that servers can be attached to. Servers on it get private addresses from its IP range.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetNetworkArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getNetwork(GetNetworkArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNetworkResult> getNetwork(GetNetworkArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getNetwork:getNetwork", TypeShape.of(GetNetworkResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A private network that servers can be attached to. Servers on it get private addresses from its IP range.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetNetworkArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getNetwork(GetNetworkArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNetworkResult> getNetwork(GetNetworkArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getNetwork:getNetwork", TypeShape.of(GetNetworkResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A private network that servers can be attached to. Servers on it get private addresses from its IP range.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetNetworkArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getNetwork(GetNetworkArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetNetworkResult> getNetworkPlain(GetNetworkPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getNetwork:getNetwork", TypeShape.of(GetNetworkResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * An S3-compatible cache in front of your buckets at another storage provider. The object cache serves reads from fast local disks and passes writes on to the original buckets.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetObjectCacheArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getObjectCache(GetObjectCacheArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetObjectCacheResult> getObjectCache() {
+        return getObjectCache(GetObjectCacheArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * An S3-compatible cache in front of your buckets at another storage provider. The object cache serves reads from fast local disks and passes writes on to the original buckets.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetObjectCacheArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getObjectCache(GetObjectCacheArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetObjectCacheResult> getObjectCachePlain() {
+        return getObjectCachePlain(GetObjectCachePlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * An S3-compatible cache in front of your buckets at another storage provider. The object cache serves reads from fast local disks and passes writes on to the original buckets.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetObjectCacheArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getObjectCache(GetObjectCacheArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetObjectCacheResult> getObjectCache(GetObjectCacheArgs args) {
+        return getObjectCache(args, InvokeOptions.Empty);
+    }
+    /**
+     * An S3-compatible cache in front of your buckets at another storage provider. The object cache serves reads from fast local disks and passes writes on to the original buckets.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetObjectCacheArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getObjectCache(GetObjectCacheArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetObjectCacheResult> getObjectCachePlain(GetObjectCachePlainArgs args) {
+        return getObjectCachePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * An S3-compatible cache in front of your buckets at another storage provider. The object cache serves reads from fast local disks and passes writes on to the original buckets.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetObjectCacheArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getObjectCache(GetObjectCacheArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetObjectCacheResult> getObjectCache(GetObjectCacheArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getObjectCache:getObjectCache", TypeShape.of(GetObjectCacheResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * An S3-compatible cache in front of your buckets at another storage provider. The object cache serves reads from fast local disks and passes writes on to the original buckets.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetObjectCacheArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getObjectCache(GetObjectCacheArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetObjectCacheResult> getObjectCache(GetObjectCacheArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getObjectCache:getObjectCache", TypeShape.of(GetObjectCacheResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * An S3-compatible cache in front of your buckets at another storage provider. The object cache serves reads from fast local disks and passes writes on to the original buckets.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetObjectCacheArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getObjectCache(GetObjectCacheArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetObjectCacheResult> getObjectCachePlain(GetObjectCachePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getObjectCache:getObjectCache", TypeShape.of(GetObjectCacheResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A bucket an object cache serves. The bucket&#39;s origin is a bucket on your own S3-compatible storage.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetObjectCacheBucketArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getObjectCacheBucket(GetObjectCacheBucketArgs.builder()
+     *             .objectProxyId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetObjectCacheBucketResult> getObjectCacheBucket(GetObjectCacheBucketArgs args) {
+        return getObjectCacheBucket(args, InvokeOptions.Empty);
+    }
+    /**
+     * A bucket an object cache serves. The bucket&#39;s origin is a bucket on your own S3-compatible storage.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetObjectCacheBucketArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getObjectCacheBucket(GetObjectCacheBucketArgs.builder()
+     *             .objectProxyId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetObjectCacheBucketResult> getObjectCacheBucketPlain(GetObjectCacheBucketPlainArgs args) {
+        return getObjectCacheBucketPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A bucket an object cache serves. The bucket&#39;s origin is a bucket on your own S3-compatible storage.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetObjectCacheBucketArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getObjectCacheBucket(GetObjectCacheBucketArgs.builder()
+     *             .objectProxyId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetObjectCacheBucketResult> getObjectCacheBucket(GetObjectCacheBucketArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getObjectCacheBucket:getObjectCacheBucket", TypeShape.of(GetObjectCacheBucketResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A bucket an object cache serves. The bucket&#39;s origin is a bucket on your own S3-compatible storage.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetObjectCacheBucketArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getObjectCacheBucket(GetObjectCacheBucketArgs.builder()
+     *             .objectProxyId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetObjectCacheBucketResult> getObjectCacheBucket(GetObjectCacheBucketArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getObjectCacheBucket:getObjectCacheBucket", TypeShape.of(GetObjectCacheBucketResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A bucket an object cache serves. The bucket&#39;s origin is a bucket on your own S3-compatible storage.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetObjectCacheBucketArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getObjectCacheBucket(GetObjectCacheBucketArgs.builder()
+     *             .objectProxyId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetObjectCacheBucketResult> getObjectCacheBucketPlain(GetObjectCacheBucketPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getObjectCacheBucket:getObjectCacheBucket", TypeShape.of(GetObjectCacheBucketResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A size of object cache you can order in this zone.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetObjectCacheTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getObjectCacheType(GetObjectCacheTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetObjectCacheTypeResult> getObjectCacheType(GetObjectCacheTypeArgs args) {
+        return getObjectCacheType(args, InvokeOptions.Empty);
+    }
+    /**
+     * A size of object cache you can order in this zone.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetObjectCacheTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getObjectCacheType(GetObjectCacheTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetObjectCacheTypeResult> getObjectCacheTypePlain(GetObjectCacheTypePlainArgs args) {
+        return getObjectCacheTypePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A size of object cache you can order in this zone.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetObjectCacheTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getObjectCacheType(GetObjectCacheTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetObjectCacheTypeResult> getObjectCacheType(GetObjectCacheTypeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getObjectCacheType:getObjectCacheType", TypeShape.of(GetObjectCacheTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A size of object cache you can order in this zone.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetObjectCacheTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getObjectCacheType(GetObjectCacheTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetObjectCacheTypeResult> getObjectCacheType(GetObjectCacheTypeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getObjectCacheType:getObjectCacheType", TypeShape.of(GetObjectCacheTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A size of object cache you can order in this zone.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetObjectCacheTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getObjectCacheType(GetObjectCacheTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetObjectCacheTypeResult> getObjectCacheTypePlain(GetObjectCacheTypePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getObjectCacheType:getObjectCacheType", TypeShape.of(GetObjectCacheTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * An on-call rotation puts the users of an on-call schedule on call in turns, with shifts of a set length.
      * 
      * ## Example Usage
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -11896,7 +18673,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -11936,7 +18713,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -11976,7 +18753,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -12016,7 +18793,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -12056,7 +18833,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -12077,7 +18854,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getOnCallSchedule(GetOnCallScheduleArgs.builder()
-     *             .name("Primary on-call")
+     *             .name("Backend on-call")
      *             .build());
      * 
      *     }
@@ -12100,7 +18877,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -12121,7 +18898,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getOnCallSchedule(GetOnCallScheduleArgs.builder()
-     *             .name("Primary on-call")
+     *             .name("Backend on-call")
      *             .build());
      * 
      *     }
@@ -12144,7 +18921,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -12165,7 +18942,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getOnCallSchedule(GetOnCallScheduleArgs.builder()
-     *             .name("Primary on-call")
+     *             .name("Backend on-call")
      *             .build());
      * 
      *     }
@@ -12188,7 +18965,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -12209,7 +18986,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getOnCallSchedule(GetOnCallScheduleArgs.builder()
-     *             .name("Primary on-call")
+     *             .name("Backend on-call")
      *             .build());
      * 
      *     }
@@ -12232,7 +19009,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -12253,7 +19030,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getOnCallSchedule(GetOnCallScheduleArgs.builder()
-     *             .name("Primary on-call")
+     *             .name("Backend on-call")
      *             .build());
      * 
      *     }
@@ -12276,7 +19053,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -12297,7 +19074,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getOnCallSchedule(GetOnCallScheduleArgs.builder()
-     *             .name("Primary on-call")
+     *             .name("Backend on-call")
      *             .build());
      * 
      *     }
@@ -12320,7 +19097,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -12341,7 +19118,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getOnCallSchedule(GetOnCallScheduleArgs.builder()
-     *             .name("Primary on-call")
+     *             .name("Backend on-call")
      *             .build());
      * 
      *     }
@@ -12358,13 +19135,2123 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getOnCallSchedule:getOnCallSchedule", TypeShape.of(GetOnCallScheduleResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * An export that sends the metrics of a team&#39;s servers in this zone to your OTLP receiver every minute.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetOtlpArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getOtlp(GetOtlpArgs.builder()
+     *             .teamId("t123")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetOtlpResult> getOtlp() {
+        return getOtlp(GetOtlpArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * An export that sends the metrics of a team&#39;s servers in this zone to your OTLP receiver every minute.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetOtlpArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getOtlp(GetOtlpArgs.builder()
+     *             .teamId("t123")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetOtlpResult> getOtlpPlain() {
+        return getOtlpPlain(GetOtlpPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * An export that sends the metrics of a team&#39;s servers in this zone to your OTLP receiver every minute.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetOtlpArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getOtlp(GetOtlpArgs.builder()
+     *             .teamId("t123")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetOtlpResult> getOtlp(GetOtlpArgs args) {
+        return getOtlp(args, InvokeOptions.Empty);
+    }
+    /**
+     * An export that sends the metrics of a team&#39;s servers in this zone to your OTLP receiver every minute.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetOtlpArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getOtlp(GetOtlpArgs.builder()
+     *             .teamId("t123")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetOtlpResult> getOtlpPlain(GetOtlpPlainArgs args) {
+        return getOtlpPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * An export that sends the metrics of a team&#39;s servers in this zone to your OTLP receiver every minute.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetOtlpArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getOtlp(GetOtlpArgs.builder()
+     *             .teamId("t123")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetOtlpResult> getOtlp(GetOtlpArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getOtlp:getOtlp", TypeShape.of(GetOtlpResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * An export that sends the metrics of a team&#39;s servers in this zone to your OTLP receiver every minute.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetOtlpArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getOtlp(GetOtlpArgs.builder()
+     *             .teamId("t123")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetOtlpResult> getOtlp(GetOtlpArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getOtlp:getOtlp", TypeShape.of(GetOtlpResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * An export that sends the metrics of a team&#39;s servers in this zone to your OTLP receiver every minute.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetOtlpArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getOtlp(GetOtlpArgs.builder()
+     *             .teamId("t123")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetOtlpResult> getOtlpPlain(GetOtlpPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getOtlp:getOtlp", TypeShape.of(GetOtlpResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A group of servers that we either spread across different hosts or pack onto as few hosts as we can, as long as there&#39;s room.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPlacementGroupArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPlacementGroup(GetPlacementGroupArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPlacementGroupResult> getPlacementGroup(GetPlacementGroupArgs args) {
+        return getPlacementGroup(args, InvokeOptions.Empty);
+    }
+    /**
+     * A group of servers that we either spread across different hosts or pack onto as few hosts as we can, as long as there&#39;s room.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPlacementGroupArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPlacementGroup(GetPlacementGroupArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPlacementGroupResult> getPlacementGroupPlain(GetPlacementGroupPlainArgs args) {
+        return getPlacementGroupPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A group of servers that we either spread across different hosts or pack onto as few hosts as we can, as long as there&#39;s room.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPlacementGroupArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPlacementGroup(GetPlacementGroupArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPlacementGroupResult> getPlacementGroup(GetPlacementGroupArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getPlacementGroup:getPlacementGroup", TypeShape.of(GetPlacementGroupResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A group of servers that we either spread across different hosts or pack onto as few hosts as we can, as long as there&#39;s room.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPlacementGroupArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPlacementGroup(GetPlacementGroupArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPlacementGroupResult> getPlacementGroup(GetPlacementGroupArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getPlacementGroup:getPlacementGroup", TypeShape.of(GetPlacementGroupResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A group of servers that we either spread across different hosts or pack onto as few hosts as we can, as long as there&#39;s room.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPlacementGroupArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPlacementGroup(GetPlacementGroupArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPlacementGroupResult> getPlacementGroupPlain(GetPlacementGroupPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getPlacementGroup:getPlacementGroup", TypeShape.of(GetPlacementGroupResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgres(GetPostgresArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetPostgresResult> getPostgres() {
+        return getPostgres(GetPostgresArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgres(GetPostgresArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetPostgresResult> getPostgresPlain() {
+        return getPostgresPlain(GetPostgresPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgres(GetPostgresArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetPostgresResult> getPostgres(GetPostgresArgs args) {
+        return getPostgres(args, InvokeOptions.Empty);
+    }
+    /**
+     * A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgres(GetPostgresArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetPostgresResult> getPostgresPlain(GetPostgresPlainArgs args) {
+        return getPostgresPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgres(GetPostgresArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetPostgresResult> getPostgres(GetPostgresArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getPostgres:getPostgres", TypeShape.of(GetPostgresResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgres(GetPostgresArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetPostgresResult> getPostgres(GetPostgresArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getPostgres:getPostgres", TypeShape.of(GetPostgresResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A managed PostgreSQL instance, with PgBouncer for connection pooling and up to two read replicas.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgres(GetPostgresArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetPostgresResult> getPostgresPlain(GetPostgresPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getPostgres:getPostgres", TypeShape.of(GetPostgresResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A database inside a managed PostgreSQL instance.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresDatabaseArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgresDatabase(GetPostgresDatabaseArgs.builder()
+     *             .postgresId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPostgresDatabaseResult> getPostgresDatabase(GetPostgresDatabaseArgs args) {
+        return getPostgresDatabase(args, InvokeOptions.Empty);
+    }
+    /**
+     * A database inside a managed PostgreSQL instance.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresDatabaseArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgresDatabase(GetPostgresDatabaseArgs.builder()
+     *             .postgresId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPostgresDatabaseResult> getPostgresDatabasePlain(GetPostgresDatabasePlainArgs args) {
+        return getPostgresDatabasePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A database inside a managed PostgreSQL instance.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresDatabaseArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgresDatabase(GetPostgresDatabaseArgs.builder()
+     *             .postgresId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPostgresDatabaseResult> getPostgresDatabase(GetPostgresDatabaseArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getPostgresDatabase:getPostgresDatabase", TypeShape.of(GetPostgresDatabaseResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A database inside a managed PostgreSQL instance.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresDatabaseArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgresDatabase(GetPostgresDatabaseArgs.builder()
+     *             .postgresId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPostgresDatabaseResult> getPostgresDatabase(GetPostgresDatabaseArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getPostgresDatabase:getPostgresDatabase", TypeShape.of(GetPostgresDatabaseResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A database inside a managed PostgreSQL instance.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresDatabaseArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgresDatabase(GetPostgresDatabaseArgs.builder()
+     *             .postgresId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPostgresDatabaseResult> getPostgresDatabasePlain(GetPostgresDatabasePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getPostgresDatabase:getPostgresDatabase", TypeShape.of(GetPostgresDatabaseResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A schedule that creates snapshots of a managed PostgreSQL instance.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgresScheduledSnapshot(GetPostgresScheduledSnapshotArgs.builder()
+     *             .postgresId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPostgresScheduledSnapshotResult> getPostgresScheduledSnapshot(GetPostgresScheduledSnapshotArgs args) {
+        return getPostgresScheduledSnapshot(args, InvokeOptions.Empty);
+    }
+    /**
+     * A schedule that creates snapshots of a managed PostgreSQL instance.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgresScheduledSnapshot(GetPostgresScheduledSnapshotArgs.builder()
+     *             .postgresId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPostgresScheduledSnapshotResult> getPostgresScheduledSnapshotPlain(GetPostgresScheduledSnapshotPlainArgs args) {
+        return getPostgresScheduledSnapshotPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A schedule that creates snapshots of a managed PostgreSQL instance.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgresScheduledSnapshot(GetPostgresScheduledSnapshotArgs.builder()
+     *             .postgresId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPostgresScheduledSnapshotResult> getPostgresScheduledSnapshot(GetPostgresScheduledSnapshotArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getPostgresScheduledSnapshot:getPostgresScheduledSnapshot", TypeShape.of(GetPostgresScheduledSnapshotResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A schedule that creates snapshots of a managed PostgreSQL instance.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgresScheduledSnapshot(GetPostgresScheduledSnapshotArgs.builder()
+     *             .postgresId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPostgresScheduledSnapshotResult> getPostgresScheduledSnapshot(GetPostgresScheduledSnapshotArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getPostgresScheduledSnapshot:getPostgresScheduledSnapshot", TypeShape.of(GetPostgresScheduledSnapshotResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A schedule that creates snapshots of a managed PostgreSQL instance.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgresScheduledSnapshot(GetPostgresScheduledSnapshotArgs.builder()
+     *             .postgresId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPostgresScheduledSnapshotResult> getPostgresScheduledSnapshotPlain(GetPostgresScheduledSnapshotPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getPostgresScheduledSnapshot:getPostgresScheduledSnapshot", TypeShape.of(GetPostgresScheduledSnapshotResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A PostgreSQL plan you can create an instance with.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgresType(GetPostgresTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPostgresTypeResult> getPostgresType(GetPostgresTypeArgs args) {
+        return getPostgresType(args, InvokeOptions.Empty);
+    }
+    /**
+     * A PostgreSQL plan you can create an instance with.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgresType(GetPostgresTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPostgresTypeResult> getPostgresTypePlain(GetPostgresTypePlainArgs args) {
+        return getPostgresTypePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A PostgreSQL plan you can create an instance with.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgresType(GetPostgresTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPostgresTypeResult> getPostgresType(GetPostgresTypeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getPostgresType:getPostgresType", TypeShape.of(GetPostgresTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A PostgreSQL plan you can create an instance with.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgresType(GetPostgresTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPostgresTypeResult> getPostgresType(GetPostgresTypeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getPostgresType:getPostgresType", TypeShape.of(GetPostgresTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A PostgreSQL plan you can create an instance with.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgresType(GetPostgresTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPostgresTypeResult> getPostgresTypePlain(GetPostgresTypePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getPostgresType:getPostgresType", TypeShape.of(GetPostgresTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A user of a PostgreSQL instance, with its access level on each database.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresUserArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgresUser(GetPostgresUserArgs.builder()
+     *             .postgresId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPostgresUserResult> getPostgresUser(GetPostgresUserArgs args) {
+        return getPostgresUser(args, InvokeOptions.Empty);
+    }
+    /**
+     * A user of a PostgreSQL instance, with its access level on each database.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresUserArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgresUser(GetPostgresUserArgs.builder()
+     *             .postgresId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPostgresUserResult> getPostgresUserPlain(GetPostgresUserPlainArgs args) {
+        return getPostgresUserPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A user of a PostgreSQL instance, with its access level on each database.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresUserArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgresUser(GetPostgresUserArgs.builder()
+     *             .postgresId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPostgresUserResult> getPostgresUser(GetPostgresUserArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getPostgresUser:getPostgresUser", TypeShape.of(GetPostgresUserResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A user of a PostgreSQL instance, with its access level on each database.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresUserArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgresUser(GetPostgresUserArgs.builder()
+     *             .postgresId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPostgresUserResult> getPostgresUser(GetPostgresUserArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getPostgresUser:getPostgresUser", TypeShape.of(GetPostgresUserResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A user of a PostgreSQL instance, with its access level on each database.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresUserArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgresUser(GetPostgresUserArgs.builder()
+     *             .postgresId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPostgresUserResult> getPostgresUserPlain(GetPostgresUserPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getPostgresUser:getPostgresUser", TypeShape.of(GetPostgresUserResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A PostgreSQL major version you can create a managed PostgreSQL instance with.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgresVersion(GetPostgresVersionArgs.builder()
+     *             .engineVersion("19")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPostgresVersionResult> getPostgresVersion(GetPostgresVersionArgs args) {
+        return getPostgresVersion(args, InvokeOptions.Empty);
+    }
+    /**
+     * A PostgreSQL major version you can create a managed PostgreSQL instance with.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgresVersion(GetPostgresVersionArgs.builder()
+     *             .engineVersion("19")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPostgresVersionResult> getPostgresVersionPlain(GetPostgresVersionPlainArgs args) {
+        return getPostgresVersionPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A PostgreSQL major version you can create a managed PostgreSQL instance with.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgresVersion(GetPostgresVersionArgs.builder()
+     *             .engineVersion("19")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPostgresVersionResult> getPostgresVersion(GetPostgresVersionArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getPostgresVersion:getPostgresVersion", TypeShape.of(GetPostgresVersionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A PostgreSQL major version you can create a managed PostgreSQL instance with.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgresVersion(GetPostgresVersionArgs.builder()
+     *             .engineVersion("19")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPostgresVersionResult> getPostgresVersion(GetPostgresVersionArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getPostgresVersion:getPostgresVersion", TypeShape.of(GetPostgresVersionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A PostgreSQL major version you can create a managed PostgreSQL instance with.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetPostgresVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getPostgresVersion(GetPostgresVersionArgs.builder()
+     *             .engineVersion("19")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPostgresVersionResult> getPostgresVersionPlain(GetPostgresVersionPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getPostgresVersion:getPostgresVersion", TypeShape.of(GetPostgresVersionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The organization&#39;s resource limits in this zone.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getQuota(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * The data source accepts no arguments.
+     * 
+     */
+    public static Output<GetQuotaResult> getQuota() {
+        return getQuota(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * The organization&#39;s resource limits in this zone.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getQuota(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * The data source accepts no arguments.
+     * 
+     */
+    public static CompletableFuture<GetQuotaResult> getQuotaPlain() {
+        return getQuotaPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * The organization&#39;s resource limits in this zone.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getQuota(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * The data source accepts no arguments.
+     * 
+     */
+    public static Output<GetQuotaResult> getQuota(InvokeArgs args) {
+        return getQuota(args, InvokeOptions.Empty);
+    }
+    /**
+     * The organization&#39;s resource limits in this zone.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getQuota(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * The data source accepts no arguments.
+     * 
+     */
+    public static CompletableFuture<GetQuotaResult> getQuotaPlain(InvokeArgs args) {
+        return getQuotaPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * The organization&#39;s resource limits in this zone.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getQuota(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * The data source accepts no arguments.
+     * 
+     */
+    public static Output<GetQuotaResult> getQuota(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getQuota:getQuota", TypeShape.of(GetQuotaResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The organization&#39;s resource limits in this zone.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getQuota(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * The data source accepts no arguments.
+     * 
+     */
+    public static Output<GetQuotaResult> getQuota(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getQuota:getQuota", TypeShape.of(GetQuotaResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The organization&#39;s resource limits in this zone.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getQuota(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * The data source accepts no arguments.
+     * 
+     */
+    public static CompletableFuture<GetQuotaResult> getQuotaPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getQuota:getQuota", TypeShape.of(GetQuotaResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * A release of an error-tracking application, detected automatically or registered through the API so it appears the moment it deploys.
      * 
      * ## Example Usage
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -12406,7 +21293,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -12448,7 +21335,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -12490,7 +21377,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -12532,7 +21419,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -12574,7 +21461,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -12616,7 +21503,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -12652,6 +21539,206 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getRelease:getRelease", TypeShape.of(GetReleaseResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * A public IP address that belongs to a team rather than to a server. You can move it between servers, and it stays when a server is deleted.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetReservedIpArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getReservedIp(GetReservedIpArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetReservedIpResult> getReservedIp(GetReservedIpArgs args) {
+        return getReservedIp(args, InvokeOptions.Empty);
+    }
+    /**
+     * A public IP address that belongs to a team rather than to a server. You can move it between servers, and it stays when a server is deleted.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetReservedIpArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getReservedIp(GetReservedIpArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetReservedIpResult> getReservedIpPlain(GetReservedIpPlainArgs args) {
+        return getReservedIpPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A public IP address that belongs to a team rather than to a server. You can move it between servers, and it stays when a server is deleted.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetReservedIpArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getReservedIp(GetReservedIpArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetReservedIpResult> getReservedIp(GetReservedIpArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getReservedIp:getReservedIp", TypeShape.of(GetReservedIpResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A public IP address that belongs to a team rather than to a server. You can move it between servers, and it stays when a server is deleted.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetReservedIpArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getReservedIp(GetReservedIpArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetReservedIpResult> getReservedIp(GetReservedIpArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getReservedIp:getReservedIp", TypeShape.of(GetReservedIpResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A public IP address that belongs to a team rather than to a server. You can move it between servers, and it stays when a server is deleted.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetReservedIpArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getReservedIp(GetReservedIpArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetReservedIpResult> getReservedIpPlain(GetReservedIpPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getReservedIp:getReservedIp", TypeShape.of(GetReservedIpResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * A role in the organization, either a system role or a custom role built in the role editor.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
@@ -12660,7 +21747,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -12681,7 +21768,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getRole(GetRoleArgs.builder()
-     *             .name("On-call lead")
+     *             .name("Team lead")
      *             .build());
      * 
      *     }
@@ -12704,7 +21791,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -12725,7 +21812,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getRole(GetRoleArgs.builder()
-     *             .name("On-call lead")
+     *             .name("Team lead")
      *             .build());
      * 
      *     }
@@ -12748,7 +21835,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -12769,7 +21856,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getRole(GetRoleArgs.builder()
-     *             .name("On-call lead")
+     *             .name("Team lead")
      *             .build());
      * 
      *     }
@@ -12792,7 +21879,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -12813,7 +21900,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getRole(GetRoleArgs.builder()
-     *             .name("On-call lead")
+     *             .name("Team lead")
      *             .build());
      * 
      *     }
@@ -12836,7 +21923,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -12857,7 +21944,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getRole(GetRoleArgs.builder()
-     *             .name("On-call lead")
+     *             .name("Team lead")
      *             .build());
      * 
      *     }
@@ -12880,7 +21967,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -12901,7 +21988,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getRole(GetRoleArgs.builder()
-     *             .name("On-call lead")
+     *             .name("Team lead")
      *             .build());
      * 
      *     }
@@ -12924,7 +22011,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -12945,7 +22032,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getRole(GetRoleArgs.builder()
-     *             .name("On-call lead")
+     *             .name("Team lead")
      *             .build());
      * 
      *     }
@@ -12960,13 +22047,1416 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getRole:getRole", TypeShape.of(GetRoleResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * A schedule that creates snapshots of a server.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getScheduledSnapshot(GetScheduledSnapshotArgs.builder()
+     *             .serverId("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetScheduledSnapshotResult> getScheduledSnapshot() {
+        return getScheduledSnapshot(GetScheduledSnapshotArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * A schedule that creates snapshots of a server.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getScheduledSnapshot(GetScheduledSnapshotArgs.builder()
+     *             .serverId("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetScheduledSnapshotResult> getScheduledSnapshotPlain() {
+        return getScheduledSnapshotPlain(GetScheduledSnapshotPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * A schedule that creates snapshots of a server.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getScheduledSnapshot(GetScheduledSnapshotArgs.builder()
+     *             .serverId("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetScheduledSnapshotResult> getScheduledSnapshot(GetScheduledSnapshotArgs args) {
+        return getScheduledSnapshot(args, InvokeOptions.Empty);
+    }
+    /**
+     * A schedule that creates snapshots of a server.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getScheduledSnapshot(GetScheduledSnapshotArgs.builder()
+     *             .serverId("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetScheduledSnapshotResult> getScheduledSnapshotPlain(GetScheduledSnapshotPlainArgs args) {
+        return getScheduledSnapshotPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A schedule that creates snapshots of a server.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getScheduledSnapshot(GetScheduledSnapshotArgs.builder()
+     *             .serverId("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetScheduledSnapshotResult> getScheduledSnapshot(GetScheduledSnapshotArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getScheduledSnapshot:getScheduledSnapshot", TypeShape.of(GetScheduledSnapshotResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A schedule that creates snapshots of a server.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getScheduledSnapshot(GetScheduledSnapshotArgs.builder()
+     *             .serverId("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetScheduledSnapshotResult> getScheduledSnapshot(GetScheduledSnapshotArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getScheduledSnapshot:getScheduledSnapshot", TypeShape.of(GetScheduledSnapshotResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A schedule that creates snapshots of a server.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getScheduledSnapshot(GetScheduledSnapshotArgs.builder()
+     *             .serverId("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetScheduledSnapshotResult> getScheduledSnapshotPlain(GetScheduledSnapshotPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getScheduledSnapshot:getScheduledSnapshot", TypeShape.of(GetScheduledSnapshotResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A schedule that creates snapshots of a volume.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetScheduledVolumeSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getScheduledVolumeSnapshot(GetScheduledVolumeSnapshotArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetScheduledVolumeSnapshotResult> getScheduledVolumeSnapshot(GetScheduledVolumeSnapshotArgs args) {
+        return getScheduledVolumeSnapshot(args, InvokeOptions.Empty);
+    }
+    /**
+     * A schedule that creates snapshots of a volume.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetScheduledVolumeSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getScheduledVolumeSnapshot(GetScheduledVolumeSnapshotArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetScheduledVolumeSnapshotResult> getScheduledVolumeSnapshotPlain(GetScheduledVolumeSnapshotPlainArgs args) {
+        return getScheduledVolumeSnapshotPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A schedule that creates snapshots of a volume.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetScheduledVolumeSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getScheduledVolumeSnapshot(GetScheduledVolumeSnapshotArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetScheduledVolumeSnapshotResult> getScheduledVolumeSnapshot(GetScheduledVolumeSnapshotArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getScheduledVolumeSnapshot:getScheduledVolumeSnapshot", TypeShape.of(GetScheduledVolumeSnapshotResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A schedule that creates snapshots of a volume.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetScheduledVolumeSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getScheduledVolumeSnapshot(GetScheduledVolumeSnapshotArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetScheduledVolumeSnapshotResult> getScheduledVolumeSnapshot(GetScheduledVolumeSnapshotArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getScheduledVolumeSnapshot:getScheduledVolumeSnapshot", TypeShape.of(GetScheduledVolumeSnapshotResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A schedule that creates snapshots of a volume.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetScheduledVolumeSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getScheduledVolumeSnapshot(GetScheduledVolumeSnapshotArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetScheduledVolumeSnapshotResult> getScheduledVolumeSnapshotPlain(GetScheduledVolumeSnapshotPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getScheduledVolumeSnapshot:getScheduledVolumeSnapshot", TypeShape.of(GetScheduledVolumeSnapshotResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A virtual machine, with its size, image, attachments, addresses and power state.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getServer(GetServerArgs.builder()
+     *             .status("starting")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetServerResult> getServer() {
+        return getServer(GetServerArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * A virtual machine, with its size, image, attachments, addresses and power state.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getServer(GetServerArgs.builder()
+     *             .status("starting")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetServerResult> getServerPlain() {
+        return getServerPlain(GetServerPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * A virtual machine, with its size, image, attachments, addresses and power state.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getServer(GetServerArgs.builder()
+     *             .status("starting")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetServerResult> getServer(GetServerArgs args) {
+        return getServer(args, InvokeOptions.Empty);
+    }
+    /**
+     * A virtual machine, with its size, image, attachments, addresses and power state.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getServer(GetServerArgs.builder()
+     *             .status("starting")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetServerResult> getServerPlain(GetServerPlainArgs args) {
+        return getServerPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A virtual machine, with its size, image, attachments, addresses and power state.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getServer(GetServerArgs.builder()
+     *             .status("starting")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetServerResult> getServer(GetServerArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getServer:getServer", TypeShape.of(GetServerResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A virtual machine, with its size, image, attachments, addresses and power state.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getServer(GetServerArgs.builder()
+     *             .status("starting")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetServerResult> getServer(GetServerArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getServer:getServer", TypeShape.of(GetServerResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A virtual machine, with its size, image, attachments, addresses and power state.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getServer(GetServerArgs.builder()
+     *             .status("starting")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetServerResult> getServerPlain(GetServerPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getServer:getServer", TypeShape.of(GetServerResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A server pool keeps warm servers of one type booted and waiting, so you can claim a running server in under a second.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetServerPoolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getServerPool(GetServerPoolArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetServerPoolResult> getServerPool(GetServerPoolArgs args) {
+        return getServerPool(args, InvokeOptions.Empty);
+    }
+    /**
+     * A server pool keeps warm servers of one type booted and waiting, so you can claim a running server in under a second.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetServerPoolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getServerPool(GetServerPoolArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetServerPoolResult> getServerPoolPlain(GetServerPoolPlainArgs args) {
+        return getServerPoolPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A server pool keeps warm servers of one type booted and waiting, so you can claim a running server in under a second.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetServerPoolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getServerPool(GetServerPoolArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetServerPoolResult> getServerPool(GetServerPoolArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getServerPool:getServerPool", TypeShape.of(GetServerPoolResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A server pool keeps warm servers of one type booted and waiting, so you can claim a running server in under a second.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetServerPoolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getServerPool(GetServerPoolArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetServerPoolResult> getServerPool(GetServerPoolArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getServerPool:getServerPool", TypeShape.of(GetServerPoolResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A server pool keeps warm servers of one type booted and waiting, so you can claim a running server in under a second.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetServerPoolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getServerPool(GetServerPoolArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetServerPoolResult> getServerPoolPlain(GetServerPoolPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getServerPool:getServerPool", TypeShape.of(GetServerPoolResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A private IP of a server in one of its private networks.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetServerPrivateIpArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getServerPrivateIp(GetServerPrivateIpArgs.builder()
+     *             .serverId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetServerPrivateIpResult> getServerPrivateIp(GetServerPrivateIpArgs args) {
+        return getServerPrivateIp(args, InvokeOptions.Empty);
+    }
+    /**
+     * A private IP of a server in one of its private networks.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetServerPrivateIpArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getServerPrivateIp(GetServerPrivateIpArgs.builder()
+     *             .serverId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetServerPrivateIpResult> getServerPrivateIpPlain(GetServerPrivateIpPlainArgs args) {
+        return getServerPrivateIpPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A private IP of a server in one of its private networks.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetServerPrivateIpArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getServerPrivateIp(GetServerPrivateIpArgs.builder()
+     *             .serverId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetServerPrivateIpResult> getServerPrivateIp(GetServerPrivateIpArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getServerPrivateIp:getServerPrivateIp", TypeShape.of(GetServerPrivateIpResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A private IP of a server in one of its private networks.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetServerPrivateIpArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getServerPrivateIp(GetServerPrivateIpArgs.builder()
+     *             .serverId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetServerPrivateIpResult> getServerPrivateIp(GetServerPrivateIpArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getServerPrivateIp:getServerPrivateIp", TypeShape.of(GetServerPrivateIpResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A private IP of a server in one of its private networks.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetServerPrivateIpArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getServerPrivateIp(GetServerPrivateIpArgs.builder()
+     *             .serverId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetServerPrivateIpResult> getServerPrivateIpPlain(GetServerPrivateIpPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getServerPrivateIp:getServerPrivateIp", TypeShape.of(GetServerPrivateIpResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A server size, with its vCPUs, memory, disk and bandwidth, and whether you can order it.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetServerTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getServerType(GetServerTypeArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetServerTypeResult> getServerType(GetServerTypeArgs args) {
+        return getServerType(args, InvokeOptions.Empty);
+    }
+    /**
+     * A server size, with its vCPUs, memory, disk and bandwidth, and whether you can order it.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetServerTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getServerType(GetServerTypeArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetServerTypeResult> getServerTypePlain(GetServerTypePlainArgs args) {
+        return getServerTypePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A server size, with its vCPUs, memory, disk and bandwidth, and whether you can order it.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetServerTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getServerType(GetServerTypeArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetServerTypeResult> getServerType(GetServerTypeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getServerType:getServerType", TypeShape.of(GetServerTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A server size, with its vCPUs, memory, disk and bandwidth, and whether you can order it.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetServerTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getServerType(GetServerTypeArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetServerTypeResult> getServerType(GetServerTypeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getServerType:getServerType", TypeShape.of(GetServerTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A server size, with its vCPUs, memory, disk and bandwidth, and whether you can order it.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetServerTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getServerType(GetServerTypeArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetServerTypeResult> getServerTypePlain(GetServerTypePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getServerType:getServerType", TypeShape.of(GetServerTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * A named alerting level, such as low or high, that sets how people are alerted when an escalation policy step uses it.
      * 
      * ## Example Usage
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -12987,7 +23477,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getSeverity(GetSeverityArgs.builder()
-     *             .name("Low Severity")
+     *             .name("Critical")
      *             .build());
      * 
      *     }
@@ -13008,7 +23498,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -13029,7 +23519,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getSeverity(GetSeverityArgs.builder()
-     *             .name("Low Severity")
+     *             .name("Critical")
      *             .build());
      * 
      *     }
@@ -13050,7 +23540,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -13071,7 +23561,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getSeverity(GetSeverityArgs.builder()
-     *             .name("Low Severity")
+     *             .name("Critical")
      *             .build());
      * 
      *     }
@@ -13092,7 +23582,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -13113,7 +23603,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getSeverity(GetSeverityArgs.builder()
-     *             .name("Low Severity")
+     *             .name("Critical")
      *             .build());
      * 
      *     }
@@ -13134,7 +23624,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -13155,7 +23645,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getSeverity(GetSeverityArgs.builder()
-     *             .name("Low Severity")
+     *             .name("Critical")
      *             .build());
      * 
      *     }
@@ -13176,7 +23666,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -13197,7 +23687,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getSeverity(GetSeverityArgs.builder()
-     *             .name("Low Severity")
+     *             .name("Critical")
      *             .build());
      * 
      *     }
@@ -13218,7 +23708,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -13239,7 +23729,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getSeverity(GetSeverityArgs.builder()
-     *             .name("Low Severity")
+     *             .name("Critical")
      *             .build());
      * 
      *     }
@@ -13260,7 +23750,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -13300,7 +23790,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -13340,7 +23830,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -13380,7 +23870,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -13420,7 +23910,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -13460,7 +23950,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -13481,7 +23971,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getSource(GetSourceArgs.builder()
-     *             .name("Nginx")
+     *             .name("Production servers")
      *             .build());
      * 
      *     }
@@ -13506,7 +23996,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -13527,7 +24017,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getSource(GetSourceArgs.builder()
-     *             .name("Nginx")
+     *             .name("Production servers")
      *             .build());
      * 
      *     }
@@ -13552,7 +24042,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -13573,7 +24063,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getSource(GetSourceArgs.builder()
-     *             .name("Nginx")
+     *             .name("Production servers")
      *             .build());
      * 
      *     }
@@ -13598,7 +24088,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -13619,7 +24109,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getSource(GetSourceArgs.builder()
-     *             .name("Nginx")
+     *             .name("Production servers")
      *             .build());
      * 
      *     }
@@ -13644,7 +24134,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -13665,7 +24155,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getSource(GetSourceArgs.builder()
-     *             .name("Nginx")
+     *             .name("Production servers")
      *             .build());
      * 
      *     }
@@ -13690,7 +24180,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -13711,7 +24201,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getSource(GetSourceArgs.builder()
-     *             .name("Nginx")
+     *             .name("Production servers")
      *             .build());
      * 
      *     }
@@ -13736,7 +24226,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -13757,7 +24247,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getSource(GetSourceArgs.builder()
-     *             .name("Nginx")
+     *             .name("Production servers")
      *             .build());
      * 
      *     }
@@ -13782,7 +24272,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -13824,7 +24314,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -13866,7 +24356,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -13908,7 +24398,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -13950,7 +24440,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -13992,7 +24482,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -14034,7 +24524,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -14070,13 +24560,213 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getSourceGroup:getSourceGroup", TypeShape.of(GetSourceGroupResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * An SSH key for the root user of your servers. We add it to a server when the server is created, or later when you attach it.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetSshKeyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getSshKey(GetSshKeyArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSshKeyResult> getSshKey(GetSshKeyArgs args) {
+        return getSshKey(args, InvokeOptions.Empty);
+    }
+    /**
+     * An SSH key for the root user of your servers. We add it to a server when the server is created, or later when you attach it.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetSshKeyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getSshKey(GetSshKeyArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetSshKeyResult> getSshKeyPlain(GetSshKeyPlainArgs args) {
+        return getSshKeyPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * An SSH key for the root user of your servers. We add it to a server when the server is created, or later when you attach it.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetSshKeyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getSshKey(GetSshKeyArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSshKeyResult> getSshKey(GetSshKeyArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getSshKey:getSshKey", TypeShape.of(GetSshKeyResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * An SSH key for the root user of your servers. We add it to a server when the server is created, or later when you attach it.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetSshKeyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getSshKey(GetSshKeyArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSshKeyResult> getSshKey(GetSshKeyArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getSshKey:getSshKey", TypeShape.of(GetSshKeyResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * An SSH key for the root user of your servers. We add it to a server when the server is created, or later when you attach it.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetSshKeyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getSshKey(GetSshKeyArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetSshKeyResult> getSshKeyPlain(GetSshKeyPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getSshKey:getSshKey", TypeShape.of(GetSshKeyResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * A public or private status page that communicates service health to your users.
      * 
      * ## Example Usage
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -14116,7 +24806,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -14156,7 +24846,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -14196,7 +24886,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -14236,7 +24926,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -14276,7 +24966,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -14316,7 +25006,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -14356,7 +25046,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -14396,7 +25086,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -14436,7 +25126,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -14476,7 +25166,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -14516,7 +25206,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -14556,7 +25246,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -14596,7 +25286,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -14636,7 +25326,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -14676,7 +25366,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -14697,7 +25387,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) }{{@code
      *         final var example = BetterstackFunctions.getTeamMember(GetTeamMemberArgs.builder()
-     *             .email("alice}{@literal @}{@code example.com")
+     *             .email("new.user}{@literal @}{@code example.com")
      *             .build());
      * 
      *     }}{@code
@@ -14716,7 +25406,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -14737,7 +25427,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) }{{@code
      *         final var example = BetterstackFunctions.getTeamMember(GetTeamMemberArgs.builder()
-     *             .email("alice}{@literal @}{@code example.com")
+     *             .email("new.user}{@literal @}{@code example.com")
      *             .build());
      * 
      *     }}{@code
@@ -14756,7 +25446,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -14777,7 +25467,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) }{{@code
      *         final var example = BetterstackFunctions.getTeamMember(GetTeamMemberArgs.builder()
-     *             .email("alice}{@literal @}{@code example.com")
+     *             .email("new.user}{@literal @}{@code example.com")
      *             .build());
      * 
      *     }}{@code
@@ -14796,7 +25486,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -14817,7 +25507,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) }{{@code
      *         final var example = BetterstackFunctions.getTeamMember(GetTeamMemberArgs.builder()
-     *             .email("alice}{@literal @}{@code example.com")
+     *             .email("new.user}{@literal @}{@code example.com")
      *             .build());
      * 
      *     }}{@code
@@ -14836,7 +25526,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -14857,7 +25547,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) }{{@code
      *         final var example = BetterstackFunctions.getTeamMember(GetTeamMemberArgs.builder()
-     *             .email("alice}{@literal @}{@code example.com")
+     *             .email("new.user}{@literal @}{@code example.com")
      *             .build());
      * 
      *     }}{@code
@@ -14876,7 +25566,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -14897,7 +25587,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) }{{@code
      *         final var example = BetterstackFunctions.getTeamMember(GetTeamMemberArgs.builder()
-     *             .email("alice}{@literal @}{@code example.com")
+     *             .email("new.user}{@literal @}{@code example.com")
      *             .build());
      * 
      *     }}{@code
@@ -14916,7 +25606,7 @@ public final class BetterstackFunctions {
      * 
      * <pre>
      * {@code
-     * package generated_program;
+     * package myproject;
      * 
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
@@ -14937,7 +25627,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) }{{@code
      *         final var example = BetterstackFunctions.getTeamMember(GetTeamMemberArgs.builder()
-     *             .email("alice}{@literal @}{@code example.com")
+     *             .email("new.user}{@literal @}{@code example.com")
      *             .build());
      * 
      *     }}{@code
@@ -14948,5 +25638,1418 @@ public final class BetterstackFunctions {
      */
     public static CompletableFuture<GetTeamMemberResult> getTeamMemberPlain(GetTeamMemberPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("betterstack:index/getTeamMember:getTeamMember", TypeShape.of(GetTeamMemberResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A managed Valkey instance, with one primary and up to two replicas.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetValkeyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getValkey(GetValkeyArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetValkeyResult> getValkey() {
+        return getValkey(GetValkeyArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * A managed Valkey instance, with one primary and up to two replicas.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetValkeyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getValkey(GetValkeyArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetValkeyResult> getValkeyPlain() {
+        return getValkeyPlain(GetValkeyPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * A managed Valkey instance, with one primary and up to two replicas.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetValkeyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getValkey(GetValkeyArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetValkeyResult> getValkey(GetValkeyArgs args) {
+        return getValkey(args, InvokeOptions.Empty);
+    }
+    /**
+     * A managed Valkey instance, with one primary and up to two replicas.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetValkeyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getValkey(GetValkeyArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetValkeyResult> getValkeyPlain(GetValkeyPlainArgs args) {
+        return getValkeyPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A managed Valkey instance, with one primary and up to two replicas.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetValkeyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getValkey(GetValkeyArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetValkeyResult> getValkey(GetValkeyArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getValkey:getValkey", TypeShape.of(GetValkeyResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A managed Valkey instance, with one primary and up to two replicas.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetValkeyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getValkey(GetValkeyArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetValkeyResult> getValkey(GetValkeyArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getValkey:getValkey", TypeShape.of(GetValkeyResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A managed Valkey instance, with one primary and up to two replicas.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetValkeyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getValkey(GetValkeyArgs.builder()
+     *             .status("provisioning")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetValkeyResult> getValkeyPlain(GetValkeyPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getValkey:getValkey", TypeShape.of(GetValkeyResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A schedule that creates a snapshot of a Valkey instance at a regular interval, always from the instance&#39;s current primary.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetValkeyScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getValkeyScheduledSnapshot(GetValkeyScheduledSnapshotArgs.builder()
+     *             .valkeyId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetValkeyScheduledSnapshotResult> getValkeyScheduledSnapshot(GetValkeyScheduledSnapshotArgs args) {
+        return getValkeyScheduledSnapshot(args, InvokeOptions.Empty);
+    }
+    /**
+     * A schedule that creates a snapshot of a Valkey instance at a regular interval, always from the instance&#39;s current primary.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetValkeyScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getValkeyScheduledSnapshot(GetValkeyScheduledSnapshotArgs.builder()
+     *             .valkeyId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetValkeyScheduledSnapshotResult> getValkeyScheduledSnapshotPlain(GetValkeyScheduledSnapshotPlainArgs args) {
+        return getValkeyScheduledSnapshotPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A schedule that creates a snapshot of a Valkey instance at a regular interval, always from the instance&#39;s current primary.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetValkeyScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getValkeyScheduledSnapshot(GetValkeyScheduledSnapshotArgs.builder()
+     *             .valkeyId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetValkeyScheduledSnapshotResult> getValkeyScheduledSnapshot(GetValkeyScheduledSnapshotArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getValkeyScheduledSnapshot:getValkeyScheduledSnapshot", TypeShape.of(GetValkeyScheduledSnapshotResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A schedule that creates a snapshot of a Valkey instance at a regular interval, always from the instance&#39;s current primary.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetValkeyScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getValkeyScheduledSnapshot(GetValkeyScheduledSnapshotArgs.builder()
+     *             .valkeyId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetValkeyScheduledSnapshotResult> getValkeyScheduledSnapshot(GetValkeyScheduledSnapshotArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getValkeyScheduledSnapshot:getValkeyScheduledSnapshot", TypeShape.of(GetValkeyScheduledSnapshotResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A schedule that creates a snapshot of a Valkey instance at a regular interval, always from the instance&#39;s current primary.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetValkeyScheduledSnapshotArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getValkeyScheduledSnapshot(GetValkeyScheduledSnapshotArgs.builder()
+     *             .valkeyId("12345")
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetValkeyScheduledSnapshotResult> getValkeyScheduledSnapshotPlain(GetValkeyScheduledSnapshotPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getValkeyScheduledSnapshot:getValkeyScheduledSnapshot", TypeShape.of(GetValkeyScheduledSnapshotResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A size of managed Valkey instance you can order.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetValkeyTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getValkeyType(GetValkeyTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetValkeyTypeResult> getValkeyType(GetValkeyTypeArgs args) {
+        return getValkeyType(args, InvokeOptions.Empty);
+    }
+    /**
+     * A size of managed Valkey instance you can order.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetValkeyTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getValkeyType(GetValkeyTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetValkeyTypeResult> getValkeyTypePlain(GetValkeyTypePlainArgs args) {
+        return getValkeyTypePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A size of managed Valkey instance you can order.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetValkeyTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getValkeyType(GetValkeyTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetValkeyTypeResult> getValkeyType(GetValkeyTypeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getValkeyType:getValkeyType", TypeShape.of(GetValkeyTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A size of managed Valkey instance you can order.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetValkeyTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getValkeyType(GetValkeyTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetValkeyTypeResult> getValkeyType(GetValkeyTypeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getValkeyType:getValkeyType", TypeShape.of(GetValkeyTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A size of managed Valkey instance you can order.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetValkeyTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getValkeyType(GetValkeyTypeArgs.builder()
+     *             .name("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetValkeyTypeResult> getValkeyTypePlain(GetValkeyTypePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getValkeyType:getValkeyType", TypeShape.of(GetValkeyTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A Valkey version we offer for managed Valkey.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetValkeyVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getValkeyVersion(GetValkeyVersionArgs.builder()
+     *             .engineVersion("9.1")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetValkeyVersionResult> getValkeyVersion(GetValkeyVersionArgs args) {
+        return getValkeyVersion(args, InvokeOptions.Empty);
+    }
+    /**
+     * A Valkey version we offer for managed Valkey.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetValkeyVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getValkeyVersion(GetValkeyVersionArgs.builder()
+     *             .engineVersion("9.1")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetValkeyVersionResult> getValkeyVersionPlain(GetValkeyVersionPlainArgs args) {
+        return getValkeyVersionPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A Valkey version we offer for managed Valkey.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetValkeyVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getValkeyVersion(GetValkeyVersionArgs.builder()
+     *             .engineVersion("9.1")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetValkeyVersionResult> getValkeyVersion(GetValkeyVersionArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getValkeyVersion:getValkeyVersion", TypeShape.of(GetValkeyVersionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A Valkey version we offer for managed Valkey.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetValkeyVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getValkeyVersion(GetValkeyVersionArgs.builder()
+     *             .engineVersion("9.1")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetValkeyVersionResult> getValkeyVersion(GetValkeyVersionArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getValkeyVersion:getValkeyVersion", TypeShape.of(GetValkeyVersionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A Valkey version we offer for managed Valkey.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetValkeyVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getValkeyVersion(GetValkeyVersionArgs.builder()
+     *             .engineVersion("9.1")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetValkeyVersionResult> getValkeyVersionPlain(GetValkeyVersionPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getValkeyVersion:getValkeyVersion", TypeShape.of(GetValkeyVersionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * An NVMe block volume, attached to one server at a time.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetVolumeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getVolume(GetVolumeArgs.builder()
+     *             .status("creating")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetVolumeResult> getVolume() {
+        return getVolume(GetVolumeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * An NVMe block volume, attached to one server at a time.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetVolumeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getVolume(GetVolumeArgs.builder()
+     *             .status("creating")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetVolumeResult> getVolumePlain() {
+        return getVolumePlain(GetVolumePlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * An NVMe block volume, attached to one server at a time.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetVolumeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getVolume(GetVolumeArgs.builder()
+     *             .status("creating")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetVolumeResult> getVolume(GetVolumeArgs args) {
+        return getVolume(args, InvokeOptions.Empty);
+    }
+    /**
+     * An NVMe block volume, attached to one server at a time.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetVolumeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getVolume(GetVolumeArgs.builder()
+     *             .status("creating")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetVolumeResult> getVolumePlain(GetVolumePlainArgs args) {
+        return getVolumePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * An NVMe block volume, attached to one server at a time.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetVolumeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getVolume(GetVolumeArgs.builder()
+     *             .status("creating")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetVolumeResult> getVolume(GetVolumeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getVolume:getVolume", TypeShape.of(GetVolumeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * An NVMe block volume, attached to one server at a time.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetVolumeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getVolume(GetVolumeArgs.builder()
+     *             .status("creating")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetVolumeResult> getVolume(GetVolumeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getVolume:getVolume", TypeShape.of(GetVolumeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * An NVMe block volume, attached to one server at a time.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetVolumeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getVolume(GetVolumeArgs.builder()
+     *             .status("creating")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetVolumeResult> getVolumePlain(GetVolumePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getVolume:getVolume", TypeShape.of(GetVolumeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A URL we notify when your resources in this zone change.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetWebhookArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getWebhook(GetWebhookArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetWebhookResult> getWebhook(GetWebhookArgs args) {
+        return getWebhook(args, InvokeOptions.Empty);
+    }
+    /**
+     * A URL we notify when your resources in this zone change.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetWebhookArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getWebhook(GetWebhookArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetWebhookResult> getWebhookPlain(GetWebhookPlainArgs args) {
+        return getWebhookPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A URL we notify when your resources in this zone change.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetWebhookArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getWebhook(GetWebhookArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetWebhookResult> getWebhook(GetWebhookArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getWebhook:getWebhook", TypeShape.of(GetWebhookResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A URL we notify when your resources in this zone change.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetWebhookArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getWebhook(GetWebhookArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetWebhookResult> getWebhook(GetWebhookArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getWebhook:getWebhook", TypeShape.of(GetWebhookResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A URL we notify when your resources in this zone change.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetWebhookArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getWebhook(GetWebhookArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetWebhookResult> getWebhookPlain(GetWebhookPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getWebhook:getWebhook", TypeShape.of(GetWebhookResult.class), args, Utilities.withVersion(options));
     }
 }

@@ -133,6 +133,18 @@ func (d *SeverityDataSource) Read(ctx context.Context, req datasource.ReadReques
 			resp.Diagnostics.AddError("severity not found", "no severity matched the lookup attributes")
 			return
 		}
+		// A list can return one record more than once (a dashboard template under each of its
+		// categories): matches that share one ID are one record.
+		if len(matches) > 1 {
+			unique := matches[:1]
+			for _, m := range matches[1:] {
+				if stringifyScalar(m["id"]) != stringifyScalar(unique[0]["id"]) {
+					unique = matches
+					break
+				}
+			}
+			matches = unique
+		}
 		if len(matches) > 1 {
 			resp.Diagnostics.AddError("severity lookup is ambiguous", fmt.Sprintf("%d severity records matched; look up by id instead", len(matches)))
 			return

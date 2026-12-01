@@ -85,6 +85,17 @@ Object.defineProperty(exports, "apiToken", {
 });
 
 /**
+ * The zone, such as us-west-2a. Each zone is separate, so pick the zone the resource is in. Falls back to the BETTERSTACK_AVAILABILITY_ZONE environment variable.
+ */
+export declare const availabilityZone: string | undefined;
+Object.defineProperty(exports, "availabilityZone", {
+    get() {
+        return __config.get("availabilityZone");
+    },
+    enumerable: true,
+});
+
+/**
  * The API base URL to use instead of Better Stack's, such as a test server.
  */
 export declare const endpoint: string | undefined;

@@ -27,7 +27,7 @@ namespace Pulumi.BetterStack
         ///     var example = BetterStack.GetExtractedMetric.Invoke(new()
         ///     {
         ///         SourceId = "12345",
-        ///         Name = "level",
+        ///         Name = "duration_ms",
         ///     });
         /// 
         /// });
@@ -54,7 +54,7 @@ namespace Pulumi.BetterStack
         ///     var example = BetterStack.GetExtractedMetric.Invoke(new()
         ///     {
         ///         SourceId = "12345",
-        ///         Name = "level",
+        ///         Name = "duration_ms",
         ///     });
         /// 
         /// });
@@ -81,7 +81,7 @@ namespace Pulumi.BetterStack
         ///     var example = BetterStack.GetExtractedMetric.Invoke(new()
         ///     {
         ///         SourceId = "12345",
-        ///         Name = "level",
+        ///         Name = "duration_ms",
         ///     });
         /// 
         /// });

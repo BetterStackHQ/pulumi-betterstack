@@ -57,7 +57,7 @@ resource "betterstack_team_member" "invite_into_a_custom_role_by_id" {
   - `member`: Can access sources, Live tail, dashboards, error tracking, session replays and AI SRE, without monitors, incidents or on-call.
   - `custom`: The member has a custom role. Assign one with `role_id` instead.
 - `role_id` (String, Computed) ID of the member's role, or of the role an invitation gives, custom roles included. Get the IDs via [List roles](https://betterstack.com/docs/uptime/api/roles/list/). When `role` is also given, both must name the same role.
-- `deletion_protection` (Boolean) Whether destroying or replacing this team member is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. It's kept in state and never sent to Better Stack.
+- `deletion_protection` (Boolean) Whether destroying or replacing this team member is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 - `team_id` (String) Team the membership is in, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 
 ### Read-Only
@@ -71,7 +71,7 @@ resource "betterstack_team_member" "invite_into_a_custom_role_by_id" {
 
 ## Import
 
-Import an existing team member by its ID. Its ID is its e-mail address, such as `alice@example.com`.
+Import an existing team member by its ID. The ID is the e-mail address, such as `alice@example.com`.
 
 With Terraform 1.5 or later, use an `import` block:
 

@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetEscalationPolicy(ctx, &betterstack.LookupEscalationPolicyArgs{
-//				Name: pulumi.StringRef("Standard Escalation Policy"),
+//				Name: pulumi.StringRef("On-call, then the whole team"),
 //			}, nil)
 //			if err != nil {
 //				return err

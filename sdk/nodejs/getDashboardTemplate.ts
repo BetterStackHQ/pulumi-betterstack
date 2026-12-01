@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * A prebuilt dashboard template that can be exported and imported to create a dashboard.
+ * A prebuilt dashboard template you can create a dashboard from.
  *
  * > The API describes no create/delete for this object, so this function is its only Pulumi surface.
  *
@@ -49,7 +49,7 @@ export interface GetDashboardTemplateResult {
     readonly name: string;
 }
 /**
- * A prebuilt dashboard template that can be exported and imported to create a dashboard.
+ * A prebuilt dashboard template you can create a dashboard from.
  *
  * > The API describes no create/delete for this object, so this function is its only Pulumi surface.
  *

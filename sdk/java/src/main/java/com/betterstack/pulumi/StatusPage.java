@@ -30,7 +30,7 @@ import javax.annotation.Nullable;
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -71,7 +71,7 @@ import javax.annotation.Nullable;
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
@@ -347,28 +347,28 @@ public class StatusPage extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.darkLogoRemoteUrl);
     }
     /**
-     * The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+     * The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
      * 
      */
     @Export(name="darkLogoUrl", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> darkLogoUrl;
 
     /**
-     * @return The logo shown in dark mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+     * @return The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
      * 
      */
     public Output<Optional<String>> darkLogoUrl() {
         return Codegen.optional(this.darkLogoUrl);
     }
     /**
-     * Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+     * Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      * 
      */
     @Export(name="deletionProtection", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> deletionProtection;
 
     /**
-     * @return Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. It&#39;s kept in state and never sent to Better Stack.
+     * @return Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      * 
      */
     public Output<Boolean> deletionProtection() {
@@ -389,14 +389,14 @@ public class StatusPage extends com.pulumi.resources.CustomResource {
         return this.design;
     }
     /**
-     * The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+     * The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
      * 
      */
     @Export(name="faviconRemoteUrl", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> faviconRemoteUrl;
 
     /**
-     * @return The URL the favicon was fetched from. It accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
+     * @return The URL the favicon was fetched from. Accepts the URL of an image under 20 MB, and we fetch the favicon from it. Remove the argument to remove the favicon.
      * 
      */
     public Output<Optional<String>> faviconRemoteUrl() {
@@ -501,14 +501,14 @@ public class StatusPage extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.logoRemoteUrl);
     }
     /**
-     * The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+     * The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
      * 
      */
     @Export(name="logoUrl", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> logoUrl;
 
     /**
-     * @return The logo shown in light mode. Responses return the URL of the stored logo. It accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
+     * @return The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
      * 
      */
     public Output<Optional<String>> logoUrl() {

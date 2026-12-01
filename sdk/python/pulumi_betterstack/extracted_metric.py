@@ -275,14 +275,17 @@ class ExtractedMetric(pulumi.CustomResource):
 
         ## Example Usage
 
-        ### Create a metric
+        ### Chart request durations from your logs
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        example = betterstack.ExtractedMetric("example",
-            source_id="123",
+        app = betterstack.Source("app",
+            name="Production app",
+            platform=betterstack.SourcePlatform.UBUNTU)
+        duration = betterstack.ExtractedMetric("duration",
+            source_id=app.id,
             name="duration_ms",
             sql_expression="JSONExtract(raw, 'message_json', 'duration_ms', 'Nullable(Float64)')",
             aggregations=[
@@ -293,16 +296,19 @@ class ExtractedMetric(pulumi.CustomResource):
             ])
         ```
 
-        ### Create a label
+        ### Extract a label to filter by
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        example = betterstack.ExtractedMetric("example",
-            source_id="123",
+        app = betterstack.Source("app",
+            name="Production app",
+            platform=betterstack.SourcePlatform.UBUNTU)
+        log_type = betterstack.ExtractedMetric("log_type",
+            source_id=app.id,
             name="log_type",
-            sql_expression="JSONExtractString(raw, 'message_json', 'log_type')")
+            sql_expression="JSONExtract(raw, 'message_json', 'log_type', 'Nullable(String)')")
         ```
 
         This object lives under a parent collection, so its parent is part of its address.
@@ -339,14 +345,17 @@ class ExtractedMetric(pulumi.CustomResource):
 
         ## Example Usage
 
-        ### Create a metric
+        ### Chart request durations from your logs
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        example = betterstack.ExtractedMetric("example",
-            source_id="123",
+        app = betterstack.Source("app",
+            name="Production app",
+            platform=betterstack.SourcePlatform.UBUNTU)
+        duration = betterstack.ExtractedMetric("duration",
+            source_id=app.id,
             name="duration_ms",
             sql_expression="JSONExtract(raw, 'message_json', 'duration_ms', 'Nullable(Float64)')",
             aggregations=[
@@ -357,16 +366,19 @@ class ExtractedMetric(pulumi.CustomResource):
             ])
         ```
 
-        ### Create a label
+        ### Extract a label to filter by
 
         ```python
         import pulumi
         import pulumi_betterstack as betterstack
 
-        example = betterstack.ExtractedMetric("example",
-            source_id="123",
+        app = betterstack.Source("app",
+            name="Production app",
+            platform=betterstack.SourcePlatform.UBUNTU)
+        log_type = betterstack.ExtractedMetric("log_type",
+            source_id=app.id,
             name="log_type",
-            sql_expression="JSONExtractString(raw, 'message_json', 'log_type')")
+            sql_expression="JSONExtract(raw, 'message_json', 'log_type', 'Nullable(String)')")
         ```
 
         This object lives under a parent collection, so its parent is part of its address.

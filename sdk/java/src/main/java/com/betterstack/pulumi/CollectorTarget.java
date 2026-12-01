@@ -6,6 +6,7 @@ package com.betterstack.pulumi;
 import com.betterstack.pulumi.CollectorTargetArgs;
 import com.betterstack.pulumi.Utilities;
 import com.betterstack.pulumi.inputs.CollectorTargetState;
+import com.betterstack.pulumi.outputs.CollectorTargetAnnotations;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
@@ -22,15 +23,17 @@ import javax.annotation.Nullable;
  * 
  * ## Example Usage
  * 
- * ### Postgres
+ * ### Monitor a PostgreSQL database
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.betterstack.pulumi.Collector;
+ * import com.betterstack.pulumi.CollectorArgs;
  * import com.betterstack.pulumi.CollectorTarget;
  * import com.betterstack.pulumi.CollectorTargetArgs;
  * import java.util.ArrayList;
@@ -46,13 +49,16 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
+ *         var production = new Collector("production", CollectorArgs.builder()
+ *             .name("Production Kubernetes")
+ *             .platform("kubernetes")
+ *             .build());
+ * 
  *         var postgres = new CollectorTarget("postgres", CollectorTargetArgs.builder()
- *             .collectorId("1234")
+ *             .collectorId(production.id())
  *             .kind("postgres")
  *             .host("db.example.com")
  *             .port(5432)
- *             .username("monitor")
- *             .password("secret")
  *             .sslMode("require")
  *             .build());
  * 
@@ -61,15 +67,17 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * ### Elasticsearch
+ * ### Monitor Elasticsearch over HTTPS
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.betterstack.pulumi.Collector;
+ * import com.betterstack.pulumi.CollectorArgs;
  * import com.betterstack.pulumi.CollectorTarget;
  * import com.betterstack.pulumi.CollectorTargetArgs;
  * import java.util.ArrayList;
@@ -85,13 +93,17 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
+ *         var production = new Collector("production", CollectorArgs.builder()
+ *             .name("Production Kubernetes")
+ *             .platform("kubernetes")
+ *             .build());
+ * 
  *         var elasticsearch = new CollectorTarget("elasticsearch", CollectorTargetArgs.builder()
- *             .collectorId("1234")
+ *             .collectorId(production.id())
  *             .kind("elasticsearch")
  *             .host("search.example.com")
  *             .port(9200)
  *             .scheme("https")
- *             .apiKey("secret")
  *             .build());
  * 
  *     }
@@ -99,15 +111,17 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * ### Nginx
+ * ### Monitor an Nginx service
  * 
  * <pre>
  * {@code
- * package generated_program;
+ * package myproject;
  * 
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.betterstack.pulumi.Collector;
+ * import com.betterstack.pulumi.CollectorArgs;
  * import com.betterstack.pulumi.CollectorTarget;
  * import com.betterstack.pulumi.CollectorTargetArgs;
  * import java.util.ArrayList;
@@ -123,8 +137,13 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
+ *         var production = new Collector("production", CollectorArgs.builder()
+ *             .name("Production Kubernetes")
+ *             .platform("kubernetes")
+ *             .build());
+ * 
  *         var nginx = new CollectorTarget("nginx", CollectorTargetArgs.builder()
- *             .collectorId("1234")
+ *             .collectorId(production.id())
  *             .kind("nginx")
  *             .host("web-1")
  *             .service("edge-nginx")
@@ -139,8 +158,6 @@ import javax.annotation.Nullable;
  * 
  * This object lives under a parent collection, so its parent is part of its address.
  * 
- * &gt; With an OAuth token, the user needs the sources permission.
- * 
  * ## Import
  * 
  * Import an existing collector target by its ID as `collector_id/id`. Get the ID via [List collector targets](https://betterstack.com/docs/logs/api/list-collector-metrics-targets/).
@@ -152,6 +169,20 @@ import javax.annotation.Nullable;
  */
 @ResourceType(type="betterstack:index/collectorTarget:CollectorTarget")
 public class CollectorTarget extends com.pulumi.resources.CustomResource {
+    /**
+     * Where the collector gets the target&#39;s credentials and connection settings while Kubernetes annotations control the target, or null when no annotations control it. While annotations control a target, the collector ignores the credentials and connection settings stored on the target. The target&#39;s `username`, `sslMode`, `tls` and `scheme` keep the values you stored.
+     * 
+     */
+    @Export(name="annotations", refs={CollectorTargetAnnotations.class}, tree="[0]")
+    private Output<CollectorTargetAnnotations> annotations;
+
+    /**
+     * @return Where the collector gets the target&#39;s credentials and connection settings while Kubernetes annotations control the target, or null when no annotations control it. While annotations control a target, the collector ignores the credentials and connection settings stored on the target. The target&#39;s `username`, `sslMode`, `tls` and `scheme` keep the values you stored.
+     * 
+     */
+    public Output<CollectorTargetAnnotations> annotations() {
+        return this.annotations;
+    }
     /**
      * API key for &#39;elasticsearch&#39; targets. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
@@ -349,14 +380,14 @@ public class CollectorTarget extends com.pulumi.resources.CustomResource {
         return this.sslMode;
     }
     /**
-     * The connection status. An update that includes `host`, `port`, `service`, `listenIp`, `endpoint`, `scheme`, `username`, `password`, `apiKey`, `sslMode` or `tls` sets it back to &#39;pending&#39;. &#39;pending&#39;: The collector hasn&#39;t reported on the target yet. &#39;up&#39;: The collector collects metrics from the target. &#39;unreachable&#39;: The collector can&#39;t connect to the target or hasn&#39;t seen it lately. &#39;down&#39;: The collector reaches the target, but its check fails. &#39;invalid_credentials&#39;: The target rejects the credentials. &#39;configuration_required&#39;: Metrics are collected, but the database needs more setup, such as the &#39;pg_stat_statements&#39; extension. &#39;disabled&#39;: The target is paused and the collector doesn&#39;t check it. &#39;removed&#39;: The collector no longer finds the target.
+     * The connection status. An update that includes `host`, `port`, `service`, `listenIp`, `endpoint`, `scheme`, `username`, `password`, `apiKey`, `sslMode` or `tls` sets it back to &#39;pending&#39;. &#39;pending&#39;: The collector hasn&#39;t reported on the target yet. &#39;up&#39;: The collector collects metrics from the target. &#39;unreachable&#39;: The collector can&#39;t connect to the target or hasn&#39;t seen it lately. &#39;down&#39;: The collector reaches the target, but its check fails. &#39;invalid_credentials&#39;: The target rejects the credentials. &#39;configuration_required&#39;: The database needs more setup, such as the &#39;pg_stat_statements&#39; extension. A target that Kubernetes annotations control also gets this status while the collector can&#39;t read one of its credentials. &#39;disabled&#39;: The target is paused and the collector doesn&#39;t check it. &#39;removed&#39;: The collector no longer finds the target.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The connection status. An update that includes `host`, `port`, `service`, `listenIp`, `endpoint`, `scheme`, `username`, `password`, `apiKey`, `sslMode` or `tls` sets it back to &#39;pending&#39;. &#39;pending&#39;: The collector hasn&#39;t reported on the target yet. &#39;up&#39;: The collector collects metrics from the target. &#39;unreachable&#39;: The collector can&#39;t connect to the target or hasn&#39;t seen it lately. &#39;down&#39;: The collector reaches the target, but its check fails. &#39;invalid_credentials&#39;: The target rejects the credentials. &#39;configuration_required&#39;: Metrics are collected, but the database needs more setup, such as the &#39;pg_stat_statements&#39; extension. &#39;disabled&#39;: The target is paused and the collector doesn&#39;t check it. &#39;removed&#39;: The collector no longer finds the target.
+     * @return The connection status. An update that includes `host`, `port`, `service`, `listenIp`, `endpoint`, `scheme`, `username`, `password`, `apiKey`, `sslMode` or `tls` sets it back to &#39;pending&#39;. &#39;pending&#39;: The collector hasn&#39;t reported on the target yet. &#39;up&#39;: The collector collects metrics from the target. &#39;unreachable&#39;: The collector can&#39;t connect to the target or hasn&#39;t seen it lately. &#39;down&#39;: The collector reaches the target, but its check fails. &#39;invalid_credentials&#39;: The target rejects the credentials. &#39;configuration_required&#39;: The database needs more setup, such as the &#39;pg_stat_statements&#39; extension. A target that Kubernetes annotations control also gets this status while the collector can&#39;t read one of its credentials. &#39;disabled&#39;: The target is paused and the collector doesn&#39;t check it. &#39;removed&#39;: The collector no longer finds the target.
      * 
      */
     public Output<String> status() {
@@ -405,14 +436,14 @@ public class CollectorTarget extends com.pulumi.resources.CustomResource {
         return this.updatedAt;
     }
     /**
-     * The username used to connect, or null when not set. Accepted and returned only for &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39; and &#39;elasticsearch&#39;. Applies only when `kind` is &#39;postgres&#39; or &#39;pgbouncer&#39; or &#39;mysql&#39; or &#39;redis&#39; or &#39;mongodb&#39; or &#39;memcached&#39; or &#39;elasticsearch&#39;.
+     * The username for the connection, or null when not set. While Kubernetes annotations control the target, the collector gets the username as `annotations` shows instead. Accepted and returned only for &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39; and &#39;elasticsearch&#39;. Applies only when `kind` is &#39;postgres&#39; or &#39;pgbouncer&#39; or &#39;mysql&#39; or &#39;redis&#39; or &#39;mongodb&#39; or &#39;memcached&#39; or &#39;elasticsearch&#39;.
      * 
      */
     @Export(name="username", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> username;
 
     /**
-     * @return The username used to connect, or null when not set. Accepted and returned only for &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39; and &#39;elasticsearch&#39;. Applies only when `kind` is &#39;postgres&#39; or &#39;pgbouncer&#39; or &#39;mysql&#39; or &#39;redis&#39; or &#39;mongodb&#39; or &#39;memcached&#39; or &#39;elasticsearch&#39;.
+     * @return The username for the connection, or null when not set. While Kubernetes annotations control the target, the collector gets the username as `annotations` shows instead. Accepted and returned only for &#39;postgres&#39;, &#39;pgbouncer&#39;, &#39;mysql&#39;, &#39;redis&#39;, &#39;mongodb&#39;, &#39;memcached&#39; and &#39;elasticsearch&#39;. Applies only when `kind` is &#39;postgres&#39; or &#39;pgbouncer&#39; or &#39;mysql&#39; or &#39;redis&#39; or &#39;mongodb&#39; or &#39;memcached&#39; or &#39;elasticsearch&#39;.
      * 
      */
     public Output<Optional<String>> username() {
