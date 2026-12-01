@@ -43,8 +43,10 @@ upgrade_test:
 	(cd .baseline/pulumi/provider && go build -o ../../../bin/baseline/$(PROVIDER) ./cmd/$(PROVIDER)); \
 	  status=$$?; git worktree remove --force .baseline; [ $$status -eq 0 ]
 	# Verbose into a log so the summary line shows; the whole log only when the test fails.
+	# With Cloud released the test applies and previews every resource and runs near Go's 10-minute default. It gets 18:
+	# the job allows 30, and about 8 go to the steps and builds before it, so Go's timeout fires first and the log shows.
 	cd provider && PULUMI_BASELINE_PROVIDER=$(CURDIR)/bin/baseline/$(PROVIDER) \
-	  go test . -run TestUpgrade -count=1 -v > ../bin/upgrade_test.log 2>&1; \
+	  go test . -run TestUpgrade -count=1 -v -timeout 18m > ../bin/upgrade_test.log 2>&1; \
 	  status=$$?; grep -E '^Upgrade test:' ../bin/upgrade_test.log; \
 	  if [ $$status -ne 0 ]; then cat ../bin/upgrade_test.log; fi; exit $$status
 
