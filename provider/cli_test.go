@@ -39,6 +39,11 @@ import (
 var updatePreviewMessages = flag.Bool("update-preview-messages", false,
 	"rewrite testdata/cli/preview_messages.txt from this run")
 
+// checkPreviewSections checks a filtered run's resources against their sections of the pinned preview
+// messages: verify.sh sets it in the CI parts that each run some of the resources.
+var checkPreviewSections = flag.Bool("check-preview-message-sections", false,
+	"check the resources that ran against their sections of testdata/cli/preview_messages.txt")
+
 // cliKnownGaps lists resources whose CLI run still fails, each with the reason. A listed resource
 // that fails logs the gap and passes; one that starts passing fails, so the list only shrinks on
 // purpose.
@@ -289,11 +294,55 @@ func TestCLILifecycle(t *testing.T) {
 			})
 		}
 	})
-	// The pinned text covers every resource, so a filtered run (-run .../monitor) cannot check it.
-	if len(previews) != len(fixtures) || (t.Failed() && !*updatePreviewMessages) {
+	if t.Failed() && !*updatePreviewMessages {
 		return
 	}
-	checkGolden(t, filepath.Join("testdata", "cli", "preview_messages.txt"), renderPreviews(previews))
+	golden := filepath.Join("testdata", "cli", "preview_messages.txt")
+	if len(previews) == len(fixtures) {
+		checkGolden(t, golden, renderPreviews(previews))
+		return
+	}
+	// A CI part runs some of the resources and checks their own sections of the pinned text, and that it
+	// names exactly the provider's resources, so the parts together check all of it. Other filtered runs
+	// (-run .../monitor, the preview tree's) leave it alone. Rewriting it takes a run of every resource.
+	if *checkPreviewSections && len(previews) > 0 && !*updatePreviewMessages {
+		checkGoldenSections(t, golden, previews, fixtures)
+	}
+}
+
+// checkGoldenSections compares the pinned sections of the resources that ran with what they printed.
+func checkGoldenSections(t *testing.T, path string, previews map[string][]string, fixtures []apitest.SmokeFixture) {
+	t.Helper()
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatalf("%s: %v (run every resource with -update-preview-messages)", path, err)
+	}
+	pinned := map[string]string{}
+	for _, chunk := range strings.Split(string(data), "\n\n")[1:] {
+		name, _, _ := strings.Cut(chunk, "\n")
+		pinned[name] = chunk
+	}
+	names := make([]string, 0, len(fixtures))
+	for _, fx := range fixtures {
+		names = append(names, fx.Resource)
+	}
+	sort.Strings(names)
+	listed := make([]string, 0, len(pinned))
+	for name := range pinned {
+		listed = append(listed, name)
+	}
+	sort.Strings(listed)
+	if strings.Join(listed, " ") != strings.Join(names, " ") {
+		t.Errorf("%s doesn't name exactly the provider's resources: run every resource with -update-preview-messages", path)
+	}
+	for name, messages := range previews {
+		want := strings.TrimSuffix(pinned[name], "\n")
+		got := strings.TrimSuffix(strings.TrimPrefix(renderSection(name, messages), "\n"), "\n")
+		if want != got {
+			t.Errorf("%s is stale for %s: the preview messages changed. Review the new text and rerun every resource with -update-preview-messages.\n%s",
+				path, name, lineDiff(want, got))
+		}
+	}
 }
 
 func runCLILifecycle(t *testing.T, res *tfbridge.ResourceInfo, fx apitest.SmokeFixture) ([]string, error) {
@@ -436,16 +485,23 @@ func renderPreviews(previews map[string][]string) string {
 	b.WriteString("# Diagnostics `pulumi preview` prints for each resource's replace fixture.\n")
 	b.WriteString("# Regenerate: go test ./provider -run TestCLILifecycle -update-preview-messages\n")
 	for _, name := range names {
-		fmt.Fprintf(&b, "\n%s\n", name)
-		switch {
-		case previews[name] == nil:
-			b.WriteString("  (no replace fixture: no create-only input)\n")
-		case len(previews[name]) == 0:
-			b.WriteString("  (no messages)\n")
-		}
-		for _, m := range previews[name] {
-			fmt.Fprintf(&b, "  %s\n", m)
-		}
+		b.WriteString(renderSection(name, previews[name]))
+	}
+	return b.String()
+}
+
+// renderSection is one resource's part of the pinned text.
+func renderSection(name string, messages []string) string {
+	var b strings.Builder
+	fmt.Fprintf(&b, "\n%s\n", name)
+	switch {
+	case messages == nil:
+		b.WriteString("  (no replace fixture: no create-only input)\n")
+	case len(messages) == 0:
+		b.WriteString("  (no messages)\n")
+	}
+	for _, m := range messages {
+		fmt.Fprintf(&b, "  %s\n", m)
 	}
 	return b.String()
 }
