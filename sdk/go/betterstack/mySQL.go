@@ -66,7 +66,7 @@ type MySQL struct {
 	Endpoint MySQLEndpointOutput `pulumi:"endpoint"`
 	// The exact MySQL release installed, or null until it's known.
 	EnginePatchVersion pulumi.StringOutput `pulumi:"enginePatchVersion"`
-	// The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+	// The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
 	EngineVersion pulumi.StringOutput `pulumi:"engineVersion"`
 	// The ID of the firewall attached to every member. An instance can have one firewall.
 	FirewallIds pulumi.StringArrayOutput `pulumi:"firewallIds"`
@@ -161,7 +161,7 @@ type mySQLState struct {
 	Endpoint *MySQLEndpoint `pulumi:"endpoint"`
 	// The exact MySQL release installed, or null until it's known.
 	EnginePatchVersion *string `pulumi:"enginePatchVersion"`
-	// The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+	// The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
 	EngineVersion *string `pulumi:"engineVersion"`
 	// The ID of the firewall attached to every member. An instance can have one firewall.
 	FirewallIds []string `pulumi:"firewallIds"`
@@ -218,7 +218,7 @@ type MySQLState struct {
 	Endpoint MySQLEndpointPtrInput
 	// The exact MySQL release installed, or null until it's known.
 	EnginePatchVersion pulumi.StringPtrInput
-	// The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+	// The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
 	EngineVersion pulumi.StringPtrInput
 	// The ID of the firewall attached to every member. An instance can have one firewall.
 	FirewallIds pulumi.StringArrayInput
@@ -271,7 +271,7 @@ type mySQLArgs struct {
 	DefaultTimeZone *string `pulumi:"defaultTimeZone"`
 	// Whether destroying or replacing this mysql is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+	// The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
 	EngineVersion *string `pulumi:"engineVersion"`
 	// The ID of the firewall attached to every member. An instance can have one firewall.
 	FirewallIds []string `pulumi:"firewallIds"`
@@ -305,7 +305,7 @@ type MySQLArgs struct {
 	DefaultTimeZone pulumi.StringPtrInput
 	// Whether destroying or replacing this mysql is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
-	// The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+	// The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
 	EngineVersion pulumi.StringPtrInput
 	// The ID of the firewall attached to every member. An instance can have one firewall.
 	FirewallIds pulumi.StringArrayInput
@@ -450,7 +450,7 @@ func (o MySQLOutput) EnginePatchVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *MySQL) pulumi.StringOutput { return v.EnginePatchVersion }).(pulumi.StringOutput)
 }
 
-// The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+// The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
 func (o MySQLOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *MySQL) pulumi.StringOutput { return v.EngineVersion }).(pulumi.StringOutput)
 }

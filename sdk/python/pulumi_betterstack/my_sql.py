@@ -45,7 +45,7 @@ class MySQLArgs:
         :param pulumi.Input[_builtins.str] type: The instance's type, such as `MY1`. List the types with `betterstack mysql-type list`.
         :param pulumi.Input[_builtins.str] default_time_zone: The default time zone. Accepts `SYSTEM`, `UTC`, an offset from `-13:59` to `+14:00`, or an IANA time zone name such as `Europe/Prague`. Defaults to `UTC`.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this mysql is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input[_builtins.str] engine_version: The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+        :param pulumi.Input[_builtins.str] engine_version: The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to every member. An instance can have one firewall.
         :param pulumi.Input[_builtins.int] max_allowed_packet: The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to '67108864'.
         :param Any metadata: Your tags, as an object of string keys and values. An update replaces every tag.
@@ -148,7 +148,7 @@ class MySQLArgs:
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+        The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
         """
         return pulumi.get(self, "engine_version")
 
@@ -304,7 +304,7 @@ class _MySQLState:
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this mysql is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input['MySQLEndpointArgs'] endpoint: Where clients connect to the current primary.
         :param pulumi.Input[_builtins.str] engine_patch_version: The exact MySQL release installed, or null until it's known.
-        :param pulumi.Input[_builtins.str] engine_version: The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+        :param pulumi.Input[_builtins.str] engine_version: The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to every member. An instance can have one firewall.
         :param pulumi.Input[_builtins.str] latest_snapshot_at: When the newest available snapshot was taken, or null when there's none.
         :param pulumi.Input[_builtins.int] max_allowed_packet: The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to '67108864'.
@@ -457,7 +457,7 @@ class _MySQLState:
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+        The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
         """
         return pulumi.get(self, "engine_version")
 
@@ -758,7 +758,7 @@ class MySQL(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] default_time_zone: The default time zone. Accepts `SYSTEM`, `UTC`, an offset from `-13:59` to `+14:00`, or an IANA time zone name such as `Europe/Prague`. Defaults to `UTC`.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this mysql is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input[_builtins.str] engine_version: The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+        :param pulumi.Input[_builtins.str] engine_version: The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to every member. An instance can have one firewall.
         :param pulumi.Input[_builtins.int] max_allowed_packet: The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to '67108864'.
         :param Any metadata: Your tags, as an object of string keys and values. An update replaces every tag.
@@ -926,7 +926,7 @@ class MySQL(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this mysql is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Union['MySQLEndpointArgs', 'MySQLEndpointArgsDict', 'outputs.MySQLEndpoint']] endpoint: Where clients connect to the current primary.
         :param pulumi.Input[_builtins.str] engine_patch_version: The exact MySQL release installed, or null until it's known.
-        :param pulumi.Input[_builtins.str] engine_version: The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+        :param pulumi.Input[_builtins.str] engine_version: The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to every member. An instance can have one firewall.
         :param pulumi.Input[_builtins.str] latest_snapshot_at: When the newest available snapshot was taken, or null when there's none.
         :param pulumi.Input[_builtins.int] max_allowed_packet: The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824. Defaults to '67108864'.
@@ -1033,7 +1033,7 @@ class MySQL(pulumi.CustomResource):
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+        The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
         """
         return pulumi.get(self, "engine_version")
 

@@ -82,7 +82,7 @@ namespace Pulumi.BetterStack
         public Output<string> EnginePatchVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+        /// The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
         /// </summary>
         [Output("engineVersion")]
         public Output<string> EngineVersion { get; private set; } = null!;
@@ -267,7 +267,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+        /// The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
         /// </summary>
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }
@@ -407,7 +407,7 @@ namespace Pulumi.BetterStack
         public Input<string>? EnginePatchVersion { get; set; }
 
         /// <summary>
-        /// The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+        /// The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
         /// </summary>
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }

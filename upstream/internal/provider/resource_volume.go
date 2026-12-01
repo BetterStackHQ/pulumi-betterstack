@@ -411,12 +411,15 @@ func (r *VolumeResource) Delete(ctx context.Context, req resource.DeleteRequest,
 	}
 	vars := map[string]string{}
 	vars["id"] = state.Id.ValueString()
-	// The API refuses to delete the object while it is attached.
-	if err := r.client.Release(ctx, volumeBinding, vars); err != nil {
+	// The API refuses to delete the object while it is attached, or what it holds while it holds it (in_place.go).
+	restore, err := r.client.Release(ctx, volumeBinding, vars, state.Id.ValueString())
+	if err != nil {
+		restore(&resp.Diagnostics)
 		addAPIError(&resp.Diagnostics, "detaching volume to delete it", err, req.State.Raw.Type())
 		return
 	}
 	if err := r.client.Delete(ctx, volumeBinding, vars); err != nil {
+		restore(&resp.Diagnostics)
 		addAPIError(&resp.Diagnostics, "deleting volume", err, req.State.Raw.Type())
 	}
 }

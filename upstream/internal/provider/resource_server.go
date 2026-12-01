@@ -965,7 +965,15 @@ func (r *ServerResource) Delete(ctx context.Context, req resource.DeleteRequest,
 	}
 	vars := map[string]string{}
 	vars["id"] = state.Id.ValueString()
+	// The API refuses to delete the object while it is attached, or what it holds while it holds it (in_place.go).
+	restore, err := r.client.Release(ctx, serverBinding, vars, state.Id.ValueString())
+	if err != nil {
+		restore(&resp.Diagnostics)
+		addAPIError(&resp.Diagnostics, "detaching server to delete it", err, req.State.Raw.Type())
+		return
+	}
 	if err := r.client.Delete(ctx, serverBinding, vars); err != nil {
+		restore(&resp.Diagnostics)
 		addAPIError(&resp.Diagnostics, "deleting server", err, req.State.Raw.Type())
 		return
 	}

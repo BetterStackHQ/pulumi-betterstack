@@ -16,6 +16,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
+	"github.com/hashicorp/terraform-plugin-log/tflog"
 )
 
 type inPlaceChange struct {
@@ -190,13 +191,41 @@ func (c *Client) unsetValue(ctx context.Context, b *apiBinding, change inPlaceCh
 	return err
 }
 
-// Release clears what the API refuses to delete the object with: a volume is detached first.
-func (c *Client) Release(ctx context.Context, b *apiBinding, vars map[string]string) error {
+// Release clears what the API refuses to delete the object with: a volume is detached first. It also
+// removes the items of each ReleaseItems list, whose own delete the API refuses while the object holds
+// them, even after the object is gone (a server's SSH keys). The function it returns adds those items
+// back, for a delete that is then refused.
+func (c *Client) Release(ctx context.Context, b *apiBinding, vars map[string]string, self string) (func(*diag.Diagnostics), error) {
+	restore := func(*diag.Diagnostics) {}
 	row, found, err := c.Get(ctx, b, vars)
 	if err != nil || !found || b.gone(row) {
-		return err
+		return restore, err
+	}
+	type releasedItems struct {
+		change inPlaceChange
+		items  []string
+	}
+	var released []releasedItems
+	restore = func(diags *diag.Diagnostics) {
+		for _, r := range released {
+			for _, item := range r.items {
+				if err := c.callItem(ctx, b, r.change, r.change.Set, vars, self, item); err != nil {
+					diags.AddError(fmt.Sprintf("%s: %s lost an item", b.Resource, r.change.Field), fmt.Sprintf("%s was removed from %s to delete the %s. The API refused the delete, and %s couldn't be added back: %s", item, r.change.Field, b.Resource, item, err))
+				}
+			}
+		}
 	}
 	for _, change := range b.InPlace {
+		if change.Items && change.Unset != nil && change.Set != nil && containsString(b.ReleaseItems, change.Field) {
+			items, err := c.releaseItems(ctx, b, change, vars, self, itemStrings(row[change.Field]))
+			if len(items) > 0 {
+				released = append(released, releasedItems{change, items})
+			}
+			if err != nil {
+				return restore, err
+			}
+			continue
+		}
 		if change.Items || change.Unset == nil || row[change.Field] == nil {
 			continue
 		}
@@ -205,10 +234,47 @@ func (c *Client) Release(ctx context.Context, b *apiBinding, vars map[string]str
 			if now, found, readErr := c.Get(ctx, b, vars); conflicts(err) && readErr == nil && (!found || now[change.Field] == nil) {
 				continue
 			}
-			return err
+			return restore, err
 		}
 	}
-	return nil
+	return restore, nil
+}
+
+// releaseLimit is how long a delete waits for the object to stop listing the items it removed.
+var releaseLimit = time.Minute
+
+// releaseItems removes each item and waits until the object no longer lists it, and returns the items
+// it removed. An item the API refuses to remove (from a server that isn't running, or a key slug two
+// teams share) stays, and so does every item of an object that doesn't show the removal in time: the
+// object is deleted as it is, and only the items' own deletes are refused, as they would be without this.
+func (c *Client) releaseItems(ctx context.Context, b *apiBinding, change inPlaceChange, vars map[string]string, self string, items []string) ([]string, error) {
+	var released []string
+	for _, item := range items {
+		err := c.callItem(ctx, b, change, change.Unset, vars, self, item)
+		var apiErr *APIError
+		if errors.As(err, &apiErr) {
+			tflog.Warn(ctx, fmt.Sprintf("deleting the %s with %s still in %s, which the API refused to remove: %s", b.Resource, item, change.Field, err))
+			continue
+		}
+		if err != nil {
+			return released, fmt.Errorf("removing %s from %s: %w", item, change.Field, err)
+		}
+		released = append(released, item)
+	}
+	if len(released) == 0 {
+		return nil, nil
+	}
+	kept := items
+	for _, item := range released {
+		kept = withoutString(kept, item)
+	}
+	err := c.itemsReadBack(ctx, b, change.Field, vars, kept, items, releaseLimit)
+	var waitErr *waitError
+	if errors.As(err, &waitErr) {
+		tflog.Warn(ctx, fmt.Sprintf("deleting the %s, which still lists %s in %s: %s", b.Resource, strings.Join(released, ", "), change.Field, err))
+		return released, nil
+	}
+	return released, err
 }
 
 // callDelete sends the delete, again while it is refused with a code the description says ends by itself.
@@ -317,7 +383,7 @@ func (c *Client) changeItems(ctx context.Context, b *apiBinding, change inPlaceC
 	if !returned {
 		return nil
 	}
-	return c.itemsReadBack(ctx, b, change.Field, vars, itemStrings(want), itemStrings(prior))
+	return c.itemsReadBack(ctx, b, change.Field, vars, itemStrings(want), itemStrings(prior), itemsLimit)
 }
 
 // limitReached is the one refusal that removing an item ends. Any other leaves the old items in place.
@@ -360,7 +426,7 @@ func (c *Client) callItem(ctx context.Context, b *apiBinding, change inPlaceChan
 	return err
 }
 
-func (c *Client) itemsReadBack(ctx context.Context, b *apiBinding, field string, vars map[string]string, wanted, prior []string) error {
+func (c *Client) itemsReadBack(ctx context.Context, b *apiBinding, field string, vars map[string]string, wanted, prior []string, limit time.Duration) error {
 	started := time.Now()
 	for attempt := 0; ; attempt++ {
 		row, found, err := c.Get(ctx, b, vars)
@@ -370,7 +436,7 @@ func (c *Client) itemsReadBack(ctx context.Context, b *apiBinding, field string,
 		if found && holdsChange(itemStrings(row[field]), wanted, prior) {
 			return nil
 		}
-		if !found || time.Since(started) > itemsLimit {
+		if !found || time.Since(started) > limit {
 			return &waitError{Object: row, Message: fmt.Sprintf("the API accepted the change of %s, but it doesn't show it yet. Run plan again to see where it is.", field)}
 		}
 		delay := waitDelays[len(waitDelays)-1]

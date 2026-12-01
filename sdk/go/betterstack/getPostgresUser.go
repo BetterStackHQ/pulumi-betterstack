@@ -67,7 +67,7 @@ type LookupPostgresUserResult struct {
 	Id string `pulumi:"id"`
 	// The ID of the parent this postgres belongs to. Changing it replaces the resource.
 	PostgresId string `pulumi:"postgresId"`
-	// The user's access to each database, as an object that maps a database name to 'none', 'read', 'read_write' or 'all'. A database that isn't in the object gets no access.
+	// The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access.
 	Privileges interface{} `pulumi:"privileges"`
 	// The user name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, starting with a letter or an underscore. Can't be changed after the user is created.
 	Username string `pulumi:"username"`
@@ -125,7 +125,7 @@ func (o LookupPostgresUserResultOutput) PostgresId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPostgresUserResult) string { return v.PostgresId }).(pulumi.StringOutput)
 }
 
-// The user's access to each database, as an object that maps a database name to 'none', 'read', 'read_write' or 'all'. A database that isn't in the object gets no access.
+// The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access.
 func (o LookupPostgresUserResultOutput) Privileges() pulumi.AnyOutput {
 	return o.ApplyT(func(v LookupPostgresUserResult) interface{} { return v.Privileges }).(pulumi.AnyOutput)
 }

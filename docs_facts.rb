@@ -25,6 +25,8 @@ REGISTRY = "https://www.pulumi.com/registry/packages/betterstack/"
 TERRAFORM_REPOSITORY = "https://github.com/BetterStackHQ/terraform-provider-betterstack"
 
 def schema = @schema ||= JSON.parse(File.read(SCHEMA))
+def spec_nodes = @spec_nodes ||= JSON.parse(File.read(SPEC)).fetch("nodes")
+def bridge_metadata = @bridge_metadata ||= JSON.parse(File.read(File.join(HERE, "provider/cmd/pulumi-resource-betterstack/bridge-metadata.json")))
 
 def repository = schema.fetch("repository")
 
@@ -128,13 +130,26 @@ def config_table
   (["| Setting | Description |", "|---|---|"] + rows).join("\n")
 end
 
-# "statusPage" -> "status pages"
-def plural_words(token) = "#{token.split(":").last.gsub(/(?<!^)([A-Z])/, ' \\1').downcase}s"
+# Product names keep their own casing in a list of resources ("MySQL instances"); other words are lowercase.
+PRODUCT_WORDS = %w[ClickHouse MySQL PostgreSQL Kafka Kubernetes Valkey].freeze
+
+# A resource's name in a sentence, plural, from its title in the spec ("MySQL instance" -> "MySQL instances").
+# The Pulumi token maps to the Terraform resource through the bridge's metadata, and that to the spec's node.
+def plural_title(token)
+  terraform = bridge_metadata.fetch("auto-aliasing").fetch("resources").find { |_, r| r["current"] == token }&.first
+  node = terraform && spec_nodes.find { |n| "betterstack_#{n.fetch('name')}" == terraform }
+  title = node ? node.fetch("title") : token.split(":").last.gsub(/(?<!^)([A-Z])/, ' \\1')
+  words = title.split.map { |w| PRODUCT_WORDS.include?(w) ? w : w.downcase }
+  last = words.pop
+  plural = if last.match?(/[^aeiou]y\z/) then "#{last.delete_suffix('y')}ies" elsif last.match?(/(s|x|ch|sh)\z/) then "#{last}es" else "#{last}s" end
+  (words + [plural]).join(" ")
+end
 
 def deletion_protection
   names = schema.fetch("resources").select { |_, r| r.fetch("inputProperties", {}).key?("deletionProtection") }
-    .keys.map { |token| plural_words(token) }.sort
-  "#{sentence_list(names).capitalize} have a `deletionProtection` input, `true` by default."
+    .keys.map { |token| plural_title(token) }.sort_by(&:downcase)
+  list = sentence_list(names)
+  "#{list[0].upcase}#{list[1..]} have a `deletionProtection` input, `true` by default."
 end
 
 SDK_INSTALL = {

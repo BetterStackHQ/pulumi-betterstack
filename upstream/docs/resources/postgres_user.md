@@ -42,7 +42,7 @@ This object lives under a parent collection, so its parent is part of its addres
 
 ### Optional
 
-- `privileges` (Dynamic, Computed) The user's access to each database, as an object that maps a database name to `none`, `read`, `read_write` or `all`. A database that isn't in the object gets no access. Each key must be a database of this instance. Leave it out on create for no access to any database. An update replaces the whole object, and leaving it out removes all access.
+- `privileges` (Dynamic, Computed) The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": "read_write"}`. A database that isn't in the object gets no access. `read` can read the tables in the `public` schema. `read_write` can also add, change and delete rows and run functions, but can't create tables. `all` can also create tables and schemas and maintain them, such as with `VACUUM`. `none` gives no access. Each key must be a database of this instance. Leave it out on create for no access to any database. An update replaces the whole object, and leaving it out removes all access.
 
 ### Read-Only
 

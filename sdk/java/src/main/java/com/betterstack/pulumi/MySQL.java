@@ -156,14 +156,14 @@ public class MySQL extends com.pulumi.resources.CustomResource {
         return this.enginePatchVersion;
     }
     /**
-     * The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+     * The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
      * 
      */
     @Export(name="engineVersion", refs={String.class}, tree="[0]")
     private Output<String> engineVersion;
 
     /**
-     * @return The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+     * @return The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
      * 
      */
     public Output<String> engineVersion() {

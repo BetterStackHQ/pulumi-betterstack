@@ -36,7 +36,7 @@ resource "betterstack_mysql" "example" {
 ### Optional
 
 - `deletion_protection` (Boolean) Whether destroying or replacing this mysql is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-- `engine_version` (String, Computed) The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+- `engine_version` (String, Computed) The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
 - `sql_mode` (String) The SQL modes, separated by commas, such as `STRICT_TRANS_TABLES,NO_ZERO_DATE`. Is `null` for MySQL's default modes.
 - `sql_require_primary_key` (Boolean) Whether new tables must have a primary key. Defaults to `false`.
 - `default_time_zone` (String) The default time zone. Accepts `SYSTEM`, `UTC`, an offset from `-13:59` to `+14:00`, or an IANA time zone name such as `Europe/Prague`. Defaults to `UTC`.

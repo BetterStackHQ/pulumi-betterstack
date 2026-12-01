@@ -45,7 +45,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `type` (String) The instance's type, such as `MY1`. List the types with `betterstack mysql-type list`.
 - `usable_disk_gb` (Number) The disk space for your data, in GiB.
 - `max_connections` (Number) The most connections the instance accepts at once.
-- `engine_version` (String) The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`.
+- `engine_version` (String) The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`.
 - `engine_patch_version` (String) The exact MySQL release installed, or `null` until it's known.
 - `available_engine_versions` (List of String) The versions you can upgrade the instance to. An upgrade can't be undone.
 - `status_message` (String) Why the instance is in its current state, such as what failed or which operation didn't finish. Is `null` when there's nothing to report.

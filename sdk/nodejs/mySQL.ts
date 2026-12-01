@@ -86,7 +86,7 @@ export class MySQL extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly enginePatchVersion: pulumi.Output<string>;
     /**
-     * The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+     * The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
      */
     declare public readonly engineVersion: pulumi.Output<string>;
     /**
@@ -283,7 +283,7 @@ export interface MySQLState {
      */
     enginePatchVersion?: pulumi.Input<string | undefined>;
     /**
-     * The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+     * The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
@@ -381,7 +381,7 @@ export interface MySQLArgs {
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+     * The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**

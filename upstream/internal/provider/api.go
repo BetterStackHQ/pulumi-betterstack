@@ -133,6 +133,9 @@ type apiBinding struct {
 	Waits map[string]string
 	// InPlace are the fields the API changes through actions of their own, not the update (in_place.go).
 	InPlace []inPlaceChange
+	// ReleaseItems are the in-place lists whose items a delete removes first: what an item names refuses
+	// its own delete while the object holds it, and the API keeps the hold after the object is gone.
+	ReleaseItems []string
 	// DeleteRetryCodes are the refusals of a delete that end by themselves, when what held the object
 	// is gone (a destroyed server's reserved IP).
 	DeleteRetryCodes []string

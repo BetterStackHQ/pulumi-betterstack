@@ -114,14 +114,14 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+     * The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
      * 
      */
     @Import(name="engineVersion")
     private @Nullable Output<String> engineVersion;
 
     /**
-     * @return The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+     * @return The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
      * 
      */
     public Optional<Output<String>> engineVersion() {
@@ -615,7 +615,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engineVersion The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+         * @param engineVersion The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
          * 
          * @return builder
          * 
@@ -626,7 +626,7 @@ public final class MySQLState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engineVersion The MySQL version, as major and minor, such as `8.4`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
+         * @param engineVersion The MySQL version, as major and minor, such as `9.7`. List the versions with `betterstack mysql-version list`. Defaults to the latest version.
          * 
          * @return builder
          * 

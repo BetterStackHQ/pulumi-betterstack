@@ -442,11 +442,18 @@ func runCLILifecycle(t *testing.T, res *tfbridge.ResourceInfo, fx apitest.SmokeF
 func checkReplaceOrder(requests []mockRequest, deleteBeforeReplace bool) error {
 	create, del := -1, -1
 	for i, r := range requests {
-		switch {
-		case r.Method == "DELETE" && del < 0:
+		if r.Method == "DELETE" {
 			del = i
-		case (r.Method == "POST" || r.Method == "PUT") && create < 0:
+			break
+		}
+	}
+	for i, r := range requests {
+		// A write the delete sends first (detaching a server's SSH keys) is followed by a read of the
+		// object it deletes, where a create is followed by a read of the new object.
+		release := del >= 0 && i < del && r.Path != requests[del].Path && i+1 < len(requests) && requests[i+1].Method == "GET" && requests[i+1].Path == requests[del].Path
+		if (r.Method == "POST" || r.Method == "PUT") && !release {
 			create = i
+			break
 		}
 	}
 	if create < 0 {

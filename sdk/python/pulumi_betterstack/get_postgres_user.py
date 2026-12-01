@@ -82,7 +82,7 @@ class GetPostgresUserResult:
     @pulumi.getter
     def privileges(self) -> Any:
         """
-        The user's access to each database, as an object that maps a database name to 'none', 'read', 'read_write' or 'all'. A database that isn't in the object gets no access.
+        The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access.
         """
         return pulumi.get(self, "privileges")
 
