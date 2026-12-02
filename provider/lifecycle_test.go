@@ -317,7 +317,7 @@ func TestExplorationGroupCanBeClearedByRemovingThePulumiInput(t *testing.T) {
 			http.Error(w, "invalid body", http.StatusBadRequest)
 			return
 		}
-		// The path API takes flat attributes, and the draft takes a group id only as a string.
+		// The path API takes flat attributes, and it takes a group id only as a string.
 		if body["data"] != nil || body["exploration_group_id"] != "17" {
 			http.Error(w, "expected a flat body with exploration_group_id \"17\"", http.StatusBadRequest)
 			return
