@@ -71,7 +71,7 @@ class AlertArgs:
         :param pulumi.Input[Union[_builtins.str, 'AlertAnomalyTrigger']] anomaly_trigger: Which direction of anomaly fires the alert, for 'anomaly_rrcf' alerts only. Left out of the response on threshold and relative alerts. Defaults to 'any' on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it. 'any': Fires on values above or below the prediction. 'higher': Fires on values above the prediction. 'lower': Fires on values below the prediction.
         :param pulumi.Input[_builtins.bool] call: Trigger phone-call alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without phone call alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         :param pulumi.Input[_builtins.str] chart_id: Chart this alert watches, on the dashboard in `dashboard_id`. null for an alert on an exploration. Can't be changed after the alert is created.
-        :param pulumi.Input[_builtins.int] check_period: How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `check_period` without `query_period` or `aggregation_interval` sets both of them to the same value. Required when creating a threshold or relative alert.
+        :param pulumi.Input[_builtins.int] check_period: How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `check_period` without `query_period` or `aggregation_interval` sets both of them to the same value. A create that leaves it out checks every `aggregation_interval`, or on a tail chart every 60 to 900 seconds, longer for a longer `query_period`.
         :param pulumi.Input[_builtins.int] confirmation_period: How long the condition must hold before an incident starts, in seconds, from '0' to '86400'. '0' starts it at once. Defaults to '60'.
         :param pulumi.Input[_builtins.bool] critical_alert: Trigger critical push alerts that bypass silent mode. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without critical alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         :param pulumi.Input[_builtins.str] dashboard_id: Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `chart_id` for an alert on a dashboard chart, or set `exploration_id` instead. Can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
@@ -285,7 +285,7 @@ class AlertArgs:
     @pulumi.getter(name="checkPeriod")
     def check_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `check_period` without `query_period` or `aggregation_interval` sets both of them to the same value. Required when creating a threshold or relative alert.
+        How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `check_period` without `query_period` or `aggregation_interval` sets both of them to the same value. A create that leaves it out checks every `aggregation_interval`, or on a tail chart every 60 to 900 seconds, longer for a longer `query_period`.
         """
         return pulumi.get(self, "check_period")
 
@@ -672,7 +672,7 @@ class _AlertState:
         :param pulumi.Input[Union[_builtins.str, 'AlertAnomalyTrigger']] anomaly_trigger: Which direction of anomaly fires the alert, for 'anomaly_rrcf' alerts only. Left out of the response on threshold and relative alerts. Defaults to 'any' on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it. 'any': Fires on values above or below the prediction. 'higher': Fires on values above the prediction. 'lower': Fires on values below the prediction.
         :param pulumi.Input[_builtins.bool] call: Trigger phone-call alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without phone call alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         :param pulumi.Input[_builtins.str] chart_id: Chart this alert watches, on the dashboard in `dashboard_id`. null for an alert on an exploration. Can't be changed after the alert is created.
-        :param pulumi.Input[_builtins.int] check_period: How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `check_period` without `query_period` or `aggregation_interval` sets both of them to the same value. Required when creating a threshold or relative alert.
+        :param pulumi.Input[_builtins.int] check_period: How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `check_period` without `query_period` or `aggregation_interval` sets both of them to the same value. A create that leaves it out checks every `aggregation_interval`, or on a tail chart every 60 to 900 seconds, longer for a longer `query_period`.
         :param pulumi.Input[_builtins.int] confirmation_period: How long the condition must hold before an incident starts, in seconds, from '0' to '86400'. '0' starts it at once. Defaults to '60'.
         :param pulumi.Input[_builtins.str] created_at: When the alert was created.
         :param pulumi.Input[_builtins.bool] critical_alert: Trigger critical push alerts that bypass silent mode. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without critical alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
@@ -886,7 +886,7 @@ class _AlertState:
     @pulumi.getter(name="checkPeriod")
     def check_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `check_period` without `query_period` or `aggregation_interval` sets both of them to the same value. Required when creating a threshold or relative alert.
+        How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `check_period` without `query_period` or `aggregation_interval` sets both of them to the same value. A create that leaves it out checks every `aggregation_interval`, or on a tail chart every 60 to 900 seconds, longer for a longer `query_period`.
         """
         return pulumi.get(self, "check_period")
 
@@ -1373,7 +1373,7 @@ class Alert(pulumi.CustomResource):
         :param pulumi.Input[Union[_builtins.str, 'AlertAnomalyTrigger']] anomaly_trigger: Which direction of anomaly fires the alert, for 'anomaly_rrcf' alerts only. Left out of the response on threshold and relative alerts. Defaults to 'any' on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it. 'any': Fires on values above or below the prediction. 'higher': Fires on values above the prediction. 'lower': Fires on values below the prediction.
         :param pulumi.Input[_builtins.bool] call: Trigger phone-call alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without phone call alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         :param pulumi.Input[_builtins.str] chart_id: Chart this alert watches, on the dashboard in `dashboard_id`. null for an alert on an exploration. Can't be changed after the alert is created.
-        :param pulumi.Input[_builtins.int] check_period: How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `check_period` without `query_period` or `aggregation_interval` sets both of them to the same value. Required when creating a threshold or relative alert.
+        :param pulumi.Input[_builtins.int] check_period: How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `check_period` without `query_period` or `aggregation_interval` sets both of them to the same value. A create that leaves it out checks every `aggregation_interval`, or on a tail chart every 60 to 900 seconds, longer for a longer `query_period`.
         :param pulumi.Input[_builtins.int] confirmation_period: How long the condition must hold before an incident starts, in seconds, from '0' to '86400'. '0' starts it at once. Defaults to '60'.
         :param pulumi.Input[_builtins.bool] critical_alert: Trigger critical push alerts that bypass silent mode. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without critical alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         :param pulumi.Input[_builtins.str] dashboard_id: Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `chart_id` for an alert on a dashboard chart, or set `exploration_id` instead. Can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
@@ -1631,7 +1631,7 @@ class Alert(pulumi.CustomResource):
         :param pulumi.Input[Union[_builtins.str, 'AlertAnomalyTrigger']] anomaly_trigger: Which direction of anomaly fires the alert, for 'anomaly_rrcf' alerts only. Left out of the response on threshold and relative alerts. Defaults to 'any' on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it. 'any': Fires on values above or below the prediction. 'higher': Fires on values above the prediction. 'lower': Fires on values below the prediction.
         :param pulumi.Input[_builtins.bool] call: Trigger phone-call alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without phone call alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         :param pulumi.Input[_builtins.str] chart_id: Chart this alert watches, on the dashboard in `dashboard_id`. null for an alert on an exploration. Can't be changed after the alert is created.
-        :param pulumi.Input[_builtins.int] check_period: How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `check_period` without `query_period` or `aggregation_interval` sets both of them to the same value. Required when creating a threshold or relative alert.
+        :param pulumi.Input[_builtins.int] check_period: How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `check_period` without `query_period` or `aggregation_interval` sets both of them to the same value. A create that leaves it out checks every `aggregation_interval`, or on a tail chart every 60 to 900 seconds, longer for a longer `query_period`.
         :param pulumi.Input[_builtins.int] confirmation_period: How long the condition must hold before an incident starts, in seconds, from '0' to '86400'. '0' starts it at once. Defaults to '60'.
         :param pulumi.Input[_builtins.str] created_at: When the alert was created.
         :param pulumi.Input[_builtins.bool] critical_alert: Trigger critical push alerts that bypass silent mode. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without critical alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
@@ -1776,9 +1776,9 @@ class Alert(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="checkPeriod")
-    def check_period(self) -> pulumi.Output[Optional[_builtins.int]]:
+    def check_period(self) -> pulumi.Output[_builtins.int]:
         """
-        How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `check_period` without `query_period` or `aggregation_interval` sets both of them to the same value. Required when creating a threshold or relative alert.
+        How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `check_period` without `query_period` or `aggregation_interval` sets both of them to the same value. A create that leaves it out checks every `aggregation_interval`, or on a tail chart every 60 to 900 seconds, longer for a longer `query_period`.
         """
         return pulumi.get(self, "check_period")
 

@@ -226,18 +226,18 @@ public class Alert extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.chartId);
     }
     /**
-     * How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. Required when creating a threshold or relative alert.
+     * How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart every 60 to 900 seconds, longer for a longer `queryPeriod`.
      * 
      */
     @Export(name="checkPeriod", refs={Integer.class}, tree="[0]")
-    private Output</* @Nullable */ Integer> checkPeriod;
+    private Output<Integer> checkPeriod;
 
     /**
-     * @return How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. Required when creating a threshold or relative alert.
+     * @return How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart every 60 to 900 seconds, longer for a longer `queryPeriod`.
      * 
      */
-    public Output<Optional<Integer>> checkPeriod() {
-        return Codegen.optional(this.checkPeriod);
+    public Output<Integer> checkPeriod() {
+        return this.checkPeriod;
     }
     /**
      * How long the condition must hold before an incident starts, in seconds, from &#39;0&#39; to &#39;86400&#39;. &#39;0&#39; starts it at once. Defaults to &#39;60&#39;.

@@ -122,9 +122,9 @@ export class Alert extends pulumi.CustomResource {
      */
     declare public readonly chartId: pulumi.Output<string | undefined>;
     /**
-     * How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. Required when creating a threshold or relative alert.
+     * How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart every 60 to 900 seconds, longer for a longer `queryPeriod`.
      */
-    declare public readonly checkPeriod: pulumi.Output<number | undefined>;
+    declare public readonly checkPeriod: pulumi.Output<number>;
     /**
      * How long the condition must hold before an incident starts, in seconds, from '0' to '86400'. '0' starts it at once. Defaults to '60'.
      */
@@ -394,7 +394,7 @@ export interface AlertState {
      */
     chartId?: pulumi.Input<string | undefined>;
     /**
-     * How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. Required when creating a threshold or relative alert.
+     * How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart every 60 to 900 seconds, longer for a longer `queryPeriod`.
      */
     checkPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -560,7 +560,7 @@ export interface AlertArgs {
      */
     chartId?: pulumi.Input<string | undefined>;
     /**
-     * How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. Required when creating a threshold or relative alert.
+     * How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart every 60 to 900 seconds, longer for a longer `queryPeriod`.
      */
     checkPeriod?: pulumi.Input<number | undefined>;
     /**
