@@ -14,7 +14,7 @@ export PATH := $(HOME)/.pulumi/bin:$(PATH)
 # it afterwards; one a failed run leaves behind is cleared by the next run.
 GEN_TMP      := $(CURDIR)/.gen-tmp
 
-.PHONY: tfgen schema provider test upgrade_test build_go_sdk build_sdks clean
+.PHONY: tfgen schema provider test upgrade_test build_go_sdk build_sdks clean install_convert_plugins
 
 # Regenerate the Pulumi Package Schema + bridge metadata from the bridged Terraform provider
 # (../generated/terraform), then stamp the version (tfgen strips it; the committed schema
@@ -69,6 +69,17 @@ build_go_sdk: schema
 PULUMI_JAVA_VERSION := v1.40.2
 install_java_plugin:
 	pulumi plugin install language java $(PULUMI_JAVA_VERSION)
+
+# The schema step converts the Terraform examples with the converter and with the mapping of every
+# other provider they use (aws, gcp). Left to itself, the conversion downloads these through GitHub's
+# API without a token. A download a shared runner's rate limit refuses doesn't fail the build: the
+# example is converted without the mapping (aws.index.CloudformationStack in place of
+# aws.cloudformation.Stack), so the schema differs from one build to the next. Installed first, at
+# the versions the committed schema was built with, every build converts them the same way.
+install_convert_plugins:
+	pulumi plugin install converter terraform 1.4.0
+	pulumi plugin install resource aws 7.55.0
+	pulumi plugin install resource gcp 10.5.0
 
 build_sdks: schema
 	rm -rf sdk/go/betterstack sdk/python sdk/nodejs sdk/dotnet sdk/java $(GEN_TMP) && mkdir -p $(GEN_TMP)
