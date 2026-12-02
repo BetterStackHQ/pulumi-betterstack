@@ -62,7 +62,7 @@ type GetServerTypeResult struct {
 	Availability string `pulumi:"availability"`
 	// The bandwidth limit in gigabits per second. Each network interface of the server gets this limit in each direction.
 	BandwidthGbit int `pulumi:"bandwidthGbit"`
-	// The family the type belongs to, such as `AM` for shared AMD CPUs, `AMS` for spot servers or `AMD` for dedicated AMD CPUs.
+	// The family the type belongs to. `AM` has shared AMD CPUs, `AMD` dedicated AMD CPUs and `AMS` spot servers on AMD CPUs. `IS` has shared Intel CPUs and `ISS` spot servers on Intel CPUs. `M` runs on dedicated Mac hardware and `G` on dedicated servers with GPUs.
 	Family string `pulumi:"family"`
 	// The ID of the server type to look up.
 	Id string `pulumi:"id"`
@@ -118,7 +118,7 @@ func (o GetServerTypeResultOutput) BandwidthGbit() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerTypeResult) int { return v.BandwidthGbit }).(pulumi.IntOutput)
 }
 
-// The family the type belongs to, such as `AM` for shared AMD CPUs, `AMS` for spot servers or `AMD` for dedicated AMD CPUs.
+// The family the type belongs to. `AM` has shared AMD CPUs, `AMD` dedicated AMD CPUs and `AMS` spot servers on AMD CPUs. `IS` has shared Intel CPUs and `ISS` spot servers on Intel CPUs. `M` runs on dedicated Mac hardware and `G` on dedicated servers with GPUs.
 func (o GetServerTypeResultOutput) Family() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerTypeResult) string { return v.Family }).(pulumi.StringOutput)
 }

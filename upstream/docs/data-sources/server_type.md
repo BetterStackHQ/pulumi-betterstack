@@ -32,7 +32,7 @@ data "betterstack_server_type" "example" {
 ### Read-Only
 
 - `name` (String) The type's name, such as `AM4`. Send it as `server_type` when you create a server.
-- `family` (String) The family the type belongs to, such as `AM` for shared AMD CPUs, `AMS` for spot servers or `AMD` for dedicated AMD CPUs.
+- `family` (String) The family the type belongs to. `AM` has shared AMD CPUs, `AMD` dedicated AMD CPUs and `AMS` spot servers on AMD CPUs. `IS` has shared Intel CPUs and `ISS` spot servers on Intel CPUs. `M` runs on dedicated Mac hardware and `G` on dedicated servers with GPUs.
 - `vcpu` (Number) The number of vCPUs.
 - `ram_gb` (Number) The memory in GiB.
 - `storage_gb` (Number) The root disk size in GiB. A server rescaled down to this type can keep its larger disk.

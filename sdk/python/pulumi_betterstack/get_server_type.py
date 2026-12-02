@@ -75,7 +75,7 @@ class GetServerTypeResult:
     @pulumi.getter
     def family(self) -> _builtins.str:
         """
-        The family the type belongs to, such as `AM` for shared AMD CPUs, `AMS` for spot servers or `AMD` for dedicated AMD CPUs.
+        The family the type belongs to. `AM` has shared AMD CPUs, `AMD` dedicated AMD CPUs and `AMS` spot servers on AMD CPUs. `IS` has shared Intel CPUs and `ISS` spot servers on Intel CPUs. `M` runs on dedicated Mac hardware and `G` on dedicated servers with GPUs.
         """
         return pulumi.get(self, "family")
 
