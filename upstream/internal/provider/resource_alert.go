@@ -679,6 +679,7 @@ func (r *AlertResource) updateBody(ctx context.Context, config, plan, state Aler
 }
 
 func (r *AlertResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating alert")
 	defer func() { syncIdentity(ctx, resp.State, resp.Identity, alertIdentityNames, &resp.Diagnostics) }()
 	defer rememberConfigured(ctx, req.Config, resp.Private, alertKeptOnRemoval, &resp.Diagnostics)
 	var plan AlertModel
@@ -1051,6 +1052,7 @@ func populateAlert(ctx context.Context, m *AlertModel, attrs map[string]interfac
 }
 
 func (r *AlertResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating alert")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer func() { syncIdentity(ctx, resp.State, resp.Identity, alertIdentityNames, &resp.Diagnostics) }()
 	defer rememberConfigured(ctx, req.Config, resp.Private, alertKeptOnRemoval, &resp.Diagnostics)

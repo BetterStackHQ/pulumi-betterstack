@@ -137,6 +137,7 @@ func (r *CertificateResource) bodyForUpdate(ctx context.Context, m CertificateMo
 }
 
 func (r *CertificateResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating certificate")
 	defer rememberConfigured(ctx, req.Config, resp.Private, certificateKeptOnRemoval, &resp.Diagnostics)
 	var plan CertificateModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -306,6 +307,7 @@ func (r *CertificateResource) mergeResponse(ctx context.Context, m CertificateMo
 }
 
 func (r *CertificateResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating certificate")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, certificateKeptOnRemoval, &resp.Diagnostics)
 	var plan CertificateModel

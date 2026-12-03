@@ -243,8 +243,9 @@ func resolveValue(t tftypes.Type, v, prior tftypes.Value, api interface{}, apiPr
 			if apiMap != nil {
 				sub, present = apiMap[k]
 			}
+			// As for a list item: an object entry the response returns is the whole stored entry.
 			priorValue, ok := priorElems[k]
-			if !ok {
+			if _, returned := sub.(map[string]interface{}); !ok || returned {
 				priorValue = nullValue(tt.ElementType)
 			}
 			out[k] = resolveValue(tt.ElementType, el, priorValue, sub, present)
@@ -770,8 +771,11 @@ func (emptyConfiguredObject) PlanModifyObject(ctx context.Context, req planmodif
 // writes it: a part the configured object leaves out is cleared, so removing it plans the change the
 // write sends. Its parts stay Optional+Computed, so removing the whole object, which the API can't
 // do, keeps it as it is (the plan warns) instead of planning a change on every run.
+// A part the app also writes itself (kept) keeps the app's value while the configuration never set
+// it, and is cleared only once the configuration that set it at the last apply leaves it out.
 type configuredPartsOnly struct {
 	parts []string
+	kept  []string
 	// skipImported: a write-only object, whose imported state holds the template the API read back
 	// (parts the configuration never set included), plans none of them as cleared until its first update.
 	skipImported bool
@@ -797,8 +801,16 @@ func (m configuredPartsOnly) PlanModifyObject(ctx context.Context, req planmodif
 	for name, value := range resp.PlanValue.Attributes() {
 		attrs[name] = value
 	}
+	cleared := append([]string{}, m.parts...)
+	if req.Private != nil {
+		for _, name := range m.kept {
+			if configuredBefore(ctx, req.Private, req.Path.String()+"."+name) {
+				cleared = append(cleared, name)
+			}
+		}
+	}
 	changed := false
-	for _, name := range m.parts {
+	for _, name := range cleared {
 		if value, ok := config[name]; !ok || !value.IsNull() || attrs[name] == nil || attrs[name].IsNull() {
 			continue
 		}
@@ -1404,10 +1416,15 @@ func holdsValue(values []attr.Value, want attr.Value) bool {
 // list the API reads back with more than was written (supersetRead) compares the read with the
 // configured list only then: unset, state is the API's whole list, so a refresh reads it all.
 func configuredBefore(ctx context.Context, private privateGetter, name string) bool {
+	return recordedIn(ctx, private, configuredKey, name)
+}
+
+// recordedIn reports whether the list of names a private state key holds has name.
+func recordedIn(ctx context.Context, private privateGetter, key, name string) bool {
 	if private == nil {
 		return false
 	}
-	raw, d := private.GetKey(ctx, configuredKey)
+	raw, d := private.GetKey(ctx, key)
 	if d.HasError() || len(raw) == 0 {
 		return false
 	}
@@ -1502,6 +1519,44 @@ func addAPIError(diags *diag.Diagnostics, summary string, err error, schema tfty
 	}
 	if len(rest) > 0 {
 		diags.AddError(summary, strings.Join(rest, "\n"))
+	}
+}
+
+// --- API warnings -------------------------------------------------------------------------------
+
+type apiWarningsKey struct{}
+
+type apiWarnings struct {
+	diags *diag.Diagnostics
+	doing string
+}
+
+// withAPIWarnings makes each API call under ctx report the warnings its answer carries: the API took
+// the write and still has something to say about it.
+func withAPIWarnings(ctx context.Context, diags *diag.Diagnostics, doing string) context.Context {
+	return context.WithValue(ctx, apiWarningsKey{}, &apiWarnings{diags: diags, doing: doing})
+}
+
+// Terraform prints warnings with the same summary once, with a count of the others. The API's
+// sentence is the summary, so two different sentences in one apply are both shown.
+func reportAPIWarnings(ctx context.Context, doc interface{}) {
+	sink, _ := ctx.Value(apiWarningsKey{}).(*apiWarnings)
+	root, _ := doc.(map[string]interface{})
+	if sink == nil || root == nil {
+		return
+	}
+	items, _ := root["warnings"].([]interface{})
+	for _, item := range items {
+		text, ok := item.(string)
+		if !ok {
+			continue
+		}
+		if pulumiNames != nil {
+			// The bridge prints a warning's detail before its summary: one sentence reads right.
+			sink.diags.AddWarning("", "Better Stack warned while "+sink.doing+": "+text)
+		} else {
+			sink.diags.AddWarning(text, "Better Stack answered with this warning while "+sink.doing+".")
+		}
 	}
 }
 
@@ -1992,12 +2047,68 @@ func rememberConfigured(ctx context.Context, config tfsdk.Config, private privat
 			continue
 		}
 		set = append(set, name)
+		// An object's parts are recorded too, as name.part, and so are the parts of an object inside
+		// it (chart.settings.unit), so a part the app also writes (configuredPartsOnly's kept) is
+		// cleared only once a configuration that set it leaves it out.
+		set = appendConfiguredParts(set, name, v)
 	}
+	sort.Strings(set)
 	raw, err := json.Marshal(set)
 	if err != nil {
 		return
 	}
 	diags.Append(private.SetKey(ctx, configuredKey, raw)...)
+}
+
+// appendConfiguredParts appends prefix.part for each part an object sets, and walks the objects among them.
+func appendConfiguredParts(set []string, prefix string, v attr.Value) []string {
+	object, ok := v.(types.Object)
+	if !ok || object.IsNull() || object.IsUnknown() {
+		return set
+	}
+	for part, value := range object.Attributes() {
+		if value == nil || value.IsNull() {
+			continue
+		}
+		set = append(set, prefix+"."+part)
+		set = appendConfiguredParts(set, prefix+"."+part, value)
+	}
+	return set
+}
+
+// configuredItemsKey holds the parts each configured item of a list keepListItemIDs plans from state
+// set, as list.index.part, so a part the configuration takes out of an item is told apart from one
+// the API fills in.
+const configuredItemsKey = "configured_items"
+
+func rememberConfiguredItems(ctx context.Context, config tfsdk.Config, private privateSetter, lists []string, diags *diag.Diagnostics) {
+	if diags.HasError() || private == nil {
+		return
+	}
+	set := []string{}
+	for _, name := range lists {
+		var list types.List
+		if d := config.GetAttribute(ctx, path.Root(name), &list); d.HasError() || list.IsNull() || list.IsUnknown() {
+			continue
+		}
+		for i, item := range list.Elements() {
+			object, ok := item.(types.Object)
+			if !ok || object.IsNull() || object.IsUnknown() {
+				continue
+			}
+			for part, value := range object.Attributes() {
+				if !value.IsNull() {
+					set = append(set, fmt.Sprintf("%s.%d.%s", name, i, part))
+				}
+			}
+		}
+	}
+	sort.Strings(set)
+	raw, err := json.Marshal(set)
+	if err != nil {
+		return
+	}
+	diags.Append(private.SetKey(ctx, configuredItemsKey, raw)...)
 }
 
 // answeredKey holds, per list, item id and field, what the last write sent and what the API answered
@@ -2997,21 +3108,132 @@ func withPlannedIDs(ctx context.Context, request, planned types.List, match item
 	return out
 }
 
+// sendRemovedParts sends each part of an object the configuration takes out as an explicit null,
+// when the update sends the object at all, so an API that merges the object into the stored one
+// removes it. A part is taken out when it is set in state and either null in the plan, or unknown in
+// the plan (an Optional and Computed part with no plan modifier) and unset in the configuration.
+// Parts that are objects or maps in both are walked the same way, so an entry removed from a map
+// inside the object, or a part removed from one of its entries, is sent as null too. wire names a
+// part whose request key differs from its Terraform name.
+// keys is the object's wire path in the body, such as chart and then settings.
+func sendRemovedParts(body map[string]interface{}, keys []string, plan, config, state types.Object, wire map[string]string) {
+	for _, key := range keys[:len(keys)-1] {
+		body, _ = body[key].(map[string]interface{})
+	}
+	sent, ok := body[keys[len(keys)-1]].(map[string]interface{})
+	if !ok || plan.IsNull() || plan.IsUnknown() || state.IsNull() || state.IsUnknown() {
+		return
+	}
+	nullRemovedParts(sent, plan, config, state, wire)
+}
+
+func nullRemovedParts(sent map[string]interface{}, plan, config, state attr.Value, wire map[string]string) {
+	planned, configured, stored := partsOf(plan), partsOf(config), partsOf(state)
+	for name, was := range stored {
+		if was == nil || was.IsNull() || was.IsUnknown() {
+			continue
+		}
+		key := name
+		if alt, ok := wire[name]; ok {
+			key = alt
+		}
+		now, ok := planned[name]
+		set := configured[name]
+		if !ok || now == nil || now.IsNull() || (now.IsUnknown() && (set == nil || set.IsNull())) {
+			sent[key] = nil
+			continue
+		}
+		if now.IsUnknown() || partsOf(now) == nil || partsOf(was) == nil {
+			continue
+		}
+		if inner, ok := stringKeyed(sent[key]); ok {
+			nullRemovedParts(inner, now, set, was, nil)
+			sent[key] = inner
+		}
+	}
+}
+
+// objectAt is the object below o at names, or a null object when o or a step on the way isn't one.
+func objectAt(o types.Object, names ...string) types.Object {
+	for _, name := range names {
+		if o.IsNull() || o.IsUnknown() {
+			return types.ObjectNull(nil)
+		}
+		next, ok := o.Attributes()[name].(types.Object)
+		if !ok {
+			return types.ObjectNull(nil)
+		}
+		o = next
+	}
+	return o
+}
+
+// partsOf is an object's attributes or a map's entries, nil for any other value.
+func partsOf(v attr.Value) map[string]attr.Value {
+	switch t := v.(type) {
+	case types.Object:
+		if t.IsNull() || t.IsUnknown() {
+			return nil
+		}
+		return t.Attributes()
+	case types.Map:
+		if t.IsNull() || t.IsUnknown() {
+			return nil
+		}
+		return t.Elements()
+	}
+	return nil
+}
+
+// stringKeyed is a request map with string keys (a map of strings or numbers included) as one that
+// can also hold a null.
+func stringKeyed(v interface{}) (map[string]interface{}, bool) {
+	if m, ok := v.(map[string]interface{}); ok {
+		return m, true
+	}
+	rv := reflect.ValueOf(v)
+	if rv.Kind() != reflect.Map || rv.Type().Key().Kind() != reflect.String {
+		return nil, false
+	}
+	out := make(map[string]interface{}, rv.Len())
+	for _, k := range rv.MapKeys() {
+		out[k.String()] = rv.MapIndex(k).Interface()
+	}
+	return out, true
+}
+
 // keepListItemIDs plans the stored list, ids included, when the planned items equal the stored ones
 // apart from their read-only "id": for a list the API recreates whole when it's sent, the write then
 // leaves it out, so the items keep their ids and a plan made for another change doesn't name it.
-func keepListItemIDs(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse, p path.Path) {
+// A part planned as known after apply that the configuration leaves unset matches too: a plan made
+// for a change elsewhere in the resource plans every such computed part that way. A change to one of
+// rewrittenBy (rewritten_by) makes the API rewrite the list itself when it isn't sent, so the list is
+// sent then, as the configuration has it.
+func keepListItemIDs(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse, p path.Path, rewrittenBy ...path.Path) {
 	if resp.Diagnostics.HasError() || req.Plan.Raw.IsNull() || req.State.Raw.IsNull() {
 		return
 	}
-	var planned, stored types.List
-	if resp.Plan.GetAttribute(ctx, p, &planned).HasError() || req.State.GetAttribute(ctx, p, &stored).HasError() {
+	var planned, stored, configured types.List
+	if resp.Plan.GetAttribute(ctx, p, &planned).HasError() || req.State.GetAttribute(ctx, p, &stored).HasError() || req.Config.GetAttribute(ctx, p, &configured).HasError() {
 		return
 	}
-	if planned.IsNull() || planned.IsUnknown() || stored.IsNull() || stored.IsUnknown() {
+	if planned.IsNull() || planned.IsUnknown() || stored.IsNull() || stored.IsUnknown() || configured.IsUnknown() {
 		return
 	}
-	plannedItems, storedItems := planned.Elements(), stored.Elements()
+	if clearRemovedItemParts(ctx, req, resp, p, planned, configured, stored) {
+		// The list changes and is sent: the API gives its items new ids.
+		return
+	}
+	for _, other := range rewrittenBy {
+		var planned, stored attr.Value
+		if resp.Plan.GetAttribute(ctx, other, &planned).HasError() || req.State.GetAttribute(ctx, other, &stored).HasError() {
+			return
+		}
+		if planned == nil || planned.IsUnknown() || !planned.Equal(stored) {
+			return
+		}
+	}
+	plannedItems, storedItems, configuredItems := planned.Elements(), stored.Elements(), configured.Elements()
 	if len(plannedItems) != len(storedItems) {
 		return
 	}
@@ -3021,15 +3243,133 @@ func keepListItemIDs(ctx context.Context, req resource.ModifyPlanRequest, resp *
 		if !ok || !ok2 || plannedItem.IsNull() || plannedItem.IsUnknown() || storedItem.IsNull() {
 			return
 		}
+		var configuredAttrs map[string]attr.Value
+		if i < len(configuredItems) {
+			if configuredItem, ok := configuredItems[i].(types.Object); ok {
+				configuredAttrs = configuredItem.Attributes()
+			}
+		}
 		storedAttrs := storedItem.Attributes()
 		for name, value := range plannedItem.Attributes() {
 			if name == "id" && (value.IsNull() || value.IsUnknown()) {
 				continue
 			}
-			if !value.Equal(storedAttrs[name]) {
+			if !plannedAsStored(ctx, value, configuredAttrs[name], storedAttrs[name]) {
 				return
 			}
 		}
 	}
 	resp.Diagnostics.Append(resp.Plan.SetAttribute(ctx, p, stored)...)
+}
+
+// clearRemovedItemParts plans as null each part of a list item that the configuration set before
+// (rememberConfiguredItems) and now takes out, while the item still holds it. Terraform would plan
+// such a part from state, or as known after apply, as it does one the API fills in, and the part
+// would stay. Reports whether it cleared one.
+func clearRemovedItemParts(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse, p path.Path, planned, configured, stored types.List) bool {
+	plannedItems, configuredItems, storedItems := planned.Elements(), configured.Elements(), stored.Elements()
+	cleared := false
+	for i := range plannedItems {
+		if i >= len(configuredItems) || i >= len(storedItems) {
+			break
+		}
+		configuredItem, ok := configuredItems[i].(types.Object)
+		storedItem, ok2 := storedItems[i].(types.Object)
+		if !ok || !ok2 || configuredItem.IsNull() || configuredItem.IsUnknown() || storedItem.IsNull() || storedItem.IsUnknown() {
+			continue
+		}
+		configuredAttrs := configuredItem.Attributes()
+		for name, was := range storedItem.Attributes() {
+			set, ok := configuredAttrs[name]
+			if !ok || !set.IsNull() || was == nil || was.IsNull() || was.IsUnknown() ||
+				!recordedIn(ctx, req.Private, configuredItemsKey, fmt.Sprintf("%s.%d.%s", p.String(), i, name)) {
+				continue
+			}
+			null, err := was.Type(ctx).ValueFromTerraform(ctx, tftypes.NewValue(was.Type(ctx).TerraformType(ctx), nil))
+			if err != nil {
+				continue
+			}
+			resp.Diagnostics.Append(resp.Plan.SetAttribute(ctx, p.AtListIndex(i).AtName(name), null)...)
+			cleared = true
+		}
+	}
+	return cleared
+}
+
+// plannedAsStored reports whether a planned value is the stored one: equal where it is known, and
+// known after apply only where the configuration leaves it unset, so the stored value is a plan
+// Terraform accepts for it. A configured value not known yet never matches.
+func plannedAsStored(ctx context.Context, planned, configured, stored attr.Value) bool {
+	if planned == nil || stored == nil {
+		return false
+	}
+	p, err := planned.ToTerraformValue(ctx)
+	if err != nil {
+		return false
+	}
+	s, err := stored.ToTerraformValue(ctx)
+	if err != nil {
+		return false
+	}
+	c := tftypes.Value{}
+	if configured != nil {
+		if c, err = configured.ToTerraformValue(ctx); err != nil {
+			return false
+		}
+	}
+	return tfPlannedAsStored(p, c, s)
+}
+
+func tfPlannedAsStored(planned, configured, stored tftypes.Value) bool {
+	if !planned.IsKnown() {
+		return configured.IsNull()
+	}
+	if planned.IsFullyKnown() {
+		return planned.Equal(stored)
+	}
+	if !stored.IsKnown() || stored.IsNull() || planned.IsNull() {
+		return false
+	}
+	switch {
+	case planned.Type().Is(tftypes.Object{}) || planned.Type().Is(tftypes.Map{}):
+		var p, c, s map[string]tftypes.Value
+		if planned.As(&p) != nil || stored.As(&s) != nil {
+			return false
+		}
+		if configured.IsKnown() && !configured.IsNull() && configured.As(&c) != nil {
+			return false
+		}
+		if len(p) != len(s) {
+			return false
+		}
+		for k, v := range p {
+			sv, ok := s[k]
+			if !ok || !tfPlannedAsStored(v, c[k], sv) {
+				return false
+			}
+		}
+		return true
+	case planned.Type().Is(tftypes.List{}) || planned.Type().Is(tftypes.Tuple{}):
+		var p, c, s []tftypes.Value
+		if planned.As(&p) != nil || stored.As(&s) != nil {
+			return false
+		}
+		if configured.IsKnown() && !configured.IsNull() && configured.As(&c) != nil {
+			return false
+		}
+		if len(p) != len(s) {
+			return false
+		}
+		for i := range p {
+			cv := tftypes.Value{}
+			if i < len(c) {
+				cv = c[i]
+			}
+			if !tfPlannedAsStored(p[i], cv, s[i]) {
+				return false
+			}
+		}
+		return true
+	}
+	return false
 }

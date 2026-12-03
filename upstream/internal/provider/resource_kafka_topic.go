@@ -129,6 +129,7 @@ func (r *KafkaTopicResource) bodyForUpdate(ctx context.Context, m KafkaTopicMode
 }
 
 func (r *KafkaTopicResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating kafka_topic")
 	defer rememberConfigured(ctx, req.Config, resp.Private, kafkaTopicKeptOnRemoval, &resp.Diagnostics)
 	var plan KafkaTopicModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -244,6 +245,7 @@ func populateKafkaTopic(ctx context.Context, m *KafkaTopicModel, attrs map[strin
 }
 
 func (r *KafkaTopicResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating kafka_topic")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer keepPlannedDeletionProtection(ctx, req, resp)
 	defer rememberConfigured(ctx, req.Config, resp.Private, kafkaTopicKeptOnRemoval, &resp.Diagnostics)

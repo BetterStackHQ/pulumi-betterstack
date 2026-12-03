@@ -12,7 +12,8 @@ import java.util.StringJoiner;
     public enum ExplorationSourceType {
         WebEvents("web_events"),
         Logs("logs"),
-        Spans("spans");
+        Spans("spans"),
+        Metrics("metrics");
 
         private final String value;
 

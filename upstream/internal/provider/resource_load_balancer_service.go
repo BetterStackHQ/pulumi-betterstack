@@ -347,6 +347,7 @@ func (r *LoadBalancerServiceResource) body(ctx context.Context, m LoadBalancerSe
 }
 
 func (r *LoadBalancerServiceResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating load_balancer_service")
 	defer rememberConfigured(ctx, req.Config, resp.Private, loadBalancerServiceKeptOnRemoval, &resp.Diagnostics)
 	var plan LoadBalancerServiceModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -485,6 +486,7 @@ func populateLoadBalancerService(ctx context.Context, m *LoadBalancerServiceMode
 }
 
 func (r *LoadBalancerServiceResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating load_balancer_service")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, loadBalancerServiceKeptOnRemoval, &resp.Diagnostics)
 	var plan LoadBalancerServiceModel

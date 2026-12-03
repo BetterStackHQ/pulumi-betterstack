@@ -122,6 +122,7 @@ func (r *DashboardSectionResource) updateBody(ctx context.Context, config, plan,
 }
 
 func (r *DashboardSectionResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating dashboard_section")
 	defer func() { syncIdentity(ctx, resp.State, resp.Identity, dashboardSectionIdentityNames, &resp.Diagnostics) }()
 	defer rememberConfigured(ctx, req.Config, resp.Private, dashboardSectionKeptOnRemoval, &resp.Diagnostics)
 	var plan DashboardSectionModel
@@ -236,6 +237,7 @@ func populateDashboardSection(ctx context.Context, m *DashboardSectionModel, att
 }
 
 func (r *DashboardSectionResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating dashboard_section")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer func() { syncIdentity(ctx, resp.State, resp.Identity, dashboardSectionIdentityNames, &resp.Diagnostics) }()
 	defer rememberConfigured(ctx, req.Config, resp.Private, dashboardSectionKeptOnRemoval, &resp.Diagnostics)

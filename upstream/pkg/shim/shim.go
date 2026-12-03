@@ -138,7 +138,7 @@ func Enums() []Enum {
 		{"betterstack_errors_slack_integration", "occurrence_threshold_interval", []string{"minute", "hour", "day", "week"}},
 		{"betterstack_errors_slack_integration", "post_updates", []string{"single_channel", "thread_based"}},
 		{"betterstack_exploration", "product", []string{"telemetry", "rum"}},
-		{"betterstack_exploration", "source_type", []string{"web_events", "logs", "spans"}},
+		{"betterstack_exploration", "source_type", []string{"web_events", "logs", "spans", "metrics"}},
 		{"betterstack_extracted_metric", "build_type", []string{"new_data", "historical_logs"}},
 		{"betterstack_extracted_metric", "type", []string{"string", "string_low_cardinality", "int64_delta", "int64", "uint64_delta", "uint64", "float64_delta", "datetime64_delta", "boolean"}},
 		{"betterstack_firewall_rule", "direction", []string{"inbound", "outbound"}},

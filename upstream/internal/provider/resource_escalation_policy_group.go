@@ -87,6 +87,7 @@ func (r *EscalationPolicyGroupResource) updateBody(ctx context.Context, config, 
 }
 
 func (r *EscalationPolicyGroupResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating escalation_policy_group")
 	var plan EscalationPolicyGroupModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request EscalationPolicyGroupModel
@@ -189,6 +190,7 @@ func populateEscalationPolicyGroup(ctx context.Context, m *EscalationPolicyGroup
 }
 
 func (r *EscalationPolicyGroupResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating escalation_policy_group")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan EscalationPolicyGroupModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

@@ -31,7 +31,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
+        /// Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update changes only the settings it sends and keeps the others.
         /// </summary>
         [Input("settings")]
         public Input<Inputs.ExplorationChartSettingsArgs>? Settings { get; set; }

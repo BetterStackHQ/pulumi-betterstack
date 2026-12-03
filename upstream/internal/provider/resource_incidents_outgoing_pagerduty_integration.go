@@ -87,6 +87,7 @@ func (r *IncidentsOutgoingPagerdutyIntegrationResource) body(ctx context.Context
 }
 
 func (r *IncidentsOutgoingPagerdutyIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating incidents_outgoing_pagerduty_integration")
 	var plan IncidentsOutgoingPagerdutyIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request IncidentsOutgoingPagerdutyIntegrationModel
@@ -184,6 +185,7 @@ func populateIncidentsOutgoingPagerdutyIntegration(ctx context.Context, m *Incid
 }
 
 func (r *IncidentsOutgoingPagerdutyIntegrationResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating incidents_outgoing_pagerduty_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan IncidentsOutgoingPagerdutyIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

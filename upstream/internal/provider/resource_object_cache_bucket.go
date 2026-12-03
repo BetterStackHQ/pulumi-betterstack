@@ -129,6 +129,7 @@ func (r *ObjectCacheBucketResource) bodyForUpdate(ctx context.Context, m ObjectC
 }
 
 func (r *ObjectCacheBucketResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating object_cache_bucket")
 	var plan ObjectCacheBucketModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request ObjectCacheBucketModel
@@ -256,6 +257,7 @@ func (r *ObjectCacheBucketResource) mergeResponse(ctx context.Context, m ObjectC
 }
 
 func (r *ObjectCacheBucketResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating object_cache_bucket")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan ObjectCacheBucketModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

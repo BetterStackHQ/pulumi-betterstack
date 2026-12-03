@@ -94,6 +94,7 @@ func (r *SourceAwsAccountResource) body(ctx context.Context, m SourceAwsAccountM
 }
 
 func (r *SourceAwsAccountResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating source_aws_account")
 	defer rememberConfigured(ctx, req.Config, resp.Private, sourceAwsAccountKeptOnRemoval, &resp.Diagnostics)
 	var plan SourceAwsAccountModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -221,6 +222,7 @@ func (r *SourceAwsAccountResource) mergeResponse(ctx context.Context, m SourceAw
 }
 
 func (r *SourceAwsAccountResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating source_aws_account")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, sourceAwsAccountKeptOnRemoval, &resp.Diagnostics)
 	var plan SourceAwsAccountModel

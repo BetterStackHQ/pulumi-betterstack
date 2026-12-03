@@ -73,6 +73,7 @@ func (r *ExplorationGroupResource) body(ctx context.Context, m ExplorationGroupM
 }
 
 func (r *ExplorationGroupResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating exploration_group")
 	var plan ExplorationGroupModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request ExplorationGroupModel
@@ -166,6 +167,7 @@ func populateExplorationGroup(ctx context.Context, m *ExplorationGroupModel, att
 }
 
 func (r *ExplorationGroupResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating exploration_group")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan ExplorationGroupModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

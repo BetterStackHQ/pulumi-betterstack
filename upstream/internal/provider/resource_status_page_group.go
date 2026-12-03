@@ -98,6 +98,7 @@ func (r *StatusPageGroupResource) updateBody(ctx context.Context, config, plan, 
 }
 
 func (r *StatusPageGroupResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating status_page_group")
 	var plan StatusPageGroupModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request StatusPageGroupModel
@@ -190,6 +191,7 @@ func (r *StatusPageGroupResource) mergeResponse(ctx context.Context, m StatusPag
 }
 
 func (r *StatusPageGroupResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating status_page_group")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan StatusPageGroupModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

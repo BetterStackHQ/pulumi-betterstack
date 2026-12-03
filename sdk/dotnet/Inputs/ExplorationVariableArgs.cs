@@ -91,7 +91,7 @@ namespace Pulumi.BetterStack.Inputs
         }
 
         /// <summary>
-        /// Variable kind. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
+        /// Variable kind. A variable named 'source' sent without `VariableType` is a 'source' variable. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
         /// </summary>
         [Input("variableType")]
         public Input<string>? VariableType { get; set; }

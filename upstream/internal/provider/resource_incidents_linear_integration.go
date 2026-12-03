@@ -188,6 +188,7 @@ func (r *IncidentsLinearIntegrationResource) updateBody(ctx context.Context, con
 }
 
 func (r *IncidentsLinearIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating incidents_linear_integration")
 	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsLinearIntegrationKeptOnRemoval, &resp.Diagnostics)
 	var plan IncidentsLinearIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -370,6 +371,7 @@ func populateIncidentsLinearIntegration(ctx context.Context, m *IncidentsLinearI
 }
 
 func (r *IncidentsLinearIntegrationResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating incidents_linear_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsLinearIntegrationKeptOnRemoval, &resp.Diagnostics)
 	var plan IncidentsLinearIntegrationModel

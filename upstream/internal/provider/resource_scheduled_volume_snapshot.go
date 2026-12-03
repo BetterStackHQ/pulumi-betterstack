@@ -86,6 +86,7 @@ func (r *ScheduledVolumeSnapshotResource) bodyForUpdate(ctx context.Context, m S
 }
 
 func (r *ScheduledVolumeSnapshotResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating scheduled_volume_snapshot")
 	var plan ScheduledVolumeSnapshotModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request ScheduledVolumeSnapshotModel
@@ -171,6 +172,7 @@ func populateScheduledVolumeSnapshot(ctx context.Context, m *ScheduledVolumeSnap
 }
 
 func (r *ScheduledVolumeSnapshotResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating scheduled_volume_snapshot")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan ScheduledVolumeSnapshotModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

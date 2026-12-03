@@ -96,6 +96,7 @@ func (r *PostgresUserResource) bodyForUpdate(ctx context.Context, m PostgresUser
 }
 
 func (r *PostgresUserResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating postgres_user")
 	defer rememberConfigured(ctx, req.Config, resp.Private, postgresUserKeptOnRemoval, &resp.Diagnostics)
 	var plan PostgresUserModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -193,6 +194,7 @@ func populatePostgresUser(ctx context.Context, m *PostgresUserModel, attrs map[s
 }
 
 func (r *PostgresUserResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating postgres_user")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, postgresUserKeptOnRemoval, &resp.Diagnostics)
 	var plan PostgresUserModel

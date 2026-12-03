@@ -1697,6 +1697,7 @@ func (r *IncidentsAmazonSnsIntegrationResource) updateBody(ctx context.Context, 
 }
 
 func (r *IncidentsAmazonSnsIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating incidents_amazon_sns_integration")
 	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsAmazonSnsIntegrationKeptOnRemoval, &resp.Diagnostics)
 	var plan IncidentsAmazonSnsIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -2040,6 +2041,7 @@ func populateIncidentsAmazonSnsIntegration(ctx context.Context, m *IncidentsAmaz
 }
 
 func (r *IncidentsAmazonSnsIntegrationResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating incidents_amazon_sns_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsAmazonSnsIntegrationKeptOnRemoval, &resp.Diagnostics)
 	var plan IncidentsAmazonSnsIntegrationModel

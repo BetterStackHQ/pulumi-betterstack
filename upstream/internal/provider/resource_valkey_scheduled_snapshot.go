@@ -78,6 +78,7 @@ func (r *ValkeyScheduledSnapshotResource) body(ctx context.Context, m ValkeySche
 }
 
 func (r *ValkeyScheduledSnapshotResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating valkey_scheduled_snapshot")
 	var plan ValkeyScheduledSnapshotModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request ValkeyScheduledSnapshotModel
@@ -170,6 +171,7 @@ func populateValkeyScheduledSnapshot(ctx context.Context, m *ValkeyScheduledSnap
 }
 
 func (r *ValkeyScheduledSnapshotResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating valkey_scheduled_snapshot")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan ValkeyScheduledSnapshotModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

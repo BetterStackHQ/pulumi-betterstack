@@ -912,6 +912,7 @@ func (r *CollectorResource) updateBody(ctx context.Context, config, plan, state 
 }
 
 func (r *CollectorResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating collector")
 	defer rememberConfigured(ctx, req.Config, resp.Private, collectorKeptOnRemoval, &resp.Diagnostics)
 	var plan CollectorModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -1228,6 +1229,7 @@ func (r *CollectorResource) mergeResponse(ctx context.Context, m CollectorModel,
 }
 
 func (r *CollectorResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating collector")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer keepPlannedDeletionProtection(ctx, req, resp)
 	defer rememberConfigured(ctx, req.Config, resp.Private, collectorKeptOnRemoval, &resp.Diagnostics)

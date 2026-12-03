@@ -117,6 +117,7 @@ func (r *WebhookResource) bodyForUpdate(ctx context.Context, m WebhookModel) map
 }
 
 func (r *WebhookResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating webhook")
 	var plan WebhookModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request WebhookModel
@@ -216,6 +217,7 @@ func populateWebhook(ctx context.Context, m *WebhookModel, attrs map[string]inte
 }
 
 func (r *WebhookResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating webhook")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan WebhookModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

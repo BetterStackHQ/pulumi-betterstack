@@ -748,7 +748,7 @@ export interface DashboardChartQuery {
      */
     queryType?: pulumi.Input<string | undefined>;
     /**
-     * The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. Defaults to 'source'.
+     * The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.
      */
     sourceVariable?: pulumi.Input<string | undefined>;
     /**
@@ -2179,7 +2179,7 @@ export interface ExplorationChart {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
+     * Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update changes only the settings it sends and keeps the others.
      */
     settings?: pulumi.Input<inputs.ExplorationChartSettings | undefined>;
 }
@@ -3200,7 +3200,7 @@ export interface ExplorationVariable {
      */
     values?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Variable kind. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
+     * Variable kind. A variable named 'source' sent without `variableType` is a 'source' variable. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
      */
     variableType?: pulumi.Input<string | undefined>;
 }

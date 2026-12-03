@@ -3794,7 +3794,7 @@ class DashboardChartQueryArgsDict(TypedDict):
     """
     source_variable: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. Defaults to 'source'.
+    The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.
     """
     sql_query: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -3854,7 +3854,7 @@ class DashboardChartQueryArgs:
         :param pulumi.Input[Sequence[pulumi.Input['DashboardChartQueryPointSizeArgs']]] point_size: Point size blocks of a 'query_builder' or 'tail_query_builder' query. Left out when not set. Read-only.
         :param pulumi.Input[_builtins.str] pql_query: PQL source of a 'pql_expression' query. Read-only.
         :param pulumi.Input[_builtins.str] query_type: The query's type. You can write 'sql_expression', 'tail_query' and `static_text` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnel_query`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
-        :param pulumi.Input[_builtins.str] source_variable: The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. Defaults to 'source'.
+        :param pulumi.Input[_builtins.str] source_variable: The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.
         :param pulumi.Input[_builtins.str] sql_query: The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnel_query` queries.
         :param pulumi.Input[_builtins.str] static_text: The Markdown text a `static_text` query shows. Left out when not set.
         :param pulumi.Input[Sequence[pulumi.Input['DashboardChartQueryWhereArgs']]] where: Where blocks of a 'query_builder' or 'tail_query_builder' query, as an empty list when there are none. Read-only.
@@ -4035,7 +4035,7 @@ class DashboardChartQueryArgs:
     @pulumi.getter(name="sourceVariable")
     def source_variable(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. Defaults to 'source'.
+        The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.
         """
         return pulumi.get(self, "source_variable")
 
@@ -10829,7 +10829,7 @@ class ExplorationChartArgsDict(TypedDict):
     """
     settings: NotRequired[pulumi.Input[Optional['ExplorationChartSettingsArgsDict']]]
     """
-    Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
+    Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update changes only the settings it sends and keeps the others.
     """
 
 @pulumi.input_type
@@ -10843,7 +10843,7 @@ class ExplorationChartArgs:
         :param pulumi.Input[_builtins.str] chart_type: Chart type. A funnel chart can only be switched to a funnel trend chart, which shows the funnel over time, and back. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'table_chart': Accepts 'sql_expression' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'anomalies_chart': Accepts 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `static_text` query. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'funnel_chart': Accepts a `funnel_query` query. 'funnel_trend_chart': Accepts a `funnel_query` query. 'hierarchy_chart': Accepts 'sql_expression' queries.
         :param pulumi.Input[_builtins.str] description: The chart's description, or null when it has none.
         :param pulumi.Input[_builtins.str] name: The chart's name. Until you name the exploration, `name` holds a generated name instead.
-        :param pulumi.Input['ExplorationChartSettingsArgs'] settings: Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
+        :param pulumi.Input['ExplorationChartSettingsArgs'] settings: Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update changes only the settings it sends and keeps the others.
         """
         if chart_type is not None:
             pulumi.set(__self__, "chart_type", chart_type)
@@ -10894,7 +10894,7 @@ class ExplorationChartArgs:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional['ExplorationChartSettingsArgs']]:
         """
-        Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
+        Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update changes only the settings it sends and keeps the others.
         """
         return pulumi.get(self, "settings")
 
@@ -15723,7 +15723,7 @@ class ExplorationVariableArgsDict(TypedDict):
     """
     variable_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Variable kind. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
+    Variable kind. A variable named 'source' sent without `variable_type` is a 'source' variable. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
     """
 
 @pulumi.input_type
@@ -15749,7 +15749,7 @@ class ExplorationVariableArgs:
         :param pulumi.Input[_builtins.str] sql_definition: The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
         :param pulumi.Input['ExplorationVariableStructuredValueArgs'] structured_value: The variable's other settings, such as the selected sources of a 'source' variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a 'select_predefined_sql' variable. Left out when not set.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: The variable's current values as strings, or an empty array when it has none. For a 'source' variable, these are the IDs of the selected sources.
-        :param pulumi.Input[_builtins.str] variable_type: Variable kind. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
+        :param pulumi.Input[_builtins.str] variable_type: Variable kind. A variable named 'source' sent without `variable_type` is a 'source' variable. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
         """
         if allow_multiple_values is not None:
             pulumi.set(__self__, "allow_multiple_values", allow_multiple_values)
@@ -15884,7 +15884,7 @@ class ExplorationVariableArgs:
     @pulumi.getter(name="variableType")
     def variable_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Variable kind. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
+        Variable kind. A variable named 'source' sent without `variable_type` is a 'source' variable. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
         """
         return pulumi.get(self, "variable_type")
 

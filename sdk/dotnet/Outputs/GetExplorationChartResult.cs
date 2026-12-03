@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
+        /// Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update changes only the settings it sends and keeps the others.
         /// </summary>
         public readonly Outputs.GetExplorationChartSettingsResult Settings;
 

@@ -336,6 +336,7 @@ func (r *ErrorsJiraIntegrationResource) body(ctx context.Context, m ErrorsJiraIn
 }
 
 func (r *ErrorsJiraIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating errors_jira_integration")
 	defer rememberConfigured(ctx, req.Config, resp.Private, errorsJiraIntegrationKeptOnRemoval, &resp.Diagnostics)
 	var plan ErrorsJiraIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -506,6 +507,7 @@ func populateErrorsJiraIntegration(ctx context.Context, m *ErrorsJiraIntegration
 }
 
 func (r *ErrorsJiraIntegrationResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating errors_jira_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, errorsJiraIntegrationKeptOnRemoval, &resp.Diagnostics)
 	var plan ErrorsJiraIntegrationModel

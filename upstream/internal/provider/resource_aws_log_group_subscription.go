@@ -94,6 +94,7 @@ func (r *AwsLogGroupSubscriptionResource) bodyForUpdate(ctx context.Context, m A
 }
 
 func (r *AwsLogGroupSubscriptionResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating aws_log_group_subscription")
 	var plan AwsLogGroupSubscriptionModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request AwsLogGroupSubscriptionModel
@@ -192,6 +193,7 @@ func populateAwsLogGroupSubscription(ctx context.Context, m *AwsLogGroupSubscrip
 }
 
 func (r *AwsLogGroupSubscriptionResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating aws_log_group_subscription")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan AwsLogGroupSubscriptionModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

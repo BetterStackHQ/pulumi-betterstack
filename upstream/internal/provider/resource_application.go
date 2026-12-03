@@ -799,6 +799,7 @@ func (r *ApplicationResource) updateBody(ctx context.Context, config, plan, stat
 }
 
 func (r *ApplicationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating application")
 	defer rememberConfigured(ctx, req.Config, resp.Private, applicationKeptOnRemoval, &resp.Diagnostics)
 	var plan ApplicationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -1088,6 +1089,7 @@ func (r *ApplicationResource) mergeResponse(ctx context.Context, m ApplicationMo
 }
 
 func (r *ApplicationResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating application")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer keepPlannedDeletionProtection(ctx, req, resp)
 	defer rememberConfigured(ctx, req.Config, resp.Private, applicationKeptOnRemoval, &resp.Diagnostics)

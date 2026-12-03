@@ -394,6 +394,7 @@ class ExplorationSourceType(_builtins.str, Enum):
     WEB_EVENTS = "web_events"
     LOGS = "logs"
     SPANS = "spans"
+    METRICS = "metrics"
 
 
 @pulumi.type_token("betterstack:index/extractedMetricBuildType:ExtractedMetricBuildType")

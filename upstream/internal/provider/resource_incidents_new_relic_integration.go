@@ -135,6 +135,7 @@ func (r *IncidentsNewRelicIntegrationResource) updateBody(ctx context.Context, c
 }
 
 func (r *IncidentsNewRelicIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating incidents_new_relic_integration")
 	var plan IncidentsNewRelicIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request IncidentsNewRelicIntegrationModel
@@ -277,6 +278,7 @@ func populateIncidentsNewRelicIntegration(ctx context.Context, m *IncidentsNewRe
 }
 
 func (r *IncidentsNewRelicIntegrationResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating incidents_new_relic_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan IncidentsNewRelicIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

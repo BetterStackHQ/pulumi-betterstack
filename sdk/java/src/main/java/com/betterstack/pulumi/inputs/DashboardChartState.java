@@ -22,14 +22,14 @@ public final class DashboardChartState extends com.pulumi.resources.ResourceArgs
     public static final DashboardChartState Empty = new DashboardChartState();
 
     /**
-     * Chart type. Only a &#39;line_chart&#39; can have more than one query. An update can&#39;t change it to a type the chart&#39;s existing queries or alerts don&#39;t work with. Changing it in an update without `queries` turns Drag &amp; drop queries into &#39;sql_expression&#39; queries with the same SQL. &#39;line_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;bar_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;pie_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;scatter_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;gauge_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;number_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;heatmap_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;table_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;map_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;text_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;tail_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;static_text_chart&#39;: Accepts a `staticText` query. &#39;funnel_chart&#39;: Holds a `funnelQuery` query made in the app. &#39;funnel_trend_chart&#39;: Holds a `funnelQuery` query made in the app. &#39;anomalies_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;hierarchy_chart&#39;: Accepts &#39;sql_expression&#39; queries.
+     * Chart type. Only a &#39;line_chart&#39; can have more than one query. An update can&#39;t change it to a type the chart&#39;s existing queries or alerts don&#39;t work with, or change the type of a chart whose Log filtering query has query blocks. Changing it in an update without `queries` turns Drag &amp; drop queries into &#39;sql_expression&#39; queries with the same SQL. &#39;line_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;bar_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;pie_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;scatter_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;gauge_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;number_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;heatmap_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;table_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;map_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;text_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;tail_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;static_text_chart&#39;: Accepts a `staticText` query. &#39;funnel_chart&#39;: Holds a `funnelQuery` query made in the app. &#39;funnel_trend_chart&#39;: Holds a `funnelQuery` query made in the app. &#39;anomalies_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;hierarchy_chart&#39;: Accepts &#39;sql_expression&#39; queries.
      * 
      */
     @Import(name="chartType")
     private @Nullable Output<Either<String,DashboardChartChartType>> chartType;
 
     /**
-     * @return Chart type. Only a &#39;line_chart&#39; can have more than one query. An update can&#39;t change it to a type the chart&#39;s existing queries or alerts don&#39;t work with. Changing it in an update without `queries` turns Drag &amp; drop queries into &#39;sql_expression&#39; queries with the same SQL. &#39;line_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;bar_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;pie_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;scatter_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;gauge_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;number_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;heatmap_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;table_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;map_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;text_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;tail_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;static_text_chart&#39;: Accepts a `staticText` query. &#39;funnel_chart&#39;: Holds a `funnelQuery` query made in the app. &#39;funnel_trend_chart&#39;: Holds a `funnelQuery` query made in the app. &#39;anomalies_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;hierarchy_chart&#39;: Accepts &#39;sql_expression&#39; queries.
+     * @return Chart type. Only a &#39;line_chart&#39; can have more than one query. An update can&#39;t change it to a type the chart&#39;s existing queries or alerts don&#39;t work with, or change the type of a chart whose Log filtering query has query blocks. Changing it in an update without `queries` turns Drag &amp; drop queries into &#39;sql_expression&#39; queries with the same SQL. &#39;line_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;bar_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;pie_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;scatter_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;gauge_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;number_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;heatmap_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;table_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;map_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;text_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;tail_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;static_text_chart&#39;: Accepts a `staticText` query. &#39;funnel_chart&#39;: Holds a `funnelQuery` query made in the app. &#39;funnel_trend_chart&#39;: Holds a `funnelQuery` query made in the app. &#39;anomalies_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;hierarchy_chart&#39;: Accepts &#39;sql_expression&#39; queries.
      * 
      */
     public Optional<Output<Either<String,DashboardChartChartType>>> chartType() {
@@ -112,14 +112,14 @@ public final class DashboardChartState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The chart&#39;s queries. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. Other types, such as &#39;query_builder&#39;, &#39;pql_expression&#39; and PromQL, are returned but can&#39;t be written. Updating a chart replaces all of its queries. A chart created or updated with &#39;query&#39; gets a single query built from it. A chart other than &#39;static_text_chart&#39; needs at least one query, and only a &#39;line_chart&#39; can have more than one.
+     * The chart&#39;s queries. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. Other types, such as &#39;query_builder&#39;, &#39;pql_expression&#39; and PromQL, are returned but can&#39;t be written. Updating a chart replaces its queries with the ones sent, in order, and each keeps the ID of the query it replaces. A chart other than &#39;static_text_chart&#39; needs at least one query, and only a &#39;line_chart&#39; can have more than one.
      * 
      */
     @Import(name="queries")
     private @Nullable Output<List<DashboardChartQueryArgs>> queries;
 
     /**
-     * @return The chart&#39;s queries. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. Other types, such as &#39;query_builder&#39;, &#39;pql_expression&#39; and PromQL, are returned but can&#39;t be written. Updating a chart replaces all of its queries. A chart created or updated with &#39;query&#39; gets a single query built from it. A chart other than &#39;static_text_chart&#39; needs at least one query, and only a &#39;line_chart&#39; can have more than one.
+     * @return The chart&#39;s queries. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. Other types, such as &#39;query_builder&#39;, &#39;pql_expression&#39; and PromQL, are returned but can&#39;t be written. Updating a chart replaces its queries with the ones sent, in order, and each keeps the ID of the query it replaces. A chart other than &#39;static_text_chart&#39; needs at least one query, and only a &#39;line_chart&#39; can have more than one.
      * 
      */
     public Optional<Output<List<DashboardChartQueryArgs>>> queries() {
@@ -127,14 +127,14 @@ public final class DashboardChartState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Display settings for the `chartType`, such as unit, axes, legend, stacking and decimal places. An update replaces all of them. Switching `xAxisType` to or from &#39;category&#39; in an update without `queries` turns the chart&#39;s Drag &amp; drop queries into &#39;sql_expression&#39; queries with the same SQL. Defaults to an empty object.
+     * Display settings for the `chartType`, such as unit, axes, legend, stacking and decimal places. Switching `xAxisType` to or from &#39;category&#39; in an update without `queries` turns the chart&#39;s Drag &amp; drop queries into &#39;sql_expression&#39; queries with the same SQL. A new chart gets the default settings of its `chartType` and the ones worked out from the columns its first query returns, and the settings you send override them. When an update changes the first query&#39;s SQL, the settings worked out from its new columns replace the ones you don&#39;t send.
      * 
      */
     @Import(name="settings")
     private @Nullable Output<DashboardChartSettingsArgs> settings;
 
     /**
-     * @return Display settings for the `chartType`, such as unit, axes, legend, stacking and decimal places. An update replaces all of them. Switching `xAxisType` to or from &#39;category&#39; in an update without `queries` turns the chart&#39;s Drag &amp; drop queries into &#39;sql_expression&#39; queries with the same SQL. Defaults to an empty object.
+     * @return Display settings for the `chartType`, such as unit, axes, legend, stacking and decimal places. Switching `xAxisType` to or from &#39;category&#39; in an update without `queries` turns the chart&#39;s Drag &amp; drop queries into &#39;sql_expression&#39; queries with the same SQL. A new chart gets the default settings of its `chartType` and the ones worked out from the columns its first query returns, and the settings you send override them. When an update changes the first query&#39;s SQL, the settings worked out from its new columns replace the ones you don&#39;t send.
      * 
      */
     public Optional<Output<DashboardChartSettingsArgs>> settings() {
@@ -172,14 +172,14 @@ public final class DashboardChartState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The chart&#39;s horizontal position on the 12-column grid, from &#39;0&#39; at the left.
+     * The chart&#39;s horizontal position on the 12-column grid, from &#39;0&#39; at the left. Send `x` and `y` together. A new chart sent without them goes on the dashboard&#39;s first free spot, or on the first free spot of &#39;section&#39;.
      * 
      */
     @Import(name="x")
     private @Nullable Output<Integer> x;
 
     /**
-     * @return The chart&#39;s horizontal position on the 12-column grid, from &#39;0&#39; at the left.
+     * @return The chart&#39;s horizontal position on the 12-column grid, from &#39;0&#39; at the left. Send `x` and `y` together. A new chart sent without them goes on the dashboard&#39;s first free spot, or on the first free spot of &#39;section&#39;.
      * 
      */
     public Optional<Output<Integer>> x() {
@@ -237,7 +237,7 @@ public final class DashboardChartState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param chartType Chart type. Only a &#39;line_chart&#39; can have more than one query. An update can&#39;t change it to a type the chart&#39;s existing queries or alerts don&#39;t work with. Changing it in an update without `queries` turns Drag &amp; drop queries into &#39;sql_expression&#39; queries with the same SQL. &#39;line_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;bar_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;pie_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;scatter_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;gauge_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;number_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;heatmap_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;table_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;map_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;text_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;tail_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;static_text_chart&#39;: Accepts a `staticText` query. &#39;funnel_chart&#39;: Holds a `funnelQuery` query made in the app. &#39;funnel_trend_chart&#39;: Holds a `funnelQuery` query made in the app. &#39;anomalies_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;hierarchy_chart&#39;: Accepts &#39;sql_expression&#39; queries.
+         * @param chartType Chart type. Only a &#39;line_chart&#39; can have more than one query. An update can&#39;t change it to a type the chart&#39;s existing queries or alerts don&#39;t work with, or change the type of a chart whose Log filtering query has query blocks. Changing it in an update without `queries` turns Drag &amp; drop queries into &#39;sql_expression&#39; queries with the same SQL. &#39;line_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;bar_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;pie_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;scatter_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;gauge_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;number_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;heatmap_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;table_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;map_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;text_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;tail_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;static_text_chart&#39;: Accepts a `staticText` query. &#39;funnel_chart&#39;: Holds a `funnelQuery` query made in the app. &#39;funnel_trend_chart&#39;: Holds a `funnelQuery` query made in the app. &#39;anomalies_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;hierarchy_chart&#39;: Accepts &#39;sql_expression&#39; queries.
          * 
          * @return builder
          * 
@@ -248,7 +248,7 @@ public final class DashboardChartState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param chartType Chart type. Only a &#39;line_chart&#39; can have more than one query. An update can&#39;t change it to a type the chart&#39;s existing queries or alerts don&#39;t work with. Changing it in an update without `queries` turns Drag &amp; drop queries into &#39;sql_expression&#39; queries with the same SQL. &#39;line_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;bar_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;pie_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;scatter_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;gauge_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;number_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;heatmap_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;table_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;map_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;text_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;tail_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;static_text_chart&#39;: Accepts a `staticText` query. &#39;funnel_chart&#39;: Holds a `funnelQuery` query made in the app. &#39;funnel_trend_chart&#39;: Holds a `funnelQuery` query made in the app. &#39;anomalies_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;hierarchy_chart&#39;: Accepts &#39;sql_expression&#39; queries.
+         * @param chartType Chart type. Only a &#39;line_chart&#39; can have more than one query. An update can&#39;t change it to a type the chart&#39;s existing queries or alerts don&#39;t work with, or change the type of a chart whose Log filtering query has query blocks. Changing it in an update without `queries` turns Drag &amp; drop queries into &#39;sql_expression&#39; queries with the same SQL. &#39;line_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;bar_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;pie_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;scatter_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;gauge_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;number_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;heatmap_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;table_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;map_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;text_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;tail_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;static_text_chart&#39;: Accepts a `staticText` query. &#39;funnel_chart&#39;: Holds a `funnelQuery` query made in the app. &#39;funnel_trend_chart&#39;: Holds a `funnelQuery` query made in the app. &#39;anomalies_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;hierarchy_chart&#39;: Accepts &#39;sql_expression&#39; queries.
          * 
          * @return builder
          * 
@@ -258,7 +258,7 @@ public final class DashboardChartState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param chartType Chart type. Only a &#39;line_chart&#39; can have more than one query. An update can&#39;t change it to a type the chart&#39;s existing queries or alerts don&#39;t work with. Changing it in an update without `queries` turns Drag &amp; drop queries into &#39;sql_expression&#39; queries with the same SQL. &#39;line_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;bar_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;pie_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;scatter_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;gauge_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;number_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;heatmap_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;table_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;map_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;text_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;tail_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;static_text_chart&#39;: Accepts a `staticText` query. &#39;funnel_chart&#39;: Holds a `funnelQuery` query made in the app. &#39;funnel_trend_chart&#39;: Holds a `funnelQuery` query made in the app. &#39;anomalies_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;hierarchy_chart&#39;: Accepts &#39;sql_expression&#39; queries.
+         * @param chartType Chart type. Only a &#39;line_chart&#39; can have more than one query. An update can&#39;t change it to a type the chart&#39;s existing queries or alerts don&#39;t work with, or change the type of a chart whose Log filtering query has query blocks. Changing it in an update without `queries` turns Drag &amp; drop queries into &#39;sql_expression&#39; queries with the same SQL. &#39;line_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;bar_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;pie_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;scatter_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;gauge_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;number_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;heatmap_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;table_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;map_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;text_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;tail_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;static_text_chart&#39;: Accepts a `staticText` query. &#39;funnel_chart&#39;: Holds a `funnelQuery` query made in the app. &#39;funnel_trend_chart&#39;: Holds a `funnelQuery` query made in the app. &#39;anomalies_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;hierarchy_chart&#39;: Accepts &#39;sql_expression&#39; queries.
          * 
          * @return builder
          * 
@@ -268,7 +268,7 @@ public final class DashboardChartState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param chartType Chart type. Only a &#39;line_chart&#39; can have more than one query. An update can&#39;t change it to a type the chart&#39;s existing queries or alerts don&#39;t work with. Changing it in an update without `queries` turns Drag &amp; drop queries into &#39;sql_expression&#39; queries with the same SQL. &#39;line_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;bar_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;pie_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;scatter_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;gauge_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;number_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;heatmap_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;table_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;map_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;text_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;tail_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;static_text_chart&#39;: Accepts a `staticText` query. &#39;funnel_chart&#39;: Holds a `funnelQuery` query made in the app. &#39;funnel_trend_chart&#39;: Holds a `funnelQuery` query made in the app. &#39;anomalies_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;hierarchy_chart&#39;: Accepts &#39;sql_expression&#39; queries.
+         * @param chartType Chart type. Only a &#39;line_chart&#39; can have more than one query. An update can&#39;t change it to a type the chart&#39;s existing queries or alerts don&#39;t work with, or change the type of a chart whose Log filtering query has query blocks. Changing it in an update without `queries` turns Drag &amp; drop queries into &#39;sql_expression&#39; queries with the same SQL. &#39;line_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;bar_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;pie_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;scatter_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;gauge_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;number_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;heatmap_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;table_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;map_chart&#39;: Accepts &#39;sql_expression&#39; queries. &#39;text_chart&#39;: Accepts &#39;sql_expression&#39; and &#39;tail_query&#39; queries. &#39;tail_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;static_text_chart&#39;: Accepts a `staticText` query. &#39;funnel_chart&#39;: Holds a `funnelQuery` query made in the app. &#39;funnel_trend_chart&#39;: Holds a `funnelQuery` query made in the app. &#39;anomalies_chart&#39;: Accepts &#39;tail_query&#39; queries. &#39;hierarchy_chart&#39;: Accepts &#39;sql_expression&#39; queries.
          * 
          * @return builder
          * 
@@ -383,7 +383,7 @@ public final class DashboardChartState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param queries The chart&#39;s queries. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. Other types, such as &#39;query_builder&#39;, &#39;pql_expression&#39; and PromQL, are returned but can&#39;t be written. Updating a chart replaces all of its queries. A chart created or updated with &#39;query&#39; gets a single query built from it. A chart other than &#39;static_text_chart&#39; needs at least one query, and only a &#39;line_chart&#39; can have more than one.
+         * @param queries The chart&#39;s queries. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. Other types, such as &#39;query_builder&#39;, &#39;pql_expression&#39; and PromQL, are returned but can&#39;t be written. Updating a chart replaces its queries with the ones sent, in order, and each keeps the ID of the query it replaces. A chart other than &#39;static_text_chart&#39; needs at least one query, and only a &#39;line_chart&#39; can have more than one.
          * 
          * @return builder
          * 
@@ -394,7 +394,7 @@ public final class DashboardChartState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param queries The chart&#39;s queries. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. Other types, such as &#39;query_builder&#39;, &#39;pql_expression&#39; and PromQL, are returned but can&#39;t be written. Updating a chart replaces all of its queries. A chart created or updated with &#39;query&#39; gets a single query built from it. A chart other than &#39;static_text_chart&#39; needs at least one query, and only a &#39;line_chart&#39; can have more than one.
+         * @param queries The chart&#39;s queries. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. Other types, such as &#39;query_builder&#39;, &#39;pql_expression&#39; and PromQL, are returned but can&#39;t be written. Updating a chart replaces its queries with the ones sent, in order, and each keeps the ID of the query it replaces. A chart other than &#39;static_text_chart&#39; needs at least one query, and only a &#39;line_chart&#39; can have more than one.
          * 
          * @return builder
          * 
@@ -404,7 +404,7 @@ public final class DashboardChartState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param queries The chart&#39;s queries. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. Other types, such as &#39;query_builder&#39;, &#39;pql_expression&#39; and PromQL, are returned but can&#39;t be written. Updating a chart replaces all of its queries. A chart created or updated with &#39;query&#39; gets a single query built from it. A chart other than &#39;static_text_chart&#39; needs at least one query, and only a &#39;line_chart&#39; can have more than one.
+         * @param queries The chart&#39;s queries. You can write &#39;sql_expression&#39;, &#39;tail_query&#39; and `staticText` queries. Other types, such as &#39;query_builder&#39;, &#39;pql_expression&#39; and PromQL, are returned but can&#39;t be written. Updating a chart replaces its queries with the ones sent, in order, and each keeps the ID of the query it replaces. A chart other than &#39;static_text_chart&#39; needs at least one query, and only a &#39;line_chart&#39; can have more than one.
          * 
          * @return builder
          * 
@@ -414,7 +414,7 @@ public final class DashboardChartState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param settings Display settings for the `chartType`, such as unit, axes, legend, stacking and decimal places. An update replaces all of them. Switching `xAxisType` to or from &#39;category&#39; in an update without `queries` turns the chart&#39;s Drag &amp; drop queries into &#39;sql_expression&#39; queries with the same SQL. Defaults to an empty object.
+         * @param settings Display settings for the `chartType`, such as unit, axes, legend, stacking and decimal places. Switching `xAxisType` to or from &#39;category&#39; in an update without `queries` turns the chart&#39;s Drag &amp; drop queries into &#39;sql_expression&#39; queries with the same SQL. A new chart gets the default settings of its `chartType` and the ones worked out from the columns its first query returns, and the settings you send override them. When an update changes the first query&#39;s SQL, the settings worked out from its new columns replace the ones you don&#39;t send.
          * 
          * @return builder
          * 
@@ -425,7 +425,7 @@ public final class DashboardChartState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param settings Display settings for the `chartType`, such as unit, axes, legend, stacking and decimal places. An update replaces all of them. Switching `xAxisType` to or from &#39;category&#39; in an update without `queries` turns the chart&#39;s Drag &amp; drop queries into &#39;sql_expression&#39; queries with the same SQL. Defaults to an empty object.
+         * @param settings Display settings for the `chartType`, such as unit, axes, legend, stacking and decimal places. Switching `xAxisType` to or from &#39;category&#39; in an update without `queries` turns the chart&#39;s Drag &amp; drop queries into &#39;sql_expression&#39; queries with the same SQL. A new chart gets the default settings of its `chartType` and the ones worked out from the columns its first query returns, and the settings you send override them. When an update changes the first query&#39;s SQL, the settings worked out from its new columns replace the ones you don&#39;t send.
          * 
          * @return builder
          * 
@@ -477,7 +477,7 @@ public final class DashboardChartState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param x The chart&#39;s horizontal position on the 12-column grid, from &#39;0&#39; at the left.
+         * @param x The chart&#39;s horizontal position on the 12-column grid, from &#39;0&#39; at the left. Send `x` and `y` together. A new chart sent without them goes on the dashboard&#39;s first free spot, or on the first free spot of &#39;section&#39;.
          * 
          * @return builder
          * 
@@ -488,7 +488,7 @@ public final class DashboardChartState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param x The chart&#39;s horizontal position on the 12-column grid, from &#39;0&#39; at the left.
+         * @param x The chart&#39;s horizontal position on the 12-column grid, from &#39;0&#39; at the left. Send `x` and `y` together. A new chart sent without them goes on the dashboard&#39;s first free spot, or on the first free spot of &#39;section&#39;.
          * 
          * @return builder
          * 

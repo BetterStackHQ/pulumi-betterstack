@@ -452,6 +452,7 @@ func (r *IncidentsOutgoingWebhookIntegrationResource) updateBody(ctx context.Con
 }
 
 func (r *IncidentsOutgoingWebhookIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating incidents_outgoing_webhook_integration")
 	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsOutgoingWebhookIntegrationKeptOnRemoval, &resp.Diagnostics)
 	var plan IncidentsOutgoingWebhookIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -608,6 +609,7 @@ func (r *IncidentsOutgoingWebhookIntegrationResource) mergeResponse(ctx context.
 }
 
 func (r *IncidentsOutgoingWebhookIntegrationResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating incidents_outgoing_webhook_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsOutgoingWebhookIntegrationKeptOnRemoval, &resp.Diagnostics)
 	var plan IncidentsOutgoingWebhookIntegrationModel

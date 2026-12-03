@@ -114,6 +114,7 @@ func (r *HeartbeatGroupResource) updateBody(ctx context.Context, config, plan, s
 }
 
 func (r *HeartbeatGroupResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating heartbeat_group")
 	defer rememberConfigured(ctx, req.Config, resp.Private, heartbeatGroupKeptOnRemoval, &resp.Diagnostics)
 	var plan HeartbeatGroupModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -239,6 +240,7 @@ func populateHeartbeatGroup(ctx context.Context, m *HeartbeatGroupModel, attrs m
 }
 
 func (r *HeartbeatGroupResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating heartbeat_group")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, heartbeatGroupKeptOnRemoval, &resp.Diagnostics)
 	var plan HeartbeatGroupModel

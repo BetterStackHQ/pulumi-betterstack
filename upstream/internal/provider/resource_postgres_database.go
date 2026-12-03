@@ -74,6 +74,7 @@ func (r *PostgresDatabaseResource) body(ctx context.Context, m PostgresDatabaseM
 }
 
 func (r *PostgresDatabaseResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating postgres_database")
 	var plan PostgresDatabaseModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request PostgresDatabaseModel

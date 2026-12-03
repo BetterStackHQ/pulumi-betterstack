@@ -467,6 +467,7 @@ func (r *ErrorsMicrosoftTeamsIntegrationResource) body(ctx context.Context, m Er
 }
 
 func (r *ErrorsMicrosoftTeamsIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating errors_microsoft_teams_integration")
 	defer rememberConfigured(ctx, req.Config, resp.Private, errorsMicrosoftTeamsIntegrationKeptOnRemoval, &resp.Diagnostics)
 	var plan ErrorsMicrosoftTeamsIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -625,6 +626,7 @@ func populateErrorsMicrosoftTeamsIntegration(ctx context.Context, m *ErrorsMicro
 }
 
 func (r *ErrorsMicrosoftTeamsIntegrationResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating errors_microsoft_teams_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, errorsMicrosoftTeamsIntegrationKeptOnRemoval, &resp.Diagnostics)
 	var plan ErrorsMicrosoftTeamsIntegrationModel

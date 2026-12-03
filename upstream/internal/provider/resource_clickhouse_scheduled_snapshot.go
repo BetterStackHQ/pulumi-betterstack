@@ -78,6 +78,7 @@ func (r *ClickhouseScheduledSnapshotResource) body(ctx context.Context, m Clickh
 }
 
 func (r *ClickhouseScheduledSnapshotResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating clickhouse_scheduled_snapshot")
 	var plan ClickhouseScheduledSnapshotModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request ClickhouseScheduledSnapshotModel
@@ -170,6 +171,7 @@ func populateClickhouseScheduledSnapshot(ctx context.Context, m *ClickhouseSched
 }
 
 func (r *ClickhouseScheduledSnapshotResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating clickhouse_scheduled_snapshot")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan ClickhouseScheduledSnapshotModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

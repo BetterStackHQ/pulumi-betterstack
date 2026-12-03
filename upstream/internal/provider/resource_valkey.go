@@ -558,6 +558,7 @@ func (r *ValkeyResource) bodyForUpdate(ctx context.Context, m ValkeyModel) map[s
 }
 
 func (r *ValkeyResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating valkey")
 	defer rememberConfigured(ctx, req.Config, resp.Private, valkeyKeptOnRemoval, &resp.Diagnostics)
 	var plan ValkeyModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -763,6 +764,7 @@ func populateValkey(ctx context.Context, m *ValkeyModel, attrs map[string]interf
 }
 
 func (r *ValkeyResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating valkey")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer keepPlannedDeletionProtection(ctx, req, resp)
 	defer rememberConfigured(ctx, req.Config, resp.Private, valkeyKeptOnRemoval, &resp.Diagnostics)

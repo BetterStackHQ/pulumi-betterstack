@@ -5631,7 +5631,7 @@ type DashboardChartQuery struct {
 	PqlQuery *string `pulumi:"pqlQuery"`
 	// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
 	QueryType *string `pulumi:"queryType"`
-	// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. Defaults to 'source'.
+	// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.
 	SourceVariable *string `pulumi:"sourceVariable"`
 	// The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries.
 	SqlQuery *string `pulumi:"sqlQuery"`
@@ -5681,7 +5681,7 @@ type DashboardChartQueryArgs struct {
 	PqlQuery pulumi.StringPtrInput `pulumi:"pqlQuery"`
 	// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
 	QueryType pulumi.StringPtrInput `pulumi:"queryType"`
-	// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. Defaults to 'source'.
+	// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.
 	SourceVariable pulumi.StringPtrInput `pulumi:"sourceVariable"`
 	// The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries.
 	SqlQuery pulumi.StringPtrInput `pulumi:"sqlQuery"`
@@ -5803,7 +5803,7 @@ func (o DashboardChartQueryOutput) QueryType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DashboardChartQuery) *string { return v.QueryType }).(pulumi.StringPtrOutput)
 }
 
-// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. Defaults to 'source'.
+// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.
 func (o DashboardChartQueryOutput) SourceVariable() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DashboardChartQuery) *string { return v.SourceVariable }).(pulumi.StringPtrOutput)
 }
@@ -13454,7 +13454,7 @@ type ExplorationChart struct {
 	Description *string `pulumi:"description"`
 	// The chart's name. Until you name the exploration, `name` holds a generated name instead.
 	Name *string `pulumi:"name"`
-	// Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
+	// Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update changes only the settings it sends and keeps the others.
 	Settings *ExplorationChartSettings `pulumi:"settings"`
 }
 
@@ -13476,7 +13476,7 @@ type ExplorationChartArgs struct {
 	Description pulumi.StringPtrInput `pulumi:"description"`
 	// The chart's name. Until you name the exploration, `name` holds a generated name instead.
 	Name pulumi.StringPtrInput `pulumi:"name"`
-	// Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
+	// Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update changes only the settings it sends and keeps the others.
 	Settings ExplorationChartSettingsPtrInput `pulumi:"settings"`
 }
 
@@ -13572,7 +13572,7 @@ func (o ExplorationChartOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ExplorationChart) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
+// Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update changes only the settings it sends and keeps the others.
 func (o ExplorationChartOutput) Settings() ExplorationChartSettingsPtrOutput {
 	return o.ApplyT(func(v ExplorationChart) *ExplorationChartSettings { return v.Settings }).(ExplorationChartSettingsPtrOutput)
 }
@@ -13631,7 +13631,7 @@ func (o ExplorationChartPtrOutput) Name() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
+// Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update changes only the settings it sends and keeps the others.
 func (o ExplorationChartPtrOutput) Settings() ExplorationChartSettingsPtrOutput {
 	return o.ApplyT(func(v *ExplorationChart) *ExplorationChartSettings {
 		if v == nil {
@@ -18075,7 +18075,7 @@ type ExplorationVariable struct {
 	StructuredValue *ExplorationVariableStructuredValue `pulumi:"structuredValue"`
 	// The variable's current values as strings, or an empty array when it has none. For a 'source' variable, these are the IDs of the selected sources.
 	Values []string `pulumi:"values"`
-	// Variable kind. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
+	// Variable kind. A variable named 'source' sent without `variableType` is a 'source' variable. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
 	VariableType *string `pulumi:"variableType"`
 }
 
@@ -18109,7 +18109,7 @@ type ExplorationVariableArgs struct {
 	StructuredValue ExplorationVariableStructuredValuePtrInput `pulumi:"structuredValue"`
 	// The variable's current values as strings, or an empty array when it has none. For a 'source' variable, these are the IDs of the selected sources.
 	Values pulumi.StringArrayInput `pulumi:"values"`
-	// Variable kind. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
+	// Variable kind. A variable named 'source' sent without `variableType` is a 'source' variable. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
 	VariableType pulumi.StringPtrInput `pulumi:"variableType"`
 }
 
@@ -18209,7 +18209,7 @@ func (o ExplorationVariableOutput) Values() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ExplorationVariable) []string { return v.Values }).(pulumi.StringArrayOutput)
 }
 
-// Variable kind. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
+// Variable kind. A variable named 'source' sent without `variableType` is a 'source' variable. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
 func (o ExplorationVariableOutput) VariableType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ExplorationVariable) *string { return v.VariableType }).(pulumi.StringPtrOutput)
 }
@@ -42138,7 +42138,7 @@ type GetDashboardChartQuery struct {
 	PqlQuery string `pulumi:"pqlQuery"`
 	// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
 	QueryType string `pulumi:"queryType"`
-	// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. Defaults to 'source'.
+	// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.
 	SourceVariable string `pulumi:"sourceVariable"`
 	// The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries.
 	SqlQuery string `pulumi:"sqlQuery"`
@@ -42188,7 +42188,7 @@ type GetDashboardChartQueryArgs struct {
 	PqlQuery pulumi.StringInput `pulumi:"pqlQuery"`
 	// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
 	QueryType pulumi.StringInput `pulumi:"queryType"`
-	// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. Defaults to 'source'.
+	// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.
 	SourceVariable pulumi.StringInput `pulumi:"sourceVariable"`
 	// The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries.
 	SqlQuery pulumi.StringInput `pulumi:"sqlQuery"`
@@ -42310,7 +42310,7 @@ func (o GetDashboardChartQueryOutput) QueryType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDashboardChartQuery) string { return v.QueryType }).(pulumi.StringOutput)
 }
 
-// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. Defaults to 'source'.
+// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.
 func (o GetDashboardChartQueryOutput) SourceVariable() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDashboardChartQuery) string { return v.SourceVariable }).(pulumi.StringOutput)
 }
@@ -48516,7 +48516,7 @@ type GetExplorationChart struct {
 	Description string `pulumi:"description"`
 	// The chart's name. Until you name the exploration, `name` holds a generated name instead.
 	Name string `pulumi:"name"`
-	// Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
+	// Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update changes only the settings it sends and keeps the others.
 	Settings GetExplorationChartSettings `pulumi:"settings"`
 }
 
@@ -48538,7 +48538,7 @@ type GetExplorationChartArgs struct {
 	Description pulumi.StringInput `pulumi:"description"`
 	// The chart's name. Until you name the exploration, `name` holds a generated name instead.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
+	// Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update changes only the settings it sends and keeps the others.
 	Settings GetExplorationChartSettingsInput `pulumi:"settings"`
 }
 
@@ -48583,7 +48583,7 @@ func (o GetExplorationChartOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExplorationChart) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
+// Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update changes only the settings it sends and keeps the others.
 func (o GetExplorationChartOutput) Settings() GetExplorationChartSettingsOutput {
 	return o.ApplyT(func(v GetExplorationChart) GetExplorationChartSettings { return v.Settings }).(GetExplorationChartSettingsOutput)
 }
@@ -52143,7 +52143,7 @@ type GetExplorationVariable struct {
 	StructuredValue GetExplorationVariableStructuredValue `pulumi:"structuredValue"`
 	// The variable's current values as strings, or an empty array when it has none. For a 'source' variable, these are the IDs of the selected sources.
 	Values []string `pulumi:"values"`
-	// Variable kind. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
+	// Variable kind. A variable named 'source' sent without `variableType` is a 'source' variable. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
 	VariableType string `pulumi:"variableType"`
 }
 
@@ -52177,7 +52177,7 @@ type GetExplorationVariableArgs struct {
 	StructuredValue GetExplorationVariableStructuredValueInput `pulumi:"structuredValue"`
 	// The variable's current values as strings, or an empty array when it has none. For a 'source' variable, these are the IDs of the selected sources.
 	Values pulumi.StringArrayInput `pulumi:"values"`
-	// Variable kind. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
+	// Variable kind. A variable named 'source' sent without `variableType` is a 'source' variable. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
 	VariableType pulumi.StringInput `pulumi:"variableType"`
 }
 
@@ -52277,7 +52277,7 @@ func (o GetExplorationVariableOutput) Values() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetExplorationVariable) []string { return v.Values }).(pulumi.StringArrayOutput)
 }
 
-// Variable kind. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
+// Variable kind. A variable named 'source' sent without `variableType` is a 'source' variable. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
 func (o GetExplorationVariableOutput) VariableType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExplorationVariable) string { return v.VariableType }).(pulumi.StringOutput)
 }

@@ -109,6 +109,7 @@ func (r *SeverityResource) updateBody(ctx context.Context, config, plan, state S
 }
 
 func (r *SeverityResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating severity")
 	var plan SeverityModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request SeverityModel
@@ -225,6 +226,7 @@ func populateSeverity(ctx context.Context, m *SeverityModel, attrs map[string]in
 }
 
 func (r *SeverityResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating severity")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan SeverityModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

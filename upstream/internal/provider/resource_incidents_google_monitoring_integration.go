@@ -127,6 +127,7 @@ func (r *IncidentsGoogleMonitoringIntegrationResource) updateBody(ctx context.Co
 }
 
 func (r *IncidentsGoogleMonitoringIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating incidents_google_monitoring_integration")
 	var plan IncidentsGoogleMonitoringIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request IncidentsGoogleMonitoringIntegrationModel
@@ -265,6 +266,7 @@ func populateIncidentsGoogleMonitoringIntegration(ctx context.Context, m *Incide
 }
 
 func (r *IncidentsGoogleMonitoringIntegrationResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating incidents_google_monitoring_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan IncidentsGoogleMonitoringIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

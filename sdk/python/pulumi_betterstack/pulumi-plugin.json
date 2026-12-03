@@ -1,6 +1,6 @@
 {
   "resource": true,
   "name": "betterstack",
-  "version": "1.5.10",
+  "version": "1.5.11",
   "server": "github://api.github.com/BetterStackHQ/pulumi-betterstack"
 }

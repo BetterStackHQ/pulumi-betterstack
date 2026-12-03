@@ -262,6 +262,7 @@ func (r *CatalogRecordResource) body(ctx context.Context, m CatalogRecordModel) 
 }
 
 func (r *CatalogRecordResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating catalog_record")
 	var plan CatalogRecordModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request CatalogRecordModel
@@ -339,6 +340,7 @@ func populateCatalogRecord(ctx context.Context, m *CatalogRecordModel, attrs map
 }
 
 func (r *CatalogRecordResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating catalog_record")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan CatalogRecordModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

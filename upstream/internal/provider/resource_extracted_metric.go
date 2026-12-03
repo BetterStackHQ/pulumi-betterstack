@@ -98,6 +98,7 @@ func (r *ExtractedMetricResource) body(ctx context.Context, m ExtractedMetricMod
 }
 
 func (r *ExtractedMetricResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating extracted_metric")
 	defer rememberConfigured(ctx, req.Config, resp.Private, extractedMetricKeptOnRemoval, &resp.Diagnostics)
 	var plan ExtractedMetricModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -214,6 +215,7 @@ func (r *ExtractedMetricResource) mergeResponse(ctx context.Context, m Extracted
 }
 
 func (r *ExtractedMetricResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating extracted_metric")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, extractedMetricKeptOnRemoval, &resp.Diagnostics)
 	var plan ExtractedMetricModel

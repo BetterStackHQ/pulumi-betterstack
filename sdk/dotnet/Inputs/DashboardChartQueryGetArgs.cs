@@ -115,7 +115,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<string>? QueryType { get; set; }
 
         /// <summary>
-        /// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. Defaults to 'source'.
+        /// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.
         /// </summary>
         [Input("sourceVariable")]
         public Input<string>? SourceVariable { get; set; }

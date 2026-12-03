@@ -77,6 +77,7 @@ func (r *ServerPrivateIpResource) body(ctx context.Context, m ServerPrivateIpMod
 }
 
 func (r *ServerPrivateIpResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating server_private_ip")
 	var plan ServerPrivateIpModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request ServerPrivateIpModel

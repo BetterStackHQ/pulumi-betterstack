@@ -107,6 +107,7 @@ func (r *TeamMemberResource) bodyForUpdate(ctx context.Context, m TeamMemberMode
 }
 
 func (r *TeamMemberResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating team_member")
 	defer rememberConfigured(ctx, req.Config, resp.Private, teamMemberKeptOnRemoval, &resp.Diagnostics)
 	var plan TeamMemberModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -295,6 +296,7 @@ func populateTeamMember(ctx context.Context, m *TeamMemberModel, attrs map[strin
 // Update changes the fields the natural key's update takes, in place. It reads the object again
 // first, because the plan may predate a change made elsewhere, and what the object is now decides.
 func (r *TeamMemberResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating team_member")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, teamMemberKeptOnRemoval, &resp.Diagnostics)
 	defer keepPlannedDeletionProtection(ctx, req, resp)

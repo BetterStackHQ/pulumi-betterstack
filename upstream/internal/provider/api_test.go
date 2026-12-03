@@ -8,6 +8,8 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"os"
+	"path/filepath"
 	"reflect"
 	"strings"
 	"testing"
@@ -189,6 +191,74 @@ func TestCreateSendsTheEnvelopeTheAPIDeclares(t *testing.T) {
 	}
 	if out["id"] != "1" {
 		t.Fatalf("create response: %#v", out)
+	}
+}
+
+// The API takes a write and still has something to say about it, next to the object: each sentence
+// must reach the person running the apply.
+func TestAWriteReportsTheWarningsTheAPIAnswersWith(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Write([]byte(`{"data":{"id":"1","attributes":{"name":"web"}},"warnings":["Chart positions overlap.",{"code":"gap"},"Empty rows above."]}`))
+	}))
+	defer srv.Close()
+	client, b := testClient(srv.URL), testBinding(srv.URL, flatWrites)
+	var created, updated diag.Diagnostics
+	if _, err := client.Create(withAPIWarnings(context.Background(), &created, "creating widget"), b, map[string]string{}, map[string]interface{}{"name": "web"}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := client.Update(withAPIWarnings(context.Background(), &updated, "updating widget"), b, map[string]string{"id": "1"}, map[string]interface{}{"name": "web"}); err != nil {
+		t.Fatal(err)
+	}
+	for doing, diags := range map[string]diag.Diagnostics{"creating widget": created, "updating widget": updated} {
+		if diags.HasError() || diags.WarningsCount() != 2 {
+			t.Fatalf("%s: expected the two sentences as warnings and no error: %v", doing, diags)
+		}
+		first, second := diags.Warnings()[0], diags.Warnings()[1]
+		if first.Summary() != "Chart positions overlap." || second.Summary() != "Empty rows above." {
+			t.Fatalf("%s: summaries %q and %q", doing, first.Summary(), second.Summary())
+		}
+		if want := "Better Stack answered with this warning while " + doing + "."; first.Detail() != want {
+			t.Fatalf("%s: detail %q, want %q", doing, first.Detail(), want)
+		}
+	}
+
+	// An answer that is the object itself has no place for warnings: the key is the object's own field.
+	bare := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Write([]byte(`{"id":"1","name":"web","warnings":["A field of the object."]}`))
+	}))
+	defer bare.Close()
+	var none diag.Diagnostics
+	if _, err := testClient(bare.URL).Update(withAPIWarnings(context.Background(), &none, "updating widget"), testBinding(bare.URL, bareObject), map[string]string{"id": "1"}, map[string]interface{}{"name": "web"}); err != nil {
+		t.Fatal(err)
+	}
+	if len(none) != 0 {
+		t.Fatalf("a field named warnings was reported: %v", none)
+	}
+
+	// A call with nobody to tell is unchanged.
+	if _, err := client.Update(context.Background(), b, map[string]string{"id": "1"}, map[string]interface{}{"name": "web"}); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// A resource that leaves its diagnostics out of the context drops the warnings of its writes in silence.
+func TestEveryResourceCollectsTheWarningsOfItsWrites(t *testing.T) {
+	files, err := filepath.Glob("*resource_*.go")
+	if err != nil || len(files) == 0 {
+		t.Fatalf("no resource files to read: %v", err)
+	}
+	for _, file := range files {
+		raw, err := os.ReadFile(file)
+		if err != nil {
+			t.Fatal(err)
+		}
+		src := string(raw)
+		if strings.Contains(src, ") Create(ctx context.Context, req resource.CreateRequest") && !strings.Contains(src, `withAPIWarnings(ctx, &resp.Diagnostics, "creating `) {
+			t.Errorf("%s: Create reports no API warnings", file)
+		}
+		if strings.Contains(src, "r.client.Update") && !strings.Contains(src, `withAPIWarnings(ctx, &resp.Diagnostics, "updating `) {
+			t.Errorf("%s: Update reports no API warnings", file)
+		}
 	}
 }
 

@@ -78,6 +78,7 @@ func (r *MysqlScheduledSnapshotResource) body(ctx context.Context, m MysqlSchedu
 }
 
 func (r *MysqlScheduledSnapshotResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating mysql_scheduled_snapshot")
 	var plan MysqlScheduledSnapshotModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request MysqlScheduledSnapshotModel
@@ -170,6 +171,7 @@ func populateMysqlScheduledSnapshot(ctx context.Context, m *MysqlScheduledSnapsh
 }
 
 func (r *MysqlScheduledSnapshotResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating mysql_scheduled_snapshot")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan MysqlScheduledSnapshotModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

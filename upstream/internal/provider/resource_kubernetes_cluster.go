@@ -653,6 +653,7 @@ func (r *KubernetesClusterResource) bodyForUpdate(ctx context.Context, m Kuberne
 }
 
 func (r *KubernetesClusterResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating kubernetes_cluster")
 	defer rememberConfigured(ctx, req.Config, resp.Private, kubernetesClusterKeptOnRemoval, &resp.Diagnostics)
 	var plan KubernetesClusterModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -874,6 +875,7 @@ func (r *KubernetesClusterResource) mergeResponse(ctx context.Context, m Kuberne
 }
 
 func (r *KubernetesClusterResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating kubernetes_cluster")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer keepPlannedDeletionProtection(ctx, req, resp)
 	defer rememberConfigured(ctx, req.Config, resp.Private, kubernetesClusterKeptOnRemoval, &resp.Diagnostics)

@@ -62,14 +62,14 @@ public final class ExplorationChartArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
+     * Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update changes only the settings it sends and keeps the others.
      * 
      */
     @Import(name="settings")
     private @Nullable Output<ExplorationChartSettingsArgs> settings;
 
     /**
-     * @return Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
+     * @return Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update changes only the settings it sends and keeps the others.
      * 
      */
     public Optional<Output<ExplorationChartSettingsArgs>> settings() {
@@ -167,7 +167,7 @@ public final class ExplorationChartArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param settings Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
+         * @param settings Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update changes only the settings it sends and keeps the others.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class ExplorationChartArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param settings Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
+         * @param settings Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update changes only the settings it sends and keeps the others.
          * 
          * @return builder
          * 

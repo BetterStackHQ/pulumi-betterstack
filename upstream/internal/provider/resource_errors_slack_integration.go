@@ -345,6 +345,7 @@ func (r *ErrorsSlackIntegrationResource) body(ctx context.Context, m ErrorsSlack
 }
 
 func (r *ErrorsSlackIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating errors_slack_integration")
 	defer rememberConfigured(ctx, req.Config, resp.Private, errorsSlackIntegrationKeptOnRemoval, &resp.Diagnostics)
 	var plan ErrorsSlackIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -503,6 +504,7 @@ func populateErrorsSlackIntegration(ctx context.Context, m *ErrorsSlackIntegrati
 }
 
 func (r *ErrorsSlackIntegrationResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating errors_slack_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, errorsSlackIntegrationKeptOnRemoval, &resp.Diagnostics)
 	var plan ErrorsSlackIntegrationModel

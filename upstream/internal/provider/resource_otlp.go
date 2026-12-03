@@ -149,6 +149,7 @@ func (r *OtlpResource) bodyForUpdate(ctx context.Context, m OtlpModel) map[strin
 }
 
 func (r *OtlpResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating otlp")
 	defer rememberConfigured(ctx, req.Config, resp.Private, otlpKeptOnRemoval, &resp.Diagnostics)
 	var plan OtlpModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -303,6 +304,7 @@ func (r *OtlpResource) mergeResponse(ctx context.Context, m OtlpModel, attrs map
 }
 
 func (r *OtlpResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating otlp")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, otlpKeptOnRemoval, &resp.Diagnostics)
 	var plan OtlpModel

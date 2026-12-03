@@ -73,6 +73,7 @@ func (r *DashboardGroupResource) body(ctx context.Context, m DashboardGroupModel
 }
 
 func (r *DashboardGroupResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating dashboard_group")
 	var plan DashboardGroupModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request DashboardGroupModel
@@ -166,6 +167,7 @@ func populateDashboardGroup(ctx context.Context, m *DashboardGroupModel, attrs m
 }
 
 func (r *DashboardGroupResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating dashboard_group")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan DashboardGroupModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

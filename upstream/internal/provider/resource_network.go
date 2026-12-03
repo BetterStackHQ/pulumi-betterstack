@@ -92,6 +92,7 @@ func (r *NetworkResource) bodyForUpdate(ctx context.Context, m NetworkModel) map
 }
 
 func (r *NetworkResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating network")
 	var plan NetworkModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request NetworkModel
@@ -174,6 +175,7 @@ func populateNetwork(ctx context.Context, m *NetworkModel, attrs map[string]inte
 }
 
 func (r *NetworkResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating network")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan NetworkModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

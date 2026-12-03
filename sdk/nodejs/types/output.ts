@@ -748,7 +748,7 @@ export interface DashboardChartQuery {
      */
     queryType: string;
     /**
-     * The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. Defaults to 'source'.
+     * The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.
      */
     sourceVariable: string;
     /**
@@ -2179,7 +2179,7 @@ export interface ExplorationChart {
      */
     name: string;
     /**
-     * Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
+     * Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update changes only the settings it sends and keeps the others.
      */
     settings: outputs.ExplorationChartSettings;
 }
@@ -3200,7 +3200,7 @@ export interface ExplorationVariable {
      */
     values: string[];
     /**
-     * Variable kind. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
+     * Variable kind. A variable named 'source' sent without `variableType` is a 'source' variable. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
      */
     variableType: string;
 }
@@ -4015,7 +4015,7 @@ export interface GetDashboardChartQuery {
      */
     queryType: string;
     /**
-     * The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. Defaults to 'source'.
+     * The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.
      */
     sourceVariable: string;
     /**
@@ -5461,7 +5461,7 @@ export interface GetExplorationChart {
      */
     name: string;
     /**
-     * Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
+     * Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update changes only the settings it sends and keeps the others.
      */
     settings: outputs.GetExplorationChartSettings;
 }
@@ -6482,7 +6482,7 @@ export interface GetExplorationVariable {
      */
     values: string[];
     /**
-     * Variable kind. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
+     * Variable kind. A variable named 'source' sent without `variableType` is a 'source' variable. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
      */
     variableType: string;
 }

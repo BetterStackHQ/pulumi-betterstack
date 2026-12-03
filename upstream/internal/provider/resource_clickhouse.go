@@ -579,6 +579,7 @@ func (r *ClickhouseResource) bodyForUpdate(ctx context.Context, m ClickhouseMode
 }
 
 func (r *ClickhouseResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating clickhouse")
 	defer rememberConfigured(ctx, req.Config, resp.Private, clickhouseKeptOnRemoval, &resp.Diagnostics)
 	var plan ClickhouseModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -789,6 +790,7 @@ func populateClickhouse(ctx context.Context, m *ClickhouseModel, attrs map[strin
 }
 
 func (r *ClickhouseResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating clickhouse")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer keepPlannedDeletionProtection(ctx, req, resp)
 	defer rememberConfigured(ctx, req.Config, resp.Private, clickhouseKeptOnRemoval, &resp.Diagnostics)

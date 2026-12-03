@@ -91,6 +91,7 @@ func (r *IncidentsSplunkOnCallIntegrationResource) updateBody(ctx context.Contex
 }
 
 func (r *IncidentsSplunkOnCallIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating incidents_splunk_on_call_integration")
 	var plan IncidentsSplunkOnCallIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request IncidentsSplunkOnCallIntegrationModel
@@ -194,6 +195,7 @@ func populateIncidentsSplunkOnCallIntegration(ctx context.Context, m *IncidentsS
 }
 
 func (r *IncidentsSplunkOnCallIntegrationResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating incidents_splunk_on_call_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan IncidentsSplunkOnCallIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

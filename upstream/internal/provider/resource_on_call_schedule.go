@@ -606,6 +606,7 @@ func (r *OnCallScheduleResource) updateBody(ctx context.Context, config, plan, s
 }
 
 func (r *OnCallScheduleResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating on_call_schedule")
 	var plan OnCallScheduleModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request OnCallScheduleModel
@@ -765,6 +766,7 @@ func populateOnCallSchedule(ctx context.Context, m *OnCallScheduleModel, attrs m
 }
 
 func (r *OnCallScheduleResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating on_call_schedule")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan OnCallScheduleModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

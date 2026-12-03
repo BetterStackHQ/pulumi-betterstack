@@ -199,6 +199,7 @@ func (r *MetadataResource) bodyForUpdate(ctx context.Context, m MetadataModel) m
 }
 
 func (r *MetadataResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating metadata")
 	var plan MetadataModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request MetadataModel
@@ -313,6 +314,7 @@ func (r *MetadataResource) mergeResponse(ctx context.Context, m MetadataModel, a
 }
 
 func (r *MetadataResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating metadata")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan MetadataModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

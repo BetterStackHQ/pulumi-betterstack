@@ -529,6 +529,7 @@ func (r *CollectorTargetResource) updateBody(ctx context.Context, config, plan, 
 }
 
 func (r *CollectorTargetResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating collector_target")
 	var plan CollectorTargetModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request CollectorTargetModel
@@ -716,6 +717,7 @@ func (r *CollectorTargetResource) mergeResponse(ctx context.Context, m Collector
 }
 
 func (r *CollectorTargetResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating collector_target")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan CollectorTargetModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

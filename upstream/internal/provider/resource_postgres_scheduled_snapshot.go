@@ -78,6 +78,7 @@ func (r *PostgresScheduledSnapshotResource) body(ctx context.Context, m Postgres
 }
 
 func (r *PostgresScheduledSnapshotResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating postgres_scheduled_snapshot")
 	var plan PostgresScheduledSnapshotModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request PostgresScheduledSnapshotModel
@@ -170,6 +171,7 @@ func populatePostgresScheduledSnapshot(ctx context.Context, m *PostgresScheduled
 }
 
 func (r *PostgresScheduledSnapshotResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating postgres_scheduled_snapshot")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan PostgresScheduledSnapshotModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

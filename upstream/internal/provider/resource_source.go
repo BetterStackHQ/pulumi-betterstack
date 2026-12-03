@@ -661,6 +661,7 @@ func (r *SourceResource) updateBody(ctx context.Context, config, plan, state Sou
 }
 
 func (r *SourceResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating source")
 	defer rememberConfigured(ctx, req.Config, resp.Private, sourceKeptOnRemoval, &resp.Diagnostics)
 	var plan SourceModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -962,6 +963,7 @@ func (r *SourceResource) mergeResponse(ctx context.Context, m SourceModel, attrs
 }
 
 func (r *SourceResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating source")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer keepPlannedDeletionProtection(ctx, req, resp)
 	defer rememberConfigured(ctx, req.Config, resp.Private, sourceKeptOnRemoval, &resp.Diagnostics)

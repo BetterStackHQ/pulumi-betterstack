@@ -1534,6 +1534,7 @@ func (r *IncidentsIncomingEmailIntegrationResource) updateBody(ctx context.Conte
 }
 
 func (r *IncidentsIncomingEmailIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating incidents_incoming_email_integration")
 	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsIncomingEmailIntegrationKeptOnRemoval, &resp.Diagnostics)
 	var plan IncidentsIncomingEmailIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -1838,6 +1839,7 @@ func populateIncidentsIncomingEmailIntegration(ctx context.Context, m *Incidents
 }
 
 func (r *IncidentsIncomingEmailIntegrationResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating incidents_incoming_email_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsIncomingEmailIntegrationKeptOnRemoval, &resp.Diagnostics)
 	var plan IncidentsIncomingEmailIntegrationModel

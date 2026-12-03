@@ -136,6 +136,10 @@ type apiBinding struct {
 	// ReleaseItems are the in-place lists whose items a delete removes first: what an item names refuses
 	// its own delete while the object holds it, and the API keeps the hold after the object is gone.
 	ReleaseItems []string
+	// ReleaseWaitField and ReleaseWaitValues say which reads mean the object is busy with a change that
+	// ends by itself (a server that is snapshotting), and refuses to have the items removed until then.
+	ReleaseWaitField  string
+	ReleaseWaitValues []string
 	// DeleteRetryCodes are the refusals of a delete that end by themselves, when what held the object
 	// is gone (a destroyed server's reserved IP).
 	DeleteRetryCodes []string
@@ -1104,6 +1108,11 @@ func (c *Client) call(ctx context.Context, b *apiBinding, ep *endpoint, vars map
 	var doc interface{}
 	if err := decodeNumbers(raw, &doc); err != nil {
 		return nil, status, fmt.Errorf("%s %s: decoding response: %w", ep.Method, reqURL, err)
+	}
+	// Warnings sit next to the object an answer wraps. An answer that is the object itself has no
+	// such place: a warnings key there is the object's own field.
+	if len(e.ItemPath) > 0 {
+		reportAPIWarnings(ctx, doc)
 	}
 	var out map[string]interface{}
 	if ep.ListResponse {

@@ -4433,6 +4433,7 @@ const (
 	ExplorationSourceTypeWebEvents = ExplorationSourceType("web_events")
 	ExplorationSourceTypeLogs      = ExplorationSourceType("logs")
 	ExplorationSourceTypeSpans     = ExplorationSourceType("spans")
+	ExplorationSourceTypeMetrics   = ExplorationSourceType("metrics")
 )
 
 func (ExplorationSourceType) ElementType() reflect.Type {
@@ -4560,6 +4561,7 @@ func (o ExplorationSourceTypePtrOutput) ToStringPtrOutputWithContext(ctx context
 //	ExplorationSourceTypeWebEvents
 //	ExplorationSourceTypeLogs
 //	ExplorationSourceTypeSpans
+//	ExplorationSourceTypeMetrics
 type ExplorationSourceTypeInput interface {
 	pulumi.Input
 

@@ -574,6 +574,7 @@ func (r *MysqlResource) updateBody(ctx context.Context, config, plan, state Mysq
 }
 
 func (r *MysqlResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating mysql")
 	defer rememberConfigured(ctx, req.Config, resp.Private, mysqlKeptOnRemoval, &resp.Diagnostics)
 	var plan MysqlModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -808,6 +809,7 @@ func populateMysql(ctx context.Context, m *MysqlModel, attrs map[string]interfac
 }
 
 func (r *MysqlResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating mysql")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer keepPlannedDeletionProtection(ctx, req, resp)
 	defer rememberConfigured(ctx, req.Config, resp.Private, mysqlKeptOnRemoval, &resp.Diagnostics)

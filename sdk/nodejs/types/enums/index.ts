@@ -327,6 +327,7 @@ export const ExplorationSourceType = {
     WebEvents: "web_events",
     Logs: "logs",
     Spans: "spans",
+    Metrics: "metrics",
 } as const;
 
 export type ExplorationSourceType = (typeof ExplorationSourceType)[keyof typeof ExplorationSourceType];

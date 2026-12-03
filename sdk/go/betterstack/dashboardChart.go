@@ -158,7 +158,7 @@ import (
 type DashboardChart struct {
 	pulumi.CustomResourceState
 
-	// Chart type. Only a 'line_chart' can have more than one query. An update can't change it to a type the chart's existing queries or alerts don't work with. Changing it in an update without `queries` turns Drag & drop queries into 'sql_expression' queries with the same SQL. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'table_chart': Accepts 'sql_expression' queries. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'funnel_chart': Holds a `funnelQuery` query made in the app. 'funnel_trend_chart': Holds a `funnelQuery` query made in the app. 'anomalies_chart': Accepts 'tail_query' queries. 'hierarchy_chart': Accepts 'sql_expression' queries.
+	// Chart type. Only a 'line_chart' can have more than one query. An update can't change it to a type the chart's existing queries or alerts don't work with, or change the type of a chart whose Log filtering query has query blocks. Changing it in an update without `queries` turns Drag & drop queries into 'sql_expression' queries with the same SQL. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'table_chart': Accepts 'sql_expression' queries. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'funnel_chart': Holds a `funnelQuery` query made in the app. 'funnel_trend_chart': Holds a `funnelQuery` query made in the app. 'anomalies_chart': Accepts 'tail_query' queries. 'hierarchy_chart': Accepts 'sql_expression' queries.
 	ChartType pulumi.StringOutput `pulumi:"chartType"`
 	// Dashboard this chart is on. Can't be changed after the chart is created. Changing it replaces the resource.
 	DashboardId pulumi.StringOutput `pulumi:"dashboardId"`
@@ -170,15 +170,15 @@ type DashboardChart struct {
 	H pulumi.IntOutput `pulumi:"h"`
 	// Chart name. Defaults to `Your chart`.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart created or updated with 'query' gets a single query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
+	// The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces its queries with the ones sent, in order, and each keeps the ID of the query it replaces. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
 	Queries DashboardChartQueryArrayOutput `pulumi:"queries"`
-	// Display settings for the `chartType`, such as unit, axes, legend, stacking and decimal places. An update replaces all of them. Switching `xAxisType` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. Defaults to an empty object.
+	// Display settings for the `chartType`, such as unit, axes, legend, stacking and decimal places. Switching `xAxisType` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. A new chart gets the default settings of its `chartType` and the ones worked out from the columns its first query returns, and the settings you send override them. When an update changes the first query's SQL, the settings worked out from its new columns replace the ones you don't send.
 	Settings DashboardChartSettingsOutput `pulumi:"settings"`
 	// Team that owns the chart's dashboard, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// Grid width. Defaults to '6'.
 	W pulumi.IntOutput `pulumi:"w"`
-	// The chart's horizontal position on the 12-column grid, from '0' at the left.
+	// The chart's horizontal position on the 12-column grid, from '0' at the left. Send `x` and `y` together. A new chart sent without them goes on the dashboard's first free spot, or on the first free spot of 'section'.
 	X pulumi.IntOutput `pulumi:"x"`
 	// The chart's vertical position on the grid, from '0' at the top.
 	Y pulumi.IntOutput `pulumi:"y"`
@@ -223,7 +223,7 @@ func GetDashboardChart(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering DashboardChart resources.
 type dashboardChartState struct {
-	// Chart type. Only a 'line_chart' can have more than one query. An update can't change it to a type the chart's existing queries or alerts don't work with. Changing it in an update without `queries` turns Drag & drop queries into 'sql_expression' queries with the same SQL. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'table_chart': Accepts 'sql_expression' queries. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'funnel_chart': Holds a `funnelQuery` query made in the app. 'funnel_trend_chart': Holds a `funnelQuery` query made in the app. 'anomalies_chart': Accepts 'tail_query' queries. 'hierarchy_chart': Accepts 'sql_expression' queries.
+	// Chart type. Only a 'line_chart' can have more than one query. An update can't change it to a type the chart's existing queries or alerts don't work with, or change the type of a chart whose Log filtering query has query blocks. Changing it in an update without `queries` turns Drag & drop queries into 'sql_expression' queries with the same SQL. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'table_chart': Accepts 'sql_expression' queries. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'funnel_chart': Holds a `funnelQuery` query made in the app. 'funnel_trend_chart': Holds a `funnelQuery` query made in the app. 'anomalies_chart': Accepts 'tail_query' queries. 'hierarchy_chart': Accepts 'sql_expression' queries.
 	ChartType *string `pulumi:"chartType"`
 	// Dashboard this chart is on. Can't be changed after the chart is created. Changing it replaces the resource.
 	DashboardId *string `pulumi:"dashboardId"`
@@ -235,22 +235,22 @@ type dashboardChartState struct {
 	H *int `pulumi:"h"`
 	// Chart name. Defaults to `Your chart`.
 	Name *string `pulumi:"name"`
-	// The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart created or updated with 'query' gets a single query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
+	// The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces its queries with the ones sent, in order, and each keeps the ID of the query it replaces. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
 	Queries []DashboardChartQuery `pulumi:"queries"`
-	// Display settings for the `chartType`, such as unit, axes, legend, stacking and decimal places. An update replaces all of them. Switching `xAxisType` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. Defaults to an empty object.
+	// Display settings for the `chartType`, such as unit, axes, legend, stacking and decimal places. Switching `xAxisType` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. A new chart gets the default settings of its `chartType` and the ones worked out from the columns its first query returns, and the settings you send override them. When an update changes the first query's SQL, the settings worked out from its new columns replace the ones you don't send.
 	Settings *DashboardChartSettings `pulumi:"settings"`
 	// Team that owns the chart's dashboard, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
 	// Grid width. Defaults to '6'.
 	W *int `pulumi:"w"`
-	// The chart's horizontal position on the 12-column grid, from '0' at the left.
+	// The chart's horizontal position on the 12-column grid, from '0' at the left. Send `x` and `y` together. A new chart sent without them goes on the dashboard's first free spot, or on the first free spot of 'section'.
 	X *int `pulumi:"x"`
 	// The chart's vertical position on the grid, from '0' at the top.
 	Y *int `pulumi:"y"`
 }
 
 type DashboardChartState struct {
-	// Chart type. Only a 'line_chart' can have more than one query. An update can't change it to a type the chart's existing queries or alerts don't work with. Changing it in an update without `queries` turns Drag & drop queries into 'sql_expression' queries with the same SQL. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'table_chart': Accepts 'sql_expression' queries. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'funnel_chart': Holds a `funnelQuery` query made in the app. 'funnel_trend_chart': Holds a `funnelQuery` query made in the app. 'anomalies_chart': Accepts 'tail_query' queries. 'hierarchy_chart': Accepts 'sql_expression' queries.
+	// Chart type. Only a 'line_chart' can have more than one query. An update can't change it to a type the chart's existing queries or alerts don't work with, or change the type of a chart whose Log filtering query has query blocks. Changing it in an update without `queries` turns Drag & drop queries into 'sql_expression' queries with the same SQL. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'table_chart': Accepts 'sql_expression' queries. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'funnel_chart': Holds a `funnelQuery` query made in the app. 'funnel_trend_chart': Holds a `funnelQuery` query made in the app. 'anomalies_chart': Accepts 'tail_query' queries. 'hierarchy_chart': Accepts 'sql_expression' queries.
 	ChartType pulumi.StringPtrInput
 	// Dashboard this chart is on. Can't be changed after the chart is created. Changing it replaces the resource.
 	DashboardId pulumi.StringPtrInput
@@ -262,15 +262,15 @@ type DashboardChartState struct {
 	H pulumi.IntPtrInput
 	// Chart name. Defaults to `Your chart`.
 	Name pulumi.StringPtrInput
-	// The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart created or updated with 'query' gets a single query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
+	// The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces its queries with the ones sent, in order, and each keeps the ID of the query it replaces. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
 	Queries DashboardChartQueryArrayInput
-	// Display settings for the `chartType`, such as unit, axes, legend, stacking and decimal places. An update replaces all of them. Switching `xAxisType` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. Defaults to an empty object.
+	// Display settings for the `chartType`, such as unit, axes, legend, stacking and decimal places. Switching `xAxisType` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. A new chart gets the default settings of its `chartType` and the ones worked out from the columns its first query returns, and the settings you send override them. When an update changes the first query's SQL, the settings worked out from its new columns replace the ones you don't send.
 	Settings DashboardChartSettingsPtrInput
 	// Team that owns the chart's dashboard, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
 	// Grid width. Defaults to '6'.
 	W pulumi.IntPtrInput
-	// The chart's horizontal position on the 12-column grid, from '0' at the left.
+	// The chart's horizontal position on the 12-column grid, from '0' at the left. Send `x` and `y` together. A new chart sent without them goes on the dashboard's first free spot, or on the first free spot of 'section'.
 	X pulumi.IntPtrInput
 	// The chart's vertical position on the grid, from '0' at the top.
 	Y pulumi.IntPtrInput
@@ -281,7 +281,7 @@ func (DashboardChartState) ElementType() reflect.Type {
 }
 
 type dashboardChartArgs struct {
-	// Chart type. Only a 'line_chart' can have more than one query. An update can't change it to a type the chart's existing queries or alerts don't work with. Changing it in an update without `queries` turns Drag & drop queries into 'sql_expression' queries with the same SQL. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'table_chart': Accepts 'sql_expression' queries. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'funnel_chart': Holds a `funnelQuery` query made in the app. 'funnel_trend_chart': Holds a `funnelQuery` query made in the app. 'anomalies_chart': Accepts 'tail_query' queries. 'hierarchy_chart': Accepts 'sql_expression' queries.
+	// Chart type. Only a 'line_chart' can have more than one query. An update can't change it to a type the chart's existing queries or alerts don't work with, or change the type of a chart whose Log filtering query has query blocks. Changing it in an update without `queries` turns Drag & drop queries into 'sql_expression' queries with the same SQL. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'table_chart': Accepts 'sql_expression' queries. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'funnel_chart': Holds a `funnelQuery` query made in the app. 'funnel_trend_chart': Holds a `funnelQuery` query made in the app. 'anomalies_chart': Accepts 'tail_query' queries. 'hierarchy_chart': Accepts 'sql_expression' queries.
 	ChartType string `pulumi:"chartType"`
 	// Dashboard this chart is on. Can't be changed after the chart is created. Changing it replaces the resource.
 	DashboardId string `pulumi:"dashboardId"`
@@ -293,15 +293,15 @@ type dashboardChartArgs struct {
 	H *int `pulumi:"h"`
 	// Chart name. Defaults to `Your chart`.
 	Name *string `pulumi:"name"`
-	// The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart created or updated with 'query' gets a single query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
+	// The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces its queries with the ones sent, in order, and each keeps the ID of the query it replaces. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
 	Queries []DashboardChartQuery `pulumi:"queries"`
-	// Display settings for the `chartType`, such as unit, axes, legend, stacking and decimal places. An update replaces all of them. Switching `xAxisType` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. Defaults to an empty object.
+	// Display settings for the `chartType`, such as unit, axes, legend, stacking and decimal places. Switching `xAxisType` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. A new chart gets the default settings of its `chartType` and the ones worked out from the columns its first query returns, and the settings you send override them. When an update changes the first query's SQL, the settings worked out from its new columns replace the ones you don't send.
 	Settings *DashboardChartSettings `pulumi:"settings"`
 	// Team that owns the chart's dashboard, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
 	// Grid width. Defaults to '6'.
 	W *int `pulumi:"w"`
-	// The chart's horizontal position on the 12-column grid, from '0' at the left.
+	// The chart's horizontal position on the 12-column grid, from '0' at the left. Send `x` and `y` together. A new chart sent without them goes on the dashboard's first free spot, or on the first free spot of 'section'.
 	X *int `pulumi:"x"`
 	// The chart's vertical position on the grid, from '0' at the top.
 	Y *int `pulumi:"y"`
@@ -309,7 +309,7 @@ type dashboardChartArgs struct {
 
 // The set of arguments for constructing a DashboardChart resource.
 type DashboardChartArgs struct {
-	// Chart type. Only a 'line_chart' can have more than one query. An update can't change it to a type the chart's existing queries or alerts don't work with. Changing it in an update without `queries` turns Drag & drop queries into 'sql_expression' queries with the same SQL. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'table_chart': Accepts 'sql_expression' queries. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'funnel_chart': Holds a `funnelQuery` query made in the app. 'funnel_trend_chart': Holds a `funnelQuery` query made in the app. 'anomalies_chart': Accepts 'tail_query' queries. 'hierarchy_chart': Accepts 'sql_expression' queries.
+	// Chart type. Only a 'line_chart' can have more than one query. An update can't change it to a type the chart's existing queries or alerts don't work with, or change the type of a chart whose Log filtering query has query blocks. Changing it in an update without `queries` turns Drag & drop queries into 'sql_expression' queries with the same SQL. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'table_chart': Accepts 'sql_expression' queries. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'funnel_chart': Holds a `funnelQuery` query made in the app. 'funnel_trend_chart': Holds a `funnelQuery` query made in the app. 'anomalies_chart': Accepts 'tail_query' queries. 'hierarchy_chart': Accepts 'sql_expression' queries.
 	ChartType pulumi.StringInput
 	// Dashboard this chart is on. Can't be changed after the chart is created. Changing it replaces the resource.
 	DashboardId pulumi.StringInput
@@ -321,15 +321,15 @@ type DashboardChartArgs struct {
 	H pulumi.IntPtrInput
 	// Chart name. Defaults to `Your chart`.
 	Name pulumi.StringPtrInput
-	// The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart created or updated with 'query' gets a single query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
+	// The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces its queries with the ones sent, in order, and each keeps the ID of the query it replaces. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
 	Queries DashboardChartQueryArrayInput
-	// Display settings for the `chartType`, such as unit, axes, legend, stacking and decimal places. An update replaces all of them. Switching `xAxisType` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. Defaults to an empty object.
+	// Display settings for the `chartType`, such as unit, axes, legend, stacking and decimal places. Switching `xAxisType` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. A new chart gets the default settings of its `chartType` and the ones worked out from the columns its first query returns, and the settings you send override them. When an update changes the first query's SQL, the settings worked out from its new columns replace the ones you don't send.
 	Settings DashboardChartSettingsPtrInput
 	// Team that owns the chart's dashboard, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
 	// Grid width. Defaults to '6'.
 	W pulumi.IntPtrInput
-	// The chart's horizontal position on the 12-column grid, from '0' at the left.
+	// The chart's horizontal position on the 12-column grid, from '0' at the left. Send `x` and `y` together. A new chart sent without them goes on the dashboard's first free spot, or on the first free spot of 'section'.
 	X pulumi.IntPtrInput
 	// The chart's vertical position on the grid, from '0' at the top.
 	Y pulumi.IntPtrInput
@@ -422,7 +422,7 @@ func (o DashboardChartOutput) ToDashboardChartOutputWithContext(ctx context.Cont
 	return o
 }
 
-// Chart type. Only a 'line_chart' can have more than one query. An update can't change it to a type the chart's existing queries or alerts don't work with. Changing it in an update without `queries` turns Drag & drop queries into 'sql_expression' queries with the same SQL. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'table_chart': Accepts 'sql_expression' queries. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'funnel_chart': Holds a `funnelQuery` query made in the app. 'funnel_trend_chart': Holds a `funnelQuery` query made in the app. 'anomalies_chart': Accepts 'tail_query' queries. 'hierarchy_chart': Accepts 'sql_expression' queries.
+// Chart type. Only a 'line_chart' can have more than one query. An update can't change it to a type the chart's existing queries or alerts don't work with, or change the type of a chart whose Log filtering query has query blocks. Changing it in an update without `queries` turns Drag & drop queries into 'sql_expression' queries with the same SQL. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'table_chart': Accepts 'sql_expression' queries. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'funnel_chart': Holds a `funnelQuery` query made in the app. 'funnel_trend_chart': Holds a `funnelQuery` query made in the app. 'anomalies_chart': Accepts 'tail_query' queries. 'hierarchy_chart': Accepts 'sql_expression' queries.
 func (o DashboardChartOutput) ChartType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DashboardChart) pulumi.StringOutput { return v.ChartType }).(pulumi.StringOutput)
 }
@@ -452,12 +452,12 @@ func (o DashboardChartOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *DashboardChart) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart created or updated with 'query' gets a single query built from it. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
+// The chart's queries. You can write 'sql_expression', 'tail_query' and `staticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces its queries with the ones sent, in order, and each keeps the ID of the query it replaces. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
 func (o DashboardChartOutput) Queries() DashboardChartQueryArrayOutput {
 	return o.ApplyT(func(v *DashboardChart) DashboardChartQueryArrayOutput { return v.Queries }).(DashboardChartQueryArrayOutput)
 }
 
-// Display settings for the `chartType`, such as unit, axes, legend, stacking and decimal places. An update replaces all of them. Switching `xAxisType` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. Defaults to an empty object.
+// Display settings for the `chartType`, such as unit, axes, legend, stacking and decimal places. Switching `xAxisType` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. A new chart gets the default settings of its `chartType` and the ones worked out from the columns its first query returns, and the settings you send override them. When an update changes the first query's SQL, the settings worked out from its new columns replace the ones you don't send.
 func (o DashboardChartOutput) Settings() DashboardChartSettingsOutput {
 	return o.ApplyT(func(v *DashboardChart) DashboardChartSettingsOutput { return v.Settings }).(DashboardChartSettingsOutput)
 }
@@ -472,7 +472,7 @@ func (o DashboardChartOutput) W() pulumi.IntOutput {
 	return o.ApplyT(func(v *DashboardChart) pulumi.IntOutput { return v.W }).(pulumi.IntOutput)
 }
 
-// The chart's horizontal position on the 12-column grid, from '0' at the left.
+// The chart's horizontal position on the 12-column grid, from '0' at the left. Send `x` and `y` together. A new chart sent without them goes on the dashboard's first free spot, or on the first free spot of 'section'.
 func (o DashboardChartOutput) X() pulumi.IntOutput {
 	return o.ApplyT(func(v *DashboardChart) pulumi.IntOutput { return v.X }).(pulumi.IntOutput)
 }

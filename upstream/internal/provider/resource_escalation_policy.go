@@ -515,6 +515,7 @@ func (r *EscalationPolicyResource) updateBody(ctx context.Context, config, plan,
 }
 
 func (r *EscalationPolicyResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating escalation_policy")
 	defer rememberConfigured(ctx, req.Config, resp.Private, escalationPolicyKeptOnRemoval, &resp.Diagnostics)
 	var plan EscalationPolicyModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -643,6 +644,7 @@ func populateEscalationPolicy(ctx context.Context, m *EscalationPolicyModel, att
 }
 
 func (r *EscalationPolicyResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating escalation_policy")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, escalationPolicyKeptOnRemoval, &resp.Diagnostics)
 	var plan EscalationPolicyModel

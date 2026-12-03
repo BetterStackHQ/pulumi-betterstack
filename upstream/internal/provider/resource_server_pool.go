@@ -287,6 +287,7 @@ func (r *ServerPoolResource) bodyForUpdate(ctx context.Context, m ServerPoolMode
 }
 
 func (r *ServerPoolResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating server_pool")
 	defer rememberConfigured(ctx, req.Config, resp.Private, serverPoolKeptOnRemoval, &resp.Diagnostics)
 	var plan ServerPoolModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -426,6 +427,7 @@ func populateServerPool(ctx context.Context, m *ServerPoolModel, attrs map[strin
 }
 
 func (r *ServerPoolResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating server_pool")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, serverPoolKeptOnRemoval, &resp.Diagnostics)
 	var plan ServerPoolModel

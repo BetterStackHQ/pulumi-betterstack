@@ -80,7 +80,7 @@ This object lives under a parent collection, so its parent is part of its addres
 
 ### Required
 
-- `chart_type` (String) Chart type. Only a `line_chart` can have more than one query. An update can't change it to a type the chart's existing queries or alerts don't work with. Changing it in an update without `queries` turns Drag & drop queries into `sql_expression` queries with the same SQL.
+- `chart_type` (String) Chart type. Only a `line_chart` can have more than one query. An update can't change it to a type the chart's existing queries or alerts don't work with, or change the type of a chart whose Log filtering query has query blocks. Changing it in an update without `queries` turns Drag & drop queries into `sql_expression` queries with the same SQL.
   - `line_chart`: Accepts `sql_expression` and `tail_query` queries.
   - `bar_chart`: Accepts `sql_expression` and `tail_query` queries.
   - `pie_chart`: Accepts `sql_expression` queries.
@@ -97,18 +97,18 @@ This object lives under a parent collection, so its parent is part of its addres
   - `funnel_trend_chart`: Holds a `funnel_query` query made in the app.
   - `anomalies_chart`: Accepts `tail_query` queries.
   - `hierarchy_chart`: Accepts `sql_expression` queries.
-- `queries` (Attributes List) The chart's queries. You can write `sql_expression`, `tail_query` and `static_text` queries. Other types, such as `query_builder`, `pql_expression` and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart created or updated with `query` gets a single query built from it. A chart other than `static_text_chart` needs at least one query, and only a `line_chart` can have more than one. (see [below for nested schema](#nestedatt--queries))
+- `queries` (Attributes List) The chart's queries. You can write `sql_expression`, `tail_query` and `static_text` queries. Other types, such as `query_builder`, `pql_expression` and PromQL, are returned but can't be written. Updating a chart replaces its queries with the ones sent, in order, and each keeps the ID of the query it replaces. A chart other than `static_text_chart` needs at least one query, and only a `line_chart` can have more than one. (see [below for nested schema](#nestedatt--queries))
 
 ### Optional
 
 - `name` (String) Chart name. Defaults to `Your chart`.
 - `description` (String) Chart description.
 - `team_id` (String) Team that owns the chart's dashboard, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
-- `x` (Number, Computed) The chart's horizontal position on the 12-column grid, from `0` at the left.
+- `x` (Number, Computed) The chart's horizontal position on the 12-column grid, from `0` at the left. Send `x` and `y` together. A new chart sent without them goes on the dashboard's first free spot, or on the first free spot of `section`.
 - `y` (Number, Computed) The chart's vertical position on the grid, from `0` at the top.
 - `w` (Number) Grid width. Defaults to `6`.
 - `h` (Number) Grid height. Defaults to `4`.
-- `settings` (Attributes, Computed) Display settings for the `chart_type`, such as unit, axes, legend, stacking and decimal places. An update replaces all of them. Switching `x_axis_type` to or from `category` in an update without `queries` turns the chart's Drag & drop queries into `sql_expression` queries with the same SQL. Defaults to an empty object. (see [below for nested schema](#nestedatt--settings))
+- `settings` (Attributes, Computed) Display settings for the `chart_type`, such as unit, axes, legend, stacking and decimal places. Switching `x_axis_type` to or from `category` in an update without `queries` turns the chart's Drag & drop queries into `sql_expression` queries with the same SQL. A new chart gets the default settings of its `chart_type` and the ones worked out from the columns its first query returns, and the settings you send override them. When an update changes the first query's SQL, the settings worked out from its new columns replace the ones you don't send. (see [below for nested schema](#nestedatt--settings))
 - `explanation` (String) Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
 
 ### Read-Only
@@ -122,7 +122,7 @@ Optional:
 
 - `query_type` (String) The query's type. You can write `sql_expression`, `tail_query` and `static_text` queries. Queries built in the web app's editor can also be `pql_expression`, `query_builder`, `tail_query_builder`, `funnel_query`, `promql_query`, `promql_v2_query` or `promql_via_llm`, and can't be written.
 - `name` (String) The query's name. Left out when the query has none.
-- `source_variable` (String) The sources the query reads, as the name of a `source` variable, such as `source`, or a `source:` reference to specific sources. Defaults to `source`.
+- `source_variable` (String) The sources the query reads, as the name of a `source` variable, such as `source`, or a `source:` reference to specific sources. An `sql_expression` query whose `FROM` names one `source` variable of the dashboard reads that variable. Defaults to `source`.
 - `sql_query` (String) The SQL the query runs. Returned for `sql_expression`, `pql_expression`, `query_builder`, `tail_query_builder` and `funnel_query` queries.
 - `pql_query` (String) PQL source of a `pql_expression` query. Read-only.
 - `where_condition` (String) The filter of a `tail_query` or `tail_query_builder` query. Left out when not set.

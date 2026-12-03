@@ -114,6 +114,7 @@ func (r *MonitorGroupResource) updateBody(ctx context.Context, config, plan, sta
 }
 
 func (r *MonitorGroupResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating monitor_group")
 	defer rememberConfigured(ctx, req.Config, resp.Private, monitorGroupKeptOnRemoval, &resp.Diagnostics)
 	var plan MonitorGroupModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -239,6 +240,7 @@ func populateMonitorGroup(ctx context.Context, m *MonitorGroupModel, attrs map[s
 }
 
 func (r *MonitorGroupResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating monitor_group")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, monitorGroupKeptOnRemoval, &resp.Diagnostics)
 	var plan MonitorGroupModel

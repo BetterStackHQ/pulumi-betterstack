@@ -127,6 +127,7 @@ func (r *IncidentsElasticIntegrationResource) updateBody(ctx context.Context, co
 }
 
 func (r *IncidentsElasticIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating incidents_elastic_integration")
 	var plan IncidentsElasticIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request IncidentsElasticIntegrationModel
@@ -265,6 +266,7 @@ func populateIncidentsElasticIntegration(ctx context.Context, m *IncidentsElasti
 }
 
 func (r *IncidentsElasticIntegrationResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating incidents_elastic_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan IncidentsElasticIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

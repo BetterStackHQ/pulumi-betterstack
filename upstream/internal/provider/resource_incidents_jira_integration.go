@@ -96,6 +96,7 @@ func (r *IncidentsJiraIntegrationResource) body(ctx context.Context, m Incidents
 }
 
 func (r *IncidentsJiraIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating incidents_jira_integration")
 	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsJiraIntegrationKeptOnRemoval, &resp.Diagnostics)
 	var plan IncidentsJiraIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -242,6 +243,7 @@ func populateIncidentsJiraIntegration(ctx context.Context, m *IncidentsJiraInteg
 }
 
 func (r *IncidentsJiraIntegrationResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating incidents_jira_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsJiraIntegrationKeptOnRemoval, &resp.Diagnostics)
 	var plan IncidentsJiraIntegrationModel

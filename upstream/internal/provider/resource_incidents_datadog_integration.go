@@ -135,6 +135,7 @@ func (r *IncidentsDatadogIntegrationResource) updateBody(ctx context.Context, co
 }
 
 func (r *IncidentsDatadogIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating incidents_datadog_integration")
 	var plan IncidentsDatadogIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request IncidentsDatadogIntegrationModel
@@ -277,6 +278,7 @@ func populateIncidentsDatadogIntegration(ctx context.Context, m *IncidentsDatado
 }
 
 func (r *IncidentsDatadogIntegrationResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating incidents_datadog_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan IncidentsDatadogIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

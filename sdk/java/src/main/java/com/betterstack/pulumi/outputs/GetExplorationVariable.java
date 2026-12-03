@@ -60,7 +60,7 @@ public final class GetExplorationVariable {
      */
     private List<String> values;
     /**
-     * @return Variable kind. Valid values: &#39;source&#39;, &#39;date&#39;, &#39;datetime&#39;, &#39;string&#39;, &#39;number&#39;, &#39;sql_expression&#39;, &#39;select_value&#39;, &#39;boolean&#39;, &#39;select_with_sql&#39;, &#39;multi_select_with_sql&#39;, &#39;select_predefined_sql&#39;.
+     * @return Variable kind. A variable named &#39;source&#39; sent without `variableType` is a &#39;source&#39; variable. Valid values: &#39;source&#39;, &#39;date&#39;, &#39;datetime&#39;, &#39;string&#39;, &#39;number&#39;, &#39;sql_expression&#39;, &#39;select_value&#39;, &#39;boolean&#39;, &#39;select_with_sql&#39;, &#39;multi_select_with_sql&#39;, &#39;select_predefined_sql&#39;.
      * 
      */
     private String variableType;
@@ -130,7 +130,7 @@ public final class GetExplorationVariable {
         return this.values;
     }
     /**
-     * @return Variable kind. Valid values: &#39;source&#39;, &#39;date&#39;, &#39;datetime&#39;, &#39;string&#39;, &#39;number&#39;, &#39;sql_expression&#39;, &#39;select_value&#39;, &#39;boolean&#39;, &#39;select_with_sql&#39;, &#39;multi_select_with_sql&#39;, &#39;select_predefined_sql&#39;.
+     * @return Variable kind. A variable named &#39;source&#39; sent without `variableType` is a &#39;source&#39; variable. Valid values: &#39;source&#39;, &#39;date&#39;, &#39;datetime&#39;, &#39;string&#39;, &#39;number&#39;, &#39;sql_expression&#39;, &#39;select_value&#39;, &#39;boolean&#39;, &#39;select_with_sql&#39;, &#39;multi_select_with_sql&#39;, &#39;select_predefined_sql&#39;.
      * 
      */
     public String variableType() {

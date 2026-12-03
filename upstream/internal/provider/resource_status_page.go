@@ -1141,6 +1141,7 @@ func (r *StatusPageResource) updateBody(ctx context.Context, config, plan, state
 }
 
 func (r *StatusPageResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating status_page")
 	defer rememberConfigured(ctx, req.Config, resp.Private, statusPageKeptOnRemoval, &resp.Diagnostics)
 	var plan StatusPageModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -1517,6 +1518,7 @@ func (r *StatusPageResource) mergeResponse(ctx context.Context, m StatusPageMode
 }
 
 func (r *StatusPageResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating status_page")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer keepPlannedDeletionProtection(ctx, req, resp)
 	defer rememberConfigured(ctx, req.Config, resp.Private, statusPageKeptOnRemoval, &resp.Diagnostics)

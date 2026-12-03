@@ -345,6 +345,7 @@ func (r *HeartbeatResource) updateBody(ctx context.Context, config, plan, state 
 }
 
 func (r *HeartbeatResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating heartbeat")
 	defer rememberConfigured(ctx, req.Config, resp.Private, heartbeatKeptOnRemoval, &resp.Diagnostics)
 	var plan HeartbeatModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -585,6 +586,7 @@ func populateHeartbeat(ctx context.Context, m *HeartbeatModel, attrs map[string]
 }
 
 func (r *HeartbeatResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating heartbeat")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer keepPlannedDeletionProtection(ctx, req, resp)
 	defer rememberConfigured(ctx, req.Config, resp.Private, heartbeatKeptOnRemoval, &resp.Diagnostics)

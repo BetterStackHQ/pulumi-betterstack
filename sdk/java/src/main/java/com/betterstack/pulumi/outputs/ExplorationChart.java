@@ -28,7 +28,7 @@ public final class ExplorationChart {
      */
     private @Nullable String name;
     /**
-     * @return Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
+     * @return Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update changes only the settings it sends and keeps the others.
      * 
      */
     private @Nullable ExplorationChartSettings settings;
@@ -56,7 +56,7 @@ public final class ExplorationChart {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update replaces all of them.
+     * @return Display settings for the chart type, such as unit, axes, legend, stacking and decimal places. An update changes only the settings it sends and keeps the others.
      * 
      */
     public Optional<ExplorationChartSettings> settings() {

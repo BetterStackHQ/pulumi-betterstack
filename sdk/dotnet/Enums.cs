@@ -866,6 +866,7 @@ namespace Pulumi.BetterStack
         public static ExplorationSourceType WebEvents { get; } = new ExplorationSourceType("web_events");
         public static ExplorationSourceType Logs { get; } = new ExplorationSourceType("logs");
         public static ExplorationSourceType Spans { get; } = new ExplorationSourceType("spans");
+        public static ExplorationSourceType Metrics { get; } = new ExplorationSourceType("metrics");
 
         public static bool operator ==(ExplorationSourceType left, ExplorationSourceType right) => left.Equals(right);
         public static bool operator !=(ExplorationSourceType left, ExplorationSourceType right) => !left.Equals(right);

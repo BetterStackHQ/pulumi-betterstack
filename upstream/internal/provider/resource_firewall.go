@@ -181,6 +181,7 @@ func (r *FirewallResource) bodyForUpdate(ctx context.Context, m FirewallModel) m
 }
 
 func (r *FirewallResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating firewall")
 	var plan FirewallModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request FirewallModel
@@ -285,6 +286,7 @@ func populateFirewall(ctx context.Context, m *FirewallModel, attrs map[string]in
 }
 
 func (r *FirewallResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating firewall")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan FirewallModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

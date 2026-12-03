@@ -109,6 +109,7 @@ func (r *LoadBalancerTargetResource) updateBody(ctx context.Context, config, pla
 }
 
 func (r *LoadBalancerTargetResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating load_balancer_target")
 	var plan LoadBalancerTargetModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request LoadBalancerTargetModel

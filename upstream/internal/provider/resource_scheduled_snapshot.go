@@ -86,6 +86,7 @@ func (r *ScheduledSnapshotResource) bodyForUpdate(ctx context.Context, m Schedul
 }
 
 func (r *ScheduledSnapshotResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating scheduled_snapshot")
 	var plan ScheduledSnapshotModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request ScheduledSnapshotModel
@@ -171,6 +172,7 @@ func populateScheduledSnapshot(ctx context.Context, m *ScheduledSnapshotModel, a
 }
 
 func (r *ScheduledSnapshotResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating scheduled_snapshot")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan ScheduledSnapshotModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

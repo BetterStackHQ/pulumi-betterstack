@@ -127,6 +127,7 @@ func (r *IncidentsAzureIntegrationResource) updateBody(ctx context.Context, conf
 }
 
 func (r *IncidentsAzureIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating incidents_azure_integration")
 	var plan IncidentsAzureIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request IncidentsAzureIntegrationModel
@@ -265,6 +266,7 @@ func populateIncidentsAzureIntegration(ctx context.Context, m *IncidentsAzureInt
 }
 
 func (r *IncidentsAzureIntegrationResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating incidents_azure_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan IncidentsAzureIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

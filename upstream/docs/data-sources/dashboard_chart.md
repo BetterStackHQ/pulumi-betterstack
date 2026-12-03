@@ -37,7 +37,7 @@ Set `id`, or filter attributes matching exactly one record.
 
 ### Read-Only
 
-- `chart_type` (String) Chart type. Only a `line_chart` can have more than one query. An update can't change it to a type the chart's existing queries or alerts don't work with. Changing it in an update without `queries` turns Drag & drop queries into `sql_expression` queries with the same SQL.
+- `chart_type` (String) Chart type. Only a `line_chart` can have more than one query. An update can't change it to a type the chart's existing queries or alerts don't work with, or change the type of a chart whose Log filtering query has query blocks. Changing it in an update without `queries` turns Drag & drop queries into `sql_expression` queries with the same SQL.
   - `line_chart`: Accepts `sql_expression` and `tail_query` queries.
   - `bar_chart`: Accepts `sql_expression` and `tail_query` queries.
   - `pie_chart`: Accepts `sql_expression` queries.
@@ -59,8 +59,8 @@ Set `id`, or filter attributes matching exactly one record.
 - `y` (Number) The chart's vertical position on the grid, from `0` at the top.
 - `w` (Number) Grid width.
 - `h` (Number) Grid height.
-- `settings` (Attributes) Display settings for the `chart_type`, such as unit, axes, legend, stacking and decimal places. An update replaces all of them. Switching `x_axis_type` to or from `category` in an update without `queries` turns the chart's Drag & drop queries into `sql_expression` queries with the same SQL. (see [below for nested schema](#nestedatt--settings))
-- `queries` (Attributes List) The chart's queries. You can write `sql_expression`, `tail_query` and `static_text` queries. Other types, such as `query_builder`, `pql_expression` and PromQL, are returned but can't be written. Updating a chart replaces all of its queries. A chart created or updated with `query` gets a single query built from it. A chart other than `static_text_chart` needs at least one query, and only a `line_chart` can have more than one. (see [below for nested schema](#nestedatt--queries))
+- `settings` (Attributes) Display settings for the `chart_type`, such as unit, axes, legend, stacking and decimal places. Switching `x_axis_type` to or from `category` in an update without `queries` turns the chart's Drag & drop queries into `sql_expression` queries with the same SQL. (see [below for nested schema](#nestedatt--settings))
+- `queries` (Attributes List) The chart's queries. You can write `sql_expression`, `tail_query` and `static_text` queries. Other types, such as `query_builder`, `pql_expression` and PromQL, are returned but can't be written. Updating a chart replaces its queries with the ones sent, in order, and each keeps the ID of the query it replaces. A chart other than `static_text_chart` needs at least one query, and only a `line_chart` can have more than one. (see [below for nested schema](#nestedatt--queries))
 - `explanation` (String) Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
 
 <a id="nestedatt--queries"></a>
@@ -71,7 +71,7 @@ Read-Only:
 - `id` (String) The query's ID.
 - `query_type` (String) The query's type. You can write `sql_expression`, `tail_query` and `static_text` queries. Queries built in the web app's editor can also be `pql_expression`, `query_builder`, `tail_query_builder`, `funnel_query`, `promql_query`, `promql_v2_query` or `promql_via_llm`, and can't be written.
 - `name` (String) The query's name. Left out when the query has none.
-- `source_variable` (String) The sources the query reads, as the name of a `source` variable, such as `source`, or a `source:` reference to specific sources. Defaults to `source`.
+- `source_variable` (String) The sources the query reads, as the name of a `source` variable, such as `source`, or a `source:` reference to specific sources. An `sql_expression` query whose `FROM` names one `source` variable of the dashboard reads that variable. Defaults to `source`.
 - `sql_query` (String) The SQL the query runs. Returned for `sql_expression`, `pql_expression`, `query_builder`, `tail_query_builder` and `funnel_query` queries.
 - `pql_query` (String) PQL source of a `pql_expression` query. Read-only.
 - `where_condition` (String) The filter of a `tail_query` or `tail_query_builder` query. Left out when not set.

@@ -200,6 +200,7 @@ func (r *ReservedIpResource) updateBody(ctx context.Context, config, plan, state
 }
 
 func (r *ReservedIpResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating reserved_ip")
 	defer rememberConfigured(ctx, req.Config, resp.Private, reservedIpKeptOnRemoval, &resp.Diagnostics)
 	var plan ReservedIpModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -341,6 +342,7 @@ func populateReservedIp(ctx context.Context, m *ReservedIpModel, attrs map[strin
 }
 
 func (r *ReservedIpResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating reserved_ip")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, reservedIpKeptOnRemoval, &resp.Diagnostics)
 	var plan ReservedIpModel

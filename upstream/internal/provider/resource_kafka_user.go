@@ -152,6 +152,7 @@ func (r *KafkaUserResource) bodyForUpdate(ctx context.Context, m KafkaUserModel)
 }
 
 func (r *KafkaUserResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating kafka_user")
 	defer rememberConfigured(ctx, req.Config, resp.Private, kafkaUserKeptOnRemoval, &resp.Diagnostics)
 	var plan KafkaUserModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -256,6 +257,7 @@ func populateKafkaUser(ctx context.Context, m *KafkaUserModel, attrs map[string]
 }
 
 func (r *KafkaUserResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating kafka_user")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, kafkaUserKeptOnRemoval, &resp.Diagnostics)
 	var plan KafkaUserModel

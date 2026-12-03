@@ -496,6 +496,7 @@ func (r *ObjectCacheResource) bodyForUpdate(ctx context.Context, m ObjectCacheMo
 }
 
 func (r *ObjectCacheResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating object_cache")
 	defer rememberConfigured(ctx, req.Config, resp.Private, objectCacheKeptOnRemoval, &resp.Diagnostics)
 	var plan ObjectCacheModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -699,6 +700,7 @@ func (r *ObjectCacheResource) mergeResponse(ctx context.Context, m ObjectCacheMo
 }
 
 func (r *ObjectCacheResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating object_cache")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, objectCacheKeptOnRemoval, &resp.Diagnostics)
 	var plan ObjectCacheModel

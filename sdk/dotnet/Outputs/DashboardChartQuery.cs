@@ -58,7 +58,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string? QueryType;
         /// <summary>
-        /// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. Defaults to 'source'.
+        /// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.
         /// </summary>
         public readonly string? SourceVariable;
         /// <summary>

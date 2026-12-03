@@ -127,6 +127,7 @@ func (r *IncidentsPrometheusIntegrationResource) updateBody(ctx context.Context,
 }
 
 func (r *IncidentsPrometheusIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating incidents_prometheus_integration")
 	var plan IncidentsPrometheusIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request IncidentsPrometheusIntegrationModel
@@ -265,6 +266,7 @@ func populateIncidentsPrometheusIntegration(ctx context.Context, m *IncidentsPro
 }
 
 func (r *IncidentsPrometheusIntegrationResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating incidents_prometheus_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan IncidentsPrometheusIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

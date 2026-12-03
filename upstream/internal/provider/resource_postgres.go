@@ -667,6 +667,7 @@ func (r *PostgresResource) bodyForUpdate(ctx context.Context, m PostgresModel) m
 }
 
 func (r *PostgresResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating postgres")
 	defer rememberConfigured(ctx, req.Config, resp.Private, postgresKeptOnRemoval, &resp.Diagnostics)
 	var plan PostgresModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -947,6 +948,7 @@ func (r *PostgresResource) mergeResponse(ctx context.Context, m PostgresModel, a
 }
 
 func (r *PostgresResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating postgres")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer keepPlannedDeletionProtection(ctx, req, resp)
 	defer rememberConfigured(ctx, req.Config, resp.Private, postgresKeptOnRemoval, &resp.Diagnostics)

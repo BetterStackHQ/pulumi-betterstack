@@ -192,14 +192,14 @@ public final class DashboardChartQueryArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The sources the query reads, as the name of a &#39;source&#39; variable, such as &#39;source&#39;, or a `source:` reference to specific sources. Defaults to &#39;source&#39;.
+     * The sources the query reads, as the name of a &#39;source&#39; variable, such as &#39;source&#39;, or a `source:` reference to specific sources. An &#39;sql_expression&#39; query whose `FROM` names one &#39;source&#39; variable of the dashboard reads that variable. Defaults to &#39;source&#39;.
      * 
      */
     @Import(name="sourceVariable")
     private @Nullable Output<String> sourceVariable;
 
     /**
-     * @return The sources the query reads, as the name of a &#39;source&#39; variable, such as &#39;source&#39;, or a `source:` reference to specific sources. Defaults to &#39;source&#39;.
+     * @return The sources the query reads, as the name of a &#39;source&#39; variable, such as &#39;source&#39;, or a `source:` reference to specific sources. An &#39;sql_expression&#39; query whose `FROM` names one &#39;source&#39; variable of the dashboard reads that variable. Defaults to &#39;source&#39;.
      * 
      */
     public Optional<Output<String>> sourceVariable() {
@@ -629,7 +629,7 @@ public final class DashboardChartQueryArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param sourceVariable The sources the query reads, as the name of a &#39;source&#39; variable, such as &#39;source&#39;, or a `source:` reference to specific sources. Defaults to &#39;source&#39;.
+         * @param sourceVariable The sources the query reads, as the name of a &#39;source&#39; variable, such as &#39;source&#39;, or a `source:` reference to specific sources. An &#39;sql_expression&#39; query whose `FROM` names one &#39;source&#39; variable of the dashboard reads that variable. Defaults to &#39;source&#39;.
          * 
          * @return builder
          * 
@@ -640,7 +640,7 @@ public final class DashboardChartQueryArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param sourceVariable The sources the query reads, as the name of a &#39;source&#39; variable, such as &#39;source&#39;, or a `source:` reference to specific sources. Defaults to &#39;source&#39;.
+         * @param sourceVariable The sources the query reads, as the name of a &#39;source&#39; variable, such as &#39;source&#39;, or a `source:` reference to specific sources. An &#39;sql_expression&#39; query whose `FROM` names one &#39;source&#39; variable of the dashboard reads that variable. Defaults to &#39;source&#39;.
          * 
          * @return builder
          * 

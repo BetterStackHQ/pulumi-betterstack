@@ -896,6 +896,7 @@ func (r *KafkaResource) bodyForUpdate(ctx context.Context, m KafkaModel) map[str
 }
 
 func (r *KafkaResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating kafka")
 	defer rememberConfigured(ctx, req.Config, resp.Private, kafkaKeptOnRemoval, &resp.Diagnostics)
 	var plan KafkaModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -1166,6 +1167,7 @@ func populateKafka(ctx context.Context, m *KafkaModel, attrs map[string]interfac
 }
 
 func (r *KafkaResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating kafka")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer keepPlannedDeletionProtection(ctx, req, resp)
 	defer rememberConfigured(ctx, req.Config, resp.Private, kafkaKeptOnRemoval, &resp.Diagnostics)

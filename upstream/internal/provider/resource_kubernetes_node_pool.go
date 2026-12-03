@@ -365,6 +365,7 @@ func (r *KubernetesNodePoolResource) bodyForUpdate(ctx context.Context, m Kubern
 }
 
 func (r *KubernetesNodePoolResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating kubernetes_node_pool")
 	defer rememberConfigured(ctx, req.Config, resp.Private, kubernetesNodePoolKeptOnRemoval, &resp.Diagnostics)
 	var plan KubernetesNodePoolModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -519,6 +520,7 @@ func populateKubernetesNodePool(ctx context.Context, m *KubernetesNodePoolModel,
 }
 
 func (r *KubernetesNodePoolResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating kubernetes_node_pool")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, kubernetesNodePoolKeptOnRemoval, &resp.Diagnostics)
 	var plan KubernetesNodePoolModel

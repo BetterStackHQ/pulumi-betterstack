@@ -201,6 +201,9 @@ func (c *Client) Release(ctx context.Context, b *apiBinding, vars map[string]str
 	if err != nil || !found || b.gone(row) {
 		return restore, err
 	}
+	if row, found, err = c.releaseWait(ctx, b, vars, row); err != nil || !found || b.gone(row) {
+		return restore, err
+	}
 	type releasedItems struct {
 		change inPlaceChange
 		items  []string
@@ -293,6 +296,37 @@ func unsetPolicy(change inPlaceChange) (waitPolicy, bool) {
 // reportsFailure reports whether the row carries one of the messages the wait reads a failure from.
 func reportsFailure(policy waitPolicy, row map[string]interface{}) bool {
 	return waitMessages(row, policy.Messages) != ""
+}
+
+// releaseWait reads the object again while it is busy with a change that ends by itself, and the API
+// refuses to remove its items until then (a server that is snapshotting refuses an SSH key's detach). It
+// returns the last read. An object still busy after itemsLimit is released as it is.
+func (c *Client) releaseWait(ctx context.Context, b *apiBinding, vars map[string]string, row map[string]interface{}) (map[string]interface{}, bool, error) {
+	started := time.Now()
+	for attempt := 0; ; attempt++ {
+		value, _ := row[b.ReleaseWaitField].(string)
+		if b.ReleaseWaitField == "" || !containsString(b.ReleaseWaitValues, value) {
+			return row, true, nil
+		}
+		if time.Since(started) > itemsLimit {
+			tflog.Warn(ctx, fmt.Sprintf("releasing the %s, whose %s is still %s", b.Resource, b.ReleaseWaitField, value))
+			return row, true, nil
+		}
+		delay := waitDelays[len(waitDelays)-1]
+		if attempt < len(waitDelays) {
+			delay = waitDelays[attempt]
+		}
+		select {
+		case <-ctx.Done():
+			return row, true, ctx.Err()
+		case <-time.After(delay):
+		}
+		next, found, err := c.Get(ctx, b, vars)
+		if err != nil || !found {
+			return next, found, err
+		}
+		row = next
+	}
 }
 
 // releaseLimit is how long a delete waits for the object to stop listing the items it removed.

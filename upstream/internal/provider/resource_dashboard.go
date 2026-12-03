@@ -689,6 +689,7 @@ func (r *DashboardResource) updateBody(ctx context.Context, config, plan, state 
 }
 
 func (r *DashboardResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating dashboard")
 	defer rememberConfigured(ctx, req.Config, resp.Private, dashboardKeptOnRemoval, &resp.Diagnostics)
 	var plan DashboardModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -930,6 +931,7 @@ func (r *DashboardResource) mergeResponse(ctx context.Context, m DashboardModel,
 }
 
 func (r *DashboardResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating dashboard")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, dashboardKeptOnRemoval, &resp.Diagnostics)
 	var plan DashboardModel

@@ -368,6 +368,7 @@ func (r *ErrorsLinearIntegrationResource) body(ctx context.Context, m ErrorsLine
 }
 
 func (r *ErrorsLinearIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating errors_linear_integration")
 	defer rememberConfigured(ctx, req.Config, resp.Private, errorsLinearIntegrationKeptOnRemoval, &resp.Diagnostics)
 	var plan ErrorsLinearIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -582,6 +583,7 @@ func populateErrorsLinearIntegration(ctx context.Context, m *ErrorsLinearIntegra
 }
 
 func (r *ErrorsLinearIntegrationResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating errors_linear_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, errorsLinearIntegrationKeptOnRemoval, &resp.Diagnostics)
 	var plan ErrorsLinearIntegrationModel

@@ -127,6 +127,7 @@ func (r *IncidentsGrafanaIntegrationResource) updateBody(ctx context.Context, co
 }
 
 func (r *IncidentsGrafanaIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating incidents_grafana_integration")
 	var plan IncidentsGrafanaIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request IncidentsGrafanaIntegrationModel
@@ -265,6 +266,7 @@ func populateIncidentsGrafanaIntegration(ctx context.Context, m *IncidentsGrafan
 }
 
 func (r *IncidentsGrafanaIntegrationResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating incidents_grafana_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan IncidentsGrafanaIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)

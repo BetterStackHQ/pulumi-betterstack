@@ -127,6 +127,7 @@ func (r *IncidentsAwsCloudwatchIntegrationResource) updateBody(ctx context.Conte
 }
 
 func (r *IncidentsAwsCloudwatchIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating incidents_aws_cloudwatch_integration")
 	var plan IncidentsAwsCloudwatchIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request IncidentsAwsCloudwatchIntegrationModel
@@ -265,6 +266,7 @@ func populateIncidentsAwsCloudwatchIntegration(ctx context.Context, m *Incidents
 }
 
 func (r *IncidentsAwsCloudwatchIntegrationResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating incidents_aws_cloudwatch_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	var plan IncidentsAwsCloudwatchIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
