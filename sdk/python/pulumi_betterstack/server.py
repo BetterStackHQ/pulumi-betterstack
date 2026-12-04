@@ -32,6 +32,7 @@ class ServerArgs:
                  deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  firewall_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  metadata: Optional[Any] = None,
+                 nested_virtualization: pulumi.Input[Optional[_builtins.bool]] = None,
                  network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  observability: pulumi.Input[Optional[_builtins.bool]] = None,
                  placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -54,6 +55,7 @@ class ServerArgs:
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this server is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The firewall attached to the server, as a list with at most one ID. Must belong to the server's team.
         :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+        :param pulumi.Input[_builtins.bool] nested_virtualization: Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to the server.
         :param pulumi.Input[_builtins.bool] observability: Whether we installed the Better Stack collector when the server was created. Can't be changed after the server is created. Defaults to false.
         :param pulumi.Input[_builtins.str] placement_group_id: The ID of the placement group the server is in. Can't be changed after the server is created.
@@ -79,6 +81,8 @@ class ServerArgs:
             pulumi.set(__self__, "firewall_ids", firewall_ids)
         if metadata is not None:
             pulumi.set(__self__, "metadata", metadata)
+        if nested_virtualization is not None:
+            pulumi.set(__self__, "nested_virtualization", nested_virtualization)
         if network_ids is not None:
             pulumi.set(__self__, "network_ids", network_ids)
         if observability is not None:
@@ -217,6 +221,18 @@ class ServerArgs:
     @metadata.setter
     def metadata(self, value: Optional[Any]):
         pulumi.set(self, "metadata", value)
+
+    @_builtins.property
+    @pulumi.getter(name="nestedVirtualization")
+    def nested_virtualization(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
+        """
+        return pulumi.get(self, "nested_virtualization")
+
+    @nested_virtualization.setter
+    def nested_virtualization(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "nested_virtualization", value)
 
     @_builtins.property
     @pulumi.getter(name="networkIds")
@@ -379,7 +395,7 @@ class _ServerState:
         :param pulumi.Input['ServerLockArgs'] lock: Why and when we locked the server. null when the server isn't locked. A locked server keeps running, but its network is cut and you can't change it.
         :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] name: The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
-        :param pulumi.Input[_builtins.bool] nested_virtualization: Whether the server can run its own virtual machines. Always false for a server you create.
+        :param pulumi.Input[_builtins.bool] nested_virtualization: Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to the server.
         :param pulumi.Input[_builtins.bool] observability: Whether we installed the Better Stack collector when the server was created. Can't be changed after the server is created. Defaults to false.
         :param pulumi.Input[_builtins.str] placement_group_id: The ID of the placement group the server is in. Can't be changed after the server is created.
@@ -635,7 +651,7 @@ class _ServerState:
     @pulumi.getter(name="nestedVirtualization")
     def nested_virtualization(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the server can run its own virtual machines. Always false for a server you create.
+        Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
         """
         return pulumi.get(self, "nested_virtualization")
 
@@ -861,6 +877,7 @@ class Server(pulumi.CustomResource):
                  image: pulumi.Input[Optional[_builtins.str]] = None,
                  metadata: Optional[Any] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 nested_virtualization: pulumi.Input[Optional[_builtins.bool]] = None,
                  network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  observability: pulumi.Input[Optional[_builtins.bool]] = None,
                  placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -925,6 +942,7 @@ class Server(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] image: The 'slug' of the server's image, such as `ubuntu-26-04`. null when the image was removed after the server was created. Get the images via [List images](https://betterstack.com/docs/cloud/api/images/list-images/).
         :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] name: The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
+        :param pulumi.Input[_builtins.bool] nested_virtualization: Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to the server.
         :param pulumi.Input[_builtins.bool] observability: Whether we installed the Better Stack collector when the server was created. Can't be changed after the server is created. Defaults to false.
         :param pulumi.Input[_builtins.str] placement_group_id: The ID of the placement group the server is in. Can't be changed after the server is created.
@@ -1008,6 +1026,7 @@ class Server(pulumi.CustomResource):
                  image: pulumi.Input[Optional[_builtins.str]] = None,
                  metadata: Optional[Any] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 nested_virtualization: pulumi.Input[Optional[_builtins.bool]] = None,
                  network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  observability: pulumi.Input[Optional[_builtins.bool]] = None,
                  placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1040,6 +1059,7 @@ class Server(pulumi.CustomResource):
             if name is None and not opts.urn:
                 raise TypeError("Missing required property 'name'")
             __props__.__dict__["name"] = name
+            __props__.__dict__["nested_virtualization"] = nested_virtualization
             __props__.__dict__["network_ids"] = network_ids
             __props__.__dict__["observability"] = observability
             __props__.__dict__["placement_group_id"] = placement_group_id
@@ -1065,7 +1085,6 @@ class Server(pulumi.CustomResource):
             __props__.__dict__["disk_size_gb"] = None
             __props__.__dict__["ip_addresses"] = None
             __props__.__dict__["lock"] = None
-            __props__.__dict__["nested_virtualization"] = None
             __props__.__dict__["pool_id"] = None
             __props__.__dict__["private_ips"] = None
             __props__.__dict__["rescue_state"] = None
@@ -1136,7 +1155,7 @@ class Server(pulumi.CustomResource):
         :param pulumi.Input[Union['ServerLockArgs', 'ServerLockArgsDict', 'outputs.ServerLock']] lock: Why and when we locked the server. null when the server isn't locked. A locked server keeps running, but its network is cut and you can't change it.
         :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] name: The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
-        :param pulumi.Input[_builtins.bool] nested_virtualization: Whether the server can run its own virtual machines. Always false for a server you create.
+        :param pulumi.Input[_builtins.bool] nested_virtualization: Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to the server.
         :param pulumi.Input[_builtins.bool] observability: Whether we installed the Better Stack collector when the server was created. Can't be changed after the server is created. Defaults to false.
         :param pulumi.Input[_builtins.str] placement_group_id: The ID of the placement group the server is in. Can't be changed after the server is created.
@@ -1309,7 +1328,7 @@ class Server(pulumi.CustomResource):
     @pulumi.getter(name="nestedVirtualization")
     def nested_virtualization(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the server can run its own virtual machines. Always false for a server you create.
+        Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
         """
         return pulumi.get(self, "nested_virtualization")
 

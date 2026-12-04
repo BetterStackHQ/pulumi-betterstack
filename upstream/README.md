@@ -1,8 +1,8 @@
 # Better Stack Terraform provider
 
 The `betterstack` provider manages [Better Stack](https://betterstack.com) with Terraform. One provider
-and one global API token cover uptime monitoring, on-call, status pages, telemetry, dashboards and error tracking,
-with 93 resources and 113 data sources.
+and one global API token cover Cloud, uptime monitoring, on-call, status pages, telemetry, dashboards and error
+tracking, with 93 resources and 113 data sources.
 
 - Docs: [Terraform Registry](https://registry.terraform.io/providers/BetterStackHQ/betterstack/latest/docs), with every resource's settings, an example and its import ID
 - Moving from the `better-uptime` or `logtail` provider: [migration guide](https://registry.terraform.io/providers/BetterStackHQ/betterstack/latest/docs/guides/migration)
@@ -30,10 +30,10 @@ resource "betterstack_monitor" "example" {
 Set your API token in the `BETTERSTACK_API_TOKEN` environment variable, or in the provider's `api_token`, then run
 `terraform apply`. Use a global API token from [Better Stack → API tokens → Global tokens](https://betterstack.com/settings/global-api-tokens),
 or a team API token from [Better Stack → API tokens → Team-based tokens](https://betterstack.com/settings/api-tokens/0).
-A team API token works only with the product it was created for. An Incidents API token works with uptime
-monitoring, on-call, status pages, team members and roles. A Telemetry API token works with sources, collectors,
-dashboards, metrics and error tracking. A Cloud API token works with Cloud's servers, networking, storage, managed
-services and Kubernetes. To manage more than one product with team API tokens, follow the example under
+A team API token works only with the product it was created for. A Cloud API token works with Cloud's servers,
+networking, storage, managed services and Kubernetes. An Incidents API token works with uptime monitoring, on-call,
+status pages, team members and roles. A Telemetry API token works with sources, collectors, dashboards, metrics and
+error tracking. To manage more than one product with team API tokens, follow the example under
 [API tokens](https://registry.terraform.io/providers/BetterStackHQ/betterstack/latest/docs#api-tokens) to configure the provider once per product.
 `team_id` picks the team when the token can reach several, as a global API token can. Write it as the team's
 ID from Better Stack URLs, such as `t123`.

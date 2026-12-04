@@ -170,7 +170,7 @@ func TestAccAdoptionAndRegistrationRetainRemoteObjects(t *testing.T) {
 			_ = json.NewEncoder(w).Encode(map[string]interface{}{"data": map[string]interface{}{
 				"id": "77", "type": "jira_integration", "attributes": map[string]interface{}{"name": jiraName},
 			}})
-		case "/api/v1/releases":
+		case "/api/v2/releases":
 			if r.Method != http.MethodPost {
 				t.Errorf("unexpected release request: %s", r.Method)
 				w.WriteHeader(500)
@@ -188,7 +188,7 @@ func TestAccAdoptionAndRegistrationRetainRemoteObjects(t *testing.T) {
 			registrations++
 			// A bare object: one entry per registered release, with only its id and application_id.
 			w.Write([]byte(`{"version":"v1","applications":[7],"environment":["production"],"releases":[{"id":5,"application_id":7}]}`))
-		case "/api/v1/releases/5":
+		case "/api/v2/releases/5":
 			if r.Method != http.MethodGet {
 				t.Errorf("release history mutated by %s", r.Method)
 				w.WriteHeader(500)

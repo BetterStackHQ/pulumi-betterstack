@@ -49,18 +49,18 @@ func TestAccWriteonlyValuesKeepConfiguredValuesAndShowNameDrift(t *testing.T) {
 			return true
 		}
 		switch {
-		case r.Method == http.MethodPost && r.URL.Path == "/api/v3/monitors":
+		case r.Method == http.MethodPost && r.URL.Path == "/api/v4/monitors":
 			if !write() {
 				return
 			}
 			w.Header().Set("Content-Type", "application/json")
 			w.WriteHeader(http.StatusCreated)
-		case r.Method == http.MethodPatch && r.URL.Path == "/api/v3/monitors/7":
+		case r.Method == http.MethodPatch && r.URL.Path == "/api/v4/monitors/7":
 			if !write() {
 				return
 			}
-		case r.Method == http.MethodGet && r.URL.Path == "/api/v3/monitors/7":
-		case r.Method == http.MethodDelete && r.URL.Path == "/api/v3/monitors/7":
+		case r.Method == http.MethodGet && r.URL.Path == "/api/v4/monitors/7":
+		case r.Method == http.MethodDelete && r.URL.Path == "/api/v4/monitors/7":
 			w.WriteHeader(http.StatusNoContent)
 			return
 		default:

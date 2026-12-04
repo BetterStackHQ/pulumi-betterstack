@@ -110,7 +110,7 @@ type Server struct {
 	Metadata pulumi.AnyOutput `pulumi:"metadata"`
 	// The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Whether the server can run its own virtual machines. Always false for a server you create.
+	// Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
 	NestedVirtualization pulumi.BoolOutput `pulumi:"nestedVirtualization"`
 	// The IDs of the private networks attached to the server.
 	NetworkIds pulumi.StringArrayOutput `pulumi:"networkIds"`
@@ -228,7 +228,7 @@ type serverState struct {
 	Metadata interface{} `pulumi:"metadata"`
 	// The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
 	Name *string `pulumi:"name"`
-	// Whether the server can run its own virtual machines. Always false for a server you create.
+	// Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
 	NestedVirtualization *bool `pulumi:"nestedVirtualization"`
 	// The IDs of the private networks attached to the server.
 	NetworkIds []string `pulumi:"networkIds"`
@@ -295,7 +295,7 @@ type ServerState struct {
 	Metadata pulumi.Input
 	// The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
 	Name pulumi.StringPtrInput
-	// Whether the server can run its own virtual machines. Always false for a server you create.
+	// Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
 	NestedVirtualization pulumi.BoolPtrInput
 	// The IDs of the private networks attached to the server.
 	NetworkIds pulumi.StringArrayInput
@@ -352,6 +352,8 @@ type serverArgs struct {
 	Metadata interface{} `pulumi:"metadata"`
 	// The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
 	Name string `pulumi:"name"`
+	// Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
+	NestedVirtualization *bool `pulumi:"nestedVirtualization"`
 	// The IDs of the private networks attached to the server.
 	NetworkIds []string `pulumi:"networkIds"`
 	// Whether we installed the Better Stack collector when the server was created. Can't be changed after the server is created. Defaults to false.
@@ -394,6 +396,8 @@ type ServerArgs struct {
 	Metadata pulumi.Input
 	// The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
 	Name pulumi.StringInput
+	// Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
+	NestedVirtualization pulumi.BoolPtrInput
 	// The IDs of the private networks attached to the server.
 	NetworkIds pulumi.StringArrayInput
 	// Whether we installed the Better Stack collector when the server was created. Can't be changed after the server is created. Defaults to false.
@@ -577,7 +581,7 @@ func (o ServerOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Server) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Whether the server can run its own virtual machines. Always false for a server you create.
+// Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
 func (o ServerOutput) NestedVirtualization() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Server) pulumi.BoolOutput { return v.NestedVirtualization }).(pulumi.BoolOutput)
 }

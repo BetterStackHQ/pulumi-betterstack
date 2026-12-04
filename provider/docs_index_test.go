@@ -9,8 +9,9 @@ import (
 	"github.com/betterstackhq/terraform-provider-betterstack/pkg/apitest"
 )
 
-// The Registry overview page (docs/_index.md) is the first program most users copy. Its YAML
-// example runs through the Pulumi CLI against the mock API, so it cannot name a resource or an
+// The Registry overview page's (docs/_index.md) uptime monitoring example is the complete program
+// most users copy (the Cloud example before it is a fragment of one). Its YAML example runs
+// through the Pulumi CLI against the mock API, so it cannot name a resource or an
 // input the provider does not have, and must converge to an empty preview.
 func TestDocsIndexYAMLExampleRuns(t *testing.T) {
 	requirePulumiCLI(t)
@@ -18,9 +19,9 @@ func TestDocsIndexYAMLExampleRuns(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	block := regexp.MustCompile("(?s)\\{\\{% choosable language yaml %\\}\\}\\s*```yaml\\n(.*?)```").FindSubmatch(raw)
+	block := regexp.MustCompile("(?s)### Uptime monitoring\\n.*?\\{\\{% choosable language yaml %\\}\\}\\s*```yaml\\n(.*?)```").FindSubmatch(raw)
 	if block == nil {
-		t.Fatal("docs/_index.md has no YAML example under the yaml chooser tab")
+		t.Fatal("docs/_index.md has no YAML example under the yaml chooser tab of ### Uptime monitoring")
 	}
 	program := string(block[1])
 	if !strings.HasPrefix(program, "name: ") || !strings.Contains(program, "runtime: yaml") {

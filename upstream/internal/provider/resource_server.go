@@ -451,7 +451,7 @@ func (r *ServerResource) Schema(ctx context.Context, req resource.SchemaRequest,
 			"lock":                     schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"reason": schema.StringAttribute{Computed: true, Description: "Why we locked the server."}, "details": schema.StringAttribute{Computed: true, Description: "More about the lock, or null.", MarkdownDescription: "More about the lock, or `null`."}, "locked_at": schema.StringAttribute{Computed: true, Description: "When we locked the server."}}, Description: "Why and when we locked the server. null when the server isn't locked. A locked server keeps running, but its network is cut and you can't change it.", MarkdownDescription: "Why and when we locked the server. `null` when the server isn't locked. A locked server keeps running, but its network is cut and you can't change it."},
 			"metadata":                 schema.DynamicAttribute{Optional: true, Computed: true, Description: "Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.", PlanModifiers: []planmodifier.Dynamic{dynamicplanmodifier.UseStateForUnknown()}},
 			"name":                     schema.StringAttribute{Required: true, Description: "The server's name. Must be unique among your organization's servers that aren't destroyed or terminated.", MarkdownDescription: "The server's name. Must be unique among your organization's servers that aren't `destroyed` or `terminated`."},
-			"nested_virtualization":    schema.BoolAttribute{Computed: true, Description: "Whether the server can run its own virtual machines. Always false for a server you create.", MarkdownDescription: "Whether the server can run its own virtual machines. Always `false` for a server you create."},
+			"nested_virtualization":    schema.BoolAttribute{Optional: true, Computed: true, Description: "Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created.", PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown(), replaceWarningBool{boolplanmodifier.RequiresReplaceIfConfigured(), "betterstack_server"}}},
 			"network_ids":              schema.SetAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "The IDs of the private networks attached to the server.", PlanModifiers: []planmodifier.Set{setplanmodifier.UseStateForUnknown()}},
 			"observability":            schema.BoolAttribute{Optional: true, Computed: true, Description: "Whether we installed the Better Stack collector when the server was created. Can't be changed after the server is created.", PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown(), replaceWarningBool{boolplanmodifier.RequiresReplaceIfConfigured(), "betterstack_server"}}},
 			"placement_group_id":       schema.StringAttribute{Optional: true, Description: "The ID of the placement group the server is in. Can't be changed after the server is created.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_server"}}},
@@ -540,6 +540,9 @@ func (r *ServerResource) body(ctx context.Context, m ServerModel) map[string]int
 	}
 	if !m.Observability.IsNull() && !m.Observability.IsUnknown() {
 		body["observability"] = m.Observability.ValueBool()
+	}
+	if !m.NestedVirtualization.IsNull() && !m.NestedVirtualization.IsUnknown() {
+		body["nested_virtualization"] = m.NestedVirtualization.ValueBool()
 	}
 	if !m.TeamId.IsNull() && !m.TeamId.IsUnknown() {
 		body["team_id"] = m.TeamId.ValueString()

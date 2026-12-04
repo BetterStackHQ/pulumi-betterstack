@@ -63,7 +63,7 @@ func mustStruct(m map[string]interface{}) *structpb.Struct {
 // API, proving the Pulumi runtime path (RPC → bridge → TF resource → JSON:API client) end to end.
 // The underlying Terraform provider ships no runtime tests, so this is the only CRUD coverage.
 //
-// The mock serves the path-versioned public endpoint (/api/v3/monitors) and asserts the write body is
+// The mock serves the path-versioned public endpoint (/api/v4/monitors) and asserts the write body is
 // the flat attributes ({"url":...}), which is what the incidents group's envelope declares.
 func TestMonitorLifecycle(t *testing.T) {
 	// The shim is built inside NewServer with the Version of that moment, so the override has to
@@ -90,7 +90,7 @@ func runMonitorLifecycle(t *testing.T, meta pftfbridge.ProviderMetadata, wantUse
 	var createBody []byte
 	var agents []string
 	mux := http.NewServeMux()
-	mux.HandleFunc("/api/v3/monitors", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/api/v4/monitors", func(w http.ResponseWriter, r *http.Request) {
 		sawCreate = true
 		agents = append(agents, r.UserAgent())
 		createBody, _ = io.ReadAll(r.Body)
@@ -98,7 +98,7 @@ func runMonitorLifecycle(t *testing.T, meta pftfbridge.ProviderMetadata, wantUse
 		w.WriteHeader(http.StatusCreated)
 		_, _ = w.Write([]byte(`{"data":{"id":"42","type":"monitor","attributes":{"url":"https://example.com","monitor_type":"status"}}}`))
 	})
-	mux.HandleFunc("/api/v3/monitors/42", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/api/v4/monitors/42", func(w http.ResponseWriter, r *http.Request) {
 		agents = append(agents, r.UserAgent())
 		if r.Method == http.MethodDelete {
 			sawDelete = true

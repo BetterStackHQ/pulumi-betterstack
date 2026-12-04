@@ -158,7 +158,7 @@ namespace Pulumi.BetterStack
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the server can run its own virtual machines. Always false for a server you create.
+        /// Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
         /// </summary>
         [Output("nestedVirtualization")]
         public Output<bool> NestedVirtualization { get; private set; } = null!;
@@ -363,6 +363,12 @@ namespace Pulumi.BetterStack
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
+
+        /// <summary>
+        /// Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
+        /// </summary>
+        [Input("nestedVirtualization")]
+        public Input<bool>? NestedVirtualization { get; set; }
 
         [Input("networkIds")]
         private InputList<string>? _networkIds;
@@ -575,7 +581,7 @@ namespace Pulumi.BetterStack
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Whether the server can run its own virtual machines. Always false for a server you create.
+        /// Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
         /// </summary>
         [Input("nestedVirtualization")]
         public Input<bool>? NestedVirtualization { get; set; }

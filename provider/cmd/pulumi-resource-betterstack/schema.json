@@ -1,8 +1,8 @@
 {
-    "version": "1.5.11",
+    "version": "1.5.12",
     "name": "betterstack",
     "displayName": "Better Stack",
-    "description": "A Pulumi package for managing errors, incidents and telemetry resources in Better Stack.",
+    "description": "A Pulumi package for managing Cloud, errors, incidents and telemetry resources in Better Stack.",
     "keywords": [
         "betterstack",
         "observability",
@@ -55,7 +55,7 @@
         },
         "nodejs": {
             "packageName": "@better_stack/pulumi",
-            "packageDescription": "A Pulumi package for managing errors, incidents and telemetry resources in Better Stack.",
+            "packageDescription": "A Pulumi package for managing Cloud, errors, incidents and telemetry resources in Better Stack.",
             "readme": "\u003e This provider is a derived work of the [Terraform Provider](https://github.com/betterstackhq/terraform-provider-betterstack)\n\u003e distributed under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.html). If you encounter a bug or missing feature,\n\u003e first check the [`pulumi-betterstack` repo](https://github.com/BetterStackHQ/pulumi-betterstack/issues); however, if that doesn't turn up anything,\n\u003e please consult the source [`terraform-provider-betterstack` repo](https://github.com/betterstackhq/terraform-provider-betterstack/issues).",
             "dependencies": {
                 "@pulumi/pulumi": "^3.0.0"
@@ -20400,6 +20400,33 @@
                 }
             }
         },
+        "betterstack:index/getQuotaNestedVirtualization:getQuotaNestedVirtualization": {
+            "properties": {
+                "default": {
+                    "type": "integer",
+                    "description": "The default limit for an organization.\n"
+                },
+                "limit": {
+                    "type": "integer",
+                    "description": "The limit that applies to the organization.\n"
+                },
+                "used": {
+                    "type": "number",
+                    "description": "How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "default",
+                "limit",
+                "used"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
         "betterstack:index/getQuotaNetworks:getQuotaNetworks": {
             "properties": {
                 "default": {
@@ -39265,7 +39292,7 @@
                 },
                 "nestedVirtualization": {
                     "type": "boolean",
-                    "description": "Whether the server can run its own virtual machines. Always false for a server you create.\n"
+                    "description": "Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.\n"
                 },
                 "networkIds": {
                     "type": "array",
@@ -39414,6 +39441,10 @@
                     "type": "string",
                     "description": "The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.\n"
                 },
+                "nestedVirtualization": {
+                    "type": "boolean",
+                    "description": "Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.\n"
+                },
                 "networkIds": {
                     "type": "array",
                     "items": {
@@ -39559,7 +39590,7 @@
                     },
                     "nestedVirtualization": {
                         "type": "boolean",
-                        "description": "Whether the server can run its own virtual machines. Always false for a server you create.\n"
+                        "description": "Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.\n"
                     },
                     "networkIds": {
                         "type": "array",
@@ -51089,6 +51120,10 @@
                         "$ref": "#/types/betterstack:index/getQuotaMysqls:getQuotaMysqls",
                         "description": "How many managed MySQL instances the organization can have.\n"
                     },
+                    "nestedVirtualization": {
+                        "$ref": "#/types/betterstack:index/getQuotaNestedVirtualization:getQuotaNestedVirtualization",
+                        "description": "Whether the organization can create servers with nested virtualization, which lets a server run its own virtual machines. A \u003cspan pulumi-lang-nodejs=\"`limit`\" pulumi-lang-dotnet=\"`Limit`\" pulumi-lang-go=\"`limit`\" pulumi-lang-python=\"`limit`\" pulumi-lang-yaml=\"`limit`\" pulumi-lang-java=\"`limit`\" pulumi-lang-hcl=\"`limit`\"\u003e`limit`\u003c/span\u003e of '1' means it can, and '0' means it can't. \u003cspan pulumi-lang-nodejs=\"`used`\" pulumi-lang-dotnet=\"`Used`\" pulumi-lang-go=\"`used`\" pulumi-lang-python=\"`used`\" pulumi-lang-yaml=\"`used`\" pulumi-lang-java=\"`used`\" pulumi-lang-hcl=\"`used`\"\u003e`used`\u003c/span\u003e is null for a setting that's on or off.\n"
+                    },
                     "networks": {
                         "$ref": "#/types/betterstack:index/getQuotaNetworks:getQuotaNetworks",
                         "description": "How many private networks the organization can have.\n"
@@ -51233,6 +51268,7 @@
                     "kubernetesControlPlanes",
                     "loadBalancers",
                     "mysqls",
+                    "nestedVirtualization",
                     "networks",
                     "objectProxies",
                     "otlps",

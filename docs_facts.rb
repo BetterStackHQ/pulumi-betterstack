@@ -202,7 +202,7 @@ end
 # provider/provider.go feeds the package description. The keywords are search terms, not API names.
 def provider_errors
   errors = []
-  want = "A Pulumi package for managing errors, incidents and telemetry resources in Better Stack."
+  want = "A Pulumi package for managing Cloud, errors, incidents and telemetry resources in Better Stack."
   errors << "the package description is #{schema['description'].inspect}, want #{want.inspect} (provider/provider.go)" if schema["description"] != want
   errors
 end

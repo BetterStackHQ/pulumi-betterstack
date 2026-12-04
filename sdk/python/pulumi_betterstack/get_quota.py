@@ -27,7 +27,7 @@ class GetQuotaResult:
     """
     A collection of values returned by getQuota.
     """
-    def __init__(__self__, api_requests_per_minute=None, certificates=None, clickhouses=None, cloudflare_records=None, console_sessions=None, dedicated_servers=None, dedicated_vcpus=None, firewall_rules=None, firewalls=None, id=None, kafkas=None, kubernetes_control_planes=None, load_balancers=None, mysqls=None, networks=None, object_proxies=None, otlps=None, placement_group_count=None, placement_group_servers=None, postgres_instances=None, private_ips_per_server_per_network=None, public_ipv4_addresses=None, public_ipv6_addresses=None, ram_gb=None, regular_servers=None, regular_vcpus=None, rescales_per_minute=None, reserved_ipv4_addresses=None, reserved_ipv6_addresses=None, scheduled_snapshots=None, scheduled_volume_snapshots=None, server_pool_size=None, servers_per_minute=None, snapshot_storage_gb=None, snapshots=None, snapshots_per_minute=None, spot_servers=None, spot_vcpus=None, ssh_keys=None, valkeys=None, volume_snapshot_storage_gb=None, volume_snapshots=None, volume_snapshots_per_minute=None, volume_storage_gb=None, volumes=None, webhooks=None):
+    def __init__(__self__, api_requests_per_minute=None, certificates=None, clickhouses=None, cloudflare_records=None, console_sessions=None, dedicated_servers=None, dedicated_vcpus=None, firewall_rules=None, firewalls=None, id=None, kafkas=None, kubernetes_control_planes=None, load_balancers=None, mysqls=None, nested_virtualization=None, networks=None, object_proxies=None, otlps=None, placement_group_count=None, placement_group_servers=None, postgres_instances=None, private_ips_per_server_per_network=None, public_ipv4_addresses=None, public_ipv6_addresses=None, ram_gb=None, regular_servers=None, regular_vcpus=None, rescales_per_minute=None, reserved_ipv4_addresses=None, reserved_ipv6_addresses=None, scheduled_snapshots=None, scheduled_volume_snapshots=None, server_pool_size=None, servers_per_minute=None, snapshot_storage_gb=None, snapshots=None, snapshots_per_minute=None, spot_servers=None, spot_vcpus=None, ssh_keys=None, valkeys=None, volume_snapshot_storage_gb=None, volume_snapshots=None, volume_snapshots_per_minute=None, volume_storage_gb=None, volumes=None, webhooks=None):
         if api_requests_per_minute and not isinstance(api_requests_per_minute, dict):
             raise TypeError("Expected argument 'api_requests_per_minute' to be a dict")
         pulumi.set(__self__, "api_requests_per_minute", api_requests_per_minute)
@@ -70,6 +70,9 @@ class GetQuotaResult:
         if mysqls and not isinstance(mysqls, dict):
             raise TypeError("Expected argument 'mysqls' to be a dict")
         pulumi.set(__self__, "mysqls", mysqls)
+        if nested_virtualization and not isinstance(nested_virtualization, dict):
+            raise TypeError("Expected argument 'nested_virtualization' to be a dict")
+        pulumi.set(__self__, "nested_virtualization", nested_virtualization)
         if networks and not isinstance(networks, dict):
             raise TypeError("Expected argument 'networks' to be a dict")
         pulumi.set(__self__, "networks", networks)
@@ -278,6 +281,14 @@ class GetQuotaResult:
         How many managed MySQL instances the organization can have.
         """
         return pulumi.get(self, "mysqls")
+
+    @_builtins.property
+    @pulumi.getter(name="nestedVirtualization")
+    def nested_virtualization(self) -> 'outputs.GetQuotaNestedVirtualizationResult':
+        """
+        Whether the organization can create servers with nested virtualization, which lets a server run its own virtual machines. A `limit` of '1' means it can, and '0' means it can't. `used` is null for a setting that's on or off.
+        """
+        return pulumi.get(self, "nested_virtualization")
 
     @_builtins.property
     @pulumi.getter
@@ -556,6 +567,7 @@ class AwaitableGetQuotaResult(GetQuotaResult):
             kubernetes_control_planes=self.kubernetes_control_planes,
             load_balancers=self.load_balancers,
             mysqls=self.mysqls,
+            nested_virtualization=self.nested_virtualization,
             networks=self.networks,
             object_proxies=self.object_proxies,
             otlps=self.otlps,
@@ -626,6 +638,7 @@ def get_quota(opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetQuotaR
         kubernetes_control_planes=pulumi.get(__ret__, 'kubernetes_control_planes'),
         load_balancers=pulumi.get(__ret__, 'load_balancers'),
         mysqls=pulumi.get(__ret__, 'mysqls'),
+        nested_virtualization=pulumi.get(__ret__, 'nested_virtualization'),
         networks=pulumi.get(__ret__, 'networks'),
         object_proxies=pulumi.get(__ret__, 'object_proxies'),
         otlps=pulumi.get(__ret__, 'otlps'),
@@ -693,6 +706,7 @@ def get_quota_output(opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOut
         kubernetes_control_planes=pulumi.get(__response__, 'kubernetes_control_planes'),
         load_balancers=pulumi.get(__response__, 'load_balancers'),
         mysqls=pulumi.get(__response__, 'mysqls'),
+        nested_virtualization=pulumi.get(__response__, 'nested_virtualization'),
         networks=pulumi.get(__response__, 'networks'),
         object_proxies=pulumi.get(__response__, 'object_proxies'),
         otlps=pulumi.get(__response__, 'otlps'),

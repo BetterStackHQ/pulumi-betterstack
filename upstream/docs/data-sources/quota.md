@@ -74,6 +74,7 @@ The data source accepts no arguments.
 - `kubernetes_control_planes` (Attributes) How many Kubernetes control planes the organization can have. (see [below for nested schema](#nestedatt--kubernetes_control_planes))
 - `server_pool_size` (Attributes) The total maximum size of all server pools. (see [below for nested schema](#nestedatt--server_pool_size))
 - `console_sessions` (Attributes) How many console sessions can be open at the same time. (see [below for nested schema](#nestedatt--console_sessions))
+- `nested_virtualization` (Attributes) Whether the organization can create servers with nested virtualization, which lets a server run its own virtual machines. A `limit` of `1` means it can, and `0` means it can't. `used` is `null` for a setting that's on or off. (see [below for nested schema](#nestedatt--nested_virtualization))
 
 <a id="nestedatt--firewalls"></a>
 ### Nested Schema for `firewalls`
@@ -473,6 +474,15 @@ Read-Only:
 
 <a id="nestedatt--console_sessions"></a>
 ### Nested Schema for `console_sessions`
+
+Read-Only:
+
+- `used` (Number) How much of the limit the organization uses in this zone, or `null` for a limit with no total, such as a rate.
+- `limit` (Number) The limit that applies to the organization.
+- `default` (Number) The default limit for an organization.
+
+<a id="nestedatt--nested_virtualization"></a>
+### Nested Schema for `nested_virtualization`
 
 Read-Only:
 

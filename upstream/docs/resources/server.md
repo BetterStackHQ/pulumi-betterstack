@@ -68,6 +68,7 @@ resource "betterstack_server" "example" {
 - `ai_engineer_access` (Boolean, Forces replacement) Whether the Better Stack AI Engineer can sign in to the server over SSH. Can't be changed after the server is created. Defaults to `true`.
 - `vulnerability_monitoring` (Boolean) Whether we scan the server daily for open ports and vulnerable software versions. Get the latest findings via [Get a server's security scan](https://betterstack.com/docs/cloud/api/servers/security-scan-server/). Defaults to `false`.
 - `observability` (Boolean, Forces replacement) Whether we installed the Better Stack collector when the server was created. Can't be changed after the server is created. Defaults to `false`.
+- `nested_virtualization` (Boolean, Forces replacement) Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to `false`.
 - `metadata` (Dynamic, Computed) Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 
 ### Read-Only
@@ -97,7 +98,6 @@ resource "betterstack_server" "example" {
 - `ip_addresses` (Attributes List) The server's public addresses. Get the network interface of each via [List server public IPs](https://betterstack.com/docs/cloud/api/server-public-ips/list-server-public-ips/). (see [below for nested schema](#nestedatt--ip_addresses))
 - `private_ips` (Attributes List) The server's addresses in private networks. (see [below for nested schema](#nestedatt--private_ips))
 - `cloudflare_records` (Attributes List) The Cloudflare DNS records that point to the server. The list holds the A and AAAA records you asked for on create, and the CNAME, A and AAAA records of the server's subdomain in `onbetterstack.com`. (see [below for nested schema](#nestedatt--cloudflare_records))
-- `nested_virtualization` (Boolean) Whether the server can run its own virtual machines. Always `false` for a server you create.
 - `connection_tracking` (Attributes) How many connections the server has, and the most it can have. When the server goes over its `budget`, new connections are dropped. (see [below for nested schema](#nestedatt--connection_tracking))
 - `lock` (Attributes) Why and when we locked the server. `null` when the server isn't locked. A locked server keeps running, but its network is cut and you can't change it. (see [below for nested schema](#nestedatt--lock))
 - `created_at` (String (RFC 3339)) When the server was created. For a server moved to your team from another team's server pool, when it was moved.

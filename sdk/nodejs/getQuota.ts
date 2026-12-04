@@ -90,6 +90,10 @@ export interface GetQuotaResult {
      */
     readonly mysqls: outputs.GetQuotaMysqls;
     /**
+     * Whether the organization can create servers with nested virtualization, which lets a server run its own virtual machines. A `limit` of '1' means it can, and '0' means it can't. `used` is null for a setting that's on or off.
+     */
+    readonly nestedVirtualization: outputs.GetQuotaNestedVirtualization;
+    /**
      * How many private networks the organization can have.
      */
     readonly networks: outputs.GetQuotaNetworks;

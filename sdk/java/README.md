@@ -1,6 +1,6 @@
 # Better Stack Pulumi provider
 
-A Pulumi package for managing errors, incidents and telemetry resources in Better Stack.
+A Pulumi package for managing Cloud, errors, incidents and telemetry resources in Better Stack.
 
 Maven Central `com.betterstack:pulumi`, package `com.betterstack.pulumi`:
 

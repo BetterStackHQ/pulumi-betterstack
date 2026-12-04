@@ -80,6 +80,8 @@ type GetQuotaResult struct {
 	LoadBalancers GetQuotaLoadBalancers `pulumi:"loadBalancers"`
 	// How many managed MySQL instances the organization can have.
 	Mysqls GetQuotaMysqls `pulumi:"mysqls"`
+	// Whether the organization can create servers with nested virtualization, which lets a server run its own virtual machines. A `limit` of '1' means it can, and '0' means it can't. `used` is null for a setting that's on or off.
+	NestedVirtualization GetQuotaNestedVirtualization `pulumi:"nestedVirtualization"`
 	// How many private networks the organization can have.
 	Networks GetQuotaNetworks `pulumi:"networks"`
 	// How many object caches the organization can have.
@@ -234,6 +236,11 @@ func (o GetQuotaResultOutput) LoadBalancers() GetQuotaLoadBalancersOutput {
 // How many managed MySQL instances the organization can have.
 func (o GetQuotaResultOutput) Mysqls() GetQuotaMysqlsOutput {
 	return o.ApplyT(func(v GetQuotaResult) GetQuotaMysqls { return v.Mysqls }).(GetQuotaMysqlsOutput)
+}
+
+// Whether the organization can create servers with nested virtualization, which lets a server run its own virtual machines. A `limit` of '1' means it can, and '0' means it can't. `used` is null for a setting that's on or off.
+func (o GetQuotaResultOutput) NestedVirtualization() GetQuotaNestedVirtualizationOutput {
+	return o.ApplyT(func(v GetQuotaResult) GetQuotaNestedVirtualization { return v.NestedVirtualization }).(GetQuotaNestedVirtualizationOutput)
 }
 
 // How many private networks the organization can have.

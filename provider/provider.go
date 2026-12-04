@@ -68,8 +68,8 @@ func Provider() tfbridge.ProviderInfo {
 		Publisher:         "Better Stack",
 		GitHubOrg:         "betterstackhq",
 		Repository:        "https://github.com/BetterStackHQ/pulumi-betterstack",
-		Homepage:          "https://github.com/BetterStackHQ/pulumi-betterstack",                                      // npm, PyPI and NuGet's project URL
-		Description:       "A Pulumi package for managing errors, incidents and telemetry resources in Better Stack.", // one product, never a sub-product (DESCRIPTIONS.md)
+		Homepage:          "https://github.com/BetterStackHQ/pulumi-betterstack",                                             // npm, PyPI and NuGet's project URL
+		Description:       "A Pulumi package for managing Cloud, errors, incidents and telemetry resources in Better Stack.", // one product, never a sub-product (DESCRIPTIONS.md)
 		License:           "Apache-2.0",
 		TFProviderLicense: &upstreamLicense,
 		Keywords:          keywords(),

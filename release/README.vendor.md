@@ -1,7 +1,7 @@
 # Better Stack Pulumi provider
 
-Manage [Better Stack](https://betterstack.com) with Pulumi: uptime monitors, heartbeats, on-call and
-escalation, status pages, log and metric sources, collectors, dashboards, error tracking and the rest
+Manage [Better Stack](https://betterstack.com) with Pulumi: Cloud's servers, networking, storage, managed
+services and Kubernetes, as well as uptime monitors, heartbeats, on-call and escalation, status pages, log and metric sources, collectors, dashboards, error tracking and the rest
 of the Better Stack API.
 
 - Docs: [Pulumi Registry](https://www.pulumi.com/registry/packages/betterstack/) and

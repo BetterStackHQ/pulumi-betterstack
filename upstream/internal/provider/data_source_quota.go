@@ -39,6 +39,7 @@ type QuotaModel struct {
 	KubernetesControlPlanes       types.Object `tfsdk:"kubernetes_control_planes"`
 	LoadBalancers                 types.Object `tfsdk:"load_balancers"`
 	Mysqls                        types.Object `tfsdk:"mysqls"`
+	NestedVirtualization          types.Object `tfsdk:"nested_virtualization"`
 	Networks                      types.Object `tfsdk:"networks"`
 	ObjectProxies                 types.Object `tfsdk:"object_proxies"`
 	Otlps                         types.Object `tfsdk:"otlps"`
@@ -1828,6 +1829,45 @@ func flattenQuotaConsoleSessions(ctx context.Context, prior types.Object, raw ma
 	return obj
 }
 
+type QuotaNestedVirtualizationModel struct {
+	Used    types.Float64 `tfsdk:"used"`
+	Limit   types.Int64   `tfsdk:"limit"`
+	Default types.Int64   `tfsdk:"default"`
+}
+
+func quotaNestedVirtualizationAttrTypes() map[string]attr.Type {
+	return map[string]attr.Type{
+		"used":    types.Float64Type,
+		"limit":   types.Int64Type,
+		"default": types.Int64Type,
+	}
+}
+
+// flattenQuotaNestedVirtualization refreshes a typed QuotaNestedVirtualization object from a response map.
+func flattenQuotaNestedVirtualization(ctx context.Context, prior types.Object, raw map[string]interface{}) types.Object {
+	var m QuotaNestedVirtualizationModel
+	if !prior.IsNull() && !prior.IsUnknown() {
+		prior.As(ctx, &m, basetypes.ObjectAsOptions{})
+	}
+	if rawValue, exists := raw["used"]; exists {
+		if rawValue == nil {
+			m.Used = types.Float64Null()
+		} else {
+			if v, ok := float64FromAPI(raw["used"]); ok {
+				m.Used = types.Float64Value(v)
+			}
+		}
+	}
+	if v, ok := int64FromAPI(raw["limit"]); ok {
+		m.Limit = types.Int64Value(v)
+	}
+	if v, ok := int64FromAPI(raw["default"]); ok {
+		m.Default = types.Int64Value(v)
+	}
+	obj, _ := types.ObjectValueFrom(ctx, quotaNestedVirtualizationAttrTypes(), m)
+	return obj
+}
+
 // populateQuota refreshes attributes from the flattened response map; absent keys keep
 // their prior value.
 func populateQuota(ctx context.Context, m *QuotaModel, attrs map[string]interface{}) {
@@ -1969,6 +2009,9 @@ func populateQuota(ctx context.Context, m *QuotaModel, attrs map[string]interfac
 	if raw, ok := attrs["console_sessions"].(map[string]interface{}); ok {
 		m.ConsoleSessions = flattenQuotaConsoleSessions(ctx, m.ConsoleSessions, raw)
 	}
+	if raw, ok := attrs["nested_virtualization"].(map[string]interface{}); ok {
+		m.NestedVirtualization = flattenQuotaNestedVirtualization(ctx, m.NestedVirtualization, raw)
+	}
 }
 
 func (d *QuotaDataSource) Metadata(ctx context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
@@ -1994,6 +2037,7 @@ func (d *QuotaDataSource) Schema(ctx context.Context, req datasource.SchemaReque
 			"kubernetes_control_planes":          schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"used": schema.Float64Attribute{Computed: true, Description: "How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.", MarkdownDescription: "How much of the limit the organization uses in this zone, or `null` for a limit with no total, such as a rate."}, "limit": schema.Int64Attribute{Computed: true, Description: "The limit that applies to the organization."}, "default": schema.Int64Attribute{Computed: true, Description: "The default limit for an organization."}}, Description: "How many Kubernetes control planes the organization can have."},
 			"load_balancers":                     schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"used": schema.Float64Attribute{Computed: true, Description: "How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.", MarkdownDescription: "How much of the limit the organization uses in this zone, or `null` for a limit with no total, such as a rate."}, "limit": schema.Int64Attribute{Computed: true, Description: "The limit that applies to the organization."}, "default": schema.Int64Attribute{Computed: true, Description: "The default limit for an organization."}}, Description: "How many managed load balancers the organization can have."},
 			"mysqls":                             schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"used": schema.Float64Attribute{Computed: true, Description: "How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.", MarkdownDescription: "How much of the limit the organization uses in this zone, or `null` for a limit with no total, such as a rate."}, "limit": schema.Int64Attribute{Computed: true, Description: "The limit that applies to the organization."}, "default": schema.Int64Attribute{Computed: true, Description: "The default limit for an organization."}}, Description: "How many managed MySQL instances the organization can have."},
+			"nested_virtualization":              schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"used": schema.Float64Attribute{Computed: true, Description: "How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.", MarkdownDescription: "How much of the limit the organization uses in this zone, or `null` for a limit with no total, such as a rate."}, "limit": schema.Int64Attribute{Computed: true, Description: "The limit that applies to the organization."}, "default": schema.Int64Attribute{Computed: true, Description: "The default limit for an organization."}}, Description: "Whether the organization can create servers with nested virtualization, which lets a server run its own virtual machines. A limit of 1 means it can, and 0 means it can't. used is null for a setting that's on or off.", MarkdownDescription: "Whether the organization can create servers with nested virtualization, which lets a server run its own virtual machines. A `limit` of `1` means it can, and `0` means it can't. `used` is `null` for a setting that's on or off."},
 			"networks":                           schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"used": schema.Float64Attribute{Computed: true, Description: "How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.", MarkdownDescription: "How much of the limit the organization uses in this zone, or `null` for a limit with no total, such as a rate."}, "limit": schema.Int64Attribute{Computed: true, Description: "The limit that applies to the organization."}, "default": schema.Int64Attribute{Computed: true, Description: "The default limit for an organization."}}, Description: "How many private networks the organization can have."},
 			"object_proxies":                     schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"used": schema.Float64Attribute{Computed: true, Description: "How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.", MarkdownDescription: "How much of the limit the organization uses in this zone, or `null` for a limit with no total, such as a rate."}, "limit": schema.Int64Attribute{Computed: true, Description: "The limit that applies to the organization."}, "default": schema.Int64Attribute{Computed: true, Description: "The default limit for an organization."}}, Description: "How many object caches the organization can have."},
 			"otlps":                              schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"used": schema.Float64Attribute{Computed: true, Description: "How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.", MarkdownDescription: "How much of the limit the organization uses in this zone, or `null` for a limit with no total, such as a rate."}, "limit": schema.Int64Attribute{Computed: true, Description: "The limit that applies to the organization."}, "default": schema.Int64Attribute{Computed: true, Description: "The default limit for an organization."}}, Description: "How many OTLP exports the organization can have, paused ones included."},

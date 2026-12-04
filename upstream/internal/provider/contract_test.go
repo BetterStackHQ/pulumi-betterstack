@@ -142,7 +142,7 @@ func TestRepresentativeBindingsMatchLiteralContracts(t *testing.T) {
 	}{
 		{
 			name: "uptime monitor", binding: monitorBinding,
-			createPath: "/api/v3/monitors", readPath: "/api/v3/monitors/{id}",
+			createPath: "/api/v4/monitors", readPath: "/api/v4/monitors/{id}",
 			envelope: envelope{
 				ItemPath: []string{"data"}, ListPath: []string{"data"}, AttributesPath: []string{"attributes"},
 				IDPath: []string{"id"}, TypePath: []string{"type"}, RequestPath: []string{},
@@ -181,7 +181,7 @@ func TestRepresentativeBindingsMatchLiteralContracts(t *testing.T) {
 		},
 		{
 			name: "incidents on-call rotation", binding: onCallRotationBinding,
-			createPath: "/api/v3/on-call-schedules/{id}/rotation", readPath: "/api/v3/on-call-schedules/{id}/rotation",
+			createPath: "/api/v4/on-call-schedules/{id}/rotation", readPath: "/api/v4/on-call-schedules/{id}/rotation",
 			// A bare singleton: the rotation object is the body, addressed by its schedule's id.
 			envelope: envelope{ItemPath: []string{}, AttributesPath: []string{}, IDPath: []string{"id"}, RequestPath: []string{}},
 		},

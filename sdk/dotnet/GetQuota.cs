@@ -148,6 +148,10 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly Outputs.GetQuotaMysqlsResult Mysqls;
         /// <summary>
+        /// Whether the organization can create servers with nested virtualization, which lets a server run its own virtual machines. A `Limit` of '1' means it can, and '0' means it can't. `Used` is null for a setting that's on or off.
+        /// </summary>
+        public readonly Outputs.GetQuotaNestedVirtualizationResult NestedVirtualization;
+        /// <summary>
         /// How many private networks the organization can have.
         /// </summary>
         public readonly Outputs.GetQuotaNetworksResult Networks;
@@ -306,6 +310,8 @@ namespace Pulumi.BetterStack
 
             Outputs.GetQuotaMysqlsResult mysqls,
 
+            Outputs.GetQuotaNestedVirtualizationResult nestedVirtualization,
+
             Outputs.GetQuotaNetworksResult networks,
 
             Outputs.GetQuotaObjectProxiesResult objectProxies,
@@ -384,6 +390,7 @@ namespace Pulumi.BetterStack
             KubernetesControlPlanes = kubernetesControlPlanes;
             LoadBalancers = loadBalancers;
             Mysqls = mysqls;
+            NestedVirtualization = nestedVirtualization;
             Networks = networks;
             ObjectProxies = objectProxies;
             Otlps = otlps;

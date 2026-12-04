@@ -73,7 +73,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `ai_engineer_access` (Boolean) Whether the Better Stack AI Engineer can sign in to the server over SSH.
 - `vulnerability_monitoring` (Boolean) Whether we scan the server daily for open ports and vulnerable software versions. Get the latest findings via [Get a server's security scan](https://betterstack.com/docs/cloud/api/servers/security-scan-server/).
 - `observability` (Boolean) Whether we installed the Better Stack collector when the server was created.
-- `nested_virtualization` (Boolean) Whether the server can run its own virtual machines. Always `false` for a server you create.
+- `nested_virtualization` (Boolean) Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines.
 - `connection_tracking` (Attributes) How many connections the server has, and the most it can have. When the server goes over its `budget`, new connections are dropped. (see [below for nested schema](#nestedatt--connection_tracking))
 - `lock` (Attributes) Why and when we locked the server. `null` when the server isn't locked. A locked server keeps running, but its network is cut and you can't change it. (see [below for nested schema](#nestedatt--lock))
 - `created_at` (String (RFC 3339)) When the server was created. For a server moved to your team from another team's server pool, when it was moved.

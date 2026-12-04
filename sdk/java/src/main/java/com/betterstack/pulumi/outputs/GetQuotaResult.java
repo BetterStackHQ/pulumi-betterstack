@@ -16,6 +16,7 @@ import com.betterstack.pulumi.outputs.GetQuotaKafkas;
 import com.betterstack.pulumi.outputs.GetQuotaKubernetesControlPlanes;
 import com.betterstack.pulumi.outputs.GetQuotaLoadBalancers;
 import com.betterstack.pulumi.outputs.GetQuotaMysqls;
+import com.betterstack.pulumi.outputs.GetQuotaNestedVirtualization;
 import com.betterstack.pulumi.outputs.GetQuotaNetworks;
 import com.betterstack.pulumi.outputs.GetQuotaObjectProxies;
 import com.betterstack.pulumi.outputs.GetQuotaOtlps;
@@ -125,6 +126,11 @@ public final class GetQuotaResult {
      * 
      */
     private GetQuotaMysqls mysqls;
+    /**
+     * @return Whether the organization can create servers with nested virtualization, which lets a server run its own virtual machines. A `limit` of &#39;1&#39; means it can, and &#39;0&#39; means it can&#39;t. `used` is null for a setting that&#39;s on or off.
+     * 
+     */
+    private GetQuotaNestedVirtualization nestedVirtualization;
     /**
      * @return How many private networks the organization can have.
      * 
@@ -386,6 +392,13 @@ public final class GetQuotaResult {
         return this.mysqls;
     }
     /**
+     * @return Whether the organization can create servers with nested virtualization, which lets a server run its own virtual machines. A `limit` of &#39;1&#39; means it can, and &#39;0&#39; means it can&#39;t. `used` is null for a setting that&#39;s on or off.
+     * 
+     */
+    public GetQuotaNestedVirtualization nestedVirtualization() {
+        return this.nestedVirtualization;
+    }
+    /**
      * @return How many private networks the organization can have.
      * 
      */
@@ -633,6 +646,7 @@ public final class GetQuotaResult {
         private GetQuotaKubernetesControlPlanes kubernetesControlPlanes;
         private GetQuotaLoadBalancers loadBalancers;
         private GetQuotaMysqls mysqls;
+        private GetQuotaNestedVirtualization nestedVirtualization;
         private GetQuotaNetworks networks;
         private GetQuotaObjectProxies objectProxies;
         private GetQuotaOtlps otlps;
@@ -682,6 +696,7 @@ public final class GetQuotaResult {
     	      this.kubernetesControlPlanes = defaults.kubernetesControlPlanes;
     	      this.loadBalancers = defaults.loadBalancers;
     	      this.mysqls = defaults.mysqls;
+    	      this.nestedVirtualization = defaults.nestedVirtualization;
     	      this.networks = defaults.networks;
     	      this.objectProxies = defaults.objectProxies;
     	      this.otlps = defaults.otlps;
@@ -826,6 +841,14 @@ public final class GetQuotaResult {
               throw new MissingRequiredPropertyException("GetQuotaResult", "mysqls");
             }
             this.mysqls = mysqls;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder nestedVirtualization(GetQuotaNestedVirtualization nestedVirtualization) {
+            if (nestedVirtualization == null) {
+              throw new MissingRequiredPropertyException("GetQuotaResult", "nestedVirtualization");
+            }
+            this.nestedVirtualization = nestedVirtualization;
             return this;
         }
         @CustomType.Setter
@@ -1100,6 +1123,7 @@ public final class GetQuotaResult {
             _resultValue.kubernetesControlPlanes = kubernetesControlPlanes;
             _resultValue.loadBalancers = loadBalancers;
             _resultValue.mysqls = mysqls;
+            _resultValue.nestedVirtualization = nestedVirtualization;
             _resultValue.networks = networks;
             _resultValue.objectProxies = objectProxies;
             _resultValue.otlps = otlps;

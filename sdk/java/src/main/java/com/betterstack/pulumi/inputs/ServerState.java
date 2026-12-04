@@ -237,14 +237,14 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether the server can run its own virtual machines. Always false for a server you create.
+     * Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can&#39;t be changed after the server is created. Defaults to false.
      * 
      */
     @Import(name="nestedVirtualization")
     private @Nullable Output<Boolean> nestedVirtualization;
 
     /**
-     * @return Whether the server can run its own virtual machines. Always false for a server you create.
+     * @return Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can&#39;t be changed after the server is created. Defaults to false.
      * 
      */
     public Optional<Output<Boolean>> nestedVirtualization() {
@@ -886,7 +886,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nestedVirtualization Whether the server can run its own virtual machines. Always false for a server you create.
+         * @param nestedVirtualization Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can&#39;t be changed after the server is created. Defaults to false.
          * 
          * @return builder
          * 
@@ -897,7 +897,7 @@ public final class ServerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nestedVirtualization Whether the server can run its own virtual machines. Always false for a server you create.
+         * @param nestedVirtualization Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can&#39;t be changed after the server is created. Defaults to false.
          * 
          * @return builder
          * 

@@ -1,14 +1,15 @@
 ---
 page_title: "Better Stack Provider"
 description: |-
-  Manage Better Stack resources for uptime monitoring, on-call, telemetry and error tracking with one provider and one global API token.
+  Manage Better Stack resources for Cloud, uptime monitoring, on-call, telemetry and error tracking with one provider and one global API token.
 ---
 
 # Better Stack Provider
 
-The `betterstack` provider manages [Better Stack](https://betterstack.com) resources. The provider covers uptime monitors,
-heartbeats, on-call and escalation, status pages, log sources, collectors, dashboards, error tracking
-and everything else in the Better Stack API, with 93 resources, 113 data sources
+The `betterstack` provider manages [Better Stack](https://betterstack.com) resources. The provider covers Cloud's servers,
+networking, storage, managed services and Kubernetes, as well as uptime monitors, heartbeats, on-call and
+escalation, status pages, log sources, collectors, dashboards, error tracking and everything else in the
+Better Stack API, with 93 resources, 113 data sources
 and one global API token.
 
 Moving from the `better-uptime` or `logtail` provider? See the
@@ -52,9 +53,9 @@ and set `team_id` when it can reach several teams.
 Create a team API token in [Better Stack → API tokens → Team-based tokens](https://betterstack.com/settings/api-tokens/0).
 A team API token works only with the product it was created for:
 
+- A Cloud API token works with Cloud's servers, networking, storage, managed services and Kubernetes.
 - An Incidents API token works with uptime monitoring, on-call, status pages, team members and roles.
 - A Telemetry API token works with sources, collectors, dashboards, metrics and error tracking.
-- A Cloud API token works with Cloud's servers, networking, storage, managed services and Kubernetes.
 
 Teams and ClickHouse connections need a global API token. With another product's resources, a team API token
 is refused with `401 Invalid Team API token`, though the token itself is valid. To manage more than one product with team

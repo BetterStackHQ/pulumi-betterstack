@@ -9,7 +9,7 @@ from setuptools.command.install import install
 from subprocess import check_call
 
 
-VERSION = "1.5.11"
+VERSION = "1.5.12"
 def readme():
     try:
         with open('README.md', encoding='utf-8') as f:
@@ -21,7 +21,7 @@ def readme():
 setup(name='pulumi_betterstack',
       python_requires='>=3.9',
       version=VERSION,
-      description="A Pulumi package for managing errors, incidents and telemetry resources in Better Stack.",
+      description="A Pulumi package for managing Cloud, errors, incidents and telemetry resources in Better Stack.",
       long_description=readme(),
       long_description_content_type='text/markdown',
       keywords='betterstack observability monitoring uptime incidents on-call status-page logs metrics errors category/monitoring',

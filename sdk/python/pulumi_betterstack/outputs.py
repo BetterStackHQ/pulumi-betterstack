@@ -451,6 +451,7 @@ __all__ = [
     'GetQuotaKubernetesControlPlanesResult',
     'GetQuotaLoadBalancersResult',
     'GetQuotaMysqlsResult',
+    'GetQuotaNestedVirtualizationResult',
     'GetQuotaNetworksResult',
     'GetQuotaObjectProxiesResult',
     'GetQuotaOtlpsResult',
@@ -37892,6 +37893,46 @@ class GetQuotaLoadBalancersResult(dict):
 
 @pulumi.output_type
 class GetQuotaMysqlsResult(dict):
+    def __init__(__self__, *,
+                 default: _builtins.int,
+                 limit: _builtins.int,
+                 used: _builtins.float):
+        """
+        :param _builtins.int default: The default limit for an organization.
+        :param _builtins.int limit: The limit that applies to the organization.
+        :param _builtins.float used: How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+        """
+        pulumi.set(__self__, "default", default)
+        pulumi.set(__self__, "limit", limit)
+        pulumi.set(__self__, "used", used)
+
+    @_builtins.property
+    @pulumi.getter
+    def default(self) -> _builtins.int:
+        """
+        The default limit for an organization.
+        """
+        return pulumi.get(self, "default")
+
+    @_builtins.property
+    @pulumi.getter
+    def limit(self) -> _builtins.int:
+        """
+        The limit that applies to the organization.
+        """
+        return pulumi.get(self, "limit")
+
+    @_builtins.property
+    @pulumi.getter
+    def used(self) -> _builtins.float:
+        """
+        How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+        """
+        return pulumi.get(self, "used")
+
+
+@pulumi.output_type
+class GetQuotaNestedVirtualizationResult(dict):
     def __init__(__self__, *,
                  default: _builtins.int,
                  limit: _builtins.int,

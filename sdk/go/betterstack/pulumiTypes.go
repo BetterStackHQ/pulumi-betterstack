@@ -65991,6 +65991,76 @@ func (o GetQuotaMysqlsOutput) Used() pulumi.Float64Output {
 	return o.ApplyT(func(v GetQuotaMysqls) float64 { return v.Used }).(pulumi.Float64Output)
 }
 
+type GetQuotaNestedVirtualization struct {
+	// The default limit for an organization.
+	Default int `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit int `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used float64 `pulumi:"used"`
+}
+
+// GetQuotaNestedVirtualizationInput is an input type that accepts GetQuotaNestedVirtualizationArgs and GetQuotaNestedVirtualizationOutput values.
+// You can construct a concrete instance of `GetQuotaNestedVirtualizationInput` via:
+//
+//	GetQuotaNestedVirtualizationArgs{...}
+type GetQuotaNestedVirtualizationInput interface {
+	pulumi.Input
+
+	ToGetQuotaNestedVirtualizationOutput() GetQuotaNestedVirtualizationOutput
+	ToGetQuotaNestedVirtualizationOutputWithContext(context.Context) GetQuotaNestedVirtualizationOutput
+}
+
+type GetQuotaNestedVirtualizationArgs struct {
+	// The default limit for an organization.
+	Default pulumi.IntInput `pulumi:"default"`
+	// The limit that applies to the organization.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+	Used pulumi.Float64Input `pulumi:"used"`
+}
+
+func (GetQuotaNestedVirtualizationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaNestedVirtualization)(nil)).Elem()
+}
+
+func (i GetQuotaNestedVirtualizationArgs) ToGetQuotaNestedVirtualizationOutput() GetQuotaNestedVirtualizationOutput {
+	return i.ToGetQuotaNestedVirtualizationOutputWithContext(context.Background())
+}
+
+func (i GetQuotaNestedVirtualizationArgs) ToGetQuotaNestedVirtualizationOutputWithContext(ctx context.Context) GetQuotaNestedVirtualizationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQuotaNestedVirtualizationOutput)
+}
+
+type GetQuotaNestedVirtualizationOutput struct{ *pulumi.OutputState }
+
+func (GetQuotaNestedVirtualizationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQuotaNestedVirtualization)(nil)).Elem()
+}
+
+func (o GetQuotaNestedVirtualizationOutput) ToGetQuotaNestedVirtualizationOutput() GetQuotaNestedVirtualizationOutput {
+	return o
+}
+
+func (o GetQuotaNestedVirtualizationOutput) ToGetQuotaNestedVirtualizationOutputWithContext(ctx context.Context) GetQuotaNestedVirtualizationOutput {
+	return o
+}
+
+// The default limit for an organization.
+func (o GetQuotaNestedVirtualizationOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaNestedVirtualization) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// The limit that applies to the organization.
+func (o GetQuotaNestedVirtualizationOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQuotaNestedVirtualization) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+func (o GetQuotaNestedVirtualizationOutput) Used() pulumi.Float64Output {
+	return o.ApplyT(func(v GetQuotaNestedVirtualization) float64 { return v.Used }).(pulumi.Float64Output)
+}
+
 type GetQuotaNetworks struct {
 	// The default limit for an organization.
 	Default int `pulumi:"default"`
@@ -71822,6 +71892,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaKubernetesControlPlanesInput)(nil)).Elem(), GetQuotaKubernetesControlPlanesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaLoadBalancersInput)(nil)).Elem(), GetQuotaLoadBalancersArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaMysqlsInput)(nil)).Elem(), GetQuotaMysqlsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaNestedVirtualizationInput)(nil)).Elem(), GetQuotaNestedVirtualizationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaNetworksInput)(nil)).Elem(), GetQuotaNetworksArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaObjectProxiesInput)(nil)).Elem(), GetQuotaObjectProxiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotaOtlpsInput)(nil)).Elem(), GetQuotaOtlpsArgs{})
@@ -72693,6 +72764,7 @@ func init() {
 	pulumi.RegisterOutputType(GetQuotaKubernetesControlPlanesOutput{})
 	pulumi.RegisterOutputType(GetQuotaLoadBalancersOutput{})
 	pulumi.RegisterOutputType(GetQuotaMysqlsOutput{})
+	pulumi.RegisterOutputType(GetQuotaNestedVirtualizationOutput{})
 	pulumi.RegisterOutputType(GetQuotaNetworksOutput{})
 	pulumi.RegisterOutputType(GetQuotaObjectProxiesOutput{})
 	pulumi.RegisterOutputType(GetQuotaOtlpsOutput{})

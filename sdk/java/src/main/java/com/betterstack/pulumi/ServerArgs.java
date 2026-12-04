@@ -127,6 +127,21 @@ public final class ServerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can&#39;t be changed after the server is created. Defaults to false.
+     * 
+     */
+    @Import(name="nestedVirtualization")
+    private @Nullable Output<Boolean> nestedVirtualization;
+
+    /**
+     * @return Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can&#39;t be changed after the server is created. Defaults to false.
+     * 
+     */
+    public Optional<Output<Boolean>> nestedVirtualization() {
+        return Optional.ofNullable(this.nestedVirtualization);
+    }
+
+    /**
      * The IDs of the private networks attached to the server.
      * 
      */
@@ -316,6 +331,7 @@ public final class ServerArgs extends com.pulumi.resources.ResourceArgs {
         this.image = $.image;
         this.metadata = $.metadata;
         this.name = $.name;
+        this.nestedVirtualization = $.nestedVirtualization;
         this.networkIds = $.networkIds;
         this.observability = $.observability;
         this.placementGroupId = $.placementGroupId;
@@ -503,6 +519,27 @@ public final class ServerArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder name(String name) {
             return name(Output.of(name));
+        }
+
+        /**
+         * @param nestedVirtualization Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can&#39;t be changed after the server is created. Defaults to false.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder nestedVirtualization(@Nullable Output<Boolean> nestedVirtualization) {
+            $.nestedVirtualization = nestedVirtualization;
+            return this;
+        }
+
+        /**
+         * @param nestedVirtualization Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can&#39;t be changed after the server is created. Defaults to false.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder nestedVirtualization(Boolean nestedVirtualization) {
+            return nestedVirtualization(Output.of(nestedVirtualization));
         }
 
         /**

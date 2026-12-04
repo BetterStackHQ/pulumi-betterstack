@@ -295,14 +295,14 @@ public class Server extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * Whether the server can run its own virtual machines. Always false for a server you create.
+     * Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can&#39;t be changed after the server is created. Defaults to false.
      * 
      */
     @Export(name="nestedVirtualization", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> nestedVirtualization;
 
     /**
-     * @return Whether the server can run its own virtual machines. Always false for a server you create.
+     * @return Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can&#39;t be changed after the server is created. Defaults to false.
      * 
      */
     public Output<Boolean> nestedVirtualization() {

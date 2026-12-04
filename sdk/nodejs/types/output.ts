@@ -9014,6 +9014,21 @@ export interface GetQuotaMysqls {
     used: number;
 }
 
+export interface GetQuotaNestedVirtualization {
+    /**
+     * The default limit for an organization.
+     */
+    default: number;
+    /**
+     * The limit that applies to the organization.
+     */
+    limit: number;
+    /**
+     * How much of the limit the organization uses in this zone, or null for a limit with no total, such as a rate.
+     */
+    used: number;
+}
+
 export interface GetQuotaNetworks {
     /**
      * The default limit for an organization.

@@ -1,7 +1,7 @@
 {
     "name": "@better_stack/pulumi",
-    "version": "1.5.11",
-    "description": "A Pulumi package for managing errors, incidents and telemetry resources in Better Stack.",
+    "version": "1.5.12",
+    "description": "A Pulumi package for managing Cloud, errors, incidents and telemetry resources in Better Stack.",
     "keywords": [
         "betterstack",
         "observability",
@@ -31,7 +31,7 @@
     "pulumi": {
         "resource": true,
         "name": "betterstack",
-        "version": "1.5.11",
+        "version": "1.5.12",
         "server": "github://api.github.com/BetterStackHQ/pulumi-betterstack"
     }
 }

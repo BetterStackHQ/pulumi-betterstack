@@ -136,9 +136,9 @@ export class Server extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Whether the server can run its own virtual machines. Always false for a server you create.
+     * Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
      */
-    declare public /*out*/ readonly nestedVirtualization: pulumi.Output<boolean>;
+    declare public readonly nestedVirtualization: pulumi.Output<boolean>;
     /**
      * The IDs of the private networks attached to the server.
      */
@@ -277,6 +277,7 @@ export class Server extends pulumi.CustomResource {
             resourceInputs["image"] = args?.image;
             resourceInputs["metadata"] = args?.metadata;
             resourceInputs["name"] = args?.name;
+            resourceInputs["nestedVirtualization"] = args?.nestedVirtualization;
             resourceInputs["networkIds"] = args?.networkIds;
             resourceInputs["observability"] = args?.observability;
             resourceInputs["placementGroupId"] = args?.placementGroupId;
@@ -296,7 +297,6 @@ export class Server extends pulumi.CustomResource {
             resourceInputs["diskSizeGb"] = undefined /*out*/;
             resourceInputs["ipAddresses"] = undefined /*out*/;
             resourceInputs["lock"] = undefined /*out*/;
-            resourceInputs["nestedVirtualization"] = undefined /*out*/;
             resourceInputs["poolId"] = undefined /*out*/;
             resourceInputs["privateIps"] = undefined /*out*/;
             resourceInputs["rescueState"] = undefined /*out*/;
@@ -371,7 +371,7 @@ export interface ServerState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Whether the server can run its own virtual machines. Always false for a server you create.
+     * Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
      */
     nestedVirtualization?: pulumi.Input<boolean | undefined>;
     /**
@@ -476,6 +476,10 @@ export interface ServerArgs {
      * The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
      */
     name: pulumi.Input<string>;
+    /**
+     * Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
+     */
+    nestedVirtualization?: pulumi.Input<boolean | undefined>;
     /**
      * The IDs of the private networks attached to the server.
      */

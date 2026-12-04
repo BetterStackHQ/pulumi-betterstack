@@ -97,7 +97,7 @@ func (p *BetterStackProvider) Metadata(ctx context.Context, req provider.Metadat
 
 func (p *BetterStackProvider) Schema(ctx context.Context, req provider.SchemaRequest, resp *provider.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "Manages Better Stack resources for uptime monitoring, on-call, telemetry and error tracking.",
+		Description: "Manages Better Stack resources for Cloud, uptime monitoring, on-call, telemetry and error tracking.",
 		Attributes: map[string]schema.Attribute{
 			"api_token":          schema.StringAttribute{Optional: true, Sensitive: true, Description: "Better Stack API token. Falls back to the BETTERSTACK_API_TOKEN environment variable."},
 			"endpoint":           schema.StringAttribute{Optional: true, Description: "The API base URL to use instead of Better Stack's, such as a test server."},
