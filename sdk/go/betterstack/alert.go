@@ -167,7 +167,7 @@ type Alert struct {
 	SourceMode pulumi.StringOutput `pulumi:"sourceMode"`
 	// Platforms that limit the sources and services the alert runs on, for the 'platforms_single_source' and 'platforms_all_sources' source modes. Defaults to `[]`.
 	SourcePlatforms pulumi.StringArrayOutput `pulumi:"sourcePlatforms"`
-	// The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
+	// The sources the alert runs on, as `source:` followed by comma-separated source table names or `<source_id>:<type>` entries, such as `source:1729445:exceptions`, or null when none is set. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
 	SourceVariable pulumi.StringOutput `pulumi:"sourceVariable"`
 	// The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and is null. Returned for threshold alerts only.
 	StringValue pulumi.StringPtrOutput `pulumi:"stringValue"`
@@ -285,7 +285,7 @@ type alertState struct {
 	SourceMode *string `pulumi:"sourceMode"`
 	// Platforms that limit the sources and services the alert runs on, for the 'platforms_single_source' and 'platforms_all_sources' source modes. Defaults to `[]`.
 	SourcePlatforms []string `pulumi:"sourcePlatforms"`
-	// The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
+	// The sources the alert runs on, as `source:` followed by comma-separated source table names or `<source_id>:<type>` entries, such as `source:1729445:exceptions`, or null when none is set. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
 	SourceVariable *string `pulumi:"sourceVariable"`
 	// The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and is null. Returned for threshold alerts only.
 	StringValue *string `pulumi:"stringValue"`
@@ -368,7 +368,7 @@ type AlertState struct {
 	SourceMode pulumi.StringPtrInput
 	// Platforms that limit the sources and services the alert runs on, for the 'platforms_single_source' and 'platforms_all_sources' source modes. Defaults to `[]`.
 	SourcePlatforms pulumi.StringArrayInput
-	// The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
+	// The sources the alert runs on, as `source:` followed by comma-separated source table names or `<source_id>:<type>` entries, such as `source:1729445:exceptions`, or null when none is set. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
 	SourceVariable pulumi.StringPtrInput
 	// The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and is null. Returned for threshold alerts only.
 	StringValue pulumi.StringPtrInput
@@ -451,7 +451,7 @@ type alertArgs struct {
 	SourceMode *string `pulumi:"sourceMode"`
 	// Platforms that limit the sources and services the alert runs on, for the 'platforms_single_source' and 'platforms_all_sources' source modes. Defaults to `[]`.
 	SourcePlatforms []string `pulumi:"sourcePlatforms"`
-	// The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
+	// The sources the alert runs on, as `source:` followed by comma-separated source table names or `<source_id>:<type>` entries, such as `source:1729445:exceptions`, or null when none is set. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
 	SourceVariable *string `pulumi:"sourceVariable"`
 	// The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and is null. Returned for threshold alerts only.
 	StringValue *string `pulumi:"stringValue"`
@@ -529,7 +529,7 @@ type AlertArgs struct {
 	SourceMode pulumi.StringPtrInput
 	// Platforms that limit the sources and services the alert runs on, for the 'platforms_single_source' and 'platforms_all_sources' source modes. Defaults to `[]`.
 	SourcePlatforms pulumi.StringArrayInput
-	// The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
+	// The sources the alert runs on, as `source:` followed by comma-separated source table names or `<source_id>:<type>` entries, such as `source:1729445:exceptions`, or null when none is set. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
 	SourceVariable pulumi.StringPtrInput
 	// The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and is null. Returned for threshold alerts only.
 	StringValue pulumi.StringPtrInput
@@ -798,7 +798,7 @@ func (o AlertOutput) SourcePlatforms() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Alert) pulumi.StringArrayOutput { return v.SourcePlatforms }).(pulumi.StringArrayOutput)
 }
 
-// The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
+// The sources the alert runs on, as `source:` followed by comma-separated source table names or `<source_id>:<type>` entries, such as `source:1729445:exceptions`, or null when none is set. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
 func (o AlertOutput) SourceVariable() pulumi.StringOutput {
 	return o.ApplyT(func(v *Alert) pulumi.StringOutput { return v.SourceVariable }).(pulumi.StringOutput)
 }

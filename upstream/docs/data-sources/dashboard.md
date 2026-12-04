@@ -83,7 +83,7 @@ Read-Only:
 Read-Only:
 
 - `selected_label` (String) Label of the selected value.
-- `canonical_source_ids` (List of String) Selected sources of a source variable. Source IDs in `values` set them.
+- `canonical_source_ids` (List of String) Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as `1729445`, go in `values`.
 - `service_ids` (List of String) Selected services of a source variable.
 - `filters` (Attributes List) Saved filters, each a label and the SQL that lists its values. (see [below for nested schema](#nestedatt--variables--structured_value--filters))
 

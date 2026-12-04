@@ -78,7 +78,7 @@ public final class ExplorationQuery {
      */
     private @Nullable String queryType;
     /**
-     * @return The sources the query reads, either the name of a &#39;source&#39; variable, such as &#39;source&#39;, or `source:` followed by specific sources. Defaults to &#39;source&#39; on create. Omitted when not set.
+     * @return The sources the query reads, either the name of a &#39;source&#39; variable, such as &#39;source&#39;, or `source:` followed by specific sources, each a table name or `&lt;source_id&gt;:&lt;type&gt;`, such as `source:1729445:exceptions` for one source&#39;s errors. Defaults to &#39;source&#39; on create.
      * 
      */
     private @Nullable String sourceVariable;
@@ -192,7 +192,7 @@ public final class ExplorationQuery {
         return Optional.ofNullable(this.queryType);
     }
     /**
-     * @return The sources the query reads, either the name of a &#39;source&#39; variable, such as &#39;source&#39;, or `source:` followed by specific sources. Defaults to &#39;source&#39; on create. Omitted when not set.
+     * @return The sources the query reads, either the name of a &#39;source&#39; variable, such as &#39;source&#39;, or `source:` followed by specific sources, each a table name or `&lt;source_id&gt;:&lt;type&gt;`, such as `source:1729445:exceptions` for one source&#39;s errors. Defaults to &#39;source&#39; on create.
      * 
      */
     public Optional<String> sourceVariable() {

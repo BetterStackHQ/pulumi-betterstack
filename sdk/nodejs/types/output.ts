@@ -748,7 +748,7 @@ export interface DashboardChartQuery {
      */
     queryType: string;
     /**
-     * The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.
+     * The sources the query reads, as a 'source' variable's name such as 'source', or `source:` with specific sources such as `source:1729445:exceptions`. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to 'source'.
      */
     sourceVariable: string;
     /**
@@ -1782,7 +1782,7 @@ export interface DashboardVariableFilter {
 
 export interface DashboardVariableStructuredValue {
     /**
-     * Selected sources of a source variable. Source IDs in `values` set them.
+     * Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in `values`.
      */
     canonicalSourceIds: string[];
     /**
@@ -2525,7 +2525,7 @@ export interface ExplorationQuery {
      */
     queryType: string;
     /**
-     * The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources. Defaults to 'source' on create. Omitted when not set.
+     * The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `<source_id>:<type>`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
      */
     sourceVariable: string;
     /**
@@ -3218,7 +3218,7 @@ export interface ExplorationVariableFilter {
 
 export interface ExplorationVariableStructuredValue {
     /**
-     * Selected sources of a 'source' variable. Source IDs in `values` set them.
+     * Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in `values`.
      */
     canonicalSourceIds: string[];
     /**
@@ -4015,7 +4015,7 @@ export interface GetDashboardChartQuery {
      */
     queryType: string;
     /**
-     * The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.
+     * The sources the query reads, as a 'source' variable's name such as 'source', or `source:` with specific sources such as `source:1729445:exceptions`. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to 'source'.
      */
     sourceVariable: string;
     /**
@@ -5049,7 +5049,7 @@ export interface GetDashboardVariableFilter {
 
 export interface GetDashboardVariableStructuredValue {
     /**
-     * Selected sources of a source variable. Source IDs in `values` set them.
+     * Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in `values`.
      */
     canonicalSourceIds: string[];
     /**
@@ -5807,7 +5807,7 @@ export interface GetExplorationQuery {
      */
     queryType: string;
     /**
-     * The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources. Defaults to 'source' on create. Omitted when not set.
+     * The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `<source_id>:<type>`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
      */
     sourceVariable: string;
     /**
@@ -6500,7 +6500,7 @@ export interface GetExplorationVariableFilter {
 
 export interface GetExplorationVariableStructuredValue {
     /**
-     * Selected sources of a 'source' variable. Source IDs in `values` set them.
+     * Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in `values`.
      */
     canonicalSourceIds: string[];
     /**

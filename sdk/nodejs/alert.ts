@@ -226,7 +226,7 @@ export class Alert extends pulumi.CustomResource {
      */
     declare public readonly sourcePlatforms: pulumi.Output<string[]>;
     /**
-     * The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
+     * The sources the alert runs on, as `source:` followed by comma-separated source table names or `<source_id>:<type>` entries, such as `source:1729445:exceptions`, or null when none is set. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
      */
     declare public readonly sourceVariable: pulumi.Output<string>;
     /**
@@ -498,7 +498,7 @@ export interface AlertState {
      */
     sourcePlatforms?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
+     * The sources the alert runs on, as `source:` followed by comma-separated source table names or `<source_id>:<type>` entries, such as `source:1729445:exceptions`, or null when none is set. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
      */
     sourceVariable?: pulumi.Input<string | undefined>;
     /**
@@ -656,7 +656,7 @@ export interface AlertArgs {
      */
     sourcePlatforms?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
+     * The sources the alert runs on, as `source:` followed by comma-separated source table names or `<source_id>:<type>` entries, such as `source:1729445:exceptions`, or null when none is set. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
      */
     sourceVariable?: pulumi.Input<string | undefined>;
     /**

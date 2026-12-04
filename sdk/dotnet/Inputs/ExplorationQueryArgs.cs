@@ -115,7 +115,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<string>? QueryType { get; set; }
 
         /// <summary>
-        /// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources. Defaults to 'source' on create. Omitted when not set.
+        /// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `&lt;source_id&gt;:&lt;type&gt;`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
         /// </summary>
         [Input("sourceVariable")]
         public Input<string>? SourceVariable { get; set; }

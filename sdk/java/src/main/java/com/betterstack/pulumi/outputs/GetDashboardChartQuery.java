@@ -77,7 +77,7 @@ public final class GetDashboardChartQuery {
      */
     private String queryType;
     /**
-     * @return The sources the query reads, as the name of a &#39;source&#39; variable, such as &#39;source&#39;, or a `source:` reference to specific sources. An &#39;sql_expression&#39; query whose `FROM` names one &#39;source&#39; variable of the dashboard reads that variable. Defaults to &#39;source&#39;.
+     * @return The sources the query reads, as a &#39;source&#39; variable&#39;s name such as &#39;source&#39;, or `source:` with specific sources such as `source:1729445:exceptions`. An &#39;sql_expression&#39; query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to &#39;source&#39;.
      * 
      */
     private String sourceVariable;
@@ -191,7 +191,7 @@ public final class GetDashboardChartQuery {
         return this.queryType;
     }
     /**
-     * @return The sources the query reads, as the name of a &#39;source&#39; variable, such as &#39;source&#39;, or a `source:` reference to specific sources. An &#39;sql_expression&#39; query whose `FROM` names one &#39;source&#39; variable of the dashboard reads that variable. Defaults to &#39;source&#39;.
+     * @return The sources the query reads, as a &#39;source&#39; variable&#39;s name such as &#39;source&#39;, or `source:` with specific sources such as `source:1729445:exceptions`. An &#39;sql_expression&#39; query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to &#39;source&#39;.
      * 
      */
     public String sourceVariable() {

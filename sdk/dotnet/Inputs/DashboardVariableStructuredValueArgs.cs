@@ -16,7 +16,7 @@ namespace Pulumi.BetterStack.Inputs
         private InputList<string>? _canonicalSourceIds;
 
         /// <summary>
-        /// Selected sources of a source variable. Source IDs in `Values` set them.
+        /// Sources picked with their data type, as `&lt;source_id&gt;:&lt;type&gt;` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in `Values`.
         /// </summary>
         public InputList<string> CanonicalSourceIds
         {

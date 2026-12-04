@@ -192,7 +192,7 @@ Read-Only:
 - `pql_query` (String) The PQL the query is written in. Present only for `pql_expression` queries.
 - `where_condition` (String) The query's filter. Present only for `tail_query` and `tail_query_builder` queries, and omitted when not set.
 - `static_text` (String) The query's Markdown content. Present only for `static_text` queries, and omitted when not set.
-- `source_variable` (String) The sources the query reads, either the name of a `source` variable, such as `source`, or `source:` followed by specific sources. Defaults to `source` on create. Omitted when not set.
+- `source_variable` (String) The sources the query reads, either the name of a `source` variable, such as `source`, or `source:` followed by specific sources, each a table name or `<source_id>:<type>`, such as `source:1729445:exceptions` for one source's errors. Defaults to `source` on create.
 - `x_axis` (Attributes List) X-axis blocks of a `query_builder` or `tail_query_builder` query. Read-only. (see [below for nested schema](#nestedatt--queries--x_axis))
 - `y_axis` (Attributes List) Y-axis blocks of a `query_builder` or `tail_query_builder` query. Read-only. (see [below for nested schema](#nestedatt--queries--y_axis))
 - `point_size` (Attributes List) Point size blocks of a `query_builder` or `tail_query_builder` query. Read-only. (see [below for nested schema](#nestedatt--queries--point_size))
@@ -441,7 +441,7 @@ Read-Only:
 Read-Only:
 
 - `selected_label` (String) Label of the selected value.
-- `canonical_source_ids` (List of String) Selected sources of a `source` variable. Source IDs in `values` set them.
+- `canonical_source_ids` (List of String) Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as `1729445`, go in `values`.
 - `service_ids` (List of String) Selected services of a `source` variable.
 - `filters` (Attributes List) Saved filters, each a label and the SQL that lists its values. (see [below for nested schema](#nestedatt--variables--structured_value--filters))
 

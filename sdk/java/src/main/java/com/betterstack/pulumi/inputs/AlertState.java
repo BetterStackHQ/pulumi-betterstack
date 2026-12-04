@@ -540,14 +540,14 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `sourceVariable` and &#39;platforms_single_source&#39; modes, the value must start with `source:`.
+     * The sources the alert runs on, as `source:` followed by comma-separated source table names or `&lt;source_id&gt;:&lt;type&gt;` entries, such as `source:1729445:exceptions`, or null when none is set. With the `sourceVariable` and &#39;platforms_single_source&#39; modes, the value must start with `source:`.
      * 
      */
     @Import(name="sourceVariable")
     private @Nullable Output<String> sourceVariable;
 
     /**
-     * @return The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `sourceVariable` and &#39;platforms_single_source&#39; modes, the value must start with `source:`.
+     * @return The sources the alert runs on, as `source:` followed by comma-separated source table names or `&lt;source_id&gt;:&lt;type&gt;` entries, such as `source:1729445:exceptions`, or null when none is set. With the `sourceVariable` and &#39;platforms_single_source&#39; modes, the value must start with `source:`.
      * 
      */
     public Optional<Output<String>> sourceVariable() {
@@ -1547,7 +1547,7 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceVariable The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `sourceVariable` and &#39;platforms_single_source&#39; modes, the value must start with `source:`.
+         * @param sourceVariable The sources the alert runs on, as `source:` followed by comma-separated source table names or `&lt;source_id&gt;:&lt;type&gt;` entries, such as `source:1729445:exceptions`, or null when none is set. With the `sourceVariable` and &#39;platforms_single_source&#39; modes, the value must start with `source:`.
          * 
          * @return builder
          * 
@@ -1558,7 +1558,7 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceVariable The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `sourceVariable` and &#39;platforms_single_source&#39; modes, the value must start with `source:`.
+         * @param sourceVariable The sources the alert runs on, as `source:` followed by comma-separated source table names or `&lt;source_id&gt;:&lt;type&gt;` entries, such as `source:1729445:exceptions`, or null when none is set. With the `sourceVariable` and &#39;platforms_single_source&#39; modes, the value must start with `source:`.
          * 
          * @return builder
          * 

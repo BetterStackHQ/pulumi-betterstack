@@ -1,5 +1,5 @@
 {
-    "version": "1.5.12",
+    "version": "1.5.13",
     "name": "betterstack",
     "displayName": "Better Stack",
     "description": "A Pulumi package for managing Cloud, errors, incidents and telemetry resources in Better Stack.",
@@ -1335,7 +1335,7 @@
                 },
                 "sourceVariable": {
                     "type": "string",
-                    "description": "The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.\n"
+                    "description": "The sources the query reads, as a 'source' variable's name such as 'source', or `source:` with specific sources such as `source:1729445:exceptions`. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to 'source'.\n"
                 },
                 "sqlQuery": {
                     "type": "string",
@@ -2867,7 +2867,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Selected sources of a source variable. Source IDs in \u003cspan pulumi-lang-nodejs=\"`values`\" pulumi-lang-dotnet=\"`Values`\" pulumi-lang-go=\"`values`\" pulumi-lang-python=\"`values`\" pulumi-lang-yaml=\"`values`\" pulumi-lang-java=\"`values`\" pulumi-lang-hcl=\"`values`\"\u003e`values`\u003c/span\u003e set them.\n"
+                    "description": "Sources picked with their data type, as `\u003csource_id\u003e:\u003ctype\u003e` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in \u003cspan pulumi-lang-nodejs=\"`values`\" pulumi-lang-dotnet=\"`Values`\" pulumi-lang-go=\"`values`\" pulumi-lang-python=\"`values`\" pulumi-lang-yaml=\"`values`\" pulumi-lang-java=\"`values`\" pulumi-lang-hcl=\"`values`\"\u003e`values`\u003c/span\u003e.\n"
                 },
                 "filters": {
                     "type": "array",
@@ -4080,7 +4080,7 @@
                 },
                 "sourceVariable": {
                     "type": "string",
-                    "description": "The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources. Defaults to 'source' on create. Omitted when not set.\n"
+                    "description": "The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `\u003csource_id\u003e:\u003ctype\u003e`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.\n"
                 },
                 "sqlQuery": {
                     "type": "string",
@@ -5096,7 +5096,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Selected sources of a 'source' variable. Source IDs in \u003cspan pulumi-lang-nodejs=\"`values`\" pulumi-lang-dotnet=\"`Values`\" pulumi-lang-go=\"`values`\" pulumi-lang-python=\"`values`\" pulumi-lang-yaml=\"`values`\" pulumi-lang-java=\"`values`\" pulumi-lang-hcl=\"`values`\"\u003e`values`\u003c/span\u003e set them.\n"
+                    "description": "Sources picked with their data type, as `\u003csource_id\u003e:\u003ctype\u003e` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in \u003cspan pulumi-lang-nodejs=\"`values`\" pulumi-lang-dotnet=\"`Values`\" pulumi-lang-go=\"`values`\" pulumi-lang-python=\"`values`\" pulumi-lang-yaml=\"`values`\" pulumi-lang-java=\"`values`\" pulumi-lang-hcl=\"`values`\"\u003e`values`\u003c/span\u003e.\n"
                 },
                 "filters": {
                     "type": "array",
@@ -12182,7 +12182,7 @@
                 },
                 "sourceVariable": {
                     "type": "string",
-                    "description": "The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.\n"
+                    "description": "The sources the query reads, as a 'source' variable's name such as 'source', or `source:` with specific sources such as `source:1729445:exceptions`. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to 'source'.\n"
                 },
                 "sqlQuery": {
                     "type": "string",
@@ -13736,7 +13736,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Selected sources of a source variable. Source IDs in \u003cspan pulumi-lang-nodejs=\"`values`\" pulumi-lang-dotnet=\"`Values`\" pulumi-lang-go=\"`values`\" pulumi-lang-python=\"`values`\" pulumi-lang-yaml=\"`values`\" pulumi-lang-java=\"`values`\" pulumi-lang-hcl=\"`values`\"\u003e`values`\u003c/span\u003e set them.\n"
+                    "description": "Sources picked with their data type, as `\u003csource_id\u003e:\u003ctype\u003e` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in \u003cspan pulumi-lang-nodejs=\"`values`\" pulumi-lang-dotnet=\"`Values`\" pulumi-lang-go=\"`values`\" pulumi-lang-python=\"`values`\" pulumi-lang-yaml=\"`values`\" pulumi-lang-java=\"`values`\" pulumi-lang-hcl=\"`values`\"\u003e`values`\u003c/span\u003e.\n"
                 },
                 "filters": {
                     "type": "array",
@@ -14995,7 +14995,7 @@
                 },
                 "sourceVariable": {
                     "type": "string",
-                    "description": "The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources. Defaults to 'source' on create. Omitted when not set.\n"
+                    "description": "The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `\u003csource_id\u003e:\u003ctype\u003e`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.\n"
                 },
                 "sqlQuery": {
                     "type": "string",
@@ -16023,7 +16023,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Selected sources of a 'source' variable. Source IDs in \u003cspan pulumi-lang-nodejs=\"`values`\" pulumi-lang-dotnet=\"`Values`\" pulumi-lang-go=\"`values`\" pulumi-lang-python=\"`values`\" pulumi-lang-yaml=\"`values`\" pulumi-lang-java=\"`values`\" pulumi-lang-hcl=\"`values`\"\u003e`values`\u003c/span\u003e set them.\n"
+                    "description": "Sources picked with their data type, as `\u003csource_id\u003e:\u003ctype\u003e` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in \u003cspan pulumi-lang-nodejs=\"`values`\" pulumi-lang-dotnet=\"`Values`\" pulumi-lang-go=\"`values`\" pulumi-lang-python=\"`values`\" pulumi-lang-yaml=\"`values`\" pulumi-lang-java=\"`values`\" pulumi-lang-hcl=\"`values`\"\u003e`values`\u003c/span\u003e.\n"
                 },
                 "filters": {
                     "type": "array",
@@ -23546,7 +23546,7 @@
                 },
                 "sourceVariable": {
                     "type": "string",
-                    "description": "The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the \u003cspan pulumi-lang-nodejs=\"`sourceVariable`\" pulumi-lang-dotnet=\"`SourceVariable`\" pulumi-lang-go=\"`sourceVariable`\" pulumi-lang-python=\"`source_variable`\" pulumi-lang-yaml=\"`sourceVariable`\" pulumi-lang-java=\"`sourceVariable`\" pulumi-lang-hcl=\"`source_variable`\"\u003e`sourceVariable`\u003c/span\u003e and 'platforms_single_source' modes, the value must start with `source:`.\n"
+                    "description": "The sources the alert runs on, as `source:` followed by comma-separated source table names or `\u003csource_id\u003e:\u003ctype\u003e` entries, such as `source:1729445:exceptions`, or null when none is set. With the \u003cspan pulumi-lang-nodejs=\"`sourceVariable`\" pulumi-lang-dotnet=\"`SourceVariable`\" pulumi-lang-go=\"`sourceVariable`\" pulumi-lang-python=\"`source_variable`\" pulumi-lang-yaml=\"`sourceVariable`\" pulumi-lang-java=\"`sourceVariable`\" pulumi-lang-hcl=\"`source_variable`\"\u003e`sourceVariable`\u003c/span\u003e and 'platforms_single_source' modes, the value must start with `source:`.\n"
                 },
                 "stringValue": {
                     "type": "string",
@@ -23800,7 +23800,7 @@
                 },
                 "sourceVariable": {
                     "type": "string",
-                    "description": "The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the \u003cspan pulumi-lang-nodejs=\"`sourceVariable`\" pulumi-lang-dotnet=\"`SourceVariable`\" pulumi-lang-go=\"`sourceVariable`\" pulumi-lang-python=\"`source_variable`\" pulumi-lang-yaml=\"`sourceVariable`\" pulumi-lang-java=\"`sourceVariable`\" pulumi-lang-hcl=\"`source_variable`\"\u003e`sourceVariable`\u003c/span\u003e and 'platforms_single_source' modes, the value must start with `source:`.\n"
+                    "description": "The sources the alert runs on, as `source:` followed by comma-separated source table names or `\u003csource_id\u003e:\u003ctype\u003e` entries, such as `source:1729445:exceptions`, or null when none is set. With the \u003cspan pulumi-lang-nodejs=\"`sourceVariable`\" pulumi-lang-dotnet=\"`SourceVariable`\" pulumi-lang-go=\"`sourceVariable`\" pulumi-lang-python=\"`source_variable`\" pulumi-lang-yaml=\"`sourceVariable`\" pulumi-lang-java=\"`sourceVariable`\" pulumi-lang-hcl=\"`source_variable`\"\u003e`sourceVariable`\u003c/span\u003e and 'platforms_single_source' modes, the value must start with `source:`.\n"
                 },
                 "stringValue": {
                     "type": "string",
@@ -24030,7 +24030,7 @@
                     },
                     "sourceVariable": {
                         "type": "string",
-                        "description": "The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the \u003cspan pulumi-lang-nodejs=\"`sourceVariable`\" pulumi-lang-dotnet=\"`SourceVariable`\" pulumi-lang-go=\"`sourceVariable`\" pulumi-lang-python=\"`source_variable`\" pulumi-lang-yaml=\"`sourceVariable`\" pulumi-lang-java=\"`sourceVariable`\" pulumi-lang-hcl=\"`source_variable`\"\u003e`sourceVariable`\u003c/span\u003e and 'platforms_single_source' modes, the value must start with `source:`.\n"
+                        "description": "The sources the alert runs on, as `source:` followed by comma-separated source table names or `\u003csource_id\u003e:\u003ctype\u003e` entries, such as `source:1729445:exceptions`, or null when none is set. With the \u003cspan pulumi-lang-nodejs=\"`sourceVariable`\" pulumi-lang-dotnet=\"`SourceVariable`\" pulumi-lang-go=\"`sourceVariable`\" pulumi-lang-python=\"`source_variable`\" pulumi-lang-yaml=\"`sourceVariable`\" pulumi-lang-java=\"`sourceVariable`\" pulumi-lang-hcl=\"`source_variable`\"\u003e`sourceVariable`\u003c/span\u003e and 'platforms_single_source' modes, the value must start with `source:`.\n"
                     },
                     "stringValue": {
                         "type": "string",

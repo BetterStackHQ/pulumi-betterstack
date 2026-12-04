@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ExplorationVariableStructuredValue {
     /**
-     * @return Selected sources of a &#39;source&#39; variable. Source IDs in `values` set them.
+     * @return Sources picked with their data type, as `&lt;source_id&gt;:&lt;type&gt;` such as `1729445:exceptions`. Source IDs on their own, such as &#39;1729445&#39;, go in `values`.
      * 
      */
     private @Nullable List<String> canonicalSourceIds;
@@ -36,7 +36,7 @@ public final class ExplorationVariableStructuredValue {
 
     private ExplorationVariableStructuredValue() {}
     /**
-     * @return Selected sources of a &#39;source&#39; variable. Source IDs in `values` set them.
+     * @return Sources picked with their data type, as `&lt;source_id&gt;:&lt;type&gt;` such as `1729445:exceptions`. Source IDs on their own, such as &#39;1729445&#39;, go in `values`.
      * 
      */
     public List<String> canonicalSourceIds() {

@@ -18,14 +18,14 @@ public final class DashboardVariableStructuredValueArgs extends com.pulumi.resou
     public static final DashboardVariableStructuredValueArgs Empty = new DashboardVariableStructuredValueArgs();
 
     /**
-     * Selected sources of a source variable. Source IDs in `values` set them.
+     * Sources picked with their data type, as `&lt;source_id&gt;:&lt;type&gt;` such as `1729445:exceptions`. Source IDs on their own, such as &#39;1729445&#39;, go in `values`.
      * 
      */
     @Import(name="canonicalSourceIds")
     private @Nullable Output<List<String>> canonicalSourceIds;
 
     /**
-     * @return Selected sources of a source variable. Source IDs in `values` set them.
+     * @return Sources picked with their data type, as `&lt;source_id&gt;:&lt;type&gt;` such as `1729445:exceptions`. Source IDs on their own, such as &#39;1729445&#39;, go in `values`.
      * 
      */
     public Optional<Output<List<String>>> canonicalSourceIds() {
@@ -105,7 +105,7 @@ public final class DashboardVariableStructuredValueArgs extends com.pulumi.resou
         }
 
         /**
-         * @param canonicalSourceIds Selected sources of a source variable. Source IDs in `values` set them.
+         * @param canonicalSourceIds Sources picked with their data type, as `&lt;source_id&gt;:&lt;type&gt;` such as `1729445:exceptions`. Source IDs on their own, such as &#39;1729445&#39;, go in `values`.
          * 
          * @return builder
          * 
@@ -116,7 +116,7 @@ public final class DashboardVariableStructuredValueArgs extends com.pulumi.resou
         }
 
         /**
-         * @param canonicalSourceIds Selected sources of a source variable. Source IDs in `values` set them.
+         * @param canonicalSourceIds Sources picked with their data type, as `&lt;source_id&gt;:&lt;type&gt;` such as `1729445:exceptions`. Source IDs on their own, such as &#39;1729445&#39;, go in `values`.
          * 
          * @return builder
          * 
@@ -126,7 +126,7 @@ public final class DashboardVariableStructuredValueArgs extends com.pulumi.resou
         }
 
         /**
-         * @param canonicalSourceIds Selected sources of a source variable. Source IDs in `values` set them.
+         * @param canonicalSourceIds Sources picked with their data type, as `&lt;source_id&gt;:&lt;type&gt;` such as `1729445:exceptions`. Source IDs on their own, such as &#39;1729445&#39;, go in `values`.
          * 
          * @return builder
          * 

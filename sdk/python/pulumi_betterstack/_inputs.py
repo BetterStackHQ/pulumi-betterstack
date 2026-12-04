@@ -3794,7 +3794,7 @@ class DashboardChartQueryArgsDict(TypedDict):
     """
     source_variable: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.
+    The sources the query reads, as a 'source' variable's name such as 'source', or `source:` with specific sources such as `source:1729445:exceptions`. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to 'source'.
     """
     sql_query: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -3854,7 +3854,7 @@ class DashboardChartQueryArgs:
         :param pulumi.Input[Sequence[pulumi.Input['DashboardChartQueryPointSizeArgs']]] point_size: Point size blocks of a 'query_builder' or 'tail_query_builder' query. Left out when not set. Read-only.
         :param pulumi.Input[_builtins.str] pql_query: PQL source of a 'pql_expression' query. Read-only.
         :param pulumi.Input[_builtins.str] query_type: The query's type. You can write 'sql_expression', 'tail_query' and `static_text` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnel_query`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
-        :param pulumi.Input[_builtins.str] source_variable: The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.
+        :param pulumi.Input[_builtins.str] source_variable: The sources the query reads, as a 'source' variable's name such as 'source', or `source:` with specific sources such as `source:1729445:exceptions`. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to 'source'.
         :param pulumi.Input[_builtins.str] sql_query: The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnel_query` queries.
         :param pulumi.Input[_builtins.str] static_text: The Markdown text a `static_text` query shows. Left out when not set.
         :param pulumi.Input[Sequence[pulumi.Input['DashboardChartQueryWhereArgs']]] where: Where blocks of a 'query_builder' or 'tail_query_builder' query, as an empty list when there are none. Read-only.
@@ -4035,7 +4035,7 @@ class DashboardChartQueryArgs:
     @pulumi.getter(name="sourceVariable")
     def source_variable(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.
+        The sources the query reads, as a 'source' variable's name such as 'source', or `source:` with specific sources such as `source:1729445:exceptions`. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to 'source'.
         """
         return pulumi.get(self, "source_variable")
 
@@ -9008,7 +9008,7 @@ class DashboardVariableFilterArgs:
 class DashboardVariableStructuredValueArgsDict(TypedDict):
     canonical_source_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    Selected sources of a source variable. Source IDs in `values` set them.
+    Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in `values`.
     """
     filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DashboardVariableStructuredValueFilterArgsDict']]]]]
     """
@@ -9031,7 +9031,7 @@ class DashboardVariableStructuredValueArgs:
                  selected_label: pulumi.Input[Optional[_builtins.str]] = None,
                  service_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] canonical_source_ids: Selected sources of a source variable. Source IDs in `values` set them.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] canonical_source_ids: Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in `values`.
         :param pulumi.Input[Sequence[pulumi.Input['DashboardVariableStructuredValueFilterArgs']]] filters: Saved filters, each a label and the SQL that lists its values.
         :param pulumi.Input[_builtins.str] selected_label: Label of the selected value.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] service_ids: Selected services of a source variable.
@@ -9049,7 +9049,7 @@ class DashboardVariableStructuredValueArgs:
     @pulumi.getter(name="canonicalSourceIds")
     def canonical_source_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Selected sources of a source variable. Source IDs in `values` set them.
+        Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in `values`.
         """
         return pulumi.get(self, "canonical_source_ids")
 
@@ -12395,7 +12395,7 @@ class ExplorationQueryArgsDict(TypedDict):
     """
     source_variable: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources. Defaults to 'source' on create. Omitted when not set.
+    The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `<source_id>:<type>`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
     """
     sql_query: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -12455,7 +12455,7 @@ class ExplorationQueryArgs:
         :param pulumi.Input[Sequence[pulumi.Input['ExplorationQueryPointSizeArgs']]] point_size: Point size blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
         :param pulumi.Input[_builtins.str] pql_query: The PQL the query is written in. Present only for 'pql_expression' queries.
         :param pulumi.Input[_builtins.str] query_type: Query type. A read-only query can't be edited, only replaced with a writable one. Responses can also hold 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the web app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `static_text`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. Read-only. 'tail_query_builder': A tail chart's query made in the query builder. Read-only. 'query_builder': A query made in the query builder. Read-only. `funnel_query`: A funnel's one query. You can write it through the API.
-        :param pulumi.Input[_builtins.str] source_variable: The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources. Defaults to 'source' on create. Omitted when not set.
+        :param pulumi.Input[_builtins.str] source_variable: The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `<source_id>:<type>`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
         :param pulumi.Input[_builtins.str] sql_query: The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnel_query` queries, and omitted when not set. Read-only except for 'sql_expression'.
         :param pulumi.Input[_builtins.str] static_text: The query's Markdown content. Present only for `static_text` queries, and omitted when not set.
         :param pulumi.Input[Sequence[pulumi.Input['ExplorationQueryWhereArgs']]] where: Where blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
@@ -12636,7 +12636,7 @@ class ExplorationQueryArgs:
     @pulumi.getter(name="sourceVariable")
     def source_variable(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources. Defaults to 'source' on create. Omitted when not set.
+        The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `<source_id>:<type>`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
         """
         return pulumi.get(self, "source_variable")
 
@@ -15945,7 +15945,7 @@ class ExplorationVariableFilterArgs:
 class ExplorationVariableStructuredValueArgsDict(TypedDict):
     canonical_source_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    Selected sources of a 'source' variable. Source IDs in `values` set them.
+    Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in `values`.
     """
     filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ExplorationVariableStructuredValueFilterArgsDict']]]]]
     """
@@ -15968,7 +15968,7 @@ class ExplorationVariableStructuredValueArgs:
                  selected_label: pulumi.Input[Optional[_builtins.str]] = None,
                  service_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] canonical_source_ids: Selected sources of a 'source' variable. Source IDs in `values` set them.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] canonical_source_ids: Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in `values`.
         :param pulumi.Input[Sequence[pulumi.Input['ExplorationVariableStructuredValueFilterArgs']]] filters: Saved filters, each a label and the SQL that lists its values.
         :param pulumi.Input[_builtins.str] selected_label: Label of the selected value.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] service_ids: Selected services of a 'source' variable.
@@ -15986,7 +15986,7 @@ class ExplorationVariableStructuredValueArgs:
     @pulumi.getter(name="canonicalSourceIds")
     def canonical_source_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Selected sources of a 'source' variable. Source IDs in `values` set them.
+        Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in `values`.
         """
         return pulumi.get(self, "canonical_source_ids")
 

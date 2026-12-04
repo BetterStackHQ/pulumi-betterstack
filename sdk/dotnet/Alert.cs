@@ -290,7 +290,7 @@ namespace Pulumi.BetterStack
         public Output<ImmutableArray<string>> SourcePlatforms { get; private set; } = null!;
 
         /// <summary>
-        /// The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `SourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
+        /// The sources the alert runs on, as `source:` followed by comma-separated source table names or `&lt;source_id&gt;:&lt;type&gt;` entries, such as `source:1729445:exceptions`, or null when none is set. With the `SourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
         /// </summary>
         [Output("sourceVariable")]
         public Output<string> SourceVariable { get; private set; } = null!;
@@ -595,7 +595,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `SourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
+        /// The sources the alert runs on, as `source:` followed by comma-separated source table names or `&lt;source_id&gt;:&lt;type&gt;` entries, such as `source:1729445:exceptions`, or null when none is set. With the `SourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
         /// </summary>
         [Input("sourceVariable")]
         public Input<string>? SourceVariable { get; set; }
@@ -873,7 +873,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `SourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
+        /// The sources the alert runs on, as `source:` followed by comma-separated source table names or `&lt;source_id&gt;:&lt;type&gt;` entries, such as `source:1729445:exceptions`, or null when none is set. With the `SourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
         /// </summary>
         [Input("sourceVariable")]
         public Input<string>? SourceVariable { get; set; }

@@ -94,7 +94,7 @@ class AlertArgs:
         :param pulumi.Input[_builtins.bool] sms: Trigger SMS alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without SMS alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         :param pulumi.Input[Union[_builtins.str, 'AlertSourceMode']] source_mode: How the alert picks its sources. Defaults to 'source_variable'. `source_variable`: Runs on the sources in `source_variable`. 'platforms_single_source': Runs on the one source in `source_variable`, limited to `source_platforms`. 'platforms_all_sources': Runs on every source that matches `source_platforms`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_platforms: Platforms that limit the sources and services the alert runs on, for the 'platforms_single_source' and 'platforms_all_sources' source modes. Defaults to `[]`.
-        :param pulumi.Input[_builtins.str] source_variable: The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `source_variable` and 'platforms_single_source' modes, the value must start with `source:`.
+        :param pulumi.Input[_builtins.str] source_variable: The sources the alert runs on, as `source:` followed by comma-separated source table names or `<source_id>:<type>` entries, such as `source:1729445:exceptions`, or null when none is set. With the `source_variable` and 'platforms_single_source' modes, the value must start with `source:`.
         :param pulumi.Input[_builtins.str] string_value: The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and is null. Returned for threshold alerts only.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the alert's dashboard or exploration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.float] value: The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `string_value`. Creating a threshold or relative alert needs `value` or `string_value`. Left out for 'anomaly_rrcf' alerts.
@@ -561,7 +561,7 @@ class AlertArgs:
     @pulumi.getter(name="sourceVariable")
     def source_variable(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `source_variable` and 'platforms_single_source' modes, the value must start with `source:`.
+        The sources the alert runs on, as `source:` followed by comma-separated source table names or `<source_id>:<type>` entries, such as `source:1729445:exceptions`, or null when none is set. With the `source_variable` and 'platforms_single_source' modes, the value must start with `source:`.
         """
         return pulumi.get(self, "source_variable")
 
@@ -698,7 +698,7 @@ class _AlertState:
         :param pulumi.Input[_builtins.bool] sms: Trigger SMS alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without SMS alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         :param pulumi.Input[Union[_builtins.str, 'AlertSourceMode']] source_mode: How the alert picks its sources. Defaults to 'source_variable'. `source_variable`: Runs on the sources in `source_variable`. 'platforms_single_source': Runs on the one source in `source_variable`, limited to `source_platforms`. 'platforms_all_sources': Runs on every source that matches `source_platforms`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_platforms: Platforms that limit the sources and services the alert runs on, for the 'platforms_single_source' and 'platforms_all_sources' source modes. Defaults to `[]`.
-        :param pulumi.Input[_builtins.str] source_variable: The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `source_variable` and 'platforms_single_source' modes, the value must start with `source:`.
+        :param pulumi.Input[_builtins.str] source_variable: The sources the alert runs on, as `source:` followed by comma-separated source table names or `<source_id>:<type>` entries, such as `source:1729445:exceptions`, or null when none is set. With the `source_variable` and 'platforms_single_source' modes, the value must start with `source:`.
         :param pulumi.Input[_builtins.str] string_value: The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and is null. Returned for threshold alerts only.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the alert's dashboard or exploration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] updated_at: When the alert was last updated.
@@ -1198,7 +1198,7 @@ class _AlertState:
     @pulumi.getter(name="sourceVariable")
     def source_variable(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `source_variable` and 'platforms_single_source' modes, the value must start with `source:`.
+        The sources the alert runs on, as `source:` followed by comma-separated source table names or `<source_id>:<type>` entries, such as `source:1729445:exceptions`, or null when none is set. With the `source_variable` and 'platforms_single_source' modes, the value must start with `source:`.
         """
         return pulumi.get(self, "source_variable")
 
@@ -1397,7 +1397,7 @@ class Alert(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] sms: Trigger SMS alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without SMS alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         :param pulumi.Input[Union[_builtins.str, 'AlertSourceMode']] source_mode: How the alert picks its sources. Defaults to 'source_variable'. `source_variable`: Runs on the sources in `source_variable`. 'platforms_single_source': Runs on the one source in `source_variable`, limited to `source_platforms`. 'platforms_all_sources': Runs on every source that matches `source_platforms`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_platforms: Platforms that limit the sources and services the alert runs on, for the 'platforms_single_source' and 'platforms_all_sources' source modes. Defaults to `[]`.
-        :param pulumi.Input[_builtins.str] source_variable: The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `source_variable` and 'platforms_single_source' modes, the value must start with `source:`.
+        :param pulumi.Input[_builtins.str] source_variable: The sources the alert runs on, as `source:` followed by comma-separated source table names or `<source_id>:<type>` entries, such as `source:1729445:exceptions`, or null when none is set. With the `source_variable` and 'platforms_single_source' modes, the value must start with `source:`.
         :param pulumi.Input[_builtins.str] string_value: The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and is null. Returned for threshold alerts only.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the alert's dashboard or exploration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.float] value: The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `string_value`. Creating a threshold or relative alert needs `value` or `string_value`. Left out for 'anomaly_rrcf' alerts.
@@ -1657,7 +1657,7 @@ class Alert(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] sms: Trigger SMS alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without SMS alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         :param pulumi.Input[Union[_builtins.str, 'AlertSourceMode']] source_mode: How the alert picks its sources. Defaults to 'source_variable'. `source_variable`: Runs on the sources in `source_variable`. 'platforms_single_source': Runs on the one source in `source_variable`, limited to `source_platforms`. 'platforms_all_sources': Runs on every source that matches `source_platforms`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_platforms: Platforms that limit the sources and services the alert runs on, for the 'platforms_single_source' and 'platforms_all_sources' source modes. Defaults to `[]`.
-        :param pulumi.Input[_builtins.str] source_variable: The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `source_variable` and 'platforms_single_source' modes, the value must start with `source:`.
+        :param pulumi.Input[_builtins.str] source_variable: The sources the alert runs on, as `source:` followed by comma-separated source table names or `<source_id>:<type>` entries, such as `source:1729445:exceptions`, or null when none is set. With the `source_variable` and 'platforms_single_source' modes, the value must start with `source:`.
         :param pulumi.Input[_builtins.str] string_value: The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and is null. Returned for threshold alerts only.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the alert's dashboard or exploration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] updated_at: When the alert was last updated.
@@ -1986,7 +1986,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter(name="sourceVariable")
     def source_variable(self) -> pulumi.Output[_builtins.str]:
         """
-        The sources the alert runs on, as `source:` followed by comma-separated source table names, or null when none is set. With the `source_variable` and 'platforms_single_source' modes, the value must start with `source:`.
+        The sources the alert runs on, as `source:` followed by comma-separated source table names or `<source_id>:<type>` entries, such as `source:1729445:exceptions`, or null when none is set. With the `source_variable` and 'platforms_single_source' modes, the value must start with `source:`.
         """
         return pulumi.get(self, "source_variable")
 

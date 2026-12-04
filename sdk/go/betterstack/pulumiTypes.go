@@ -5631,7 +5631,7 @@ type DashboardChartQuery struct {
 	PqlQuery *string `pulumi:"pqlQuery"`
 	// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
 	QueryType *string `pulumi:"queryType"`
-	// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.
+	// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` with specific sources such as `source:1729445:exceptions`. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to 'source'.
 	SourceVariable *string `pulumi:"sourceVariable"`
 	// The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries.
 	SqlQuery *string `pulumi:"sqlQuery"`
@@ -5681,7 +5681,7 @@ type DashboardChartQueryArgs struct {
 	PqlQuery pulumi.StringPtrInput `pulumi:"pqlQuery"`
 	// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
 	QueryType pulumi.StringPtrInput `pulumi:"queryType"`
-	// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.
+	// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` with specific sources such as `source:1729445:exceptions`. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to 'source'.
 	SourceVariable pulumi.StringPtrInput `pulumi:"sourceVariable"`
 	// The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries.
 	SqlQuery pulumi.StringPtrInput `pulumi:"sqlQuery"`
@@ -5803,7 +5803,7 @@ func (o DashboardChartQueryOutput) QueryType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DashboardChartQuery) *string { return v.QueryType }).(pulumi.StringPtrOutput)
 }
 
-// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.
+// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` with specific sources such as `source:1729445:exceptions`. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to 'source'.
 func (o DashboardChartQueryOutput) SourceVariable() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DashboardChartQuery) *string { return v.SourceVariable }).(pulumi.StringPtrOutput)
 }
@@ -10564,7 +10564,7 @@ func (o DashboardVariableFilterArrayOutput) Index(i pulumi.IntInput) DashboardVa
 }
 
 type DashboardVariableStructuredValue struct {
-	// Selected sources of a source variable. Source IDs in `values` set them.
+	// Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in `values`.
 	CanonicalSourceIds []string `pulumi:"canonicalSourceIds"`
 	// Saved filters, each a label and the SQL that lists its values.
 	Filters []DashboardVariableStructuredValueFilter `pulumi:"filters"`
@@ -10586,7 +10586,7 @@ type DashboardVariableStructuredValueInput interface {
 }
 
 type DashboardVariableStructuredValueArgs struct {
-	// Selected sources of a source variable. Source IDs in `values` set them.
+	// Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in `values`.
 	CanonicalSourceIds pulumi.StringArrayInput `pulumi:"canonicalSourceIds"`
 	// Saved filters, each a label and the SQL that lists its values.
 	Filters DashboardVariableStructuredValueFilterArrayInput `pulumi:"filters"`
@@ -10673,7 +10673,7 @@ func (o DashboardVariableStructuredValueOutput) ToDashboardVariableStructuredVal
 	}).(DashboardVariableStructuredValuePtrOutput)
 }
 
-// Selected sources of a source variable. Source IDs in `values` set them.
+// Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in `values`.
 func (o DashboardVariableStructuredValueOutput) CanonicalSourceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DashboardVariableStructuredValue) []string { return v.CanonicalSourceIds }).(pulumi.StringArrayOutput)
 }
@@ -10717,7 +10717,7 @@ func (o DashboardVariableStructuredValuePtrOutput) Elem() DashboardVariableStruc
 	}).(DashboardVariableStructuredValueOutput)
 }
 
-// Selected sources of a source variable. Source IDs in `values` set them.
+// Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in `values`.
 func (o DashboardVariableStructuredValuePtrOutput) CanonicalSourceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *DashboardVariableStructuredValue) []string {
 		if v == nil {
@@ -15366,7 +15366,7 @@ type ExplorationQuery struct {
 	PqlQuery *string `pulumi:"pqlQuery"`
 	// Query type. A read-only query can't be edited, only replaced with a writable one. Responses can also hold 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the web app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `staticText`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. Read-only. 'tail_query_builder': A tail chart's query made in the query builder. Read-only. 'query_builder': A query made in the query builder. Read-only. `funnelQuery`: A funnel's one query. You can write it through the API.
 	QueryType *string `pulumi:"queryType"`
-	// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources. Defaults to 'source' on create. Omitted when not set.
+	// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `<source_id>:<type>`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
 	SourceVariable *string `pulumi:"sourceVariable"`
 	// The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries, and omitted when not set. Read-only except for 'sql_expression'.
 	SqlQuery *string `pulumi:"sqlQuery"`
@@ -15416,7 +15416,7 @@ type ExplorationQueryArgs struct {
 	PqlQuery pulumi.StringPtrInput `pulumi:"pqlQuery"`
 	// Query type. A read-only query can't be edited, only replaced with a writable one. Responses can also hold 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the web app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `staticText`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. Read-only. 'tail_query_builder': A tail chart's query made in the query builder. Read-only. 'query_builder': A query made in the query builder. Read-only. `funnelQuery`: A funnel's one query. You can write it through the API.
 	QueryType pulumi.StringPtrInput `pulumi:"queryType"`
-	// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources. Defaults to 'source' on create. Omitted when not set.
+	// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `<source_id>:<type>`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
 	SourceVariable pulumi.StringPtrInput `pulumi:"sourceVariable"`
 	// The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries, and omitted when not set. Read-only except for 'sql_expression'.
 	SqlQuery pulumi.StringPtrInput `pulumi:"sqlQuery"`
@@ -15538,7 +15538,7 @@ func (o ExplorationQueryOutput) QueryType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ExplorationQuery) *string { return v.QueryType }).(pulumi.StringPtrOutput)
 }
 
-// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources. Defaults to 'source' on create. Omitted when not set.
+// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `<source_id>:<type>`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
 func (o ExplorationQueryOutput) SourceVariable() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ExplorationQuery) *string { return v.SourceVariable }).(pulumi.StringPtrOutput)
 }
@@ -18341,7 +18341,7 @@ func (o ExplorationVariableFilterArrayOutput) Index(i pulumi.IntInput) Explorati
 }
 
 type ExplorationVariableStructuredValue struct {
-	// Selected sources of a 'source' variable. Source IDs in `values` set them.
+	// Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in `values`.
 	CanonicalSourceIds []string `pulumi:"canonicalSourceIds"`
 	// Saved filters, each a label and the SQL that lists its values.
 	Filters []ExplorationVariableStructuredValueFilter `pulumi:"filters"`
@@ -18363,7 +18363,7 @@ type ExplorationVariableStructuredValueInput interface {
 }
 
 type ExplorationVariableStructuredValueArgs struct {
-	// Selected sources of a 'source' variable. Source IDs in `values` set them.
+	// Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in `values`.
 	CanonicalSourceIds pulumi.StringArrayInput `pulumi:"canonicalSourceIds"`
 	// Saved filters, each a label and the SQL that lists its values.
 	Filters ExplorationVariableStructuredValueFilterArrayInput `pulumi:"filters"`
@@ -18450,7 +18450,7 @@ func (o ExplorationVariableStructuredValueOutput) ToExplorationVariableStructure
 	}).(ExplorationVariableStructuredValuePtrOutput)
 }
 
-// Selected sources of a 'source' variable. Source IDs in `values` set them.
+// Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in `values`.
 func (o ExplorationVariableStructuredValueOutput) CanonicalSourceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ExplorationVariableStructuredValue) []string { return v.CanonicalSourceIds }).(pulumi.StringArrayOutput)
 }
@@ -18496,7 +18496,7 @@ func (o ExplorationVariableStructuredValuePtrOutput) Elem() ExplorationVariableS
 	}).(ExplorationVariableStructuredValueOutput)
 }
 
-// Selected sources of a 'source' variable. Source IDs in `values` set them.
+// Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in `values`.
 func (o ExplorationVariableStructuredValuePtrOutput) CanonicalSourceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ExplorationVariableStructuredValue) []string {
 		if v == nil {
@@ -42138,7 +42138,7 @@ type GetDashboardChartQuery struct {
 	PqlQuery string `pulumi:"pqlQuery"`
 	// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
 	QueryType string `pulumi:"queryType"`
-	// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.
+	// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` with specific sources such as `source:1729445:exceptions`. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to 'source'.
 	SourceVariable string `pulumi:"sourceVariable"`
 	// The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries.
 	SqlQuery string `pulumi:"sqlQuery"`
@@ -42188,7 +42188,7 @@ type GetDashboardChartQueryArgs struct {
 	PqlQuery pulumi.StringInput `pulumi:"pqlQuery"`
 	// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
 	QueryType pulumi.StringInput `pulumi:"queryType"`
-	// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.
+	// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` with specific sources such as `source:1729445:exceptions`. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to 'source'.
 	SourceVariable pulumi.StringInput `pulumi:"sourceVariable"`
 	// The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries.
 	SqlQuery pulumi.StringInput `pulumi:"sqlQuery"`
@@ -42310,7 +42310,7 @@ func (o GetDashboardChartQueryOutput) QueryType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDashboardChartQuery) string { return v.QueryType }).(pulumi.StringOutput)
 }
 
-// The sources the query reads, as the name of a 'source' variable, such as 'source', or a `source:` reference to specific sources. An 'sql_expression' query whose `FROM` names one 'source' variable of the dashboard reads that variable. Defaults to 'source'.
+// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` with specific sources such as `source:1729445:exceptions`. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to 'source'.
 func (o GetDashboardChartQueryOutput) SourceVariable() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDashboardChartQuery) string { return v.SourceVariable }).(pulumi.StringOutput)
 }
@@ -46204,7 +46204,7 @@ func (o GetDashboardVariableFilterArrayOutput) Index(i pulumi.IntInput) GetDashb
 }
 
 type GetDashboardVariableStructuredValue struct {
-	// Selected sources of a source variable. Source IDs in `values` set them.
+	// Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in `values`.
 	CanonicalSourceIds []string `pulumi:"canonicalSourceIds"`
 	// Saved filters, each a label and the SQL that lists its values.
 	Filters []GetDashboardVariableStructuredValueFilter `pulumi:"filters"`
@@ -46226,7 +46226,7 @@ type GetDashboardVariableStructuredValueInput interface {
 }
 
 type GetDashboardVariableStructuredValueArgs struct {
-	// Selected sources of a source variable. Source IDs in `values` set them.
+	// Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in `values`.
 	CanonicalSourceIds pulumi.StringArrayInput `pulumi:"canonicalSourceIds"`
 	// Saved filters, each a label and the SQL that lists its values.
 	Filters GetDashboardVariableStructuredValueFilterArrayInput `pulumi:"filters"`
@@ -46262,7 +46262,7 @@ func (o GetDashboardVariableStructuredValueOutput) ToGetDashboardVariableStructu
 	return o
 }
 
-// Selected sources of a source variable. Source IDs in `values` set them.
+// Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in `values`.
 func (o GetDashboardVariableStructuredValueOutput) CanonicalSourceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDashboardVariableStructuredValue) []string { return v.CanonicalSourceIds }).(pulumi.StringArrayOutput)
 }
@@ -49644,7 +49644,7 @@ type GetExplorationQuery struct {
 	PqlQuery string `pulumi:"pqlQuery"`
 	// Query type. A read-only query can't be edited, only replaced with a writable one. Responses can also hold 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the web app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `staticText`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. Read-only. 'tail_query_builder': A tail chart's query made in the query builder. Read-only. 'query_builder': A query made in the query builder. Read-only. `funnelQuery`: A funnel's one query. You can write it through the API.
 	QueryType string `pulumi:"queryType"`
-	// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources. Defaults to 'source' on create. Omitted when not set.
+	// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `<source_id>:<type>`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
 	SourceVariable string `pulumi:"sourceVariable"`
 	// The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries, and omitted when not set. Read-only except for 'sql_expression'.
 	SqlQuery string `pulumi:"sqlQuery"`
@@ -49694,7 +49694,7 @@ type GetExplorationQueryArgs struct {
 	PqlQuery pulumi.StringInput `pulumi:"pqlQuery"`
 	// Query type. A read-only query can't be edited, only replaced with a writable one. Responses can also hold 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the web app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `staticText`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. Read-only. 'tail_query_builder': A tail chart's query made in the query builder. Read-only. 'query_builder': A query made in the query builder. Read-only. `funnelQuery`: A funnel's one query. You can write it through the API.
 	QueryType pulumi.StringInput `pulumi:"queryType"`
-	// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources. Defaults to 'source' on create. Omitted when not set.
+	// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `<source_id>:<type>`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
 	SourceVariable pulumi.StringInput `pulumi:"sourceVariable"`
 	// The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries, and omitted when not set. Read-only except for 'sql_expression'.
 	SqlQuery pulumi.StringInput `pulumi:"sqlQuery"`
@@ -49816,7 +49816,7 @@ func (o GetExplorationQueryOutput) QueryType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExplorationQuery) string { return v.QueryType }).(pulumi.StringOutput)
 }
 
-// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources. Defaults to 'source' on create. Omitted when not set.
+// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `<source_id>:<type>`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
 func (o GetExplorationQueryOutput) SourceVariable() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExplorationQuery) string { return v.SourceVariable }).(pulumi.StringOutput)
 }
@@ -52409,7 +52409,7 @@ func (o GetExplorationVariableFilterArrayOutput) Index(i pulumi.IntInput) GetExp
 }
 
 type GetExplorationVariableStructuredValue struct {
-	// Selected sources of a 'source' variable. Source IDs in `values` set them.
+	// Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in `values`.
 	CanonicalSourceIds []string `pulumi:"canonicalSourceIds"`
 	// Saved filters, each a label and the SQL that lists its values.
 	Filters []GetExplorationVariableStructuredValueFilter `pulumi:"filters"`
@@ -52431,7 +52431,7 @@ type GetExplorationVariableStructuredValueInput interface {
 }
 
 type GetExplorationVariableStructuredValueArgs struct {
-	// Selected sources of a 'source' variable. Source IDs in `values` set them.
+	// Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in `values`.
 	CanonicalSourceIds pulumi.StringArrayInput `pulumi:"canonicalSourceIds"`
 	// Saved filters, each a label and the SQL that lists its values.
 	Filters GetExplorationVariableStructuredValueFilterArrayInput `pulumi:"filters"`
@@ -52467,7 +52467,7 @@ func (o GetExplorationVariableStructuredValueOutput) ToGetExplorationVariableStr
 	return o
 }
 
-// Selected sources of a 'source' variable. Source IDs in `values` set them.
+// Sources picked with their data type, as `<source_id>:<type>` such as `1729445:exceptions`. Source IDs on their own, such as '1729445', go in `values`.
 func (o GetExplorationVariableStructuredValueOutput) CanonicalSourceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetExplorationVariableStructuredValue) []string { return v.CanonicalSourceIds }).(pulumi.StringArrayOutput)
 }

@@ -58,7 +58,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string QueryType;
         /// <summary>
-        /// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources. Defaults to 'source' on create. Omitted when not set.
+        /// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `&lt;source_id&gt;:&lt;type&gt;`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
         /// </summary>
         public readonly string SourceVariable;
         /// <summary>

@@ -71,7 +71,7 @@ Read-Only:
 - `id` (String) The query's ID.
 - `query_type` (String) The query's type. You can write `sql_expression`, `tail_query` and `static_text` queries. Queries built in the web app's editor can also be `pql_expression`, `query_builder`, `tail_query_builder`, `funnel_query`, `promql_query`, `promql_v2_query` or `promql_via_llm`, and can't be written.
 - `name` (String) The query's name. Left out when the query has none.
-- `source_variable` (String) The sources the query reads, as the name of a `source` variable, such as `source`, or a `source:` reference to specific sources. An `sql_expression` query whose `FROM` names one `source` variable of the dashboard reads that variable. Defaults to `source`.
+- `source_variable` (String) The sources the query reads, as a `source` variable's name such as `source`, or `source:` with specific sources such as `source:1729445:exceptions`. An `sql_expression` query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to `source`.
 - `sql_query` (String) The SQL the query runs. Returned for `sql_expression`, `pql_expression`, `query_builder`, `tail_query_builder` and `funnel_query` queries.
 - `pql_query` (String) PQL source of a `pql_expression` query. Read-only.
 - `where_condition` (String) The filter of a `tail_query` or `tail_query_builder` query. Left out when not set.

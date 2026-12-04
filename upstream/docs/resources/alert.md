@@ -86,7 +86,7 @@ Configure exactly one of these: `dashboard_id` with `chart_id`, or `exploration_
 - `check_period` (Number, Computed) How often the alert is checked, in seconds. Not returned for `anomaly_rrcf` alerts. An update that sends `check_period` without `query_period` or `aggregation_interval` sets both of them to the same value. A create that leaves it out checks every `aggregation_interval`, or on a tail chart every 60 to 900 seconds, longer for a longer `query_period`.
 - `series_names` (List of String, Computed) The series the alert is limited to. An empty list means every series. Can't be combined with `series_names_except`. Setting either one replaces both.
 - `series_names_except` (List of String, Computed) The series the alert ignores while it watches every other series. Can't be combined with `series_names`, so it's empty when `series_names` is used. Setting either one replaces both.
-- `source_variable` (String, Computed) The sources the alert runs on, as `source:` followed by comma-separated source table names, or `null` when none is set. With the `source_variable` and `platforms_single_source` modes, the value must start with `source:`.
+- `source_variable` (String, Computed) The sources the alert runs on, as `source:` followed by comma-separated source table names or `<source_id>:<type>` entries, such as `source:1729445:exceptions`, or `null` when none is set. With the `source_variable` and `platforms_single_source` modes, the value must start with `source:`.
 - `source_mode` (String) How the alert picks its sources. Defaults to `source_variable`.
   - `source_variable`: Runs on the sources in `source_variable`.
   - `platforms_single_source`: Runs on the one source in `source_variable`, limited to `source_platforms`.
