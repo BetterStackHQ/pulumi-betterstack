@@ -2165,7 +2165,12 @@
             },
             "betterstack_image": {
                 "current": "betterstack:index/getImage:getImage",
-                "majorVersion": 1
+                "majorVersion": 1,
+                "fields": {
+                    "ssh_key_types": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "betterstack_incidents_amazon_sns_integration": {
                 "current": "betterstack:index/getIncidentsAmazonSnsIntegration:getIncidentsAmazonSnsIntegration",

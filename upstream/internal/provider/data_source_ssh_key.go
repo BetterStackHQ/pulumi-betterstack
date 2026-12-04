@@ -32,6 +32,7 @@ func (d *SshKeyDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 		Attributes: map[string]schema.Attribute{
 			"id":         schema.StringAttribute{Required: true, Description: "The ID of the SSH key to look up."},
 			"created_at": schema.StringAttribute{Computed: true, Description: "When the key was created."},
+			"key_type":   schema.StringAttribute{Computed: true, Description: "The type of the key, such as ssh-ed25519, which is the first word of public_key. A server accepts the key only when its image lists the type in ssh_key_types.", MarkdownDescription: "The type of the key, such as `ssh-ed25519`, which is the first word of `public_key`. A server accepts the key only when its image lists the type in `ssh_key_types`."},
 			"metadata":   schema.DynamicAttribute{Computed: true, Description: "Your own tags, as string keys and values. At most 10."},
 			"public_key": schema.StringAttribute{Computed: true, Description: "One OpenSSH public key, such as the contents of a .pub file. Never send a private key.", MarkdownDescription: "One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key."},
 			"server_ids": schema.SetAttribute{Computed: true, ElementType: types.StringType, Description: "The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can't get it."},

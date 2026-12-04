@@ -58,6 +58,8 @@ type SshKey struct {
 
 	// When the key was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
+	// The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+	KeyType pulumi.StringOutput `pulumi:"keyType"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 	Metadata pulumi.AnyOutput `pulumi:"metadata"`
 	// One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
@@ -113,6 +115,8 @@ func GetSshKey(ctx *pulumi.Context,
 type sshKeyState struct {
 	// When the key was created.
 	CreatedAt *string `pulumi:"createdAt"`
+	// The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+	KeyType *string `pulumi:"keyType"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 	Metadata interface{} `pulumi:"metadata"`
 	// One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
@@ -130,6 +134,8 @@ type sshKeyState struct {
 type SshKeyState struct {
 	// When the key was created.
 	CreatedAt pulumi.StringPtrInput
+	// The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+	KeyType pulumi.StringPtrInput
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 	Metadata pulumi.Input
 	// One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
@@ -265,6 +271,11 @@ func (o SshKeyOutput) ToSshKeyOutputWithContext(ctx context.Context) SshKeyOutpu
 // When the key was created.
 func (o SshKeyOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *SshKey) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+// The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+func (o SshKeyOutput) KeyType() pulumi.StringOutput {
+	return o.ApplyT(func(v *SshKey) pulumi.StringOutput { return v.KeyType }).(pulumi.StringOutput)
 }
 
 // Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.

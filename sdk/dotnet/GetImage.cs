@@ -131,15 +131,22 @@ namespace Pulumi.BetterStack
         /// The image's name, such as `ubuntu-26-04`. Send it as 'image' when you create a server.
         /// </summary>
         public readonly string Slug;
+        /// <summary>
+        /// The SSH key types you can sign in with on a server created from the image, such as `ssh-ed25519`. A server created from the image ignores an SSH key of a type that isn't in the list.
+        /// </summary>
+        public readonly ImmutableArray<string> SshKeyTypes;
 
         [OutputConstructor]
         private GetImageResult(
             string id,
 
-            string slug)
+            string slug,
+
+            ImmutableArray<string> sshKeyTypes)
         {
             Id = id;
             Slug = slug;
+            SshKeyTypes = sshKeyTypes;
         }
     }
 }

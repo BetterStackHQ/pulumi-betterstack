@@ -23,6 +23,11 @@ public final class GetSshKeyResult {
      */
     private String id;
     /**
+     * @return The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in &#39;ssh_key_types&#39;.
+     * 
+     */
+    private String keyType;
+    /**
      * @return Your own tags, as string keys and values. At most 10.
      * 
      */
@@ -67,6 +72,13 @@ public final class GetSshKeyResult {
      */
     public String id() {
         return this.id;
+    }
+    /**
+     * @return The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in &#39;ssh_key_types&#39;.
+     * 
+     */
+    public String keyType() {
+        return this.keyType;
     }
     /**
      * @return Your own tags, as string keys and values. At most 10.
@@ -122,6 +134,7 @@ public final class GetSshKeyResult {
     public static final class Builder {
         private String createdAt;
         private String id;
+        private String keyType;
         private Object metadata;
         private String publicKey;
         private List<String> serverIds;
@@ -133,6 +146,7 @@ public final class GetSshKeyResult {
     	      Objects.requireNonNull(defaults);
     	      this.createdAt = defaults.createdAt;
     	      this.id = defaults.id;
+    	      this.keyType = defaults.keyType;
     	      this.metadata = defaults.metadata;
     	      this.publicKey = defaults.publicKey;
     	      this.serverIds = defaults.serverIds;
@@ -155,6 +169,14 @@ public final class GetSshKeyResult {
               throw new MissingRequiredPropertyException("GetSshKeyResult", "id");
             }
             this.id = id;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder keyType(String keyType) {
+            if (keyType == null) {
+              throw new MissingRequiredPropertyException("GetSshKeyResult", "keyType");
+            }
+            this.keyType = keyType;
             return this;
         }
         @CustomType.Setter
@@ -212,6 +234,7 @@ public final class GetSshKeyResult {
             final var _resultValue = new GetSshKeyResult();
             _resultValue.createdAt = createdAt;
             _resultValue.id = id;
+            _resultValue.keyType = keyType;
             _resultValue.metadata = metadata;
             _resultValue.publicKey = publicKey;
             _resultValue.serverIds = serverIds;

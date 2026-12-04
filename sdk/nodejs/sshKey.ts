@@ -65,6 +65,10 @@ export class SshKey extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
     /**
+     * The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+     */
+    declare public /*out*/ readonly keyType: pulumi.Output<string>;
+    /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
     declare public readonly metadata: pulumi.Output<any>;
@@ -103,6 +107,7 @@ export class SshKey extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as SshKeyState | undefined;
             resourceInputs["createdAt"] = state?.createdAt;
+            resourceInputs["keyType"] = state?.keyType;
             resourceInputs["metadata"] = state?.metadata;
             resourceInputs["publicKey"] = state?.publicKey;
             resourceInputs["serverIds"] = state?.serverIds;
@@ -126,6 +131,7 @@ export class SshKey extends pulumi.CustomResource {
             resourceInputs["slug"] = args?.slug;
             resourceInputs["teamId"] = args?.teamId;
             resourceInputs["createdAt"] = undefined /*out*/;
+            resourceInputs["keyType"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -141,6 +147,10 @@ export interface SshKeyState {
      * When the key was created.
      */
     createdAt?: pulumi.Input<string | undefined>;
+    /**
+     * The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+     */
+    keyType?: pulumi.Input<string | undefined>;
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */

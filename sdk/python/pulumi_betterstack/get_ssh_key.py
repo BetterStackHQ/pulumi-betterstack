@@ -26,13 +26,16 @@ class GetSshKeyResult:
     """
     A collection of values returned by getSshKey.
     """
-    def __init__(__self__, created_at=None, id=None, metadata=None, public_key=None, server_ids=None, slug=None, team_id=None, updated_at=None):
+    def __init__(__self__, created_at=None, id=None, key_type=None, metadata=None, public_key=None, server_ids=None, slug=None, team_id=None, updated_at=None):
         if created_at and not isinstance(created_at, str):
             raise TypeError("Expected argument 'created_at' to be a str")
         pulumi.set(__self__, "created_at", created_at)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
+        if key_type and not isinstance(key_type, str):
+            raise TypeError("Expected argument 'key_type' to be a str")
+        pulumi.set(__self__, "key_type", key_type)
         if metadata and not isinstance(metadata, dict):
             raise TypeError("Expected argument 'metadata' to be a dict")
         pulumi.set(__self__, "metadata", metadata)
@@ -67,6 +70,14 @@ class GetSshKeyResult:
         The ID of the SSH key to look up.
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="keyType")
+    def key_type(self) -> _builtins.str:
+        """
+        The type of the key, such as `ssh-ed25519`, which is the first word of `public_key`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+        """
+        return pulumi.get(self, "key_type")
 
     @_builtins.property
     @pulumi.getter
@@ -125,6 +136,7 @@ class AwaitableGetSshKeyResult(GetSshKeyResult):
         return GetSshKeyResult(
             created_at=self.created_at,
             id=self.id,
+            key_type=self.key_type,
             metadata=self.metadata,
             public_key=self.public_key,
             server_ids=self.server_ids,
@@ -158,6 +170,7 @@ def get_ssh_key(id: Optional[_builtins.str] = None,
     return AwaitableGetSshKeyResult(
         created_at=pulumi.get(__ret__, 'created_at'),
         id=pulumi.get(__ret__, 'id'),
+        key_type=pulumi.get(__ret__, 'key_type'),
         metadata=pulumi.get(__ret__, 'metadata'),
         public_key=pulumi.get(__ret__, 'public_key'),
         server_ids=pulumi.get(__ret__, 'server_ids'),
@@ -188,6 +201,7 @@ def get_ssh_key_output(id: pulumi.Input[Optional[_builtins.str]] = None,
     return __ret__.apply(lambda __response__: GetSshKeyResult(
         created_at=pulumi.get(__response__, 'created_at'),
         id=pulumi.get(__response__, 'id'),
+        key_type=pulumi.get(__response__, 'key_type'),
         metadata=pulumi.get(__response__, 'metadata'),
         public_key=pulumi.get(__response__, 'public_key'),
         server_ids=pulumi.get(__response__, 'server_ids'),

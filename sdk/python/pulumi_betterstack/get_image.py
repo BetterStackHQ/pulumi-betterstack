@@ -26,13 +26,16 @@ class GetImageResult:
     """
     A collection of values returned by getImage.
     """
-    def __init__(__self__, id=None, slug=None):
+    def __init__(__self__, id=None, slug=None, ssh_key_types=None):
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
         if slug and not isinstance(slug, str):
             raise TypeError("Expected argument 'slug' to be a str")
         pulumi.set(__self__, "slug", slug)
+        if ssh_key_types and not isinstance(ssh_key_types, list):
+            raise TypeError("Expected argument 'ssh_key_types' to be a list")
+        pulumi.set(__self__, "ssh_key_types", ssh_key_types)
 
     @_builtins.property
     @pulumi.getter
@@ -50,6 +53,14 @@ class GetImageResult:
         """
         return pulumi.get(self, "slug")
 
+    @_builtins.property
+    @pulumi.getter(name="sshKeyTypes")
+    def ssh_key_types(self) -> Sequence[_builtins.str]:
+        """
+        The SSH key types you can sign in with on a server created from the image, such as `ssh-ed25519`. A server created from the image ignores an SSH key of a type that isn't in the list.
+        """
+        return pulumi.get(self, "ssh_key_types")
+
 
 class AwaitableGetImageResult(GetImageResult):
     # pylint: disable=using-constant-test
@@ -58,7 +69,8 @@ class AwaitableGetImageResult(GetImageResult):
             yield self
         return GetImageResult(
             id=self.id,
-            slug=self.slug)
+            slug=self.slug,
+            ssh_key_types=self.ssh_key_types)
 
 
 def get_image(id: Optional[_builtins.str] = None,
@@ -87,7 +99,8 @@ def get_image(id: Optional[_builtins.str] = None,
 
     return AwaitableGetImageResult(
         id=pulumi.get(__ret__, 'id'),
-        slug=pulumi.get(__ret__, 'slug'))
+        slug=pulumi.get(__ret__, 'slug'),
+        ssh_key_types=pulumi.get(__ret__, 'ssh_key_types'))
 def get_image_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetImageResult]:
     """
@@ -113,4 +126,5 @@ def get_image_output(id: pulumi.Input[Optional[_builtins.str]] = None,
     __ret__ = pulumi.runtime.invoke_output('betterstack:index/getImage:getImage', __args__, opts=opts, typ=GetImageResult)
     return __ret__.apply(lambda __response__: GetImageResult(
         id=pulumi.get(__response__, 'id'),
-        slug=pulumi.get(__response__, 'slug')))
+        slug=pulumi.get(__response__, 'slug'),
+        ssh_key_types=pulumi.get(__response__, 'ssh_key_types')))

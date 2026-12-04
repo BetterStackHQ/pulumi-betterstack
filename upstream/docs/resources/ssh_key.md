@@ -39,6 +39,7 @@ resource "betterstack_ssh_key" "example" {
 ### Read-Only
 
 - `id` (String) The ID of this SSH key.
+- `key_type` (String) The type of the key, such as `ssh-ed25519`, which is the first word of `public_key`. A server accepts the key only when its image lists the type in `ssh_key_types`.
 - `created_at` (String (RFC 3339)) When the key was created.
 - `updated_at` (String (RFC 3339)) When the key was last updated.
 

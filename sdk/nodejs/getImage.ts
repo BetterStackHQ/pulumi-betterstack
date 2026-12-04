@@ -49,6 +49,10 @@ export interface GetImageResult {
      * The image's name, such as `ubuntu-26-04`. Send it as 'image' when you create a server.
      */
     readonly slug: string;
+    /**
+     * The SSH key types you can sign in with on a server created from the image, such as `ssh-ed25519`. A server created from the image ignores an SSH key of a type that isn't in the list.
+     */
+    readonly sshKeyTypes: string[];
 }
 /**
  * An operating system image a server can be created from.

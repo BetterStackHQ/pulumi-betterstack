@@ -54,6 +54,12 @@ namespace Pulumi.BetterStack
         public Output<string> CreatedAt { get; private set; } = null!;
 
         /// <summary>
+        /// The type of the key, such as `ssh-ed25519`, which is the first word of `PublicKey`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+        /// </summary>
+        [Output("keyType")]
+        public Output<string> KeyType { get; private set; } = null!;
+
+        /// <summary>
         /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
         [Output("metadata")]
@@ -185,6 +191,12 @@ namespace Pulumi.BetterStack
         /// </summary>
         [Input("createdAt")]
         public Input<string>? CreatedAt { get; set; }
+
+        /// <summary>
+        /// The type of the key, such as `ssh-ed25519`, which is the first word of `PublicKey`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+        /// </summary>
+        [Input("keyType")]
+        public Input<string>? KeyType { get; set; }
 
         /// <summary>
         /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.

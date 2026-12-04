@@ -32,3 +32,4 @@ data "betterstack_image" "example" {
 ### Read-Only
 
 - `slug` (String) The image's name, such as `ubuntu-26-04`. Send it as `image` when you create a server.
+- `ssh_key_types` (List of String) The SSH key types you can sign in with on a server created from the image, such as `ssh-ed25519`. A server created from the image ignores an SSH key of a type that isn't in the list.

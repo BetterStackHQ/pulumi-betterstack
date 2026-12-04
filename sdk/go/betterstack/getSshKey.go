@@ -60,6 +60,8 @@ type LookupSshKeyResult struct {
 	CreatedAt string `pulumi:"createdAt"`
 	// The ID of the SSH key to look up.
 	Id string `pulumi:"id"`
+	// The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+	KeyType string `pulumi:"keyType"`
 	// Your own tags, as string keys and values. At most 10.
 	Metadata interface{} `pulumi:"metadata"`
 	// One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key.
@@ -112,6 +114,11 @@ func (o LookupSshKeyResultOutput) CreatedAt() pulumi.StringOutput {
 // The ID of the SSH key to look up.
 func (o LookupSshKeyResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSshKeyResult) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+func (o LookupSshKeyResultOutput) KeyType() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupSshKeyResult) string { return v.KeyType }).(pulumi.StringOutput)
 }
 
 // Your own tags, as string keys and values. At most 10.

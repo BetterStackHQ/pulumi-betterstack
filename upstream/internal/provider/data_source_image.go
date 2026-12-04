@@ -24,8 +24,9 @@ func NewImageDataSource() datasource.DataSource {
 // The API describes no create/delete for this object, so the provider exposes it as a data source
 // only; the model and refresh machinery live here instead of in a resource file.
 type ImageModel struct {
-	Id   types.String `tfsdk:"id"`
-	Slug types.String `tfsdk:"slug"`
+	Id          types.String `tfsdk:"id"`
+	Slug        types.String `tfsdk:"slug"`
+	SshKeyTypes types.List   `tfsdk:"ssh_key_types"`
 }
 
 // populateImage refreshes attributes from the flattened response map; absent keys keep
@@ -36,6 +37,16 @@ func populateImage(ctx context.Context, m *ImageModel, attrs map[string]interfac
 	}
 	if v, ok := stringFromAPI(attrs["slug"]); ok {
 		m.Slug = types.StringValue(v)
+	}
+	if raw, ok := attrs["ssh_key_types"].([]interface{}); ok {
+		vals := make([]string, 0, len(raw))
+		for _, e := range raw {
+			if ev, ok := stringFromAPI(e); ok {
+				vals = append(vals, ev)
+			}
+		}
+		lv, _ := types.ListValueFrom(ctx, types.StringType, vals)
+		m.SshKeyTypes = lv
 	}
 }
 
@@ -48,8 +59,9 @@ func (d *ImageDataSource) Schema(ctx context.Context, req datasource.SchemaReque
 		Description:         "An operating system image a server can be created from.",
 		MarkdownDescription: "An operating system image a server can be created from.",
 		Attributes: map[string]schema.Attribute{
-			"id":   schema.StringAttribute{Required: true, Description: "The ID of the image to look up."},
-			"slug": schema.StringAttribute{Computed: true, Description: "The image's name, such as ubuntu-26-04. Send it as image when you create a server.", MarkdownDescription: "The image's name, such as `ubuntu-26-04`. Send it as `image` when you create a server."},
+			"id":            schema.StringAttribute{Required: true, Description: "The ID of the image to look up."},
+			"slug":          schema.StringAttribute{Computed: true, Description: "The image's name, such as ubuntu-26-04. Send it as image when you create a server.", MarkdownDescription: "The image's name, such as `ubuntu-26-04`. Send it as `image` when you create a server."},
+			"ssh_key_types": schema.ListAttribute{Computed: true, ElementType: types.StringType, Description: "The SSH key types you can sign in with on a server created from the image, such as ssh-ed25519. A server created from the image ignores an SSH key of a type that isn't in the list.", MarkdownDescription: "The SSH key types you can sign in with on a server created from the image, such as `ssh-ed25519`. A server created from the image ignores an SSH key of a type that isn't in the list."},
 		},
 	}
 	pulumiSchemaDocs(resp.Schema.Attributes)

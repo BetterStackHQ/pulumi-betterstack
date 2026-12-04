@@ -62,6 +62,8 @@ type GetImageResult struct {
 	Id string `pulumi:"id"`
 	// The image's name, such as `ubuntu-26-04`. Send it as 'image' when you create a server.
 	Slug string `pulumi:"slug"`
+	// The SSH key types you can sign in with on a server created from the image, such as `ssh-ed25519`. A server created from the image ignores an SSH key of a type that isn't in the list.
+	SshKeyTypes []string `pulumi:"sshKeyTypes"`
 }
 
 func GetImageOutput(ctx *pulumi.Context, args GetImageOutputArgs, opts ...pulumi.InvokeOption) GetImageResultOutput {
@@ -102,6 +104,11 @@ func (o GetImageResultOutput) Id() pulumi.StringOutput {
 // The image's name, such as `ubuntu-26-04`. Send it as 'image' when you create a server.
 func (o GetImageResultOutput) Slug() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImageResult) string { return v.Slug }).(pulumi.StringOutput)
+}
+
+// The SSH key types you can sign in with on a server created from the image, such as `ssh-ed25519`. A server created from the image ignores an SSH key of a type that isn't in the list.
+func (o GetImageResultOutput) SshKeyTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetImageResult) []string { return v.SshKeyTypes }).(pulumi.StringArrayOutput)
 }
 
 func init() {

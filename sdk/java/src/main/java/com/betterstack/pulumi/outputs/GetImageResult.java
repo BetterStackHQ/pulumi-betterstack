@@ -6,6 +6,7 @@ package com.betterstack.pulumi.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 
 @CustomType
@@ -20,6 +21,11 @@ public final class GetImageResult {
      * 
      */
     private String slug;
+    /**
+     * @return The SSH key types you can sign in with on a server created from the image, such as `ssh-ed25519`. A server created from the image ignores an SSH key of a type that isn&#39;t in the list.
+     * 
+     */
+    private List<String> sshKeyTypes;
 
     private GetImageResult() {}
     /**
@@ -36,6 +42,13 @@ public final class GetImageResult {
     public String slug() {
         return this.slug;
     }
+    /**
+     * @return The SSH key types you can sign in with on a server created from the image, such as `ssh-ed25519`. A server created from the image ignores an SSH key of a type that isn&#39;t in the list.
+     * 
+     */
+    public List<String> sshKeyTypes() {
+        return this.sshKeyTypes;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -48,11 +61,13 @@ public final class GetImageResult {
     public static final class Builder {
         private String id;
         private String slug;
+        private List<String> sshKeyTypes;
         public Builder() {}
         public Builder(GetImageResult defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.id = defaults.id;
     	      this.slug = defaults.slug;
+    	      this.sshKeyTypes = defaults.sshKeyTypes;
         }
 
         @CustomType.Setter
@@ -71,10 +86,22 @@ public final class GetImageResult {
             this.slug = slug;
             return this;
         }
+        @CustomType.Setter
+        public Builder sshKeyTypes(List<String> sshKeyTypes) {
+            if (sshKeyTypes == null) {
+              throw new MissingRequiredPropertyException("GetImageResult", "sshKeyTypes");
+            }
+            this.sshKeyTypes = sshKeyTypes;
+            return this;
+        }
+        public Builder sshKeyTypes(String... sshKeyTypes) {
+            return sshKeyTypes(List.of(sshKeyTypes));
+        }
         public GetImageResult build() {
             final var _resultValue = new GetImageResult();
             _resultValue.id = id;
             _resultValue.slug = slug;
+            _resultValue.sshKeyTypes = sshKeyTypes;
             return _resultValue;
         }
     }

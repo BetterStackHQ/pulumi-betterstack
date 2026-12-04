@@ -83,6 +83,20 @@ public class SshKey extends com.pulumi.resources.CustomResource {
         return this.createdAt;
     }
     /**
+     * The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in &#39;ssh_key_types&#39;.
+     * 
+     */
+    @Export(name="keyType", refs={String.class}, tree="[0]")
+    private Output<String> keyType;
+
+    /**
+     * @return The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in &#39;ssh_key_types&#39;.
+     * 
+     */
+    public Output<String> keyType() {
+        return this.keyType;
+    }
+    /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */

@@ -106,6 +106,7 @@ class SshKeyArgs:
 class _SshKeyState:
     def __init__(__self__, *,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_type: pulumi.Input[Optional[_builtins.str]] = None,
                  metadata: Optional[Any] = None,
                  public_key: pulumi.Input[Optional[_builtins.str]] = None,
                  server_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -116,6 +117,7 @@ class _SshKeyState:
         Input properties used for looking up and filtering SshKey resources.
 
         :param pulumi.Input[_builtins.str] created_at: When the key was created.
+        :param pulumi.Input[_builtins.str] key_type: The type of the key, such as `ssh-ed25519`, which is the first word of `public_key`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
         :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] public_key: One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] server_ids: The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
@@ -125,6 +127,8 @@ class _SshKeyState:
         """
         if created_at is not None:
             pulumi.set(__self__, "created_at", created_at)
+        if key_type is not None:
+            pulumi.set(__self__, "key_type", key_type)
         if metadata is not None:
             pulumi.set(__self__, "metadata", metadata)
         if public_key is not None:
@@ -149,6 +153,18 @@ class _SshKeyState:
     @created_at.setter
     def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "created_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="keyType")
+    def key_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The type of the key, such as `ssh-ed25519`, which is the first word of `public_key`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+        """
+        return pulumi.get(self, "key_type")
+
+    @key_type.setter
+    def key_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key_type", value)
 
     @_builtins.property
     @pulumi.getter
@@ -346,6 +362,7 @@ class SshKey(pulumi.CustomResource):
                 raise TypeError("Missing required property 'team_id'")
             __props__.__dict__["team_id"] = team_id
             __props__.__dict__["created_at"] = None
+            __props__.__dict__["key_type"] = None
             __props__.__dict__["updated_at"] = None
         super(SshKey, __self__).__init__(
             'betterstack:index/sshKey:SshKey',
@@ -358,6 +375,7 @@ class SshKey(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            key_type: pulumi.Input[Optional[_builtins.str]] = None,
             metadata: Optional[Any] = None,
             public_key: pulumi.Input[Optional[_builtins.str]] = None,
             server_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -372,6 +390,7 @@ class SshKey(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: When the key was created.
+        :param pulumi.Input[_builtins.str] key_type: The type of the key, such as `ssh-ed25519`, which is the first word of `public_key`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
         :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] public_key: One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] server_ids: The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
@@ -384,6 +403,7 @@ class SshKey(pulumi.CustomResource):
         __props__ = _SshKeyState.__new__(_SshKeyState)
 
         __props__.__dict__["created_at"] = created_at
+        __props__.__dict__["key_type"] = key_type
         __props__.__dict__["metadata"] = metadata
         __props__.__dict__["public_key"] = public_key
         __props__.__dict__["server_ids"] = server_ids
@@ -399,6 +419,14 @@ class SshKey(pulumi.CustomResource):
         When the key was created.
         """
         return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter(name="keyType")
+    def key_type(self) -> pulumi.Output[_builtins.str]:
+        """
+        The type of the key, such as `ssh-ed25519`, which is the first word of `public_key`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+        """
+        return pulumi.get(self, "key_type")
 
     @_builtins.property
     @pulumi.getter

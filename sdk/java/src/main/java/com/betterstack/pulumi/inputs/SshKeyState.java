@@ -33,6 +33,21 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in &#39;ssh_key_types&#39;.
+     * 
+     */
+    @Import(name="keyType")
+    private @Nullable Output<String> keyType;
+
+    /**
+     * @return The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in &#39;ssh_key_types&#39;.
+     * 
+     */
+    public Optional<Output<String>> keyType() {
+        return Optional.ofNullable(this.keyType);
+    }
+
+    /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
@@ -126,6 +141,7 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
 
     private SshKeyState(SshKeyState $) {
         this.createdAt = $.createdAt;
+        this.keyType = $.keyType;
         this.metadata = $.metadata;
         this.publicKey = $.publicKey;
         this.serverIds = $.serverIds;
@@ -171,6 +187,27 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder createdAt(String createdAt) {
             return createdAt(Output.of(createdAt));
+        }
+
+        /**
+         * @param keyType The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in &#39;ssh_key_types&#39;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder keyType(@Nullable Output<String> keyType) {
+            $.keyType = keyType;
+            return this;
+        }
+
+        /**
+         * @param keyType The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in &#39;ssh_key_types&#39;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder keyType(String keyType) {
+            return keyType(Output.of(keyType));
         }
 
         /**

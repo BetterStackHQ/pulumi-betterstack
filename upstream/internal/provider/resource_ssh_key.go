@@ -30,6 +30,7 @@ func NewSshKeyResource() resource.Resource {
 type SshKeyModel struct {
 	Id        types.String  `tfsdk:"id"`
 	CreatedAt types.String  `tfsdk:"created_at"`
+	KeyType   types.String  `tfsdk:"key_type"`
 	Metadata  types.Dynamic `tfsdk:"metadata"`
 	PublicKey types.String  `tfsdk:"public_key"`
 	ServerIds types.Set     `tfsdk:"server_ids"`
@@ -49,6 +50,7 @@ func (r *SshKeyResource) Schema(ctx context.Context, req resource.SchemaRequest,
 		Attributes: map[string]schema.Attribute{
 			"id":         schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"created_at": schema.StringAttribute{Computed: true, Description: "When the key was created.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
+			"key_type":   schema.StringAttribute{Computed: true, Description: "The type of the key, such as ssh-ed25519, which is the first word of public_key. A server accepts the key only when its image lists the type in ssh_key_types.", MarkdownDescription: "The type of the key, such as `ssh-ed25519`, which is the first word of `public_key`. A server accepts the key only when its image lists the type in `ssh_key_types`."},
 			"metadata":   schema.DynamicAttribute{Optional: true, Computed: true, Description: "Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.", PlanModifiers: []planmodifier.Dynamic{dynamicplanmodifier.UseStateForUnknown()}},
 			"public_key": schema.StringAttribute{Required: true, Description: "One OpenSSH public key, such as the contents of a .pub file. Never send a private key. Can't be changed after the key is created.", MarkdownDescription: "One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_ssh_key"}}},
 			"server_ids": schema.SetAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can't get it.", PlanModifiers: []planmodifier.Set{setplanmodifier.UseStateForUnknown()}},
@@ -177,6 +179,9 @@ func populateSshKey(ctx context.Context, m *SshKeyModel, attrs map[string]interf
 	}
 	if v, ok := stringFromAPI(attrs["public_key"]); ok {
 		m.PublicKey = types.StringValue(v)
+	}
+	if v, ok := stringFromAPI(attrs["key_type"]); ok {
+		m.KeyType = types.StringValue(v)
 	}
 	if v, ok := stringFromAPI(attrs["created_at"]); ok {
 		m.CreatedAt = datetimeValue(m.CreatedAt, v)

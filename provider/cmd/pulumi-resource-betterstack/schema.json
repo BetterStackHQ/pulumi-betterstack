@@ -1,5 +1,5 @@
 {
-    "version": "1.5.13",
+    "version": "1.5.15",
     "name": "betterstack",
     "displayName": "Better Stack",
     "description": "A Pulumi package for managing Cloud, errors, incidents and telemetry resources in Better Stack.",
@@ -41002,6 +41002,10 @@
                     "type": "string",
                     "description": "When the key was created.\n"
                 },
+                "keyType": {
+                    "type": "string",
+                    "description": "The type of the key, such as `ssh-ed25519`, which is the first word of \u003cspan pulumi-lang-nodejs=\"`publicKey`\" pulumi-lang-dotnet=\"`PublicKey`\" pulumi-lang-go=\"`publicKey`\" pulumi-lang-python=\"`public_key`\" pulumi-lang-yaml=\"`publicKey`\" pulumi-lang-java=\"`publicKey`\" pulumi-lang-hcl=\"`public_key`\"\u003e`publicKey`\u003c/span\u003e. A server accepts the key only when its image lists the type in 'ssh_key_types'.\n"
+                },
                 "metadata": {
                     "$ref": "pulumi.json#/Any",
                     "description": "Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.\n"
@@ -41032,6 +41036,7 @@
             },
             "required": [
                 "createdAt",
+                "keyType",
                 "metadata",
                 "publicKey",
                 "serverIds",
@@ -41075,6 +41080,10 @@
                     "createdAt": {
                         "type": "string",
                         "description": "When the key was created.\n"
+                    },
+                    "keyType": {
+                        "type": "string",
+                        "description": "The type of the key, such as `ssh-ed25519`, which is the first word of \u003cspan pulumi-lang-nodejs=\"`publicKey`\" pulumi-lang-dotnet=\"`PublicKey`\" pulumi-lang-go=\"`publicKey`\" pulumi-lang-python=\"`public_key`\" pulumi-lang-yaml=\"`publicKey`\" pulumi-lang-java=\"`publicKey`\" pulumi-lang-hcl=\"`public_key`\"\u003e`publicKey`\u003c/span\u003e. A server accepts the key only when its image lists the type in 'ssh_key_types'.\n"
                     },
                     "metadata": {
                         "$ref": "pulumi.json#/Any",
@@ -46101,11 +46110,19 @@
                     "slug": {
                         "description": "The image's name, such as `ubuntu-26-04`. Send it as 'image' when you create a server.\n",
                         "type": "string"
+                    },
+                    "sshKeyTypes": {
+                        "description": "The SSH key types you can sign in with on a server created from the image, such as `ssh-ed25519`. A server created from the image ignores an SSH key of a type that isn't in the list.\n",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
                     }
                 },
                 "required": [
                     "id",
-                    "slug"
+                    "slug",
+                    "sshKeyTypes"
                 ],
                 "type": "object"
             }
@@ -52442,6 +52459,10 @@
                         "description": "The ID of the SSH key to look up.\n",
                         "type": "string"
                     },
+                    "keyType": {
+                        "description": "The type of the key, such as `ssh-ed25519`, which is the first word of \u003cspan pulumi-lang-nodejs=\"`publicKey`\" pulumi-lang-dotnet=\"`PublicKey`\" pulumi-lang-go=\"`publicKey`\" pulumi-lang-python=\"`public_key`\" pulumi-lang-yaml=\"`publicKey`\" pulumi-lang-java=\"`publicKey`\" pulumi-lang-hcl=\"`public_key`\"\u003e`publicKey`\u003c/span\u003e. A server accepts the key only when its image lists the type in 'ssh_key_types'.\n",
+                        "type": "string"
+                    },
                     "metadata": {
                         "$ref": "pulumi.json#/Any",
                         "description": "Your own tags, as string keys and values. At most 10.\n"
@@ -52473,6 +52494,7 @@
                 "required": [
                     "createdAt",
                     "id",
+                    "keyType",
                     "metadata",
                     "publicKey",
                     "serverIds",
