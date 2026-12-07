@@ -420,7 +420,7 @@ func TestCollectorCreateOnlyFieldsNeverReachAnUpdate(t *testing.T) {
 	attrs := map[string]interface{}{}
 	var createBody, patchBody map[string]interface{}
 	mux := http.NewServeMux()
-	mux.HandleFunc("/api/v4/collectors", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/api/v5/collectors", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
 			http.Error(w, "expected POST", http.StatusMethodNotAllowed)
 			return
@@ -436,7 +436,7 @@ func TestCollectorCreateOnlyFieldsNeverReachAnUpdate(t *testing.T) {
 		}
 		writeCollectorResponse(w, http.StatusCreated, attrs)
 	})
-	mux.HandleFunc("/api/v4/collectors/7", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/api/v5/collectors/7", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPatch {
 			http.Error(w, "expected PATCH", http.StatusMethodNotAllowed)
 			return
@@ -581,7 +581,7 @@ func writeCollectorResponse(w http.ResponseWriter, status int, attrs map[string]
 func TestProtectedCollectorIsNotDeletedByADestroy(t *testing.T) {
 	var deletes []string
 	mux := http.NewServeMux()
-	mux.HandleFunc("/api/v4/collectors", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/api/v5/collectors", func(w http.ResponseWriter, r *http.Request) {
 		var body map[string]interface{}
 		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 			http.Error(w, "invalid body", http.StatusBadRequest)
@@ -589,7 +589,7 @@ func TestProtectedCollectorIsNotDeletedByADestroy(t *testing.T) {
 		}
 		writeCollectorResponse(w, http.StatusCreated, body)
 	})
-	mux.HandleFunc("/api/v4/collectors/7", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/api/v5/collectors/7", func(w http.ResponseWriter, r *http.Request) {
 		deletes = append(deletes, r.Method+" "+r.URL.String())
 		w.WriteHeader(http.StatusNoContent)
 	})

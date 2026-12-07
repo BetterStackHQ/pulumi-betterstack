@@ -1,5 +1,5 @@
 {
-    "version": "1.6.0",
+    "version": "1.6.1",
     "name": "betterstack",
     "displayName": "Better Stack",
     "description": "A Pulumi package for managing Cloud, errors, incidents and telemetry resources in Better Stack.",
@@ -757,6 +757,75 @@
                 }
             }
         },
+        "betterstack:index/CollectorAnnotations:CollectorAnnotations": {
+            "properties": {
+                "namespaces": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "$ref": "#/types/betterstack:index/CollectorAnnotationsNamespaces:CollectorAnnotationsNamespaces"
+                    },
+                    "description": "Values that annotations on a namespace set, keyed by namespace name.\n"
+                },
+                "services": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "$ref": "#/types/betterstack:index/CollectorAnnotationsServices:CollectorAnnotationsServices"
+                    },
+                    "description": "Values that annotations on a service's workload set, keyed by service name.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "namespaces",
+                        "services"
+                    ]
+                }
+            }
+        },
+        "betterstack:index/CollectorAnnotationsNamespaces:CollectorAnnotationsNamespaces": {
+            "properties": {
+                "ingestTraces": {
+                    "type": "boolean",
+                    "description": "Whether the collector ingests the namespace's traces, set by the `betterstack.com/collect-traces` annotation.\n"
+                },
+                "logSampling": {
+                    "type": "integer",
+                    "description": "Percentage of the namespace's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "ingestTraces",
+                        "logSampling"
+                    ]
+                }
+            }
+        },
+        "betterstack:index/CollectorAnnotationsServices:CollectorAnnotationsServices": {
+            "properties": {
+                "ingestTraces": {
+                    "type": "boolean",
+                    "description": "Whether the collector ingests the service's traces, set by the `betterstack.com/collect-traces` annotation.\n"
+                },
+                "logSampling": {
+                    "type": "integer",
+                    "description": "Percentage of the service's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "ingestTraces",
+                        "logSampling"
+                    ]
+                }
+            }
+        },
         "betterstack:index/CollectorConfiguration:CollectorConfiguration": {
             "properties": {
                 "bufferMaxEvents": {
@@ -796,14 +865,14 @@
                     "additionalProperties": {
                         "$ref": "#/types/betterstack:index/CollectorConfigurationNamespacesOptions:CollectorConfigurationNamespacesOptions"
                     },
-                    "description": "Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.\n"
+                    "description": "Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. \u003cspan pulumi-lang-nodejs=\"`annotations`\" pulumi-lang-dotnet=\"`Annotations`\" pulumi-lang-go=\"`annotations`\" pulumi-lang-python=\"`annotations`\" pulumi-lang-yaml=\"`annotations`\" pulumi-lang-java=\"`annotations`\" pulumi-lang-hcl=\"`annotations`\"\u003e`annotations`\u003c/span\u003e lists the values annotations set. Where an annotation sets \u003cspan pulumi-lang-nodejs=\"`logSampling`\" pulumi-lang-dotnet=\"`LogSampling`\" pulumi-lang-go=\"`logSampling`\" pulumi-lang-python=\"`log_sampling`\" pulumi-lang-yaml=\"`logSampling`\" pulumi-lang-java=\"`logSampling`\" pulumi-lang-hcl=\"`log_sampling`\"\u003e`logSampling`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`ingestTraces`\" pulumi-lang-dotnet=\"`IngestTraces`\" pulumi-lang-go=\"`ingestTraces`\" pulumi-lang-python=\"`ingest_traces`\" pulumi-lang-yaml=\"`ingestTraces`\" pulumi-lang-java=\"`ingestTraces`\" pulumi-lang-hcl=\"`ingest_traces`\"\u003e`ingestTraces`\u003c/span\u003e, an update can send only the stored value, the annotation's value, or none.\n"
                 },
                 "servicesOptions": {
                     "type": "object",
                     "additionalProperties": {
                         "$ref": "#/types/betterstack:index/CollectorConfigurationServicesOptions:CollectorConfigurationServicesOptions"
                     },
-                    "description": "Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.\n"
+                    "description": "Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. \u003cspan pulumi-lang-nodejs=\"`annotations`\" pulumi-lang-dotnet=\"`Annotations`\" pulumi-lang-go=\"`annotations`\" pulumi-lang-python=\"`annotations`\" pulumi-lang-yaml=\"`annotations`\" pulumi-lang-java=\"`annotations`\" pulumi-lang-hcl=\"`annotations`\"\u003e`annotations`\u003c/span\u003e lists the values annotations set. Where an annotation sets \u003cspan pulumi-lang-nodejs=\"`logSampling`\" pulumi-lang-dotnet=\"`LogSampling`\" pulumi-lang-go=\"`logSampling`\" pulumi-lang-python=\"`log_sampling`\" pulumi-lang-yaml=\"`logSampling`\" pulumi-lang-java=\"`logSampling`\" pulumi-lang-hcl=\"`log_sampling`\"\u003e`logSampling`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`ingestTraces`\" pulumi-lang-dotnet=\"`IngestTraces`\" pulumi-lang-go=\"`ingestTraces`\" pulumi-lang-python=\"`ingest_traces`\" pulumi-lang-yaml=\"`ingestTraces`\" pulumi-lang-java=\"`ingestTraces`\" pulumi-lang-hcl=\"`ingest_traces`\"\u003e`ingestTraces`\u003c/span\u003e, an update can send only the stored value, the annotation's value, or none.\n"
                 },
                 "tracesSampleRate": {
                     "type": "integer",
@@ -11590,6 +11659,78 @@
                 }
             }
         },
+        "betterstack:index/getCollectorAnnotations:getCollectorAnnotations": {
+            "properties": {
+                "namespaces": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "$ref": "#/types/betterstack:index/getCollectorAnnotationsNamespaces:getCollectorAnnotationsNamespaces"
+                    },
+                    "description": "Values that annotations on a namespace set, keyed by namespace name.\n"
+                },
+                "services": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "$ref": "#/types/betterstack:index/getCollectorAnnotationsServices:getCollectorAnnotationsServices"
+                    },
+                    "description": "Values that annotations on a service's workload set, keyed by service name.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "namespaces",
+                "services"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "betterstack:index/getCollectorAnnotationsNamespaces:getCollectorAnnotationsNamespaces": {
+            "properties": {
+                "ingestTraces": {
+                    "type": "boolean",
+                    "description": "Whether the collector ingests the namespace's traces, set by the `betterstack.com/collect-traces` annotation.\n"
+                },
+                "logSampling": {
+                    "type": "integer",
+                    "description": "Percentage of the namespace's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "ingestTraces",
+                "logSampling"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "betterstack:index/getCollectorAnnotationsServices:getCollectorAnnotationsServices": {
+            "properties": {
+                "ingestTraces": {
+                    "type": "boolean",
+                    "description": "Whether the collector ingests the service's traces, set by the `betterstack.com/collect-traces` annotation.\n"
+                },
+                "logSampling": {
+                    "type": "integer",
+                    "description": "Percentage of the service's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "ingestTraces",
+                "logSampling"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
         "betterstack:index/getCollectorConfiguration:getCollectorConfiguration": {
             "properties": {
                 "bufferMaxEvents": {
@@ -11629,14 +11770,14 @@
                     "additionalProperties": {
                         "$ref": "#/types/betterstack:index/getCollectorConfigurationNamespacesOptions:getCollectorConfigurationNamespacesOptions"
                     },
-                    "description": "Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.\n"
+                    "description": "Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. \u003cspan pulumi-lang-nodejs=\"`annotations`\" pulumi-lang-dotnet=\"`Annotations`\" pulumi-lang-go=\"`annotations`\" pulumi-lang-python=\"`annotations`\" pulumi-lang-yaml=\"`annotations`\" pulumi-lang-java=\"`annotations`\" pulumi-lang-hcl=\"`annotations`\"\u003e`annotations`\u003c/span\u003e lists the values annotations set. Where an annotation sets \u003cspan pulumi-lang-nodejs=\"`logSampling`\" pulumi-lang-dotnet=\"`LogSampling`\" pulumi-lang-go=\"`logSampling`\" pulumi-lang-python=\"`log_sampling`\" pulumi-lang-yaml=\"`logSampling`\" pulumi-lang-java=\"`logSampling`\" pulumi-lang-hcl=\"`log_sampling`\"\u003e`logSampling`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`ingestTraces`\" pulumi-lang-dotnet=\"`IngestTraces`\" pulumi-lang-go=\"`ingestTraces`\" pulumi-lang-python=\"`ingest_traces`\" pulumi-lang-yaml=\"`ingestTraces`\" pulumi-lang-java=\"`ingestTraces`\" pulumi-lang-hcl=\"`ingest_traces`\"\u003e`ingestTraces`\u003c/span\u003e, an update can send only the stored value, the annotation's value, or none.\n"
                 },
                 "servicesOptions": {
                     "type": "object",
                     "additionalProperties": {
                         "$ref": "#/types/betterstack:index/getCollectorConfigurationServicesOptions:getCollectorConfigurationServicesOptions"
                     },
-                    "description": "Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.\n"
+                    "description": "Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. \u003cspan pulumi-lang-nodejs=\"`annotations`\" pulumi-lang-dotnet=\"`Annotations`\" pulumi-lang-go=\"`annotations`\" pulumi-lang-python=\"`annotations`\" pulumi-lang-yaml=\"`annotations`\" pulumi-lang-java=\"`annotations`\" pulumi-lang-hcl=\"`annotations`\"\u003e`annotations`\u003c/span\u003e lists the values annotations set. Where an annotation sets \u003cspan pulumi-lang-nodejs=\"`logSampling`\" pulumi-lang-dotnet=\"`LogSampling`\" pulumi-lang-go=\"`logSampling`\" pulumi-lang-python=\"`log_sampling`\" pulumi-lang-yaml=\"`logSampling`\" pulumi-lang-java=\"`logSampling`\" pulumi-lang-hcl=\"`log_sampling`\"\u003e`logSampling`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`ingestTraces`\" pulumi-lang-dotnet=\"`IngestTraces`\" pulumi-lang-go=\"`ingestTraces`\" pulumi-lang-python=\"`ingest_traces`\" pulumi-lang-yaml=\"`ingestTraces`\" pulumi-lang-java=\"`ingestTraces`\" pulumi-lang-hcl=\"`ingest_traces`\"\u003e`ingestTraces`\u003c/span\u003e, an update can send only the stored value, the annotation's value, or none.\n"
                 },
                 "tracesSampleRate": {
                     "type": "integer",
@@ -25525,6 +25666,10 @@
         "betterstack:index/collector:Collector": {
             "description": "A Better Stack Collector agent that ingests logs, metrics, and traces from a host or cluster.\n\n\u003e Destroying a collector deletes its data for good, so \u003cspan pulumi-lang-nodejs=\"`deletionProtection`\" pulumi-lang-dotnet=\"`DeletionProtection`\" pulumi-lang-go=\"`deletionProtection`\" pulumi-lang-python=\"`deletion_protection`\" pulumi-lang-yaml=\"`deletionProtection`\" pulumi-lang-java=\"`deletionProtection`\" pulumi-lang-hcl=\"`deletion_protection`\"\u003e`deletionProtection`\u003c/span\u003e is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set \u003cspan pulumi-lang-nodejs=\"`deletionProtection`\" pulumi-lang-dotnet=\"`DeletionProtection`\" pulumi-lang-go=\"`deletionProtection`\" pulumi-lang-python=\"`deletion_protection`\" pulumi-lang-yaml=\"`deletionProtection`\" pulumi-lang-java=\"`deletionProtection`\" pulumi-lang-hcl=\"`deletion_protection`\"\u003e`deletionProtection`\u003c/span\u003e to false and run pulumi up.\n\n## Example Usage\n\n### Kubernetes with configuration\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as betterstack from \"@better_stack/pulumi\";\n\nconst kubernetesWithConfiguration = new betterstack.Collector(\"kubernetes_with_configuration\", {\n    name: \"Configured K8s Collector\",\n    platform: betterstack.CollectorPlatform.Kubernetes,\n    configuration: {\n        components: {\n            ebpfMetrics: true,\n            logsKubernetes: true,\n            metricsCluster: false,\n        },\n        whenFull: \"block\",\n        logLineLengthLimitKb: 64,\n    },\n    collectorLogsTransformation: \"del(.password)\",\n});\n```\n```python\nimport pulumi\nimport pulumi_betterstack as betterstack\n\nkubernetes_with_configuration = betterstack.Collector(\"kubernetes_with_configuration\",\n    name=\"Configured K8s Collector\",\n    platform=betterstack.CollectorPlatform.KUBERNETES,\n    configuration={\n        \"components\": {\n            \"ebpf_metrics\": True,\n            \"logs_kubernetes\": True,\n            \"metrics_cluster\": False,\n        },\n        \"when_full\": \"block\",\n        \"log_line_length_limit_kb\": 64,\n    },\n    collector_logs_transformation=\"del(.password)\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing BetterStack = Pulumi.BetterStack;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var kubernetesWithConfiguration = new BetterStack.Collector(\"kubernetes_with_configuration\", new()\n    {\n        Name = \"Configured K8s Collector\",\n        Platform = BetterStack.CollectorPlatform.Kubernetes,\n        Configuration = new BetterStack.Inputs.CollectorConfigurationArgs\n        {\n            Components = new BetterStack.Inputs.CollectorConfigurationComponentsArgs\n            {\n                EbpfMetrics = true,\n                LogsKubernetes = true,\n                MetricsCluster = false,\n            },\n            WhenFull = \"block\",\n            LogLineLengthLimitKb = 64,\n        },\n        CollectorLogsTransformation = \"del(.password)\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := betterstack.NewCollector(ctx, \"kubernetes_with_configuration\", \u0026betterstack.CollectorArgs{\n\t\t\tName:     pulumi.String(\"Configured K8s Collector\"),\n\t\t\tPlatform: pulumi.String(betterstack.CollectorPlatformKubernetes),\n\t\t\tConfiguration: \u0026betterstack.CollectorConfigurationArgs{\n\t\t\t\tComponents: \u0026betterstack.CollectorConfigurationComponentsArgs{\n\t\t\t\t\tEbpfMetrics:    pulumi.Bool(true),\n\t\t\t\t\tLogsKubernetes: pulumi.Bool(true),\n\t\t\t\t\tMetricsCluster: pulumi.Bool(false),\n\t\t\t\t},\n\t\t\t\tWhenFull:             pulumi.String(\"block\"),\n\t\t\t\tLogLineLengthLimitKb: pulumi.Int(64),\n\t\t\t},\n\t\t\tCollectorLogsTransformation: pulumi.String(\"del(.password)\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    betterstack = {\n      source = \"pulumi/betterstack\"\n    }\n  }\n}\n\nresource \"betterstack_collector\" \"kubernetes_with_configuration\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name     = \"Configured K8s Collector\"\n  platform = \"kubernetes\"\n  configuration = {\n    components = {\n      ebpf_metrics    = true\n      logs_kubernetes = true\n      metrics_cluster = false\n    }\n    when_full                = \"block\"\n    log_line_length_limit_kb = 64\n  }\n  collector_logs_transformation = \"del(.password)\"\n}\n```\n```java\npackage myproject;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.betterstack.pulumi.Collector;\nimport com.betterstack.pulumi.CollectorArgs;\nimport com.betterstack.pulumi.inputs.CollectorConfigurationArgs;\nimport com.betterstack.pulumi.inputs.CollectorConfigurationComponentsArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var kubernetesWithConfiguration = new Collector(\"kubernetesWithConfiguration\", CollectorArgs.builder()\n            .name(\"Configured K8s Collector\")\n            .platform(\"kubernetes\")\n            .configuration(CollectorConfigurationArgs.builder()\n                .components(CollectorConfigurationComponentsArgs.builder()\n                    .ebpfMetrics(true)\n                    .logsKubernetes(true)\n                    .metricsCluster(false)\n                    .build())\n                .whenFull(\"block\")\n                .logLineLengthLimitKb(64)\n                .build())\n            .collectorLogsTransformation(\"del(.password)\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  kubernetesWithConfiguration:\n    type: betterstack:Collector\n    name: kubernetes_with_configuration\n    properties:\n      name: Configured K8s Collector\n      platform: kubernetes\n      configuration:\n        components:\n          ebpfMetrics: true\n          logsKubernetes: true\n          metricsCluster: false\n        whenFull: block\n        logLineLengthLimitKb: 64\n      collectorLogsTransformation: del(.password)\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n### Docker\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as betterstack from \"@better_stack/pulumi\";\n\nconst docker = new betterstack.Collector(\"docker\", {\n    name: \"My Docker Collector\",\n    platform: betterstack.CollectorPlatform.Docker,\n    note: \"For staging environment services.\",\n});\n```\n```python\nimport pulumi\nimport pulumi_betterstack as betterstack\n\ndocker = betterstack.Collector(\"docker\",\n    name=\"My Docker Collector\",\n    platform=betterstack.CollectorPlatform.DOCKER,\n    note=\"For staging environment services.\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing BetterStack = Pulumi.BetterStack;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var docker = new BetterStack.Collector(\"docker\", new()\n    {\n        Name = \"My Docker Collector\",\n        Platform = BetterStack.CollectorPlatform.Docker,\n        Note = \"For staging environment services.\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := betterstack.NewCollector(ctx, \"docker\", \u0026betterstack.CollectorArgs{\n\t\t\tName:     pulumi.String(\"My Docker Collector\"),\n\t\t\tPlatform: pulumi.String(betterstack.CollectorPlatformDocker),\n\t\t\tNote:     pulumi.String(\"For staging environment services.\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    betterstack = {\n      source = \"pulumi/betterstack\"\n    }\n  }\n}\n\nresource \"betterstack_collector\" \"docker\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name     = \"My Docker Collector\"\n  platform = \"docker\"\n  note     = \"For staging environment services.\"\n}\n```\n```java\npackage myproject;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.betterstack.pulumi.Collector;\nimport com.betterstack.pulumi.CollectorArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var docker = new Collector(\"docker\", CollectorArgs.builder()\n            .name(\"My Docker Collector\")\n            .platform(\"docker\")\n            .note(\"For staging environment services.\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  docker:\n    type: betterstack:Collector\n    properties:\n      name: My Docker Collector\n      platform: docker\n      note: For staging environment services.\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n### In a source group\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as betterstack from \"@better_stack/pulumi\";\n\nconst example = new betterstack.SourceGroup(\"example\", {name: \"Backend sources\"});\nconst inSourceGroup = new betterstack.Collector(\"in_source_group\", {\n    name: \"Configured K8s Collector\",\n    platform: betterstack.CollectorPlatform.Kubernetes,\n    configuration: {\n        components: {\n            ebpfMetrics: true,\n            logsKubernetes: true,\n            metricsCluster: false,\n        },\n        whenFull: \"block\",\n        logLineLengthLimitKb: 64,\n    },\n    collectorLogsTransformation: \"del(.password)\",\n    sourceGroupId: example.id,\n});\n```\n```python\nimport pulumi\nimport pulumi_betterstack as betterstack\n\nexample = betterstack.SourceGroup(\"example\", name=\"Backend sources\")\nin_source_group = betterstack.Collector(\"in_source_group\",\n    name=\"Configured K8s Collector\",\n    platform=betterstack.CollectorPlatform.KUBERNETES,\n    configuration={\n        \"components\": {\n            \"ebpf_metrics\": True,\n            \"logs_kubernetes\": True,\n            \"metrics_cluster\": False,\n        },\n        \"when_full\": \"block\",\n        \"log_line_length_limit_kb\": 64,\n    },\n    collector_logs_transformation=\"del(.password)\",\n    source_group_id=example.id)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing BetterStack = Pulumi.BetterStack;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = new BetterStack.SourceGroup(\"example\", new()\n    {\n        Name = \"Backend sources\",\n    });\n\n    var inSourceGroup = new BetterStack.Collector(\"in_source_group\", new()\n    {\n        Name = \"Configured K8s Collector\",\n        Platform = BetterStack.CollectorPlatform.Kubernetes,\n        Configuration = new BetterStack.Inputs.CollectorConfigurationArgs\n        {\n            Components = new BetterStack.Inputs.CollectorConfigurationComponentsArgs\n            {\n                EbpfMetrics = true,\n                LogsKubernetes = true,\n                MetricsCluster = false,\n            },\n            WhenFull = \"block\",\n            LogLineLengthLimitKb = 64,\n        },\n        CollectorLogsTransformation = \"del(.password)\",\n        SourceGroupId = example.Id,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\texample, err := betterstack.NewSourceGroup(ctx, \"example\", \u0026betterstack.SourceGroupArgs{\n\t\t\tName: pulumi.String(\"Backend sources\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = betterstack.NewCollector(ctx, \"in_source_group\", \u0026betterstack.CollectorArgs{\n\t\t\tName:     pulumi.String(\"Configured K8s Collector\"),\n\t\t\tPlatform: pulumi.String(betterstack.CollectorPlatformKubernetes),\n\t\t\tConfiguration: \u0026betterstack.CollectorConfigurationArgs{\n\t\t\t\tComponents: \u0026betterstack.CollectorConfigurationComponentsArgs{\n\t\t\t\t\tEbpfMetrics:    pulumi.Bool(true),\n\t\t\t\t\tLogsKubernetes: pulumi.Bool(true),\n\t\t\t\t\tMetricsCluster: pulumi.Bool(false),\n\t\t\t\t},\n\t\t\t\tWhenFull:             pulumi.String(\"block\"),\n\t\t\t\tLogLineLengthLimitKb: pulumi.Int(64),\n\t\t\t},\n\t\t\tCollectorLogsTransformation: pulumi.String(\"del(.password)\"),\n\t\t\tSourceGroupId:               example.ID(),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    betterstack = {\n      source = \"pulumi/betterstack\"\n    }\n  }\n}\n\nresource \"betterstack_source_group\" \"example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name = \"Backend sources\"\n}\nresource \"betterstack_collector\" \"in_source_group\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name     = \"Configured K8s Collector\"\n  platform = \"kubernetes\"\n  configuration = {\n    components = {\n      ebpf_metrics    = true\n      logs_kubernetes = true\n      metrics_cluster = false\n    }\n    when_full                = \"block\"\n    log_line_length_limit_kb = 64\n  }\n  collector_logs_transformation = \"del(.password)\"\n  source_group_id               = betterstack_source_group.example.id\n}\n```\n```java\npackage myproject;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.betterstack.pulumi.SourceGroup;\nimport com.betterstack.pulumi.SourceGroupArgs;\nimport com.betterstack.pulumi.Collector;\nimport com.betterstack.pulumi.CollectorArgs;\nimport com.betterstack.pulumi.inputs.CollectorConfigurationArgs;\nimport com.betterstack.pulumi.inputs.CollectorConfigurationComponentsArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var example = new SourceGroup(\"example\", SourceGroupArgs.builder()\n            .name(\"Backend sources\")\n            .build());\n\n        var inSourceGroup = new Collector(\"inSourceGroup\", CollectorArgs.builder()\n            .name(\"Configured K8s Collector\")\n            .platform(\"kubernetes\")\n            .configuration(CollectorConfigurationArgs.builder()\n                .components(CollectorConfigurationComponentsArgs.builder()\n                    .ebpfMetrics(true)\n                    .logsKubernetes(true)\n                    .metricsCluster(false)\n                    .build())\n                .whenFull(\"block\")\n                .logLineLengthLimitKb(64)\n                .build())\n            .collectorLogsTransformation(\"del(.password)\")\n            .sourceGroupId(example.id())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  example:\n    type: betterstack:SourceGroup\n    properties:\n      name: Backend sources\n  inSourceGroup:\n    type: betterstack:Collector\n    name: in_source_group\n    properties:\n      name: Configured K8s Collector\n      platform: kubernetes\n      configuration:\n        components:\n          ebpfMetrics: true\n          logsKubernetes: true\n          metricsCluster: false\n        whenFull: block\n        logLineLengthLimitKb: 64\n      collectorLogsTransformation: del(.password)\n      sourceGroupId: ${example.id}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n\u003e A failed validation returns 'errors' as a list of messages, next to 'invalid_attributes'.\n\n## Import\n\nImport an existing collector by its ID. Get the ID from the matching get function, which finds it by \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e.\n\n```sh\n$ pulumi import betterstack:index/collector:Collector example 12345\n```\n\n",
             "properties": {
+                "annotations": {
+                    "$ref": "#/types/betterstack:index/CollectorAnnotations:CollectorAnnotations",
+                    "description": "Log sampling and trace collection that Kubernetes annotations set. The collector uses these values instead of `configuration.services_options` and `configuration.namespaces_options`. Is null when no annotation sets either.\n"
+                },
                 "blockedMetrics": {
                     "type": "array",
                     "items": {
@@ -25661,6 +25806,7 @@
                 }
             },
             "required": [
+                "annotations",
                 "blockedMetrics",
                 "configuration",
                 "connectedSourceIds",
@@ -25803,6 +25949,10 @@
             "stateInputs": {
                 "description": "Input properties used for looking up and filtering Collector resources.\n",
                 "properties": {
+                    "annotations": {
+                        "$ref": "#/types/betterstack:index/CollectorAnnotations:CollectorAnnotations",
+                        "description": "Log sampling and trace collection that Kubernetes annotations set. The collector uses these values instead of `configuration.services_options` and `configuration.namespaces_options`. Is null when no annotation sets either.\n"
+                    },
                     "blockedMetrics": {
                         "type": "array",
                         "items": {
@@ -44053,6 +44203,52 @@
                 "type": "object"
             }
         },
+        "betterstack:index/getCloudflareAccount:getCloudflareAccount": {
+            "description": "A Cloudflare account connected to your team. When you create a server with 'cloudflare_records', we add the DNS records in the account's zones.\n\n\u003e The API describes no create/delete for this object, so this function is its only Pulumi surface.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as betterstack from \"@better_stack/pulumi\";\n\nconst example = betterstack.getCloudflareAccount({\n    name: \"Acme\",\n    teamId: \"t123\",\n});\n```\n```python\nimport pulumi\nimport pulumi_betterstack as betterstack\n\nexample = betterstack.get_cloudflare_account(name=\"Acme\",\n    team_id=\"t123\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing BetterStack = Pulumi.BetterStack;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = BetterStack.GetCloudflareAccount.Invoke(new()\n    {\n        Name = \"Acme\",\n        TeamId = \"t123\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := betterstack.GetCloudflareAccount(ctx, \u0026betterstack.GetCloudflareAccountArgs{\n\t\t\tName:   pulumi.StringRef(\"Acme\"),\n\t\t\tTeamId: pulumi.StringRef(\"t123\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    betterstack = {\n      source = \"pulumi/betterstack\"\n    }\n  }\n}\n\ndata \"betterstack_cloudflare_account\" \"example\" {\n  name    = \"Acme\"\n  team_id = \"t123\"\n}\n```\n```java\npackage myproject;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.betterstack.pulumi.BetterstackFunctions;\nimport com.betterstack.pulumi.inputs.GetCloudflareAccountArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var example = BetterstackFunctions.getCloudflareAccount(GetCloudflareAccountArgs.builder()\n            .name(\"Acme\")\n            .teamId(\"t123\")\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  example:\n    fn::invoke:\n      function: betterstack:getCloudflareAccount\n      arguments:\n        name: Acme\n        teamId: t123\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\nSet \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e, or filter attributes matching exactly one record.\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getCloudflareAccount.\n",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "teamId": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "outputs": {
+                "description": "A collection of values returned by getCloudflareAccount.\n",
+                "properties": {
+                    "available": {
+                        "type": "boolean"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "primary": {
+                        "type": "boolean"
+                    },
+                    "teamId": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "available",
+                    "id",
+                    "name",
+                    "primary",
+                    "teamId"
+                ],
+                "type": "object"
+            }
+        },
         "betterstack:index/getCollector:getCollector": {
             "description": "A Better Stack Collector agent that ingests logs, metrics, and traces from a host or cluster.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as betterstack from \"@better_stack/pulumi\";\n\nconst example = betterstack.getCollector({\n    name: \"Configured K8s Collector\",\n});\n```\n```python\nimport pulumi\nimport pulumi_betterstack as betterstack\n\nexample = betterstack.get_collector(name=\"Configured K8s Collector\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing BetterStack = Pulumi.BetterStack;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = BetterStack.GetCollector.Invoke(new()\n    {\n        Name = \"Configured K8s Collector\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := betterstack.GetCollector(ctx, \u0026betterstack.LookupCollectorArgs{\n\t\t\tName: pulumi.StringRef(\"Configured K8s Collector\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    betterstack = {\n      source = \"pulumi/betterstack\"\n    }\n  }\n}\n\ndata \"betterstack_collector\" \"example\" {\n  name = \"Configured K8s Collector\"\n}\n```\n```java\npackage myproject;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.betterstack.pulumi.BetterstackFunctions;\nimport com.betterstack.pulumi.inputs.GetCollectorArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var example = BetterstackFunctions.getCollector(GetCollectorArgs.builder()\n            .name(\"Configured K8s Collector\")\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  example:\n    fn::invoke:\n      function: betterstack:getCollector\n      arguments:\n        name: Configured K8s Collector\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\nSet \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e, or filter attributes matching exactly one record.\n",
             "inputs": {
@@ -44073,6 +44269,9 @@
             "outputs": {
                 "description": "A collection of values returned by getCollector.\n",
                 "properties": {
+                    "annotations": {
+                        "$ref": "#/types/betterstack:index/getCollectorAnnotations:getCollectorAnnotations"
+                    },
                     "blockedMetrics": {
                         "items": {
                             "type": "string"
@@ -44181,6 +44380,7 @@
                     }
                 },
                 "required": [
+                    "annotations",
                     "blockedMetrics",
                     "collectorLogsTransformation",
                     "collectorMetricsTransformation",

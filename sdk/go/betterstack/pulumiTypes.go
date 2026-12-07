@@ -2991,6 +2991,374 @@ func (o ClickHouseMemberPrivateIpArrayOutput) Index(i pulumi.IntInput) ClickHous
 	}).(ClickHouseMemberPrivateIpOutput)
 }
 
+type CollectorAnnotations struct {
+	// Values that annotations on a namespace set, keyed by namespace name.
+	Namespaces map[string]CollectorAnnotationsNamespaces `pulumi:"namespaces"`
+	// Values that annotations on a service's workload set, keyed by service name.
+	Services map[string]CollectorAnnotationsServices `pulumi:"services"`
+}
+
+// CollectorAnnotationsInput is an input type that accepts CollectorAnnotationsArgs and CollectorAnnotationsOutput values.
+// You can construct a concrete instance of `CollectorAnnotationsInput` via:
+//
+//	CollectorAnnotationsArgs{...}
+type CollectorAnnotationsInput interface {
+	pulumi.Input
+
+	ToCollectorAnnotationsOutput() CollectorAnnotationsOutput
+	ToCollectorAnnotationsOutputWithContext(context.Context) CollectorAnnotationsOutput
+}
+
+type CollectorAnnotationsArgs struct {
+	// Values that annotations on a namespace set, keyed by namespace name.
+	Namespaces CollectorAnnotationsNamespacesMapInput `pulumi:"namespaces"`
+	// Values that annotations on a service's workload set, keyed by service name.
+	Services CollectorAnnotationsServicesMapInput `pulumi:"services"`
+}
+
+func (CollectorAnnotationsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CollectorAnnotations)(nil)).Elem()
+}
+
+func (i CollectorAnnotationsArgs) ToCollectorAnnotationsOutput() CollectorAnnotationsOutput {
+	return i.ToCollectorAnnotationsOutputWithContext(context.Background())
+}
+
+func (i CollectorAnnotationsArgs) ToCollectorAnnotationsOutputWithContext(ctx context.Context) CollectorAnnotationsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CollectorAnnotationsOutput)
+}
+
+func (i CollectorAnnotationsArgs) ToCollectorAnnotationsPtrOutput() CollectorAnnotationsPtrOutput {
+	return i.ToCollectorAnnotationsPtrOutputWithContext(context.Background())
+}
+
+func (i CollectorAnnotationsArgs) ToCollectorAnnotationsPtrOutputWithContext(ctx context.Context) CollectorAnnotationsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CollectorAnnotationsOutput).ToCollectorAnnotationsPtrOutputWithContext(ctx)
+}
+
+// CollectorAnnotationsPtrInput is an input type that accepts CollectorAnnotationsArgs, CollectorAnnotationsPtr and CollectorAnnotationsPtrOutput values.
+// You can construct a concrete instance of `CollectorAnnotationsPtrInput` via:
+//
+//	        CollectorAnnotationsArgs{...}
+//
+//	or:
+//
+//	        nil
+type CollectorAnnotationsPtrInput interface {
+	pulumi.Input
+
+	ToCollectorAnnotationsPtrOutput() CollectorAnnotationsPtrOutput
+	ToCollectorAnnotationsPtrOutputWithContext(context.Context) CollectorAnnotationsPtrOutput
+}
+
+type collectorAnnotationsPtrType CollectorAnnotationsArgs
+
+func CollectorAnnotationsPtr(v *CollectorAnnotationsArgs) CollectorAnnotationsPtrInput {
+	return (*collectorAnnotationsPtrType)(v)
+}
+
+func (*collectorAnnotationsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CollectorAnnotations)(nil)).Elem()
+}
+
+func (i *collectorAnnotationsPtrType) ToCollectorAnnotationsPtrOutput() CollectorAnnotationsPtrOutput {
+	return i.ToCollectorAnnotationsPtrOutputWithContext(context.Background())
+}
+
+func (i *collectorAnnotationsPtrType) ToCollectorAnnotationsPtrOutputWithContext(ctx context.Context) CollectorAnnotationsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CollectorAnnotationsPtrOutput)
+}
+
+type CollectorAnnotationsOutput struct{ *pulumi.OutputState }
+
+func (CollectorAnnotationsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CollectorAnnotations)(nil)).Elem()
+}
+
+func (o CollectorAnnotationsOutput) ToCollectorAnnotationsOutput() CollectorAnnotationsOutput {
+	return o
+}
+
+func (o CollectorAnnotationsOutput) ToCollectorAnnotationsOutputWithContext(ctx context.Context) CollectorAnnotationsOutput {
+	return o
+}
+
+func (o CollectorAnnotationsOutput) ToCollectorAnnotationsPtrOutput() CollectorAnnotationsPtrOutput {
+	return o.ToCollectorAnnotationsPtrOutputWithContext(context.Background())
+}
+
+func (o CollectorAnnotationsOutput) ToCollectorAnnotationsPtrOutputWithContext(ctx context.Context) CollectorAnnotationsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CollectorAnnotations) *CollectorAnnotations {
+		return &v
+	}).(CollectorAnnotationsPtrOutput)
+}
+
+// Values that annotations on a namespace set, keyed by namespace name.
+func (o CollectorAnnotationsOutput) Namespaces() CollectorAnnotationsNamespacesMapOutput {
+	return o.ApplyT(func(v CollectorAnnotations) map[string]CollectorAnnotationsNamespaces { return v.Namespaces }).(CollectorAnnotationsNamespacesMapOutput)
+}
+
+// Values that annotations on a service's workload set, keyed by service name.
+func (o CollectorAnnotationsOutput) Services() CollectorAnnotationsServicesMapOutput {
+	return o.ApplyT(func(v CollectorAnnotations) map[string]CollectorAnnotationsServices { return v.Services }).(CollectorAnnotationsServicesMapOutput)
+}
+
+type CollectorAnnotationsPtrOutput struct{ *pulumi.OutputState }
+
+func (CollectorAnnotationsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CollectorAnnotations)(nil)).Elem()
+}
+
+func (o CollectorAnnotationsPtrOutput) ToCollectorAnnotationsPtrOutput() CollectorAnnotationsPtrOutput {
+	return o
+}
+
+func (o CollectorAnnotationsPtrOutput) ToCollectorAnnotationsPtrOutputWithContext(ctx context.Context) CollectorAnnotationsPtrOutput {
+	return o
+}
+
+func (o CollectorAnnotationsPtrOutput) Elem() CollectorAnnotationsOutput {
+	return o.ApplyT(func(v *CollectorAnnotations) CollectorAnnotations {
+		if v != nil {
+			return *v
+		}
+		var ret CollectorAnnotations
+		return ret
+	}).(CollectorAnnotationsOutput)
+}
+
+// Values that annotations on a namespace set, keyed by namespace name.
+func (o CollectorAnnotationsPtrOutput) Namespaces() CollectorAnnotationsNamespacesMapOutput {
+	return o.ApplyT(func(v *CollectorAnnotations) map[string]CollectorAnnotationsNamespaces {
+		if v == nil {
+			return nil
+		}
+		return v.Namespaces
+	}).(CollectorAnnotationsNamespacesMapOutput)
+}
+
+// Values that annotations on a service's workload set, keyed by service name.
+func (o CollectorAnnotationsPtrOutput) Services() CollectorAnnotationsServicesMapOutput {
+	return o.ApplyT(func(v *CollectorAnnotations) map[string]CollectorAnnotationsServices {
+		if v == nil {
+			return nil
+		}
+		return v.Services
+	}).(CollectorAnnotationsServicesMapOutput)
+}
+
+type CollectorAnnotationsNamespaces struct {
+	// Whether the collector ingests the namespace's traces, set by the `betterstack.com/collect-traces` annotation.
+	IngestTraces *bool `pulumi:"ingestTraces"`
+	// Percentage of the namespace's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+	LogSampling *int `pulumi:"logSampling"`
+}
+
+// CollectorAnnotationsNamespacesInput is an input type that accepts CollectorAnnotationsNamespacesArgs and CollectorAnnotationsNamespacesOutput values.
+// You can construct a concrete instance of `CollectorAnnotationsNamespacesInput` via:
+//
+//	CollectorAnnotationsNamespacesArgs{...}
+type CollectorAnnotationsNamespacesInput interface {
+	pulumi.Input
+
+	ToCollectorAnnotationsNamespacesOutput() CollectorAnnotationsNamespacesOutput
+	ToCollectorAnnotationsNamespacesOutputWithContext(context.Context) CollectorAnnotationsNamespacesOutput
+}
+
+type CollectorAnnotationsNamespacesArgs struct {
+	// Whether the collector ingests the namespace's traces, set by the `betterstack.com/collect-traces` annotation.
+	IngestTraces pulumi.BoolPtrInput `pulumi:"ingestTraces"`
+	// Percentage of the namespace's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+	LogSampling pulumi.IntPtrInput `pulumi:"logSampling"`
+}
+
+func (CollectorAnnotationsNamespacesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CollectorAnnotationsNamespaces)(nil)).Elem()
+}
+
+func (i CollectorAnnotationsNamespacesArgs) ToCollectorAnnotationsNamespacesOutput() CollectorAnnotationsNamespacesOutput {
+	return i.ToCollectorAnnotationsNamespacesOutputWithContext(context.Background())
+}
+
+func (i CollectorAnnotationsNamespacesArgs) ToCollectorAnnotationsNamespacesOutputWithContext(ctx context.Context) CollectorAnnotationsNamespacesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CollectorAnnotationsNamespacesOutput)
+}
+
+// CollectorAnnotationsNamespacesMapInput is an input type that accepts CollectorAnnotationsNamespacesMap and CollectorAnnotationsNamespacesMapOutput values.
+// You can construct a concrete instance of `CollectorAnnotationsNamespacesMapInput` via:
+//
+//	CollectorAnnotationsNamespacesMap{ "key": CollectorAnnotationsNamespacesArgs{...} }
+type CollectorAnnotationsNamespacesMapInput interface {
+	pulumi.Input
+
+	ToCollectorAnnotationsNamespacesMapOutput() CollectorAnnotationsNamespacesMapOutput
+	ToCollectorAnnotationsNamespacesMapOutputWithContext(context.Context) CollectorAnnotationsNamespacesMapOutput
+}
+
+type CollectorAnnotationsNamespacesMap map[string]CollectorAnnotationsNamespacesInput
+
+func (CollectorAnnotationsNamespacesMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]CollectorAnnotationsNamespaces)(nil)).Elem()
+}
+
+func (i CollectorAnnotationsNamespacesMap) ToCollectorAnnotationsNamespacesMapOutput() CollectorAnnotationsNamespacesMapOutput {
+	return i.ToCollectorAnnotationsNamespacesMapOutputWithContext(context.Background())
+}
+
+func (i CollectorAnnotationsNamespacesMap) ToCollectorAnnotationsNamespacesMapOutputWithContext(ctx context.Context) CollectorAnnotationsNamespacesMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CollectorAnnotationsNamespacesMapOutput)
+}
+
+type CollectorAnnotationsNamespacesOutput struct{ *pulumi.OutputState }
+
+func (CollectorAnnotationsNamespacesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CollectorAnnotationsNamespaces)(nil)).Elem()
+}
+
+func (o CollectorAnnotationsNamespacesOutput) ToCollectorAnnotationsNamespacesOutput() CollectorAnnotationsNamespacesOutput {
+	return o
+}
+
+func (o CollectorAnnotationsNamespacesOutput) ToCollectorAnnotationsNamespacesOutputWithContext(ctx context.Context) CollectorAnnotationsNamespacesOutput {
+	return o
+}
+
+// Whether the collector ingests the namespace's traces, set by the `betterstack.com/collect-traces` annotation.
+func (o CollectorAnnotationsNamespacesOutput) IngestTraces() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v CollectorAnnotationsNamespaces) *bool { return v.IngestTraces }).(pulumi.BoolPtrOutput)
+}
+
+// Percentage of the namespace's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+func (o CollectorAnnotationsNamespacesOutput) LogSampling() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v CollectorAnnotationsNamespaces) *int { return v.LogSampling }).(pulumi.IntPtrOutput)
+}
+
+type CollectorAnnotationsNamespacesMapOutput struct{ *pulumi.OutputState }
+
+func (CollectorAnnotationsNamespacesMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]CollectorAnnotationsNamespaces)(nil)).Elem()
+}
+
+func (o CollectorAnnotationsNamespacesMapOutput) ToCollectorAnnotationsNamespacesMapOutput() CollectorAnnotationsNamespacesMapOutput {
+	return o
+}
+
+func (o CollectorAnnotationsNamespacesMapOutput) ToCollectorAnnotationsNamespacesMapOutputWithContext(ctx context.Context) CollectorAnnotationsNamespacesMapOutput {
+	return o
+}
+
+func (o CollectorAnnotationsNamespacesMapOutput) MapIndex(k pulumi.StringInput) CollectorAnnotationsNamespacesOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) CollectorAnnotationsNamespaces {
+		return vs[0].(map[string]CollectorAnnotationsNamespaces)[vs[1].(string)]
+	}).(CollectorAnnotationsNamespacesOutput)
+}
+
+type CollectorAnnotationsServices struct {
+	// Whether the collector ingests the service's traces, set by the `betterstack.com/collect-traces` annotation.
+	IngestTraces *bool `pulumi:"ingestTraces"`
+	// Percentage of the service's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+	LogSampling *int `pulumi:"logSampling"`
+}
+
+// CollectorAnnotationsServicesInput is an input type that accepts CollectorAnnotationsServicesArgs and CollectorAnnotationsServicesOutput values.
+// You can construct a concrete instance of `CollectorAnnotationsServicesInput` via:
+//
+//	CollectorAnnotationsServicesArgs{...}
+type CollectorAnnotationsServicesInput interface {
+	pulumi.Input
+
+	ToCollectorAnnotationsServicesOutput() CollectorAnnotationsServicesOutput
+	ToCollectorAnnotationsServicesOutputWithContext(context.Context) CollectorAnnotationsServicesOutput
+}
+
+type CollectorAnnotationsServicesArgs struct {
+	// Whether the collector ingests the service's traces, set by the `betterstack.com/collect-traces` annotation.
+	IngestTraces pulumi.BoolPtrInput `pulumi:"ingestTraces"`
+	// Percentage of the service's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+	LogSampling pulumi.IntPtrInput `pulumi:"logSampling"`
+}
+
+func (CollectorAnnotationsServicesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CollectorAnnotationsServices)(nil)).Elem()
+}
+
+func (i CollectorAnnotationsServicesArgs) ToCollectorAnnotationsServicesOutput() CollectorAnnotationsServicesOutput {
+	return i.ToCollectorAnnotationsServicesOutputWithContext(context.Background())
+}
+
+func (i CollectorAnnotationsServicesArgs) ToCollectorAnnotationsServicesOutputWithContext(ctx context.Context) CollectorAnnotationsServicesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CollectorAnnotationsServicesOutput)
+}
+
+// CollectorAnnotationsServicesMapInput is an input type that accepts CollectorAnnotationsServicesMap and CollectorAnnotationsServicesMapOutput values.
+// You can construct a concrete instance of `CollectorAnnotationsServicesMapInput` via:
+//
+//	CollectorAnnotationsServicesMap{ "key": CollectorAnnotationsServicesArgs{...} }
+type CollectorAnnotationsServicesMapInput interface {
+	pulumi.Input
+
+	ToCollectorAnnotationsServicesMapOutput() CollectorAnnotationsServicesMapOutput
+	ToCollectorAnnotationsServicesMapOutputWithContext(context.Context) CollectorAnnotationsServicesMapOutput
+}
+
+type CollectorAnnotationsServicesMap map[string]CollectorAnnotationsServicesInput
+
+func (CollectorAnnotationsServicesMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]CollectorAnnotationsServices)(nil)).Elem()
+}
+
+func (i CollectorAnnotationsServicesMap) ToCollectorAnnotationsServicesMapOutput() CollectorAnnotationsServicesMapOutput {
+	return i.ToCollectorAnnotationsServicesMapOutputWithContext(context.Background())
+}
+
+func (i CollectorAnnotationsServicesMap) ToCollectorAnnotationsServicesMapOutputWithContext(ctx context.Context) CollectorAnnotationsServicesMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CollectorAnnotationsServicesMapOutput)
+}
+
+type CollectorAnnotationsServicesOutput struct{ *pulumi.OutputState }
+
+func (CollectorAnnotationsServicesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CollectorAnnotationsServices)(nil)).Elem()
+}
+
+func (o CollectorAnnotationsServicesOutput) ToCollectorAnnotationsServicesOutput() CollectorAnnotationsServicesOutput {
+	return o
+}
+
+func (o CollectorAnnotationsServicesOutput) ToCollectorAnnotationsServicesOutputWithContext(ctx context.Context) CollectorAnnotationsServicesOutput {
+	return o
+}
+
+// Whether the collector ingests the service's traces, set by the `betterstack.com/collect-traces` annotation.
+func (o CollectorAnnotationsServicesOutput) IngestTraces() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v CollectorAnnotationsServices) *bool { return v.IngestTraces }).(pulumi.BoolPtrOutput)
+}
+
+// Percentage of the service's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+func (o CollectorAnnotationsServicesOutput) LogSampling() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v CollectorAnnotationsServices) *int { return v.LogSampling }).(pulumi.IntPtrOutput)
+}
+
+type CollectorAnnotationsServicesMapOutput struct{ *pulumi.OutputState }
+
+func (CollectorAnnotationsServicesMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]CollectorAnnotationsServices)(nil)).Elem()
+}
+
+func (o CollectorAnnotationsServicesMapOutput) ToCollectorAnnotationsServicesMapOutput() CollectorAnnotationsServicesMapOutput {
+	return o
+}
+
+func (o CollectorAnnotationsServicesMapOutput) ToCollectorAnnotationsServicesMapOutputWithContext(ctx context.Context) CollectorAnnotationsServicesMapOutput {
+	return o
+}
+
+func (o CollectorAnnotationsServicesMapOutput) MapIndex(k pulumi.StringInput) CollectorAnnotationsServicesOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) CollectorAnnotationsServices {
+		return vs[0].(map[string]CollectorAnnotationsServices)[vs[1].(string)]
+	}).(CollectorAnnotationsServicesOutput)
+}
+
 type CollectorConfiguration struct {
 	// How many events the collector's memory buffer holds before it moves them to disk. Defaults to 10000.
 	BufferMaxEvents *int `pulumi:"bufferMaxEvents"`
@@ -3008,9 +3376,9 @@ type CollectorConfiguration struct {
 	MergeLogs *bool `pulumi:"mergeLogs"`
 	// The VRL condition `mergeLogs` uses to tell whether a line starts a new log entry. Any other line joins the entry before it.
 	MergeLogsConfig *string `pulumi:"mergeLogsConfig"`
-	// Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
+	// Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation's value, or none.
 	NamespacesOptions map[string]CollectorConfigurationNamespacesOptions `pulumi:"namespacesOptions"`
-	// Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
+	// Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation's value, or none.
 	ServicesOptions map[string]CollectorConfigurationServicesOptions `pulumi:"servicesOptions"`
 	// Percentage of traces to keep, from 0 to 100. Defaults to 100, and 0 drops every trace.
 	TracesSampleRate *int `pulumi:"tracesSampleRate"`
@@ -3046,9 +3414,9 @@ type CollectorConfigurationArgs struct {
 	MergeLogs pulumi.BoolPtrInput `pulumi:"mergeLogs"`
 	// The VRL condition `mergeLogs` uses to tell whether a line starts a new log entry. Any other line joins the entry before it.
 	MergeLogsConfig pulumi.StringPtrInput `pulumi:"mergeLogsConfig"`
-	// Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
+	// Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation's value, or none.
 	NamespacesOptions CollectorConfigurationNamespacesOptionsMapInput `pulumi:"namespacesOptions"`
-	// Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
+	// Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation's value, or none.
 	ServicesOptions CollectorConfigurationServicesOptionsMapInput `pulumi:"servicesOptions"`
 	// Percentage of traces to keep, from 0 to 100. Defaults to 100, and 0 drops every trace.
 	TracesSampleRate pulumi.IntPtrInput `pulumi:"tracesSampleRate"`
@@ -3173,14 +3541,14 @@ func (o CollectorConfigurationOutput) MergeLogsConfig() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CollectorConfiguration) *string { return v.MergeLogsConfig }).(pulumi.StringPtrOutput)
 }
 
-// Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
+// Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation's value, or none.
 func (o CollectorConfigurationOutput) NamespacesOptions() CollectorConfigurationNamespacesOptionsMapOutput {
 	return o.ApplyT(func(v CollectorConfiguration) map[string]CollectorConfigurationNamespacesOptions {
 		return v.NamespacesOptions
 	}).(CollectorConfigurationNamespacesOptionsMapOutput)
 }
 
-// Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
+// Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation's value, or none.
 func (o CollectorConfigurationOutput) ServicesOptions() CollectorConfigurationServicesOptionsMapOutput {
 	return o.ApplyT(func(v CollectorConfiguration) map[string]CollectorConfigurationServicesOptions {
 		return v.ServicesOptions
@@ -3301,7 +3669,7 @@ func (o CollectorConfigurationPtrOutput) MergeLogsConfig() pulumi.StringPtrOutpu
 	}).(pulumi.StringPtrOutput)
 }
 
-// Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
+// Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation's value, or none.
 func (o CollectorConfigurationPtrOutput) NamespacesOptions() CollectorConfigurationNamespacesOptionsMapOutput {
 	return o.ApplyT(func(v *CollectorConfiguration) map[string]CollectorConfigurationNamespacesOptions {
 		if v == nil {
@@ -3311,7 +3679,7 @@ func (o CollectorConfigurationPtrOutput) NamespacesOptions() CollectorConfigurat
 	}).(CollectorConfigurationNamespacesOptionsMapOutput)
 }
 
-// Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
+// Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation's value, or none.
 func (o CollectorConfigurationPtrOutput) ServicesOptions() CollectorConfigurationServicesOptionsMapOutput {
 	return o.ApplyT(func(v *CollectorConfiguration) map[string]CollectorConfigurationServicesOptions {
 		if v == nil {
@@ -40618,6 +40986,279 @@ func (o GetClickHouseMemberPrivateIpArrayOutput) Index(i pulumi.IntInput) GetCli
 	}).(GetClickHouseMemberPrivateIpOutput)
 }
 
+type GetCollectorAnnotations struct {
+	// Values that annotations on a namespace set, keyed by namespace name.
+	Namespaces map[string]GetCollectorAnnotationsNamespaces `pulumi:"namespaces"`
+	// Values that annotations on a service's workload set, keyed by service name.
+	Services map[string]GetCollectorAnnotationsServices `pulumi:"services"`
+}
+
+// GetCollectorAnnotationsInput is an input type that accepts GetCollectorAnnotationsArgs and GetCollectorAnnotationsOutput values.
+// You can construct a concrete instance of `GetCollectorAnnotationsInput` via:
+//
+//	GetCollectorAnnotationsArgs{...}
+type GetCollectorAnnotationsInput interface {
+	pulumi.Input
+
+	ToGetCollectorAnnotationsOutput() GetCollectorAnnotationsOutput
+	ToGetCollectorAnnotationsOutputWithContext(context.Context) GetCollectorAnnotationsOutput
+}
+
+type GetCollectorAnnotationsArgs struct {
+	// Values that annotations on a namespace set, keyed by namespace name.
+	Namespaces GetCollectorAnnotationsNamespacesMapInput `pulumi:"namespaces"`
+	// Values that annotations on a service's workload set, keyed by service name.
+	Services GetCollectorAnnotationsServicesMapInput `pulumi:"services"`
+}
+
+func (GetCollectorAnnotationsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCollectorAnnotations)(nil)).Elem()
+}
+
+func (i GetCollectorAnnotationsArgs) ToGetCollectorAnnotationsOutput() GetCollectorAnnotationsOutput {
+	return i.ToGetCollectorAnnotationsOutputWithContext(context.Background())
+}
+
+func (i GetCollectorAnnotationsArgs) ToGetCollectorAnnotationsOutputWithContext(ctx context.Context) GetCollectorAnnotationsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCollectorAnnotationsOutput)
+}
+
+type GetCollectorAnnotationsOutput struct{ *pulumi.OutputState }
+
+func (GetCollectorAnnotationsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCollectorAnnotations)(nil)).Elem()
+}
+
+func (o GetCollectorAnnotationsOutput) ToGetCollectorAnnotationsOutput() GetCollectorAnnotationsOutput {
+	return o
+}
+
+func (o GetCollectorAnnotationsOutput) ToGetCollectorAnnotationsOutputWithContext(ctx context.Context) GetCollectorAnnotationsOutput {
+	return o
+}
+
+// Values that annotations on a namespace set, keyed by namespace name.
+func (o GetCollectorAnnotationsOutput) Namespaces() GetCollectorAnnotationsNamespacesMapOutput {
+	return o.ApplyT(func(v GetCollectorAnnotations) map[string]GetCollectorAnnotationsNamespaces { return v.Namespaces }).(GetCollectorAnnotationsNamespacesMapOutput)
+}
+
+// Values that annotations on a service's workload set, keyed by service name.
+func (o GetCollectorAnnotationsOutput) Services() GetCollectorAnnotationsServicesMapOutput {
+	return o.ApplyT(func(v GetCollectorAnnotations) map[string]GetCollectorAnnotationsServices { return v.Services }).(GetCollectorAnnotationsServicesMapOutput)
+}
+
+type GetCollectorAnnotationsNamespaces struct {
+	// Whether the collector ingests the namespace's traces, set by the `betterstack.com/collect-traces` annotation.
+	IngestTraces bool `pulumi:"ingestTraces"`
+	// Percentage of the namespace's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+	LogSampling int `pulumi:"logSampling"`
+}
+
+// GetCollectorAnnotationsNamespacesInput is an input type that accepts GetCollectorAnnotationsNamespacesArgs and GetCollectorAnnotationsNamespacesOutput values.
+// You can construct a concrete instance of `GetCollectorAnnotationsNamespacesInput` via:
+//
+//	GetCollectorAnnotationsNamespacesArgs{...}
+type GetCollectorAnnotationsNamespacesInput interface {
+	pulumi.Input
+
+	ToGetCollectorAnnotationsNamespacesOutput() GetCollectorAnnotationsNamespacesOutput
+	ToGetCollectorAnnotationsNamespacesOutputWithContext(context.Context) GetCollectorAnnotationsNamespacesOutput
+}
+
+type GetCollectorAnnotationsNamespacesArgs struct {
+	// Whether the collector ingests the namespace's traces, set by the `betterstack.com/collect-traces` annotation.
+	IngestTraces pulumi.BoolInput `pulumi:"ingestTraces"`
+	// Percentage of the namespace's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+	LogSampling pulumi.IntInput `pulumi:"logSampling"`
+}
+
+func (GetCollectorAnnotationsNamespacesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCollectorAnnotationsNamespaces)(nil)).Elem()
+}
+
+func (i GetCollectorAnnotationsNamespacesArgs) ToGetCollectorAnnotationsNamespacesOutput() GetCollectorAnnotationsNamespacesOutput {
+	return i.ToGetCollectorAnnotationsNamespacesOutputWithContext(context.Background())
+}
+
+func (i GetCollectorAnnotationsNamespacesArgs) ToGetCollectorAnnotationsNamespacesOutputWithContext(ctx context.Context) GetCollectorAnnotationsNamespacesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCollectorAnnotationsNamespacesOutput)
+}
+
+// GetCollectorAnnotationsNamespacesMapInput is an input type that accepts GetCollectorAnnotationsNamespacesMap and GetCollectorAnnotationsNamespacesMapOutput values.
+// You can construct a concrete instance of `GetCollectorAnnotationsNamespacesMapInput` via:
+//
+//	GetCollectorAnnotationsNamespacesMap{ "key": GetCollectorAnnotationsNamespacesArgs{...} }
+type GetCollectorAnnotationsNamespacesMapInput interface {
+	pulumi.Input
+
+	ToGetCollectorAnnotationsNamespacesMapOutput() GetCollectorAnnotationsNamespacesMapOutput
+	ToGetCollectorAnnotationsNamespacesMapOutputWithContext(context.Context) GetCollectorAnnotationsNamespacesMapOutput
+}
+
+type GetCollectorAnnotationsNamespacesMap map[string]GetCollectorAnnotationsNamespacesInput
+
+func (GetCollectorAnnotationsNamespacesMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]GetCollectorAnnotationsNamespaces)(nil)).Elem()
+}
+
+func (i GetCollectorAnnotationsNamespacesMap) ToGetCollectorAnnotationsNamespacesMapOutput() GetCollectorAnnotationsNamespacesMapOutput {
+	return i.ToGetCollectorAnnotationsNamespacesMapOutputWithContext(context.Background())
+}
+
+func (i GetCollectorAnnotationsNamespacesMap) ToGetCollectorAnnotationsNamespacesMapOutputWithContext(ctx context.Context) GetCollectorAnnotationsNamespacesMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCollectorAnnotationsNamespacesMapOutput)
+}
+
+type GetCollectorAnnotationsNamespacesOutput struct{ *pulumi.OutputState }
+
+func (GetCollectorAnnotationsNamespacesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCollectorAnnotationsNamespaces)(nil)).Elem()
+}
+
+func (o GetCollectorAnnotationsNamespacesOutput) ToGetCollectorAnnotationsNamespacesOutput() GetCollectorAnnotationsNamespacesOutput {
+	return o
+}
+
+func (o GetCollectorAnnotationsNamespacesOutput) ToGetCollectorAnnotationsNamespacesOutputWithContext(ctx context.Context) GetCollectorAnnotationsNamespacesOutput {
+	return o
+}
+
+// Whether the collector ingests the namespace's traces, set by the `betterstack.com/collect-traces` annotation.
+func (o GetCollectorAnnotationsNamespacesOutput) IngestTraces() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetCollectorAnnotationsNamespaces) bool { return v.IngestTraces }).(pulumi.BoolOutput)
+}
+
+// Percentage of the namespace's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+func (o GetCollectorAnnotationsNamespacesOutput) LogSampling() pulumi.IntOutput {
+	return o.ApplyT(func(v GetCollectorAnnotationsNamespaces) int { return v.LogSampling }).(pulumi.IntOutput)
+}
+
+type GetCollectorAnnotationsNamespacesMapOutput struct{ *pulumi.OutputState }
+
+func (GetCollectorAnnotationsNamespacesMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]GetCollectorAnnotationsNamespaces)(nil)).Elem()
+}
+
+func (o GetCollectorAnnotationsNamespacesMapOutput) ToGetCollectorAnnotationsNamespacesMapOutput() GetCollectorAnnotationsNamespacesMapOutput {
+	return o
+}
+
+func (o GetCollectorAnnotationsNamespacesMapOutput) ToGetCollectorAnnotationsNamespacesMapOutputWithContext(ctx context.Context) GetCollectorAnnotationsNamespacesMapOutput {
+	return o
+}
+
+func (o GetCollectorAnnotationsNamespacesMapOutput) MapIndex(k pulumi.StringInput) GetCollectorAnnotationsNamespacesOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) GetCollectorAnnotationsNamespaces {
+		return vs[0].(map[string]GetCollectorAnnotationsNamespaces)[vs[1].(string)]
+	}).(GetCollectorAnnotationsNamespacesOutput)
+}
+
+type GetCollectorAnnotationsServices struct {
+	// Whether the collector ingests the service's traces, set by the `betterstack.com/collect-traces` annotation.
+	IngestTraces bool `pulumi:"ingestTraces"`
+	// Percentage of the service's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+	LogSampling int `pulumi:"logSampling"`
+}
+
+// GetCollectorAnnotationsServicesInput is an input type that accepts GetCollectorAnnotationsServicesArgs and GetCollectorAnnotationsServicesOutput values.
+// You can construct a concrete instance of `GetCollectorAnnotationsServicesInput` via:
+//
+//	GetCollectorAnnotationsServicesArgs{...}
+type GetCollectorAnnotationsServicesInput interface {
+	pulumi.Input
+
+	ToGetCollectorAnnotationsServicesOutput() GetCollectorAnnotationsServicesOutput
+	ToGetCollectorAnnotationsServicesOutputWithContext(context.Context) GetCollectorAnnotationsServicesOutput
+}
+
+type GetCollectorAnnotationsServicesArgs struct {
+	// Whether the collector ingests the service's traces, set by the `betterstack.com/collect-traces` annotation.
+	IngestTraces pulumi.BoolInput `pulumi:"ingestTraces"`
+	// Percentage of the service's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+	LogSampling pulumi.IntInput `pulumi:"logSampling"`
+}
+
+func (GetCollectorAnnotationsServicesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCollectorAnnotationsServices)(nil)).Elem()
+}
+
+func (i GetCollectorAnnotationsServicesArgs) ToGetCollectorAnnotationsServicesOutput() GetCollectorAnnotationsServicesOutput {
+	return i.ToGetCollectorAnnotationsServicesOutputWithContext(context.Background())
+}
+
+func (i GetCollectorAnnotationsServicesArgs) ToGetCollectorAnnotationsServicesOutputWithContext(ctx context.Context) GetCollectorAnnotationsServicesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCollectorAnnotationsServicesOutput)
+}
+
+// GetCollectorAnnotationsServicesMapInput is an input type that accepts GetCollectorAnnotationsServicesMap and GetCollectorAnnotationsServicesMapOutput values.
+// You can construct a concrete instance of `GetCollectorAnnotationsServicesMapInput` via:
+//
+//	GetCollectorAnnotationsServicesMap{ "key": GetCollectorAnnotationsServicesArgs{...} }
+type GetCollectorAnnotationsServicesMapInput interface {
+	pulumi.Input
+
+	ToGetCollectorAnnotationsServicesMapOutput() GetCollectorAnnotationsServicesMapOutput
+	ToGetCollectorAnnotationsServicesMapOutputWithContext(context.Context) GetCollectorAnnotationsServicesMapOutput
+}
+
+type GetCollectorAnnotationsServicesMap map[string]GetCollectorAnnotationsServicesInput
+
+func (GetCollectorAnnotationsServicesMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]GetCollectorAnnotationsServices)(nil)).Elem()
+}
+
+func (i GetCollectorAnnotationsServicesMap) ToGetCollectorAnnotationsServicesMapOutput() GetCollectorAnnotationsServicesMapOutput {
+	return i.ToGetCollectorAnnotationsServicesMapOutputWithContext(context.Background())
+}
+
+func (i GetCollectorAnnotationsServicesMap) ToGetCollectorAnnotationsServicesMapOutputWithContext(ctx context.Context) GetCollectorAnnotationsServicesMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCollectorAnnotationsServicesMapOutput)
+}
+
+type GetCollectorAnnotationsServicesOutput struct{ *pulumi.OutputState }
+
+func (GetCollectorAnnotationsServicesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCollectorAnnotationsServices)(nil)).Elem()
+}
+
+func (o GetCollectorAnnotationsServicesOutput) ToGetCollectorAnnotationsServicesOutput() GetCollectorAnnotationsServicesOutput {
+	return o
+}
+
+func (o GetCollectorAnnotationsServicesOutput) ToGetCollectorAnnotationsServicesOutputWithContext(ctx context.Context) GetCollectorAnnotationsServicesOutput {
+	return o
+}
+
+// Whether the collector ingests the service's traces, set by the `betterstack.com/collect-traces` annotation.
+func (o GetCollectorAnnotationsServicesOutput) IngestTraces() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetCollectorAnnotationsServices) bool { return v.IngestTraces }).(pulumi.BoolOutput)
+}
+
+// Percentage of the service's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+func (o GetCollectorAnnotationsServicesOutput) LogSampling() pulumi.IntOutput {
+	return o.ApplyT(func(v GetCollectorAnnotationsServices) int { return v.LogSampling }).(pulumi.IntOutput)
+}
+
+type GetCollectorAnnotationsServicesMapOutput struct{ *pulumi.OutputState }
+
+func (GetCollectorAnnotationsServicesMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]GetCollectorAnnotationsServices)(nil)).Elem()
+}
+
+func (o GetCollectorAnnotationsServicesMapOutput) ToGetCollectorAnnotationsServicesMapOutput() GetCollectorAnnotationsServicesMapOutput {
+	return o
+}
+
+func (o GetCollectorAnnotationsServicesMapOutput) ToGetCollectorAnnotationsServicesMapOutputWithContext(ctx context.Context) GetCollectorAnnotationsServicesMapOutput {
+	return o
+}
+
+func (o GetCollectorAnnotationsServicesMapOutput) MapIndex(k pulumi.StringInput) GetCollectorAnnotationsServicesOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) GetCollectorAnnotationsServices {
+		return vs[0].(map[string]GetCollectorAnnotationsServices)[vs[1].(string)]
+	}).(GetCollectorAnnotationsServicesOutput)
+}
+
 type GetCollectorConfiguration struct {
 	// How many events the collector's memory buffer holds before it moves them to disk. Defaults to 10000.
 	BufferMaxEvents int `pulumi:"bufferMaxEvents"`
@@ -40635,9 +41276,9 @@ type GetCollectorConfiguration struct {
 	MergeLogs bool `pulumi:"mergeLogs"`
 	// The VRL condition `mergeLogs` uses to tell whether a line starts a new log entry. Any other line joins the entry before it.
 	MergeLogsConfig string `pulumi:"mergeLogsConfig"`
-	// Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
+	// Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation's value, or none.
 	NamespacesOptions map[string]GetCollectorConfigurationNamespacesOptions `pulumi:"namespacesOptions"`
-	// Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
+	// Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation's value, or none.
 	ServicesOptions map[string]GetCollectorConfigurationServicesOptions `pulumi:"servicesOptions"`
 	// Percentage of traces to keep, from 0 to 100. Defaults to 100, and 0 drops every trace.
 	TracesSampleRate int `pulumi:"tracesSampleRate"`
@@ -40673,9 +41314,9 @@ type GetCollectorConfigurationArgs struct {
 	MergeLogs pulumi.BoolInput `pulumi:"mergeLogs"`
 	// The VRL condition `mergeLogs` uses to tell whether a line starts a new log entry. Any other line joins the entry before it.
 	MergeLogsConfig pulumi.StringInput `pulumi:"mergeLogsConfig"`
-	// Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
+	// Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation's value, or none.
 	NamespacesOptions GetCollectorConfigurationNamespacesOptionsMapInput `pulumi:"namespacesOptions"`
-	// Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
+	// Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation's value, or none.
 	ServicesOptions GetCollectorConfigurationServicesOptionsMapInput `pulumi:"servicesOptions"`
 	// Percentage of traces to keep, from 0 to 100. Defaults to 100, and 0 drops every trace.
 	TracesSampleRate pulumi.IntInput `pulumi:"tracesSampleRate"`
@@ -40749,14 +41390,14 @@ func (o GetCollectorConfigurationOutput) MergeLogsConfig() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCollectorConfiguration) string { return v.MergeLogsConfig }).(pulumi.StringOutput)
 }
 
-// Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
+// Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation's value, or none.
 func (o GetCollectorConfigurationOutput) NamespacesOptions() GetCollectorConfigurationNamespacesOptionsMapOutput {
 	return o.ApplyT(func(v GetCollectorConfiguration) map[string]GetCollectorConfigurationNamespacesOptions {
 		return v.NamespacesOptions
 	}).(GetCollectorConfigurationNamespacesOptionsMapOutput)
 }
 
-// Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
+// Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation's value, or none.
 func (o GetCollectorConfigurationOutput) ServicesOptions() GetCollectorConfigurationServicesOptionsMapOutput {
 	return o.ApplyT(func(v GetCollectorConfiguration) map[string]GetCollectorConfigurationServicesOptions {
 		return v.ServicesOptions
@@ -71130,6 +71771,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ClickHouseMemberArrayInput)(nil)).Elem(), ClickHouseMemberArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClickHouseMemberPrivateIpInput)(nil)).Elem(), ClickHouseMemberPrivateIpArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClickHouseMemberPrivateIpArrayInput)(nil)).Elem(), ClickHouseMemberPrivateIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CollectorAnnotationsInput)(nil)).Elem(), CollectorAnnotationsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CollectorAnnotationsPtrInput)(nil)).Elem(), CollectorAnnotationsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CollectorAnnotationsNamespacesInput)(nil)).Elem(), CollectorAnnotationsNamespacesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CollectorAnnotationsNamespacesMapInput)(nil)).Elem(), CollectorAnnotationsNamespacesMap{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CollectorAnnotationsServicesInput)(nil)).Elem(), CollectorAnnotationsServicesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CollectorAnnotationsServicesMapInput)(nil)).Elem(), CollectorAnnotationsServicesMap{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CollectorConfigurationInput)(nil)).Elem(), CollectorConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CollectorConfigurationPtrInput)(nil)).Elem(), CollectorConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CollectorConfigurationComponentsInput)(nil)).Elem(), CollectorConfigurationComponentsArgs{})
@@ -71565,6 +72212,11 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClickHouseMemberArrayInput)(nil)).Elem(), GetClickHouseMemberArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClickHouseMemberPrivateIpInput)(nil)).Elem(), GetClickHouseMemberPrivateIpArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClickHouseMemberPrivateIpArrayInput)(nil)).Elem(), GetClickHouseMemberPrivateIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCollectorAnnotationsInput)(nil)).Elem(), GetCollectorAnnotationsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCollectorAnnotationsNamespacesInput)(nil)).Elem(), GetCollectorAnnotationsNamespacesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCollectorAnnotationsNamespacesMapInput)(nil)).Elem(), GetCollectorAnnotationsNamespacesMap{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCollectorAnnotationsServicesInput)(nil)).Elem(), GetCollectorAnnotationsServicesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCollectorAnnotationsServicesMapInput)(nil)).Elem(), GetCollectorAnnotationsServicesMap{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCollectorConfigurationInput)(nil)).Elem(), GetCollectorConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCollectorConfigurationComponentsInput)(nil)).Elem(), GetCollectorConfigurationComponentsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCollectorConfigurationNamespacesOptionsInput)(nil)).Elem(), GetCollectorConfigurationNamespacesOptionsArgs{})
@@ -72002,6 +72654,12 @@ func init() {
 	pulumi.RegisterOutputType(ClickHouseMemberArrayOutput{})
 	pulumi.RegisterOutputType(ClickHouseMemberPrivateIpOutput{})
 	pulumi.RegisterOutputType(ClickHouseMemberPrivateIpArrayOutput{})
+	pulumi.RegisterOutputType(CollectorAnnotationsOutput{})
+	pulumi.RegisterOutputType(CollectorAnnotationsPtrOutput{})
+	pulumi.RegisterOutputType(CollectorAnnotationsNamespacesOutput{})
+	pulumi.RegisterOutputType(CollectorAnnotationsNamespacesMapOutput{})
+	pulumi.RegisterOutputType(CollectorAnnotationsServicesOutput{})
+	pulumi.RegisterOutputType(CollectorAnnotationsServicesMapOutput{})
 	pulumi.RegisterOutputType(CollectorConfigurationOutput{})
 	pulumi.RegisterOutputType(CollectorConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(CollectorConfigurationComponentsOutput{})
@@ -72437,6 +73095,11 @@ func init() {
 	pulumi.RegisterOutputType(GetClickHouseMemberArrayOutput{})
 	pulumi.RegisterOutputType(GetClickHouseMemberPrivateIpOutput{})
 	pulumi.RegisterOutputType(GetClickHouseMemberPrivateIpArrayOutput{})
+	pulumi.RegisterOutputType(GetCollectorAnnotationsOutput{})
+	pulumi.RegisterOutputType(GetCollectorAnnotationsNamespacesOutput{})
+	pulumi.RegisterOutputType(GetCollectorAnnotationsNamespacesMapOutput{})
+	pulumi.RegisterOutputType(GetCollectorAnnotationsServicesOutput{})
+	pulumi.RegisterOutputType(GetCollectorAnnotationsServicesMapOutput{})
 	pulumi.RegisterOutputType(GetCollectorConfigurationOutput{})
 	pulumi.RegisterOutputType(GetCollectorConfigurationComponentsOutput{})
 	pulumi.RegisterOutputType(GetCollectorConfigurationNamespacesOptionsOutput{})

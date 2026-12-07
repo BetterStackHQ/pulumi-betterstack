@@ -9,7 +9,7 @@ description: |-
 The `betterstack` provider manages [Better Stack](https://betterstack.com) resources. The provider covers Cloud's servers,
 networking, storage, managed services and Kubernetes, as well as uptime monitors, heartbeats, on-call and
 escalation, status pages, log sources, collectors, dashboards, error tracking and everything else in the
-Better Stack API, with 93 resources, 113 data sources
+Better Stack API, with 93 resources, 114 data sources
 and one global API token.
 
 Moving from the `better-uptime` or `logtail` provider? See the

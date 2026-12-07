@@ -634,6 +634,27 @@ func TestListedAttributesCarryTheTopLevelMessage(t *testing.T) {
 	}
 }
 
+// Shaped as the Telemetry API answered on 2026-12-07 to a collector update that changed a value a
+// Kubernetes annotation sets: whole sentences, and the nested attribute they're about.
+func TestSentencesAboutANestedAttributeLandOnIt(t *testing.T) {
+	err := apiFailure(t, 422, `{"errors":["The annotation sets log_sampling to 50, and the annotation wins.","Change the annotation instead."],"invalid_attributes":["configuration.namespaces_options"]}`)
+	var diags diag.Diagnostics
+	schema := tftypes.Object{AttributeTypes: map[string]tftypes.Type{"configuration": tftypes.Object{AttributeTypes: map[string]tftypes.Type{
+		"namespaces_options": tftypes.Map{ElementType: tftypes.Object{AttributeTypes: map[string]tftypes.Type{"log_sampling": tftypes.Number}}},
+	}}}}
+	addAPIError(&diags, "updating collector", err, schema)
+	if len(diags) != 1 {
+		t.Fatalf("want one diagnostic, got %d: %v", len(diags), diags)
+	}
+	wp, ok := diags[0].(diag.DiagnosticWithPath)
+	if !ok || !wp.Path().Equal(path.Root("configuration").AtName("namespaces_options")) {
+		t.Fatalf("the diagnostic must point at configuration.namespaces_options: %v", diags[0])
+	}
+	if got, want := diags[0].Detail(), "The annotation sets log_sampling to 50, and the annotation wins. Change the annotation instead."; got != want {
+		t.Fatalf("got %q, want %q", got, want)
+	}
+}
+
 func TestAPlainMessageIsShownWithTheRequest(t *testing.T) {
 	got := diagnosticsOf(apiFailure(t, 403, `{"errors":"This API token is read-only and cannot be used for write operations."}`))
 	if len(got) != 1 || !strings.Contains(got[""], "403 This API token is read-only and cannot be used for write operations.") {

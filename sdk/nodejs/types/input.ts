@@ -384,6 +384,39 @@ export interface ClickHouseMemberPrivateIp {
     networkId?: pulumi.Input<string | undefined>;
 }
 
+export interface CollectorAnnotations {
+    /**
+     * Values that annotations on a namespace set, keyed by namespace name.
+     */
+    namespaces?: pulumi.Input<{[key: string]: pulumi.Input<inputs.CollectorAnnotationsNamespaces>} | undefined>;
+    /**
+     * Values that annotations on a service's workload set, keyed by service name.
+     */
+    services?: pulumi.Input<{[key: string]: pulumi.Input<inputs.CollectorAnnotationsServices>} | undefined>;
+}
+
+export interface CollectorAnnotationsNamespaces {
+    /**
+     * Whether the collector ingests the namespace's traces, set by the `betterstack.com/collect-traces` annotation.
+     */
+    ingestTraces?: pulumi.Input<boolean | undefined>;
+    /**
+     * Percentage of the namespace's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+     */
+    logSampling?: pulumi.Input<number | undefined>;
+}
+
+export interface CollectorAnnotationsServices {
+    /**
+     * Whether the collector ingests the service's traces, set by the `betterstack.com/collect-traces` annotation.
+     */
+    ingestTraces?: pulumi.Input<boolean | undefined>;
+    /**
+     * Percentage of the service's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+     */
+    logSampling?: pulumi.Input<number | undefined>;
+}
+
 export interface CollectorConfiguration {
     /**
      * How many events the collector's memory buffer holds before it moves them to disk. Defaults to 10000.
@@ -418,11 +451,11 @@ export interface CollectorConfiguration {
      */
     mergeLogsConfig?: pulumi.Input<string | undefined>;
     /**
-     * Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
+     * Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation's value, or none.
      */
     namespacesOptions?: pulumi.Input<{[key: string]: pulumi.Input<inputs.CollectorConfigurationNamespacesOptions>} | undefined>;
     /**
-     * Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
+     * Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation's value, or none.
      */
     servicesOptions?: pulumi.Input<{[key: string]: pulumi.Input<inputs.CollectorConfigurationServicesOptions>} | undefined>;
     /**

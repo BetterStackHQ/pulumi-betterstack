@@ -195,6 +195,11 @@ export const getClickHouseVersion: typeof import("./getClickHouseVersion").getCl
 export const getClickHouseVersionOutput: typeof import("./getClickHouseVersion").getClickHouseVersionOutput = null as any;
 utilities.lazyLoad(exports, ["getClickHouseVersion","getClickHouseVersionOutput"], () => require("./getClickHouseVersion"));
 
+export { GetCloudflareAccountArgs, GetCloudflareAccountResult, GetCloudflareAccountOutputArgs } from "./getCloudflareAccount";
+export const getCloudflareAccount: typeof import("./getCloudflareAccount").getCloudflareAccount = null as any;
+export const getCloudflareAccountOutput: typeof import("./getCloudflareAccount").getCloudflareAccountOutput = null as any;
+utilities.lazyLoad(exports, ["getCloudflareAccount","getCloudflareAccountOutput"], () => require("./getCloudflareAccount"));
+
 export { GetCollectorArgs, GetCollectorResult, GetCollectorOutputArgs } from "./getCollector";
 export const getCollector: typeof import("./getCollector").getCollector = null as any;
 export const getCollectorOutput: typeof import("./getCollector").getCollectorOutput = null as any;

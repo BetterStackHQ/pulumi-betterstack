@@ -397,6 +397,7 @@ class CollectorArgs:
 @pulumi.input_type
 class _CollectorState:
     def __init__(__self__, *,
+                 annotations: pulumi.Input[Optional['CollectorAnnotationsArgs']] = None,
                  blocked_metrics: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  collector_logs_transformation: pulumi.Input[Optional[_builtins.str]] = None,
                  collector_metrics_transformation: pulumi.Input[Optional[_builtins.str]] = None,
@@ -431,6 +432,7 @@ class _CollectorState:
         """
         Input properties used for looking up and filtering Collector resources.
 
+        :param pulumi.Input['CollectorAnnotationsArgs'] annotations: Log sampling and trace collection that Kubernetes annotations set. The collector uses these values instead of `configuration.services_options` and `configuration.namespaces_options`. Is null when no annotation sets either.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] blocked_metrics: Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
         :param pulumi.Input[_builtins.str] collector_logs_transformation: VRL program the collector runs on each log line on your hardware, before sending it to Better Stack. Remove the argument to clear it.
         :param pulumi.Input[_builtins.str] collector_metrics_transformation: VRL program the collector runs on each metric on your hardware, before sending it to Better Stack. Remove the argument to clear it.
@@ -463,6 +465,8 @@ class _CollectorState:
         :param pulumi.Input[_builtins.str] updated_at: When the collector was last updated.
         :param pulumi.Input[_builtins.str] user_vector_config: Your own Vector configuration in YAML, merged into the configuration the collector runs with.
         """
+        if annotations is not None:
+            pulumi.set(__self__, "annotations", annotations)
         if blocked_metrics is not None:
             pulumi.set(__self__, "blocked_metrics", blocked_metrics)
         if collector_logs_transformation is not None:
@@ -525,6 +529,18 @@ class _CollectorState:
             pulumi.set(__self__, "updated_at", updated_at)
         if user_vector_config is not None:
             pulumi.set(__self__, "user_vector_config", user_vector_config)
+
+    @_builtins.property
+    @pulumi.getter
+    def annotations(self) -> pulumi.Input[Optional['CollectorAnnotationsArgs']]:
+        """
+        Log sampling and trace collection that Kubernetes annotations set. The collector uses these values instead of `configuration.services_options` and `configuration.namespaces_options`. Is null when no annotation sets either.
+        """
+        return pulumi.get(self, "annotations")
+
+    @annotations.setter
+    def annotations(self, value: pulumi.Input[Optional['CollectorAnnotationsArgs']]):
+        pulumi.set(self, "annotations", value)
 
     @_builtins.property
     @pulumi.getter(name="blockedMetrics")
@@ -1183,6 +1199,7 @@ class Collector(pulumi.CustomResource):
             __props__.__dict__["source_group_id"] = source_group_id
             __props__.__dict__["team_id"] = team_id
             __props__.__dict__["user_vector_config"] = user_vector_config
+            __props__.__dict__["annotations"] = None
             __props__.__dict__["created_at"] = None
             __props__.__dict__["installation_guide_url"] = None
             __props__.__dict__["pinged_at"] = None
@@ -1203,6 +1220,7 @@ class Collector(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            annotations: pulumi.Input[Optional[Union['CollectorAnnotationsArgs', 'CollectorAnnotationsArgsDict', 'outputs.CollectorAnnotations']]] = None,
             blocked_metrics: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             collector_logs_transformation: pulumi.Input[Optional[_builtins.str]] = None,
             collector_metrics_transformation: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1241,6 +1259,7 @@ class Collector(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Union['CollectorAnnotationsArgs', 'CollectorAnnotationsArgsDict', 'outputs.CollectorAnnotations']] annotations: Log sampling and trace collection that Kubernetes annotations set. The collector uses these values instead of `configuration.services_options` and `configuration.namespaces_options`. Is null when no annotation sets either.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] blocked_metrics: Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
         :param pulumi.Input[_builtins.str] collector_logs_transformation: VRL program the collector runs on each log line on your hardware, before sending it to Better Stack. Remove the argument to clear it.
         :param pulumi.Input[_builtins.str] collector_metrics_transformation: VRL program the collector runs on each metric on your hardware, before sending it to Better Stack. Remove the argument to clear it.
@@ -1277,6 +1296,7 @@ class Collector(pulumi.CustomResource):
 
         __props__ = _CollectorState.__new__(_CollectorState)
 
+        __props__.__dict__["annotations"] = annotations
         __props__.__dict__["blocked_metrics"] = blocked_metrics
         __props__.__dict__["collector_logs_transformation"] = collector_logs_transformation
         __props__.__dict__["collector_metrics_transformation"] = collector_metrics_transformation
@@ -1309,6 +1329,14 @@ class Collector(pulumi.CustomResource):
         __props__.__dict__["updated_at"] = updated_at
         __props__.__dict__["user_vector_config"] = user_vector_config
         return Collector(resource_name, opts=opts, __props__=__props__)
+
+    @_builtins.property
+    @pulumi.getter
+    def annotations(self) -> pulumi.Output['outputs.CollectorAnnotations']:
+        """
+        Log sampling and trace collection that Kubernetes annotations set. The collector uses these values instead of `configuration.services_options` and `configuration.namespaces_options`. Is null when no annotation sets either.
+        """
+        return pulumi.get(self, "annotations")
 
     @_builtins.property
     @pulumi.getter(name="blockedMetrics")

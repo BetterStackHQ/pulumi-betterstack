@@ -287,6 +287,7 @@ func (p *BetterStackProvider) DataSources(ctx context.Context) []func() datasour
 		NewClickhouseScheduledSnapshotDataSource,
 		NewClickhouseTypeDataSource,
 		NewClickhouseVersionDataSource,
+		NewCloudflareAccountDataSource,
 		NewCollectorDataSource,
 		NewCollectorTargetDataSource,
 		NewConnectionDataSource,

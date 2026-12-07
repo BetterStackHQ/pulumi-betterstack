@@ -52,6 +52,12 @@ __all__ = [
     'ClickHouseMemberArgsDict',
     'ClickHouseMemberPrivateIpArgs',
     'ClickHouseMemberPrivateIpArgsDict',
+    'CollectorAnnotationsArgs',
+    'CollectorAnnotationsArgsDict',
+    'CollectorAnnotationsNamespacesArgs',
+    'CollectorAnnotationsNamespacesArgsDict',
+    'CollectorAnnotationsServicesArgs',
+    'CollectorAnnotationsServicesArgsDict',
     'CollectorConfigurationArgs',
     'CollectorConfigurationArgsDict',
     'CollectorConfigurationComponentsArgs',
@@ -2241,6 +2247,153 @@ class ClickHouseMemberPrivateIpArgs:
         pulumi.set(self, "network_id", value)
 
 
+class CollectorAnnotationsArgsDict(TypedDict):
+    namespaces: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input['CollectorAnnotationsNamespacesArgsDict']]]]]
+    """
+    Values that annotations on a namespace set, keyed by namespace name.
+    """
+    services: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input['CollectorAnnotationsServicesArgsDict']]]]]
+    """
+    Values that annotations on a service's workload set, keyed by service name.
+    """
+
+@pulumi.input_type
+class CollectorAnnotationsArgs:
+    def __init__(__self__, *,
+                 namespaces: pulumi.Input[Optional[Mapping[str, pulumi.Input['CollectorAnnotationsNamespacesArgs']]]] = None,
+                 services: pulumi.Input[Optional[Mapping[str, pulumi.Input['CollectorAnnotationsServicesArgs']]]] = None):
+        """
+        :param pulumi.Input[Mapping[str, pulumi.Input['CollectorAnnotationsNamespacesArgs']]] namespaces: Values that annotations on a namespace set, keyed by namespace name.
+        :param pulumi.Input[Mapping[str, pulumi.Input['CollectorAnnotationsServicesArgs']]] services: Values that annotations on a service's workload set, keyed by service name.
+        """
+        if namespaces is not None:
+            pulumi.set(__self__, "namespaces", namespaces)
+        if services is not None:
+            pulumi.set(__self__, "services", services)
+
+    @_builtins.property
+    @pulumi.getter
+    def namespaces(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input['CollectorAnnotationsNamespacesArgs']]]]:
+        """
+        Values that annotations on a namespace set, keyed by namespace name.
+        """
+        return pulumi.get(self, "namespaces")
+
+    @namespaces.setter
+    def namespaces(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input['CollectorAnnotationsNamespacesArgs']]]]):
+        pulumi.set(self, "namespaces", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def services(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input['CollectorAnnotationsServicesArgs']]]]:
+        """
+        Values that annotations on a service's workload set, keyed by service name.
+        """
+        return pulumi.get(self, "services")
+
+    @services.setter
+    def services(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input['CollectorAnnotationsServicesArgs']]]]):
+        pulumi.set(self, "services", value)
+
+
+class CollectorAnnotationsNamespacesArgsDict(TypedDict):
+    ingest_traces: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether the collector ingests the namespace's traces, set by the `betterstack.com/collect-traces` annotation.
+    """
+    log_sampling: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Percentage of the namespace's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+    """
+
+@pulumi.input_type
+class CollectorAnnotationsNamespacesArgs:
+    def __init__(__self__, *,
+                 ingest_traces: pulumi.Input[Optional[_builtins.bool]] = None,
+                 log_sampling: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] ingest_traces: Whether the collector ingests the namespace's traces, set by the `betterstack.com/collect-traces` annotation.
+        :param pulumi.Input[_builtins.int] log_sampling: Percentage of the namespace's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+        """
+        if ingest_traces is not None:
+            pulumi.set(__self__, "ingest_traces", ingest_traces)
+        if log_sampling is not None:
+            pulumi.set(__self__, "log_sampling", log_sampling)
+
+    @_builtins.property
+    @pulumi.getter(name="ingestTraces")
+    def ingest_traces(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the collector ingests the namespace's traces, set by the `betterstack.com/collect-traces` annotation.
+        """
+        return pulumi.get(self, "ingest_traces")
+
+    @ingest_traces.setter
+    def ingest_traces(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "ingest_traces", value)
+
+    @_builtins.property
+    @pulumi.getter(name="logSampling")
+    def log_sampling(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Percentage of the namespace's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+        """
+        return pulumi.get(self, "log_sampling")
+
+    @log_sampling.setter
+    def log_sampling(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "log_sampling", value)
+
+
+class CollectorAnnotationsServicesArgsDict(TypedDict):
+    ingest_traces: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether the collector ingests the service's traces, set by the `betterstack.com/collect-traces` annotation.
+    """
+    log_sampling: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Percentage of the service's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+    """
+
+@pulumi.input_type
+class CollectorAnnotationsServicesArgs:
+    def __init__(__self__, *,
+                 ingest_traces: pulumi.Input[Optional[_builtins.bool]] = None,
+                 log_sampling: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] ingest_traces: Whether the collector ingests the service's traces, set by the `betterstack.com/collect-traces` annotation.
+        :param pulumi.Input[_builtins.int] log_sampling: Percentage of the service's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+        """
+        if ingest_traces is not None:
+            pulumi.set(__self__, "ingest_traces", ingest_traces)
+        if log_sampling is not None:
+            pulumi.set(__self__, "log_sampling", log_sampling)
+
+    @_builtins.property
+    @pulumi.getter(name="ingestTraces")
+    def ingest_traces(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the collector ingests the service's traces, set by the `betterstack.com/collect-traces` annotation.
+        """
+        return pulumi.get(self, "ingest_traces")
+
+    @ingest_traces.setter
+    def ingest_traces(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "ingest_traces", value)
+
+    @_builtins.property
+    @pulumi.getter(name="logSampling")
+    def log_sampling(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Percentage of the service's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+        """
+        return pulumi.get(self, "log_sampling")
+
+    @log_sampling.setter
+    def log_sampling(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "log_sampling", value)
+
+
 class CollectorConfigurationArgsDict(TypedDict):
     buffer_max_events: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -2276,11 +2429,11 @@ class CollectorConfigurationArgsDict(TypedDict):
     """
     namespaces_options: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input['CollectorConfigurationNamespacesOptionsArgsDict']]]]]
     """
-    Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
+    Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `log_sampling` or `ingest_traces`, an update can send only the stored value, the annotation's value, or none.
     """
     services_options: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input['CollectorConfigurationServicesOptionsArgsDict']]]]]
     """
-    Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
+    Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `log_sampling` or `ingest_traces`, an update can send only the stored value, the annotation's value, or none.
     """
     traces_sample_rate: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -2315,8 +2468,8 @@ class CollectorConfigurationArgs:
         :param pulumi.Input[_builtins.int] memory_batch_size_mb: How much data the collector batches in memory before sending it, in MB, shown as **Batching in memory** in the web app. Defaults to 20.
         :param pulumi.Input[_builtins.bool] merge_logs: Whether the collector merges lines that continue a log entry, such as a stack trace, into the entry before them.
         :param pulumi.Input[_builtins.str] merge_logs_config: The VRL condition `merge_logs` uses to tell whether a line starts a new log entry. Any other line joins the entry before it.
-        :param pulumi.Input[Mapping[str, pulumi.Input['CollectorConfigurationNamespacesOptionsArgs']]] namespaces_options: Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
-        :param pulumi.Input[Mapping[str, pulumi.Input['CollectorConfigurationServicesOptionsArgs']]] services_options: Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
+        :param pulumi.Input[Mapping[str, pulumi.Input['CollectorConfigurationNamespacesOptionsArgs']]] namespaces_options: Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `log_sampling` or `ingest_traces`, an update can send only the stored value, the annotation's value, or none.
+        :param pulumi.Input[Mapping[str, pulumi.Input['CollectorConfigurationServicesOptionsArgs']]] services_options: Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `log_sampling` or `ingest_traces`, an update can send only the stored value, the annotation's value, or none.
         :param pulumi.Input[_builtins.int] traces_sample_rate: Percentage of traces to keep, from 0 to 100. Defaults to 100, and 0 drops every trace.
         :param pulumi.Input[_builtins.str] when_full: What the collector does when its disk buffer is full, 'drop_newest' to drop new events or 'block' to wait until there's room.
         """
@@ -2445,7 +2598,7 @@ class CollectorConfigurationArgs:
     @pulumi.getter(name="namespacesOptions")
     def namespaces_options(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input['CollectorConfigurationNamespacesOptionsArgs']]]]:
         """
-        Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
+        Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `log_sampling` or `ingest_traces`, an update can send only the stored value, the annotation's value, or none.
         """
         return pulumi.get(self, "namespaces_options")
 
@@ -2457,7 +2610,7 @@ class CollectorConfigurationArgs:
     @pulumi.getter(name="servicesOptions")
     def services_options(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input['CollectorConfigurationServicesOptionsArgs']]]]:
         """
-        Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
+        Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `log_sampling` or `ingest_traces`, an update can send only the stored value, the annotation's value, or none.
         """
         return pulumi.get(self, "services_options")
 

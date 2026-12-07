@@ -52,6 +52,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `custom_bucket` (Attributes) Your own S3-compatible bucket to archive data in, or `null` when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. To rotate the key pair, update only `access_key_id` and `secret_access_key`. (see [below for nested schema](#nestedatt--custom_bucket))
 - `connected_source_ids` (List of String) IDs of the sources connected to the collector's source, so you can correlate their logs and traces. Connections go both ways. The collector's source is connected to each listed source and to every source those are already connected to. Sending a list adds connections without removing any. Send `[]` to disconnect the collector's source from all of them.
 - `service_fields` (Attributes List) Log fields that break data down by service. Each entry needs a `name_key`, and `type_key` can be `null` to skip it. The list replaces the existing one, and `[]` removes them all. (see [below for nested schema](#nestedatt--service_fields))
+- `annotations` (Attributes) Log sampling and trace collection that Kubernetes annotations set. The collector uses these values instead of `configuration.services_options` and `configuration.namespaces_options`. Is `null` when no annotation sets either. (see [below for nested schema](#nestedatt--annotations))
 - `secret` (String, Sensitive) Secret the deployed collector authenticates with. Returned in every response.
 - `status` (String) The collector's status, worked out from its hosts, one of `pending`, `up`, `degraded`, `unknown`, `partially_up`, `unsupported_version` or `down`.
 - `source_id` (String) ID of the source the collector sends data to.
@@ -77,8 +78,8 @@ Read-Only:
 - `buffer_max_events` (Number) How many events the collector's memory buffer holds before it moves them to disk. Defaults to 10000.
 - `when_full` (String) What the collector does when its disk buffer is full, `drop_newest` to drop new events or `block` to wait until there's room.
 - `log_line_length_limit_kb` (Number) Maximum log line length in kB, from 4 to 128. Longer lines are dropped. Defaults to 8.
-- `namespaces_options` (Attributes Map) Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. (see [below for nested schema](#nestedatt--configuration--namespaces_options))
-- `services_options` (Attributes Map) Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. (see [below for nested schema](#nestedatt--configuration--services_options))
+- `namespaces_options` (Attributes Map) Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `log_sampling` or `ingest_traces`, an update can send only the stored value, the annotation's value, or none. (see [below for nested schema](#nestedatt--configuration--namespaces_options))
+- `services_options` (Attributes Map) Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `log_sampling` or `ingest_traces`, an update can send only the stored value, the annotation's value, or none. (see [below for nested schema](#nestedatt--configuration--services_options))
 
 <a id="nestedatt--configuration--components"></a>
 ### Nested Schema for `configuration.components`
@@ -142,3 +143,27 @@ Read-Only:
 
 - `name_key` (String) The field to extract the service name from, such as `service.name`.
 - `type_key` (String) The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.
+
+<a id="nestedatt--annotations"></a>
+### Nested Schema for `annotations`
+
+Read-Only:
+
+- `services` (Attributes Map) Values that annotations on a service's workload set, keyed by service name. (see [below for nested schema](#nestedatt--annotations--services))
+- `namespaces` (Attributes Map) Values that annotations on a namespace set, keyed by namespace name. (see [below for nested schema](#nestedatt--annotations--namespaces))
+
+<a id="nestedatt--annotations--services"></a>
+### Nested Schema for `annotations.services`
+
+Read-Only:
+
+- `log_sampling` (Number) Percentage of the service's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+- `ingest_traces` (Boolean) Whether the collector ingests the service's traces, set by the `betterstack.com/collect-traces` annotation.
+
+<a id="nestedatt--annotations--namespaces"></a>
+### Nested Schema for `annotations.namespaces`
+
+Read-Only:
+
+- `log_sampling` (Number) Percentage of the namespace's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+- `ingest_traces` (Boolean) Whether the collector ingests the namespace's traces, set by the `betterstack.com/collect-traces` annotation.

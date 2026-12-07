@@ -6,6 +6,7 @@ package com.betterstack.pulumi;
 import com.betterstack.pulumi.CollectorArgs;
 import com.betterstack.pulumi.Utilities;
 import com.betterstack.pulumi.inputs.CollectorState;
+import com.betterstack.pulumi.outputs.CollectorAnnotations;
 import com.betterstack.pulumi.outputs.CollectorConfiguration;
 import com.betterstack.pulumi.outputs.CollectorCustomBucket;
 import com.betterstack.pulumi.outputs.CollectorServiceField;
@@ -174,6 +175,20 @@ import javax.annotation.Nullable;
  */
 @ResourceType(type="betterstack:index/collector:Collector")
 public class Collector extends com.pulumi.resources.CustomResource {
+    /**
+     * Log sampling and trace collection that Kubernetes annotations set. The collector uses these values instead of `configuration.services_options` and `configuration.namespaces_options`. Is null when no annotation sets either.
+     * 
+     */
+    @Export(name="annotations", refs={CollectorAnnotations.class}, tree="[0]")
+    private Output<CollectorAnnotations> annotations;
+
+    /**
+     * @return Log sampling and trace collection that Kubernetes annotations set. The collector uses these values instead of `configuration.services_options` and `configuration.namespaces_options`. Is null when no annotation sets either.
+     * 
+     */
+    public Output<CollectorAnnotations> annotations() {
+        return this.annotations;
+    }
     /**
      * Metric names marked as spam, which are dropped when they&#39;re ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
      * 

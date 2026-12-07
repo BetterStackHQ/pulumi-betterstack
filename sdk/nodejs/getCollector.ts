@@ -46,6 +46,7 @@ export interface GetCollectorArgs {
  * A collection of values returned by getCollector.
  */
 export interface GetCollectorResult {
+    readonly annotations: outputs.GetCollectorAnnotations;
     readonly blockedMetrics: string[];
     readonly collectorLogsTransformation: string;
     readonly collectorMetricsTransformation: string;

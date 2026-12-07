@@ -508,10 +508,12 @@ type APIError struct {
 }
 
 // apiErrorEntry is one sentence the API wrote, with the request attribute it names ("" when it
-// names none).
+// names none). OnAttr is what to show once the diagnostic points at that attribute, when it reads
+// better there than Text: a listed attribute under a message in full sentences needs no ": attr".
 type apiErrorEntry struct {
-	Attr string
-	Text string
+	Attr   string
+	Text   string
+	OnAttr string
 }
 
 // Entries lists every sentence in the failure, in a stable order: each message of each attribute,
@@ -529,10 +531,21 @@ func (e *APIError) Entries() []apiErrorEntry {
 	}
 	for _, kind := range sortedKeys(e.Details) {
 		for _, attr := range sortedKeys(e.Details[kind]) {
-			out = append(out, apiErrorEntry{Attr: attr, Text: e.detailText(kind, attr, e.Details[kind][attr])})
+			entry := apiErrorEntry{Attr: attr, Text: e.detailText(kind, attr, e.Details[kind][attr])}
+			if e.Details[kind][attr] == "" && endsSentence(e.Message) {
+				entry.OnAttr = e.Message
+			}
+			out = append(out, entry)
 		}
 	}
 	return out
+}
+
+// endsSentence reports whether text ends as a sentence does, so it reads in full without the
+// attribute it names appended.
+func endsSentence(text string) bool {
+	text = strings.TrimSpace(text)
+	return strings.HasSuffix(text, ".") || strings.HasSuffix(text, "!") || strings.HasSuffix(text, "?")
 }
 
 func (e *APIError) detailText(kind, attr, detail string) string {
@@ -624,7 +637,13 @@ func joinMessages(v interface{}) string {
 				parts = append(parts, s)
 			}
 		}
-		return strings.Join(parts, "; ")
+		sep := " "
+		for _, p := range parts {
+			if !endsSentence(p) {
+				sep = "; "
+			}
+		}
+		return strings.Join(parts, sep)
 	case nil:
 		return ""
 	default:

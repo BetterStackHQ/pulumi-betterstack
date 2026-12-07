@@ -118,6 +118,12 @@ namespace Pulumi.BetterStack
     public partial class Collector : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// Log sampling and trace collection that Kubernetes annotations set. The collector uses these values instead of `configuration.services_options` and `configuration.namespaces_options`. Is null when no annotation sets either.
+        /// </summary>
+        [Output("annotations")]
+        public Output<Outputs.CollectorAnnotations> Annotations { get; private set; } = null!;
+
+        /// <summary>
         /// Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
         /// </summary>
         [Output("blockedMetrics")]
@@ -518,6 +524,12 @@ namespace Pulumi.BetterStack
 
     public sealed class CollectorState : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Log sampling and trace collection that Kubernetes annotations set. The collector uses these values instead of `configuration.services_options` and `configuration.namespaces_options`. Is null when no annotation sets either.
+        /// </summary>
+        [Input("annotations")]
+        public Input<Inputs.CollectorAnnotationsGetArgs>? Annotations { get; set; }
+
         [Input("blockedMetrics")]
         private InputList<string>? _blockedMetrics;
 

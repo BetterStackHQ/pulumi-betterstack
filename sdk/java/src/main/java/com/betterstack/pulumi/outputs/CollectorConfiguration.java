@@ -58,12 +58,12 @@ public final class CollectorConfiguration {
      */
     private @Nullable String mergeLogsConfig;
     /**
-     * @return Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
+     * @return Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation&#39;s value, or none.
      * 
      */
     private @Nullable Map<String,CollectorConfigurationNamespacesOptions> namespacesOptions;
     /**
-     * @return Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
+     * @return Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation&#39;s value, or none.
      * 
      */
     private @Nullable Map<String,CollectorConfigurationServicesOptions> servicesOptions;
@@ -136,14 +136,14 @@ public final class CollectorConfiguration {
         return Optional.ofNullable(this.mergeLogsConfig);
     }
     /**
-     * @return Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
+     * @return Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation&#39;s value, or none.
      * 
      */
     public Map<String,CollectorConfigurationNamespacesOptions> namespacesOptions() {
         return this.namespacesOptions == null ? Map.of() : this.namespacesOptions;
     }
     /**
-     * @return Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
+     * @return Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation&#39;s value, or none.
      * 
      */
     public Map<String,CollectorConfigurationServicesOptions> servicesOptions() {

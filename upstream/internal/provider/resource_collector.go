@@ -38,6 +38,7 @@ func NewCollectorResource() resource.Resource {
 
 type CollectorModel struct {
 	Id                             types.String `tfsdk:"id"`
+	Annotations                    types.Object `tfsdk:"annotations"`
 	BlockedMetrics                 types.List   `tfsdk:"blocked_metrics"`
 	CollectorLogsTransformation    types.String `tfsdk:"collector_logs_transformation"`
 	CollectorMetricsTransformation types.String `tfsdk:"collector_metrics_transformation"`
@@ -665,6 +666,188 @@ func flattenCollectorServiceFields(ctx context.Context, prior types.Object, raw 
 	return obj
 }
 
+type CollectorAnnotationsModel struct {
+	Services   types.Map `tfsdk:"services"`
+	Namespaces types.Map `tfsdk:"namespaces"`
+}
+
+func collectorAnnotationsAttrTypes() map[string]attr.Type {
+	return map[string]attr.Type{
+		"services":   types.MapType{ElemType: types.ObjectType{AttrTypes: collectorAnnotationsServicesAttrTypes()}},
+		"namespaces": types.MapType{ElemType: types.ObjectType{AttrTypes: collectorAnnotationsNamespacesAttrTypes()}},
+	}
+}
+
+// expandCollectorAnnotations marshals a nested CollectorAnnotations object into its request map.
+func expandCollectorAnnotations(ctx context.Context, o types.Object) map[string]interface{} {
+	if o.IsNull() || o.IsUnknown() {
+		return nil
+	}
+	var m CollectorAnnotationsModel
+	o.As(ctx, &m, basetypes.ObjectAsOptions{})
+	out := map[string]interface{}{}
+	if !m.Services.IsNull() && !m.Services.IsUnknown() {
+		items := make(map[string]interface{}, len(m.Services.Elements()))
+		for k, el := range m.Services.Elements() {
+			if obj, ok := el.(types.Object); ok {
+				items[k] = expandCollectorAnnotationsServices(ctx, obj)
+			}
+		}
+		out["services"] = items
+	}
+	if !m.Namespaces.IsNull() && !m.Namespaces.IsUnknown() {
+		items := make(map[string]interface{}, len(m.Namespaces.Elements()))
+		for k, el := range m.Namespaces.Elements() {
+			if obj, ok := el.(types.Object); ok {
+				items[k] = expandCollectorAnnotationsNamespaces(ctx, obj)
+			}
+		}
+		out["namespaces"] = items
+	}
+	return out
+}
+
+// flattenCollectorAnnotations refreshes a typed CollectorAnnotations object from a response map,
+// merging into the prior value so write-only sub-keys (e.g. secrets) survive a refresh.
+func flattenCollectorAnnotations(ctx context.Context, prior types.Object, raw map[string]interface{}) types.Object {
+	var m CollectorAnnotationsModel
+	// Container fields need typed nulls: a zero-value types.Object/List/Map carries no element
+	// types, and ObjectValueFrom turns one into an unknown, which is poison in a refresh result.
+	m.Services = types.MapNull(types.ObjectType{AttrTypes: collectorAnnotationsServicesAttrTypes()})
+	m.Namespaces = types.MapNull(types.ObjectType{AttrTypes: collectorAnnotationsNamespacesAttrTypes()})
+	if !prior.IsNull() && !prior.IsUnknown() {
+		prior.As(ctx, &m, basetypes.ObjectAsOptions{})
+	}
+	if raw, ok := raw["services"].(map[string]interface{}); ok {
+		priorByKey := m.Services.Elements()
+		items := make(map[string]attr.Value, len(raw))
+		for k, e := range raw {
+			mp, ok := e.(map[string]interface{})
+			if !ok {
+				continue
+			}
+			prior := types.ObjectNull(collectorAnnotationsServicesAttrTypes())
+			if existing, ok := priorByKey[k].(types.Object); ok {
+				prior = existing
+			}
+			items[k] = flattenCollectorAnnotationsServices(ctx, prior, mp)
+		}
+		mv, _ := types.MapValue(types.ObjectType{AttrTypes: collectorAnnotationsServicesAttrTypes()}, items)
+		m.Services = mv
+	}
+	if raw, ok := raw["namespaces"].(map[string]interface{}); ok {
+		priorByKey := m.Namespaces.Elements()
+		items := make(map[string]attr.Value, len(raw))
+		for k, e := range raw {
+			mp, ok := e.(map[string]interface{})
+			if !ok {
+				continue
+			}
+			prior := types.ObjectNull(collectorAnnotationsNamespacesAttrTypes())
+			if existing, ok := priorByKey[k].(types.Object); ok {
+				prior = existing
+			}
+			items[k] = flattenCollectorAnnotationsNamespaces(ctx, prior, mp)
+		}
+		mv, _ := types.MapValue(types.ObjectType{AttrTypes: collectorAnnotationsNamespacesAttrTypes()}, items)
+		m.Namespaces = mv
+	}
+	obj, _ := types.ObjectValueFrom(ctx, collectorAnnotationsAttrTypes(), m)
+	return obj
+}
+
+type CollectorAnnotationsServicesModel struct {
+	LogSampling  types.Int64 `tfsdk:"log_sampling"`
+	IngestTraces types.Bool  `tfsdk:"ingest_traces"`
+}
+
+func collectorAnnotationsServicesAttrTypes() map[string]attr.Type {
+	return map[string]attr.Type{
+		"log_sampling":  types.Int64Type,
+		"ingest_traces": types.BoolType,
+	}
+}
+
+// expandCollectorAnnotationsServices marshals a nested CollectorAnnotationsServices object into its request map.
+func expandCollectorAnnotationsServices(ctx context.Context, o types.Object) map[string]interface{} {
+	if o.IsNull() || o.IsUnknown() {
+		return nil
+	}
+	var m CollectorAnnotationsServicesModel
+	o.As(ctx, &m, basetypes.ObjectAsOptions{})
+	out := map[string]interface{}{}
+	if !m.LogSampling.IsNull() && !m.LogSampling.IsUnknown() {
+		out["log_sampling"] = m.LogSampling.ValueInt64()
+	}
+	if !m.IngestTraces.IsNull() && !m.IngestTraces.IsUnknown() {
+		out["ingest_traces"] = m.IngestTraces.ValueBool()
+	}
+	return out
+}
+
+// flattenCollectorAnnotationsServices refreshes a typed CollectorAnnotationsServices object from a response map,
+// merging into the prior value so write-only sub-keys (e.g. secrets) survive a refresh.
+func flattenCollectorAnnotationsServices(ctx context.Context, prior types.Object, raw map[string]interface{}) types.Object {
+	var m CollectorAnnotationsServicesModel
+	if !prior.IsNull() && !prior.IsUnknown() {
+		prior.As(ctx, &m, basetypes.ObjectAsOptions{})
+	}
+	if v, ok := int64FromAPI(raw["log_sampling"]); ok {
+		m.LogSampling = types.Int64Value(v)
+	}
+	if v, ok := boolFromAPI(raw["ingest_traces"]); ok {
+		m.IngestTraces = types.BoolValue(v)
+	}
+	obj, _ := types.ObjectValueFrom(ctx, collectorAnnotationsServicesAttrTypes(), m)
+	return obj
+}
+
+type CollectorAnnotationsNamespacesModel struct {
+	LogSampling  types.Int64 `tfsdk:"log_sampling"`
+	IngestTraces types.Bool  `tfsdk:"ingest_traces"`
+}
+
+func collectorAnnotationsNamespacesAttrTypes() map[string]attr.Type {
+	return map[string]attr.Type{
+		"log_sampling":  types.Int64Type,
+		"ingest_traces": types.BoolType,
+	}
+}
+
+// expandCollectorAnnotationsNamespaces marshals a nested CollectorAnnotationsNamespaces object into its request map.
+func expandCollectorAnnotationsNamespaces(ctx context.Context, o types.Object) map[string]interface{} {
+	if o.IsNull() || o.IsUnknown() {
+		return nil
+	}
+	var m CollectorAnnotationsNamespacesModel
+	o.As(ctx, &m, basetypes.ObjectAsOptions{})
+	out := map[string]interface{}{}
+	if !m.LogSampling.IsNull() && !m.LogSampling.IsUnknown() {
+		out["log_sampling"] = m.LogSampling.ValueInt64()
+	}
+	if !m.IngestTraces.IsNull() && !m.IngestTraces.IsUnknown() {
+		out["ingest_traces"] = m.IngestTraces.ValueBool()
+	}
+	return out
+}
+
+// flattenCollectorAnnotationsNamespaces refreshes a typed CollectorAnnotationsNamespaces object from a response map,
+// merging into the prior value so write-only sub-keys (e.g. secrets) survive a refresh.
+func flattenCollectorAnnotationsNamespaces(ctx context.Context, prior types.Object, raw map[string]interface{}) types.Object {
+	var m CollectorAnnotationsNamespacesModel
+	if !prior.IsNull() && !prior.IsUnknown() {
+		prior.As(ctx, &m, basetypes.ObjectAsOptions{})
+	}
+	if v, ok := int64FromAPI(raw["log_sampling"]); ok {
+		m.LogSampling = types.Int64Value(v)
+	}
+	if v, ok := boolFromAPI(raw["ingest_traces"]); ok {
+		m.IngestTraces = types.BoolValue(v)
+	}
+	obj, _ := types.ObjectValueFrom(ctx, collectorAnnotationsNamespacesAttrTypes(), m)
+	return obj
+}
+
 func (r *CollectorResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
 	resp.TypeName = req.ProviderTypeName + "_collector"
 }
@@ -675,11 +858,12 @@ func (r *CollectorResource) Schema(ctx context.Context, req resource.SchemaReque
 		MarkdownDescription: "A Better Stack Collector agent that ingests logs, metrics, and traces from a host or cluster.",
 		Attributes: map[string]schema.Attribute{
 			"id":                               schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
+			"annotations":                      schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"services": schema.MapNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"log_sampling": schema.Int64Attribute{Computed: true, Description: "Percentage of the service's logs the collector keeps, set by the betterstack.com/log-sampling annotation.", MarkdownDescription: "Percentage of the service's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation."}, "ingest_traces": schema.BoolAttribute{Computed: true, Description: "Whether the collector ingests the service's traces, set by the betterstack.com/collect-traces annotation.", MarkdownDescription: "Whether the collector ingests the service's traces, set by the `betterstack.com/collect-traces` annotation."}}}, Description: "Values that annotations on a service's workload set, keyed by service name."}, "namespaces": schema.MapNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"log_sampling": schema.Int64Attribute{Computed: true, Description: "Percentage of the namespace's logs the collector keeps, set by the betterstack.com/log-sampling annotation.", MarkdownDescription: "Percentage of the namespace's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation."}, "ingest_traces": schema.BoolAttribute{Computed: true, Description: "Whether the collector ingests the namespace's traces, set by the betterstack.com/collect-traces annotation.", MarkdownDescription: "Whether the collector ingests the namespace's traces, set by the `betterstack.com/collect-traces` annotation."}}}, Description: "Values that annotations on a namespace set, keyed by namespace name."}}, Description: "Log sampling and trace collection that Kubernetes annotations set. The collector uses these values instead of configuration.services_options and configuration.namespaces_options. Is null when no annotation sets either.", MarkdownDescription: "Log sampling and trace collection that Kubernetes annotations set. The collector uses these values instead of `configuration.services_options` and `configuration.namespaces_options`. Is `null` when no annotation sets either.", PlanModifiers: []planmodifier.Object{objectplanmodifier.UseStateForUnknown()}},
 			"blocked_metrics":                  schema.ListAttribute{Optional: true, Computed: true, Default: listdefault.StaticValue(types.ListValueMust(types.StringType, []attr.Value{})), ElementType: types.StringType, Description: "Metric names marked as spam, which are dropped when they're ingested. Read more about marking metrics as spam (https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/).", MarkdownDescription: "Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/)."},
 			"collector_logs_transformation":    schema.StringAttribute{Optional: true, Description: "VRL program the collector runs on each log line on your hardware, before sending it to Better Stack. Remove the argument to clear it.", PlanModifiers: []planmodifier.String{keepVRLProgram{}}},
 			"collector_metrics_transformation": schema.StringAttribute{Optional: true, Description: "VRL program the collector runs on each metric on your hardware, before sending it to Better Stack. Remove the argument to clear it.", PlanModifiers: []planmodifier.String{keepVRLProgram{}}},
 			"collector_traces_transformation":  schema.StringAttribute{Optional: true, Description: "VRL program the collector runs on each span on your hardware, before sending it to Better Stack. Remove the argument to clear it.", PlanModifiers: []planmodifier.String{keepVRLProgram{}}},
-			"configuration":                    schema.SingleNestedAttribute{Optional: true, Computed: true, Attributes: map[string]schema.Attribute{"components": schema.SingleNestedAttribute{Optional: true, Computed: true, Attributes: map[string]schema.Attribute{"logs_host": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect logs from the host's /var/log directory."}, "logs_docker": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect logs of Docker containers that use the default json-file logging driver."}, "logs_kubernetes": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect Kubernetes container logs and events."}, "logs_collector_internals": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect the collector's own logs."}, "metrics_cluster": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect Kubernetes object state metrics, such as pods, workloads, nodes and volumes."}, "metrics_databases": schema.BoolAttribute{Computed: true, Description: "Always the same as metrics_cluster. Send metrics_cluster instead.", MarkdownDescription: "Always the same as `metrics_cluster`. Send `metrics_cluster` instead."}, "metrics_other_databases": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect Redis, MongoDB, Memcached and Kafka metrics."}, "metrics_host_os": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect CPU, memory, disk, filesystem and network metrics of the host."}, "metrics_postgres": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect PostgreSQL metrics."}, "metrics_mysql": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect MySQL metrics."}, "metrics_elasticsearch": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect Elasticsearch metrics."}, "metrics_pgbouncer": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect PgBouncer metrics."}, "metrics_nginx": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect Nginx metrics."}, "metrics_apache": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect Apache metrics."}, "metrics_traefik": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect Traefik metrics."}, "ebpf_metrics": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect host metrics with eBPF."}, "ebpf_tracing_basic": schema.BoolAttribute{Optional: true, Computed: true, Description: "Basic distributed tracing with eBPF."}, "ebpf_tracing_full": schema.BoolAttribute{Optional: true, Computed: true, Description: "Full distributed tracing with eBPF."}, "ebpf_java_agent": schema.BoolAttribute{Optional: true, Computed: true, Description: "Trace Java services with eBPF."}, "traces_opentelemetry": schema.BoolAttribute{Optional: true, Computed: true, Description: "Accept OpenTelemetry traces from your SDKs over OTLP."}, "ebpf_red_metrics": schema.BoolAttribute{Optional: true, Computed: true, Description: "Service map and request rate, error and duration metrics with eBPF."}, "metrics_process_statistics": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect the host's process and thread counts. Counting them can use significant CPU on a host that runs very many processes."}}, Description: "Which components the collector runs, each true or false.", MarkdownDescription: "Which components the collector runs, each `true` or `false`."}, "logs_sample_rate": schema.Int64Attribute{Optional: true, Computed: true, Description: "Percentage of logs to keep, from 0 to 100. Defaults to 100."}, "traces_sample_rate": schema.Int64Attribute{Optional: true, Computed: true, Description: "Percentage of traces to keep, from 0 to 100. Defaults to 100, and 0 drops every trace."}, "merge_logs": schema.BoolAttribute{Optional: true, Computed: true, Description: "Whether the collector merges lines that continue a log entry, such as a stack trace, into the entry before them."}, "merge_logs_config": schema.StringAttribute{Optional: true, Computed: true, Description: "The VRL condition merge_logs uses to tell whether a line starts a new log entry. Any other line joins the entry before it.", MarkdownDescription: "The VRL condition `merge_logs` uses to tell whether a line starts a new log entry. Any other line joins the entry before it."}, "disk_batch_size_mb": schema.Int64Attribute{Optional: true, Computed: true, Description: "Size of the collector's disk buffer in MB, shown as Batching on disk in the web app. Defaults to 3000 and can't be less than 256.", MarkdownDescription: "Size of the collector's disk buffer in MB, shown as **Batching on disk** in the web app. Defaults to 3000 and can't be less than 256."}, "memory_batch_size_mb": schema.Int64Attribute{Optional: true, Computed: true, Description: "How much data the collector batches in memory before sending it, in MB, shown as Batching in memory in the web app. Defaults to 20.", MarkdownDescription: "How much data the collector batches in memory before sending it, in MB, shown as **Batching in memory** in the web app. Defaults to 20."}, "buffer_max_events": schema.Int64Attribute{Optional: true, Computed: true, Description: "How many events the collector's memory buffer holds before it moves them to disk. Defaults to 10000."}, "when_full": schema.StringAttribute{Optional: true, Computed: true, Description: "What the collector does when its disk buffer is full, drop_newest to drop new events or block to wait until there's room.", MarkdownDescription: "What the collector does when its disk buffer is full, `drop_newest` to drop new events or `block` to wait until there's room."}, "log_line_length_limit_kb": schema.Int64Attribute{Optional: true, Computed: true, Description: "Maximum log line length in kB, from 4 to 128. Longer lines are dropped. Defaults to 8."}, "namespaces_options": schema.MapNestedAttribute{Optional: true, Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"log_sampling": schema.Int64Attribute{Optional: true, Computed: true, Description: "Percentage of the namespace's logs to keep, from 0 to 100."}, "ingest_traces": schema.BoolAttribute{Optional: true, Computed: true, Description: "Whether to ingest the namespace's traces."}}}, Description: "Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them."}, "services_options": schema.MapNestedAttribute{Optional: true, Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"log_sampling": schema.Int64Attribute{Optional: true, Computed: true, Description: "Percentage of the service's logs to keep, from 0 to 100."}, "ingest_traces": schema.BoolAttribute{Optional: true, Computed: true, Description: "Whether to ingest the service's traces."}}}, Description: "Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them."}}, Description: "The collector's components, sampling rates, batching and buffering. An update changes only the components you send.", PlanModifiers: []planmodifier.Object{objectplanmodifier.UseStateForUnknown()}},
+			"configuration":                    schema.SingleNestedAttribute{Optional: true, Computed: true, Attributes: map[string]schema.Attribute{"components": schema.SingleNestedAttribute{Optional: true, Computed: true, Attributes: map[string]schema.Attribute{"logs_host": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect logs from the host's /var/log directory."}, "logs_docker": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect logs of Docker containers that use the default json-file logging driver."}, "logs_kubernetes": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect Kubernetes container logs and events."}, "logs_collector_internals": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect the collector's own logs."}, "metrics_cluster": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect Kubernetes object state metrics, such as pods, workloads, nodes and volumes."}, "metrics_databases": schema.BoolAttribute{Computed: true, Description: "Always the same as metrics_cluster. Send metrics_cluster instead.", MarkdownDescription: "Always the same as `metrics_cluster`. Send `metrics_cluster` instead."}, "metrics_other_databases": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect Redis, MongoDB, Memcached and Kafka metrics."}, "metrics_host_os": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect CPU, memory, disk, filesystem and network metrics of the host."}, "metrics_postgres": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect PostgreSQL metrics."}, "metrics_mysql": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect MySQL metrics."}, "metrics_elasticsearch": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect Elasticsearch metrics."}, "metrics_pgbouncer": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect PgBouncer metrics."}, "metrics_nginx": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect Nginx metrics."}, "metrics_apache": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect Apache metrics."}, "metrics_traefik": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect Traefik metrics."}, "ebpf_metrics": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect host metrics with eBPF."}, "ebpf_tracing_basic": schema.BoolAttribute{Optional: true, Computed: true, Description: "Basic distributed tracing with eBPF."}, "ebpf_tracing_full": schema.BoolAttribute{Optional: true, Computed: true, Description: "Full distributed tracing with eBPF."}, "ebpf_java_agent": schema.BoolAttribute{Optional: true, Computed: true, Description: "Trace Java services with eBPF."}, "traces_opentelemetry": schema.BoolAttribute{Optional: true, Computed: true, Description: "Accept OpenTelemetry traces from your SDKs over OTLP."}, "ebpf_red_metrics": schema.BoolAttribute{Optional: true, Computed: true, Description: "Service map and request rate, error and duration metrics with eBPF."}, "metrics_process_statistics": schema.BoolAttribute{Optional: true, Computed: true, Description: "Collect the host's process and thread counts. Counting them can use significant CPU on a host that runs very many processes."}}, Description: "Which components the collector runs, each true or false.", MarkdownDescription: "Which components the collector runs, each `true` or `false`."}, "logs_sample_rate": schema.Int64Attribute{Optional: true, Computed: true, Description: "Percentage of logs to keep, from 0 to 100. Defaults to 100."}, "traces_sample_rate": schema.Int64Attribute{Optional: true, Computed: true, Description: "Percentage of traces to keep, from 0 to 100. Defaults to 100, and 0 drops every trace."}, "merge_logs": schema.BoolAttribute{Optional: true, Computed: true, Description: "Whether the collector merges lines that continue a log entry, such as a stack trace, into the entry before them."}, "merge_logs_config": schema.StringAttribute{Optional: true, Computed: true, Description: "The VRL condition merge_logs uses to tell whether a line starts a new log entry. Any other line joins the entry before it.", MarkdownDescription: "The VRL condition `merge_logs` uses to tell whether a line starts a new log entry. Any other line joins the entry before it."}, "disk_batch_size_mb": schema.Int64Attribute{Optional: true, Computed: true, Description: "Size of the collector's disk buffer in MB, shown as Batching on disk in the web app. Defaults to 3000 and can't be less than 256.", MarkdownDescription: "Size of the collector's disk buffer in MB, shown as **Batching on disk** in the web app. Defaults to 3000 and can't be less than 256."}, "memory_batch_size_mb": schema.Int64Attribute{Optional: true, Computed: true, Description: "How much data the collector batches in memory before sending it, in MB, shown as Batching in memory in the web app. Defaults to 20.", MarkdownDescription: "How much data the collector batches in memory before sending it, in MB, shown as **Batching in memory** in the web app. Defaults to 20."}, "buffer_max_events": schema.Int64Attribute{Optional: true, Computed: true, Description: "How many events the collector's memory buffer holds before it moves them to disk. Defaults to 10000."}, "when_full": schema.StringAttribute{Optional: true, Computed: true, Description: "What the collector does when its disk buffer is full, drop_newest to drop new events or block to wait until there's room.", MarkdownDescription: "What the collector does when its disk buffer is full, `drop_newest` to drop new events or `block` to wait until there's room."}, "log_line_length_limit_kb": schema.Int64Attribute{Optional: true, Computed: true, Description: "Maximum log line length in kB, from 4 to 128. Longer lines are dropped. Defaults to 8."}, "namespaces_options": schema.MapNestedAttribute{Optional: true, Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"log_sampling": schema.Int64Attribute{Optional: true, Computed: true, Description: "Percentage of the namespace's logs to keep, from 0 to 100."}, "ingest_traces": schema.BoolAttribute{Optional: true, Computed: true, Description: "Whether to ingest the namespace's traces."}}}, Description: "Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. annotations lists the values annotations set. Where an annotation sets log_sampling or ingest_traces, an update can send only the stored value, the annotation's value, or none.", MarkdownDescription: "Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `log_sampling` or `ingest_traces`, an update can send only the stored value, the annotation's value, or none."}, "services_options": schema.MapNestedAttribute{Optional: true, Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"log_sampling": schema.Int64Attribute{Optional: true, Computed: true, Description: "Percentage of the service's logs to keep, from 0 to 100."}, "ingest_traces": schema.BoolAttribute{Optional: true, Computed: true, Description: "Whether to ingest the service's traces."}}}, Description: "Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. annotations lists the values annotations set. Where an annotation sets log_sampling or ingest_traces, an update can send only the stored value, the annotation's value, or none.", MarkdownDescription: "Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `log_sampling` or `ingest_traces`, an update can send only the stored value, the annotation's value, or none."}}, Description: "The collector's components, sampling rates, batching and buffering. An update changes only the components you send.", PlanModifiers: []planmodifier.Object{objectplanmodifier.UseStateForUnknown()}},
 			"connected_source_ids":             schema.ListAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "IDs of the sources connected to the collector's source, so you can correlate their logs and traces. Connections go both ways. The collector's source is connected to each listed source and to every source those are already connected to. Sending a list adds connections without removing any. Send [] to disconnect the collector's source from all of them.", MarkdownDescription: "IDs of the sources connected to the collector's source, so you can correlate their logs and traces. Connections go both ways. The collector's source is connected to each listed source and to every source those are already connected to. Sending a list adds connections without removing any. Send `[]` to disconnect the collector's source from all of them.", PlanModifiers: []planmodifier.List{listplanmodifier.UseStateForUnknown()}},
 			"created_at":                       schema.StringAttribute{Computed: true, Description: "When the collector was created.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"custom_bucket": schema.SingleNestedAttribute{Optional: true, Attributes: map[string]schema.Attribute{"name": schema.StringAttribute{Computed: true, Description: "The bucket's name, taken from endpoint.", MarkdownDescription: "The bucket's name, taken from `endpoint`.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}}, "endpoint": schema.StringAttribute{Optional: true, Computed: true, Description: "The S3-compatible endpoint URL of the bucket. Can't be changed after the bucket is set.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_collector"}}}, "access_key_id": schema.StringAttribute{Optional: true, Computed: true, Description: "The access key ID Better Stack uses to write to the bucket."}, "secret_access_key": schema.StringAttribute{Optional: true, Computed: true, Description: "The secret access key for access_key_id. Write-only, so it's never returned.", MarkdownDescription: "The secret access key for `access_key_id`. Write-only, so it's never returned.", Sensitive: true}, "keep_data_after_retention": schema.BoolAttribute{Optional: true, Computed: true, Description: "Whether data stays in the bucket after the retention period. Can't be changed after the bucket is set.", PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown(), replaceWarningBool{boolplanmodifier.RequiresReplaceIfConfigured(), "betterstack_collector"}}}}, Description: "Your own S3-compatible bucket to archive data in, or null when the collector uses Better Stack storage. Read more about hosting data in your own bucket (https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. To rotate the key pair, update only access_key_id and secret_access_key.", MarkdownDescription: "Your own S3-compatible bucket to archive data in, or `null` when the collector uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). Set it on create. To rotate the key pair, update only `access_key_id` and `secret_access_key`.", PlanModifiers: []planmodifier.Object{replaceWarningObject{objectplanmodifier.RequiresReplaceIf(func(_ context.Context, req planmodifier.ObjectRequest, resp *objectplanmodifier.RequiresReplaceIfFuncResponse) {
@@ -1176,6 +1360,15 @@ func populateCollector(ctx context.Context, m *CollectorModel, attrs map[string]
 		}
 		lv, _ := types.ListValueFrom(ctx, types.ObjectType{AttrTypes: collectorServiceFieldsAttrTypes()}, items)
 		m.ServiceFields = lv
+	}
+	if rawValue, exists := attrs["annotations"]; exists {
+		if rawValue == nil {
+			m.Annotations = types.ObjectNull(collectorAnnotationsAttrTypes())
+		} else {
+			if raw, ok := attrs["annotations"].(map[string]interface{}); ok {
+				m.Annotations = flattenCollectorAnnotations(ctx, m.Annotations, raw)
+			}
+		}
 	}
 	if v, ok := stringFromAPI(attrs["secret"]); ok {
 		m.Secret = types.StringValue(v)

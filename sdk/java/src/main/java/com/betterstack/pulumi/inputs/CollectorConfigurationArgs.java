@@ -142,14 +142,14 @@ public final class CollectorConfigurationArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
+     * Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation&#39;s value, or none.
      * 
      */
     @Import(name="namespacesOptions")
     private @Nullable Output<Map<String,CollectorConfigurationNamespacesOptionsArgs>> namespacesOptions;
 
     /**
-     * @return Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
+     * @return Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation&#39;s value, or none.
      * 
      */
     public Optional<Output<Map<String,CollectorConfigurationNamespacesOptionsArgs>>> namespacesOptions() {
@@ -157,14 +157,14 @@ public final class CollectorConfigurationArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
+     * Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation&#39;s value, or none.
      * 
      */
     @Import(name="servicesOptions")
     private @Nullable Output<Map<String,CollectorConfigurationServicesOptionsArgs>> servicesOptions;
 
     /**
-     * @return Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
+     * @return Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation&#39;s value, or none.
      * 
      */
     public Optional<Output<Map<String,CollectorConfigurationServicesOptionsArgs>>> servicesOptions() {
@@ -405,7 +405,7 @@ public final class CollectorConfigurationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param namespacesOptions Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
+         * @param namespacesOptions Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation&#39;s value, or none.
          * 
          * @return builder
          * 
@@ -416,7 +416,7 @@ public final class CollectorConfigurationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param namespacesOptions Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
+         * @param namespacesOptions Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation&#39;s value, or none.
          * 
          * @return builder
          * 
@@ -426,7 +426,7 @@ public final class CollectorConfigurationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param servicesOptions Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
+         * @param servicesOptions Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation&#39;s value, or none.
          * 
          * @return builder
          * 
@@ -437,7 +437,7 @@ public final class CollectorConfigurationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param servicesOptions Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
+         * @param servicesOptions Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation&#39;s value, or none.
          * 
          * @return builder
          * 

@@ -384,6 +384,39 @@ export interface ClickHouseMemberPrivateIp {
     networkId: string;
 }
 
+export interface CollectorAnnotations {
+    /**
+     * Values that annotations on a namespace set, keyed by namespace name.
+     */
+    namespaces: {[key: string]: outputs.CollectorAnnotationsNamespaces};
+    /**
+     * Values that annotations on a service's workload set, keyed by service name.
+     */
+    services: {[key: string]: outputs.CollectorAnnotationsServices};
+}
+
+export interface CollectorAnnotationsNamespaces {
+    /**
+     * Whether the collector ingests the namespace's traces, set by the `betterstack.com/collect-traces` annotation.
+     */
+    ingestTraces: boolean;
+    /**
+     * Percentage of the namespace's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+     */
+    logSampling: number;
+}
+
+export interface CollectorAnnotationsServices {
+    /**
+     * Whether the collector ingests the service's traces, set by the `betterstack.com/collect-traces` annotation.
+     */
+    ingestTraces: boolean;
+    /**
+     * Percentage of the service's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+     */
+    logSampling: number;
+}
+
 export interface CollectorConfiguration {
     /**
      * How many events the collector's memory buffer holds before it moves them to disk. Defaults to 10000.
@@ -418,11 +451,11 @@ export interface CollectorConfiguration {
      */
     mergeLogsConfig: string;
     /**
-     * Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
+     * Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation's value, or none.
      */
     namespacesOptions: {[key: string]: outputs.CollectorConfigurationNamespacesOptions};
     /**
-     * Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
+     * Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation's value, or none.
      */
     servicesOptions: {[key: string]: outputs.CollectorConfigurationServicesOptions};
     /**
@@ -3651,6 +3684,39 @@ export interface GetClickHouseMemberPrivateIp {
     networkId: string;
 }
 
+export interface GetCollectorAnnotations {
+    /**
+     * Values that annotations on a namespace set, keyed by namespace name.
+     */
+    namespaces: {[key: string]: outputs.GetCollectorAnnotationsNamespaces};
+    /**
+     * Values that annotations on a service's workload set, keyed by service name.
+     */
+    services: {[key: string]: outputs.GetCollectorAnnotationsServices};
+}
+
+export interface GetCollectorAnnotationsNamespaces {
+    /**
+     * Whether the collector ingests the namespace's traces, set by the `betterstack.com/collect-traces` annotation.
+     */
+    ingestTraces: boolean;
+    /**
+     * Percentage of the namespace's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+     */
+    logSampling: number;
+}
+
+export interface GetCollectorAnnotationsServices {
+    /**
+     * Whether the collector ingests the service's traces, set by the `betterstack.com/collect-traces` annotation.
+     */
+    ingestTraces: boolean;
+    /**
+     * Percentage of the service's logs the collector keeps, set by the `betterstack.com/log-sampling` annotation.
+     */
+    logSampling: number;
+}
+
 export interface GetCollectorConfiguration {
     /**
      * How many events the collector's memory buffer holds before it moves them to disk. Defaults to 10000.
@@ -3685,11 +3751,11 @@ export interface GetCollectorConfiguration {
      */
     mergeLogsConfig: string;
     /**
-     * Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
+     * Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation's value, or none.
      */
     namespacesOptions: {[key: string]: outputs.GetCollectorConfigurationNamespacesOptions};
     /**
-     * Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
+     * Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `annotations` lists the values annotations set. Where an annotation sets `logSampling` or `ingestTraces`, an update can send only the stored value, the annotation's value, or none.
      */
     servicesOptions: {[key: string]: outputs.GetCollectorConfigurationServicesOptions};
     /**

@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack.Inputs
         private InputMap<Inputs.CollectorConfigurationNamespacesOptionsArgs>? _namespacesOptions;
 
         /// <summary>
-        /// Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them.
+        /// Options per namespace, keyed by namespace name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `Annotations` lists the values annotations set. Where an annotation sets `LogSampling` or `IngestTraces`, an update can send only the stored value, the annotation's value, or none.
         /// </summary>
         public InputMap<Inputs.CollectorConfigurationNamespacesOptionsArgs> NamespacesOptions
         {
@@ -76,7 +76,7 @@ namespace Pulumi.BetterStack.Inputs
         private InputMap<Inputs.CollectorConfigurationServicesOptionsArgs>? _servicesOptions;
 
         /// <summary>
-        /// Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them.
+        /// Options per service, keyed by service name. Sending a map replaces the existing options, and an empty map clears them. A Kubernetes annotation overrides a value set here. `Annotations` lists the values annotations set. Where an annotation sets `LogSampling` or `IngestTraces`, an update can send only the stored value, the annotation's value, or none.
         /// </summary>
         public InputMap<Inputs.CollectorConfigurationServicesOptionsArgs> ServicesOptions
         {

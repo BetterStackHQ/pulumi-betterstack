@@ -1641,6 +1641,10 @@
                 "current": "betterstack:index/getClickHouseVersion:getClickHouseVersion",
                 "majorVersion": 1
             },
+            "betterstack_cloudflare_account": {
+                "current": "betterstack:index/getCloudflareAccount:getCloudflareAccount",
+                "majorVersion": 1
+            },
             "betterstack_collector": {
                 "current": "betterstack:index/getCollector:getCollector",
                 "majorVersion": 1,

@@ -59,6 +59,7 @@
         "getClickHouseScheduledSnapshot.ts",
         "getClickHouseType.ts",
         "getClickHouseVersion.ts",
+        "getCloudflareAccount.ts",
         "getCollector.ts",
         "getCollectorTarget.ts",
         "getConnection.ts",

@@ -181,7 +181,7 @@ func TestRepresentativeBindingsMatchLiteralContracts(t *testing.T) {
 		},
 		{
 			name: "incidents on-call rotation", binding: onCallRotationBinding,
-			createPath: "/api/v4/on-call-schedules/{id}/rotation", readPath: "/api/v4/on-call-schedules/{id}/rotation",
+			createPath: "/api/v5/on-call-schedules/{id}/rotation", readPath: "/api/v5/on-call-schedules/{id}/rotation",
 			// A bare singleton: the rotation object is the body, addressed by its schedule's id.
 			envelope: envelope{ItemPath: []string{}, AttributesPath: []string{}, IDPath: []string{"id"}, RequestPath: []string{}},
 		},

@@ -1538,8 +1538,12 @@ func addAPIError(diags *diag.Diagnostics, summary string, err error, schema tfty
 	}
 	var rest []string
 	for _, entry := range entries {
-		if _, ok := attrs[entry.Attr]; ok {
-			diags.AddAttributeError(path.Root(entry.Attr), summary, entry.Text)
+		if at, ok := attributePath(attrs, entry.Attr); ok {
+			text := entry.Text
+			if entry.OnAttr != "" {
+				text = entry.OnAttr
+			}
+			diags.AddAttributeError(at, summary, text)
 			continue
 		}
 		rest = append(rest, entry.Text)
@@ -1547,6 +1551,31 @@ func addAPIError(diags *diag.Diagnostics, summary string, err error, schema tfty
 	if len(rest) > 0 {
 		diags.AddError(summary, strings.Join(rest, "\n"))
 	}
+}
+
+// attributePath finds the attribute a wire key names: a top-level attribute, or one nested in
+// object attributes by a dotted key such as "configuration.services_options".
+func attributePath(attrs map[string]tftypes.Type, key string) (path.Path, bool) {
+	if key == "" {
+		return path.Empty(), false
+	}
+	names := strings.Split(key, ".")
+	at := path.Root(names[0])
+	t, ok := attrs[names[0]]
+	if !ok {
+		return at, false
+	}
+	for _, name := range names[1:] {
+		obj, isObj := t.(tftypes.Object)
+		if !isObj {
+			return at, false
+		}
+		if t, ok = obj.AttributeTypes[name]; !ok {
+			return at, false
+		}
+		at = at.AtName(name)
+	}
+	return at, true
 }
 
 // --- API warnings -------------------------------------------------------------------------------

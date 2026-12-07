@@ -26,6 +26,8 @@ import com.betterstack.pulumi.inputs.GetClickHouseTypeArgs;
 import com.betterstack.pulumi.inputs.GetClickHouseTypePlainArgs;
 import com.betterstack.pulumi.inputs.GetClickHouseVersionArgs;
 import com.betterstack.pulumi.inputs.GetClickHouseVersionPlainArgs;
+import com.betterstack.pulumi.inputs.GetCloudflareAccountArgs;
+import com.betterstack.pulumi.inputs.GetCloudflareAccountPlainArgs;
 import com.betterstack.pulumi.inputs.GetCollectorArgs;
 import com.betterstack.pulumi.inputs.GetCollectorPlainArgs;
 import com.betterstack.pulumi.inputs.GetCollectorTargetArgs;
@@ -239,6 +241,7 @@ import com.betterstack.pulumi.outputs.GetClickHouseResult;
 import com.betterstack.pulumi.outputs.GetClickHouseScheduledSnapshotResult;
 import com.betterstack.pulumi.outputs.GetClickHouseTypeResult;
 import com.betterstack.pulumi.outputs.GetClickHouseVersionResult;
+import com.betterstack.pulumi.outputs.GetCloudflareAccountResult;
 import com.betterstack.pulumi.outputs.GetCollectorResult;
 import com.betterstack.pulumi.outputs.GetCollectorTargetResult;
 import com.betterstack.pulumi.outputs.GetConnectionResult;
@@ -3082,6 +3085,321 @@ public final class BetterstackFunctions {
      */
     public static CompletableFuture<GetClickHouseVersionResult> getClickHouseVersionPlain(GetClickHouseVersionPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("betterstack:index/getClickHouseVersion:getClickHouseVersion", TypeShape.of(GetClickHouseVersionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A Cloudflare account connected to your team. When you create a server with &#39;cloudflare_records&#39;, we add the DNS records in the account&#39;s zones.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetCloudflareAccountArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getCloudflareAccount(GetCloudflareAccountArgs.builder()
+     *             .name("Acme")
+     *             .teamId("t123")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetCloudflareAccountResult> getCloudflareAccount() {
+        return getCloudflareAccount(GetCloudflareAccountArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * A Cloudflare account connected to your team. When you create a server with &#39;cloudflare_records&#39;, we add the DNS records in the account&#39;s zones.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetCloudflareAccountArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getCloudflareAccount(GetCloudflareAccountArgs.builder()
+     *             .name("Acme")
+     *             .teamId("t123")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetCloudflareAccountResult> getCloudflareAccountPlain() {
+        return getCloudflareAccountPlain(GetCloudflareAccountPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * A Cloudflare account connected to your team. When you create a server with &#39;cloudflare_records&#39;, we add the DNS records in the account&#39;s zones.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetCloudflareAccountArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getCloudflareAccount(GetCloudflareAccountArgs.builder()
+     *             .name("Acme")
+     *             .teamId("t123")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetCloudflareAccountResult> getCloudflareAccount(GetCloudflareAccountArgs args) {
+        return getCloudflareAccount(args, InvokeOptions.Empty);
+    }
+    /**
+     * A Cloudflare account connected to your team. When you create a server with &#39;cloudflare_records&#39;, we add the DNS records in the account&#39;s zones.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetCloudflareAccountArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getCloudflareAccount(GetCloudflareAccountArgs.builder()
+     *             .name("Acme")
+     *             .teamId("t123")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetCloudflareAccountResult> getCloudflareAccountPlain(GetCloudflareAccountPlainArgs args) {
+        return getCloudflareAccountPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A Cloudflare account connected to your team. When you create a server with &#39;cloudflare_records&#39;, we add the DNS records in the account&#39;s zones.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetCloudflareAccountArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getCloudflareAccount(GetCloudflareAccountArgs.builder()
+     *             .name("Acme")
+     *             .teamId("t123")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetCloudflareAccountResult> getCloudflareAccount(GetCloudflareAccountArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getCloudflareAccount:getCloudflareAccount", TypeShape.of(GetCloudflareAccountResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A Cloudflare account connected to your team. When you create a server with &#39;cloudflare_records&#39;, we add the DNS records in the account&#39;s zones.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetCloudflareAccountArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getCloudflareAccount(GetCloudflareAccountArgs.builder()
+     *             .name("Acme")
+     *             .teamId("t123")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static Output<GetCloudflareAccountResult> getCloudflareAccount(GetCloudflareAccountArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("betterstack:index/getCloudflareAccount:getCloudflareAccount", TypeShape.of(GetCloudflareAccountResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A Cloudflare account connected to your team. When you create a server with &#39;cloudflare_records&#39;, we add the DNS records in the account&#39;s zones.
+     * 
+     * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package myproject;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.betterstack.pulumi.BetterstackFunctions;
+     * import com.betterstack.pulumi.inputs.GetCloudflareAccountArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = BetterstackFunctions.getCloudflareAccount(GetCloudflareAccountArgs.builder()
+     *             .name("Acme")
+     *             .teamId("t123")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Set `id`, or filter attributes matching exactly one record.
+     * 
+     */
+    public static CompletableFuture<GetCloudflareAccountResult> getCloudflareAccountPlain(GetCloudflareAccountPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("betterstack:index/getCloudflareAccount:getCloudflareAccount", TypeShape.of(GetCloudflareAccountResult.class), args, Utilities.withVersion(options));
     }
     /**
      * A Better Stack Collector agent that ingests logs, metrics, and traces from a host or cluster.

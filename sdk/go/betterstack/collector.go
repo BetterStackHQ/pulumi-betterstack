@@ -139,6 +139,8 @@ import (
 type Collector struct {
 	pulumi.CustomResourceState
 
+	// Log sampling and trace collection that Kubernetes annotations set. The collector uses these values instead of `configuration.services_options` and `configuration.namespaces_options`. Is null when no annotation sets either.
+	Annotations CollectorAnnotationsOutput `pulumi:"annotations"`
 	// Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
 	BlockedMetrics pulumi.StringArrayOutput `pulumi:"blockedMetrics"`
 	// VRL program the collector runs on each log line on your hardware, before sending it to Better Stack. Remove the argument to clear it.
@@ -243,6 +245,8 @@ func GetCollector(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Collector resources.
 type collectorState struct {
+	// Log sampling and trace collection that Kubernetes annotations set. The collector uses these values instead of `configuration.services_options` and `configuration.namespaces_options`. Is null when no annotation sets either.
+	Annotations *CollectorAnnotations `pulumi:"annotations"`
 	// Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
 	BlockedMetrics []string `pulumi:"blockedMetrics"`
 	// VRL program the collector runs on each log line on your hardware, before sending it to Better Stack. Remove the argument to clear it.
@@ -308,6 +312,8 @@ type collectorState struct {
 }
 
 type CollectorState struct {
+	// Log sampling and trace collection that Kubernetes annotations set. The collector uses these values instead of `configuration.services_options` and `configuration.namespaces_options`. Is null when no annotation sets either.
+	Annotations CollectorAnnotationsPtrInput
 	// Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
 	BlockedMetrics pulumi.StringArrayInput
 	// VRL program the collector runs on each log line on your hardware, before sending it to Better Stack. Remove the argument to clear it.
@@ -560,6 +566,11 @@ func (o CollectorOutput) ToCollectorOutput() CollectorOutput {
 
 func (o CollectorOutput) ToCollectorOutputWithContext(ctx context.Context) CollectorOutput {
 	return o
+}
+
+// Log sampling and trace collection that Kubernetes annotations set. The collector uses these values instead of `configuration.services_options` and `configuration.namespaces_options`. Is null when no annotation sets either.
+func (o CollectorOutput) Annotations() CollectorAnnotationsOutput {
+	return o.ApplyT(func(v *Collector) CollectorAnnotationsOutput { return v.Annotations }).(CollectorAnnotationsOutput)
 }
 
 // Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.

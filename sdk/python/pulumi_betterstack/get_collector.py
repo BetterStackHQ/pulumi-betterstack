@@ -27,7 +27,10 @@ class GetCollectorResult:
     """
     A collection of values returned by getCollector.
     """
-    def __init__(__self__, blocked_metrics=None, collector_logs_transformation=None, collector_metrics_transformation=None, collector_traces_transformation=None, configuration=None, connected_source_ids=None, created_at=None, custom_bucket=None, data_region=None, deletion_protection=None, id=None, ingesting_paused=None, ingestion_logs_transformation=None, ingestion_traces_transformation=None, installation_guide_url=None, live_tail_pattern=None, live_tail_pattern_spans=None, logs_retention=None, metrics_retention=None, name=None, note=None, pinged_at=None, platform=None, secret=None, service_fields=None, source_group_id=None, source_id=None, status=None, team_id=None, team_name=None, updated_at=None, user_vector_config=None):
+    def __init__(__self__, annotations=None, blocked_metrics=None, collector_logs_transformation=None, collector_metrics_transformation=None, collector_traces_transformation=None, configuration=None, connected_source_ids=None, created_at=None, custom_bucket=None, data_region=None, deletion_protection=None, id=None, ingesting_paused=None, ingestion_logs_transformation=None, ingestion_traces_transformation=None, installation_guide_url=None, live_tail_pattern=None, live_tail_pattern_spans=None, logs_retention=None, metrics_retention=None, name=None, note=None, pinged_at=None, platform=None, secret=None, service_fields=None, source_group_id=None, source_id=None, status=None, team_id=None, team_name=None, updated_at=None, user_vector_config=None):
+        if annotations and not isinstance(annotations, dict):
+            raise TypeError("Expected argument 'annotations' to be a dict")
+        pulumi.set(__self__, "annotations", annotations)
         if blocked_metrics and not isinstance(blocked_metrics, list):
             raise TypeError("Expected argument 'blocked_metrics' to be a list")
         pulumi.set(__self__, "blocked_metrics", blocked_metrics)
@@ -124,6 +127,11 @@ class GetCollectorResult:
         if user_vector_config and not isinstance(user_vector_config, str):
             raise TypeError("Expected argument 'user_vector_config' to be a str")
         pulumi.set(__self__, "user_vector_config", user_vector_config)
+
+    @_builtins.property
+    @pulumi.getter
+    def annotations(self) -> 'outputs.GetCollectorAnnotationsResult':
+        return pulumi.get(self, "annotations")
 
     @_builtins.property
     @pulumi.getter(name="blockedMetrics")
@@ -292,6 +300,7 @@ class AwaitableGetCollectorResult(GetCollectorResult):
         if False:
             yield self
         return GetCollectorResult(
+            annotations=self.annotations,
             blocked_metrics=self.blocked_metrics,
             collector_logs_transformation=self.collector_logs_transformation,
             collector_metrics_transformation=self.collector_metrics_transformation,
@@ -352,6 +361,7 @@ def get_collector(id: Optional[_builtins.str] = None,
     __ret__ = pulumi.runtime.invoke('betterstack:index/getCollector:getCollector', __args__, opts=opts, typ=GetCollectorResult).value
 
     return AwaitableGetCollectorResult(
+        annotations=pulumi.get(__ret__, 'annotations'),
         blocked_metrics=pulumi.get(__ret__, 'blocked_metrics'),
         collector_logs_transformation=pulumi.get(__ret__, 'collector_logs_transformation'),
         collector_metrics_transformation=pulumi.get(__ret__, 'collector_metrics_transformation'),
@@ -409,6 +419,7 @@ def get_collector_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = N
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('betterstack:index/getCollector:getCollector', __args__, opts=opts, typ=GetCollectorResult)
     return __ret__.apply(lambda __response__: GetCollectorResult(
+        annotations=pulumi.get(__response__, 'annotations'),
         blocked_metrics=pulumi.get(__response__, 'blocked_metrics'),
         collector_logs_transformation=pulumi.get(__response__, 'collector_logs_transformation'),
         collector_metrics_transformation=pulumi.get(__response__, 'collector_metrics_transformation'),

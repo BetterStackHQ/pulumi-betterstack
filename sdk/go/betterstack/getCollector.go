@@ -59,6 +59,7 @@ type LookupCollectorArgs struct {
 
 // A collection of values returned by getCollector.
 type LookupCollectorResult struct {
+	Annotations                    GetCollectorAnnotations    `pulumi:"annotations"`
 	BlockedMetrics                 []string                   `pulumi:"blockedMetrics"`
 	CollectorLogsTransformation    string                     `pulumi:"collectorLogsTransformation"`
 	CollectorMetricsTransformation string                     `pulumi:"collectorMetricsTransformation"`
@@ -122,6 +123,10 @@ func (o LookupCollectorResultOutput) ToLookupCollectorResultOutput() LookupColle
 
 func (o LookupCollectorResultOutput) ToLookupCollectorResultOutputWithContext(ctx context.Context) LookupCollectorResultOutput {
 	return o
+}
+
+func (o LookupCollectorResultOutput) Annotations() GetCollectorAnnotationsOutput {
+	return o.ApplyT(func(v LookupCollectorResult) GetCollectorAnnotations { return v.Annotations }).(GetCollectorAnnotationsOutput)
 }
 
 func (o LookupCollectorResultOutput) BlockedMetrics() pulumi.StringArrayOutput {

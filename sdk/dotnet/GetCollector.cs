@@ -129,6 +129,7 @@ namespace Pulumi.BetterStack
     [OutputType]
     public sealed class GetCollectorResult
     {
+        public readonly Outputs.GetCollectorAnnotationsResult Annotations;
         public readonly ImmutableArray<string> BlockedMetrics;
         public readonly string CollectorLogsTransformation;
         public readonly string CollectorMetricsTransformation;
@@ -164,6 +165,8 @@ namespace Pulumi.BetterStack
 
         [OutputConstructor]
         private GetCollectorResult(
+            Outputs.GetCollectorAnnotationsResult annotations,
+
             ImmutableArray<string> blockedMetrics,
 
             string collectorLogsTransformation,
@@ -228,6 +231,7 @@ namespace Pulumi.BetterStack
 
             string userVectorConfig)
         {
+            Annotations = annotations;
             BlockedMetrics = blockedMetrics;
             CollectorLogsTransformation = collectorLogsTransformation;
             CollectorMetricsTransformation = collectorMetricsTransformation;

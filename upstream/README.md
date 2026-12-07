@@ -2,7 +2,7 @@
 
 The `betterstack` provider manages [Better Stack](https://betterstack.com) with Terraform. One provider
 and one global API token cover Cloud, uptime monitoring, on-call, status pages, telemetry, dashboards and error
-tracking, with 93 resources and 113 data sources.
+tracking, with 93 resources and 114 data sources.
 
 - Docs: [Terraform Registry](https://registry.terraform.io/providers/BetterStackHQ/betterstack/latest/docs), with every resource's settings, an example and its import ID
 - Moving from the `better-uptime` or `logtail` provider: [migration guide](https://registry.terraform.io/providers/BetterStackHQ/betterstack/latest/docs/guides/migration)

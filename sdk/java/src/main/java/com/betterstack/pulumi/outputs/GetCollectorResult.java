@@ -3,6 +3,7 @@
 
 package com.betterstack.pulumi.outputs;
 
+import com.betterstack.pulumi.outputs.GetCollectorAnnotations;
 import com.betterstack.pulumi.outputs.GetCollectorConfiguration;
 import com.betterstack.pulumi.outputs.GetCollectorCustomBucket;
 import com.betterstack.pulumi.outputs.GetCollectorServiceField;
@@ -16,6 +17,7 @@ import java.util.Objects;
 
 @CustomType
 public final class GetCollectorResult {
+    private GetCollectorAnnotations annotations;
     private List<String> blockedMetrics;
     private String collectorLogsTransformation;
     private String collectorMetricsTransformation;
@@ -50,6 +52,9 @@ public final class GetCollectorResult {
     private String userVectorConfig;
 
     private GetCollectorResult() {}
+    public GetCollectorAnnotations annotations() {
+        return this.annotations;
+    }
     public List<String> blockedMetrics() {
         return this.blockedMetrics;
     }
@@ -156,6 +161,7 @@ public final class GetCollectorResult {
     }
     @CustomType.Builder
     public static final class Builder {
+        private GetCollectorAnnotations annotations;
         private List<String> blockedMetrics;
         private String collectorLogsTransformation;
         private String collectorMetricsTransformation;
@@ -191,6 +197,7 @@ public final class GetCollectorResult {
         public Builder() {}
         public Builder(GetCollectorResult defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.annotations = defaults.annotations;
     	      this.blockedMetrics = defaults.blockedMetrics;
     	      this.collectorLogsTransformation = defaults.collectorLogsTransformation;
     	      this.collectorMetricsTransformation = defaults.collectorMetricsTransformation;
@@ -225,6 +232,14 @@ public final class GetCollectorResult {
     	      this.userVectorConfig = defaults.userVectorConfig;
         }
 
+        @CustomType.Setter
+        public Builder annotations(GetCollectorAnnotations annotations) {
+            if (annotations == null) {
+              throw new MissingRequiredPropertyException("GetCollectorResult", "annotations");
+            }
+            this.annotations = annotations;
+            return this;
+        }
         @CustomType.Setter
         public Builder blockedMetrics(List<String> blockedMetrics) {
             if (blockedMetrics == null) {
@@ -492,6 +507,7 @@ public final class GetCollectorResult {
         }
         public GetCollectorResult build() {
             final var _resultValue = new GetCollectorResult();
+            _resultValue.annotations = annotations;
             _resultValue.blockedMetrics = blockedMetrics;
             _resultValue.collectorLogsTransformation = collectorLogsTransformation;
             _resultValue.collectorMetricsTransformation = collectorMetricsTransformation;

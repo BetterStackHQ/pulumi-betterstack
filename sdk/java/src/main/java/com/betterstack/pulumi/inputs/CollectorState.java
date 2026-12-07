@@ -4,6 +4,7 @@
 package com.betterstack.pulumi.inputs;
 
 import com.betterstack.pulumi.enums.CollectorPlatform;
+import com.betterstack.pulumi.inputs.CollectorAnnotationsArgs;
 import com.betterstack.pulumi.inputs.CollectorConfigurationArgs;
 import com.betterstack.pulumi.inputs.CollectorCustomBucketArgs;
 import com.betterstack.pulumi.inputs.CollectorServiceFieldArgs;
@@ -22,6 +23,21 @@ import javax.annotation.Nullable;
 public final class CollectorState extends com.pulumi.resources.ResourceArgs {
 
     public static final CollectorState Empty = new CollectorState();
+
+    /**
+     * Log sampling and trace collection that Kubernetes annotations set. The collector uses these values instead of `configuration.services_options` and `configuration.namespaces_options`. Is null when no annotation sets either.
+     * 
+     */
+    @Import(name="annotations")
+    private @Nullable Output<CollectorAnnotationsArgs> annotations;
+
+    /**
+     * @return Log sampling and trace collection that Kubernetes annotations set. The collector uses these values instead of `configuration.services_options` and `configuration.namespaces_options`. Is null when no annotation sets either.
+     * 
+     */
+    public Optional<Output<CollectorAnnotationsArgs>> annotations() {
+        return Optional.ofNullable(this.annotations);
+    }
 
     /**
      * Metric names marked as spam, which are dropped when they&#39;re ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
@@ -491,6 +507,7 @@ public final class CollectorState extends com.pulumi.resources.ResourceArgs {
     private CollectorState() {}
 
     private CollectorState(CollectorState $) {
+        this.annotations = $.annotations;
         this.blockedMetrics = $.blockedMetrics;
         this.collectorLogsTransformation = $.collectorLogsTransformation;
         this.collectorMetricsTransformation = $.collectorMetricsTransformation;
@@ -540,6 +557,27 @@ public final class CollectorState extends com.pulumi.resources.ResourceArgs {
 
         public Builder(CollectorState defaults) {
             $ = new CollectorState(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param annotations Log sampling and trace collection that Kubernetes annotations set. The collector uses these values instead of `configuration.services_options` and `configuration.namespaces_options`. Is null when no annotation sets either.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder annotations(@Nullable Output<CollectorAnnotationsArgs> annotations) {
+            $.annotations = annotations;
+            return this;
+        }
+
+        /**
+         * @param annotations Log sampling and trace collection that Kubernetes annotations set. The collector uses these values instead of `configuration.services_options` and `configuration.namespaces_options`. Is null when no annotation sets either.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder annotations(CollectorAnnotationsArgs annotations) {
+            return annotations(Output.of(annotations));
         }
 
         /**

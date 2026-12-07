@@ -112,6 +112,10 @@ export class Collector extends pulumi.CustomResource {
     }
 
     /**
+     * Log sampling and trace collection that Kubernetes annotations set. The collector uses these values instead of `configuration.services_options` and `configuration.namespaces_options`. Is null when no annotation sets either.
+     */
+    declare public /*out*/ readonly annotations: pulumi.Output<outputs.CollectorAnnotations>;
+    /**
      * Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
      */
     declare public readonly blockedMetrics: pulumi.Output<string[]>;
@@ -249,6 +253,7 @@ export class Collector extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as CollectorState | undefined;
+            resourceInputs["annotations"] = state?.annotations;
             resourceInputs["blockedMetrics"] = state?.blockedMetrics;
             resourceInputs["collectorLogsTransformation"] = state?.collectorLogsTransformation;
             resourceInputs["collectorMetricsTransformation"] = state?.collectorMetricsTransformation;
@@ -311,6 +316,7 @@ export class Collector extends pulumi.CustomResource {
             resourceInputs["sourceGroupId"] = args?.sourceGroupId;
             resourceInputs["teamId"] = args?.teamId;
             resourceInputs["userVectorConfig"] = args?.userVectorConfig;
+            resourceInputs["annotations"] = undefined /*out*/;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["installationGuideUrl"] = undefined /*out*/;
             resourceInputs["pingedAt"] = undefined /*out*/;
@@ -331,6 +337,10 @@ export class Collector extends pulumi.CustomResource {
  * Input properties used for looking up and filtering Collector resources.
  */
 export interface CollectorState {
+    /**
+     * Log sampling and trace collection that Kubernetes annotations set. The collector uses these values instead of `configuration.services_options` and `configuration.namespaces_options`. Is null when no annotation sets either.
+     */
+    annotations?: pulumi.Input<inputs.CollectorAnnotations | undefined>;
     /**
      * Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
      */
