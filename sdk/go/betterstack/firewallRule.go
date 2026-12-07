@@ -85,7 +85,7 @@ type FirewallRule struct {
 
 	// Which traffic the rule matches. 'inbound': The rule matches traffic that arrives at the server. 'outbound': The rule matches traffic that leaves the server.
 	Direction pulumi.StringOutput `pulumi:"direction"`
-	// The ID of the parent this firewall belongs to. Changing it replaces the resource.
+	// The ID of the firewall the rule belongs to. Changing it replaces the resource.
 	FirewallId pulumi.StringOutput `pulumi:"firewallId"`
 	// The addresses the rule applies to, in CIDR notation, such as `10.0.0.0/8`. Use `0.0.0.0/0` and `::/0` for every address. The list can't be empty.
 	IpAddresses pulumi.StringArrayOutput `pulumi:"ipAddresses"`
@@ -144,7 +144,7 @@ func GetFirewallRule(ctx *pulumi.Context,
 type firewallRuleState struct {
 	// Which traffic the rule matches. 'inbound': The rule matches traffic that arrives at the server. 'outbound': The rule matches traffic that leaves the server.
 	Direction *string `pulumi:"direction"`
-	// The ID of the parent this firewall belongs to. Changing it replaces the resource.
+	// The ID of the firewall the rule belongs to. Changing it replaces the resource.
 	FirewallId *string `pulumi:"firewallId"`
 	// The addresses the rule applies to, in CIDR notation, such as `10.0.0.0/8`. Use `0.0.0.0/0` and `::/0` for every address. The list can't be empty.
 	IpAddresses []string `pulumi:"ipAddresses"`
@@ -159,7 +159,7 @@ type firewallRuleState struct {
 type FirewallRuleState struct {
 	// Which traffic the rule matches. 'inbound': The rule matches traffic that arrives at the server. 'outbound': The rule matches traffic that leaves the server.
 	Direction pulumi.StringPtrInput
-	// The ID of the parent this firewall belongs to. Changing it replaces the resource.
+	// The ID of the firewall the rule belongs to. Changing it replaces the resource.
 	FirewallId pulumi.StringPtrInput
 	// The addresses the rule applies to, in CIDR notation, such as `10.0.0.0/8`. Use `0.0.0.0/0` and `::/0` for every address. The list can't be empty.
 	IpAddresses pulumi.StringArrayInput
@@ -178,7 +178,7 @@ func (FirewallRuleState) ElementType() reflect.Type {
 type firewallRuleArgs struct {
 	// Which traffic the rule matches. 'inbound': The rule matches traffic that arrives at the server. 'outbound': The rule matches traffic that leaves the server.
 	Direction string `pulumi:"direction"`
-	// The ID of the parent this firewall belongs to. Changing it replaces the resource.
+	// The ID of the firewall the rule belongs to. Changing it replaces the resource.
 	FirewallId string `pulumi:"firewallId"`
 	// The addresses the rule applies to, in CIDR notation, such as `10.0.0.0/8`. Use `0.0.0.0/0` and `::/0` for every address. The list can't be empty.
 	IpAddresses []string `pulumi:"ipAddresses"`
@@ -194,7 +194,7 @@ type firewallRuleArgs struct {
 type FirewallRuleArgs struct {
 	// Which traffic the rule matches. 'inbound': The rule matches traffic that arrives at the server. 'outbound': The rule matches traffic that leaves the server.
 	Direction pulumi.StringInput
-	// The ID of the parent this firewall belongs to. Changing it replaces the resource.
+	// The ID of the firewall the rule belongs to. Changing it replaces the resource.
 	FirewallId pulumi.StringInput
 	// The addresses the rule applies to, in CIDR notation, such as `10.0.0.0/8`. Use `0.0.0.0/0` and `::/0` for every address. The list can't be empty.
 	IpAddresses pulumi.StringArrayInput
@@ -298,7 +298,7 @@ func (o FirewallRuleOutput) Direction() pulumi.StringOutput {
 	return o.ApplyT(func(v *FirewallRule) pulumi.StringOutput { return v.Direction }).(pulumi.StringOutput)
 }
 
-// The ID of the parent this firewall belongs to. Changing it replaces the resource.
+// The ID of the firewall the rule belongs to. Changing it replaces the resource.
 func (o FirewallRuleOutput) FirewallId() pulumi.StringOutput {
 	return o.ApplyT(func(v *FirewallRule) pulumi.StringOutput { return v.FirewallId }).(pulumi.StringOutput)
 }

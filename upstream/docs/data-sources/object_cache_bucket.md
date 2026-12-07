@@ -26,7 +26,7 @@ data "betterstack_object_cache_bucket" "example" {
 
 ### Address
 
-- `object_proxy_id` (String, Required) The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+- `object_proxy_id` (String, Required) The ID of the object cache. Changing it replaces the resource.
 
 ### Required
 

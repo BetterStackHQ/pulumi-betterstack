@@ -30,7 +30,7 @@ class KubernetesNodePoolArgs:
         """
         The set of arguments for constructing a KubernetesNodePool resource.
 
-        :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the Kubernetes cluster. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] name: The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
         :param pulumi.Input[_builtins.str] server_type: The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
         :param Any labels: The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
@@ -51,7 +51,7 @@ class KubernetesNodePoolArgs:
     @pulumi.getter(name="kubernetesClusterId")
     def kubernetes_cluster_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+        The ID of the Kubernetes cluster. Changing it replaces the resource.
         """
         return pulumi.get(self, "kubernetes_cluster_id")
 
@@ -137,7 +137,7 @@ class _KubernetesNodePoolState:
         """
         Input properties used for looking up and filtering KubernetesNodePool resources.
 
-        :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the Kubernetes cluster. Changing it replaces the resource.
         :param Any labels: The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
         :param pulumi.Input[_builtins.str] name: The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
         :param pulumi.Input[_builtins.int] node_count: How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
@@ -176,7 +176,7 @@ class _KubernetesNodePoolState:
     @pulumi.getter(name="kubernetesClusterId")
     def kubernetes_cluster_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+        The ID of the Kubernetes cluster. Changing it replaces the resource.
         """
         return pulumi.get(self, "kubernetes_cluster_id")
 
@@ -351,7 +351,7 @@ class KubernetesNodePool(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the Kubernetes cluster. Changing it replaces the resource.
         :param Any labels: The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
         :param pulumi.Input[_builtins.str] name: The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
         :param pulumi.Input[_builtins.int] node_count: How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
@@ -470,7 +470,7 @@ class KubernetesNodePool(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the Kubernetes cluster. Changing it replaces the resource.
         :param Any labels: The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
         :param pulumi.Input[_builtins.str] name: The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
         :param pulumi.Input[_builtins.int] node_count: How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
@@ -503,7 +503,7 @@ class KubernetesNodePool(pulumi.CustomResource):
     @pulumi.getter(name="kubernetesClusterId")
     def kubernetes_cluster_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+        The ID of the Kubernetes cluster. Changing it replaces the resource.
         """
         return pulumi.get(self, "kubernetes_cluster_id")
 

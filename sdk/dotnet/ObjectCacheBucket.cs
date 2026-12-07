@@ -77,7 +77,7 @@ namespace Pulumi.BetterStack
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+        /// The ID of the object cache. Changing it replaces the resource.
         /// </summary>
         [Output("objectProxyId")]
         public Output<string> ObjectProxyId { get; private set; } = null!;
@@ -195,7 +195,7 @@ namespace Pulumi.BetterStack
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+        /// The ID of the object cache. Changing it replaces the resource.
         /// </summary>
         [Input("objectProxyId", required: true)]
         public Input<string> ObjectProxyId { get; set; } = null!;
@@ -283,7 +283,7 @@ namespace Pulumi.BetterStack
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+        /// The ID of the object cache. Changing it replaces the resource.
         /// </summary>
         [Input("objectProxyId")]
         public Input<string>? ObjectProxyId { get; set; }

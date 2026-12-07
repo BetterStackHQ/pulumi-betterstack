@@ -95,7 +95,7 @@ class GetObjectCacheBucketResult:
     @pulumi.getter(name="objectProxyId")
     def object_proxy_id(self) -> _builtins.str:
         """
-        The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+        The ID of the object cache. Changing it replaces the resource.
         """
         return pulumi.get(self, "object_proxy_id")
 
@@ -211,7 +211,7 @@ def get_object_cache_bucket(id: Optional[_builtins.str] = None,
 
 
     :param _builtins.str id: The bucket's ID, a UUID.
-    :param _builtins.str object_proxy_id: The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+    :param _builtins.str object_proxy_id: The ID of the object cache. Changing it replaces the resource.
     """
     __args__ = dict()
     __args__['id'] = id
@@ -251,7 +251,7 @@ def get_object_cache_bucket_output(id: pulumi.Input[Optional[_builtins.str]] = N
 
 
     :param _builtins.str id: The bucket's ID, a UUID.
-    :param _builtins.str object_proxy_id: The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+    :param _builtins.str object_proxy_id: The ID of the object cache. Changing it replaces the resource.
     """
     __args__ = dict()
     __args__['id'] = id

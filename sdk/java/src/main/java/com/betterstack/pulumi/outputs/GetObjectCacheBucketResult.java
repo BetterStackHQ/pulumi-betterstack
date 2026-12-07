@@ -27,7 +27,7 @@ public final class GetObjectCacheBucketResult {
      */
     private String name;
     /**
-     * @return The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+     * @return The ID of the object cache. Changing it replaces the resource.
      * 
      */
     private String objectProxyId;
@@ -100,7 +100,7 @@ public final class GetObjectCacheBucketResult {
         return this.name;
     }
     /**
-     * @return The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+     * @return The ID of the object cache. Changing it replaces the resource.
      * 
      */
     public String objectProxyId() {

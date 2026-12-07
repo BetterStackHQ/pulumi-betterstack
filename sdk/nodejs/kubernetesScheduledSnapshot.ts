@@ -75,7 +75,7 @@ export class KubernetesScheduledSnapshot extends pulumi.CustomResource {
      */
     declare public readonly frequency: pulumi.Output<string>;
     /**
-     * The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+     * The ID of the Kubernetes cluster. Changing it replaces the resource.
      */
     declare public readonly kubernetesClusterId: pulumi.Output<string>;
     /**
@@ -143,7 +143,7 @@ export interface KubernetesScheduledSnapshotState {
      */
     frequency?: pulumi.Input<string | enums.KubernetesScheduledSnapshotFrequency | undefined>;
     /**
-     * The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+     * The ID of the Kubernetes cluster. Changing it replaces the resource.
      */
     kubernetesClusterId?: pulumi.Input<string | undefined>;
     /**
@@ -169,7 +169,7 @@ export interface KubernetesScheduledSnapshotArgs {
      */
     frequency: pulumi.Input<string | enums.KubernetesScheduledSnapshotFrequency>;
     /**
-     * The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+     * The ID of the Kubernetes cluster. Changing it replaces the resource.
      */
     kubernetesClusterId: pulumi.Input<string>;
 }

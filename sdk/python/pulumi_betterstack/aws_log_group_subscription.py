@@ -29,7 +29,7 @@ class AwsLogGroupSubscriptionArgs:
 
         :param pulumi.Input[_builtins.str] name: CloudWatch log-group name.
         :param pulumi.Input[_builtins.str] region: AWS region of the log group.
-        :param pulumi.Input[_builtins.str] source_id: The ID of the parent this source belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] source_id: The ID of the 'aws' source. Changing it replaces the resource.
         :param pulumi.Input[_builtins.bool] subscribed: true subscribes the log group. false keeps it unsubscribed, even when automatic subscription is on.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the source, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         """
@@ -68,7 +68,7 @@ class AwsLogGroupSubscriptionArgs:
     @pulumi.getter(name="sourceId")
     def source_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the parent this source belongs to. Changing it replaces the resource.
+        The ID of the 'aws' source. Changing it replaces the resource.
         """
         return pulumi.get(self, "source_id")
 
@@ -117,7 +117,7 @@ class _AwsLogGroupSubscriptionState:
         :param pulumi.Input[_builtins.str] created_at: When the override was created.
         :param pulumi.Input[_builtins.str] name: CloudWatch log-group name.
         :param pulumi.Input[_builtins.str] region: AWS region of the log group.
-        :param pulumi.Input[_builtins.str] source_id: The ID of the parent this source belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] source_id: The ID of the 'aws' source. Changing it replaces the resource.
         :param pulumi.Input[_builtins.bool] subscribed: true subscribes the log group. false keeps it unsubscribed, even when automatic subscription is on.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the source, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] updated_at: When the override was last updated.
@@ -177,7 +177,7 @@ class _AwsLogGroupSubscriptionState:
     @pulumi.getter(name="sourceId")
     def source_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the parent this source belongs to. Changing it replaces the resource.
+        The ID of the 'aws' source. Changing it replaces the resource.
         """
         return pulumi.get(self, "source_id")
 
@@ -280,7 +280,7 @@ class AwsLogGroupSubscription(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: CloudWatch log-group name.
         :param pulumi.Input[_builtins.str] region: AWS region of the log group.
-        :param pulumi.Input[_builtins.str] source_id: The ID of the parent this source belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] source_id: The ID of the 'aws' source. Changing it replaces the resource.
         :param pulumi.Input[_builtins.bool] subscribed: true subscribes the log group. false keeps it unsubscribed, even when automatic subscription is on.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the source, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         """
@@ -403,7 +403,7 @@ class AwsLogGroupSubscription(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: When the override was created.
         :param pulumi.Input[_builtins.str] name: CloudWatch log-group name.
         :param pulumi.Input[_builtins.str] region: AWS region of the log group.
-        :param pulumi.Input[_builtins.str] source_id: The ID of the parent this source belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] source_id: The ID of the 'aws' source. Changing it replaces the resource.
         :param pulumi.Input[_builtins.bool] subscribed: true subscribes the log group. false keeps it unsubscribed, even when automatic subscription is on.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the source, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] updated_at: When the override was last updated.
@@ -449,7 +449,7 @@ class AwsLogGroupSubscription(pulumi.CustomResource):
     @pulumi.getter(name="sourceId")
     def source_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the parent this source belongs to. Changing it replaces the resource.
+        The ID of the 'aws' source. Changing it replaces the resource.
         """
         return pulumi.get(self, "source_id")
 

@@ -26,7 +26,7 @@ data "betterstack_kubernetes_node_pool" "example" {
 
 ### Address
 
-- `kubernetes_cluster_id` (String, Required) The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+- `kubernetes_cluster_id` (String, Required) The ID of the Kubernetes cluster. Changing it replaces the resource.
 
 ### Required
 

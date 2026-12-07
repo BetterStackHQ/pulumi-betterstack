@@ -55,9 +55,9 @@ A team API token works only with the product it was created for:
 
 - A Cloud API token works with Cloud's servers, networking, storage, managed services and Kubernetes.
 - An Incidents API token works with uptime monitoring, on-call, status pages, team members and roles.
-- A Telemetry API token works with sources, collectors, dashboards, metrics and error tracking.
+- A Telemetry API token works with sources, collectors, dashboards, metrics, error tracking and ClickHouse connections of its own team.
 
-Teams and ClickHouse connections need a global API token. With another product's resources, a team API token
+Teams need a global API token. With another product's resources, a team API token
 is refused with `401 Invalid Team API token`, though the token itself is valid. To manage more than one product with team
 API tokens, configure the provider once per product and pick it on each resource:
 

@@ -62,14 +62,14 @@ public final class AwsLogGroupSubscriptionState extends com.pulumi.resources.Res
     }
 
     /**
-     * The ID of the parent this source belongs to. Changing it replaces the resource.
+     * The ID of the &#39;aws&#39; source. Changing it replaces the resource.
      * 
      */
     @Import(name="sourceId")
     private @Nullable Output<String> sourceId;
 
     /**
-     * @return The ID of the parent this source belongs to. Changing it replaces the resource.
+     * @return The ID of the &#39;aws&#39; source. Changing it replaces the resource.
      * 
      */
     public Optional<Output<String>> sourceId() {
@@ -215,7 +215,7 @@ public final class AwsLogGroupSubscriptionState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param sourceId The ID of the parent this source belongs to. Changing it replaces the resource.
+         * @param sourceId The ID of the &#39;aws&#39; source. Changing it replaces the resource.
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class AwsLogGroupSubscriptionState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param sourceId The ID of the parent this source belongs to. Changing it replaces the resource.
+         * @param sourceId The ID of the &#39;aws&#39; source. Changing it replaces the resource.
          * 
          * @return builder
          * 

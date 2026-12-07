@@ -61,7 +61,7 @@ class GetFirewallRuleResult:
     @pulumi.getter(name="firewallId")
     def firewall_id(self) -> _builtins.str:
         """
-        The ID of the parent this firewall belongs to. Changing it replaces the resource.
+        The ID of the firewall the rule belongs to. Changing it replaces the resource.
         """
         return pulumi.get(self, "firewall_id")
 
@@ -138,7 +138,7 @@ def get_firewall_rule(firewall_id: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str firewall_id: The ID of the parent this firewall belongs to. Changing it replaces the resource.
+    :param _builtins.str firewall_id: The ID of the firewall the rule belongs to. Changing it replaces the resource.
     :param _builtins.str id: The rule's ID, a UUID.
     """
     __args__ = dict()
@@ -172,7 +172,7 @@ def get_firewall_rule_output(firewall_id: pulumi.Input[Optional[_builtins.str]] 
     ```
 
 
-    :param _builtins.str firewall_id: The ID of the parent this firewall belongs to. Changing it replaces the resource.
+    :param _builtins.str firewall_id: The ID of the firewall the rule belongs to. Changing it replaces the resource.
     :param _builtins.str id: The rule's ID, a UUID.
     """
     __args__ = dict()

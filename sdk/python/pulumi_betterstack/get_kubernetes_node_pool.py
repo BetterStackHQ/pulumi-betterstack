@@ -77,7 +77,7 @@ class GetKubernetesNodePoolResult:
     @pulumi.getter(name="kubernetesClusterId")
     def kubernetes_cluster_id(self) -> _builtins.str:
         """
-        The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+        The ID of the Kubernetes cluster. Changing it replaces the resource.
         """
         return pulumi.get(self, "kubernetes_cluster_id")
 
@@ -200,7 +200,7 @@ def get_kubernetes_node_pool(id: Optional[_builtins.str] = None,
 
 
     :param _builtins.str id: The node pool's ID, a UUID.
-    :param _builtins.str kubernetes_cluster_id: The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+    :param _builtins.str kubernetes_cluster_id: The ID of the Kubernetes cluster. Changing it replaces the resource.
     """
     __args__ = dict()
     __args__['id'] = id
@@ -239,7 +239,7 @@ def get_kubernetes_node_pool_output(id: pulumi.Input[Optional[_builtins.str]] = 
 
 
     :param _builtins.str id: The node pool's ID, a UUID.
-    :param _builtins.str kubernetes_cluster_id: The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+    :param _builtins.str kubernetes_cluster_id: The ID of the Kubernetes cluster. Changing it replaces the resource.
     """
     __args__ = dict()
     __args__['id'] = id

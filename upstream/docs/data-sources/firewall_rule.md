@@ -26,7 +26,7 @@ data "betterstack_firewall_rule" "example" {
 
 ### Address
 
-- `firewall_id` (String, Required) The ID of the parent this firewall belongs to. Changing it replaces the resource.
+- `firewall_id` (String, Required) The ID of the firewall the rule belongs to. Changing it replaces the resource.
 
 ### Required
 

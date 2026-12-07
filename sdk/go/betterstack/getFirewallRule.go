@@ -51,7 +51,7 @@ func LookupFirewallRule(ctx *pulumi.Context, args *LookupFirewallRuleArgs, opts 
 
 // A collection of arguments for invoking getFirewallRule.
 type LookupFirewallRuleArgs struct {
-	// The ID of the parent this firewall belongs to. Changing it replaces the resource.
+	// The ID of the firewall the rule belongs to. Changing it replaces the resource.
 	FirewallId string `pulumi:"firewallId"`
 	// The rule's ID, a UUID.
 	Id string `pulumi:"id"`
@@ -61,7 +61,7 @@ type LookupFirewallRuleArgs struct {
 type LookupFirewallRuleResult struct {
 	// Which traffic the rule matches. 'inbound': The rule matches traffic that arrives at the server. 'outbound': The rule matches traffic that leaves the server.
 	Direction string `pulumi:"direction"`
-	// The ID of the parent this firewall belongs to. Changing it replaces the resource.
+	// The ID of the firewall the rule belongs to. Changing it replaces the resource.
 	FirewallId string `pulumi:"firewallId"`
 	// The rule's ID, a UUID.
 	Id string `pulumi:"id"`
@@ -82,7 +82,7 @@ func LookupFirewallRuleOutput(ctx *pulumi.Context, args LookupFirewallRuleOutput
 
 // A collection of arguments for invoking getFirewallRule.
 type LookupFirewallRuleOutputArgs struct {
-	// The ID of the parent this firewall belongs to. Changing it replaces the resource.
+	// The ID of the firewall the rule belongs to. Changing it replaces the resource.
 	FirewallId pulumi.StringInput `pulumi:"firewallId"`
 	// The rule's ID, a UUID.
 	Id pulumi.StringInput `pulumi:"id"`
@@ -112,7 +112,7 @@ func (o LookupFirewallRuleResultOutput) Direction() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupFirewallRuleResult) string { return v.Direction }).(pulumi.StringOutput)
 }
 
-// The ID of the parent this firewall belongs to. Changing it replaces the resource.
+// The ID of the firewall the rule belongs to. Changing it replaces the resource.
 func (o LookupFirewallRuleResultOutput) FirewallId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupFirewallRuleResult) string { return v.FirewallId }).(pulumi.StringOutput)
 }

@@ -46,7 +46,7 @@ resource "betterstack_firewall_rule" "https" {
 
 This object lives under a parent collection, so its parent is part of its address.
 
-- `firewall_id` (String, Required) The ID of the parent this firewall belongs to. Changing it replaces the resource.
+- `firewall_id` (String, Required) The ID of the firewall the rule belongs to. Changing it replaces the resource.
 
 ### Required
 

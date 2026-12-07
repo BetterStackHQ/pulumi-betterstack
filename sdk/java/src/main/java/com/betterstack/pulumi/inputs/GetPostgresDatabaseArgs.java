@@ -30,14 +30,14 @@ public final class GetPostgresDatabaseArgs extends com.pulumi.resources.InvokeAr
     }
 
     /**
-     * The ID of the parent this postgres belongs to. Changing it replaces the resource.
+     * The ID of the PostgreSQL instance. Changing it replaces the resource.
      * 
      */
     @Import(name="postgresId", required=true)
     private Output<String> postgresId;
 
     /**
-     * @return The ID of the parent this postgres belongs to. Changing it replaces the resource.
+     * @return The ID of the PostgreSQL instance. Changing it replaces the resource.
      * 
      */
     public Output<String> postgresId() {
@@ -91,7 +91,7 @@ public final class GetPostgresDatabaseArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param postgresId The ID of the parent this postgres belongs to. Changing it replaces the resource.
+         * @param postgresId The ID of the PostgreSQL instance. Changing it replaces the resource.
          * 
          * @return builder
          * 
@@ -102,7 +102,7 @@ public final class GetPostgresDatabaseArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param postgresId The ID of the parent this postgres belongs to. Changing it replaces the resource.
+         * @param postgresId The ID of the PostgreSQL instance. Changing it replaces the resource.
          * 
          * @return builder
          * 

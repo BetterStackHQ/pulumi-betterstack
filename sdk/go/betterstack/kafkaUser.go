@@ -65,7 +65,7 @@ type KafkaUser struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Whether this is the cluster's 'default' user, which every cluster comes with. You can't delete the 'default' user, but you can change its privileges.
 	DefaultUser pulumi.BoolOutput `pulumi:"defaultUser"`
-	// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+	// The ID of the Kafka cluster. Changing it replaces the resource.
 	KafkaId pulumi.StringOutput `pulumi:"kafkaId"`
 	// The topics the user can use and what it can do on them, up to 25 entries. A user with no privileges has an empty list.
 	Privileges KafkaUserPrivilegeArrayOutput `pulumi:"privileges"`
@@ -115,7 +115,7 @@ type kafkaUserState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// Whether this is the cluster's 'default' user, which every cluster comes with. You can't delete the 'default' user, but you can change its privileges.
 	DefaultUser *bool `pulumi:"defaultUser"`
-	// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+	// The ID of the Kafka cluster. Changing it replaces the resource.
 	KafkaId *string `pulumi:"kafkaId"`
 	// The topics the user can use and what it can do on them, up to 25 entries. A user with no privileges has an empty list.
 	Privileges []KafkaUserPrivilege `pulumi:"privileges"`
@@ -130,7 +130,7 @@ type KafkaUserState struct {
 	CreatedAt pulumi.StringPtrInput
 	// Whether this is the cluster's 'default' user, which every cluster comes with. You can't delete the 'default' user, but you can change its privileges.
 	DefaultUser pulumi.BoolPtrInput
-	// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+	// The ID of the Kafka cluster. Changing it replaces the resource.
 	KafkaId pulumi.StringPtrInput
 	// The topics the user can use and what it can do on them, up to 25 entries. A user with no privileges has an empty list.
 	Privileges KafkaUserPrivilegeArrayInput
@@ -145,7 +145,7 @@ func (KafkaUserState) ElementType() reflect.Type {
 }
 
 type kafkaUserArgs struct {
-	// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+	// The ID of the Kafka cluster. Changing it replaces the resource.
 	KafkaId string `pulumi:"kafkaId"`
 	// The topics the user can use and what it can do on them, up to 25 entries. A user with no privileges has an empty list.
 	Privileges []KafkaUserPrivilege `pulumi:"privileges"`
@@ -155,7 +155,7 @@ type kafkaUserArgs struct {
 
 // The set of arguments for constructing a KafkaUser resource.
 type KafkaUserArgs struct {
-	// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+	// The ID of the Kafka cluster. Changing it replaces the resource.
 	KafkaId pulumi.StringInput
 	// The topics the user can use and what it can do on them, up to 25 entries. A user with no privileges has an empty list.
 	Privileges KafkaUserPrivilegeArrayInput
@@ -260,7 +260,7 @@ func (o KafkaUserOutput) DefaultUser() pulumi.BoolOutput {
 	return o.ApplyT(func(v *KafkaUser) pulumi.BoolOutput { return v.DefaultUser }).(pulumi.BoolOutput)
 }
 
-// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+// The ID of the Kafka cluster. Changing it replaces the resource.
 func (o KafkaUserOutput) KafkaId() pulumi.StringOutput {
 	return o.ApplyT(func(v *KafkaUser) pulumi.StringOutput { return v.KafkaId }).(pulumi.StringOutput)
 }

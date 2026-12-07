@@ -62,6 +62,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `settings` (Attributes) Display settings for the `chart_type`, such as unit, axes, legend, stacking and decimal places. Switching `x_axis_type` to or from `category` in an update without `queries` turns the chart's Drag & drop queries into `sql_expression` queries with the same SQL. (see [below for nested schema](#nestedatt--settings))
 - `queries` (Attributes List) The chart's queries. You can write `sql_expression`, `tail_query` and `static_text` queries. Other types, such as `query_builder`, `pql_expression` and PromQL, are returned but can't be written. Updating a chart replaces its queries with the ones sent, in order, and each keeps the ID of the query it replaces. A chart other than `static_text_chart` needs at least one query, and only a `line_chart` can have more than one. (see [below for nested schema](#nestedatt--queries))
 - `explanation` (String) Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
+- `explore_link_url` (String) The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. `null` when the chart has none.
 
 <a id="nestedatt--queries"></a>
 ### Nested Schema for `queries`

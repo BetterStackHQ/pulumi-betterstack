@@ -29,14 +29,14 @@ public final class GetPostgresDatabasePlainArgs extends com.pulumi.resources.Inv
     }
 
     /**
-     * The ID of the parent this postgres belongs to. Changing it replaces the resource.
+     * The ID of the PostgreSQL instance. Changing it replaces the resource.
      * 
      */
     @Import(name="postgresId", required=true)
     private String postgresId;
 
     /**
-     * @return The ID of the parent this postgres belongs to. Changing it replaces the resource.
+     * @return The ID of the PostgreSQL instance. Changing it replaces the resource.
      * 
      */
     public String postgresId() {
@@ -80,7 +80,7 @@ public final class GetPostgresDatabasePlainArgs extends com.pulumi.resources.Inv
         }
 
         /**
-         * @param postgresId The ID of the parent this postgres belongs to. Changing it replaces the resource.
+         * @param postgresId The ID of the PostgreSQL instance. Changing it replaces the resource.
          * 
          * @return builder
          * 

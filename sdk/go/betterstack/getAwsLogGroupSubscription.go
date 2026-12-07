@@ -53,7 +53,7 @@ func LookupAwsLogGroupSubscription(ctx *pulumi.Context, args *LookupAwsLogGroupS
 type LookupAwsLogGroupSubscriptionArgs struct {
 	// The ID of the AWS log group subscription to look up.
 	Id string `pulumi:"id"`
-	// The ID of the parent this source belongs to. Changing it replaces the resource.
+	// The ID of the 'aws' source. Changing it replaces the resource.
 	SourceId string `pulumi:"sourceId"`
 	// Team that owns the source, such as 't123'. Defaults to the provider's `teamId`. Set it to look the object up in another team.
 	TeamId *string `pulumi:"teamId"`
@@ -69,7 +69,7 @@ type LookupAwsLogGroupSubscriptionResult struct {
 	Name string `pulumi:"name"`
 	// AWS region of the log group.
 	Region string `pulumi:"region"`
-	// The ID of the parent this source belongs to. Changing it replaces the resource.
+	// The ID of the 'aws' source. Changing it replaces the resource.
 	SourceId string `pulumi:"sourceId"`
 	// true subscribes the log group. false keeps it unsubscribed, even when automatic subscription is on.
 	Subscribed bool `pulumi:"subscribed"`
@@ -88,7 +88,7 @@ func LookupAwsLogGroupSubscriptionOutput(ctx *pulumi.Context, args LookupAwsLogG
 type LookupAwsLogGroupSubscriptionOutputArgs struct {
 	// The ID of the AWS log group subscription to look up.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the parent this source belongs to. Changing it replaces the resource.
+	// The ID of the 'aws' source. Changing it replaces the resource.
 	SourceId pulumi.StringInput `pulumi:"sourceId"`
 	// Team that owns the source, such as 't123'. Defaults to the provider's `teamId`. Set it to look the object up in another team.
 	TeamId pulumi.StringPtrInput `pulumi:"teamId"`
@@ -133,7 +133,7 @@ func (o LookupAwsLogGroupSubscriptionResultOutput) Region() pulumi.StringOutput 
 	return o.ApplyT(func(v LookupAwsLogGroupSubscriptionResult) string { return v.Region }).(pulumi.StringOutput)
 }
 
-// The ID of the parent this source belongs to. Changing it replaces the resource.
+// The ID of the 'aws' source. Changing it replaces the resource.
 func (o LookupAwsLogGroupSubscriptionResultOutput) SourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAwsLogGroupSubscriptionResult) string { return v.SourceId }).(pulumi.StringOutput)
 }

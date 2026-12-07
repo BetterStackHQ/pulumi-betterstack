@@ -88,7 +88,7 @@ class GetAwsLogGroupSubscriptionResult:
     @pulumi.getter(name="sourceId")
     def source_id(self) -> _builtins.str:
         """
-        The ID of the parent this source belongs to. Changing it replaces the resource.
+        The ID of the 'aws' source. Changing it replaces the resource.
         """
         return pulumi.get(self, "source_id")
 
@@ -152,7 +152,7 @@ def get_aws_log_group_subscription(id: Optional[_builtins.str] = None,
 
 
     :param _builtins.str id: The ID of the AWS log group subscription to look up.
-    :param _builtins.str source_id: The ID of the parent this source belongs to. Changing it replaces the resource.
+    :param _builtins.str source_id: The ID of the 'aws' source. Changing it replaces the resource.
     :param _builtins.str team_id: Team that owns the source, such as 't123'. Defaults to the provider's `team_id`. Set it to look the object up in another team.
     """
     __args__ = dict()
@@ -190,7 +190,7 @@ def get_aws_log_group_subscription_output(id: pulumi.Input[Optional[_builtins.st
 
 
     :param _builtins.str id: The ID of the AWS log group subscription to look up.
-    :param _builtins.str source_id: The ID of the parent this source belongs to. Changing it replaces the resource.
+    :param _builtins.str source_id: The ID of the 'aws' source. Changing it replaces the resource.
     :param _builtins.str team_id: Team that owns the source, such as 't123'. Defaults to the provider's `team_id`. Set it to look the object up in another team.
     """
     __args__ = dict()

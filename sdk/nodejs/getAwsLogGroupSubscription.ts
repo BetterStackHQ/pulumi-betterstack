@@ -37,7 +37,7 @@ export interface GetAwsLogGroupSubscriptionArgs {
      */
     id: string;
     /**
-     * The ID of the parent this source belongs to. Changing it replaces the resource.
+     * The ID of the 'aws' source. Changing it replaces the resource.
      */
     sourceId: string;
     /**
@@ -67,7 +67,7 @@ export interface GetAwsLogGroupSubscriptionResult {
      */
     readonly region: string;
     /**
-     * The ID of the parent this source belongs to. Changing it replaces the resource.
+     * The ID of the 'aws' source. Changing it replaces the resource.
      */
     readonly sourceId: string;
     /**
@@ -116,7 +116,7 @@ export interface GetAwsLogGroupSubscriptionOutputArgs {
      */
     id: pulumi.Input<string>;
     /**
-     * The ID of the parent this source belongs to. Changing it replaces the resource.
+     * The ID of the 'aws' source. Changing it replaces the resource.
      */
     sourceId: pulumi.Input<string>;
     /**

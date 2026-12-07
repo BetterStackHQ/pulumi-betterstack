@@ -110,6 +110,7 @@ This object lives under a parent collection, so its parent is part of its addres
 - `h` (Number) Grid height. Defaults to `4`.
 - `settings` (Attributes, Computed) Display settings for the `chart_type`, such as unit, axes, legend, stacking and decimal places. Switching `x_axis_type` to or from `category` in an update without `queries` turns the chart's Drag & drop queries into `sql_expression` queries with the same SQL. A new chart gets the default settings of its `chart_type` and the ones worked out from the columns its first query returns, and the settings you send override them. When an update changes the first query's SQL, the settings worked out from its new columns replace the ones you don't send. (see [below for nested schema](#nestedatt--settings))
 - `explanation` (String) Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
+- `explore_link_url` (String) The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. `null` when the chart has none. Remove the argument to remove the link.
 
 ### Read-Only
 

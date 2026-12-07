@@ -44,6 +44,7 @@ export interface GetDashboardTemplateArgs {
  */
 export interface GetDashboardTemplateResult {
     readonly categories: string[];
+    readonly data: any;
     readonly description: string;
     readonly id: string;
     readonly name: string;

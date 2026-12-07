@@ -34,7 +34,7 @@ func (d *PostgresDatabaseDataSource) Schema(ctx context.Context, req datasource.
 			"created_at":          schema.StringAttribute{Computed: true, Description: "When the database was created."},
 			"deletion_protection": schema.BoolAttribute{Computed: true, Description: "Always null: deletion protection is a setting of the managed resource."},
 			"name":                schema.StringAttribute{Computed: true, Description: "The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be postgres, template0 or template1.", MarkdownDescription: "The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be `postgres`, `template0` or `template1`."},
-			"postgres_id":         schema.StringAttribute{Required: true, Description: "The ID of the parent this postgres belongs to."},
+			"postgres_id":         schema.StringAttribute{Required: true, Description: "The ID of the PostgreSQL instance."},
 		},
 	}
 	pulumiSchemaDocs(resp.Schema.Attributes)

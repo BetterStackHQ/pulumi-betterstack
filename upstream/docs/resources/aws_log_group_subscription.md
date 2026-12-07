@@ -41,7 +41,7 @@ resource "betterstack_aws_log_group_subscription" "keep_a_noisy_log_group_unsubs
 
 This object lives under a parent collection, so its parent is part of its address.
 
-- `source_id` (String, Required) The ID of the parent this source belongs to. Changing it replaces the resource.
+- `source_id` (String, Required) The ID of the `aws` source. Changing it replaces the resource.
 
 ### Required
 

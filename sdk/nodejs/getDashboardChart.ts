@@ -58,6 +58,7 @@ export interface GetDashboardChartResult {
     readonly dashboardId: string;
     readonly description: string;
     readonly explanation: string;
+    readonly exploreLinkUrl: string;
     readonly h: number;
     readonly id: string;
     readonly name: string;

@@ -971,11 +971,20 @@ func populateAlert(ctx context.Context, m *AlertModel, attrs map[string]interfac
 	if v, ok := stringFromAPI(attrs["on_missing_data"]); ok {
 		m.OnMissingData = types.StringValue(v)
 	}
+	if !appliesInRead(attrs, []siblingCond{{Path: "alert_type", Values: []string{"threshold", "relative"}}}) {
+		m.OnMissingData = types.StringNull()
+	}
 	if v, ok := float64FromAPI(attrs["anomaly_sensitivity"]); ok {
 		m.AnomalySensitivity = types.Float64Value(v)
 	}
+	if !appliesInRead(attrs, []siblingCond{{Path: "alert_type", Values: []string{"anomaly_rrcf"}}}) {
+		m.AnomalySensitivity = types.Float64Null()
+	}
 	if v, ok := stringFromAPI(attrs["anomaly_trigger"]); ok {
 		m.AnomalyTrigger = types.StringValue(v)
+	}
+	if !appliesInRead(attrs, []siblingCond{{Path: "alert_type", Values: []string{"anomaly_rrcf"}}}) {
+		m.AnomalyTrigger = types.StringNull()
 	}
 	if rawValue, exists := attrs["shown_interval"]; exists {
 		if rawValue == nil {
@@ -988,6 +997,9 @@ func populateAlert(ctx context.Context, m *AlertModel, attrs map[string]interfac
 	}
 	if v, ok := int64FromAPI(attrs["anomaly_training_range_days"]); ok {
 		m.AnomalyTrainingRangeDays = types.Int64Value(v)
+	}
+	if !appliesInRead(attrs, []siblingCond{{Path: "alert_type", Values: []string{"anomaly_rrcf"}}}) {
+		m.AnomalyTrainingRangeDays = types.Int64Null()
 	}
 	if v, ok := boolFromAPI(attrs["call"]); ok {
 		m.Call = types.BoolValue(v)

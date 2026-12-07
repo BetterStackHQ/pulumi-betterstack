@@ -80,7 +80,7 @@ export class ObjectCacheBucket extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+     * The ID of the object cache. Changing it replaces the resource.
      */
     declare public readonly objectProxyId: pulumi.Output<string>;
     /**
@@ -195,7 +195,7 @@ export interface ObjectCacheBucketState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+     * The ID of the object cache. Changing it replaces the resource.
      */
     objectProxyId?: pulumi.Input<string | undefined>;
     /**
@@ -245,7 +245,7 @@ export interface ObjectCacheBucketArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+     * The ID of the object cache. Changing it replaces the resource.
      */
     objectProxyId: pulumi.Input<string>;
     /**

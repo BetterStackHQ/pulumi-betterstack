@@ -53,6 +53,7 @@ export interface GetDashboardResult {
     readonly charts: outputs.GetDashboardChartSummary[];
     readonly createdAt: string;
     readonly dashboardGroupId: string;
+    readonly data: any;
     readonly dateRangeFrom: string;
     readonly dateRangeTo: string;
     readonly hasOverlaps: boolean;

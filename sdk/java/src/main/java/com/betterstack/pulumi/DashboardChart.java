@@ -242,6 +242,20 @@ public class DashboardChart extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.explanation);
     }
     /**
+     * The link the chart&#39;s Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
+     * 
+     */
+    @Export(name="exploreLinkUrl", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> exploreLinkUrl;
+
+    /**
+     * @return The link the chart&#39;s Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
+     * 
+     */
+    public Output<Optional<String>> exploreLinkUrl() {
+        return Codegen.optional(this.exploreLinkUrl);
+    }
+    /**
      * Grid height. Defaults to &#39;4&#39;.
      * 
      */

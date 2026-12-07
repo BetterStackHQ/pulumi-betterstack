@@ -322,7 +322,7 @@ var connectionBinding = &apiBinding{
 	Relationships:   nil,
 	Pagination:      pagination{Via: "url", Path: []string{"pagination", "next"}, Param: ""},
 	Errors:          errorShape{MessagePath: []string{"errors"}, DetailPaths: map[string][]string{"invalid_attributes": []string{"invalid_attributes"}, "invalid_values": []string{"invalid_values"}, "reasons": []string{"reasons"}, "required_attributes": []string{"required_attributes"}}, RecordKeys: nil},
-	TeamToken:       "",
+	TeamToken:       "Telemetry",
 	Create:          &endpoint{Method: "POST", Path: "/api/v3/connections", Envelope: &envelope{ItemPath: []string{"data"}, ListPath: []string{"data"}, AttributesPath: []string{"attributes"}, IDPath: []string{"id"}, TypePath: []string{"type"}, RequestPath: []string{}, RelationshipsPath: []string{"relationships"}, IncludedPath: []string{"included"}}},
 	Read:            &endpoint{Method: "GET", Path: "/api/v3/connections/{id}", Envelope: &envelope{ItemPath: []string{"data"}, ListPath: []string{"data"}, AttributesPath: []string{"attributes"}, IDPath: []string{"id"}, TypePath: []string{"type"}, RequestPath: []string{}, RelationshipsPath: []string{"relationships"}, IncludedPath: []string{"included"}}},
 	List:            &endpoint{Method: "GET", Path: "/api/v3/connections", ListResponse: true, Envelope: &envelope{ItemPath: []string{"data"}, ListPath: []string{"data"}, AttributesPath: []string{"attributes"}, IDPath: []string{"id"}, TypePath: []string{"type"}, RequestPath: []string{}, RelationshipsPath: []string{"relationships"}, IncludedPath: []string{"included"}}},
@@ -441,7 +441,7 @@ var dashboardTemplateBinding = &apiBinding{
 	SingletonFields: map[string]string{},
 	ResponseFields:  map[string]string{},
 	Reads:           []supplementalRead{},
-	DataSourceReads: []supplementalRead{},
+	DataSourceReads: []supplementalRead{supplementalRead{Endpoint: &endpoint{Method: "GET", Path: "/api/v5/dashboards/{id}/export", Envelope: &envelope{ItemPath: []string{}, ListPath: nil, AttributesPath: []string{}, IDPath: []string{"id"}, TypePath: nil, RequestPath: []string{}, RelationshipsPath: nil, IncludedPath: nil}}, Fields: []string{"data"}}},
 }
 
 var errorsGithubIntegrationBinding = &apiBinding{

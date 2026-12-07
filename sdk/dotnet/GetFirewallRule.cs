@@ -91,7 +91,7 @@ namespace Pulumi.BetterStack
     public sealed class GetFirewallRuleArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The ID of the parent this firewall belongs to. Changing it replaces the resource.
+        /// The ID of the firewall the rule belongs to. Changing it replaces the resource.
         /// </summary>
         [Input("firewallId", required: true)]
         public string FirewallId { get; set; } = null!;
@@ -111,7 +111,7 @@ namespace Pulumi.BetterStack
     public sealed class GetFirewallRuleInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The ID of the parent this firewall belongs to. Changing it replaces the resource.
+        /// The ID of the firewall the rule belongs to. Changing it replaces the resource.
         /// </summary>
         [Input("firewallId", required: true)]
         public Input<string> FirewallId { get; set; } = null!;
@@ -137,7 +137,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Direction;
         /// <summary>
-        /// The ID of the parent this firewall belongs to. Changing it replaces the resource.
+        /// The ID of the firewall the rule belongs to. Changing it replaces the resource.
         /// </summary>
         public readonly string FirewallId;
         /// <summary>

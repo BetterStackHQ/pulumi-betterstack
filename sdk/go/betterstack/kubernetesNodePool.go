@@ -63,7 +63,7 @@ import (
 type KubernetesNodePool struct {
 	pulumi.CustomResourceState
 
-	// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId pulumi.StringOutput `pulumi:"kubernetesClusterId"`
 	// The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
 	Labels pulumi.AnyOutput `pulumi:"labels"`
@@ -126,7 +126,7 @@ func GetKubernetesNodePool(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering KubernetesNodePool resources.
 type kubernetesNodePoolState struct {
-	// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId *string `pulumi:"kubernetesClusterId"`
 	// The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
 	Labels interface{} `pulumi:"labels"`
@@ -151,7 +151,7 @@ type kubernetesNodePoolState struct {
 }
 
 type KubernetesNodePoolState struct {
-	// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId pulumi.StringPtrInput
 	// The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
 	Labels pulumi.Input
@@ -180,7 +180,7 @@ func (KubernetesNodePoolState) ElementType() reflect.Type {
 }
 
 type kubernetesNodePoolArgs struct {
-	// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId string `pulumi:"kubernetesClusterId"`
 	// The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
 	Labels interface{} `pulumi:"labels"`
@@ -196,7 +196,7 @@ type kubernetesNodePoolArgs struct {
 
 // The set of arguments for constructing a KubernetesNodePool resource.
 type KubernetesNodePoolArgs struct {
-	// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId pulumi.StringInput
 	// The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
 	Labels pulumi.Input
@@ -297,7 +297,7 @@ func (o KubernetesNodePoolOutput) ToKubernetesNodePoolOutputWithContext(ctx cont
 	return o
 }
 
-// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+// The ID of the Kubernetes cluster. Changing it replaces the resource.
 func (o KubernetesNodePoolOutput) KubernetesClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesNodePool) pulumi.StringOutput { return v.KubernetesClusterId }).(pulumi.StringOutput)
 }

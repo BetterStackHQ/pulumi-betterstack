@@ -543,6 +543,20 @@ func (m *MockAPI) handle(w http.ResponseWriter, r *http.Request) {
 		_ = json.NewEncoder(w).Encode(doc)
 	case "read", "supplemental":
 		attrs, recID, ok := m.lookup(key, id)
+		if !ok && r.Method == http.MethodGet {
+			// A data source can read another resource's endpoint (a dashboard template reads its dashboard's
+			// export): the record is in whichever of their stores holds it.
+			for _, other := range mockRoutes() {
+				if ok || other.slot != "supplemental" || other.ep.Method != r.Method || other.binding == route.binding {
+					continue
+				}
+				if otherVars, matched := matchPath(other.ep.Path, r.URL.Path); matched {
+					if attrs, recID, ok = m.lookup(m.storeKey(other, otherVars), otherVars[other.recordVar()]); ok {
+						route = other
+					}
+				}
+			}
+		}
 		if !ok {
 			http.Error(w, `{"errors":"Resource with the provided ID was not found."}`, http.StatusNotFound)
 			return
@@ -638,11 +652,21 @@ func (m *MockAPI) route(r *http.Request) (mockRoute, map[string]string, bool) {
 
 func (route mockRoute) recordVar() string {
 	ep := route.ep
-	if route.slot == "supplemental" {
+	if route.slot == "supplemental" && route.binding.Read != nil {
 		ep = route.binding.Read
 	}
 	if ep == nil {
 		return ""
+	}
+	if route.slot == "supplemental" && route.binding.Read == nil {
+		// A data source with no read of its own reads another resource's action
+		// (/dashboards/{id}/export): its record is the path's last variable.
+		segs := strings.Split(strings.Trim(ep.Path, "/"), "/")
+		for i := len(segs) - 1; i >= 0; i-- {
+			if strings.HasPrefix(segs[i], "{") && strings.HasSuffix(segs[i], "}") {
+				return strings.Trim(segs[i], "{}")
+			}
+		}
 	}
 	return recordVar(ep)
 }

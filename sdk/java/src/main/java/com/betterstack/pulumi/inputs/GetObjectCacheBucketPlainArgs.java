@@ -29,14 +29,14 @@ public final class GetObjectCacheBucketPlainArgs extends com.pulumi.resources.In
     }
 
     /**
-     * The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+     * The ID of the object cache. Changing it replaces the resource.
      * 
      */
     @Import(name="objectProxyId", required=true)
     private String objectProxyId;
 
     /**
-     * @return The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+     * @return The ID of the object cache. Changing it replaces the resource.
      * 
      */
     public String objectProxyId() {
@@ -80,7 +80,7 @@ public final class GetObjectCacheBucketPlainArgs extends com.pulumi.resources.In
         }
 
         /**
-         * @param objectProxyId The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+         * @param objectProxyId The ID of the object cache. Changing it replaces the resource.
          * 
          * @return builder
          * 

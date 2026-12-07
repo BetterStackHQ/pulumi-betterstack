@@ -634,8 +634,14 @@ func populateCollectorTarget(ctx context.Context, m *CollectorTargetModel, attrs
 			}
 		}
 	}
+	if !appliesInRead(attrs, []siblingCond{{Path: "kind", Values: []string{"postgres", "pgbouncer", "mysql", "redis", "mongodb", "memcached", "elasticsearch", "nginx", "apache", "kafka", "traefik"}}}) {
+		m.Port = types.Int64Null()
+	}
 	if v, ok := stringFromAPI(attrs["service"]); ok {
 		m.Service = types.StringValue(v)
+	}
+	if !appliesInRead(attrs, []siblingCond{{Path: "kind", Values: []string{"nginx", "apache", "kafka", "prometheus", "traefik"}}}) {
+		m.Service = types.StringNull()
 	}
 	if rawValue, exists := attrs["listen_ip"]; exists {
 		if rawValue == nil {
@@ -646,11 +652,20 @@ func populateCollectorTarget(ctx context.Context, m *CollectorTargetModel, attrs
 			}
 		}
 	}
+	if !appliesInRead(attrs, []siblingCond{{Path: "kind", Values: []string{"nginx", "apache", "kafka", "traefik"}}}) {
+		m.ListenIp = types.StringNull()
+	}
 	if v, ok := stringFromAPI(attrs["endpoint"]); ok {
 		m.Endpoint = types.StringValue(v)
 	}
+	if !appliesInRead(attrs, []siblingCond{{Path: "kind", Values: []string{"prometheus"}}}) {
+		m.Endpoint = types.StringNull()
+	}
 	if v, ok := stringFromAPI(attrs["scheme"]); ok {
 		m.Scheme = types.StringValue(v)
+	}
+	if !appliesInRead(attrs, []siblingCond{{Path: "kind", Values: []string{"elasticsearch"}}}) {
+		m.Scheme = types.StringNull()
 	}
 	if rawValue, exists := attrs["username"]; exists {
 		if rawValue == nil {
@@ -661,11 +676,20 @@ func populateCollectorTarget(ctx context.Context, m *CollectorTargetModel, attrs
 			}
 		}
 	}
+	if !appliesInRead(attrs, []siblingCond{{Path: "kind", Values: []string{"postgres", "pgbouncer", "mysql", "redis", "mongodb", "memcached", "elasticsearch"}}}) {
+		m.Username = types.StringNull()
+	}
 	if v, ok := stringFromAPI(attrs["ssl_mode"]); ok {
 		m.SslMode = types.StringValue(v)
 	}
+	if !appliesInRead(attrs, []siblingCond{{Path: "kind", Values: []string{"postgres", "pgbouncer"}}}) {
+		m.SslMode = types.StringNull()
+	}
 	if v, ok := stringFromAPI(attrs["tls"]); ok {
 		m.Tls = types.StringValue(v)
+	}
+	if !appliesInRead(attrs, []siblingCond{{Path: "kind", Values: []string{"mysql"}}}) {
+		m.Tls = types.StringNull()
 	}
 	if v, ok := stringFromAPI(attrs["status"]); ok {
 		m.Status = types.StringValue(v)

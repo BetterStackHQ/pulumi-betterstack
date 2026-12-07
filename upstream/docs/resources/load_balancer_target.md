@@ -37,7 +37,7 @@ resource "betterstack_load_balancer_target" "example" {
 
 This object lives under a parent collection, so its parent is part of its address.
 
-- `load_balancer_id` (String, Required) The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+- `load_balancer_id` (String, Required) The ID of the load balancer. Changing it replaces the resource.
 
 ### Required
 

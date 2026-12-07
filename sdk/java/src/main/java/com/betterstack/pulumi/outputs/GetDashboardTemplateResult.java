@@ -5,6 +5,7 @@ package com.betterstack.pulumi.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Object;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -12,6 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetDashboardTemplateResult {
     private List<String> categories;
+    private Object data;
     private String description;
     private String id;
     private String name;
@@ -19,6 +21,9 @@ public final class GetDashboardTemplateResult {
     private GetDashboardTemplateResult() {}
     public List<String> categories() {
         return this.categories;
+    }
+    public Object data() {
+        return this.data;
     }
     public String description() {
         return this.description;
@@ -40,6 +45,7 @@ public final class GetDashboardTemplateResult {
     @CustomType.Builder
     public static final class Builder {
         private List<String> categories;
+        private Object data;
         private String description;
         private String id;
         private String name;
@@ -47,6 +53,7 @@ public final class GetDashboardTemplateResult {
         public Builder(GetDashboardTemplateResult defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.categories = defaults.categories;
+    	      this.data = defaults.data;
     	      this.description = defaults.description;
     	      this.id = defaults.id;
     	      this.name = defaults.name;
@@ -62,6 +69,14 @@ public final class GetDashboardTemplateResult {
         }
         public Builder categories(String... categories) {
             return categories(List.of(categories));
+        }
+        @CustomType.Setter
+        public Builder data(Object data) {
+            if (data == null) {
+              throw new MissingRequiredPropertyException("GetDashboardTemplateResult", "data");
+            }
+            this.data = data;
+            return this;
         }
         @CustomType.Setter
         public Builder description(String description) {
@@ -90,6 +105,7 @@ public final class GetDashboardTemplateResult {
         public GetDashboardTemplateResult build() {
             final var _resultValue = new GetDashboardTemplateResult();
             _resultValue.categories = categories;
+            _resultValue.data = data;
             _resultValue.description = description;
             _resultValue.id = id;
             _resultValue.name = name;

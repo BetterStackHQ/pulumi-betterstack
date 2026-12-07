@@ -84,7 +84,7 @@ export class KafkaTopic extends pulumi.CustomResource {
      */
     declare public readonly deletionProtection: pulumi.Output<boolean>;
     /**
-     * The ID of the parent this kafka belongs to. Changing it replaces the resource.
+     * The ID of the Kafka cluster. Changing it replaces the resource.
      */
     declare public readonly kafkaId: pulumi.Output<string>;
     /**
@@ -188,7 +188,7 @@ export interface KafkaTopicState {
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of the parent this kafka belongs to. Changing it replaces the resource.
+     * The ID of the Kafka cluster. Changing it replaces the resource.
      */
     kafkaId?: pulumi.Input<string | undefined>;
     /**
@@ -234,7 +234,7 @@ export interface KafkaTopicArgs {
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of the parent this kafka belongs to. Changing it replaces the resource.
+     * The ID of the Kafka cluster. Changing it replaces the resource.
      */
     kafkaId: pulumi.Input<string>;
     /**

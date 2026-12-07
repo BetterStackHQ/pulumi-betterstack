@@ -27,7 +27,7 @@ class GetDashboardChartResult:
     """
     A collection of values returned by getDashboardChart.
     """
-    def __init__(__self__, chart_type=None, dashboard_id=None, description=None, explanation=None, h=None, id=None, name=None, queries=None, settings=None, team_id=None, w=None, x=None, y=None):
+    def __init__(__self__, chart_type=None, dashboard_id=None, description=None, explanation=None, explore_link_url=None, h=None, id=None, name=None, queries=None, settings=None, team_id=None, w=None, x=None, y=None):
         if chart_type and not isinstance(chart_type, str):
             raise TypeError("Expected argument 'chart_type' to be a str")
         pulumi.set(__self__, "chart_type", chart_type)
@@ -40,6 +40,9 @@ class GetDashboardChartResult:
         if explanation and not isinstance(explanation, str):
             raise TypeError("Expected argument 'explanation' to be a str")
         pulumi.set(__self__, "explanation", explanation)
+        if explore_link_url and not isinstance(explore_link_url, str):
+            raise TypeError("Expected argument 'explore_link_url' to be a str")
+        pulumi.set(__self__, "explore_link_url", explore_link_url)
         if h and not isinstance(h, int):
             raise TypeError("Expected argument 'h' to be a int")
         pulumi.set(__self__, "h", h)
@@ -90,6 +93,11 @@ class GetDashboardChartResult:
     @pulumi.getter
     def explanation(self) -> _builtins.str:
         return pulumi.get(self, "explanation")
+
+    @_builtins.property
+    @pulumi.getter(name="exploreLinkUrl")
+    def explore_link_url(self) -> _builtins.str:
+        return pulumi.get(self, "explore_link_url")
 
     @_builtins.property
     @pulumi.getter
@@ -147,6 +155,7 @@ class AwaitableGetDashboardChartResult(GetDashboardChartResult):
             dashboard_id=self.dashboard_id,
             description=self.description,
             explanation=self.explanation,
+            explore_link_url=self.explore_link_url,
             h=self.h,
             id=self.id,
             name=self.name,
@@ -194,6 +203,7 @@ def get_dashboard_chart(dashboard_id: Optional[_builtins.str] = None,
         dashboard_id=pulumi.get(__ret__, 'dashboard_id'),
         description=pulumi.get(__ret__, 'description'),
         explanation=pulumi.get(__ret__, 'explanation'),
+        explore_link_url=pulumi.get(__ret__, 'explore_link_url'),
         h=pulumi.get(__ret__, 'h'),
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
@@ -238,6 +248,7 @@ def get_dashboard_chart_output(dashboard_id: pulumi.Input[Optional[_builtins.str
         dashboard_id=pulumi.get(__response__, 'dashboard_id'),
         description=pulumi.get(__response__, 'description'),
         explanation=pulumi.get(__response__, 'explanation'),
+        explore_link_url=pulumi.get(__response__, 'explore_link_url'),
         h=pulumi.get(__response__, 'h'),
         id=pulumi.get(__response__, 'id'),
         name=pulumi.get(__response__, 'name'),

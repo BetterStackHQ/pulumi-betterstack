@@ -151,6 +151,7 @@ namespace Pulumi.BetterStack
         public readonly string DashboardId;
         public readonly string Description;
         public readonly string Explanation;
+        public readonly string ExploreLinkUrl;
         public readonly int H;
         public readonly string Id;
         public readonly string Name;
@@ -170,6 +171,8 @@ namespace Pulumi.BetterStack
             string description,
 
             string explanation,
+
+            string exploreLinkUrl,
 
             int h,
 
@@ -193,6 +196,7 @@ namespace Pulumi.BetterStack
             DashboardId = dashboardId;
             Description = description;
             Explanation = explanation;
+            ExploreLinkUrl = exploreLinkUrl;
             H = h;
             Id = id;
             Name = name;

@@ -14,14 +14,14 @@ public final class GetFirewallRulePlainArgs extends com.pulumi.resources.InvokeA
     public static final GetFirewallRulePlainArgs Empty = new GetFirewallRulePlainArgs();
 
     /**
-     * The ID of the parent this firewall belongs to. Changing it replaces the resource.
+     * The ID of the firewall the rule belongs to. Changing it replaces the resource.
      * 
      */
     @Import(name="firewallId", required=true)
     private String firewallId;
 
     /**
-     * @return The ID of the parent this firewall belongs to. Changing it replaces the resource.
+     * @return The ID of the firewall the rule belongs to. Changing it replaces the resource.
      * 
      */
     public String firewallId() {
@@ -69,7 +69,7 @@ public final class GetFirewallRulePlainArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param firewallId The ID of the parent this firewall belongs to. Changing it replaces the resource.
+         * @param firewallId The ID of the firewall the rule belongs to. Changing it replaces the resource.
          * 
          * @return builder
          * 

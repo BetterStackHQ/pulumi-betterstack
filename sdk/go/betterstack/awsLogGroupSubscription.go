@@ -92,7 +92,7 @@ type AwsLogGroupSubscription struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// AWS region of the log group.
 	Region pulumi.StringOutput `pulumi:"region"`
-	// The ID of the parent this source belongs to. Changing it replaces the resource.
+	// The ID of the 'aws' source. Changing it replaces the resource.
 	SourceId pulumi.StringOutput `pulumi:"sourceId"`
 	// true subscribes the log group. false keeps it unsubscribed, even when automatic subscription is on.
 	Subscribed pulumi.BoolOutput `pulumi:"subscribed"`
@@ -150,7 +150,7 @@ type awsLogGroupSubscriptionState struct {
 	Name *string `pulumi:"name"`
 	// AWS region of the log group.
 	Region *string `pulumi:"region"`
-	// The ID of the parent this source belongs to. Changing it replaces the resource.
+	// The ID of the 'aws' source. Changing it replaces the resource.
 	SourceId *string `pulumi:"sourceId"`
 	// true subscribes the log group. false keeps it unsubscribed, even when automatic subscription is on.
 	Subscribed *bool `pulumi:"subscribed"`
@@ -167,7 +167,7 @@ type AwsLogGroupSubscriptionState struct {
 	Name pulumi.StringPtrInput
 	// AWS region of the log group.
 	Region pulumi.StringPtrInput
-	// The ID of the parent this source belongs to. Changing it replaces the resource.
+	// The ID of the 'aws' source. Changing it replaces the resource.
 	SourceId pulumi.StringPtrInput
 	// true subscribes the log group. false keeps it unsubscribed, even when automatic subscription is on.
 	Subscribed pulumi.BoolPtrInput
@@ -186,7 +186,7 @@ type awsLogGroupSubscriptionArgs struct {
 	Name string `pulumi:"name"`
 	// AWS region of the log group.
 	Region string `pulumi:"region"`
-	// The ID of the parent this source belongs to. Changing it replaces the resource.
+	// The ID of the 'aws' source. Changing it replaces the resource.
 	SourceId string `pulumi:"sourceId"`
 	// true subscribes the log group. false keeps it unsubscribed, even when automatic subscription is on.
 	Subscribed bool `pulumi:"subscribed"`
@@ -200,7 +200,7 @@ type AwsLogGroupSubscriptionArgs struct {
 	Name pulumi.StringInput
 	// AWS region of the log group.
 	Region pulumi.StringInput
-	// The ID of the parent this source belongs to. Changing it replaces the resource.
+	// The ID of the 'aws' source. Changing it replaces the resource.
 	SourceId pulumi.StringInput
 	// true subscribes the log group. false keeps it unsubscribed, even when automatic subscription is on.
 	Subscribed pulumi.BoolInput
@@ -310,7 +310,7 @@ func (o AwsLogGroupSubscriptionOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *AwsLogGroupSubscription) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
-// The ID of the parent this source belongs to. Changing it replaces the resource.
+// The ID of the 'aws' source. Changing it replaces the resource.
 func (o AwsLogGroupSubscriptionOutput) SourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AwsLogGroupSubscription) pulumi.StringOutput { return v.SourceId }).(pulumi.StringOutput)
 }

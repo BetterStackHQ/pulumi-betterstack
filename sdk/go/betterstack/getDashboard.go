@@ -64,6 +64,7 @@ type LookupDashboardResult struct {
 	Charts               []GetDashboardChartSummary   `pulumi:"charts"`
 	CreatedAt            string                       `pulumi:"createdAt"`
 	DashboardGroupId     string                       `pulumi:"dashboardGroupId"`
+	Data                 interface{}                  `pulumi:"data"`
 	DateRangeFrom        string                       `pulumi:"dateRangeFrom"`
 	DateRangeTo          string                       `pulumi:"dateRangeTo"`
 	HasOverlaps          bool                         `pulumi:"hasOverlaps"`
@@ -126,6 +127,10 @@ func (o LookupDashboardResultOutput) CreatedAt() pulumi.StringOutput {
 
 func (o LookupDashboardResultOutput) DashboardGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDashboardResult) string { return v.DashboardGroupId }).(pulumi.StringOutput)
+}
+
+func (o LookupDashboardResultOutput) Data() pulumi.AnyOutput {
+	return o.ApplyT(func(v LookupDashboardResult) interface{} { return v.Data }).(pulumi.AnyOutput)
 }
 
 func (o LookupDashboardResultOutput) DateRangeFrom() pulumi.StringOutput {

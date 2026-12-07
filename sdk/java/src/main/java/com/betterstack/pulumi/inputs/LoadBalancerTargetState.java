@@ -35,14 +35,14 @@ public final class LoadBalancerTargetState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+     * The ID of the load balancer. Changing it replaces the resource.
      * 
      */
     @Import(name="loadBalancerId")
     private @Nullable Output<String> loadBalancerId;
 
     /**
-     * @return The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+     * @return The ID of the load balancer. Changing it replaces the resource.
      * 
      */
     public Optional<Output<String>> loadBalancerId() {
@@ -176,7 +176,7 @@ public final class LoadBalancerTargetState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param loadBalancerId The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+         * @param loadBalancerId The ID of the load balancer. Changing it replaces the resource.
          * 
          * @return builder
          * 
@@ -187,7 +187,7 @@ public final class LoadBalancerTargetState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param loadBalancerId The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+         * @param loadBalancerId The ID of the load balancer. Changing it replaces the resource.
          * 
          * @return builder
          * 

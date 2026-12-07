@@ -39,7 +39,7 @@ export interface GetKubernetesNodePoolArgs {
      */
     id: string;
     /**
-     * The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+     * The ID of the Kubernetes cluster. Changing it replaces the resource.
      */
     kubernetesClusterId: string;
 }
@@ -53,7 +53,7 @@ export interface GetKubernetesNodePoolResult {
      */
     readonly id: string;
     /**
-     * The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+     * The ID of the Kubernetes cluster. Changing it replaces the resource.
      */
     readonly kubernetesClusterId: string;
     /**
@@ -129,7 +129,7 @@ export interface GetKubernetesNodePoolOutputArgs {
      */
     id: pulumi.Input<string>;
     /**
-     * The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+     * The ID of the Kubernetes cluster. Changing it replaces the resource.
      */
     kubernetesClusterId: pulumi.Input<string>;
 }

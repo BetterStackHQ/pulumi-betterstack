@@ -62,14 +62,14 @@ public final class PostgresDatabaseState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The ID of the parent this postgres belongs to. Changing it replaces the resource.
+     * The ID of the PostgreSQL instance. Changing it replaces the resource.
      * 
      */
     @Import(name="postgresId")
     private @Nullable Output<String> postgresId;
 
     /**
-     * @return The ID of the parent this postgres belongs to. Changing it replaces the resource.
+     * @return The ID of the PostgreSQL instance. Changing it replaces the resource.
      * 
      */
     public Optional<Output<String>> postgresId() {
@@ -167,7 +167,7 @@ public final class PostgresDatabaseState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param postgresId The ID of the parent this postgres belongs to. Changing it replaces the resource.
+         * @param postgresId The ID of the PostgreSQL instance. Changing it replaces the resource.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class PostgresDatabaseState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param postgresId The ID of the parent this postgres belongs to. Changing it replaces the resource.
+         * @param postgresId The ID of the PostgreSQL instance. Changing it replaces the resource.
          * 
          * @return builder
          * 

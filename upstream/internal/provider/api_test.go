@@ -139,6 +139,12 @@ func TestDeclaredRelationshipsResolveThroughIncluded(t *testing.T) {
 	if got := plain.decodeItem(doc, "id", []string{"on_call_users"}); got["on_call_users"] != nil {
 		t.Fatalf("an envelope that declares no relationships_path must not sideload: %#v", got)
 	}
+	// Nobody on call: an empty linkage is an empty list, so a splat over it works.
+	var empty interface{}
+	_ = decodeNumbers([]byte(`{"data":{"id":"5","type":"on_call_schedule","attributes":{},"relationships":{"on_call_users":{"data":[]}}},"included":[]}`), &empty)
+	if users, ok := flatWrites.decodeItem(empty, "id", []string{"on_call_users"})["on_call_users"].([]interface{}); !ok || len(users) != 0 {
+		t.Fatalf("an empty linkage must read as an empty list: %#v", users)
+	}
 }
 
 func TestDigPathIndexesArrays(t *testing.T) {

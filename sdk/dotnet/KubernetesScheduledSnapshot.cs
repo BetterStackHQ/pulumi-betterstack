@@ -65,7 +65,7 @@ namespace Pulumi.BetterStack
         public Output<string> Frequency { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+        /// The ID of the Kubernetes cluster. Changing it replaces the resource.
         /// </summary>
         [Output("kubernetesClusterId")]
         public Output<string> KubernetesClusterId { get; private set; } = null!;
@@ -142,7 +142,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.KubernetesScheduledSnapshotFrequency> Frequency { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+        /// The ID of the Kubernetes cluster. Changing it replaces the resource.
         /// </summary>
         [Input("kubernetesClusterId", required: true)]
         public Input<string> KubernetesClusterId { get; set; } = null!;
@@ -168,7 +168,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.KubernetesScheduledSnapshotFrequency>? Frequency { get; set; }
 
         /// <summary>
-        /// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+        /// The ID of the Kubernetes cluster. Changing it replaces the resource.
         /// </summary>
         [Input("kubernetesClusterId")]
         public Input<string>? KubernetesClusterId { get; set; }

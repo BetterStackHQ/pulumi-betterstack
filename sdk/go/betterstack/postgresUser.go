@@ -65,7 +65,7 @@ type PostgresUser struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Whether this is the instance's default 'admin' user. The default user's access can't be changed. The default user can't be deleted.
 	DefaultUser pulumi.BoolOutput `pulumi:"defaultUser"`
-	// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId pulumi.StringOutput `pulumi:"postgresId"`
 	// The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
 	Privileges pulumi.AnyOutput `pulumi:"privileges"`
@@ -113,7 +113,7 @@ type postgresUserState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// Whether this is the instance's default 'admin' user. The default user's access can't be changed. The default user can't be deleted.
 	DefaultUser *bool `pulumi:"defaultUser"`
-	// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId *string `pulumi:"postgresId"`
 	// The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
 	Privileges interface{} `pulumi:"privileges"`
@@ -126,7 +126,7 @@ type PostgresUserState struct {
 	CreatedAt pulumi.StringPtrInput
 	// Whether this is the instance's default 'admin' user. The default user's access can't be changed. The default user can't be deleted.
 	DefaultUser pulumi.BoolPtrInput
-	// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId pulumi.StringPtrInput
 	// The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
 	Privileges pulumi.Input
@@ -139,7 +139,7 @@ func (PostgresUserState) ElementType() reflect.Type {
 }
 
 type postgresUserArgs struct {
-	// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId string `pulumi:"postgresId"`
 	// The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
 	Privileges interface{} `pulumi:"privileges"`
@@ -149,7 +149,7 @@ type postgresUserArgs struct {
 
 // The set of arguments for constructing a PostgresUser resource.
 type PostgresUserArgs struct {
-	// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId pulumi.StringInput
 	// The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
 	Privileges pulumi.Input
@@ -254,7 +254,7 @@ func (o PostgresUserOutput) DefaultUser() pulumi.BoolOutput {
 	return o.ApplyT(func(v *PostgresUser) pulumi.BoolOutput { return v.DefaultUser }).(pulumi.BoolOutput)
 }
 
-// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+// The ID of the PostgreSQL instance. Changing it replaces the resource.
 func (o PostgresUserOutput) PostgresId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PostgresUser) pulumi.StringOutput { return v.PostgresId }).(pulumi.StringOutput)
 }

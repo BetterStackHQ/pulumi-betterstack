@@ -48,7 +48,7 @@ Set `id`, or filter attributes matching exactly one record.
   - `values`: A variable's `values` aren't kept between updates, so send them again. A `source` variable keeps its sources when you leave out both `values` and `structured_value`.
   - Empty `values`: A `select_value` variable gets the first of its `default_values`, and a `string`, `number`, `boolean` or `sql_expression` variable gets all of them. A `select_with_sql` variable whose `sql_definition` is new or changed gets the first option its SQL returns.
   - Changing `variable_type`: The old `default_values`, `sql_definition` and `structured_value` are cleared.
-  - `sql_definition`: Only `select_with_sql` and `multi_select_with_sql` variables accept a `sql_definition`. A new or changed `sql_definition` or filter `sql` runs against the selected source, and the change is refused when the query fails.
+  - `sql_definition`: Only `select_with_sql` variables accept a `sql_definition`. A new or changed `sql_definition` or filter `sql` runs against the selected source, and the change is refused when the query fails.
   - Dates: An ISO 8601 date in a `date` or `datetime` variable is saved in `values` as a Unix timestamp in microseconds.
 - `charts` (Attributes List) A summary of each chart on the dashboard, ordered top to bottom, then left to right. Returned when you get one dashboard. Use [Get dashboard chart](https://betterstack.com/docs/logs/api/charts/get/) for a chart's queries and settings. (see [below for nested schema](#nestedatt--charts))
 - `sections` (Attributes List) Sections on the dashboard. Returned when you get one dashboard. (see [below for nested schema](#nestedatt--sections))
@@ -60,6 +60,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `updated_at` (String (RFC 3339)) When the dashboard was last updated.
 - `url` (String) Link to this dashboard's page in the Better Stack web app.
 - `team_name` (String) Name of the team that owns the dashboard.
+- `data` (Dynamic) The exported document, ready to send as `data` to [Import a dashboard](https://betterstack.com/docs/logs/api/dashboards/import/).
 
 <a id="nestedatt--variables"></a>
 ### Nested Schema for `variables`

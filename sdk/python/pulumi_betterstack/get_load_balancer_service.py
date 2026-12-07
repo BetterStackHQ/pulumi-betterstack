@@ -137,7 +137,7 @@ class GetLoadBalancerServiceResult:
     @pulumi.getter(name="loadBalancerId")
     def load_balancer_id(self) -> _builtins.str:
         """
-        The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+        The ID of the load balancer. Changing it replaces the resource.
         """
         return pulumi.get(self, "load_balancer_id")
 
@@ -248,7 +248,7 @@ def get_load_balancer_service(id: Optional[_builtins.str] = None,
 
 
     :param _builtins.str id: The service's ID.
-    :param _builtins.str load_balancer_id: The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+    :param _builtins.str load_balancer_id: The ID of the load balancer. Changing it replaces the resource.
     """
     __args__ = dict()
     __args__['id'] = id
@@ -291,7 +291,7 @@ def get_load_balancer_service_output(id: pulumi.Input[Optional[_builtins.str]] =
 
 
     :param _builtins.str id: The service's ID.
-    :param _builtins.str load_balancer_id: The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+    :param _builtins.str load_balancer_id: The ID of the load balancer. Changing it replaces the resource.
     """
     __args__ = dict()
     __args__['id'] = id

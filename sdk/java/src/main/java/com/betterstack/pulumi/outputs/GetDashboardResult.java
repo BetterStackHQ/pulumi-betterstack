@@ -10,6 +10,7 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.Integer;
+import java.lang.Object;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -19,6 +20,7 @@ public final class GetDashboardResult {
     private List<GetDashboardChartSummary> charts;
     private String createdAt;
     private String dashboardGroupId;
+    private Object data;
     private String dateRangeFrom;
     private String dateRangeTo;
     private Boolean hasOverlaps;
@@ -46,6 +48,9 @@ public final class GetDashboardResult {
     }
     public String dashboardGroupId() {
         return this.dashboardGroupId;
+    }
+    public Object data() {
+        return this.data;
     }
     public String dateRangeFrom() {
         return this.dateRangeFrom;
@@ -111,6 +116,7 @@ public final class GetDashboardResult {
         private List<GetDashboardChartSummary> charts;
         private String createdAt;
         private String dashboardGroupId;
+        private Object data;
         private String dateRangeFrom;
         private String dateRangeTo;
         private Boolean hasOverlaps;
@@ -134,6 +140,7 @@ public final class GetDashboardResult {
     	      this.charts = defaults.charts;
     	      this.createdAt = defaults.createdAt;
     	      this.dashboardGroupId = defaults.dashboardGroupId;
+    	      this.data = defaults.data;
     	      this.dateRangeFrom = defaults.dateRangeFrom;
     	      this.dateRangeTo = defaults.dateRangeTo;
     	      this.hasOverlaps = defaults.hasOverlaps;
@@ -178,6 +185,14 @@ public final class GetDashboardResult {
               throw new MissingRequiredPropertyException("GetDashboardResult", "dashboardGroupId");
             }
             this.dashboardGroupId = dashboardGroupId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder data(Object data) {
+            if (data == null) {
+              throw new MissingRequiredPropertyException("GetDashboardResult", "data");
+            }
+            this.data = data;
             return this;
         }
         @CustomType.Setter
@@ -327,6 +342,7 @@ public final class GetDashboardResult {
             _resultValue.charts = charts;
             _resultValue.createdAt = createdAt;
             _resultValue.dashboardGroupId = dashboardGroupId;
+            _resultValue.data = data;
             _resultValue.dateRangeFrom = dateRangeFrom;
             _resultValue.dateRangeTo = dateRangeTo;
             _resultValue.hasOverlaps = hasOverlaps;

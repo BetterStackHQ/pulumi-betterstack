@@ -53,7 +53,7 @@ func LookupLoadBalancerService(ctx *pulumi.Context, args *LookupLoadBalancerServ
 type LookupLoadBalancerServiceArgs struct {
 	// The service's ID.
 	Id string `pulumi:"id"`
-	// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+	// The ID of the load balancer. Changing it replaces the resource.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
 }
 
@@ -73,7 +73,7 @@ type LookupLoadBalancerServiceResult struct {
 	Id string `pulumi:"id"`
 	// The port the service listens on, 1–65535. Can't be '8402' or '9901', which the load balancer uses itself. A 'tcp' and a 'udp' service can use the same port.
 	ListenPort int `pulumi:"listenPort"`
-	// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+	// The ID of the load balancer. Changing it replaces the resource.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
 	// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
 	Protocol string `pulumi:"protocol"`
@@ -102,7 +102,7 @@ func LookupLoadBalancerServiceOutput(ctx *pulumi.Context, args LookupLoadBalance
 type LookupLoadBalancerServiceOutputArgs struct {
 	// The service's ID.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+	// The ID of the load balancer. Changing it replaces the resource.
 	LoadBalancerId pulumi.StringInput `pulumi:"loadBalancerId"`
 }
 
@@ -160,7 +160,7 @@ func (o LookupLoadBalancerServiceResultOutput) ListenPort() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupLoadBalancerServiceResult) int { return v.ListenPort }).(pulumi.IntOutput)
 }
 
-// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+// The ID of the load balancer. Changing it replaces the resource.
 func (o LookupLoadBalancerServiceResultOutput) LoadBalancerId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupLoadBalancerServiceResult) string { return v.LoadBalancerId }).(pulumi.StringOutput)
 }

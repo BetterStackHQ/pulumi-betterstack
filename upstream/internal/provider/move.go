@@ -555,13 +555,22 @@ func applyMigrationTransform(state map[string]interface{}, transform migrationTr
 	if transform.Op == "sentinel_omit" && strings.HasSuffix(transform.Path, "[]") {
 		return fmt.Errorf("Sentinel omission requires a field path, not an array element")
 	}
+	// A table writes configuration only: the state holds the target value already.
+	if transform.Op == "table" {
+		return nil
+	}
 	switch transform.Op {
-	case "json_decode", "singleton", "seconds", "string_id", "sentinel_null", "sentinel_omit", "index_by", "wrap", "composite_id":
+	case "json_decode", "singleton", "seconds", "string_id", "sentinel_null", "sentinel_omit", "index_by", "wrap", "composite_id", "drop", "expand":
 	default:
 		return fmt.Errorf("Unsupported migration transform %s", transform.Op)
 	}
 	err := editMigrationPath(state, strings.Split(transform.Path, "."), false, func(parent map[string]interface{}, key string) error {
 		value := parent[key]
+		// A legacy field whose values earlier steps moved elsewhere goes, whatever it still holds.
+		if transform.Op == "drop" {
+			delete(parent, key)
+			return nil
+		}
 		if value == nil && transform.Op != "sentinel_omit" {
 			return nil
 		}
@@ -569,6 +578,23 @@ func applyMigrationTransform(state map[string]interface{}, transform migrationTr
 			return fmt.Errorf("Field %s cannot be converted with %s without losing state", transform.Path, transform.Op)
 		}
 		switch transform.Op {
+		case "expand":
+			// A legacy value the API now stores as several fields sets each of them beside it.
+			text, ok := value.(string)
+			table, valid := transform.Value.(map[string]interface{})
+			if !ok || !valid {
+				return bad()
+			}
+			fields, listed := table[text].(map[string]interface{})
+			if !listed {
+				return nil
+			}
+			for _, name := range migrationKeys(fields) {
+				if prior := parent[name]; name != key && prior != nil && !reflect.DeepEqual(prior, fields[name]) {
+					return bad()
+				}
+				parent[name] = fields[name]
+			}
 		case "index_by":
 			array, ok := value.([]interface{})
 			if !ok || transform.Key == "" {

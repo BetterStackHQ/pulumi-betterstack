@@ -26,7 +26,7 @@ class KubernetesScheduledSnapshotArgs:
         The set of arguments for constructing a KubernetesScheduledSnapshot resource.
 
         :param pulumi.Input[Union[_builtins.str, 'KubernetesScheduledSnapshotFrequency']] frequency: How often to create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
-        :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the Kubernetes cluster. Changing it replaces the resource.
         """
         pulumi.set(__self__, "frequency", frequency)
         pulumi.set(__self__, "kubernetes_cluster_id", kubernetes_cluster_id)
@@ -47,7 +47,7 @@ class KubernetesScheduledSnapshotArgs:
     @pulumi.getter(name="kubernetesClusterId")
     def kubernetes_cluster_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+        The ID of the Kubernetes cluster. Changing it replaces the resource.
         """
         return pulumi.get(self, "kubernetes_cluster_id")
 
@@ -70,7 +70,7 @@ class _KubernetesScheduledSnapshotState:
 
         :param pulumi.Input[_builtins.str] created_at: When the schedule was created.
         :param pulumi.Input[Union[_builtins.str, 'KubernetesScheduledSnapshotFrequency']] frequency: How often to create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
-        :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the Kubernetes cluster. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] last_run_at: When the schedule last created a snapshot, or null until the schedule first runs.
         :param pulumi.Input[_builtins.str] server_id: The ID of the server that runs the cluster's control plane.
         :param pulumi.Input[_builtins.str] updated_at: When the schedule was last updated.
@@ -116,7 +116,7 @@ class _KubernetesScheduledSnapshotState:
     @pulumi.getter(name="kubernetesClusterId")
     def kubernetes_cluster_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+        The ID of the Kubernetes cluster. Changing it replaces the resource.
         """
         return pulumi.get(self, "kubernetes_cluster_id")
 
@@ -203,7 +203,7 @@ class KubernetesScheduledSnapshot(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union[_builtins.str, 'KubernetesScheduledSnapshotFrequency']] frequency: How often to create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
-        :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the Kubernetes cluster. Changing it replaces the resource.
         """
         ...
     @overload
@@ -302,7 +302,7 @@ class KubernetesScheduledSnapshot(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: When the schedule was created.
         :param pulumi.Input[Union[_builtins.str, 'KubernetesScheduledSnapshotFrequency']] frequency: How often to create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
-        :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the Kubernetes cluster. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] last_run_at: When the schedule last created a snapshot, or null until the schedule first runs.
         :param pulumi.Input[_builtins.str] server_id: The ID of the server that runs the cluster's control plane.
         :param pulumi.Input[_builtins.str] updated_at: When the schedule was last updated.
@@ -339,7 +339,7 @@ class KubernetesScheduledSnapshot(pulumi.CustomResource):
     @pulumi.getter(name="kubernetesClusterId")
     def kubernetes_cluster_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+        The ID of the Kubernetes cluster. Changing it replaces the resource.
         """
         return pulumi.get(self, "kubernetes_cluster_id")
 

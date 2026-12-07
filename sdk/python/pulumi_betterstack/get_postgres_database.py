@@ -79,7 +79,7 @@ class GetPostgresDatabaseResult:
     @pulumi.getter(name="postgresId")
     def postgres_id(self) -> _builtins.str:
         """
-        The ID of the parent this postgres belongs to. Changing it replaces the resource.
+        The ID of the PostgreSQL instance. Changing it replaces the resource.
         """
         return pulumi.get(self, "postgres_id")
 
@@ -115,7 +115,7 @@ def get_postgres_database(id: Optional[_builtins.str] = None,
 
 
     :param _builtins.str id: The database's ID, a UUID.
-    :param _builtins.str postgres_id: The ID of the parent this postgres belongs to. Changing it replaces the resource.
+    :param _builtins.str postgres_id: The ID of the PostgreSQL instance. Changing it replaces the resource.
     """
     __args__ = dict()
     __args__['id'] = id
@@ -147,7 +147,7 @@ def get_postgres_database_output(id: pulumi.Input[Optional[_builtins.str]] = Non
 
 
     :param _builtins.str id: The database's ID, a UUID.
-    :param _builtins.str postgres_id: The ID of the parent this postgres belongs to. Changing it replaces the resource.
+    :param _builtins.str postgres_id: The ID of the PostgreSQL instance. Changing it replaces the resource.
     """
     __args__ = dict()
     __args__['id'] = id

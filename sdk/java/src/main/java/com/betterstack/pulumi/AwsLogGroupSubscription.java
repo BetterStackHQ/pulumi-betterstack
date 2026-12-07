@@ -147,14 +147,14 @@ public class AwsLogGroupSubscription extends com.pulumi.resources.CustomResource
         return this.region;
     }
     /**
-     * The ID of the parent this source belongs to. Changing it replaces the resource.
+     * The ID of the &#39;aws&#39; source. Changing it replaces the resource.
      * 
      */
     @Export(name="sourceId", refs={String.class}, tree="[0]")
     private Output<String> sourceId;
 
     /**
-     * @return The ID of the parent this source belongs to. Changing it replaces the resource.
+     * @return The ID of the &#39;aws&#39; source. Changing it replaces the resource.
      * 
      */
     public Output<String> sourceId() {

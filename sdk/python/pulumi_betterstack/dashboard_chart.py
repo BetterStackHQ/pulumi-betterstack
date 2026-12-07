@@ -27,6 +27,7 @@ class DashboardChartArgs:
                  queries: pulumi.Input[Sequence[pulumi.Input['DashboardChartQueryArgs']]],
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  explanation: pulumi.Input[Optional[_builtins.str]] = None,
+                 explore_link_url: pulumi.Input[Optional[_builtins.str]] = None,
                  h: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  settings: pulumi.Input[Optional['DashboardChartSettingsArgs']] = None,
@@ -42,6 +43,7 @@ class DashboardChartArgs:
         :param pulumi.Input[Sequence[pulumi.Input['DashboardChartQueryArgs']]] queries: The chart's queries. You can write 'sql_expression', 'tail_query' and `static_text` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces its queries with the ones sent, in order, and each keeps the ID of the query it replaces. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
         :param pulumi.Input[_builtins.str] description: Chart description.
         :param pulumi.Input[_builtins.str] explanation: Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
+        :param pulumi.Input[_builtins.str] explore_link_url: The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
         :param pulumi.Input[_builtins.int] h: Grid height. Defaults to '4'.
         :param pulumi.Input[_builtins.str] name: Chart name. Defaults to `Your chart`.
         :param pulumi.Input['DashboardChartSettingsArgs'] settings: Display settings for the `chart_type`, such as unit, axes, legend, stacking and decimal places. Switching `x_axis_type` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. A new chart gets the default settings of its `chart_type` and the ones worked out from the columns its first query returns, and the settings you send override them. When an update changes the first query's SQL, the settings worked out from its new columns replace the ones you don't send.
@@ -57,6 +59,8 @@ class DashboardChartArgs:
             pulumi.set(__self__, "description", description)
         if explanation is not None:
             pulumi.set(__self__, "explanation", explanation)
+        if explore_link_url is not None:
+            pulumi.set(__self__, "explore_link_url", explore_link_url)
         if h is not None:
             pulumi.set(__self__, "h", h)
         if name is not None:
@@ -131,6 +135,18 @@ class DashboardChartArgs:
     @explanation.setter
     def explanation(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "explanation", value)
+
+    @_builtins.property
+    @pulumi.getter(name="exploreLinkUrl")
+    def explore_link_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
+        """
+        return pulumi.get(self, "explore_link_url")
+
+    @explore_link_url.setter
+    def explore_link_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "explore_link_url", value)
 
     @_builtins.property
     @pulumi.getter
@@ -224,6 +240,7 @@ class _DashboardChartState:
                  dashboard_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  explanation: pulumi.Input[Optional[_builtins.str]] = None,
+                 explore_link_url: pulumi.Input[Optional[_builtins.str]] = None,
                  h: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  queries: pulumi.Input[Optional[Sequence[pulumi.Input['DashboardChartQueryArgs']]]] = None,
@@ -239,6 +256,7 @@ class _DashboardChartState:
         :param pulumi.Input[_builtins.str] dashboard_id: Dashboard this chart is on. Can't be changed after the chart is created. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] description: Chart description.
         :param pulumi.Input[_builtins.str] explanation: Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
+        :param pulumi.Input[_builtins.str] explore_link_url: The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
         :param pulumi.Input[_builtins.int] h: Grid height. Defaults to '4'.
         :param pulumi.Input[_builtins.str] name: Chart name. Defaults to `Your chart`.
         :param pulumi.Input[Sequence[pulumi.Input['DashboardChartQueryArgs']]] queries: The chart's queries. You can write 'sql_expression', 'tail_query' and `static_text` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces its queries with the ones sent, in order, and each keeps the ID of the query it replaces. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
@@ -256,6 +274,8 @@ class _DashboardChartState:
             pulumi.set(__self__, "description", description)
         if explanation is not None:
             pulumi.set(__self__, "explanation", explanation)
+        if explore_link_url is not None:
+            pulumi.set(__self__, "explore_link_url", explore_link_url)
         if h is not None:
             pulumi.set(__self__, "h", h)
         if name is not None:
@@ -320,6 +340,18 @@ class _DashboardChartState:
     @explanation.setter
     def explanation(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "explanation", value)
+
+    @_builtins.property
+    @pulumi.getter(name="exploreLinkUrl")
+    def explore_link_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
+        """
+        return pulumi.get(self, "explore_link_url")
+
+    @explore_link_url.setter
+    def explore_link_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "explore_link_url", value)
 
     @_builtins.property
     @pulumi.getter
@@ -428,6 +460,7 @@ class DashboardChart(pulumi.CustomResource):
                  dashboard_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  explanation: pulumi.Input[Optional[_builtins.str]] = None,
+                 explore_link_url: pulumi.Input[Optional[_builtins.str]] = None,
                  h: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  queries: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DashboardChartQueryArgs', 'DashboardChartQueryArgsDict', 'outputs.DashboardChartQuery']]]]] = None,
@@ -520,6 +553,7 @@ class DashboardChart(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] dashboard_id: Dashboard this chart is on. Can't be changed after the chart is created. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] description: Chart description.
         :param pulumi.Input[_builtins.str] explanation: Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
+        :param pulumi.Input[_builtins.str] explore_link_url: The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
         :param pulumi.Input[_builtins.int] h: Grid height. Defaults to '4'.
         :param pulumi.Input[_builtins.str] name: Chart name. Defaults to `Your chart`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DashboardChartQueryArgs', 'DashboardChartQueryArgsDict', 'outputs.DashboardChartQuery']]]] queries: The chart's queries. You can write 'sql_expression', 'tail_query' and `static_text` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces its queries with the ones sent, in order, and each keeps the ID of the query it replaces. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
@@ -631,6 +665,7 @@ class DashboardChart(pulumi.CustomResource):
                  dashboard_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  explanation: pulumi.Input[Optional[_builtins.str]] = None,
+                 explore_link_url: pulumi.Input[Optional[_builtins.str]] = None,
                  h: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  queries: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DashboardChartQueryArgs', 'DashboardChartQueryArgsDict', 'outputs.DashboardChartQuery']]]]] = None,
@@ -656,6 +691,7 @@ class DashboardChart(pulumi.CustomResource):
             __props__.__dict__["dashboard_id"] = dashboard_id
             __props__.__dict__["description"] = description
             __props__.__dict__["explanation"] = explanation
+            __props__.__dict__["explore_link_url"] = explore_link_url
             __props__.__dict__["h"] = h
             __props__.__dict__["name"] = name
             if queries is None and not opts.urn:
@@ -680,6 +716,7 @@ class DashboardChart(pulumi.CustomResource):
             dashboard_id: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             explanation: pulumi.Input[Optional[_builtins.str]] = None,
+            explore_link_url: pulumi.Input[Optional[_builtins.str]] = None,
             h: pulumi.Input[Optional[_builtins.int]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             queries: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DashboardChartQueryArgs', 'DashboardChartQueryArgsDict', 'outputs.DashboardChartQuery']]]]] = None,
@@ -699,6 +736,7 @@ class DashboardChart(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] dashboard_id: Dashboard this chart is on. Can't be changed after the chart is created. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] description: Chart description.
         :param pulumi.Input[_builtins.str] explanation: Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
+        :param pulumi.Input[_builtins.str] explore_link_url: The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
         :param pulumi.Input[_builtins.int] h: Grid height. Defaults to '4'.
         :param pulumi.Input[_builtins.str] name: Chart name. Defaults to `Your chart`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DashboardChartQueryArgs', 'DashboardChartQueryArgsDict', 'outputs.DashboardChartQuery']]]] queries: The chart's queries. You can write 'sql_expression', 'tail_query' and `static_text` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces its queries with the ones sent, in order, and each keeps the ID of the query it replaces. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
@@ -716,6 +754,7 @@ class DashboardChart(pulumi.CustomResource):
         __props__.__dict__["dashboard_id"] = dashboard_id
         __props__.__dict__["description"] = description
         __props__.__dict__["explanation"] = explanation
+        __props__.__dict__["explore_link_url"] = explore_link_url
         __props__.__dict__["h"] = h
         __props__.__dict__["name"] = name
         __props__.__dict__["queries"] = queries
@@ -757,6 +796,14 @@ class DashboardChart(pulumi.CustomResource):
         Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
         """
         return pulumi.get(self, "explanation")
+
+    @_builtins.property
+    @pulumi.getter(name="exploreLinkUrl")
+    def explore_link_url(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
+        """
+        return pulumi.get(self, "explore_link_url")
 
     @_builtins.property
     @pulumi.getter

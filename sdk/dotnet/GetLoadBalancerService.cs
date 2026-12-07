@@ -97,7 +97,7 @@ namespace Pulumi.BetterStack
         public string Id { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+        /// The ID of the load balancer. Changing it replaces the resource.
         /// </summary>
         [Input("loadBalancerId", required: true)]
         public string LoadBalancerId { get; set; } = null!;
@@ -117,7 +117,7 @@ namespace Pulumi.BetterStack
         public Input<string> Id { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+        /// The ID of the load balancer. Changing it replaces the resource.
         /// </summary>
         [Input("loadBalancerId", required: true)]
         public Input<string> LoadBalancerId { get; set; } = null!;
@@ -161,7 +161,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly int ListenPort;
         /// <summary>
-        /// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+        /// The ID of the load balancer. Changing it replaces the resource.
         /// </summary>
         public readonly string LoadBalancerId;
         /// <summary>

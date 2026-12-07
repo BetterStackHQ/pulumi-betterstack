@@ -102,14 +102,14 @@ public class PostgresUser extends com.pulumi.resources.CustomResource {
         return this.defaultUser;
     }
     /**
-     * The ID of the parent this postgres belongs to. Changing it replaces the resource.
+     * The ID of the PostgreSQL instance. Changing it replaces the resource.
      * 
      */
     @Export(name="postgresId", refs={String.class}, tree="[0]")
     private Output<String> postgresId;
 
     /**
-     * @return The ID of the parent this postgres belongs to. Changing it replaces the resource.
+     * @return The ID of the PostgreSQL instance. Changing it replaces the resource.
      * 
      */
     public Output<String> postgresId() {

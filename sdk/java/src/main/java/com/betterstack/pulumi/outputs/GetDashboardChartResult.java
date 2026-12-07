@@ -22,6 +22,7 @@ public final class GetDashboardChartResult {
     private String dashboardId;
     private String description;
     private String explanation;
+    private String exploreLinkUrl;
     private Integer h;
     private String id;
     private String name;
@@ -48,6 +49,9 @@ public final class GetDashboardChartResult {
     }
     public String explanation() {
         return this.explanation;
+    }
+    public String exploreLinkUrl() {
+        return this.exploreLinkUrl;
     }
     public Integer h() {
         return this.h;
@@ -90,6 +94,7 @@ public final class GetDashboardChartResult {
         private String dashboardId;
         private String description;
         private String explanation;
+        private String exploreLinkUrl;
         private Integer h;
         private String id;
         private String name;
@@ -106,6 +111,7 @@ public final class GetDashboardChartResult {
     	      this.dashboardId = defaults.dashboardId;
     	      this.description = defaults.description;
     	      this.explanation = defaults.explanation;
+    	      this.exploreLinkUrl = defaults.exploreLinkUrl;
     	      this.h = defaults.h;
     	      this.id = defaults.id;
     	      this.name = defaults.name;
@@ -147,6 +153,14 @@ public final class GetDashboardChartResult {
               throw new MissingRequiredPropertyException("GetDashboardChartResult", "explanation");
             }
             this.explanation = explanation;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder exploreLinkUrl(String exploreLinkUrl) {
+            if (exploreLinkUrl == null) {
+              throw new MissingRequiredPropertyException("GetDashboardChartResult", "exploreLinkUrl");
+            }
+            this.exploreLinkUrl = exploreLinkUrl;
             return this;
         }
         @CustomType.Setter
@@ -230,6 +244,7 @@ public final class GetDashboardChartResult {
             _resultValue.dashboardId = dashboardId;
             _resultValue.description = description;
             _resultValue.explanation = explanation;
+            _resultValue.exploreLinkUrl = exploreLinkUrl;
             _resultValue.h = h;
             _resultValue.id = id;
             _resultValue.name = name;

@@ -53,7 +53,7 @@ func LookupKubernetesScheduledSnapshot(ctx *pulumi.Context, args *LookupKubernet
 type LookupKubernetesScheduledSnapshotArgs struct {
 	// The schedule's ID, a UUID.
 	Id string `pulumi:"id"`
-	// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId string `pulumi:"kubernetesClusterId"`
 }
 
@@ -65,7 +65,7 @@ type LookupKubernetesScheduledSnapshotResult struct {
 	Frequency string `pulumi:"frequency"`
 	// The schedule's ID, a UUID.
 	Id string `pulumi:"id"`
-	// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId string `pulumi:"kubernetesClusterId"`
 	// When the schedule last created a snapshot, or null until the schedule first runs.
 	LastRunAt string `pulumi:"lastRunAt"`
@@ -84,7 +84,7 @@ func LookupKubernetesScheduledSnapshotOutput(ctx *pulumi.Context, args LookupKub
 type LookupKubernetesScheduledSnapshotOutputArgs struct {
 	// The schedule's ID, a UUID.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId pulumi.StringInput `pulumi:"kubernetesClusterId"`
 }
 
@@ -122,7 +122,7 @@ func (o LookupKubernetesScheduledSnapshotResultOutput) Id() pulumi.StringOutput 
 	return o.ApplyT(func(v LookupKubernetesScheduledSnapshotResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+// The ID of the Kubernetes cluster. Changing it replaces the resource.
 func (o LookupKubernetesScheduledSnapshotResultOutput) KubernetesClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKubernetesScheduledSnapshotResult) string { return v.KubernetesClusterId }).(pulumi.StringOutput)
 }

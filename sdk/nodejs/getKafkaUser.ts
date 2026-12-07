@@ -39,7 +39,7 @@ export interface GetKafkaUserArgs {
      */
     id: string;
     /**
-     * The ID of the parent this kafka belongs to. Changing it replaces the resource.
+     * The ID of the Kafka cluster. Changing it replaces the resource.
      */
     kafkaId: string;
 }
@@ -61,7 +61,7 @@ export interface GetKafkaUserResult {
      */
     readonly id: string;
     /**
-     * The ID of the parent this kafka belongs to. Changing it replaces the resource.
+     * The ID of the Kafka cluster. Changing it replaces the resource.
      */
     readonly kafkaId: string;
     /**
@@ -109,7 +109,7 @@ export interface GetKafkaUserOutputArgs {
      */
     id: pulumi.Input<string>;
     /**
-     * The ID of the parent this kafka belongs to. Changing it replaces the resource.
+     * The ID of the Kafka cluster. Changing it replaces the resource.
      */
     kafkaId: pulumi.Input<string>;
 }

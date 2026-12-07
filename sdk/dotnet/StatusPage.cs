@@ -211,7 +211,7 @@ namespace Pulumi.BetterStack
         /// The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         /// </summary>
         [Output("darkLogoUrl")]
-        public Output<string?> DarkLogoUrl { get; private set; } = null!;
+        public Output<string> DarkLogoUrl { get; private set; } = null!;
 
         /// <summary>
         /// Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
@@ -277,7 +277,7 @@ namespace Pulumi.BetterStack
         /// The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         /// </summary>
         [Output("logoUrl")]
-        public Output<string?> LogoUrl { get; private set; } = null!;
+        public Output<string> LogoUrl { get; private set; } = null!;
 
         /// <summary>
         /// Shortest incident the page shows, in seconds. '0' shows every incident. Must be less than a year. Defaults to '0'.

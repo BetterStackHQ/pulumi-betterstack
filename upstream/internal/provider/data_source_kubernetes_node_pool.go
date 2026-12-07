@@ -30,7 +30,7 @@ func (d *KubernetesNodePoolDataSource) Schema(ctx context.Context, req datasourc
 		MarkdownDescription: "A group of workers in a Kubernetes cluster, all of one server type. You add, scale and remove workers through the cluster's node pools.",
 		Attributes: map[string]schema.Attribute{
 			"id":                    schema.StringAttribute{Required: true, Description: "The ID of the Kubernetes node pool to look up."},
-			"kubernetes_cluster_id": schema.StringAttribute{Required: true, Description: "The ID of the parent this kubernetes cluster belongs to."},
+			"kubernetes_cluster_id": schema.StringAttribute{Required: true, Description: "The ID of the Kubernetes cluster."},
 			"labels":                schema.DynamicAttribute{Computed: true, Description: "The Kubernetes labels of the workers, as string pairs, or an empty object when there are none."},
 			"name":                  schema.StringAttribute{Computed: true, Description: "The node pool's name, unique among the cluster's node pools."},
 			"node_count":            schema.Int64Attribute{Computed: true, Description: "How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. nodes lists the workers the node pool has now.", MarkdownDescription: "How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now."},

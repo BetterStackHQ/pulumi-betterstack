@@ -32,7 +32,7 @@ func (d *LoadBalancerTargetDataSource) Schema(ctx context.Context, req datasourc
 		Attributes: map[string]schema.Attribute{
 			"id":               schema.StringAttribute{Required: true, Description: "The ID of the load balancer target to look up."},
 			"created_at":       schema.StringAttribute{Computed: true, Description: "When the target was added."},
-			"load_balancer_id": schema.StringAttribute{Required: true, Description: "The ID of the parent this load balancer belongs to."},
+			"load_balancer_id": schema.StringAttribute{Required: true, Description: "The ID of the load balancer."},
 			"selector":         schema.DynamicAttribute{Computed: true, Description: "The tags a server must have to receive traffic, as string pairs. A server must have every pair."},
 			"server_id":        schema.StringAttribute{Computed: true, Description: "The ID of the server to send traffic to."},
 			"type":             schema.StringAttribute{Computed: true, Description: "What the target points at.\n\n- server: One server. Send server_id and leave out selector.\n- label_selector: Every server that has the tags in selector. Send selector and leave out server_id.", MarkdownDescription: "What the target points at.\n\n- `server`: One server. Send `server_id` and leave out `selector`.\n- `label_selector`: Every server that has the tags in `selector`. Send `selector` and leave out `server_id`."},

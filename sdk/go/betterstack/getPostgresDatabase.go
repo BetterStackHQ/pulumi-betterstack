@@ -53,7 +53,7 @@ func LookupPostgresDatabase(ctx *pulumi.Context, args *LookupPostgresDatabaseArg
 type LookupPostgresDatabaseArgs struct {
 	// The database's ID, a UUID.
 	Id string `pulumi:"id"`
-	// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId string `pulumi:"postgresId"`
 }
 
@@ -67,7 +67,7 @@ type LookupPostgresDatabaseResult struct {
 	Id string `pulumi:"id"`
 	// The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
 	Name string `pulumi:"name"`
-	// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId string `pulumi:"postgresId"`
 }
 
@@ -80,7 +80,7 @@ func LookupPostgresDatabaseOutput(ctx *pulumi.Context, args LookupPostgresDataba
 type LookupPostgresDatabaseOutputArgs struct {
 	// The database's ID, a UUID.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId pulumi.StringInput `pulumi:"postgresId"`
 }
 
@@ -123,7 +123,7 @@ func (o LookupPostgresDatabaseResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPostgresDatabaseResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+// The ID of the PostgreSQL instance. Changing it replaces the resource.
 func (o LookupPostgresDatabaseResultOutput) PostgresId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPostgresDatabaseResult) string { return v.PostgresId }).(pulumi.StringOutput)
 }

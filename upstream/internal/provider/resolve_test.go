@@ -577,6 +577,34 @@ func TestASpellingTheAPIReadsBackAsAnotherKeepsThePriorValue(t *testing.T) {
 	}
 }
 
+func TestAListItemKeepsTheSpellingConfiguredAtItsPosition(t *testing.T) {
+	types_ := map[string]attr.Type{"name": types.StringType, "variable_type": types.StringType}
+	item := func(name, kind string) types.Object {
+		return types.ObjectValueMust(types_, map[string]attr.Value{"name": types.StringValue(name), "variable_type": types.StringValue(kind)})
+	}
+	aliases := map[string]map[string]string{"variable_type": {"multi_select_with_sql": "select_with_sql"}}
+	prior := []attr.Value{item("level", "multi_select_with_sql"), item("env", "multi_select_with_sql")}
+	got := keepAliasedItems(prior, []types.Object{item("level", "select_with_sql"), item("env", "string"), item("new", "select_with_sql")}, "name", aliases)
+	if v := got[0].Attributes()["variable_type"].(types.String).ValueString(); v != "multi_select_with_sql" {
+		t.Fatalf("the spelling as configured must stay: %v", v)
+	}
+	if v := got[1].Attributes()["variable_type"].(types.String).ValueString(); v != "string" {
+		t.Fatalf("a changed value must refresh: %v", v)
+	}
+	if v := got[2].Attributes()["variable_type"].(types.String).ValueString(); v != "select_with_sql" {
+		t.Fatalf("an item with no prior must read the API's value: %v", v)
+	}
+	// A variable removed outside Terraform shifts the others: each keeps only its own spelling.
+	shifted := keepAliasedItems([]attr.Value{item("a", "multi_select_with_sql"), item("b", "string")}, []types.Object{item("b", "select_with_sql")}, "name", aliases)
+	if v := shifted[0].Attributes()["variable_type"].(types.String).ValueString(); v != "select_with_sql" {
+		t.Fatalf("an item must never take another item's spelling: %v", v)
+	}
+	byPosition := keepAliasedItems([]attr.Value{item("a", "multi_select_with_sql")}, []types.Object{item("a", "select_with_sql")}, "", aliases)
+	if v := byPosition[0].Attributes()["variable_type"].(types.String).ValueString(); v != "multi_select_with_sql" {
+		t.Fatalf("a list without a key pairs items by position: %v", v)
+	}
+}
+
 func TestAListReadBackWithMoreItemsKeepsThePriorValueWhileItHoldsThemAll(t *testing.T) {
 	ids := func(v ...string) types.List {
 		elems := make([]attr.Value, 0, len(v))
@@ -636,7 +664,7 @@ func TestAVRLProgramWrittenAsAHeredocPlansTheProgramInState(t *testing.T) {
 	if resp.PlanValue.Equal(stored) {
 		t.Fatalf("a changed program must plan the change")
 	}
-	if !sameSpelledValue(".a = 1\n", ".a = 1\n.") || sameSpelledValue("Prague", "Tokyo") {
+	if !sameSpelledValue(".a = 1\n", ".a = 1\n.") || sameSpelledValue("Prague", "Tokyo") || !sameSpelledValue("2025-01-06T00:00:00+01:00", "2025-01-05T23:00:00Z") || sameSpelledValue("2025-01-06T00:00:00+01:00", "2025-01-06T00:00:00Z") {
 		t.Fatalf("sameSpelledValue is wrong")
 	}
 }

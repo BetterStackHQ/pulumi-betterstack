@@ -36,7 +36,7 @@ resource "betterstack_kafka_topic" "example" {
 
 This object lives under a parent collection, so its parent is part of its address.
 
-- `kafka_id` (String, Required) The ID of the parent this kafka belongs to. Changing it replaces the resource.
+- `kafka_id` (String, Required) The ID of the Kafka cluster. Changing it replaces the resource.
 
 ### Required
 

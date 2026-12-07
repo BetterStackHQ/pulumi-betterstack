@@ -36,7 +36,7 @@ export interface GetPostgresDatabaseArgs {
      */
     id: string;
     /**
-     * The ID of the parent this postgres belongs to. Changing it replaces the resource.
+     * The ID of the PostgreSQL instance. Changing it replaces the resource.
      */
     postgresId: string;
 }
@@ -62,7 +62,7 @@ export interface GetPostgresDatabaseResult {
      */
     readonly name: string;
     /**
-     * The ID of the parent this postgres belongs to. Changing it replaces the resource.
+     * The ID of the PostgreSQL instance. Changing it replaces the resource.
      */
     readonly postgresId: string;
 }
@@ -98,7 +98,7 @@ export interface GetPostgresDatabaseOutputArgs {
      */
     id: pulumi.Input<string>;
     /**
-     * The ID of the parent this postgres belongs to. Changing it replaces the resource.
+     * The ID of the PostgreSQL instance. Changing it replaces the resource.
      */
     postgresId: pulumi.Input<string>;
 }

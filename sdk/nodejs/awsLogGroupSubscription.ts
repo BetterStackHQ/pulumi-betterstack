@@ -88,7 +88,7 @@ export class AwsLogGroupSubscription extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * The ID of the parent this source belongs to. Changing it replaces the resource.
+     * The ID of the 'aws' source. Changing it replaces the resource.
      */
     declare public readonly sourceId: pulumi.Output<string>;
     /**
@@ -168,7 +168,7 @@ export interface AwsLogGroupSubscriptionState {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the parent this source belongs to. Changing it replaces the resource.
+     * The ID of the 'aws' source. Changing it replaces the resource.
      */
     sourceId?: pulumi.Input<string | undefined>;
     /**
@@ -198,7 +198,7 @@ export interface AwsLogGroupSubscriptionArgs {
      */
     region: pulumi.Input<string>;
     /**
-     * The ID of the parent this source belongs to. Changing it replaces the resource.
+     * The ID of the 'aws' source. Changing it replaces the resource.
      */
     sourceId: pulumi.Input<string>;
     /**

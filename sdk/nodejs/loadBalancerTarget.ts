@@ -75,7 +75,7 @@ export class LoadBalancerTarget extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
     /**
-     * The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+     * The ID of the load balancer. Changing it replaces the resource.
      */
     declare public readonly loadBalancerId: pulumi.Output<string>;
     /**
@@ -149,7 +149,7 @@ export interface LoadBalancerTargetState {
      */
     createdAt?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+     * The ID of the load balancer. Changing it replaces the resource.
      */
     loadBalancerId?: pulumi.Input<string | undefined>;
     /**
@@ -179,7 +179,7 @@ export interface LoadBalancerTargetState {
  */
 export interface LoadBalancerTargetArgs {
     /**
-     * The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+     * The ID of the load balancer. Changing it replaces the resource.
      */
     loadBalancerId: pulumi.Input<string>;
     /**

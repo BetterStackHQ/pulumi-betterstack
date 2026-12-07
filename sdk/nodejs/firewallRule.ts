@@ -89,7 +89,7 @@ export class FirewallRule extends pulumi.CustomResource {
      */
     declare public readonly direction: pulumi.Output<string>;
     /**
-     * The ID of the parent this firewall belongs to. Changing it replaces the resource.
+     * The ID of the firewall the rule belongs to. Changing it replaces the resource.
      */
     declare public readonly firewallId: pulumi.Output<string>;
     /**
@@ -166,7 +166,7 @@ export interface FirewallRuleState {
      */
     direction?: pulumi.Input<string | enums.FirewallRuleDirection | undefined>;
     /**
-     * The ID of the parent this firewall belongs to. Changing it replaces the resource.
+     * The ID of the firewall the rule belongs to. Changing it replaces the resource.
      */
     firewallId?: pulumi.Input<string | undefined>;
     /**
@@ -196,7 +196,7 @@ export interface FirewallRuleArgs {
      */
     direction: pulumi.Input<string | enums.FirewallRuleDirection>;
     /**
-     * The ID of the parent this firewall belongs to. Changing it replaces the resource.
+     * The ID of the firewall the rule belongs to. Changing it replaces the resource.
      */
     firewallId: pulumi.Input<string>;
     /**

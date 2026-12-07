@@ -78,7 +78,7 @@ class GetKafkaUserResult:
     @pulumi.getter(name="kafkaId")
     def kafka_id(self) -> _builtins.str:
         """
-        The ID of the parent this kafka belongs to. Changing it replaces the resource.
+        The ID of the Kafka cluster. Changing it replaces the resource.
         """
         return pulumi.get(self, "kafka_id")
 
@@ -140,7 +140,7 @@ def get_kafka_user(id: Optional[_builtins.str] = None,
 
 
     :param _builtins.str id: The user's ID, a UUID. Requests for one user use this ID, never the `username`.
-    :param _builtins.str kafka_id: The ID of the parent this kafka belongs to. Changing it replaces the resource.
+    :param _builtins.str kafka_id: The ID of the Kafka cluster. Changing it replaces the resource.
     """
     __args__ = dict()
     __args__['id'] = id
@@ -174,7 +174,7 @@ def get_kafka_user_output(id: pulumi.Input[Optional[_builtins.str]] = None,
 
 
     :param _builtins.str id: The user's ID, a UUID. Requests for one user use this ID, never the `username`.
-    :param _builtins.str kafka_id: The ID of the parent this kafka belongs to. Changing it replaces the resource.
+    :param _builtins.str kafka_id: The ID of the Kafka cluster. Changing it replaces the resource.
     """
     __args__ = dict()
     __args__['id'] = id

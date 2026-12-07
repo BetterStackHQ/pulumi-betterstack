@@ -64,18 +64,19 @@ type LookupDashboardChartArgs struct {
 type LookupDashboardChartResult struct {
 	ChartType string `pulumi:"chartType"`
 	// Dashboard this chart is on. Can't be changed after the chart is created. Changing it replaces the resource.
-	DashboardId string                    `pulumi:"dashboardId"`
-	Description string                    `pulumi:"description"`
-	Explanation string                    `pulumi:"explanation"`
-	H           int                       `pulumi:"h"`
-	Id          string                    `pulumi:"id"`
-	Name        string                    `pulumi:"name"`
-	Queries     []GetDashboardChartQuery  `pulumi:"queries"`
-	Settings    GetDashboardChartSettings `pulumi:"settings"`
-	TeamId      string                    `pulumi:"teamId"`
-	W           int                       `pulumi:"w"`
-	X           int                       `pulumi:"x"`
-	Y           int                       `pulumi:"y"`
+	DashboardId    string                    `pulumi:"dashboardId"`
+	Description    string                    `pulumi:"description"`
+	Explanation    string                    `pulumi:"explanation"`
+	ExploreLinkUrl string                    `pulumi:"exploreLinkUrl"`
+	H              int                       `pulumi:"h"`
+	Id             string                    `pulumi:"id"`
+	Name           string                    `pulumi:"name"`
+	Queries        []GetDashboardChartQuery  `pulumi:"queries"`
+	Settings       GetDashboardChartSettings `pulumi:"settings"`
+	TeamId         string                    `pulumi:"teamId"`
+	W              int                       `pulumi:"w"`
+	X              int                       `pulumi:"x"`
+	Y              int                       `pulumi:"y"`
 }
 
 func LookupDashboardChartOutput(ctx *pulumi.Context, args LookupDashboardChartOutputArgs, opts ...pulumi.InvokeOption) LookupDashboardChartResultOutput {
@@ -126,6 +127,10 @@ func (o LookupDashboardChartResultOutput) Description() pulumi.StringOutput {
 
 func (o LookupDashboardChartResultOutput) Explanation() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDashboardChartResult) string { return v.Explanation }).(pulumi.StringOutput)
+}
+
+func (o LookupDashboardChartResultOutput) ExploreLinkUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupDashboardChartResult) string { return v.ExploreLinkUrl }).(pulumi.StringOutput)
 }
 
 func (o LookupDashboardChartResultOutput) H() pulumi.IntOutput {

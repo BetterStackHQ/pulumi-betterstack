@@ -163,7 +163,7 @@ type StatusPage struct {
 	// The URL the dark mode logo was fetched from. Remove the argument to remove the logo. When you send this and `darkLogoUrl`, `darkLogoUrl` is used.
 	DarkLogoRemoteUrl pulumi.StringPtrOutput `pulumi:"darkLogoRemoteUrl"`
 	// The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
-	DarkLogoUrl pulumi.StringPtrOutput `pulumi:"darkLogoUrl"`
+	DarkLogoUrl pulumi.StringOutput `pulumi:"darkLogoUrl"`
 	// Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
 	// Page design. Defaults to 'v1'. 'v1': The classic design. 'v2': The modern design.
@@ -185,7 +185,7 @@ type StatusPage struct {
 	// The URL the light mode logo was fetched from. Remove the argument to remove the logo. When you send this and `logoUrl`, `logoUrl` is used.
 	LogoRemoteUrl pulumi.StringPtrOutput `pulumi:"logoRemoteUrl"`
 	// The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
-	LogoUrl pulumi.StringPtrOutput `pulumi:"logoUrl"`
+	LogoUrl pulumi.StringOutput `pulumi:"logoUrl"`
 	// Shortest incident the page shows, in seconds. '0' shows every incident. Must be less than a year. Defaults to '0'.
 	MinIncidentLength pulumi.IntOutput `pulumi:"minIncidentLength"`
 	// Up to four links in the page's navigation, each with `text` and `href`. Only the 'v2' design shows them. An empty list removes them all.
@@ -766,8 +766,8 @@ func (o StatusPageOutput) DarkLogoRemoteUrl() pulumi.StringPtrOutput {
 }
 
 // The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
-func (o StatusPageOutput) DarkLogoUrl() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *StatusPage) pulumi.StringPtrOutput { return v.DarkLogoUrl }).(pulumi.StringPtrOutput)
+func (o StatusPageOutput) DarkLogoUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v *StatusPage) pulumi.StringOutput { return v.DarkLogoUrl }).(pulumi.StringOutput)
 }
 
 // Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
@@ -821,8 +821,8 @@ func (o StatusPageOutput) LogoRemoteUrl() pulumi.StringPtrOutput {
 }
 
 // The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
-func (o StatusPageOutput) LogoUrl() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *StatusPage) pulumi.StringPtrOutput { return v.LogoUrl }).(pulumi.StringPtrOutput)
+func (o StatusPageOutput) LogoUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v *StatusPage) pulumi.StringOutput { return v.LogoUrl }).(pulumi.StringOutput)
 }
 
 // Shortest incident the page shows, in seconds. '0' shows every incident. Must be less than a year. Defaults to '0'.

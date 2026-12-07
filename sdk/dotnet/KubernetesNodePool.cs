@@ -54,7 +54,7 @@ namespace Pulumi.BetterStack
     public partial class KubernetesNodePool : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+        /// The ID of the Kubernetes cluster. Changing it replaces the resource.
         /// </summary>
         [Output("kubernetesClusterId")]
         public Output<string> KubernetesClusterId { get; private set; } = null!;
@@ -167,7 +167,7 @@ namespace Pulumi.BetterStack
     public sealed class KubernetesNodePoolArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+        /// The ID of the Kubernetes cluster. Changing it replaces the resource.
         /// </summary>
         [Input("kubernetesClusterId", required: true)]
         public Input<string> KubernetesClusterId { get; set; } = null!;
@@ -217,7 +217,7 @@ namespace Pulumi.BetterStack
     public sealed class KubernetesNodePoolState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+        /// The ID of the Kubernetes cluster. Changing it replaces the resource.
         /// </summary>
         [Input("kubernetesClusterId")]
         public Input<string>? KubernetesClusterId { get; set; }

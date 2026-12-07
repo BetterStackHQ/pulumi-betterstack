@@ -166,6 +166,8 @@ type DashboardChart struct {
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
 	Explanation pulumi.StringPtrOutput `pulumi:"explanation"`
+	// The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
+	ExploreLinkUrl pulumi.StringPtrOutput `pulumi:"exploreLinkUrl"`
 	// Grid height. Defaults to '4'.
 	H pulumi.IntOutput `pulumi:"h"`
 	// Chart name. Defaults to `Your chart`.
@@ -231,6 +233,8 @@ type dashboardChartState struct {
 	Description *string `pulumi:"description"`
 	// Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
 	Explanation *string `pulumi:"explanation"`
+	// The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
+	ExploreLinkUrl *string `pulumi:"exploreLinkUrl"`
 	// Grid height. Defaults to '4'.
 	H *int `pulumi:"h"`
 	// Chart name. Defaults to `Your chart`.
@@ -258,6 +262,8 @@ type DashboardChartState struct {
 	Description pulumi.StringPtrInput
 	// Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
 	Explanation pulumi.StringPtrInput
+	// The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
+	ExploreLinkUrl pulumi.StringPtrInput
 	// Grid height. Defaults to '4'.
 	H pulumi.IntPtrInput
 	// Chart name. Defaults to `Your chart`.
@@ -289,6 +295,8 @@ type dashboardChartArgs struct {
 	Description *string `pulumi:"description"`
 	// Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
 	Explanation *string `pulumi:"explanation"`
+	// The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
+	ExploreLinkUrl *string `pulumi:"exploreLinkUrl"`
 	// Grid height. Defaults to '4'.
 	H *int `pulumi:"h"`
 	// Chart name. Defaults to `Your chart`.
@@ -317,6 +325,8 @@ type DashboardChartArgs struct {
 	Description pulumi.StringPtrInput
 	// Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
 	Explanation pulumi.StringPtrInput
+	// The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
+	ExploreLinkUrl pulumi.StringPtrInput
 	// Grid height. Defaults to '4'.
 	H pulumi.IntPtrInput
 	// Chart name. Defaults to `Your chart`.
@@ -440,6 +450,11 @@ func (o DashboardChartOutput) Description() pulumi.StringPtrOutput {
 // Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
 func (o DashboardChartOutput) Explanation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DashboardChart) pulumi.StringPtrOutput { return v.Explanation }).(pulumi.StringPtrOutput)
+}
+
+// The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
+func (o DashboardChartOutput) ExploreLinkUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DashboardChart) pulumi.StringPtrOutput { return v.ExploreLinkUrl }).(pulumi.StringPtrOutput)
 }
 
 // Grid height. Defaults to '4'.

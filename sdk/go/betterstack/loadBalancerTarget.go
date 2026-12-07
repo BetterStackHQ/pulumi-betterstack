@@ -68,7 +68,7 @@ type LoadBalancerTarget struct {
 
 	// When the target was added.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
-	// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+	// The ID of the load balancer. Changing it replaces the resource.
 	LoadBalancerId pulumi.StringOutput `pulumi:"loadBalancerId"`
 	// The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can't be empty.
 	Selector pulumi.AnyOutput `pulumi:"selector"`
@@ -120,7 +120,7 @@ func GetLoadBalancerTarget(ctx *pulumi.Context,
 type loadBalancerTargetState struct {
 	// When the target was added.
 	CreatedAt *string `pulumi:"createdAt"`
-	// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+	// The ID of the load balancer. Changing it replaces the resource.
 	LoadBalancerId *string `pulumi:"loadBalancerId"`
 	// The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can't be empty.
 	Selector interface{} `pulumi:"selector"`
@@ -137,7 +137,7 @@ type loadBalancerTargetState struct {
 type LoadBalancerTargetState struct {
 	// When the target was added.
 	CreatedAt pulumi.StringPtrInput
-	// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+	// The ID of the load balancer. Changing it replaces the resource.
 	LoadBalancerId pulumi.StringPtrInput
 	// The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can't be empty.
 	Selector pulumi.Input
@@ -156,7 +156,7 @@ func (LoadBalancerTargetState) ElementType() reflect.Type {
 }
 
 type loadBalancerTargetArgs struct {
-	// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+	// The ID of the load balancer. Changing it replaces the resource.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
 	// The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can't be empty.
 	Selector interface{} `pulumi:"selector"`
@@ -170,7 +170,7 @@ type loadBalancerTargetArgs struct {
 
 // The set of arguments for constructing a LoadBalancerTarget resource.
 type LoadBalancerTargetArgs struct {
-	// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+	// The ID of the load balancer. Changing it replaces the resource.
 	LoadBalancerId pulumi.StringInput
 	// The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can't be empty.
 	Selector pulumi.Input
@@ -274,7 +274,7 @@ func (o LoadBalancerTargetOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancerTarget) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+// The ID of the load balancer. Changing it replaces the resource.
 func (o LoadBalancerTargetOutput) LoadBalancerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancerTarget) pulumi.StringOutput { return v.LoadBalancerId }).(pulumi.StringOutput)
 }

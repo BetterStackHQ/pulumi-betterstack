@@ -88,7 +88,7 @@ namespace Pulumi.BetterStack
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the parent this source belongs to. Changing it replaces the resource.
+        /// The ID of the 'aws' source. Changing it replaces the resource.
         /// </summary>
         [Output("sourceId")]
         public Output<string> SourceId { get; private set; } = null!;
@@ -171,7 +171,7 @@ namespace Pulumi.BetterStack
         public Input<string> Region { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the parent this source belongs to. Changing it replaces the resource.
+        /// The ID of the 'aws' source. Changing it replaces the resource.
         /// </summary>
         [Input("sourceId", required: true)]
         public Input<string> SourceId { get; set; } = null!;
@@ -215,7 +215,7 @@ namespace Pulumi.BetterStack
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// The ID of the parent this source belongs to. Changing it replaces the resource.
+        /// The ID of the 'aws' source. Changing it replaces the resource.
         /// </summary>
         [Input("sourceId")]
         public Input<string>? SourceId { get; set; }

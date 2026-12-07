@@ -68,7 +68,7 @@ export class KubernetesNodePool extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+     * The ID of the Kubernetes cluster. Changing it replaces the resource.
      */
     declare public readonly kubernetesClusterId: pulumi.Output<string>;
     /**
@@ -169,7 +169,7 @@ export class KubernetesNodePool extends pulumi.CustomResource {
  */
 export interface KubernetesNodePoolState {
     /**
-     * The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+     * The ID of the Kubernetes cluster. Changing it replaces the resource.
      */
     kubernetesClusterId?: pulumi.Input<string | undefined>;
     /**
@@ -219,7 +219,7 @@ export interface KubernetesNodePoolState {
  */
 export interface KubernetesNodePoolArgs {
     /**
-     * The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+     * The ID of the Kubernetes cluster. Changing it replaces the resource.
      */
     kubernetesClusterId: pulumi.Input<string>;
     /**

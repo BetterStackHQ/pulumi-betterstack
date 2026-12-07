@@ -36,7 +36,7 @@ export interface GetLoadBalancerTargetArgs {
      */
     id: string;
     /**
-     * The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+     * The ID of the load balancer. Changing it replaces the resource.
      */
     loadBalancerId: string;
 }
@@ -54,7 +54,7 @@ export interface GetLoadBalancerTargetResult {
      */
     readonly id: string;
     /**
-     * The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+     * The ID of the load balancer. Changing it replaces the resource.
      */
     readonly loadBalancerId: string;
     /**
@@ -110,7 +110,7 @@ export interface GetLoadBalancerTargetOutputArgs {
      */
     id: pulumi.Input<string>;
     /**
-     * The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+     * The ID of the load balancer. Changing it replaces the resource.
      */
     loadBalancerId: pulumi.Input<string>;
 }

@@ -144,6 +144,7 @@ namespace Pulumi.BetterStack
         public readonly ImmutableArray<Outputs.GetDashboardChartSummaryResult> Charts;
         public readonly string CreatedAt;
         public readonly string DashboardGroupId;
+        public readonly object Data;
         public readonly string DateRangeFrom;
         public readonly string DateRangeTo;
         public readonly bool HasOverlaps;
@@ -169,6 +170,8 @@ namespace Pulumi.BetterStack
             string createdAt,
 
             string dashboardGroupId,
+
+            object data,
 
             string dateRangeFrom,
 
@@ -207,6 +210,7 @@ namespace Pulumi.BetterStack
             Charts = charts;
             CreatedAt = createdAt;
             DashboardGroupId = dashboardGroupId;
+            Data = data;
             DateRangeFrom = dateRangeFrom;
             DateRangeTo = dateRangeTo;
             HasOverlaps = hasOverlaps;

@@ -1137,10 +1137,37 @@ func (keepVRLProgram) PlanModifyString(ctx context.Context, req planmodifier.Str
 	}
 }
 
-// sameSpelledValue is true for two spellings of one value: a zone under its other name, or a VRL
-// program with and without its closing line.
+// keepSameInstant plans the time in state when the configuration writes the same instant in
+// another form ("2025-01-06T00:00:00+01:00" for "2025-01-05T23:00:00Z"), as after an import or a
+// migration, where state holds the form the API reads back.
+type keepSameInstant struct{}
+
+func (keepSameInstant) Description(context.Context) string {
+	return "A time written with another offset or precision plans no change."
+}
+
+func (m keepSameInstant) MarkdownDescription(ctx context.Context) string { return m.Description(ctx) }
+
+func (keepSameInstant) PlanModifyString(ctx context.Context, req planmodifier.StringRequest, resp *planmodifier.StringResponse) {
+	if req.StateValue.IsNull() || req.StateValue.IsUnknown() || req.ConfigValue.IsNull() || req.ConfigValue.IsUnknown() {
+		return
+	}
+	if req.ConfigValue.ValueString() != req.StateValue.ValueString() && sameInstant(req.ConfigValue.ValueString(), req.StateValue.ValueString()) {
+		resp.PlanValue = req.StateValue
+	}
+}
+
+// sameInstant is true for two RFC 3339 times of one instant.
+func sameInstant(a, b string) bool {
+	x, errA := time.Parse(time.RFC3339Nano, a)
+	y, errB := time.Parse(time.RFC3339Nano, b)
+	return errA == nil && errB == nil && x.Equal(y)
+}
+
+// sameSpelledValue is true for two spellings of one value: a zone under its other name, a VRL
+// program with and without its closing line, or one instant written in two forms.
 func sameSpelledValue(a, b string) bool {
-	return sameTimeZone(a, b) || (strings.Contains(a+b, "\n") || strings.HasPrefix(a, ".") || strings.HasPrefix(b, ".")) && vrlBody(a) == vrlBody(b)
+	return sameTimeZone(a, b) || sameInstant(a, b) || (strings.Contains(a+b, "\n") || strings.HasPrefix(a, ".") || strings.HasPrefix(b, ".")) && vrlBody(a) == vrlBody(b)
 }
 
 // planNoChangeForZoneNames plans no change when a zone the configuration spells under its other
@@ -1585,6 +1612,78 @@ func aliasedValue(aliases map[string]string, prior types.String, v string) types
 		return prior
 	}
 	return types.StringValue(v)
+}
+
+// keepAliasedItems keeps a configured string in a list of objects without ids that the API reads back
+// in another spelling (a retired variable type read back as its successor), as aliasedValue does for a
+// top-level string. Each item is paired with the prior item of the same key (a variable's name), or,
+// when the list has no key, with the prior item at its position.
+func keepAliasedItems(prior []attr.Value, items []types.Object, key string, aliases map[string]map[string]string) []types.Object {
+	keyOf := func(o types.Object) (string, bool) {
+		v, ok := o.Attributes()[key].(types.String)
+		if !ok || v.IsNull() || v.IsUnknown() {
+			return "", false
+		}
+		return v.ValueString(), true
+	}
+	byKey := map[string]types.Object{}
+	if key != "" {
+		for _, p := range prior {
+			if o, ok := p.(types.Object); ok && !o.IsNull() && !o.IsUnknown() {
+				if k, ok := keyOf(o); ok {
+					byKey[k] = o
+				}
+			}
+		}
+	}
+	for i, item := range items {
+		if item.IsNull() || item.IsUnknown() {
+			continue
+		}
+		var before types.Object
+		if key != "" {
+			k, ok := keyOf(item)
+			if !ok {
+				continue
+			}
+			if before, ok = byKey[k]; !ok {
+				continue
+			}
+		} else {
+			if i >= len(prior) {
+				break
+			}
+			o, ok := prior[i].(types.Object)
+			if !ok || o.IsNull() || o.IsUnknown() {
+				continue
+			}
+			before = o
+		}
+		attrs, changed := item.Attributes(), false
+		for name, table := range aliases {
+			was, wasString := before.Attributes()[name].(types.String)
+			now, nowString := attrs[name].(types.String)
+			if !wasString || !nowString || now.IsNull() || now.IsUnknown() {
+				continue
+			}
+			if kept := aliasedValue(table, was, now.ValueString()); !kept.Equal(now) {
+				if !changed {
+					copied := make(map[string]attr.Value, len(attrs))
+					for k, v := range attrs {
+						copied[k] = v
+					}
+					attrs, changed = copied, true
+				}
+				attrs[name] = kept
+			}
+		}
+		if changed {
+			if obj, diags := types.ObjectValue(item.AttributeTypes(context.Background()), attrs); !diags.HasError() {
+				items[i] = obj
+			}
+		}
+	}
+	return items
 }
 
 func protectedLabel(ctx context.Context, state tfsdk.State, noun string) (label string, ok bool) {
@@ -2519,6 +2618,30 @@ type siblingCond struct {
 	Path   string
 	Values []string
 	Absent bool
+}
+
+// appliesInRead says whether an API read's top-level siblings hold values a when: field applies for.
+func appliesInRead(attrs map[string]interface{}, conds []siblingCond) bool {
+	for _, c := range conds {
+		v, present := attrs[c.Path]
+		if !present || v == nil {
+			if !c.Absent {
+				return false
+			}
+			continue
+		}
+		matched := false
+		for _, want := range c.Values {
+			if stringifyScalar(v) == want {
+				matched = true
+				break
+			}
+		}
+		if !matched {
+			return false
+		}
+	}
+	return true
 }
 
 // siblingMatches reads the siblings from a plan or config and says whether they are known and whether

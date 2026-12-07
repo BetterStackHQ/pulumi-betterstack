@@ -21,6 +21,8 @@ var filledCases = []struct {
 	{"monitor", "expiration_escalation_policy_id", "", "example", "example", "\"configured\"", "example"},
 	{"monitor", "ssl_expiration", "", "1", "1", "2", 1},
 	{"monitor", "domain_expiration", "", "1", "1", "2", 1},
+	{"status_page", "logo_url", "logo_remote_url", "\"example\"", "filled-example", "\"configured\"", nil},
+	{"status_page", "dark_logo_url", "dark_logo_remote_url", "\"example\"", "filled-example", "\"configured\"", nil},
 }
 
 // A second apply keeps what the API set, and removing what set it clears it: planned as a plain

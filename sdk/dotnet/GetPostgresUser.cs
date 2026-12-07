@@ -97,7 +97,7 @@ namespace Pulumi.BetterStack
         public string Id { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+        /// The ID of the PostgreSQL instance. Changing it replaces the resource.
         /// </summary>
         [Input("postgresId", required: true)]
         public string PostgresId { get; set; } = null!;
@@ -117,7 +117,7 @@ namespace Pulumi.BetterStack
         public Input<string> Id { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+        /// The ID of the PostgreSQL instance. Changing it replaces the resource.
         /// </summary>
         [Input("postgresId", required: true)]
         public Input<string> PostgresId { get; set; } = null!;
@@ -145,7 +145,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+        /// The ID of the PostgreSQL instance. Changing it replaces the resource.
         /// </summary>
         public readonly string PostgresId;
         /// <summary>

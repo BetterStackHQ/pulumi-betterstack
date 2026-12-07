@@ -107,14 +107,14 @@ public class FirewallRule extends com.pulumi.resources.CustomResource {
         return this.direction;
     }
     /**
-     * The ID of the parent this firewall belongs to. Changing it replaces the resource.
+     * The ID of the firewall the rule belongs to. Changing it replaces the resource.
      * 
      */
     @Export(name="firewallId", refs={String.class}, tree="[0]")
     private Output<String> firewallId;
 
     /**
-     * @return The ID of the parent this firewall belongs to. Changing it replaces the resource.
+     * @return The ID of the firewall the rule belongs to. Changing it replaces the resource.
      * 
      */
     public Output<String> firewallId() {

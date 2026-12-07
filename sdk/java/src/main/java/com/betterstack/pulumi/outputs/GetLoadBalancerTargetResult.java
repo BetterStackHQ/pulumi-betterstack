@@ -23,7 +23,7 @@ public final class GetLoadBalancerTargetResult {
      */
     private String id;
     /**
-     * @return The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+     * @return The ID of the load balancer. Changing it replaces the resource.
      * 
      */
     private String loadBalancerId;
@@ -69,7 +69,7 @@ public final class GetLoadBalancerTargetResult {
         return this.id;
     }
     /**
-     * @return The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+     * @return The ID of the load balancer. Changing it replaces the resource.
      * 
      */
     public String loadBalancerId() {

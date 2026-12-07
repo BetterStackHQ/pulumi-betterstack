@@ -26,7 +26,7 @@ data "betterstack_kafka_user" "example" {
 
 ### Address
 
-- `kafka_id` (String, Required) The ID of the parent this kafka belongs to. Changing it replaces the resource.
+- `kafka_id` (String, Required) The ID of the Kafka cluster. Changing it replaces the resource.
 
 ### Required
 

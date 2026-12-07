@@ -79,7 +79,7 @@ export class PostgresDatabase extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The ID of the parent this postgres belongs to. Changing it replaces the resource.
+     * The ID of the PostgreSQL instance. Changing it replaces the resource.
      */
     declare public readonly postgresId: pulumi.Output<string>;
 
@@ -135,7 +135,7 @@ export interface PostgresDatabaseState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the parent this postgres belongs to. Changing it replaces the resource.
+     * The ID of the PostgreSQL instance. Changing it replaces the resource.
      */
     postgresId?: pulumi.Input<string | undefined>;
 }
@@ -153,7 +153,7 @@ export interface PostgresDatabaseArgs {
      */
     name: pulumi.Input<string>;
     /**
-     * The ID of the parent this postgres belongs to. Changing it replaces the resource.
+     * The ID of the PostgreSQL instance. Changing it replaces the resource.
      */
     postgresId: pulumi.Input<string>;
 }

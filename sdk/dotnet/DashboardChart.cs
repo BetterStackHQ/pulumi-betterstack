@@ -162,6 +162,12 @@ namespace Pulumi.BetterStack
         public Output<string?> Explanation { get; private set; } = null!;
 
         /// <summary>
+        /// The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
+        /// </summary>
+        [Output("exploreLinkUrl")]
+        public Output<string?> ExploreLinkUrl { get; private set; } = null!;
+
+        /// <summary>
         /// Grid height. Defaults to '4'.
         /// </summary>
         [Output("h")]
@@ -281,6 +287,12 @@ namespace Pulumi.BetterStack
         public Input<string>? Explanation { get; set; }
 
         /// <summary>
+        /// The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
+        /// </summary>
+        [Input("exploreLinkUrl")]
+        public Input<string>? ExploreLinkUrl { get; set; }
+
+        /// <summary>
         /// Grid height. Defaults to '4'.
         /// </summary>
         [Input("h")]
@@ -365,6 +377,12 @@ namespace Pulumi.BetterStack
         /// </summary>
         [Input("explanation")]
         public Input<string>? Explanation { get; set; }
+
+        /// <summary>
+        /// The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
+        /// </summary>
+        [Input("exploreLinkUrl")]
+        public Input<string>? ExploreLinkUrl { get; set; }
 
         /// <summary>
         /// Grid height. Defaults to '4'.

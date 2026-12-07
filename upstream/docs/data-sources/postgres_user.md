@@ -26,7 +26,7 @@ data "betterstack_postgres_user" "example" {
 
 ### Address
 
-- `postgres_id` (String, Required) The ID of the parent this postgres belongs to. Changing it replaces the resource.
+- `postgres_id` (String, Required) The ID of the PostgreSQL instance. Changing it replaces the resource.
 
 ### Required
 

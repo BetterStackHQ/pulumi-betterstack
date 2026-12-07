@@ -30,7 +30,7 @@ class FirewallRuleArgs:
         The set of arguments for constructing a FirewallRule resource.
 
         :param pulumi.Input[Union[_builtins.str, 'FirewallRuleDirection']] direction: Which traffic the rule matches. 'inbound': The rule matches traffic that arrives at the server. 'outbound': The rule matches traffic that leaves the server.
-        :param pulumi.Input[_builtins.str] firewall_id: The ID of the parent this firewall belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] firewall_id: The ID of the firewall the rule belongs to. Changing it replaces the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_addresses: The addresses the rule applies to, in CIDR notation, such as `10.0.0.0/8`. Use `0.0.0.0/0` and `::/0` for every address. The list can't be empty.
         :param pulumi.Input[_builtins.int] port_from: The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
         :param pulumi.Input[Union[_builtins.str, 'FirewallRuleProtocol']] protocol: The IP protocol the rule matches. 'any' matches every protocol. Valid values: 'tcp', 'udp', 'icmp', 'gre', 'esp', 'any'.
@@ -60,7 +60,7 @@ class FirewallRuleArgs:
     @pulumi.getter(name="firewallId")
     def firewall_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the parent this firewall belongs to. Changing it replaces the resource.
+        The ID of the firewall the rule belongs to. Changing it replaces the resource.
         """
         return pulumi.get(self, "firewall_id")
 
@@ -130,7 +130,7 @@ class _FirewallRuleState:
         Input properties used for looking up and filtering FirewallRule resources.
 
         :param pulumi.Input[Union[_builtins.str, 'FirewallRuleDirection']] direction: Which traffic the rule matches. 'inbound': The rule matches traffic that arrives at the server. 'outbound': The rule matches traffic that leaves the server.
-        :param pulumi.Input[_builtins.str] firewall_id: The ID of the parent this firewall belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] firewall_id: The ID of the firewall the rule belongs to. Changing it replaces the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_addresses: The addresses the rule applies to, in CIDR notation, such as `10.0.0.0/8`. Use `0.0.0.0/0` and `::/0` for every address. The list can't be empty.
         :param pulumi.Input[_builtins.int] port_from: The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
         :param pulumi.Input[_builtins.int] port_to: The last port of the range, from `port_from` to '65535'. Leave it out to match only `port_from`.
@@ -165,7 +165,7 @@ class _FirewallRuleState:
     @pulumi.getter(name="firewallId")
     def firewall_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the parent this firewall belongs to. Changing it replaces the resource.
+        The ID of the firewall the rule belongs to. Changing it replaces the resource.
         """
         return pulumi.get(self, "firewall_id")
 
@@ -285,7 +285,7 @@ class FirewallRule(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union[_builtins.str, 'FirewallRuleDirection']] direction: Which traffic the rule matches. 'inbound': The rule matches traffic that arrives at the server. 'outbound': The rule matches traffic that leaves the server.
-        :param pulumi.Input[_builtins.str] firewall_id: The ID of the parent this firewall belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] firewall_id: The ID of the firewall the rule belongs to. Changing it replaces the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_addresses: The addresses the rule applies to, in CIDR notation, such as `10.0.0.0/8`. Use `0.0.0.0/0` and `::/0` for every address. The list can't be empty.
         :param pulumi.Input[_builtins.int] port_from: The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
         :param pulumi.Input[_builtins.int] port_to: The last port of the range, from `port_from` to '65535'. Leave it out to match only `port_from`.
@@ -414,7 +414,7 @@ class FirewallRule(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union[_builtins.str, 'FirewallRuleDirection']] direction: Which traffic the rule matches. 'inbound': The rule matches traffic that arrives at the server. 'outbound': The rule matches traffic that leaves the server.
-        :param pulumi.Input[_builtins.str] firewall_id: The ID of the parent this firewall belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] firewall_id: The ID of the firewall the rule belongs to. Changing it replaces the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_addresses: The addresses the rule applies to, in CIDR notation, such as `10.0.0.0/8`. Use `0.0.0.0/0` and `::/0` for every address. The list can't be empty.
         :param pulumi.Input[_builtins.int] port_from: The first port of the range, from '0' to '65535'. Send it for every protocol. A protocol without ports, such as 'icmp', ignores it.
         :param pulumi.Input[_builtins.int] port_to: The last port of the range, from `port_from` to '65535'. Leave it out to match only `port_from`.
@@ -444,7 +444,7 @@ class FirewallRule(pulumi.CustomResource):
     @pulumi.getter(name="firewallId")
     def firewall_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the parent this firewall belongs to. Changing it replaces the resource.
+        The ID of the firewall the rule belongs to. Changing it replaces the resource.
         """
         return pulumi.get(self, "firewall_id")
 

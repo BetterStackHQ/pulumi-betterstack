@@ -31,7 +31,7 @@ class KafkaTopicArgs:
         """
         The set of arguments for constructing a KafkaTopic resource.
 
-        :param pulumi.Input[_builtins.str] kafka_id: The ID of the parent this kafka belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] kafka_id: The ID of the Kafka cluster. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] name: The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
         :param pulumi.Input[Union[_builtins.str, 'KafkaTopicCleanupPolicy']] cleanup_policy: How Kafka removes old messages. 'delete': Deletes messages older than the retention time or past the retention size. 'compact': Keeps only the latest message for each key. 'compact_delete': Keeps only the latest message for each key, and also deletes messages past retention. Kafka calls it `compact,delete`.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this kafka topic is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
@@ -59,7 +59,7 @@ class KafkaTopicArgs:
     @pulumi.getter(name="kafkaId")
     def kafka_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the parent this kafka belongs to. Changing it replaces the resource.
+        The ID of the Kafka cluster. Changing it replaces the resource.
         """
         return pulumi.get(self, "kafka_id")
 
@@ -174,7 +174,7 @@ class _KafkaTopicState:
         :param pulumi.Input[Union[_builtins.str, 'KafkaTopicCleanupPolicy']] cleanup_policy: How Kafka removes old messages. 'delete': Deletes messages older than the retention time or past the retention size. 'compact': Keeps only the latest message for each key. 'compact_delete': Keeps only the latest message for each key, and also deletes messages past retention. Kafka calls it `compact,delete`.
         :param pulumi.Input[_builtins.str] created_at: When the topic was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this kafka topic is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input[_builtins.str] kafka_id: The ID of the parent this kafka belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] kafka_id: The ID of the Kafka cluster. Changing it replaces the resource.
         :param pulumi.Input[_builtins.int] max_message_bytes: The largest message the topic accepts, in bytes, from 1024 to 8388608.
         :param pulumi.Input[_builtins.str] name: The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
         :param pulumi.Input[_builtins.int] partitions: The number of partitions, at least 1. All topics together must fit within the cluster type's 'max_partitions'. On update, you can only increase it.
@@ -260,7 +260,7 @@ class _KafkaTopicState:
     @pulumi.getter(name="kafkaId")
     def kafka_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the parent this kafka belongs to. Changing it replaces the resource.
+        The ID of the Kafka cluster. Changing it replaces the resource.
         """
         return pulumi.get(self, "kafka_id")
 
@@ -403,7 +403,7 @@ class KafkaTopic(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union[_builtins.str, 'KafkaTopicCleanupPolicy']] cleanup_policy: How Kafka removes old messages. 'delete': Deletes messages older than the retention time or past the retention size. 'compact': Keeps only the latest message for each key. 'compact_delete': Keeps only the latest message for each key, and also deletes messages past retention. Kafka calls it `compact,delete`.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this kafka topic is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input[_builtins.str] kafka_id: The ID of the parent this kafka belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] kafka_id: The ID of the Kafka cluster. Changing it replaces the resource.
         :param pulumi.Input[_builtins.int] max_message_bytes: The largest message the topic accepts, in bytes, from 1024 to 8388608.
         :param pulumi.Input[_builtins.str] name: The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
         :param pulumi.Input[_builtins.int] partitions: The number of partitions, at least 1. All topics together must fit within the cluster type's 'max_partitions'. On update, you can only increase it.
@@ -528,7 +528,7 @@ class KafkaTopic(pulumi.CustomResource):
         :param pulumi.Input[Union[_builtins.str, 'KafkaTopicCleanupPolicy']] cleanup_policy: How Kafka removes old messages. 'delete': Deletes messages older than the retention time or past the retention size. 'compact': Keeps only the latest message for each key. 'compact_delete': Keeps only the latest message for each key, and also deletes messages past retention. Kafka calls it `compact,delete`.
         :param pulumi.Input[_builtins.str] created_at: When the topic was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this kafka topic is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input[_builtins.str] kafka_id: The ID of the parent this kafka belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] kafka_id: The ID of the Kafka cluster. Changing it replaces the resource.
         :param pulumi.Input[_builtins.int] max_message_bytes: The largest message the topic accepts, in bytes, from 1024 to 8388608.
         :param pulumi.Input[_builtins.str] name: The topic's name, unique in the cluster, 1–249 letters, digits, dots, hyphens and underscores. Can't be `.` or `..` or start with `__`.
         :param pulumi.Input[_builtins.int] partitions: The number of partitions, at least 1. All topics together must fit within the cluster type's 'max_partitions'. On update, you can only increase it.
@@ -591,7 +591,7 @@ class KafkaTopic(pulumi.CustomResource):
     @pulumi.getter(name="kafkaId")
     def kafka_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the parent this kafka belongs to. Changing it replaces the resource.
+        The ID of the Kafka cluster. Changing it replaces the resource.
         """
         return pulumi.get(self, "kafka_id")
 

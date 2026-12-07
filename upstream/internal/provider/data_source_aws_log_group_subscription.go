@@ -34,7 +34,7 @@ func (d *AwsLogGroupSubscriptionDataSource) Schema(ctx context.Context, req data
 			"created_at": schema.StringAttribute{Computed: true, Description: "When the override was created."},
 			"name":       schema.StringAttribute{Computed: true, Description: "CloudWatch log-group name."},
 			"region":     schema.StringAttribute{Computed: true, Description: "AWS region of the log group."},
-			"source_id":  schema.StringAttribute{Required: true, Description: "The ID of the parent this source belongs to."},
+			"source_id":  schema.StringAttribute{Required: true, Description: "The ID of the aws source.", MarkdownDescription: "The ID of the `aws` source."},
 			"subscribed": schema.BoolAttribute{Computed: true, Description: "true subscribes the log group. false keeps it unsubscribed, even when automatic subscription is on.", MarkdownDescription: "`true` subscribes the log group. `false` keeps it unsubscribed, even when automatic subscription is on."},
 			"team_id":    schema.StringAttribute{Optional: true, Computed: true, Description: "Team that owns the source, such as t123. Defaults to the provider's team_id. Set it to look the object up in another team.", MarkdownDescription: "Team that owns the source, such as `t123`. Defaults to the provider's `team_id`. Set it to look the object up in another team.", Validators: []validator.String{teamIDValidator()}},
 			"updated_at": schema.StringAttribute{Computed: true, Description: "When the override was last updated."},

@@ -92,7 +92,7 @@ export class LoadBalancerService extends pulumi.CustomResource {
      */
     declare public readonly listenPort: pulumi.Output<number>;
     /**
-     * The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+     * The ID of the load balancer. Changing it replaces the resource.
      */
     declare public readonly loadBalancerId: pulumi.Output<string>;
     /**
@@ -220,7 +220,7 @@ export interface LoadBalancerServiceState {
      */
     listenPort?: pulumi.Input<number | undefined>;
     /**
-     * The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+     * The ID of the load balancer. Changing it replaces the resource.
      */
     loadBalancerId?: pulumi.Input<string | undefined>;
     /**
@@ -282,7 +282,7 @@ export interface LoadBalancerServiceArgs {
      */
     listenPort: pulumi.Input<number>;
     /**
-     * The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+     * The ID of the load balancer. Changing it replaces the resource.
      */
     loadBalancerId: pulumi.Input<string>;
     /**

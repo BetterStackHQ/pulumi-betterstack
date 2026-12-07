@@ -29,7 +29,7 @@ public final class GetKafkaUserResult {
      */
     private String id;
     /**
-     * @return The ID of the parent this kafka belongs to. Changing it replaces the resource.
+     * @return The ID of the Kafka cluster. Changing it replaces the resource.
      * 
      */
     private String kafkaId;
@@ -72,7 +72,7 @@ public final class GetKafkaUserResult {
         return this.id;
     }
     /**
-     * @return The ID of the parent this kafka belongs to. Changing it replaces the resource.
+     * @return The ID of the Kafka cluster. Changing it replaces the resource.
      * 
      */
     public String kafkaId() {

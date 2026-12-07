@@ -39,7 +39,7 @@ export interface GetLoadBalancerServiceArgs {
      */
     id: string;
     /**
-     * The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+     * The ID of the load balancer. Changing it replaces the resource.
      */
     loadBalancerId: string;
 }
@@ -77,7 +77,7 @@ export interface GetLoadBalancerServiceResult {
      */
     readonly listenPort: number;
     /**
-     * The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+     * The ID of the load balancer. Changing it replaces the resource.
      */
     readonly loadBalancerId: string;
     /**
@@ -145,7 +145,7 @@ export interface GetLoadBalancerServiceOutputArgs {
      */
     id: pulumi.Input<string>;
     /**
-     * The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+     * The ID of the load balancer. Changing it replaces the resource.
      */
     loadBalancerId: pulumi.Input<string>;
 }

@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         public Output<bool> DeletionProtection { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+        /// The ID of the Kafka cluster. Changing it replaces the resource.
         /// </summary>
         [Output("kafkaId")]
         public Output<string> KafkaId { get; private set; } = null!;
@@ -185,7 +185,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+        /// The ID of the Kafka cluster. Changing it replaces the resource.
         /// </summary>
         [Input("kafkaId", required: true)]
         public Input<string> KafkaId { get; set; } = null!;
@@ -253,7 +253,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+        /// The ID of the Kafka cluster. Changing it replaces the resource.
         /// </summary>
         [Input("kafkaId")]
         public Input<string>? KafkaId { get; set; }

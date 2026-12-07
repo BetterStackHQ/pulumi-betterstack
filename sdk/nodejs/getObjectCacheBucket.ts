@@ -36,7 +36,7 @@ export interface GetObjectCacheBucketArgs {
      */
     id: string;
     /**
-     * The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+     * The ID of the object cache. Changing it replaces the resource.
      */
     objectProxyId: string;
 }
@@ -58,7 +58,7 @@ export interface GetObjectCacheBucketResult {
      */
     readonly name: string;
     /**
-     * The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+     * The ID of the object cache. Changing it replaces the resource.
      */
     readonly objectProxyId: string;
     /**
@@ -130,7 +130,7 @@ export interface GetObjectCacheBucketOutputArgs {
      */
     id: pulumi.Input<string>;
     /**
-     * The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+     * The ID of the object cache. Changing it replaces the resource.
      */
     objectProxyId: pulumi.Input<string>;
 }

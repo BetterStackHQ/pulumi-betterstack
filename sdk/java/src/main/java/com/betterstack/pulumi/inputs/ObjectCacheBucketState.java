@@ -47,14 +47,14 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+     * The ID of the object cache. Changing it replaces the resource.
      * 
      */
     @Import(name="objectProxyId")
     private @Nullable Output<String> objectProxyId;
 
     /**
-     * @return The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+     * @return The ID of the object cache. Changing it replaces the resource.
      * 
      */
     public Optional<Output<String>> objectProxyId() {
@@ -274,7 +274,7 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param objectProxyId The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+         * @param objectProxyId The ID of the object cache. Changing it replaces the resource.
          * 
          * @return builder
          * 
@@ -285,7 +285,7 @@ public final class ObjectCacheBucketState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param objectProxyId The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+         * @param objectProxyId The ID of the object cache. Changing it replaces the resource.
          * 
          * @return builder
          * 

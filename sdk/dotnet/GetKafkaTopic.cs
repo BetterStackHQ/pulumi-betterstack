@@ -97,7 +97,7 @@ namespace Pulumi.BetterStack
         public string Id { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+        /// The ID of the Kafka cluster. Changing it replaces the resource.
         /// </summary>
         [Input("kafkaId", required: true)]
         public string KafkaId { get; set; } = null!;
@@ -117,7 +117,7 @@ namespace Pulumi.BetterStack
         public Input<string> Id { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+        /// The ID of the Kafka cluster. Changing it replaces the resource.
         /// </summary>
         [Input("kafkaId", required: true)]
         public Input<string> KafkaId { get; set; } = null!;
@@ -153,7 +153,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+        /// The ID of the Kafka cluster. Changing it replaces the resource.
         /// </summary>
         public readonly string KafkaId;
         /// <summary>

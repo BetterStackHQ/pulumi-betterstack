@@ -52,7 +52,7 @@ func (r *KubernetesScheduledSnapshotResource) Schema(ctx context.Context, req re
 			"id":                    schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"created_at":            schema.StringAttribute{Computed: true, Description: "When the schedule was created.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"frequency":             schema.StringAttribute{Required: true, Description: "How often to create a snapshot. A monthly schedule runs on the same day each month.", Validators: []validator.String{stringvalidator.OneOf("hourly", "daily", "weekly", "monthly")}},
-			"kubernetes_cluster_id": schema.StringAttribute{Required: true, Description: "The ID of the parent this kubernetes cluster belongs to.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_kubernetes_scheduled_snapshot"}}},
+			"kubernetes_cluster_id": schema.StringAttribute{Required: true, Description: "The ID of the Kubernetes cluster.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_kubernetes_scheduled_snapshot"}}},
 			"last_run_at":           schema.StringAttribute{Computed: true, Description: "When the schedule last created a snapshot, or null until the schedule first runs.", MarkdownDescription: "When the schedule last created a snapshot, or `null` until the schedule first runs."},
 			"server_id":             schema.StringAttribute{Computed: true, Description: "The ID of the server that runs the cluster's control plane."},
 			"updated_at":            schema.StringAttribute{Computed: true, Description: "When the schedule was last updated."},

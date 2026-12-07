@@ -53,7 +53,7 @@ func LookupPostgresUser(ctx *pulumi.Context, args *LookupPostgresUserArgs, opts 
 type LookupPostgresUserArgs struct {
 	// The user's ID, a UUID.
 	Id string `pulumi:"id"`
-	// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId string `pulumi:"postgresId"`
 }
 
@@ -65,7 +65,7 @@ type LookupPostgresUserResult struct {
 	DefaultUser bool `pulumi:"defaultUser"`
 	// The user's ID, a UUID.
 	Id string `pulumi:"id"`
-	// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId string `pulumi:"postgresId"`
 	// The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access.
 	Privileges interface{} `pulumi:"privileges"`
@@ -82,7 +82,7 @@ func LookupPostgresUserOutput(ctx *pulumi.Context, args LookupPostgresUserOutput
 type LookupPostgresUserOutputArgs struct {
 	// The user's ID, a UUID.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId pulumi.StringInput `pulumi:"postgresId"`
 }
 
@@ -120,7 +120,7 @@ func (o LookupPostgresUserResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPostgresUserResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+// The ID of the PostgreSQL instance. Changing it replaces the resource.
 func (o LookupPostgresUserResultOutput) PostgresId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPostgresUserResult) string { return v.PostgresId }).(pulumi.StringOutput)
 }

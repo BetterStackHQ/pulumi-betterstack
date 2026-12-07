@@ -30,14 +30,14 @@ public final class GetKubernetesScheduledSnapshotArgs extends com.pulumi.resourc
     }
 
     /**
-     * The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+     * The ID of the Kubernetes cluster. Changing it replaces the resource.
      * 
      */
     @Import(name="kubernetesClusterId", required=true)
     private Output<String> kubernetesClusterId;
 
     /**
-     * @return The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+     * @return The ID of the Kubernetes cluster. Changing it replaces the resource.
      * 
      */
     public Output<String> kubernetesClusterId() {
@@ -91,7 +91,7 @@ public final class GetKubernetesScheduledSnapshotArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param kubernetesClusterId The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+         * @param kubernetesClusterId The ID of the Kubernetes cluster. Changing it replaces the resource.
          * 
          * @return builder
          * 
@@ -102,7 +102,7 @@ public final class GetKubernetesScheduledSnapshotArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param kubernetesClusterId The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+         * @param kubernetesClusterId The ID of the Kubernetes cluster. Changing it replaces the resource.
          * 
          * @return builder
          * 

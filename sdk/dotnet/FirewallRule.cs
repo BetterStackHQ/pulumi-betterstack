@@ -81,7 +81,7 @@ namespace Pulumi.BetterStack
         public Output<string> Direction { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the parent this firewall belongs to. Changing it replaces the resource.
+        /// The ID of the firewall the rule belongs to. Changing it replaces the resource.
         /// </summary>
         [Output("firewallId")]
         public Output<string> FirewallId { get; private set; } = null!;
@@ -164,7 +164,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.FirewallRuleDirection> Direction { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the parent this firewall belongs to. Changing it replaces the resource.
+        /// The ID of the firewall the rule belongs to. Changing it replaces the resource.
         /// </summary>
         [Input("firewallId", required: true)]
         public Input<string> FirewallId { get; set; } = null!;
@@ -214,7 +214,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.FirewallRuleDirection>? Direction { get; set; }
 
         /// <summary>
-        /// The ID of the parent this firewall belongs to. Changing it replaces the resource.
+        /// The ID of the firewall the rule belongs to. Changing it replaces the resource.
         /// </summary>
         [Input("firewallId")]
         public Input<string>? FirewallId { get; set; }

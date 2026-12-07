@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack
         public Output<string> CreatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+        /// The ID of the load balancer. Changing it replaces the resource.
         /// </summary>
         [Output("loadBalancerId")]
         public Output<string> LoadBalancerId { get; private set; } = null!;
@@ -147,7 +147,7 @@ namespace Pulumi.BetterStack
     public sealed class LoadBalancerTargetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+        /// The ID of the load balancer. Changing it replaces the resource.
         /// </summary>
         [Input("loadBalancerId", required: true)]
         public Input<string> LoadBalancerId { get; set; } = null!;
@@ -191,7 +191,7 @@ namespace Pulumi.BetterStack
         public Input<string>? CreatedAt { get; set; }
 
         /// <summary>
-        /// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+        /// The ID of the load balancer. Changing it replaces the resource.
         /// </summary>
         [Input("loadBalancerId")]
         public Input<string>? LoadBalancerId { get; set; }

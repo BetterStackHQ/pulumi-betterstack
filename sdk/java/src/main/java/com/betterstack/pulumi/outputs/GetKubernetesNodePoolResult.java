@@ -22,7 +22,7 @@ public final class GetKubernetesNodePoolResult {
      */
     private String id;
     /**
-     * @return The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+     * @return The ID of the Kubernetes cluster. Changing it replaces the resource.
      * 
      */
     private String kubernetesClusterId;
@@ -86,7 +86,7 @@ public final class GetKubernetesNodePoolResult {
         return this.id;
     }
     /**
-     * @return The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+     * @return The ID of the Kubernetes cluster. Changing it replaces the resource.
      * 
      */
     public String kubernetesClusterId() {

@@ -33,7 +33,7 @@ func (d *KubernetesScheduledSnapshotDataSource) Schema(ctx context.Context, req 
 			"id":                    schema.StringAttribute{Required: true, Description: "The ID of the Kubernetes scheduled snapshot to look up."},
 			"created_at":            schema.StringAttribute{Computed: true, Description: "When the schedule was created."},
 			"frequency":             schema.StringAttribute{Computed: true, Description: "How often to create a snapshot. A monthly schedule runs on the same day each month."},
-			"kubernetes_cluster_id": schema.StringAttribute{Required: true, Description: "The ID of the parent this kubernetes cluster belongs to."},
+			"kubernetes_cluster_id": schema.StringAttribute{Required: true, Description: "The ID of the Kubernetes cluster."},
 			"last_run_at":           schema.StringAttribute{Computed: true, Description: "When the schedule last created a snapshot, or null until the schedule first runs.", MarkdownDescription: "When the schedule last created a snapshot, or `null` until the schedule first runs."},
 			"server_id":             schema.StringAttribute{Computed: true, Description: "The ID of the server that runs the cluster's control plane."},
 			"updated_at":            schema.StringAttribute{Computed: true, Description: "When the schedule was last updated."},

@@ -71,7 +71,7 @@ export class PostgresUser extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly defaultUser: pulumi.Output<boolean>;
     /**
-     * The ID of the parent this postgres belongs to. Changing it replaces the resource.
+     * The ID of the PostgreSQL instance. Changing it replaces the resource.
      */
     declare public readonly postgresId: pulumi.Output<string>;
     /**
@@ -133,7 +133,7 @@ export interface PostgresUserState {
      */
     defaultUser?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of the parent this postgres belongs to. Changing it replaces the resource.
+     * The ID of the PostgreSQL instance. Changing it replaces the resource.
      */
     postgresId?: pulumi.Input<string | undefined>;
     /**
@@ -151,7 +151,7 @@ export interface PostgresUserState {
  */
 export interface PostgresUserArgs {
     /**
-     * The ID of the parent this postgres belongs to. Changing it replaces the resource.
+     * The ID of the PostgreSQL instance. Changing it replaces the resource.
      */
     postgresId: pulumi.Input<string>;
     /**

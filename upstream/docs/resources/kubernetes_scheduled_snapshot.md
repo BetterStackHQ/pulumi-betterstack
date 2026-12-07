@@ -33,7 +33,7 @@ resource "betterstack_kubernetes_scheduled_snapshot" "example" {
 
 This object lives under a parent collection, so its parent is part of its address.
 
-- `kubernetes_cluster_id` (String, Required) The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+- `kubernetes_cluster_id` (String, Required) The ID of the Kubernetes cluster. Changing it replaces the resource.
 
 ### Required
 

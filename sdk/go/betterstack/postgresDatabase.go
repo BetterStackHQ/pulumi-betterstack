@@ -71,7 +71,7 @@ type PostgresDatabase struct {
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
 	// The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId pulumi.StringOutput `pulumi:"postgresId"`
 }
 
@@ -117,7 +117,7 @@ type postgresDatabaseState struct {
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
 	Name *string `pulumi:"name"`
-	// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId *string `pulumi:"postgresId"`
 }
 
@@ -128,7 +128,7 @@ type PostgresDatabaseState struct {
 	DeletionProtection pulumi.BoolPtrInput
 	// The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
 	Name pulumi.StringPtrInput
-	// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId pulumi.StringPtrInput
 }
 
@@ -141,7 +141,7 @@ type postgresDatabaseArgs struct {
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
 	Name string `pulumi:"name"`
-	// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId string `pulumi:"postgresId"`
 }
 
@@ -151,7 +151,7 @@ type PostgresDatabaseArgs struct {
 	DeletionProtection pulumi.BoolPtrInput
 	// The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
 	Name pulumi.StringInput
-	// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId pulumi.StringInput
 }
 
@@ -257,7 +257,7 @@ func (o PostgresDatabaseOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *PostgresDatabase) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+// The ID of the PostgreSQL instance. Changing it replaces the resource.
 func (o PostgresDatabaseOutput) PostgresId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PostgresDatabase) pulumi.StringOutput { return v.PostgresId }).(pulumi.StringOutput)
 }

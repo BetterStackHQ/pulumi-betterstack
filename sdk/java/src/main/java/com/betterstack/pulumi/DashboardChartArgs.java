@@ -83,6 +83,21 @@ public final class DashboardChartArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
+     * The link the chart&#39;s Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
+     * 
+     */
+    @Import(name="exploreLinkUrl")
+    private @Nullable Output<String> exploreLinkUrl;
+
+    /**
+     * @return The link the chart&#39;s Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
+     * 
+     */
+    public Optional<Output<String>> exploreLinkUrl() {
+        return Optional.ofNullable(this.exploreLinkUrl);
+    }
+
+    /**
      * Grid height. Defaults to &#39;4&#39;.
      * 
      */
@@ -209,6 +224,7 @@ public final class DashboardChartArgs extends com.pulumi.resources.ResourceArgs 
         this.dashboardId = $.dashboardId;
         this.description = $.description;
         this.explanation = $.explanation;
+        this.exploreLinkUrl = $.exploreLinkUrl;
         this.h = $.h;
         this.name = $.name;
         this.queries = $.queries;
@@ -339,6 +355,27 @@ public final class DashboardChartArgs extends com.pulumi.resources.ResourceArgs 
          */
         public Builder explanation(String explanation) {
             return explanation(Output.of(explanation));
+        }
+
+        /**
+         * @param exploreLinkUrl The link the chart&#39;s Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder exploreLinkUrl(@Nullable Output<String> exploreLinkUrl) {
+            $.exploreLinkUrl = exploreLinkUrl;
+            return this;
+        }
+
+        /**
+         * @param exploreLinkUrl The link the chart&#39;s Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder exploreLinkUrl(String exploreLinkUrl) {
+            return exploreLinkUrl(Output.of(exploreLinkUrl));
         }
 
         /**

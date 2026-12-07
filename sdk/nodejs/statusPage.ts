@@ -173,7 +173,7 @@ export class StatusPage extends pulumi.CustomResource {
     /**
      * The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
      */
-    declare public readonly darkLogoUrl: pulumi.Output<string | undefined>;
+    declare public readonly darkLogoUrl: pulumi.Output<string>;
     /**
      * Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      */
@@ -217,7 +217,7 @@ export class StatusPage extends pulumi.CustomResource {
     /**
      * The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
      */
-    declare public readonly logoUrl: pulumi.Output<string | undefined>;
+    declare public readonly logoUrl: pulumi.Output<string>;
     /**
      * Shortest incident the page shows, in seconds. '0' shows every incident. Must be less than a year. Defaults to '0'.
      */

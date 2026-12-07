@@ -60,10 +60,11 @@ type GetDashboardTemplateArgs struct {
 
 // A collection of values returned by getDashboardTemplate.
 type GetDashboardTemplateResult struct {
-	Categories  []string `pulumi:"categories"`
-	Description string   `pulumi:"description"`
-	Id          string   `pulumi:"id"`
-	Name        string   `pulumi:"name"`
+	Categories  []string    `pulumi:"categories"`
+	Data        interface{} `pulumi:"data"`
+	Description string      `pulumi:"description"`
+	Id          string      `pulumi:"id"`
+	Name        string      `pulumi:"name"`
 }
 
 func GetDashboardTemplateOutput(ctx *pulumi.Context, args GetDashboardTemplateOutputArgs, opts ...pulumi.InvokeOption) GetDashboardTemplateResultOutput {
@@ -98,6 +99,10 @@ func (o GetDashboardTemplateResultOutput) ToGetDashboardTemplateResultOutputWith
 
 func (o GetDashboardTemplateResultOutput) Categories() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDashboardTemplateResult) []string { return v.Categories }).(pulumi.StringArrayOutput)
+}
+
+func (o GetDashboardTemplateResultOutput) Data() pulumi.AnyOutput {
+	return o.ApplyT(func(v GetDashboardTemplateResult) interface{} { return v.Data }).(pulumi.AnyOutput)
 }
 
 func (o GetDashboardTemplateResultOutput) Description() pulumi.StringOutput {

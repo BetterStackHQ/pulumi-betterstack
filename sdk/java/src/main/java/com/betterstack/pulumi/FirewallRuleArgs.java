@@ -37,14 +37,14 @@ public final class FirewallRuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the parent this firewall belongs to. Changing it replaces the resource.
+     * The ID of the firewall the rule belongs to. Changing it replaces the resource.
      * 
      */
     @Import(name="firewallId", required=true)
     private Output<String> firewallId;
 
     /**
-     * @return The ID of the parent this firewall belongs to. Changing it replaces the resource.
+     * @return The ID of the firewall the rule belongs to. Changing it replaces the resource.
      * 
      */
     public Output<String> firewallId() {
@@ -182,7 +182,7 @@ public final class FirewallRuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallId The ID of the parent this firewall belongs to. Changing it replaces the resource.
+         * @param firewallId The ID of the firewall the rule belongs to. Changing it replaces the resource.
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class FirewallRuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallId The ID of the parent this firewall belongs to. Changing it replaces the resource.
+         * @param firewallId The ID of the firewall the rule belongs to. Changing it replaces the resource.
          * 
          * @return builder
          * 

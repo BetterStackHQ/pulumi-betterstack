@@ -75,7 +75,7 @@ type LoadBalancerService struct {
 	HttpTimeoutSeconds pulumi.IntOutput `pulumi:"httpTimeoutSeconds"`
 	// The port the service listens on, 1–65535. Can't be '8402' or '9901', which the load balancer uses itself. A 'tcp' and a 'udp' service can use the same port.
 	ListenPort pulumi.IntOutput `pulumi:"listenPort"`
-	// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+	// The ID of the load balancer. Changing it replaces the resource.
 	LoadBalancerId pulumi.StringOutput `pulumi:"loadBalancerId"`
 	// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
 	Protocol pulumi.StringOutput `pulumi:"protocol"`
@@ -149,7 +149,7 @@ type loadBalancerServiceState struct {
 	HttpTimeoutSeconds *int `pulumi:"httpTimeoutSeconds"`
 	// The port the service listens on, 1–65535. Can't be '8402' or '9901', which the load balancer uses itself. A 'tcp' and a 'udp' service can use the same port.
 	ListenPort *int `pulumi:"listenPort"`
-	// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+	// The ID of the load balancer. Changing it replaces the resource.
 	LoadBalancerId *string `pulumi:"loadBalancerId"`
 	// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
 	Protocol *string `pulumi:"protocol"`
@@ -182,7 +182,7 @@ type LoadBalancerServiceState struct {
 	HttpTimeoutSeconds pulumi.IntPtrInput
 	// The port the service listens on, 1–65535. Can't be '8402' or '9901', which the load balancer uses itself. A 'tcp' and a 'udp' service can use the same port.
 	ListenPort pulumi.IntPtrInput
-	// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+	// The ID of the load balancer. Changing it replaces the resource.
 	LoadBalancerId pulumi.StringPtrInput
 	// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
 	Protocol pulumi.StringPtrInput
@@ -217,7 +217,7 @@ type loadBalancerServiceArgs struct {
 	HttpTimeoutSeconds *int `pulumi:"httpTimeoutSeconds"`
 	// The port the service listens on, 1–65535. Can't be '8402' or '9901', which the load balancer uses itself. A 'tcp' and a 'udp' service can use the same port.
 	ListenPort int `pulumi:"listenPort"`
-	// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+	// The ID of the load balancer. Changing it replaces the resource.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
 	// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
 	Protocol string `pulumi:"protocol"`
@@ -245,7 +245,7 @@ type LoadBalancerServiceArgs struct {
 	HttpTimeoutSeconds pulumi.IntPtrInput
 	// The port the service listens on, 1–65535. Can't be '8402' or '9901', which the load balancer uses itself. A 'tcp' and a 'udp' service can use the same port.
 	ListenPort pulumi.IntInput
-	// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+	// The ID of the load balancer. Changing it replaces the resource.
 	LoadBalancerId pulumi.StringInput
 	// The protocol the service listens for. 'tcp': Forwards TCP connections. 'http': Forwards HTTP requests. 'https': Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests. An 'https' service requires at least one certificate in `certificateIds`. 'udp': Forwards UDP traffic. A 'udp' service can't use certificates, `stickySessions`, `redirectHttp` or `proxyProtocol`.
 	Protocol pulumi.StringInput
@@ -378,7 +378,7 @@ func (o LoadBalancerServiceOutput) ListenPort() pulumi.IntOutput {
 	return o.ApplyT(func(v *LoadBalancerService) pulumi.IntOutput { return v.ListenPort }).(pulumi.IntOutput)
 }
 
-// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+// The ID of the load balancer. Changing it replaces the resource.
 func (o LoadBalancerServiceOutput) LoadBalancerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancerService) pulumi.StringOutput { return v.LoadBalancerId }).(pulumi.StringOutput)
 }

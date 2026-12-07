@@ -30,14 +30,14 @@ public final class GetKafkaUserArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The ID of the parent this kafka belongs to. Changing it replaces the resource.
+     * The ID of the Kafka cluster. Changing it replaces the resource.
      * 
      */
     @Import(name="kafkaId", required=true)
     private Output<String> kafkaId;
 
     /**
-     * @return The ID of the parent this kafka belongs to. Changing it replaces the resource.
+     * @return The ID of the Kafka cluster. Changing it replaces the resource.
      * 
      */
     public Output<String> kafkaId() {
@@ -91,7 +91,7 @@ public final class GetKafkaUserArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param kafkaId The ID of the parent this kafka belongs to. Changing it replaces the resource.
+         * @param kafkaId The ID of the Kafka cluster. Changing it replaces the resource.
          * 
          * @return builder
          * 
@@ -102,7 +102,7 @@ public final class GetKafkaUserArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param kafkaId The ID of the parent this kafka belongs to. Changing it replaces the resource.
+         * @param kafkaId The ID of the Kafka cluster. Changing it replaces the resource.
          * 
          * @return builder
          * 

@@ -36,7 +36,7 @@ export interface GetKubernetesScheduledSnapshotArgs {
      */
     id: string;
     /**
-     * The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+     * The ID of the Kubernetes cluster. Changing it replaces the resource.
      */
     kubernetesClusterId: string;
 }
@@ -58,7 +58,7 @@ export interface GetKubernetesScheduledSnapshotResult {
      */
     readonly id: string;
     /**
-     * The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+     * The ID of the Kubernetes cluster. Changing it replaces the resource.
      */
     readonly kubernetesClusterId: string;
     /**
@@ -106,7 +106,7 @@ export interface GetKubernetesScheduledSnapshotOutputArgs {
      */
     id: pulumi.Input<string>;
     /**
-     * The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+     * The ID of the Kubernetes cluster. Changing it replaces the resource.
      */
     kubernetesClusterId: pulumi.Input<string>;
 }

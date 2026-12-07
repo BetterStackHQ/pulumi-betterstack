@@ -1954,7 +1954,7 @@ class StatusPage(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="darkLogoUrl")
-    def dark_logo_url(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def dark_logo_url(self) -> pulumi.Output[_builtins.str]:
         """
         The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         """
@@ -2042,7 +2042,7 @@ class StatusPage(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="logoUrl")
-    def logo_url(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def logo_url(self) -> pulumi.Output[_builtins.str]:
         """
         The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
         """

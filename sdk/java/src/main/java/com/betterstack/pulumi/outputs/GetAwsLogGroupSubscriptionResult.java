@@ -32,7 +32,7 @@ public final class GetAwsLogGroupSubscriptionResult {
      */
     private String region;
     /**
-     * @return The ID of the parent this source belongs to. Changing it replaces the resource.
+     * @return The ID of the &#39;aws&#39; source. Changing it replaces the resource.
      * 
      */
     private String sourceId;
@@ -82,7 +82,7 @@ public final class GetAwsLogGroupSubscriptionResult {
         return this.region;
     }
     /**
-     * @return The ID of the parent this source belongs to. Changing it replaces the resource.
+     * @return The ID of the &#39;aws&#39; source. Changing it replaces the resource.
      * 
      */
     public String sourceId() {

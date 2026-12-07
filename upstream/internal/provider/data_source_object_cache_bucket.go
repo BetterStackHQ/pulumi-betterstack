@@ -33,7 +33,7 @@ func (d *ObjectCacheBucketDataSource) Schema(ctx context.Context, req datasource
 			"id":                       schema.StringAttribute{Required: true, Description: "The ID of the object cache bucket to look up."},
 			"created_at":               schema.StringAttribute{Computed: true, Description: "When the bucket was added."},
 			"name":                     schema.StringAttribute{Computed: true, Description: "The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit."},
-			"object_proxy_id":          schema.StringAttribute{Required: true, Description: "The ID of the parent this object proxy belongs to."},
+			"object_proxy_id":          schema.StringAttribute{Required: true, Description: "The ID of the object cache."},
 			"origin_access_key_id":     schema.StringAttribute{Computed: true, Description: "The access key ID for your storage provider. Not returned after it's saved.", Sensitive: true},
 			"origin_bucket":            schema.StringAttribute{Computed: true, Description: "The name of the bucket at your storage provider, at most 255 characters."},
 			"origin_creation_date":     schema.StringAttribute{Computed: true, Description: "When the bucket at your storage provider was created, as your storage provider reports it."},

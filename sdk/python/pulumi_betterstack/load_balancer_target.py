@@ -28,7 +28,7 @@ class LoadBalancerTargetArgs:
         """
         The set of arguments for constructing a LoadBalancerTarget resource.
 
-        :param pulumi.Input[_builtins.str] load_balancer_id: The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] load_balancer_id: The ID of the load balancer. Changing it replaces the resource.
         :param pulumi.Input[Union[_builtins.str, 'LoadBalancerTargetType']] type: What the target points at. 'server': One server. Send `server_id` and leave out `selector`. 'label_selector': Every server that has the tags in `selector`. Send `selector` and leave out `server_id`.
         :param Any selector: The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can't be empty.
         :param pulumi.Input[_builtins.str] server_id: The ID of the server to send traffic to. The server must be in the load balancer's team. A load balancer can have each server as a target once.
@@ -47,7 +47,7 @@ class LoadBalancerTargetArgs:
     @pulumi.getter(name="loadBalancerId")
     def load_balancer_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+        The ID of the load balancer. Changing it replaces the resource.
         """
         return pulumi.get(self, "load_balancer_id")
 
@@ -118,7 +118,7 @@ class _LoadBalancerTargetState:
         Input properties used for looking up and filtering LoadBalancerTarget resources.
 
         :param pulumi.Input[_builtins.str] created_at: When the target was added.
-        :param pulumi.Input[_builtins.str] load_balancer_id: The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] load_balancer_id: The ID of the load balancer. Changing it replaces the resource.
         :param Any selector: The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can't be empty.
         :param pulumi.Input[_builtins.str] server_id: The ID of the server to send traffic to. The server must be in the load balancer's team. A load balancer can have each server as a target once.
         :param pulumi.Input[Union[_builtins.str, 'LoadBalancerTargetType']] type: What the target points at. 'server': One server. Send `server_id` and leave out `selector`. 'label_selector': Every server that has the tags in `selector`. Send `selector` and leave out `server_id`.
@@ -156,7 +156,7 @@ class _LoadBalancerTargetState:
     @pulumi.getter(name="loadBalancerId")
     def load_balancer_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+        The ID of the load balancer. Changing it replaces the resource.
         """
         return pulumi.get(self, "load_balancer_id")
 
@@ -273,7 +273,7 @@ class LoadBalancerTarget(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] load_balancer_id: The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] load_balancer_id: The ID of the load balancer. Changing it replaces the resource.
         :param Any selector: The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can't be empty.
         :param pulumi.Input[_builtins.str] server_id: The ID of the server to send traffic to. The server must be in the load balancer's team. A load balancer can have each server as a target once.
         :param pulumi.Input[Union[_builtins.str, 'LoadBalancerTargetType']] type: What the target points at. 'server': One server. Send `server_id` and leave out `selector`. 'label_selector': Every server that has the tags in `selector`. Send `selector` and leave out `server_id`.
@@ -384,7 +384,7 @@ class LoadBalancerTarget(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: When the target was added.
-        :param pulumi.Input[_builtins.str] load_balancer_id: The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] load_balancer_id: The ID of the load balancer. Changing it replaces the resource.
         :param Any selector: The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can't be empty.
         :param pulumi.Input[_builtins.str] server_id: The ID of the server to send traffic to. The server must be in the load balancer's team. A load balancer can have each server as a target once.
         :param pulumi.Input[Union[_builtins.str, 'LoadBalancerTargetType']] type: What the target points at. 'server': One server. Send `server_id` and leave out `selector`. 'label_selector': Every server that has the tags in `selector`. Send `selector` and leave out `server_id`.
@@ -416,7 +416,7 @@ class LoadBalancerTarget(pulumi.CustomResource):
     @pulumi.getter(name="loadBalancerId")
     def load_balancer_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+        The ID of the load balancer. Changing it replaces the resource.
         """
         return pulumi.get(self, "load_balancer_id")
 

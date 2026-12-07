@@ -101,14 +101,14 @@ public class KubernetesScheduledSnapshot extends com.pulumi.resources.CustomReso
         return this.frequency;
     }
     /**
-     * The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+     * The ID of the Kubernetes cluster. Changing it replaces the resource.
      * 
      */
     @Export(name="kubernetesClusterId", refs={String.class}, tree="[0]")
     private Output<String> kubernetesClusterId;
 
     /**
-     * @return The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+     * @return The ID of the Kubernetes cluster. Changing it replaces the resource.
      * 
      */
     public Output<String> kubernetesClusterId() {

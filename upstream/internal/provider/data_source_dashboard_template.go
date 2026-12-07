@@ -25,10 +25,11 @@ func NewDashboardTemplateDataSource() datasource.DataSource {
 // The API describes no create/delete for this object, so the provider exposes it as a data source
 // only; the model and refresh machinery live here instead of in a resource file.
 type DashboardTemplateModel struct {
-	Id          types.String `tfsdk:"id"`
-	Categories  types.List   `tfsdk:"categories"`
-	Description types.String `tfsdk:"description"`
-	Name        types.String `tfsdk:"name"`
+	Id          types.String  `tfsdk:"id"`
+	Categories  types.List    `tfsdk:"categories"`
+	Data        types.Dynamic `tfsdk:"data"`
+	Description types.String  `tfsdk:"description"`
+	Name        types.String  `tfsdk:"name"`
 }
 
 // populateDashboardTemplate refreshes attributes from the flattened response map; absent keys keep
@@ -59,6 +60,18 @@ func populateDashboardTemplate(ctx context.Context, m *DashboardTemplateModel, a
 		lv, _ := types.ListValueFrom(ctx, types.StringType, vals)
 		m.Categories = lv
 	}
+	if raw, ok := attrs["data"]; ok && raw != nil {
+		var prior interface{}
+		if !m.Data.IsNull() && !m.Data.IsUnknown() && !m.Data.IsUnderlyingValueNull() && !m.Data.IsUnderlyingValueUnknown() {
+			if tv, err := m.Data.UnderlyingValue().ToTerraformValue(ctx); err == nil {
+				prior, _ = tftypesToAPI(tv)
+			}
+		}
+		raw = mergeAPIRead(raw, prior, apiValueShape{ReadOnly: true})
+		if dv, err := types.DynamicType.ValueFromTerraform(ctx, dynamicFromAPI(raw)); err == nil {
+			m.Data = dv.(types.Dynamic)
+		}
+	}
 }
 
 func (d *DashboardTemplateDataSource) Metadata(ctx context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
@@ -72,6 +85,7 @@ func (d *DashboardTemplateDataSource) Schema(ctx context.Context, req datasource
 		Attributes: map[string]schema.Attribute{
 			"id":          schema.StringAttribute{Optional: true, Computed: true, Description: "Look up by id, or by name."},
 			"categories":  schema.ListAttribute{Computed: true, ElementType: types.StringType, Description: "Categories the template is filed under."},
+			"data":        schema.DynamicAttribute{Computed: true, Description: "The exported document, ready to send as data to Import a dashboard (https://betterstack.com/docs/logs/api/dashboards/import/).", MarkdownDescription: "The exported document, ready to send as `data` to [Import a dashboard](https://betterstack.com/docs/logs/api/dashboards/import/)."},
 			"description": schema.StringAttribute{Computed: true, Description: "What the template visualizes."},
 			"name":        schema.StringAttribute{Optional: true, Computed: true, Description: "Template name."},
 		},
@@ -182,6 +196,11 @@ func (d *DashboardTemplateDataSource) Read(ctx context.Context, req datasource.R
 		}
 		out = matches[0]
 		data.Id = types.StringValue(stringifyScalar(out["id"]))
+	}
+	// No member GET carries the data-source-only reads, so they follow the record the list found.
+	if err := d.client.SupplementListed(ctx, dashboardTemplateBinding, out); err != nil {
+		addAPIError(&resp.Diagnostics, "reading dashboard_template", err, req.Config.Raw.Type())
+		return
 	}
 	populateDashboardTemplate(ctx, &data, out)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)

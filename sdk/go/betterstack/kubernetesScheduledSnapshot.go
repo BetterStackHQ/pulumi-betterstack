@@ -66,7 +66,7 @@ type KubernetesScheduledSnapshot struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// How often to create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency pulumi.StringOutput `pulumi:"frequency"`
-	// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId pulumi.StringOutput `pulumi:"kubernetesClusterId"`
 	// When the schedule last created a snapshot, or null until the schedule first runs.
 	LastRunAt pulumi.StringOutput `pulumi:"lastRunAt"`
@@ -116,7 +116,7 @@ type kubernetesScheduledSnapshotState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// How often to create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency *string `pulumi:"frequency"`
-	// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId *string `pulumi:"kubernetesClusterId"`
 	// When the schedule last created a snapshot, or null until the schedule first runs.
 	LastRunAt *string `pulumi:"lastRunAt"`
@@ -131,7 +131,7 @@ type KubernetesScheduledSnapshotState struct {
 	CreatedAt pulumi.StringPtrInput
 	// How often to create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency pulumi.StringPtrInput
-	// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId pulumi.StringPtrInput
 	// When the schedule last created a snapshot, or null until the schedule first runs.
 	LastRunAt pulumi.StringPtrInput
@@ -148,7 +148,7 @@ func (KubernetesScheduledSnapshotState) ElementType() reflect.Type {
 type kubernetesScheduledSnapshotArgs struct {
 	// How often to create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency string `pulumi:"frequency"`
-	// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId string `pulumi:"kubernetesClusterId"`
 }
 
@@ -156,7 +156,7 @@ type kubernetesScheduledSnapshotArgs struct {
 type KubernetesScheduledSnapshotArgs struct {
 	// How often to create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency pulumi.StringInput
-	// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId pulumi.StringInput
 }
 
@@ -257,7 +257,7 @@ func (o KubernetesScheduledSnapshotOutput) Frequency() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesScheduledSnapshot) pulumi.StringOutput { return v.Frequency }).(pulumi.StringOutput)
 }
 
-// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+// The ID of the Kubernetes cluster. Changing it replaces the resource.
 func (o KubernetesScheduledSnapshotOutput) KubernetesClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesScheduledSnapshot) pulumi.StringOutput { return v.KubernetesClusterId }).(pulumi.StringOutput)
 }

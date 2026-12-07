@@ -31,7 +31,7 @@ class ObjectCacheBucketArgs:
         """
         The set of arguments for constructing a ObjectCacheBucket resource.
 
-        :param pulumi.Input[_builtins.str] object_proxy_id: The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] object_proxy_id: The ID of the object cache. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] origin_access_key_id: The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] origin_bucket: The name of the bucket at your storage provider, at most 255 characters. Can't be changed after the bucket is added.
         :param pulumi.Input[_builtins.str] origin_endpoint: The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment. Can't be changed after the bucket is added.
@@ -59,7 +59,7 @@ class ObjectCacheBucketArgs:
     @pulumi.getter(name="objectProxyId")
     def object_proxy_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+        The ID of the object cache. Changing it replaces the resource.
         """
         return pulumi.get(self, "object_proxy_id")
 
@@ -184,7 +184,7 @@ class _ObjectCacheBucketState:
 
         :param pulumi.Input[_builtins.str] created_at: When the bucket was added.
         :param pulumi.Input[_builtins.str] name: The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'. Can't be changed after the bucket is added.
-        :param pulumi.Input[_builtins.str] object_proxy_id: The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] object_proxy_id: The ID of the object cache. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] origin_access_key_id: The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] origin_bucket: The name of the bucket at your storage provider, at most 255 characters. Can't be changed after the bucket is added.
         :param pulumi.Input[_builtins.str] origin_creation_date: When the bucket at your storage provider was created, as your storage provider reports it.
@@ -248,7 +248,7 @@ class _ObjectCacheBucketState:
     @pulumi.getter(name="objectProxyId")
     def object_proxy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+        The ID of the object cache. Changing it replaces the resource.
         """
         return pulumi.get(self, "object_proxy_id")
 
@@ -422,7 +422,7 @@ class ObjectCacheBucket(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'. Can't be changed after the bucket is added.
-        :param pulumi.Input[_builtins.str] object_proxy_id: The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] object_proxy_id: The ID of the object cache. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] origin_access_key_id: The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] origin_bucket: The name of the bucket at your storage provider, at most 255 characters. Can't be changed after the bucket is added.
         :param pulumi.Input[_builtins.str] origin_endpoint: The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment. Can't be changed after the bucket is added.
@@ -563,7 +563,7 @@ class ObjectCacheBucket(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: When the bucket was added.
         :param pulumi.Input[_builtins.str] name: The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'. Can't be changed after the bucket is added.
-        :param pulumi.Input[_builtins.str] object_proxy_id: The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] object_proxy_id: The ID of the object cache. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] origin_access_key_id: The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] origin_bucket: The name of the bucket at your storage provider, at most 255 characters. Can't be changed after the bucket is added.
         :param pulumi.Input[_builtins.str] origin_creation_date: When the bucket at your storage provider was created, as your storage provider reports it.
@@ -612,7 +612,7 @@ class ObjectCacheBucket(pulumi.CustomResource):
     @pulumi.getter(name="objectProxyId")
     def object_proxy_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+        The ID of the object cache. Changing it replaces the resource.
         """
         return pulumi.get(self, "object_proxy_id")
 

@@ -112,14 +112,14 @@ public class ObjectCacheBucket extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+     * The ID of the object cache. Changing it replaces the resource.
      * 
      */
     @Export(name="objectProxyId", refs={String.class}, tree="[0]")
     private Output<String> objectProxyId;
 
     /**
-     * @return The ID of the parent this object proxy belongs to. Changing it replaces the resource.
+     * @return The ID of the object cache. Changing it replaces the resource.
      * 
      */
     public Output<String> objectProxyId() {

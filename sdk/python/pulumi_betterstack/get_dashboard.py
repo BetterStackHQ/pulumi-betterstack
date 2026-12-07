@@ -27,7 +27,7 @@ class GetDashboardResult:
     """
     A collection of values returned by getDashboard.
     """
-    def __init__(__self__, charts=None, created_at=None, dashboard_group_id=None, date_range_from=None, date_range_to=None, has_overlaps=None, id=None, name=None, product=None, refresh_interval=None, resource_group_name=None, sections=None, source_eligibility_sql=None, source_id=None, team_id=None, team_name=None, template_id=None, updated_at=None, url=None, variables=None):
+    def __init__(__self__, charts=None, created_at=None, dashboard_group_id=None, data=None, date_range_from=None, date_range_to=None, has_overlaps=None, id=None, name=None, product=None, refresh_interval=None, resource_group_name=None, sections=None, source_eligibility_sql=None, source_id=None, team_id=None, team_name=None, template_id=None, updated_at=None, url=None, variables=None):
         if charts and not isinstance(charts, list):
             raise TypeError("Expected argument 'charts' to be a list")
         pulumi.set(__self__, "charts", charts)
@@ -37,6 +37,9 @@ class GetDashboardResult:
         if dashboard_group_id and not isinstance(dashboard_group_id, str):
             raise TypeError("Expected argument 'dashboard_group_id' to be a str")
         pulumi.set(__self__, "dashboard_group_id", dashboard_group_id)
+        if data and not isinstance(data, dict):
+            raise TypeError("Expected argument 'data' to be a dict")
+        pulumi.set(__self__, "data", data)
         if date_range_from and not isinstance(date_range_from, str):
             raise TypeError("Expected argument 'date_range_from' to be a str")
         pulumi.set(__self__, "date_range_from", date_range_from)
@@ -103,6 +106,11 @@ class GetDashboardResult:
     @pulumi.getter(name="dashboardGroupId")
     def dashboard_group_id(self) -> _builtins.str:
         return pulumi.get(self, "dashboard_group_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def data(self) -> Any:
+        return pulumi.get(self, "data")
 
     @_builtins.property
     @pulumi.getter(name="dateRangeFrom")
@@ -199,6 +207,7 @@ class AwaitableGetDashboardResult(GetDashboardResult):
             charts=self.charts,
             created_at=self.created_at,
             dashboard_group_id=self.dashboard_group_id,
+            data=self.data,
             date_range_from=self.date_range_from,
             date_range_to=self.date_range_to,
             has_overlaps=self.has_overlaps,
@@ -251,6 +260,7 @@ def get_dashboard(dashboard_group_id: Optional[_builtins.str] = None,
         charts=pulumi.get(__ret__, 'charts'),
         created_at=pulumi.get(__ret__, 'created_at'),
         dashboard_group_id=pulumi.get(__ret__, 'dashboard_group_id'),
+        data=pulumi.get(__ret__, 'data'),
         date_range_from=pulumi.get(__ret__, 'date_range_from'),
         date_range_to=pulumi.get(__ret__, 'date_range_to'),
         has_overlaps=pulumi.get(__ret__, 'has_overlaps'),
@@ -300,6 +310,7 @@ def get_dashboard_output(dashboard_group_id: pulumi.Input[Optional[Optional[_bui
         charts=pulumi.get(__response__, 'charts'),
         created_at=pulumi.get(__response__, 'created_at'),
         dashboard_group_id=pulumi.get(__response__, 'dashboard_group_id'),
+        data=pulumi.get(__response__, 'data'),
         date_range_from=pulumi.get(__response__, 'date_range_from'),
         date_range_to=pulumi.get(__response__, 'date_range_to'),
         has_overlaps=pulumi.get(__response__, 'has_overlaps'),

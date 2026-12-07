@@ -26,7 +26,7 @@ class PostgresDatabaseArgs:
         The set of arguments for constructing a PostgresDatabase resource.
 
         :param pulumi.Input[_builtins.str] name: The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
-        :param pulumi.Input[_builtins.str] postgres_id: The ID of the parent this postgres belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] postgres_id: The ID of the PostgreSQL instance. Changing it replaces the resource.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this postgres database is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         """
         pulumi.set(__self__, "name", name)
@@ -50,7 +50,7 @@ class PostgresDatabaseArgs:
     @pulumi.getter(name="postgresId")
     def postgres_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the parent this postgres belongs to. Changing it replaces the resource.
+        The ID of the PostgreSQL instance. Changing it replaces the resource.
         """
         return pulumi.get(self, "postgres_id")
 
@@ -84,7 +84,7 @@ class _PostgresDatabaseState:
         :param pulumi.Input[_builtins.str] created_at: When the database was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this postgres database is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.str] name: The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
-        :param pulumi.Input[_builtins.str] postgres_id: The ID of the parent this postgres belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] postgres_id: The ID of the PostgreSQL instance. Changing it replaces the resource.
         """
         if created_at is not None:
             pulumi.set(__self__, "created_at", created_at)
@@ -135,7 +135,7 @@ class _PostgresDatabaseState:
     @pulumi.getter(name="postgresId")
     def postgres_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the parent this postgres belongs to. Changing it replaces the resource.
+        The ID of the PostgreSQL instance. Changing it replaces the resource.
         """
         return pulumi.get(self, "postgres_id")
 
@@ -191,7 +191,7 @@ class PostgresDatabase(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this postgres database is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.str] name: The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
-        :param pulumi.Input[_builtins.str] postgres_id: The ID of the parent this postgres belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] postgres_id: The ID of the PostgreSQL instance. Changing it replaces the resource.
         """
         ...
     @overload
@@ -291,7 +291,7 @@ class PostgresDatabase(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: When the database was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this postgres database is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.str] name: The database's name. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres', 'template0' or 'template1'.
-        :param pulumi.Input[_builtins.str] postgres_id: The ID of the parent this postgres belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] postgres_id: The ID of the PostgreSQL instance. Changing it replaces the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -331,7 +331,7 @@ class PostgresDatabase(pulumi.CustomResource):
     @pulumi.getter(name="postgresId")
     def postgres_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the parent this postgres belongs to. Changing it replaces the resource.
+        The ID of the PostgreSQL instance. Changing it replaces the resource.
         """
         return pulumi.get(self, "postgres_id")
 

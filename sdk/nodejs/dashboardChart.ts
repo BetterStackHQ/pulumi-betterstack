@@ -131,6 +131,10 @@ export class DashboardChart extends pulumi.CustomResource {
      */
     declare public readonly explanation: pulumi.Output<string | undefined>;
     /**
+     * The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
+     */
+    declare public readonly exploreLinkUrl: pulumi.Output<string | undefined>;
+    /**
      * Grid height. Defaults to '4'.
      */
     declare public readonly h: pulumi.Output<number>;
@@ -180,6 +184,7 @@ export class DashboardChart extends pulumi.CustomResource {
             resourceInputs["dashboardId"] = state?.dashboardId;
             resourceInputs["description"] = state?.description;
             resourceInputs["explanation"] = state?.explanation;
+            resourceInputs["exploreLinkUrl"] = state?.exploreLinkUrl;
             resourceInputs["h"] = state?.h;
             resourceInputs["name"] = state?.name;
             resourceInputs["queries"] = state?.queries;
@@ -203,6 +208,7 @@ export class DashboardChart extends pulumi.CustomResource {
             resourceInputs["dashboardId"] = args?.dashboardId;
             resourceInputs["description"] = args?.description;
             resourceInputs["explanation"] = args?.explanation;
+            resourceInputs["exploreLinkUrl"] = args?.exploreLinkUrl;
             resourceInputs["h"] = args?.h;
             resourceInputs["name"] = args?.name;
             resourceInputs["queries"] = args?.queries;
@@ -237,6 +243,10 @@ export interface DashboardChartState {
      * Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
      */
     explanation?: pulumi.Input<string | undefined>;
+    /**
+     * The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
+     */
+    exploreLinkUrl?: pulumi.Input<string | undefined>;
     /**
      * Grid height. Defaults to '4'.
      */
@@ -291,6 +301,10 @@ export interface DashboardChartArgs {
      * Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
      */
     explanation?: pulumi.Input<string | undefined>;
+    /**
+     * The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
+     */
+    exploreLinkUrl?: pulumi.Input<string | undefined>;
     /**
      * Grid height. Defaults to '4'.
      */

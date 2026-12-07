@@ -26,10 +26,13 @@ class GetDashboardTemplateResult:
     """
     A collection of values returned by getDashboardTemplate.
     """
-    def __init__(__self__, categories=None, description=None, id=None, name=None):
+    def __init__(__self__, categories=None, data=None, description=None, id=None, name=None):
         if categories and not isinstance(categories, list):
             raise TypeError("Expected argument 'categories' to be a list")
         pulumi.set(__self__, "categories", categories)
+        if data and not isinstance(data, dict):
+            raise TypeError("Expected argument 'data' to be a dict")
+        pulumi.set(__self__, "data", data)
         if description and not isinstance(description, str):
             raise TypeError("Expected argument 'description' to be a str")
         pulumi.set(__self__, "description", description)
@@ -44,6 +47,11 @@ class GetDashboardTemplateResult:
     @pulumi.getter
     def categories(self) -> Sequence[_builtins.str]:
         return pulumi.get(self, "categories")
+
+    @_builtins.property
+    @pulumi.getter
+    def data(self) -> Any:
+        return pulumi.get(self, "data")
 
     @_builtins.property
     @pulumi.getter
@@ -68,6 +76,7 @@ class AwaitableGetDashboardTemplateResult(GetDashboardTemplateResult):
             yield self
         return GetDashboardTemplateResult(
             categories=self.categories,
+            data=self.data,
             description=self.description,
             id=self.id,
             name=self.name)
@@ -100,6 +109,7 @@ def get_dashboard_template(id: Optional[_builtins.str] = None,
 
     return AwaitableGetDashboardTemplateResult(
         categories=pulumi.get(__ret__, 'categories'),
+        data=pulumi.get(__ret__, 'data'),
         description=pulumi.get(__ret__, 'description'),
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'))
@@ -129,6 +139,7 @@ def get_dashboard_template_output(id: pulumi.Input[Optional[Optional[_builtins.s
     __ret__ = pulumi.runtime.invoke_output('betterstack:index/getDashboardTemplate:getDashboardTemplate', __args__, opts=opts, typ=GetDashboardTemplateResult)
     return __ret__.apply(lambda __response__: GetDashboardTemplateResult(
         categories=pulumi.get(__response__, 'categories'),
+        data=pulumi.get(__response__, 'data'),
         description=pulumi.get(__response__, 'description'),
         id=pulumi.get(__response__, 'id'),
         name=pulumi.get(__response__, 'name')))

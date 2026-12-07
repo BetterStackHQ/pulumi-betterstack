@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack
         public Output<bool> DefaultUser { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+        /// The ID of the PostgreSQL instance. Changing it replaces the resource.
         /// </summary>
         [Output("postgresId")]
         public Output<string> PostgresId { get; private set; } = null!;
@@ -129,7 +129,7 @@ namespace Pulumi.BetterStack
     public sealed class PostgresUserArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+        /// The ID of the PostgreSQL instance. Changing it replaces the resource.
         /// </summary>
         [Input("postgresId", required: true)]
         public Input<string> PostgresId { get; set; } = null!;
@@ -167,7 +167,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? DefaultUser { get; set; }
 
         /// <summary>
-        /// The ID of the parent this postgres belongs to. Changing it replaces the resource.
+        /// The ID of the PostgreSQL instance. Changing it replaces the resource.
         /// </summary>
         [Input("postgresId")]
         public Input<string>? PostgresId { get; set; }

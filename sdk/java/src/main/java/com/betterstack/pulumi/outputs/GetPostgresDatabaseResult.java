@@ -32,7 +32,7 @@ public final class GetPostgresDatabaseResult {
      */
     private String name;
     /**
-     * @return The ID of the parent this postgres belongs to. Changing it replaces the resource.
+     * @return The ID of the PostgreSQL instance. Changing it replaces the resource.
      * 
      */
     private String postgresId;
@@ -67,7 +67,7 @@ public final class GetPostgresDatabaseResult {
         return this.name;
     }
     /**
-     * @return The ID of the parent this postgres belongs to. Changing it replaces the resource.
+     * @return The ID of the PostgreSQL instance. Changing it replaces the resource.
      * 
      */
     public String postgresId() {

@@ -18,7 +18,7 @@ public final class GetFirewallRuleResult {
      */
     private String direction;
     /**
-     * @return The ID of the parent this firewall belongs to. Changing it replaces the resource.
+     * @return The ID of the firewall the rule belongs to. Changing it replaces the resource.
      * 
      */
     private String firewallId;
@@ -57,7 +57,7 @@ public final class GetFirewallRuleResult {
         return this.direction;
     }
     /**
-     * @return The ID of the parent this firewall belongs to. Changing it replaces the resource.
+     * @return The ID of the firewall the rule belongs to. Changing it replaces the resource.
      * 
      */
     public String firewallId() {

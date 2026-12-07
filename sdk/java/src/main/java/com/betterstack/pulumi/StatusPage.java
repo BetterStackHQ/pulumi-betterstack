@@ -351,14 +351,14 @@ public class StatusPage extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="darkLogoUrl", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> darkLogoUrl;
+    private Output<String> darkLogoUrl;
 
     /**
      * @return The logo shown in dark mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
      * 
      */
-    public Output<Optional<String>> darkLogoUrl() {
-        return Codegen.optional(this.darkLogoUrl);
+    public Output<String> darkLogoUrl() {
+        return this.darkLogoUrl;
     }
     /**
      * Whether destroying or replacing this status page is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
@@ -505,14 +505,14 @@ public class StatusPage extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="logoUrl", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> logoUrl;
+    private Output<String> logoUrl;
 
     /**
      * @return The logo shown in light mode. Responses return the URL of the stored logo. Accepts the URL of an image under 20 MB, and we fetch the logo from it. Remove the argument to remove the logo.
      * 
      */
-    public Output<Optional<String>> logoUrl() {
-        return Codegen.optional(this.logoUrl);
+    public Output<String> logoUrl() {
+        return this.logoUrl;
     }
     /**
      * Shortest incident the page shows, in seconds. &#39;0&#39; shows every incident. Must be less than a year. Defaults to &#39;0&#39;.

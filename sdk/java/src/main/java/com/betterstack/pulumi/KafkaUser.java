@@ -103,14 +103,14 @@ public class KafkaUser extends com.pulumi.resources.CustomResource {
         return this.defaultUser;
     }
     /**
-     * The ID of the parent this kafka belongs to. Changing it replaces the resource.
+     * The ID of the Kafka cluster. Changing it replaces the resource.
      * 
      */
     @Export(name="kafkaId", refs={String.class}, tree="[0]")
     private Output<String> kafkaId;
 
     /**
-     * @return The ID of the parent this kafka belongs to. Changing it replaces the resource.
+     * @return The ID of the Kafka cluster. Changing it replaces the resource.
      * 
      */
     public Output<String> kafkaId() {

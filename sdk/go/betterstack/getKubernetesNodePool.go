@@ -53,7 +53,7 @@ func LookupKubernetesNodePool(ctx *pulumi.Context, args *LookupKubernetesNodePoo
 type LookupKubernetesNodePoolArgs struct {
 	// The node pool's ID, a UUID.
 	Id string `pulumi:"id"`
-	// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId string `pulumi:"kubernetesClusterId"`
 }
 
@@ -61,7 +61,7 @@ type LookupKubernetesNodePoolArgs struct {
 type LookupKubernetesNodePoolResult struct {
 	// The node pool's ID, a UUID.
 	Id string `pulumi:"id"`
-	// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId string `pulumi:"kubernetesClusterId"`
 	// The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
 	Labels interface{} `pulumi:"labels"`
@@ -94,7 +94,7 @@ func LookupKubernetesNodePoolOutput(ctx *pulumi.Context, args LookupKubernetesNo
 type LookupKubernetesNodePoolOutputArgs struct {
 	// The node pool's ID, a UUID.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId pulumi.StringInput `pulumi:"kubernetesClusterId"`
 }
 
@@ -122,7 +122,7 @@ func (o LookupKubernetesNodePoolResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKubernetesNodePoolResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+// The ID of the Kubernetes cluster. Changing it replaces the resource.
 func (o LookupKubernetesNodePoolResultOutput) KubernetesClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKubernetesNodePoolResult) string { return v.KubernetesClusterId }).(pulumi.StringOutput)
 }

@@ -38,7 +38,7 @@ resource "betterstack_postgres_database" "example" {
 
 This object lives under a parent collection, so its parent is part of its address.
 
-- `postgres_id` (String, Required) The ID of the parent this postgres belongs to. Changing it replaces the resource.
+- `postgres_id` (String, Required) The ID of the PostgreSQL instance. Changing it replaces the resource.
 
 ### Required
 

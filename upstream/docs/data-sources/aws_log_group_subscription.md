@@ -22,7 +22,7 @@ data "betterstack_aws_log_group_subscription" "example" {
 
 ### Address
 
-- `source_id` (String, Required) The ID of the parent this source belongs to. Changing it replaces the resource.
+- `source_id` (String, Required) The ID of the `aws` source. Changing it replaces the resource.
 
 ### Required
 

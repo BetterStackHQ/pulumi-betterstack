@@ -130,6 +130,7 @@ namespace Pulumi.BetterStack
     public sealed class GetDashboardTemplateResult
     {
         public readonly ImmutableArray<string> Categories;
+        public readonly object Data;
         public readonly string Description;
         public readonly string Id;
         public readonly string Name;
@@ -138,6 +139,8 @@ namespace Pulumi.BetterStack
         private GetDashboardTemplateResult(
             ImmutableArray<string> categories,
 
+            object data,
+
             string description,
 
             string id,
@@ -145,6 +148,7 @@ namespace Pulumi.BetterStack
             string name)
         {
             Categories = categories;
+            Data = data;
             Description = description;
             Id = id;
             Name = name;

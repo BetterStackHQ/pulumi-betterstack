@@ -71,7 +71,7 @@ type KafkaTopic struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Whether destroying or replacing this kafka topic is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
-	// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+	// The ID of the Kafka cluster. Changing it replaces the resource.
 	KafkaId pulumi.StringOutput `pulumi:"kafkaId"`
 	// The largest message the topic accepts, in bytes, from 1024 to 8388608.
 	MaxMessageBytes pulumi.IntOutput `pulumi:"maxMessageBytes"`
@@ -133,7 +133,7 @@ type kafkaTopicState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// Whether destroying or replacing this kafka topic is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+	// The ID of the Kafka cluster. Changing it replaces the resource.
 	KafkaId *string `pulumi:"kafkaId"`
 	// The largest message the topic accepts, in bytes, from 1024 to 8388608.
 	MaxMessageBytes *int `pulumi:"maxMessageBytes"`
@@ -160,7 +160,7 @@ type KafkaTopicState struct {
 	CreatedAt pulumi.StringPtrInput
 	// Whether destroying or replacing this kafka topic is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
-	// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+	// The ID of the Kafka cluster. Changing it replaces the resource.
 	KafkaId pulumi.StringPtrInput
 	// The largest message the topic accepts, in bytes, from 1024 to 8388608.
 	MaxMessageBytes pulumi.IntPtrInput
@@ -187,7 +187,7 @@ type kafkaTopicArgs struct {
 	CleanupPolicy *string `pulumi:"cleanupPolicy"`
 	// Whether destroying or replacing this kafka topic is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+	// The ID of the Kafka cluster. Changing it replaces the resource.
 	KafkaId string `pulumi:"kafkaId"`
 	// The largest message the topic accepts, in bytes, from 1024 to 8388608.
 	MaxMessageBytes *int `pulumi:"maxMessageBytes"`
@@ -207,7 +207,7 @@ type KafkaTopicArgs struct {
 	CleanupPolicy pulumi.StringPtrInput
 	// Whether destroying or replacing this kafka topic is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
-	// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+	// The ID of the Kafka cluster. Changing it replaces the resource.
 	KafkaId pulumi.StringInput
 	// The largest message the topic accepts, in bytes, from 1024 to 8388608.
 	MaxMessageBytes pulumi.IntPtrInput
@@ -328,7 +328,7 @@ func (o KafkaTopicOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v *KafkaTopic) pulumi.BoolOutput { return v.DeletionProtection }).(pulumi.BoolOutput)
 }
 
-// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+// The ID of the Kafka cluster. Changing it replaces the resource.
 func (o KafkaTopicOutput) KafkaId() pulumi.StringOutput {
 	return o.ApplyT(func(v *KafkaTopic) pulumi.StringOutput { return v.KafkaId }).(pulumi.StringOutput)
 }

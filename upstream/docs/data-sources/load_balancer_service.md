@@ -26,7 +26,7 @@ data "betterstack_load_balancer_service" "example" {
 
 ### Address
 
-- `load_balancer_id` (String, Required) The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+- `load_balancer_id` (String, Required) The ID of the load balancer. Changing it replaces the resource.
 
 ### Required
 

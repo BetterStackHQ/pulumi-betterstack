@@ -409,7 +409,11 @@ func (e envelope) resolveRelationship(link interface{}, included []interface{}) 
 	case map[string]interface{}:
 		return e.resolveRef(data, included)
 	case []interface{}:
+		// An empty to-many linkage is a known empty list (nobody on call), never an absent value.
 		out := make([]interface{}, 0, len(data))
+		if len(data) == 0 {
+			return out, true
+		}
 		for _, ref := range data {
 			m, ok := ref.(map[string]interface{})
 			if !ok {
@@ -1185,6 +1189,12 @@ func (c *Client) GetDataSource(ctx context.Context, b *apiBinding, vars map[stri
 		return nil, false, err
 	}
 	return out, true, nil
+}
+
+// SupplementListed runs the data-source-only reads of a record found through a list, addressed by
+// the record's own id.
+func (c *Client) SupplementListed(ctx context.Context, b *apiBinding, out map[string]interface{}) error {
+	return c.supplement(ctx, b, map[string]string{b.IDKey: stringifyScalar(out[b.IDKey])}, out, b.DataSourceReads)
 }
 
 func (c *Client) supplement(ctx context.Context, b *apiBinding, vars map[string]string, out map[string]interface{}, reads []supplementalRead) error {

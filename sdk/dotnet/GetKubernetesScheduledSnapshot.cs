@@ -97,7 +97,7 @@ namespace Pulumi.BetterStack
         public string Id { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+        /// The ID of the Kubernetes cluster. Changing it replaces the resource.
         /// </summary>
         [Input("kubernetesClusterId", required: true)]
         public string KubernetesClusterId { get; set; } = null!;
@@ -117,7 +117,7 @@ namespace Pulumi.BetterStack
         public Input<string> Id { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+        /// The ID of the Kubernetes cluster. Changing it replaces the resource.
         /// </summary>
         [Input("kubernetesClusterId", required: true)]
         public Input<string> KubernetesClusterId { get; set; } = null!;
@@ -145,7 +145,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the parent this kubernetes cluster belongs to. Changing it replaces the resource.
+        /// The ID of the Kubernetes cluster. Changing it replaces the resource.
         /// </summary>
         public readonly string KubernetesClusterId;
         /// <summary>

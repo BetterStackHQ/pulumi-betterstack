@@ -53,7 +53,7 @@ func LookupLoadBalancerTarget(ctx *pulumi.Context, args *LookupLoadBalancerTarge
 type LookupLoadBalancerTargetArgs struct {
 	// The target's ID.
 	Id string `pulumi:"id"`
-	// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+	// The ID of the load balancer. Changing it replaces the resource.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
 }
 
@@ -63,7 +63,7 @@ type LookupLoadBalancerTargetResult struct {
 	CreatedAt string `pulumi:"createdAt"`
 	// The target's ID.
 	Id string `pulumi:"id"`
-	// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+	// The ID of the load balancer. Changing it replaces the resource.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
 	// The tags a server must have to receive traffic, as string pairs. A server must have every pair.
 	Selector interface{} `pulumi:"selector"`
@@ -86,7 +86,7 @@ func LookupLoadBalancerTargetOutput(ctx *pulumi.Context, args LookupLoadBalancer
 type LookupLoadBalancerTargetOutputArgs struct {
 	// The target's ID.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+	// The ID of the load balancer. Changing it replaces the resource.
 	LoadBalancerId pulumi.StringInput `pulumi:"loadBalancerId"`
 }
 
@@ -119,7 +119,7 @@ func (o LookupLoadBalancerTargetResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupLoadBalancerTargetResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the parent this load balancer belongs to. Changing it replaces the resource.
+// The ID of the load balancer. Changing it replaces the resource.
 func (o LookupLoadBalancerTargetResultOutput) LoadBalancerId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupLoadBalancerTargetResult) string { return v.LoadBalancerId }).(pulumi.StringOutput)
 }

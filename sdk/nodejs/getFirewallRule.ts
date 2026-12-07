@@ -32,7 +32,7 @@ export function getFirewallRule(args: GetFirewallRuleArgs, opts?: pulumi.InvokeO
  */
 export interface GetFirewallRuleArgs {
     /**
-     * The ID of the parent this firewall belongs to. Changing it replaces the resource.
+     * The ID of the firewall the rule belongs to. Changing it replaces the resource.
      */
     firewallId: string;
     /**
@@ -50,7 +50,7 @@ export interface GetFirewallRuleResult {
      */
     readonly direction: string;
     /**
-     * The ID of the parent this firewall belongs to. Changing it replaces the resource.
+     * The ID of the firewall the rule belongs to. Changing it replaces the resource.
      */
     readonly firewallId: string;
     /**
@@ -102,7 +102,7 @@ export function getFirewallRuleOutput(args: GetFirewallRuleOutputArgs, opts?: pu
  */
 export interface GetFirewallRuleOutputArgs {
     /**
-     * The ID of the parent this firewall belongs to. Changing it replaces the resource.
+     * The ID of the firewall the rule belongs to. Changing it replaces the resource.
      */
     firewallId: pulumi.Input<string>;
     /**

@@ -53,7 +53,7 @@ func LookupKafkaTopic(ctx *pulumi.Context, args *LookupKafkaTopicArgs, opts ...p
 type LookupKafkaTopicArgs struct {
 	// The topic's ID, a UUID. Get, update and delete a topic by this ID, never by its name.
 	Id string `pulumi:"id"`
-	// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+	// The ID of the Kafka cluster. Changing it replaces the resource.
 	KafkaId string `pulumi:"kafkaId"`
 }
 
@@ -69,7 +69,7 @@ type LookupKafkaTopicResult struct {
 	DeletionProtection bool `pulumi:"deletionProtection"`
 	// The topic's ID, a UUID. Get, update and delete a topic by this ID, never by its name.
 	Id string `pulumi:"id"`
-	// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+	// The ID of the Kafka cluster. Changing it replaces the resource.
 	KafkaId string `pulumi:"kafkaId"`
 	// The largest message the topic accepts, in bytes, from 1024 to 8388608.
 	MaxMessageBytes int `pulumi:"maxMessageBytes"`
@@ -96,7 +96,7 @@ func LookupKafkaTopicOutput(ctx *pulumi.Context, args LookupKafkaTopicOutputArgs
 type LookupKafkaTopicOutputArgs struct {
 	// The topic's ID, a UUID. Get, update and delete a topic by this ID, never by its name.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+	// The ID of the Kafka cluster. Changing it replaces the resource.
 	KafkaId pulumi.StringInput `pulumi:"kafkaId"`
 }
 
@@ -144,7 +144,7 @@ func (o LookupKafkaTopicResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKafkaTopicResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+// The ID of the Kafka cluster. Changing it replaces the resource.
 func (o LookupKafkaTopicResultOutput) KafkaId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKafkaTopicResult) string { return v.KafkaId }).(pulumi.StringOutput)
 }

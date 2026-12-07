@@ -27,7 +27,7 @@ class KafkaUserArgs:
         """
         The set of arguments for constructing a KafkaUser resource.
 
-        :param pulumi.Input[_builtins.str] kafka_id: The ID of the parent this kafka belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] kafka_id: The ID of the Kafka cluster. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] username: The name clients sign in with, unique in the cluster, up to 64 lowercase letters, digits, hyphens and underscores, starting with a letter or digit. Can't start with 'betterstack'.
         :param pulumi.Input[Sequence[pulumi.Input['KafkaUserPrivilegeArgs']]] privileges: The topics the user can use and what it can do on them, up to 25 entries. A user with no privileges has an empty list.
         """
@@ -40,7 +40,7 @@ class KafkaUserArgs:
     @pulumi.getter(name="kafkaId")
     def kafka_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the parent this kafka belongs to. Changing it replaces the resource.
+        The ID of the Kafka cluster. Changing it replaces the resource.
         """
         return pulumi.get(self, "kafka_id")
 
@@ -87,7 +87,7 @@ class _KafkaUserState:
 
         :param pulumi.Input[_builtins.str] created_at: When the user was created.
         :param pulumi.Input[_builtins.bool] default_user: Whether this is the cluster's 'default' user, which every cluster comes with. You can't delete the 'default' user, but you can change its privileges.
-        :param pulumi.Input[_builtins.str] kafka_id: The ID of the parent this kafka belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] kafka_id: The ID of the Kafka cluster. Changing it replaces the resource.
         :param pulumi.Input[Sequence[pulumi.Input['KafkaUserPrivilegeArgs']]] privileges: The topics the user can use and what it can do on them, up to 25 entries. A user with no privileges has an empty list.
         :param pulumi.Input[_builtins.str] updated_at: When the user was last updated.
         :param pulumi.Input[_builtins.str] username: The name clients sign in with, unique in the cluster, up to 64 lowercase letters, digits, hyphens and underscores, starting with a letter or digit. Can't start with 'betterstack'.
@@ -133,7 +133,7 @@ class _KafkaUserState:
     @pulumi.getter(name="kafkaId")
     def kafka_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the parent this kafka belongs to. Changing it replaces the resource.
+        The ID of the Kafka cluster. Changing it replaces the resource.
         """
         return pulumi.get(self, "kafka_id")
 
@@ -219,7 +219,7 @@ class KafkaUser(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] kafka_id: The ID of the parent this kafka belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] kafka_id: The ID of the Kafka cluster. Changing it replaces the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['KafkaUserPrivilegeArgs', 'KafkaUserPrivilegeArgsDict', 'outputs.KafkaUserPrivilege']]]] privileges: The topics the user can use and what it can do on them, up to 25 entries. A user with no privileges has an empty list.
         :param pulumi.Input[_builtins.str] username: The name clients sign in with, unique in the cluster, up to 64 lowercase letters, digits, hyphens and underscores, starting with a letter or digit. Can't start with 'betterstack'.
         """
@@ -320,7 +320,7 @@ class KafkaUser(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: When the user was created.
         :param pulumi.Input[_builtins.bool] default_user: Whether this is the cluster's 'default' user, which every cluster comes with. You can't delete the 'default' user, but you can change its privileges.
-        :param pulumi.Input[_builtins.str] kafka_id: The ID of the parent this kafka belongs to. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] kafka_id: The ID of the Kafka cluster. Changing it replaces the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['KafkaUserPrivilegeArgs', 'KafkaUserPrivilegeArgsDict', 'outputs.KafkaUserPrivilege']]]] privileges: The topics the user can use and what it can do on them, up to 25 entries. A user with no privileges has an empty list.
         :param pulumi.Input[_builtins.str] updated_at: When the user was last updated.
         :param pulumi.Input[_builtins.str] username: The name clients sign in with, unique in the cluster, up to 64 lowercase letters, digits, hyphens and underscores, starting with a letter or digit. Can't start with 'betterstack'.
@@ -357,7 +357,7 @@ class KafkaUser(pulumi.CustomResource):
     @pulumi.getter(name="kafkaId")
     def kafka_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the parent this kafka belongs to. Changing it replaces the resource.
+        The ID of the Kafka cluster. Changing it replaces the resource.
         """
         return pulumi.get(self, "kafka_id")
 

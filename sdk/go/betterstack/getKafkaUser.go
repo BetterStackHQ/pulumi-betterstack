@@ -53,7 +53,7 @@ func LookupKafkaUser(ctx *pulumi.Context, args *LookupKafkaUserArgs, opts ...pul
 type LookupKafkaUserArgs struct {
 	// The user's ID, a UUID. Requests for one user use this ID, never the `username`.
 	Id string `pulumi:"id"`
-	// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+	// The ID of the Kafka cluster. Changing it replaces the resource.
 	KafkaId string `pulumi:"kafkaId"`
 }
 
@@ -65,7 +65,7 @@ type LookupKafkaUserResult struct {
 	DefaultUser bool `pulumi:"defaultUser"`
 	// The user's ID, a UUID. Requests for one user use this ID, never the `username`.
 	Id string `pulumi:"id"`
-	// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+	// The ID of the Kafka cluster. Changing it replaces the resource.
 	KafkaId string `pulumi:"kafkaId"`
 	// The topics the user can use and what it can do on them, up to 25 entries. A user with no privileges has an empty list.
 	Privileges []GetKafkaUserPrivilege `pulumi:"privileges"`
@@ -84,7 +84,7 @@ func LookupKafkaUserOutput(ctx *pulumi.Context, args LookupKafkaUserOutputArgs, 
 type LookupKafkaUserOutputArgs struct {
 	// The user's ID, a UUID. Requests for one user use this ID, never the `username`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+	// The ID of the Kafka cluster. Changing it replaces the resource.
 	KafkaId pulumi.StringInput `pulumi:"kafkaId"`
 }
 
@@ -122,7 +122,7 @@ func (o LookupKafkaUserResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKafkaUserResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the parent this kafka belongs to. Changing it replaces the resource.
+// The ID of the Kafka cluster. Changing it replaces the resource.
 func (o LookupKafkaUserResultOutput) KafkaId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKafkaUserResult) string { return v.KafkaId }).(pulumi.StringOutput)
 }
