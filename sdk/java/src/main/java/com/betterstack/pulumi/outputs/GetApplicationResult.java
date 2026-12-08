@@ -25,6 +25,7 @@ public final class GetApplicationResult {
     private GetApplicationCustomBucket customBucket;
     private String dataRegion;
     private Boolean deletionProtection;
+    private String dsn;
     private Integer errorsRetention;
     private String githubRepositoryName;
     private String gitlabRepositoryName;
@@ -80,6 +81,9 @@ public final class GetApplicationResult {
     }
     public Boolean deletionProtection() {
         return this.deletionProtection;
+    }
+    public String dsn() {
+        return this.dsn;
     }
     public Integer errorsRetention() {
         return this.errorsRetention;
@@ -181,6 +185,7 @@ public final class GetApplicationResult {
         private GetApplicationCustomBucket customBucket;
         private String dataRegion;
         private Boolean deletionProtection;
+        private String dsn;
         private Integer errorsRetention;
         private String githubRepositoryName;
         private String gitlabRepositoryName;
@@ -220,6 +225,7 @@ public final class GetApplicationResult {
     	      this.customBucket = defaults.customBucket;
     	      this.dataRegion = defaults.dataRegion;
     	      this.deletionProtection = defaults.deletionProtection;
+    	      this.dsn = defaults.dsn;
     	      this.errorsRetention = defaults.errorsRetention;
     	      this.githubRepositoryName = defaults.githubRepositoryName;
     	      this.gitlabRepositoryName = defaults.gitlabRepositoryName;
@@ -319,6 +325,14 @@ public final class GetApplicationResult {
               throw new MissingRequiredPropertyException("GetApplicationResult", "deletionProtection");
             }
             this.deletionProtection = deletionProtection;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder dsn(String dsn) {
+            if (dsn == null) {
+              throw new MissingRequiredPropertyException("GetApplicationResult", "dsn");
+            }
+            this.dsn = dsn;
             return this;
         }
         @CustomType.Setter
@@ -551,6 +565,7 @@ public final class GetApplicationResult {
             _resultValue.customBucket = customBucket;
             _resultValue.dataRegion = dataRegion;
             _resultValue.deletionProtection = deletionProtection;
+            _resultValue.dsn = dsn;
             _resultValue.errorsRetention = errorsRetention;
             _resultValue.githubRepositoryName = githubRepositoryName;
             _resultValue.gitlabRepositoryName = gitlabRepositoryName;

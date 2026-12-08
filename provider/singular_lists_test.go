@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/betterstackhq/terraform-provider-betterstack/pkg/shim"
+	"github.com/betterstackhq/terraform-provider-betterstack/v2/pkg/shim"
 	"github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfbridge"
 	tfshim "github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfshim"
 	"github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfshim/walk"

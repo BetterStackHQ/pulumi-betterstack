@@ -66,7 +66,7 @@ func TestNoByFieldIsPluralizedIntoIes(t *testing.T) {
 // orderBy, so a program's outputs hold the blocks the API returned.
 func TestQueryGroupByReachesTheProgramAsGroupBy(t *testing.T) {
 	mux := http.NewServeMux()
-	mux.HandleFunc("/api/v3/explorations", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/api/v4/explorations", func(w http.ResponseWriter, r *http.Request) {
 		var body map[string]interface{}
 		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 			http.Error(w, "invalid body", http.StatusBadRequest)

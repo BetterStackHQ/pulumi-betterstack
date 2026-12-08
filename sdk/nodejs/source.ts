@@ -103,7 +103,7 @@ export class Source extends pulumi.CustomResource {
      */
     declare public readonly customBucket: pulumi.Output<outputs.SourceCustomBucket | undefined>;
     /**
-     * The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
+     * The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region. A DigitalOcean source must be in the EU, so leave `dataRegion` out or set it to 'europe'.
      */
     declare public readonly dataRegion: pulumi.Output<string>;
     /**
@@ -122,6 +122,10 @@ export class Source extends pulumi.CustomResource {
      * Whether ingestion is paused for this source. Defaults to false.
      */
     declare public readonly ingestingPaused: pulumi.Output<boolean>;
+    /**
+     * Link to the installation guide for the source's platform, with the steps to send it data. null for a platform without a guide.
+     */
+    declare public /*out*/ readonly installationGuideUrl: pulumi.Output<string>;
     /**
      * The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive logs.
      */
@@ -242,6 +246,7 @@ export class Source extends pulumi.CustomResource {
             resourceInputs["gcpMetricsFilters"] = state?.gcpMetricsFilters;
             resourceInputs["ingestingHost"] = state?.ingestingHost;
             resourceInputs["ingestingPaused"] = state?.ingestingPaused;
+            resourceInputs["installationGuideUrl"] = state?.installationGuideUrl;
             resourceInputs["liveTailPattern"] = state?.liveTailPattern;
             resourceInputs["liveTailPatternSpans"] = state?.liveTailPatternSpans;
             resourceInputs["logsRetention"] = state?.logsRetention;
@@ -301,6 +306,7 @@ export class Source extends pulumi.CustomResource {
             resourceInputs["cluster"] = undefined /*out*/;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["ingestingHost"] = undefined /*out*/;
+            resourceInputs["installationGuideUrl"] = undefined /*out*/;
             resourceInputs["parentSourceId"] = undefined /*out*/;
             resourceInputs["queryCollections"] = undefined /*out*/;
             resourceInputs["sourceTypes"] = undefined /*out*/;
@@ -341,7 +347,7 @@ export interface SourceState {
      */
     customBucket?: pulumi.Input<inputs.SourceCustomBucket | undefined>;
     /**
-     * The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
+     * The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region. A DigitalOcean source must be in the EU, so leave `dataRegion` out or set it to 'europe'.
      */
     dataRegion?: pulumi.Input<string | undefined>;
     /**
@@ -360,6 +366,10 @@ export interface SourceState {
      * Whether ingestion is paused for this source. Defaults to false.
      */
     ingestingPaused?: pulumi.Input<boolean | undefined>;
+    /**
+     * Link to the installation guide for the source's platform, with the steps to send it data. null for a platform without a guide.
+     */
+    installationGuideUrl?: pulumi.Input<string | undefined>;
     /**
      * The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive logs.
      */
@@ -475,7 +485,7 @@ export interface SourceArgs {
      */
     customBucket?: pulumi.Input<inputs.SourceCustomBucket | undefined>;
     /**
-     * The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
+     * The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region. A DigitalOcean source must be in the EU, so leave `dataRegion` out or set it to 'europe'.
      */
     dataRegion?: pulumi.Input<string | undefined>;
     /**

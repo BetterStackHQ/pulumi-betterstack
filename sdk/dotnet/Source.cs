@@ -108,7 +108,7 @@ namespace Pulumi.BetterStack
         public Output<Outputs.SourceCustomBucket?> CustomBucket { get; private set; } = null!;
 
         /// <summary>
-        /// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
+        /// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region. A DigitalOcean source must be in the EU, so leave `DataRegion` out or set it to 'europe'.
         /// </summary>
         [Output("dataRegion")]
         public Output<string> DataRegion { get; private set; } = null!;
@@ -136,6 +136,12 @@ namespace Pulumi.BetterStack
         /// </summary>
         [Output("ingestingPaused")]
         public Output<bool> IngestingPaused { get; private set; } = null!;
+
+        /// <summary>
+        /// Link to the installation guide for the source's platform, with the steps to send it data. null for a platform without a guide.
+        /// </summary>
+        [Output("installationGuideUrl")]
+        public Output<string> InstallationGuideUrl { get; private set; } = null!;
 
         /// <summary>
         /// The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive logs.
@@ -364,7 +370,7 @@ namespace Pulumi.BetterStack
         public Input<Inputs.SourceCustomBucketArgs>? CustomBucket { get; set; }
 
         /// <summary>
-        /// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
+        /// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region. A DigitalOcean source must be in the EU, so leave `DataRegion` out or set it to 'europe'.
         /// </summary>
         [Input("dataRegion")]
         public Input<string>? DataRegion { get; set; }
@@ -574,7 +580,7 @@ namespace Pulumi.BetterStack
         public Input<Inputs.SourceCustomBucketGetArgs>? CustomBucket { get; set; }
 
         /// <summary>
-        /// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
+        /// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region. A DigitalOcean source must be in the EU, so leave `DataRegion` out or set it to 'europe'.
         /// </summary>
         [Input("dataRegion")]
         public Input<string>? DataRegion { get; set; }
@@ -608,6 +614,12 @@ namespace Pulumi.BetterStack
         /// </summary>
         [Input("ingestingPaused")]
         public Input<bool>? IngestingPaused { get; set; }
+
+        /// <summary>
+        /// Link to the installation guide for the source's platform, with the steps to send it data. null for a platform without a guide.
+        /// </summary>
+        [Input("installationGuideUrl")]
+        public Input<string>? InstallationGuideUrl { get; set; }
 
         /// <summary>
         /// The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive logs.

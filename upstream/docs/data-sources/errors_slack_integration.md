@@ -29,7 +29,7 @@ data "betterstack_errors_slack_integration" "example" {
 
 ### Read-Only
 
-- `applications` (Attributes List) Applications whose errors this integration posts, each with its environments. Empty means any application. An update replaces the whole list. (see [below for nested schema](#nestedatt--applications))
+- `applications` (Attributes Set) Applications whose errors this integration posts, each with its environments. Empty means any application. An update replaces the whole list. (see [below for nested schema](#nestedatt--applications))
 - `notifications` (Attributes) Which events post to the channel, as under **Notify me when** in the web app. An update changes only the toggles sent. (see [below for nested schema](#nestedatt--notifications))
 - `occurrence_threshold_count` (Number) Number of occurrences for `notifications.occurrence_threshold`. A positive whole number.
 - `occurrence_threshold_interval` (String) Time window for `notifications.occurrence_threshold`. Valid values: `minute`, `hour`, `day`, `week`.

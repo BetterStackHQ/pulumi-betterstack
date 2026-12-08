@@ -101,14 +101,14 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
+     * The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region. A DigitalOcean source must be in the EU, so leave `dataRegion` out or set it to &#39;europe&#39;.
      * 
      */
     @Import(name="dataRegion")
     private @Nullable Output<String> dataRegion;
 
     /**
-     * @return The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
+     * @return The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region. A DigitalOcean source must be in the EU, so leave `dataRegion` out or set it to &#39;europe&#39;.
      * 
      */
     public Optional<Output<String>> dataRegion() {
@@ -173,6 +173,21 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<Boolean>> ingestingPaused() {
         return Optional.ofNullable(this.ingestingPaused);
+    }
+
+    /**
+     * Link to the installation guide for the source&#39;s platform, with the steps to send it data. null for a platform without a guide.
+     * 
+     */
+    @Import(name="installationGuideUrl")
+    private @Nullable Output<String> installationGuideUrl;
+
+    /**
+     * @return Link to the installation guide for the source&#39;s platform, with the steps to send it data. null for a platform without a guide.
+     * 
+     */
+    public Optional<Output<String>> installationGuideUrl() {
+        return Optional.ofNullable(this.installationGuideUrl);
     }
 
     /**
@@ -548,6 +563,7 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
         this.gcpMetricsFilters = $.gcpMetricsFilters;
         this.ingestingHost = $.ingestingHost;
         this.ingestingPaused = $.ingestingPaused;
+        this.installationGuideUrl = $.installationGuideUrl;
         this.liveTailPattern = $.liveTailPattern;
         this.liveTailPatternSpans = $.liveTailPatternSpans;
         this.logsRetention = $.logsRetention;
@@ -718,7 +734,7 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataRegion The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
+         * @param dataRegion The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region. A DigitalOcean source must be in the EU, so leave `dataRegion` out or set it to &#39;europe&#39;.
          * 
          * @return builder
          * 
@@ -729,7 +745,7 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataRegion The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
+         * @param dataRegion The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region. A DigitalOcean source must be in the EU, so leave `dataRegion` out or set it to &#39;europe&#39;.
          * 
          * @return builder
          * 
@@ -830,6 +846,27 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder ingestingPaused(Boolean ingestingPaused) {
             return ingestingPaused(Output.of(ingestingPaused));
+        }
+
+        /**
+         * @param installationGuideUrl Link to the installation guide for the source&#39;s platform, with the steps to send it data. null for a platform without a guide.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder installationGuideUrl(@Nullable Output<String> installationGuideUrl) {
+            $.installationGuideUrl = installationGuideUrl;
+            return this;
+        }
+
+        /**
+         * @param installationGuideUrl Link to the installation guide for the source&#39;s platform, with the steps to send it data. null for a platform without a guide.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder installationGuideUrl(String installationGuideUrl) {
+            return installationGuideUrl(Output.of(installationGuideUrl));
         }
 
         /**

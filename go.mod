@@ -3,7 +3,7 @@ module github.com/betterstackhq/pulumi-betterstack
 go 1.26.10
 
 require (
-	github.com/betterstackhq/terraform-provider-betterstack v0.0.0
+	github.com/betterstackhq/terraform-provider-betterstack/v2 v2.0.0
 	github.com/hashicorp/terraform-plugin-framework v1.19.0
 	github.com/hashicorp/terraform-plugin-go v0.31.0
 	github.com/pulumi/inflector v0.2.1
@@ -247,4 +247,4 @@ require (
 	lukechampine.com/frand v1.5.1 // indirect
 )
 
-replace github.com/betterstackhq/terraform-provider-betterstack => ./upstream
+replace github.com/betterstackhq/terraform-provider-betterstack/v2 => ./upstream

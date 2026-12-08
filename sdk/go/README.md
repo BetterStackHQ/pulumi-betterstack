@@ -3,7 +3,7 @@
 A Pulumi package for managing Cloud, errors, incidents and telemetry resources in Better Stack.
 
 ```bash
-go get github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack
+go get github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack
 ```
 
 Docs, with an example in every language: [Pulumi Registry](https://www.pulumi.com/registry/packages/betterstack/). Report bugs and

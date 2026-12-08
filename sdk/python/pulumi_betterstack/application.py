@@ -422,6 +422,7 @@ class _ApplicationState:
                  custom_bucket: pulumi.Input[Optional['ApplicationCustomBucketArgs']] = None,
                  data_region: pulumi.Input[Optional[_builtins.str]] = None,
                  deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+                 dsn: pulumi.Input[Optional[_builtins.str]] = None,
                  errors_retention: pulumi.Input[Optional[_builtins.int]] = None,
                  github_repository_name: pulumi.Input[Optional[_builtins.str]] = None,
                  gitlab_repository_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -460,6 +461,7 @@ class _ApplicationState:
         :param pulumi.Input['ApplicationCustomBucketArgs'] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the application uses Better Stack storage. Changing only `access_key_id` and `secret_access_key` rotates the bucket's key pair. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
         :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlate_with_source_id` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
+        :param pulumi.Input[_builtins.str] dsn: The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         :param pulumi.Input[_builtins.int] errors_retention: Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
         :param pulumi.Input[_builtins.str] github_repository_name: The linked GitHub repository for source-code mapping, as `owner/name`, such as `acme/web`. Connect it to your team with the [GitHub integration](https://betterstack.com/docs/errors/integrations/github/) first. Set it to an empty string to disconnect it. Can't be set together with `gitlab_repository_name`.
         :param pulumi.Input[_builtins.str] gitlab_repository_name: The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from your connected repositories. Set it to an empty string to disconnect it. Can't be set together with `github_repository_name`.
@@ -478,7 +480,7 @@ class _ApplicationState:
         :param pulumi.Input[_builtins.str] table_name: The application's table name, which identifies its data in SQL queries.
         :param pulumi.Input[_builtins.str] team_id: The team that owns the application, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the application.
-        :param pulumi.Input[_builtins.str] token: Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        :param pulumi.Input[_builtins.str] token: The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         :param pulumi.Input[_builtins.str] updated_at: When the application was last updated.
         :param pulumi.Input[_builtins.str] vrl_transformation_exceptions: The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping, which groups exceptions by error name and call stack on most platforms. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
         :param pulumi.Input[_builtins.str] vrl_transformation_logs: The VRL program applied to logs collected alongside errors, during ingestion. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/). Set it to an empty string to remove it.
@@ -505,6 +507,8 @@ class _ApplicationState:
             pulumi.set(__self__, "data_region", data_region)
         if deletion_protection is not None:
             pulumi.set(__self__, "deletion_protection", deletion_protection)
+        if dsn is not None:
+            pulumi.set(__self__, "dsn", dsn)
         if errors_retention is not None:
             pulumi.set(__self__, "errors_retention", errors_retention)
         if github_repository_name is not None:
@@ -665,6 +669,18 @@ class _ApplicationState:
     @deletion_protection.setter
     def deletion_protection(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "deletion_protection", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def dsn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        """
+        return pulumi.get(self, "dsn")
+
+    @dsn.setter
+    def dsn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "dsn", value)
 
     @_builtins.property
     @pulumi.getter(name="errorsRetention")
@@ -886,7 +902,7 @@ class _ApplicationState:
     @pulumi.getter
     def token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         """
         return pulumi.get(self, "token")
 
@@ -1242,6 +1258,7 @@ class Application(pulumi.CustomResource):
             __props__.__dict__["vrl_transformation_web_events"] = vrl_transformation_web_events
             __props__.__dict__["web_events_retention"] = web_events_retention
             __props__.__dict__["created_at"] = None
+            __props__.__dict__["dsn"] = None
             __props__.__dict__["ingesting_host"] = None
             __props__.__dict__["js_tag_own_domain_status"] = None
             __props__.__dict__["js_tag_token"] = None
@@ -1252,7 +1269,7 @@ class Application(pulumi.CustomResource):
             __props__.__dict__["team_name"] = None
             __props__.__dict__["token"] = None
             __props__.__dict__["updated_at"] = None
-        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["jsTagToken", "token"])
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["dsn", "jsTagToken", "token"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(Application, __self__).__init__(
             'betterstack:index/application:Application',
@@ -1273,6 +1290,7 @@ class Application(pulumi.CustomResource):
             custom_bucket: pulumi.Input[Optional[Union['ApplicationCustomBucketArgs', 'ApplicationCustomBucketArgsDict', 'outputs.ApplicationCustomBucket']]] = None,
             data_region: pulumi.Input[Optional[_builtins.str]] = None,
             deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+            dsn: pulumi.Input[Optional[_builtins.str]] = None,
             errors_retention: pulumi.Input[Optional[_builtins.int]] = None,
             github_repository_name: pulumi.Input[Optional[_builtins.str]] = None,
             gitlab_repository_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1315,6 +1333,7 @@ class Application(pulumi.CustomResource):
         :param pulumi.Input[Union['ApplicationCustomBucketArgs', 'ApplicationCustomBucketArgsDict', 'outputs.ApplicationCustomBucket']] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the application uses Better Stack storage. Changing only `access_key_id` and `secret_access_key` rotates the bucket's key pair. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
         :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlate_with_source_id` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
+        :param pulumi.Input[_builtins.str] dsn: The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         :param pulumi.Input[_builtins.int] errors_retention: Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
         :param pulumi.Input[_builtins.str] github_repository_name: The linked GitHub repository for source-code mapping, as `owner/name`, such as `acme/web`. Connect it to your team with the [GitHub integration](https://betterstack.com/docs/errors/integrations/github/) first. Set it to an empty string to disconnect it. Can't be set together with `gitlab_repository_name`.
         :param pulumi.Input[_builtins.str] gitlab_repository_name: The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from your connected repositories. Set it to an empty string to disconnect it. Can't be set together with `github_repository_name`.
@@ -1333,7 +1352,7 @@ class Application(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] table_name: The application's table name, which identifies its data in SQL queries.
         :param pulumi.Input[_builtins.str] team_id: The team that owns the application, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the application.
-        :param pulumi.Input[_builtins.str] token: Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        :param pulumi.Input[_builtins.str] token: The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         :param pulumi.Input[_builtins.str] updated_at: When the application was last updated.
         :param pulumi.Input[_builtins.str] vrl_transformation_exceptions: The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping, which groups exceptions by error name and call stack on most platforms. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
         :param pulumi.Input[_builtins.str] vrl_transformation_logs: The VRL program applied to logs collected alongside errors, during ingestion. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/). Set it to an empty string to remove it.
@@ -1355,6 +1374,7 @@ class Application(pulumi.CustomResource):
         __props__.__dict__["custom_bucket"] = custom_bucket
         __props__.__dict__["data_region"] = data_region
         __props__.__dict__["deletion_protection"] = deletion_protection
+        __props__.__dict__["dsn"] = dsn
         __props__.__dict__["errors_retention"] = errors_retention
         __props__.__dict__["github_repository_name"] = github_repository_name
         __props__.__dict__["gitlab_repository_name"] = gitlab_repository_name
@@ -1454,6 +1474,14 @@ class Application(pulumi.CustomResource):
         Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         """
         return pulumi.get(self, "deletion_protection")
+
+    @_builtins.property
+    @pulumi.getter
+    def dsn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        """
+        return pulumi.get(self, "dsn")
 
     @_builtins.property
     @pulumi.getter(name="errorsRetention")
@@ -1603,7 +1631,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter
     def token(self) -> pulumi.Output[_builtins.str]:
         """
-        Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         """
         return pulumi.get(self, "token")
 

@@ -3,7 +3,7 @@ package provider
 import (
 	"strings"
 
-	"github.com/betterstackhq/terraform-provider-betterstack/pkg/shim"
+	"github.com/betterstackhq/terraform-provider-betterstack/v2/pkg/shim"
 	"github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfbridge"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
 )

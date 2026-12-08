@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack/internal"
+	"github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -20,7 +20,7 @@ import (
 //
 // import (
 //
-//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack"
+//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -75,6 +75,7 @@ type LookupSourceResult struct {
 	Id                             string                         `pulumi:"id"`
 	IngestingHost                  string                         `pulumi:"ingestingHost"`
 	IngestingPaused                bool                           `pulumi:"ingestingPaused"`
+	InstallationGuideUrl           string                         `pulumi:"installationGuideUrl"`
 	LiveTailPattern                string                         `pulumi:"liveTailPattern"`
 	LiveTailPatternSpans           string                         `pulumi:"liveTailPatternSpans"`
 	LogsRetention                  int                            `pulumi:"logsRetention"`
@@ -175,6 +176,10 @@ func (o LookupSourceResultOutput) IngestingHost() pulumi.StringOutput {
 
 func (o LookupSourceResultOutput) IngestingPaused() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupSourceResult) bool { return v.IngestingPaused }).(pulumi.BoolOutput)
+}
+
+func (o LookupSourceResultOutput) InstallationGuideUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupSourceResult) string { return v.InstallationGuideUrl }).(pulumi.StringOutput)
 }
 
 func (o LookupSourceResultOutput) LiveTailPattern() pulumi.StringOutput {

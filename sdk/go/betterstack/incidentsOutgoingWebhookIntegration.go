@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack/internal"
+	"github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -23,7 +23,7 @@ import (
 //
 // import (
 //
-//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack"
+//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -51,7 +51,7 @@ import (
 //
 // import (
 //
-//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack"
+//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -103,7 +103,7 @@ import (
 //
 // import (
 //
-//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack"
+//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -170,7 +170,7 @@ type IncidentsOutgoingWebhookIntegration struct {
 	OnIncidentResolved pulumi.BoolOutput `pulumi:"onIncidentResolved"`
 	// Whether to send the webhook when an incident starts. Only for an 'incident_change' webhook. Defaults to true.
 	OnIncidentStarted pulumi.BoolOutput `pulumi:"onIncidentStarted"`
-	// Whether the integration is paused. A paused integration sends no webhooks.
+	// Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
 	Paused pulumi.BoolOutput `pulumi:"paused"`
 	// Team that owns this integration, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
@@ -238,7 +238,7 @@ type incidentsOutgoingWebhookIntegrationState struct {
 	OnIncidentResolved *bool `pulumi:"onIncidentResolved"`
 	// Whether to send the webhook when an incident starts. Only for an 'incident_change' webhook. Defaults to true.
 	OnIncidentStarted *bool `pulumi:"onIncidentStarted"`
-	// Whether the integration is paused. A paused integration sends no webhooks.
+	// Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
 	Paused *bool `pulumi:"paused"`
 	// Team that owns this integration, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
@@ -271,7 +271,7 @@ type IncidentsOutgoingWebhookIntegrationState struct {
 	OnIncidentResolved pulumi.BoolPtrInput
 	// Whether to send the webhook when an incident starts. Only for an 'incident_change' webhook. Defaults to true.
 	OnIncidentStarted pulumi.BoolPtrInput
-	// Whether the integration is paused. A paused integration sends no webhooks.
+	// Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
 	Paused pulumi.BoolPtrInput
 	// Team that owns this integration, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
@@ -306,6 +306,8 @@ type incidentsOutgoingWebhookIntegrationArgs struct {
 	OnIncidentResolved *bool `pulumi:"onIncidentResolved"`
 	// Whether to send the webhook when an incident starts. Only for an 'incident_change' webhook. Defaults to true.
 	OnIncidentStarted *bool `pulumi:"onIncidentStarted"`
+	// Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
+	Paused *bool `pulumi:"paused"`
 	// Team that owns this integration, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
 	// What triggers the webhook. Fixed once the integration is created. 'incident_change': Sends the webhook when an incident starts, is acknowledged, resolved or reopened, or gets a comment. 'on_call_change': Sends the webhook when the person on call changes, or when their holiday starts or ends during their shift. 'monitor_change': Sends the webhook when a monitor is created, updated, paused, unpaused or removed.
@@ -334,6 +336,8 @@ type IncidentsOutgoingWebhookIntegrationArgs struct {
 	OnIncidentResolved pulumi.BoolPtrInput
 	// Whether to send the webhook when an incident starts. Only for an 'incident_change' webhook. Defaults to true.
 	OnIncidentStarted pulumi.BoolPtrInput
+	// Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
+	Paused pulumi.BoolPtrInput
 	// Team that owns this integration, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
 	// What triggers the webhook. Fixed once the integration is created. 'incident_change': Sends the webhook when an incident starts, is acknowledged, resolved or reopened, or gets a comment. 'on_call_change': Sends the webhook when the person on call changes, or when their holiday starts or ends during their shift. 'monitor_change': Sends the webhook when a monitor is created, updated, paused, unpaused or removed.
@@ -485,7 +489,7 @@ func (o IncidentsOutgoingWebhookIntegrationOutput) OnIncidentStarted() pulumi.Bo
 	return o.ApplyT(func(v *IncidentsOutgoingWebhookIntegration) pulumi.BoolOutput { return v.OnIncidentStarted }).(pulumi.BoolOutput)
 }
 
-// Whether the integration is paused. A paused integration sends no webhooks.
+// Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
 func (o IncidentsOutgoingWebhookIntegrationOutput) Paused() pulumi.BoolOutput {
 	return o.ApplyT(func(v *IncidentsOutgoingWebhookIntegration) pulumi.BoolOutput { return v.Paused }).(pulumi.BoolOutput)
 }

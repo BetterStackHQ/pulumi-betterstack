@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack/internal"
+	"github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -25,7 +25,7 @@ import (
 //
 // import (
 //
-//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack"
+//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -53,7 +53,7 @@ import (
 //
 // import (
 //
-//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack"
+//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -84,7 +84,7 @@ import (
 //
 // import (
 //
-//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack"
+//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -144,6 +144,8 @@ type Application struct {
 	DataRegion pulumi.StringOutput `pulumi:"dataRegion"`
 	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
+	// The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	Dsn pulumi.StringOutput `pulumi:"dsn"`
 	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
 	ErrorsRetention pulumi.IntOutput `pulumi:"errorsRetention"`
 	// The linked GitHub repository for source-code mapping, as `owner/name`, such as `acme/web`. Connect it to your team with the [GitHub integration](https://betterstack.com/docs/errors/integrations/github/) first. Set it to an empty string to disconnect it. Can't be set together with `gitlabRepositoryName`.
@@ -180,7 +182,7 @@ type Application struct {
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// Name of the team that owns the application.
 	TeamName pulumi.StringOutput `pulumi:"teamName"`
-	// Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Token pulumi.StringOutput `pulumi:"token"`
 	// When the application was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -212,6 +214,7 @@ func NewApplication(ctx *pulumi.Context,
 		return nil, errors.New("invalid value for required argument 'Platform'")
 	}
 	secrets := pulumi.AdditionalSecretOutputs([]string{
+		"dsn",
 		"jsTagToken",
 		"token",
 	})
@@ -257,6 +260,8 @@ type applicationState struct {
 	DataRegion *string `pulumi:"dataRegion"`
 	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
+	// The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	Dsn *string `pulumi:"dsn"`
 	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
 	ErrorsRetention *int `pulumi:"errorsRetention"`
 	// The linked GitHub repository for source-code mapping, as `owner/name`, such as `acme/web`. Connect it to your team with the [GitHub integration](https://betterstack.com/docs/errors/integrations/github/) first. Set it to an empty string to disconnect it. Can't be set together with `gitlabRepositoryName`.
@@ -293,7 +298,7 @@ type applicationState struct {
 	TeamId *string `pulumi:"teamId"`
 	// Name of the team that owns the application.
 	TeamName *string `pulumi:"teamName"`
-	// Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Token *string `pulumi:"token"`
 	// When the application was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -330,6 +335,8 @@ type ApplicationState struct {
 	DataRegion pulumi.StringPtrInput
 	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
+	// The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	Dsn pulumi.StringPtrInput
 	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
 	ErrorsRetention pulumi.IntPtrInput
 	// The linked GitHub repository for source-code mapping, as `owner/name`, such as `acme/web`. Connect it to your team with the [GitHub integration](https://betterstack.com/docs/errors/integrations/github/) first. Set it to an empty string to disconnect it. Can't be set together with `gitlabRepositoryName`.
@@ -366,7 +373,7 @@ type ApplicationState struct {
 	TeamId pulumi.StringPtrInput
 	// Name of the team that owns the application.
 	TeamName pulumi.StringPtrInput
-	// Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Token pulumi.StringPtrInput
 	// When the application was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -623,6 +630,11 @@ func (o ApplicationOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Application) pulumi.BoolOutput { return v.DeletionProtection }).(pulumi.BoolOutput)
 }
 
+// The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+func (o ApplicationOutput) Dsn() pulumi.StringOutput {
+	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.Dsn }).(pulumi.StringOutput)
+}
+
 // Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
 func (o ApplicationOutput) ErrorsRetention() pulumi.IntOutput {
 	return o.ApplyT(func(v *Application) pulumi.IntOutput { return v.ErrorsRetention }).(pulumi.IntOutput)
@@ -713,7 +725,7 @@ func (o ApplicationOutput) TeamName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.TeamName }).(pulumi.StringOutput)
 }
 
-// Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+// The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 func (o ApplicationOutput) Token() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.Token }).(pulumi.StringOutput)
 }

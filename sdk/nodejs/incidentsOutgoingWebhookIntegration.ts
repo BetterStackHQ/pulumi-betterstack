@@ -164,9 +164,9 @@ export class IncidentsOutgoingWebhookIntegration extends pulumi.CustomResource {
      */
     declare public readonly onIncidentStarted: pulumi.Output<boolean>;
     /**
-     * Whether the integration is paused. A paused integration sends no webhooks.
+     * Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
      */
-    declare public /*out*/ readonly paused: pulumi.Output<boolean>;
+    declare public readonly paused: pulumi.Output<boolean>;
     /**
      * Team that owns this integration, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
      */
@@ -229,11 +229,11 @@ export class IncidentsOutgoingWebhookIntegration extends pulumi.CustomResource {
             resourceInputs["onIncidentReopened"] = args?.onIncidentReopened;
             resourceInputs["onIncidentResolved"] = args?.onIncidentResolved;
             resourceInputs["onIncidentStarted"] = args?.onIncidentStarted;
+            resourceInputs["paused"] = args?.paused;
             resourceInputs["teamId"] = args?.teamId;
             resourceInputs["triggerType"] = args?.triggerType;
             resourceInputs["url"] = args?.url;
             resourceInputs["customWebhookTemplate"] = undefined /*out*/;
-            resourceInputs["paused"] = undefined /*out*/;
             resourceInputs["teamName"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -286,7 +286,7 @@ export interface IncidentsOutgoingWebhookIntegrationState {
      */
     onIncidentStarted?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether the integration is paused. A paused integration sends no webhooks.
+     * Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
      */
     paused?: pulumi.Input<boolean | undefined>;
     /**
@@ -347,6 +347,10 @@ export interface IncidentsOutgoingWebhookIntegrationArgs {
      * Whether to send the webhook when an incident starts. Only for an 'incident_change' webhook. Defaults to true.
      */
     onIncidentStarted?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
+     */
+    paused?: pulumi.Input<boolean | undefined>;
     /**
      * Team that owns this integration, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
      */

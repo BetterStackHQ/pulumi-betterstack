@@ -68,7 +68,7 @@ escalation_policy_group
   (no replace fixture: no create-only input)
 
 exploration
-  warning: [WARNING] Changing sourceType replaces this resource: Pulumi creates the new one first, then deletes this one.
+  (no replace fixture: no create-only input)
 
 exploration_group
   (no replace fixture: no create-only input)

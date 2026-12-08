@@ -29,6 +29,7 @@ public final class GetSourceResult {
     private String id;
     private String ingestingHost;
     private Boolean ingestingPaused;
+    private String installationGuideUrl;
     private String liveTailPattern;
     private String liveTailPatternSpans;
     private Integer logsRetention;
@@ -87,6 +88,9 @@ public final class GetSourceResult {
     }
     public Boolean ingestingPaused() {
         return this.ingestingPaused;
+    }
+    public String installationGuideUrl() {
+        return this.installationGuideUrl;
     }
     public String liveTailPattern() {
         return this.liveTailPattern;
@@ -181,6 +185,7 @@ public final class GetSourceResult {
         private String id;
         private String ingestingHost;
         private Boolean ingestingPaused;
+        private String installationGuideUrl;
         private String liveTailPattern;
         private String liveTailPatternSpans;
         private Integer logsRetention;
@@ -219,6 +224,7 @@ public final class GetSourceResult {
     	      this.id = defaults.id;
     	      this.ingestingHost = defaults.ingestingHost;
     	      this.ingestingPaused = defaults.ingestingPaused;
+    	      this.installationGuideUrl = defaults.installationGuideUrl;
     	      this.liveTailPattern = defaults.liveTailPattern;
     	      this.liveTailPatternSpans = defaults.liveTailPatternSpans;
     	      this.logsRetention = defaults.logsRetention;
@@ -340,6 +346,14 @@ public final class GetSourceResult {
               throw new MissingRequiredPropertyException("GetSourceResult", "ingestingPaused");
             }
             this.ingestingPaused = ingestingPaused;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder installationGuideUrl(String installationGuideUrl) {
+            if (installationGuideUrl == null) {
+              throw new MissingRequiredPropertyException("GetSourceResult", "installationGuideUrl");
+            }
+            this.installationGuideUrl = installationGuideUrl;
             return this;
         }
         @CustomType.Setter
@@ -559,6 +573,7 @@ public final class GetSourceResult {
             _resultValue.id = id;
             _resultValue.ingestingHost = ingestingHost;
             _resultValue.ingestingPaused = ingestingPaused;
+            _resultValue.installationGuideUrl = installationGuideUrl;
             _resultValue.liveTailPattern = liveTailPattern;
             _resultValue.liveTailPatternSpans = liveTailPatternSpans;
             _resultValue.logsRetention = logsRetention;

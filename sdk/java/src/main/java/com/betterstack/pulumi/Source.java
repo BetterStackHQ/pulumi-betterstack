@@ -192,14 +192,14 @@ public class Source extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.customBucket);
     }
     /**
-     * The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
+     * The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region. A DigitalOcean source must be in the EU, so leave `dataRegion` out or set it to &#39;europe&#39;.
      * 
      */
     @Export(name="dataRegion", refs={String.class}, tree="[0]")
     private Output<String> dataRegion;
 
     /**
-     * @return The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
+     * @return The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region. A DigitalOcean source must be in the EU, so leave `dataRegion` out or set it to &#39;europe&#39;.
      * 
      */
     public Output<String> dataRegion() {
@@ -260,6 +260,20 @@ public class Source extends com.pulumi.resources.CustomResource {
      */
     public Output<Boolean> ingestingPaused() {
         return this.ingestingPaused;
+    }
+    /**
+     * Link to the installation guide for the source&#39;s platform, with the steps to send it data. null for a platform without a guide.
+     * 
+     */
+    @Export(name="installationGuideUrl", refs={String.class}, tree="[0]")
+    private Output<String> installationGuideUrl;
+
+    /**
+     * @return Link to the installation guide for the source&#39;s platform, with the steps to send it data. null for a platform without a guide.
+     * 
+     */
+    public Output<String> installationGuideUrl() {
+        return this.installationGuideUrl;
     }
     /**
      * The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn&#39;t receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn&#39;t receive logs.

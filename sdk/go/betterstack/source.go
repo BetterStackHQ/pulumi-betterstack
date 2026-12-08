@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack/internal"
+	"github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -25,7 +25,7 @@ import (
 //
 // import (
 //
-//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack"
+//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -54,7 +54,7 @@ import (
 //
 // import (
 //
-//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack"
+//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -105,7 +105,7 @@ type Source struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket SourceCustomBucketPtrOutput `pulumi:"customBucket"`
-	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
+	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region. A DigitalOcean source must be in the EU, so leave `dataRegion` out or set it to 'europe'.
 	DataRegion pulumi.StringOutput `pulumi:"dataRegion"`
 	// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
@@ -115,6 +115,8 @@ type Source struct {
 	IngestingHost pulumi.StringOutput `pulumi:"ingestingHost"`
 	// Whether ingestion is paused for this source. Defaults to false.
 	IngestingPaused pulumi.BoolOutput `pulumi:"ingestingPaused"`
+	// Link to the installation guide for the source's platform, with the steps to send it data. null for a platform without a guide.
+	InstallationGuideUrl pulumi.StringOutput `pulumi:"installationGuideUrl"`
 	// The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive logs.
 	LiveTailPattern pulumi.StringOutput `pulumi:"liveTailPattern"`
 	// The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive spans.
@@ -219,7 +221,7 @@ type sourceState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket *SourceCustomBucket `pulumi:"customBucket"`
-	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
+	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region. A DigitalOcean source must be in the EU, so leave `dataRegion` out or set it to 'europe'.
 	DataRegion *string `pulumi:"dataRegion"`
 	// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
@@ -229,6 +231,8 @@ type sourceState struct {
 	IngestingHost *string `pulumi:"ingestingHost"`
 	// Whether ingestion is paused for this source. Defaults to false.
 	IngestingPaused *bool `pulumi:"ingestingPaused"`
+	// Link to the installation guide for the source's platform, with the steps to send it data. null for a platform without a guide.
+	InstallationGuideUrl *string `pulumi:"installationGuideUrl"`
 	// The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive logs.
 	LiveTailPattern *string `pulumi:"liveTailPattern"`
 	// The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive spans.
@@ -290,7 +294,7 @@ type SourceState struct {
 	CreatedAt pulumi.StringPtrInput
 	// Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket SourceCustomBucketPtrInput
-	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
+	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region. A DigitalOcean source must be in the EU, so leave `dataRegion` out or set it to 'europe'.
 	DataRegion pulumi.StringPtrInput
 	// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
@@ -300,6 +304,8 @@ type SourceState struct {
 	IngestingHost pulumi.StringPtrInput
 	// Whether ingestion is paused for this source. Defaults to false.
 	IngestingPaused pulumi.BoolPtrInput
+	// Link to the installation guide for the source's platform, with the steps to send it data. null for a platform without a guide.
+	InstallationGuideUrl pulumi.StringPtrInput
 	// The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive logs.
 	LiveTailPattern pulumi.StringPtrInput
 	// The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive spans.
@@ -361,7 +367,7 @@ type sourceArgs struct {
 	ConnectedSourceIds []string `pulumi:"connectedSourceIds"`
 	// Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket *SourceCustomBucket `pulumi:"customBucket"`
-	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
+	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region. A DigitalOcean source must be in the EU, so leave `dataRegion` out or set it to 'europe'.
 	DataRegion *string `pulumi:"dataRegion"`
 	// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
@@ -413,7 +419,7 @@ type SourceArgs struct {
 	ConnectedSourceIds pulumi.StringArrayInput
 	// Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `accessKeyId` and `secretAccessKey`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket SourceCustomBucketPtrInput
-	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
+	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region. A DigitalOcean source must be in the EU, so leave `dataRegion` out or set it to 'europe'.
 	DataRegion pulumi.StringPtrInput
 	// Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
@@ -569,7 +575,7 @@ func (o SourceOutput) CustomBucket() SourceCustomBucketPtrOutput {
 	return o.ApplyT(func(v *Source) SourceCustomBucketPtrOutput { return v.CustomBucket }).(SourceCustomBucketPtrOutput)
 }
 
-// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
+// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region. A DigitalOcean source must be in the EU, so leave `dataRegion` out or set it to 'europe'.
 func (o SourceOutput) DataRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringOutput { return v.DataRegion }).(pulumi.StringOutput)
 }
@@ -592,6 +598,11 @@ func (o SourceOutput) IngestingHost() pulumi.StringOutput {
 // Whether ingestion is paused for this source. Defaults to false.
 func (o SourceOutput) IngestingPaused() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Source) pulumi.BoolOutput { return v.IngestingPaused }).(pulumi.BoolOutput)
+}
+
+// Link to the installation guide for the source's platform, with the steps to send it data. null for a platform without a guide.
+func (o SourceOutput) InstallationGuideUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v *Source) pulumi.StringOutput { return v.InstallationGuideUrl }).(pulumi.StringOutput)
 }
 
 // The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive logs.

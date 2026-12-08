@@ -4,7 +4,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/betterstackhq/terraform-provider-betterstack/pkg/shim"
+	"github.com/betterstackhq/terraform-provider-betterstack/v2/pkg/shim"
 	"github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfbridge"
 	shimv1 "github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfshim"
 )

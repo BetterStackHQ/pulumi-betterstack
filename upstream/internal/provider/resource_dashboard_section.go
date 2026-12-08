@@ -122,7 +122,9 @@ func (r *DashboardSectionResource) updateBody(ctx context.Context, config, plan,
 }
 
 func (r *DashboardSectionResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
-	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating dashboard_section")
+	defer func() {
+		warnCreatedOverlap(ctx, req, resp, "dashboard section", "dashboard_id", "name", "Better Stack will rearrange the dashboard in about 5 minutes.", map[string]int64{"x": 0, "w": 12, "h": 1})
+	}()
 	defer func() { syncIdentity(ctx, resp.State, resp.Identity, dashboardSectionIdentityNames, &resp.Diagnostics) }()
 	defer rememberConfigured(ctx, req.Config, resp.Private, dashboardSectionKeptOnRemoval, &resp.Diagnostics)
 	var plan DashboardSectionModel
@@ -237,7 +239,6 @@ func populateDashboardSection(ctx context.Context, m *DashboardSectionModel, att
 }
 
 func (r *DashboardSectionResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
-	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating dashboard_section")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer func() { syncIdentity(ctx, resp.State, resp.Identity, dashboardSectionIdentityNames, &resp.Diagnostics) }()
 	defer rememberConfigured(ctx, req.Config, resp.Private, dashboardSectionKeptOnRemoval, &resp.Diagnostics)
@@ -291,6 +292,7 @@ var dashboardSectionKeptOnRemoval = []string{"y"}
 func (r *DashboardSectionResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
 	refuseUnnamedTeam(ctx, req, resp, r.client, "dashboard section")
 	warnKeptOnRemoval(ctx, "betterstack_dashboard_section", req, resp, dashboardSectionKeptOnRemoval)
+	warnPlannedOverlap(ctx, req, resp, "dashboard section", "dashboard_id", "name", "Better Stack will rearrange the dashboard in about 5 minutes.", map[string]int64{"x": 0, "w": 12, "h": 1})
 }
 
 // The object hangs off a parent collection, so its address is composite:

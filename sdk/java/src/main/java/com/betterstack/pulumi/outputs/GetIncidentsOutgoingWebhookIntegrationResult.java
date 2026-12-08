@@ -69,7 +69,7 @@ public final class GetIncidentsOutgoingWebhookIntegrationResult {
      */
     private Boolean onIncidentStarted;
     /**
-     * @return Whether the integration is paused. A paused integration sends no webhooks.
+     * @return Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429.
      * 
      */
     private Boolean paused;
@@ -173,7 +173,7 @@ public final class GetIncidentsOutgoingWebhookIntegrationResult {
         return this.onIncidentStarted;
     }
     /**
-     * @return Whether the integration is paused. A paused integration sends no webhooks.
+     * @return Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429.
      * 
      */
     public Boolean paused() {

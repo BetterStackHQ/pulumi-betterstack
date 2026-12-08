@@ -59,6 +59,7 @@ export interface GetApplicationResult {
     readonly customBucket: outputs.GetApplicationCustomBucket;
     readonly dataRegion: string;
     readonly deletionProtection: boolean;
+    readonly dsn: string;
     readonly errorsRetention: number;
     readonly githubRepositoryName: string;
     readonly gitlabRepositoryName: string;

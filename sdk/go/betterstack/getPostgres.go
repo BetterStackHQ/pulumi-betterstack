@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack/internal"
+	"github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -20,7 +20,7 @@ import (
 //
 // import (
 //
-//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack"
+//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )

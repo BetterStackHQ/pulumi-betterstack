@@ -151,7 +151,7 @@ func TestRepresentativeBindingsMatchLiteralContracts(t *testing.T) {
 		},
 		{
 			name: "telemetry exploration", binding: explorationBinding,
-			createPath: "/api/v3/explorations", readPath: "/api/v3/explorations/{id}",
+			createPath: "/api/v4/explorations", readPath: "/api/v4/explorations/{id}",
 			envelope: envelope{
 				ItemPath: []string{"data"}, ListPath: []string{"data"}, AttributesPath: []string{"attributes"},
 				IDPath: []string{"id"}, TypePath: []string{"type"}, RequestPath: []string{},

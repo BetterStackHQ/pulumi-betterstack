@@ -9,7 +9,7 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/betterstackhq/terraform-provider-betterstack/pkg/shim"
+	"github.com/betterstackhq/terraform-provider-betterstack/v2/pkg/shim"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	pfprovider "github.com/hashicorp/terraform-plugin-framework/provider"
 	pftfbridge "github.com/pulumi/pulumi-terraform-bridge/v3/pkg/pf/tfbridge"
@@ -84,7 +84,7 @@ func Provider() tfbridge.ProviderInfo {
 		UpstreamRepoPath: "../upstream",
 		MetadataInfo:     tfbridge.NewProviderMetadata(bridgeMetadata),
 		Golang: &tfbridge.GolangInfo{
-			ImportBasePath:                 "github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack",
+			ImportBasePath:                 "github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack",
 			GenerateResourceContainerTypes: true,
 			RespectSchemaVersion:           true,
 		},

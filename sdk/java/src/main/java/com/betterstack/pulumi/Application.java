@@ -284,6 +284,20 @@ public class Application extends com.pulumi.resources.CustomResource {
         return this.deletionProtection;
     }
     /**
+     * The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * 
+     */
+    @Export(name="dsn", refs={String.class}, tree="[0]")
+    private Output<String> dsn;
+
+    /**
+     * @return The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * 
+     */
+    public Output<String> dsn() {
+        return this.dsn;
+    }
+    /**
      * Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan&#39;s default retention, or to a longer one your other applications already use.
      * 
      */
@@ -536,14 +550,14 @@ public class Application extends com.pulumi.resources.CustomResource {
         return this.teamName;
     }
     /**
-     * Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     @Export(name="token", refs={String.class}, tree="[0]")
     private Output<String> token;
 
     /**
-     * @return Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * @return The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     public Output<String> token() {
@@ -689,6 +703,7 @@ public class Application extends com.pulumi.resources.CustomResource {
             .version(Utilities.getVersion())
             .pluginDownloadURL("github://api.github.com/BetterStackHQ/pulumi-betterstack")
             .additionalSecretOutputs(List.of(
+                "dsn",
                 "jsTagToken",
                 "token"
             ))

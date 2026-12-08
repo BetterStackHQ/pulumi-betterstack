@@ -157,6 +157,21 @@ public final class IncidentsOutgoingWebhookIntegrationArgs extends com.pulumi.re
     }
 
     /**
+     * Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
+     * 
+     */
+    @Import(name="paused")
+    private @Nullable Output<Boolean> paused;
+
+    /**
+     * @return Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
+     * 
+     */
+    public Optional<Output<Boolean>> paused() {
+        return Optional.ofNullable(this.paused);
+    }
+
+    /**
      * Team that owns this integration, such as &#39;t123&#39;. Defaults to the provider&#39;s `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can&#39;t move to another team.
      * 
      */
@@ -213,6 +228,7 @@ public final class IncidentsOutgoingWebhookIntegrationArgs extends com.pulumi.re
         this.onIncidentReopened = $.onIncidentReopened;
         this.onIncidentResolved = $.onIncidentResolved;
         this.onIncidentStarted = $.onIncidentStarted;
+        this.paused = $.paused;
         this.teamId = $.teamId;
         this.triggerType = $.triggerType;
         this.url = $.url;
@@ -443,6 +459,27 @@ public final class IncidentsOutgoingWebhookIntegrationArgs extends com.pulumi.re
          */
         public Builder onIncidentStarted(Boolean onIncidentStarted) {
             return onIncidentStarted(Output.of(onIncidentStarted));
+        }
+
+        /**
+         * @param paused Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder paused(@Nullable Output<Boolean> paused) {
+            $.paused = paused;
+            return this;
+        }
+
+        /**
+         * @param paused Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder paused(Boolean paused) {
+            return paused(Output.of(paused));
         }
 
         /**

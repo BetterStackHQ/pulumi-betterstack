@@ -155,6 +155,12 @@ namespace Pulumi.BetterStack
         public Output<bool> DeletionProtection { get; private set; } = null!;
 
         /// <summary>
+        /// The DSN to configure your SDK with, including `Token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        /// </summary>
+        [Output("dsn")]
+        public Output<string> Dsn { get; private set; } = null!;
+
+        /// <summary>
         /// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
         /// </summary>
         [Output("errorsRetention")]
@@ -263,7 +269,7 @@ namespace Pulumi.BetterStack
         public Output<string> TeamName { get; private set; } = null!;
 
         /// <summary>
-        /// Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        /// The ingestion token. `Dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         /// </summary>
         [Output("token")]
         public Output<string> Token { get; private set; } = null!;
@@ -336,6 +342,7 @@ namespace Pulumi.BetterStack
                 PluginDownloadURL = "github://api.github.com/BetterStackHQ/pulumi-betterstack",
                 AdditionalSecretOutputs =
                 {
+                    "dsn",
                     "jsTagToken",
                     "token",
                 },
@@ -568,6 +575,22 @@ namespace Pulumi.BetterStack
         [Input("deletionProtection")]
         public Input<bool>? DeletionProtection { get; set; }
 
+        [Input("dsn")]
+        private Input<string>? _dsn;
+
+        /// <summary>
+        /// The DSN to configure your SDK with, including `Token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        /// </summary>
+        public Input<string>? Dsn
+        {
+            get => _dsn;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _dsn = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
         /// <summary>
         /// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
         /// </summary>
@@ -696,7 +719,7 @@ namespace Pulumi.BetterStack
         private Input<string>? _token;
 
         /// <summary>
-        /// Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        /// The ingestion token. `Dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         /// </summary>
         public Input<string>? Token
         {

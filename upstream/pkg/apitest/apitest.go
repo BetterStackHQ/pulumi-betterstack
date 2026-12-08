@@ -5,7 +5,7 @@
 package apitest
 
 import (
-	"github.com/betterstackhq/terraform-provider-betterstack/internal/provider"
+	"github.com/betterstackhq/terraform-provider-betterstack/v2/internal/provider"
 )
 
 // MockAPI serves every described endpoint in memory, speaking each API's declared envelope.

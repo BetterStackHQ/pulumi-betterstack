@@ -71,14 +71,14 @@ public final class SourceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
+     * The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region. A DigitalOcean source must be in the EU, so leave `dataRegion` out or set it to &#39;europe&#39;.
      * 
      */
     @Import(name="dataRegion")
     private @Nullable Output<String> dataRegion;
 
     /**
-     * @return The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
+     * @return The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region. A DigitalOcean source must be in the EU, so leave `dataRegion` out or set it to &#39;europe&#39;.
      * 
      */
     public Optional<Output<String>> dataRegion() {
@@ -516,7 +516,7 @@ public final class SourceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataRegion The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
+         * @param dataRegion The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region. A DigitalOcean source must be in the EU, so leave `dataRegion` out or set it to &#39;europe&#39;.
          * 
          * @return builder
          * 
@@ -527,7 +527,7 @@ public final class SourceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataRegion The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region.
+         * @param dataRegion The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can&#39;t be changed after the source is created. Defaults to the organization&#39;s default data region. A DigitalOcean source must be in the EU, so leave `dataRegion` out or set it to &#39;europe&#39;.
          * 
          * @return builder
          * 

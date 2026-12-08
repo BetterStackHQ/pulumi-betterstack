@@ -259,6 +259,10 @@ func TestEveryResourceCollectsTheWarningsOfItsWrites(t *testing.T) {
 			t.Fatal(err)
 		}
 		src := string(raw)
+		if strings.Contains(src, "\twarnPlannedOverlap(ctx, ") {
+			// Its writes are warned about a layout the apply is still changing, so it compares the plan itself.
+			continue
+		}
 		if strings.Contains(src, ") Create(ctx context.Context, req resource.CreateRequest") && !strings.Contains(src, `withAPIWarnings(ctx, &resp.Diagnostics, "creating `) {
 			t.Errorf("%s: Create reports no API warnings", file)
 		}
@@ -1033,12 +1037,12 @@ func TestRequestsAndResponsesAreLoggedAtDebugWithSecretsMasked(t *testing.T) {
 	ctx := tflogtest.RootLogger(context.Background(), &out)
 	c := NewClient("api-token-value", srv.URL, nil, "test")
 	b := &apiBinding{Resource: "x", Auth: authScheme{Scheme: "bearer"}}
-	_, status, _ := c.do(ctx, b, "PATCH", srv.URL+"/api/v3/explorations/1", []byte(`{"name":"n","password":"hunter2","webhook_url":"https://hooks.example.invalid/secret-path","request_headers":[{"name":"Authorization","value":"Bearer header-secret"},{"name":"X-Trace","value":"plain-header"}]}`))
+	_, status, _ := c.do(ctx, b, "PATCH", srv.URL+"/api/v4/explorations/1", []byte(`{"name":"n","password":"hunter2","webhook_url":"https://hooks.example.invalid/secret-path","request_headers":[{"name":"Authorization","value":"Bearer header-secret"},{"name":"X-Trace","value":"plain-header"}]}`))
 	if status != 422 {
 		t.Fatalf("status %d", status)
 	}
 	logged := out.String()
-	for _, want := range []string{"Better Stack API request", "Better Stack API response", "plain-header", "PATCH", "/api/v3/explorations/1", `\"name\":\"n\"`, "misspelled some attributes", "422"} {
+	for _, want := range []string{"Better Stack API request", "Better Stack API response", "plain-header", "PATCH", "/api/v4/explorations/1", `\"name\":\"n\"`, "misspelled some attributes", "422"} {
 		if !strings.Contains(logged, want) {
 			t.Errorf("debug log lacks %q:\n%s", want, logged)
 		}

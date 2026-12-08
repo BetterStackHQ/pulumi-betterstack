@@ -158,6 +158,7 @@ namespace Pulumi.BetterStack
         public readonly string Id;
         public readonly string IngestingHost;
         public readonly bool IngestingPaused;
+        public readonly string InstallationGuideUrl;
         public readonly string LiveTailPattern;
         public readonly string LiveTailPatternSpans;
         public readonly int LogsRetention;
@@ -206,6 +207,8 @@ namespace Pulumi.BetterStack
             string ingestingHost,
 
             bool ingestingPaused,
+
+            string installationGuideUrl,
 
             string liveTailPattern,
 
@@ -266,6 +269,7 @@ namespace Pulumi.BetterStack
             Id = id;
             IngestingHost = ingestingHost;
             IngestingPaused = ingestingPaused;
+            InstallationGuideUrl = installationGuideUrl;
             LiveTailPattern = liveTailPattern;
             LiveTailPatternSpans = liveTailPatternSpans;
             LogsRetention = logsRetention;

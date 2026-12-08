@@ -184,7 +184,7 @@ namespace Pulumi.BetterStack
         public Output<bool> OnIncidentStarted { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the integration is paused. A paused integration sends no webhooks.
+        /// Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
         /// </summary>
         [Output("paused")]
         public Output<bool> Paused { get; private set; } = null!;
@@ -315,6 +315,12 @@ namespace Pulumi.BetterStack
         public Input<bool>? OnIncidentStarted { get; set; }
 
         /// <summary>
+        /// Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
+        /// </summary>
+        [Input("paused")]
+        public Input<bool>? Paused { get; set; }
+
+        /// <summary>
         /// Team that owns this integration, such as 't123'. Defaults to the provider's `TeamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         /// </summary>
         [Input("teamId")]
@@ -401,7 +407,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? OnIncidentStarted { get; set; }
 
         /// <summary>
-        /// Whether the integration is paused. A paused integration sends no webhooks.
+        /// Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
         /// </summary>
         [Input("paused")]
         public Input<bool>? Paused { get; set; }

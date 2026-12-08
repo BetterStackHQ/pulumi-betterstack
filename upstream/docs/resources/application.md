@@ -96,7 +96,8 @@ resource "betterstack_application" "in_application_group" {
 - `source_types` (List of String) The kinds of data the application holds, such as `exceptions`, `logs`, `metrics`, `replays`, `spans` or `web_events`, sorted by name.
 - `parent_source_id` (String) The ID of the telemetry source this application is connected to. `query_collections` names that source's collections. `null` when the application isn't connected to a source.
 - `query_collections` (Attributes) The ClickHouse database, table and collections to use when you query the application's data. (see [below for nested schema](#nestedatt--query_collections))
-- `token` (String, Sensitive) Ingestion token, the DSN to configure your SDK with. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
+- `token` (String, Sensitive) The ingestion token. `dsn` already includes it. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
+- `dsn` (String, Sensitive) The DSN to configure your SDK with, including `token` and the host to send data to. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
 - `js_tag_token` (String, Sensitive) The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. `null` for a platform without a browser tag. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
 - `table_name` (String) The application's table name, which identifies its data in SQL queries.
 - `ingesting_host` (String) Host to send data to.

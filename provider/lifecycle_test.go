@@ -307,7 +307,7 @@ func TestExplorationGroupCanBeClearedByRemovingThePulumiInput(t *testing.T) {
 	attrs := map[string]interface{}{}
 	sawNull := false
 	mux := http.NewServeMux()
-	mux.HandleFunc("/api/v3/explorations", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/api/v4/explorations", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
 			http.Error(w, "expected POST", http.StatusMethodNotAllowed)
 			return
@@ -325,7 +325,7 @@ func TestExplorationGroupCanBeClearedByRemovingThePulumiInput(t *testing.T) {
 		attrs = body
 		writeExplorationResponse(w, http.StatusCreated, attrs)
 	})
-	mux.HandleFunc("/api/v3/explorations/41", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/api/v4/explorations/41", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPatch {
 			http.Error(w, "expected PATCH", http.StatusMethodNotAllowed)
 			return

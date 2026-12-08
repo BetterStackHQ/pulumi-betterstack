@@ -300,7 +300,6 @@ var SmokeFixtures = []SmokeFixture{
 		TFType:             "betterstack_exploration",
 		Create:             map[string]interface{}{"name": "example", "chart": map[string]interface{}{"chart_type": "line_chart"}, "queries": []interface{}{map[string]interface{}{"query_type": "sql_expression"}}},
 		Update:             map[string]interface{}{"name": "example", "chart": map[string]interface{}{"chart_type": "line_chart"}, "queries": []interface{}{map[string]interface{}{"query_type": "sql_expression"}}, "date_range_from": "example-updated"},
-		Replace:            map[string]interface{}{"name": "example", "chart": map[string]interface{}{"chart_type": "line_chart"}, "queries": []interface{}{map[string]interface{}{"query_type": "sql_expression"}}, "source_type": "logs"},
 		ComputedItemFields: map[string]map[string]interface{}{},
 		ComputedChecks:     map[string]string{},
 		WriteOnly:          []string{"source_id", "source_type"},

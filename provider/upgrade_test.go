@@ -8,7 +8,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/betterstackhq/terraform-provider-betterstack/pkg/apitest"
+	"github.com/betterstackhq/terraform-provider-betterstack/v2/pkg/apitest"
 	"github.com/pulumi/providertest/pulumitest/opttest"
 	"github.com/pulumi/pulumi/sdk/v3/go/auto/optpreview"
 )

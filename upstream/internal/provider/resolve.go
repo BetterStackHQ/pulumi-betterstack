@@ -12,6 +12,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/hashicorp/terraform-plugin-framework/attr"
@@ -1614,6 +1615,221 @@ func reportAPIWarnings(ctx context.Context, doc interface{}) {
 			sink.diags.AddWarning(text, "Better Stack answered with this warning while "+sink.doing+".")
 		}
 	}
+}
+
+// --- overlap check ------------------------------------------------------------------------------
+
+// gridPlace is where one object sits on a grid it shares with others.
+type gridPlace struct {
+	noun, name string
+	x, y, w, h int64
+}
+
+func (p gridPlace) overlaps(o gridPlace) bool {
+	return p.x < o.x+o.w && o.x < p.x+p.w && p.y < o.y+o.h && o.y < p.y+p.h
+}
+
+// label names the object in a sentence, by its place when it has no name.
+func (p gridPlace) label() string {
+	if p.name == "" {
+		return fmt.Sprintf("the %s at x=%d y=%d", p.noun, p.x, p.y)
+	}
+	return fmt.Sprintf("%s %q", p.noun, p.name)
+}
+
+// placeRows lists places one per row, in columns padded to the widest value:
+//
+//	x=0  y=7     6x4   "CPU usage"
+//	x=11 y=2900  1x50  "Memory usage"
+//	x=0  y=118  12x1   section "Hosts"
+//
+// A row says what its object is only when that differs from the first row's object.
+func placeRows(places []gridPlace) string {
+	kind := func(p gridPlace) string {
+		words := strings.Fields(p.noun)
+		return words[len(words)-1]
+	}
+	var xWidth, yWidth, wWidth, hWidth int
+	for _, p := range places {
+		xWidth = max(xWidth, len(fmt.Sprintf("x=%d", p.x)))
+		yWidth = max(yWidth, len(fmt.Sprintf("y=%d", p.y)))
+		wWidth = max(wWidth, len(fmt.Sprint(p.w)))
+		hWidth = max(hWidth, len(fmt.Sprint(p.h)))
+	}
+	var rows strings.Builder
+	for _, p := range places {
+		name := "(no name)"
+		if p.name != "" {
+			name = fmt.Sprintf("%q", p.name)
+		}
+		if kind(p) != kind(places[0]) {
+			name = kind(p) + " " + name
+		}
+		fmt.Fprintf(&rows, "  %-*s %-*s  %*dx%-*d  %s\n", xWidth, fmt.Sprintf("x=%d", p.x), yWidth, fmt.Sprintf("y=%d", p.y), wWidth, p.w, hWidth, p.h, name)
+	}
+	return rows.String()
+}
+
+// plannedPlaces holds the place each object of this run is planned at, by grid and then by object,
+// and the overlaps already returned. Terraform plans every resource of a run in this one process,
+// each once. The Pulumi bridge plans an object more than once, and a pair is still one finding.
+var plannedPlaces = struct {
+	sync.Mutex
+	byGrid   map[string]map[string]gridPlace
+	returned map[string]bool
+}{byGrid: map[string]map[string]gridPlace{}, returned: map[string]bool{}}
+
+// planPlace records the place an object is planned at, or with no place that it has none, and
+// returns the places planned before it on the same grid that it overlaps. An overlap of two objects
+// at their two places is returned once, when the second of them is planned, however often either
+// is planned again.
+func planPlace(grid, object string, place *gridPlace) []gridPlace {
+	plannedPlaces.Lock()
+	defer plannedPlaces.Unlock()
+	if place == nil {
+		delete(plannedPlaces.byGrid[grid], object)
+		return nil
+	}
+	if plannedPlaces.byGrid[grid] == nil {
+		plannedPlaces.byGrid[grid] = map[string]gridPlace{}
+	}
+	var overlapped []gridPlace
+	for other, planned := range plannedPlaces.byGrid[grid] {
+		if other == object || !place.overlaps(planned) {
+			continue
+		}
+		pair := []string{fmt.Sprintf("%s at %d,%d,%d,%d", object, place.x, place.y, place.w, place.h), fmt.Sprintf("%s at %d,%d,%d,%d", other, planned.x, planned.y, planned.w, planned.h)}
+		sort.Strings(pair)
+		if finding := grid + ": " + strings.Join(pair, " and "); !plannedPlaces.returned[finding] {
+			plannedPlaces.returned[finding] = true
+			overlapped = append(overlapped, planned)
+		}
+	}
+	sort.Slice(overlapped, func(i, j int) bool {
+		a, b := overlapped[i], overlapped[j]
+		if a.y != b.y {
+			return a.y < b.y
+		}
+		if a.x != b.x {
+			return a.x < b.x
+		}
+		return a.label() < b.label()
+	})
+	plannedPlaces.byGrid[grid][object] = *place
+	return overlapped
+}
+
+// settlePlace records the place a created object got under its id. An object planned at that place
+// was compared then, and only moves to its id. One whose place the API picked is compared now.
+func settlePlace(grid, planned, object string, place gridPlace) []gridPlace {
+	plannedPlaces.Lock()
+	_, compared := plannedPlaces.byGrid[grid][planned]
+	delete(plannedPlaces.byGrid[grid], planned)
+	plannedPlaces.Unlock()
+	overlapped := planPlace(grid, object, &place)
+	if compared {
+		return nil
+	}
+	return overlapped
+}
+
+// readPlace reads an object's grid, id and place from a plan or a state. The place is known only
+// when the grid's id and every part of the place are. fixed holds what an object has no attribute
+// for, such as the width of one that always spans the grid.
+func readPlace(ctx context.Context, get func(context.Context, path.Path, interface{}) diag.Diagnostics, diags *diag.Diagnostics, noun, within, label string, fixed map[string]int64) (grid, id types.String, place gridPlace, known bool) {
+	var name types.String
+	diags.Append(get(ctx, path.Root("id"), &id)...)
+	diags.Append(get(ctx, path.Root(within), &grid)...)
+	diags.Append(get(ctx, path.Root(label), &name)...)
+	if diags.HasError() || grid.IsNull() || grid.IsUnknown() {
+		return grid, id, place, false
+	}
+	for _, part := range []struct {
+		attribute string
+		target    *int64
+	}{{"x", &place.x}, {"y", &place.y}, {"w", &place.w}, {"h", &place.h}} {
+		if value, ok := fixed[part.attribute]; ok {
+			*part.target = value
+			continue
+		}
+		var value types.Int64
+		diags.Append(get(ctx, path.Root(part.attribute), &value)...)
+		if diags.HasError() || value.IsNull() || value.IsUnknown() {
+			return grid, id, place, false
+		}
+		*part.target = value.ValueInt64()
+	}
+	place.noun = noun
+	if !name.IsNull() && !name.IsUnknown() {
+		place.name = name.ValueString()
+	}
+	return grid, id, place, true
+}
+
+// addOverlapWarnings adds one warning for an object and all it overlaps: the object's place, then
+// the places it overlaps, then consequence.
+func addOverlapWarnings(diags *diag.Diagnostics, place gridPlace, overlapped []gridPlace, consequence string) {
+	if len(overlapped) == 0 {
+		return
+	}
+	summary := strings.ToUpper(place.label()[:1]) + place.label()[1:] + " overlaps " + overlapped[0].label()
+	if len(overlapped) > 1 {
+		summary = strings.ToUpper(place.label()[:1]) + place.label()[1:] + fmt.Sprintf(" overlaps %d other objects", len(overlapped))
+	}
+	detail := placeRows(append([]gridPlace{place}, overlapped...)) + "\n" + consequence
+	if pulumiNames != nil {
+		// The bridge prints a warning's detail before its summary: one text reads right.
+		diags.AddWarning("", summary+"\n\n"+detail)
+	} else {
+		diags.AddWarning(summary, detail)
+	}
+}
+
+// warnPlannedOverlap warns when the object is planned onto another object of the configuration on
+// the same grid. The API judges each write against the layout of that moment, which an apply is
+// still changing, so the plan is compared here. A grid whose id isn't known yet is checked when the
+// apply plans the object again, and a place the API picks when the object is created
+// (warnCreatedOverlap).
+func warnPlannedOverlap(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse, noun, within, label, consequence string, fixed map[string]int64) {
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	if req.Plan.Raw.IsNull() {
+		var id, grid types.String
+		resp.Diagnostics.Append(req.State.GetAttribute(ctx, path.Root("id"), &id)...)
+		resp.Diagnostics.Append(req.State.GetAttribute(ctx, path.Root(within), &grid)...)
+		if !resp.Diagnostics.HasError() {
+			planPlace(within+"/"+grid.ValueString(), noun+"/"+id.ValueString(), nil)
+		}
+		return
+	}
+	grid, id, place, known := readPlace(ctx, resp.Plan.GetAttribute, &resp.Diagnostics, noun, within, label, fixed)
+	if resp.Diagnostics.HasError() || grid.IsNull() || grid.IsUnknown() {
+		return
+	}
+	// An object that is created or replaced has no id yet: its configuration tells it from the others.
+	object := noun + "/" + req.Config.Raw.String()
+	if !id.IsNull() && !id.IsUnknown() {
+		object = noun + "/" + id.ValueString()
+	}
+	if !known {
+		planPlace(within+"/"+grid.ValueString(), object, nil)
+		return
+	}
+	addOverlapWarnings(&resp.Diagnostics, place, planPlace(within+"/"+grid.ValueString(), object, &place), consequence)
+}
+
+// warnCreatedOverlap records the place a created object got, and warns when the API picked that
+// place and an object of the configuration was then put onto it.
+func warnCreatedOverlap(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse, noun, within, label, consequence string, fixed map[string]int64) {
+	if resp.Diagnostics.HasError() || resp.State.Raw.IsNull() {
+		return
+	}
+	grid, id, place, known := readPlace(ctx, resp.State.GetAttribute, &resp.Diagnostics, noun, within, label, fixed)
+	if !known || id.IsNull() || id.IsUnknown() {
+		return
+	}
+	addOverlapWarnings(&resp.Diagnostics, place, settlePlace(within+"/"+grid.ValueString(), noun+"/"+req.Config.Raw.String(), noun+"/"+id.ValueString(), place), consequence)
 }
 
 // --- replacement warnings ---------------------------------------------------------------------

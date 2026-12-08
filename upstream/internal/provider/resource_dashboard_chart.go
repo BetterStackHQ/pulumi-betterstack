@@ -2916,7 +2916,9 @@ func (r *DashboardChartResource) updateBody(ctx context.Context, config, plan, s
 }
 
 func (r *DashboardChartResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
-	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating dashboard_chart")
+	defer func() {
+		warnCreatedOverlap(ctx, req, resp, "dashboard chart", "dashboard_id", "name", "Better Stack will rearrange the dashboard in about 5 minutes.", map[string]int64{})
+	}()
 	defer func() { syncIdentity(ctx, resp.State, resp.Identity, dashboardChartIdentityNames, &resp.Diagnostics) }()
 	defer rememberConfigured(ctx, req.Config, resp.Private, dashboardChartRemembered, &resp.Diagnostics)
 	defer rememberConfiguredItems(ctx, req.Config, resp.Private, []string{"queries"}, &resp.Diagnostics)
@@ -3090,7 +3092,6 @@ func populateDashboardChart(ctx context.Context, m *DashboardChartModel, attrs m
 }
 
 func (r *DashboardChartResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
-	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating dashboard_chart")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer func() { syncIdentity(ctx, resp.State, resp.Identity, dashboardChartIdentityNames, &resp.Diagnostics) }()
 	defer rememberConfigured(ctx, req.Config, resp.Private, dashboardChartRemembered, &resp.Diagnostics)
@@ -3180,6 +3181,7 @@ var dashboardChartRemembered = []string{"settings", "x", "y"}
 func (r *DashboardChartResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
 	refuseUnnamedTeam(ctx, req, resp, r.client, "dashboard chart")
 	warnKeptOnRemoval(ctx, "betterstack_dashboard_chart", req, resp, dashboardChartKeptOnRemoval)
+	warnPlannedOverlap(ctx, req, resp, "dashboard chart", "dashboard_id", "name", "Better Stack will rearrange the dashboard in about 5 minutes.", map[string]int64{})
 	keepListItemIDs(ctx, req, resp, path.Root("queries"), path.Root("chart_type"), path.Root("settings").AtName("x_axis_type"))
 }
 

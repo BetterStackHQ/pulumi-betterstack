@@ -4,7 +4,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack"
+	"github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )

@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack/internal"
+	"github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -20,7 +20,7 @@ import (
 //
 // import (
 //
-//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack"
+//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -72,6 +72,7 @@ type LookupApplicationResult struct {
 	CustomBucket                      GetApplicationCustomBucket       `pulumi:"customBucket"`
 	DataRegion                        string                           `pulumi:"dataRegion"`
 	DeletionProtection                bool                             `pulumi:"deletionProtection"`
+	Dsn                               string                           `pulumi:"dsn"`
 	ErrorsRetention                   int                              `pulumi:"errorsRetention"`
 	GithubRepositoryName              string                           `pulumi:"githubRepositoryName"`
 	GitlabRepositoryName              string                           `pulumi:"gitlabRepositoryName"`
@@ -166,6 +167,10 @@ func (o LookupApplicationResultOutput) DataRegion() pulumi.StringOutput {
 
 func (o LookupApplicationResultOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupApplicationResult) bool { return v.DeletionProtection }).(pulumi.BoolOutput)
+}
+
+func (o LookupApplicationResultOutput) Dsn() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupApplicationResult) string { return v.Dsn }).(pulumi.StringOutput)
 }
 
 func (o LookupApplicationResultOutput) ErrorsRetention() pulumi.IntOutput {

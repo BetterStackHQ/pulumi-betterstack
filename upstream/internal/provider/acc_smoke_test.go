@@ -550,12 +550,6 @@ var smokeCases = []smokeCase{
   queries         = [{ query_type = "sql_expression" }]
   date_range_from = "example-updated"
 }`,
-		replaceConfig: `resource "betterstack_exploration" "test" {
-  name        = "example"
-  chart       = { chart_type = "line_chart" }
-  queries     = [{ query_type = "sql_expression" }]
-  source_type = "logs"
-}`,
 		importIgnore:   []string{"source_id", "source_type"},
 		importParts:    []string{"id"},
 		computedFields: map[string]map[string]interface{}{},

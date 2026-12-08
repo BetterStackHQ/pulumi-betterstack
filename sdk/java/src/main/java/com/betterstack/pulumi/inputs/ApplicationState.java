@@ -159,6 +159,21 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * 
+     */
+    @Import(name="dsn")
+    private @Nullable Output<String> dsn;
+
+    /**
+     * @return The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * 
+     */
+    public Optional<Output<String>> dsn() {
+        return Optional.ofNullable(this.dsn);
+    }
+
+    /**
      * Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan&#39;s default retention, or to a longer one your other applications already use.
      * 
      */
@@ -429,14 +444,14 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     @Import(name="token")
     private @Nullable Output<String> token;
 
     /**
-     * @return Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * @return The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     public Optional<Output<String>> token() {
@@ -560,6 +575,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         this.customBucket = $.customBucket;
         this.dataRegion = $.dataRegion;
         this.deletionProtection = $.deletionProtection;
+        this.dsn = $.dsn;
         this.errorsRetention = $.errorsRetention;
         this.githubRepositoryName = $.githubRepositoryName;
         this.gitlabRepositoryName = $.gitlabRepositoryName;
@@ -793,6 +809,27 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder deletionProtection(Boolean deletionProtection) {
             return deletionProtection(Output.of(deletionProtection));
+        }
+
+        /**
+         * @param dsn The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dsn(@Nullable Output<String> dsn) {
+            $.dsn = dsn;
+            return this;
+        }
+
+        /**
+         * @param dsn The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dsn(String dsn) {
+            return dsn(Output.of(dsn));
         }
 
         /**
@@ -1204,7 +1241,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param token Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+         * @param token The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
          * 
          * @return builder
          * 
@@ -1215,7 +1252,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param token Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+         * @param token The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
          * 
          * @return builder
          * 

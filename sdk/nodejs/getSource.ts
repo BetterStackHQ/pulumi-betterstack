@@ -63,6 +63,7 @@ export interface GetSourceResult {
     readonly id: string;
     readonly ingestingHost: string;
     readonly ingestingPaused: boolean;
+    readonly installationGuideUrl: string;
     readonly liveTailPattern: string;
     readonly liveTailPatternSpans: string;
     readonly logsRetention: number;

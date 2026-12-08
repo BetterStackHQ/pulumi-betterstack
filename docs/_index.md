@@ -13,7 +13,7 @@ The provider is available as a package in these languages:
 <!-- generated:install -->
 * JavaScript/TypeScript: [`@better_stack/pulumi`](https://www.npmjs.com/package/@better_stack/pulumi)
 * Python: [`pulumi_betterstack`](https://pypi.org/project/pulumi-betterstack/)
-* Go: [`github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack`](https://pkg.go.dev/github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack)
+* Go: [`github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack`](https://pkg.go.dev/github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack)
 * .NET: [`BetterStack.Pulumi`](https://www.nuget.org/packages/BetterStack.Pulumi)
 * Java: [`com.betterstack:pulumi`](https://central.sonatype.com/artifact/com.betterstack/pulumi), package `com.betterstack.pulumi`
 <!-- /generated:install -->
@@ -143,7 +143,7 @@ pulumi.export("monitorId", website.id)
 package main
 
 import (
-	"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack"
+	"github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 

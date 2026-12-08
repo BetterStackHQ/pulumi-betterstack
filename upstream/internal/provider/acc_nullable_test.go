@@ -50,7 +50,7 @@ func TestAccExplorationGroupCanBeClearedByRemovingTheAttribute(t *testing.T) {
 			return
 		}
 		switch {
-		case r.Method == http.MethodPost && r.URL.Path == "/api/v3/explorations":
+		case r.Method == http.MethodPost && r.URL.Path == "/api/v4/explorations":
 			var body map[string]interface{}
 			if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 				http.Error(w, "invalid create body", http.StatusBadRequest)
@@ -61,7 +61,7 @@ func TestAccExplorationGroupCanBeClearedByRemovingTheAttribute(t *testing.T) {
 				return
 			}
 			attrs = body
-		case r.Method == http.MethodPatch && r.URL.Path == "/api/v3/explorations/41":
+		case r.Method == http.MethodPatch && r.URL.Path == "/api/v4/explorations/41":
 			var body map[string]interface{}
 			if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 				http.Error(w, "invalid update body", http.StatusBadRequest)
@@ -77,8 +77,8 @@ func TestAccExplorationGroupCanBeClearedByRemovingTheAttribute(t *testing.T) {
 			for key, value := range update {
 				attrs[key] = value
 			}
-		case r.Method == http.MethodGet && r.URL.Path == "/api/v3/explorations/41":
-		case r.Method == http.MethodDelete && r.URL.Path == "/api/v3/explorations/41":
+		case r.Method == http.MethodGet && r.URL.Path == "/api/v4/explorations/41":
+		case r.Method == http.MethodDelete && r.URL.Path == "/api/v4/explorations/41":
 			w.WriteHeader(http.StatusNoContent)
 			return
 		default:

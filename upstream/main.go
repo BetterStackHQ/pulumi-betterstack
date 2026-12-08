@@ -5,7 +5,7 @@ import (
 	"flag"
 	"log"
 
-	"github.com/betterstackhq/terraform-provider-betterstack/internal/provider"
+	"github.com/betterstackhq/terraform-provider-betterstack/v2/internal/provider"
 	"github.com/hashicorp/terraform-plugin-framework/providerserver"
 )
 

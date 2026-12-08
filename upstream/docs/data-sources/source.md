@@ -59,6 +59,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `parent_source_id` (String) The source whose table this source shares, when it's connected to one. `query_collections` then names that source's collections. `null` otherwise.
 - `query_collections` (Attributes) ClickHouse names to query the source's data by. A connected source's data is in its parent's collections, and `app_filter` and `metrics_app_filter` keep only its own rows. (see [below for nested schema](#nestedatt--query_collections))
 - `token` (String, Sensitive) Ingestion token. Returned in every response.
+- `installation_guide_url` (String) Link to the installation guide for the source's platform, with the steps to send it data. `null` for a platform without a guide.
 - `ingesting_host` (String) Host to send data to. `null` for the `prometheus_scrape` and `cloudflare_prometheus_exporter` platforms, whose data Better Stack scrapes.
 - `created_at` (String (RFC 3339)) When the source was created.
 - `updated_at` (String (RFC 3339)) When the source was last updated.

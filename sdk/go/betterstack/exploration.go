@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack/internal"
+	"github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -23,7 +23,7 @@ import (
 //
 // import (
 //
-//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack"
+//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -58,7 +58,7 @@ import (
 //
 // import (
 //
-//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack"
+//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -123,7 +123,7 @@ type Exploration struct {
 	Product pulumi.StringOutput `pulumi:"product"`
 	// The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A 'sql_expression' query uses `sqlQuery` and `sourceVariable`. A 'tail_query' uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
 	Queries ExplorationQueryArrayOutput `pulumi:"queries"`
-	// ID of the source the exploration reads, which becomes its 'source' variable. Send either `sourceId` or a 'source' variable, not both. A funnel needs a source in one of them. Better Stack never returns it, so Pulumi keeps the value you set.
+	// ID of the source the exploration reads, which becomes its 'source' variable. Send either `sourceId` or a 'source' variable, not both. A funnel needs a source in one of them. On update, `sourceId` replaces only the 'source' variable, and the exploration keeps its ID, alerts and other variables. When you also send `variables`, `sourceId` becomes the 'source' variable in that list. Better Stack never returns it, so Pulumi keeps the value you set.
 	SourceId pulumi.StringOutput `pulumi:"sourceId"`
 	// The data the exploration reads from the `sourceId` source. Accepted only with `sourceId`. When left out, a funnel reads the first of web events, logs and spans that the source has, and any other chart the first of logs, spans, metrics and web events. In RUM's Explore, web events come first. A funnel can't read metrics. Valid values: 'web_events', 'logs', 'spans', 'metrics'. Better Stack never returns it, so Pulumi keeps the value you set.
 	SourceType pulumi.StringOutput `pulumi:"sourceType"`
@@ -192,7 +192,7 @@ type explorationState struct {
 	Product *string `pulumi:"product"`
 	// The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A 'sql_expression' query uses `sqlQuery` and `sourceVariable`. A 'tail_query' uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
 	Queries []ExplorationQuery `pulumi:"queries"`
-	// ID of the source the exploration reads, which becomes its 'source' variable. Send either `sourceId` or a 'source' variable, not both. A funnel needs a source in one of them. Better Stack never returns it, so Pulumi keeps the value you set.
+	// ID of the source the exploration reads, which becomes its 'source' variable. Send either `sourceId` or a 'source' variable, not both. A funnel needs a source in one of them. On update, `sourceId` replaces only the 'source' variable, and the exploration keeps its ID, alerts and other variables. When you also send `variables`, `sourceId` becomes the 'source' variable in that list. Better Stack never returns it, so Pulumi keeps the value you set.
 	SourceId *string `pulumi:"sourceId"`
 	// The data the exploration reads from the `sourceId` source. Accepted only with `sourceId`. When left out, a funnel reads the first of web events, logs and spans that the source has, and any other chart the first of logs, spans, metrics and web events. In RUM's Explore, web events come first. A funnel can't read metrics. Valid values: 'web_events', 'logs', 'spans', 'metrics'. Better Stack never returns it, so Pulumi keeps the value you set.
 	SourceType *string `pulumi:"sourceType"`
@@ -223,7 +223,7 @@ type ExplorationState struct {
 	Product pulumi.StringPtrInput
 	// The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A 'sql_expression' query uses `sqlQuery` and `sourceVariable`. A 'tail_query' uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
 	Queries ExplorationQueryArrayInput
-	// ID of the source the exploration reads, which becomes its 'source' variable. Send either `sourceId` or a 'source' variable, not both. A funnel needs a source in one of them. Better Stack never returns it, so Pulumi keeps the value you set.
+	// ID of the source the exploration reads, which becomes its 'source' variable. Send either `sourceId` or a 'source' variable, not both. A funnel needs a source in one of them. On update, `sourceId` replaces only the 'source' variable, and the exploration keeps its ID, alerts and other variables. When you also send `variables`, `sourceId` becomes the 'source' variable in that list. Better Stack never returns it, so Pulumi keeps the value you set.
 	SourceId pulumi.StringPtrInput
 	// The data the exploration reads from the `sourceId` source. Accepted only with `sourceId`. When left out, a funnel reads the first of web events, logs and spans that the source has, and any other chart the first of logs, spans, metrics and web events. In RUM's Explore, web events come first. A funnel can't read metrics. Valid values: 'web_events', 'logs', 'spans', 'metrics'. Better Stack never returns it, so Pulumi keeps the value you set.
 	SourceType pulumi.StringPtrInput
@@ -256,7 +256,7 @@ type explorationArgs struct {
 	Product *string `pulumi:"product"`
 	// The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A 'sql_expression' query uses `sqlQuery` and `sourceVariable`. A 'tail_query' uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
 	Queries []ExplorationQuery `pulumi:"queries"`
-	// ID of the source the exploration reads, which becomes its 'source' variable. Send either `sourceId` or a 'source' variable, not both. A funnel needs a source in one of them. Better Stack never returns it, so Pulumi keeps the value you set.
+	// ID of the source the exploration reads, which becomes its 'source' variable. Send either `sourceId` or a 'source' variable, not both. A funnel needs a source in one of them. On update, `sourceId` replaces only the 'source' variable, and the exploration keeps its ID, alerts and other variables. When you also send `variables`, `sourceId` becomes the 'source' variable in that list. Better Stack never returns it, so Pulumi keeps the value you set.
 	SourceId *string `pulumi:"sourceId"`
 	// The data the exploration reads from the `sourceId` source. Accepted only with `sourceId`. When left out, a funnel reads the first of web events, logs and spans that the source has, and any other chart the first of logs, spans, metrics and web events. In RUM's Explore, web events come first. A funnel can't read metrics. Valid values: 'web_events', 'logs', 'spans', 'metrics'. Better Stack never returns it, so Pulumi keeps the value you set.
 	SourceType *string `pulumi:"sourceType"`
@@ -282,7 +282,7 @@ type ExplorationArgs struct {
 	Product pulumi.StringPtrInput
 	// The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `queryType` uses. A 'sql_expression' query uses `sqlQuery` and `sourceVariable`. A 'tail_query' uses `whereCondition` and `sourceVariable`. A `staticText` query uses `staticText`, and a `funnelQuery` uses `funnelQuery`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
 	Queries ExplorationQueryArrayInput
-	// ID of the source the exploration reads, which becomes its 'source' variable. Send either `sourceId` or a 'source' variable, not both. A funnel needs a source in one of them. Better Stack never returns it, so Pulumi keeps the value you set.
+	// ID of the source the exploration reads, which becomes its 'source' variable. Send either `sourceId` or a 'source' variable, not both. A funnel needs a source in one of them. On update, `sourceId` replaces only the 'source' variable, and the exploration keeps its ID, alerts and other variables. When you also send `variables`, `sourceId` becomes the 'source' variable in that list. Better Stack never returns it, so Pulumi keeps the value you set.
 	SourceId pulumi.StringPtrInput
 	// The data the exploration reads from the `sourceId` source. Accepted only with `sourceId`. When left out, a funnel reads the first of web events, logs and spans that the source has, and any other chart the first of logs, spans, metrics and web events. In RUM's Explore, web events come first. A funnel can't read metrics. Valid values: 'web_events', 'logs', 'spans', 'metrics'. Better Stack never returns it, so Pulumi keeps the value you set.
 	SourceType pulumi.StringPtrInput
@@ -419,7 +419,7 @@ func (o ExplorationOutput) Queries() ExplorationQueryArrayOutput {
 	return o.ApplyT(func(v *Exploration) ExplorationQueryArrayOutput { return v.Queries }).(ExplorationQueryArrayOutput)
 }
 
-// ID of the source the exploration reads, which becomes its 'source' variable. Send either `sourceId` or a 'source' variable, not both. A funnel needs a source in one of them. Better Stack never returns it, so Pulumi keeps the value you set.
+// ID of the source the exploration reads, which becomes its 'source' variable. Send either `sourceId` or a 'source' variable, not both. A funnel needs a source in one of them. On update, `sourceId` replaces only the 'source' variable, and the exploration keeps its ID, alerts and other variables. When you also send `variables`, `sourceId` becomes the 'source' variable in that list. Better Stack never returns it, so Pulumi keeps the value you set.
 func (o ExplorationOutput) SourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Exploration) pulumi.StringOutput { return v.SourceId }).(pulumi.StringOutput)
 }

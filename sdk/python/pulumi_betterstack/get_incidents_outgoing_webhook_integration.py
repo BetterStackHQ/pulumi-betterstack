@@ -169,7 +169,7 @@ class GetIncidentsOutgoingWebhookIntegrationResult:
     @pulumi.getter
     def paused(self) -> _builtins.bool:
         """
-        Whether the integration is paused. A paused integration sends no webhooks.
+        Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429.
         """
         return pulumi.get(self, "paused")
 

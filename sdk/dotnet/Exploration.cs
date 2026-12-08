@@ -144,7 +144,7 @@ namespace Pulumi.BetterStack
         public Output<ImmutableArray<Outputs.ExplorationQuery>> Queries { get; private set; } = null!;
 
         /// <summary>
-        /// ID of the source the exploration reads, which becomes its 'source' variable. Send either `SourceId` or a 'source' variable, not both. A funnel needs a source in one of them. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// ID of the source the exploration reads, which becomes its 'source' variable. Send either `SourceId` or a 'source' variable, not both. A funnel needs a source in one of them. On update, `SourceId` replaces only the 'source' variable, and the exploration keeps its ID, alerts and other variables. When you also send `Variables`, `SourceId` becomes the 'source' variable in that list. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Output("sourceId")]
         public Output<string> SourceId { get; private set; } = null!;
@@ -275,7 +275,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// ID of the source the exploration reads, which becomes its 'source' variable. Send either `SourceId` or a 'source' variable, not both. A funnel needs a source in one of them. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// ID of the source the exploration reads, which becomes its 'source' variable. Send either `SourceId` or a 'source' variable, not both. A funnel needs a source in one of them. On update, `SourceId` replaces only the 'source' variable, and the exploration keeps its ID, alerts and other variables. When you also send `Variables`, `SourceId` becomes the 'source' variable in that list. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Input("sourceId")]
         public Input<string>? SourceId { get; set; }
@@ -367,7 +367,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// ID of the source the exploration reads, which becomes its 'source' variable. Send either `SourceId` or a 'source' variable, not both. A funnel needs a source in one of them. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// ID of the source the exploration reads, which becomes its 'source' variable. Send either `SourceId` or a 'source' variable, not both. A funnel needs a source in one of them. On update, `SourceId` replaces only the 'source' variable, and the exploration keeps its ID, alerts and other variables. When you also send `Variables`, `SourceId` becomes the 'source' variable in that list. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Input("sourceId")]
         public Input<string>? SourceId { get; set; }

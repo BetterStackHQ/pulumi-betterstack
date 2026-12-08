@@ -3,7 +3,7 @@
         "resources": {
             "betterstack_alert": {
                 "current": "betterstack:index/alert:Alert",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "additional_conditions": {
                         "maxItemsOne": false,
@@ -46,7 +46,7 @@
             },
             "betterstack_application": {
                 "current": "betterstack:index/application:Application",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "js_tag_configuration": {
                         "fields": {
@@ -68,15 +68,15 @@
             },
             "betterstack_application_group": {
                 "current": "betterstack:index/applicationGroup:ApplicationGroup",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_aws_log_group_subscription": {
                 "current": "betterstack:index/awsLogGroupSubscription:AwsLogGroupSubscription",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_catalog_record": {
                 "current": "betterstack:index/catalogRecord:CatalogRecord",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "attributes": {
                         "maxItemsOne": false,
@@ -92,7 +92,7 @@
             },
             "betterstack_catalog_relation": {
                 "current": "betterstack:index/catalogRelation:CatalogRelation",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "attributes": {
                         "maxItemsOne": false
@@ -101,7 +101,7 @@
             },
             "betterstack_certificate": {
                 "current": "betterstack:index/certificate:Certificate",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "domain_names": {
                         "maxItemsOne": false
@@ -110,7 +110,7 @@
             },
             "betterstack_clickhouse": {
                 "current": "betterstack:index/clickHouse:ClickHouse",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "available_engine_versions": {
                         "maxItemsOne": false
@@ -145,11 +145,11 @@
             },
             "betterstack_clickhouse_scheduled_snapshot": {
                 "current": "betterstack:index/clickHouseScheduledSnapshot:ClickHouseScheduledSnapshot",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_collector": {
                 "current": "betterstack:index/collector:Collector",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "blocked_metrics": {
                         "maxItemsOne": false
@@ -164,7 +164,7 @@
             },
             "betterstack_collector_target": {
                 "current": "betterstack:index/collectorTarget:CollectorTarget",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "annotations": {
                         "fields": {
@@ -177,7 +177,7 @@
             },
             "betterstack_connection": {
                 "current": "betterstack:index/connection:Connection",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "clusters": {
                         "maxItemsOne": false
@@ -205,7 +205,7 @@
             },
             "betterstack_dashboard": {
                 "current": "betterstack:index/dashboard:Dashboard",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "charts": {
                         "maxItemsOne": false
@@ -249,7 +249,7 @@
             },
             "betterstack_dashboard_chart": {
                 "current": "betterstack:index/dashboardChart:DashboardChart",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "queries": {
                         "maxItemsOne": false,
@@ -324,15 +324,15 @@
             },
             "betterstack_dashboard_group": {
                 "current": "betterstack:index/dashboardGroup:DashboardGroup",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_dashboard_section": {
                 "current": "betterstack:index/dashboardSection:DashboardSection",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_errors_jira_integration": {
                 "current": "betterstack:index/errorsJiraIntegration:ErrorsJiraIntegration",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "applications": {
                         "maxItemsOne": false,
@@ -358,7 +358,7 @@
             },
             "betterstack_errors_linear_integration": {
                 "current": "betterstack:index/errorsLinearIntegration:ErrorsLinearIntegration",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "applications": {
                         "maxItemsOne": false,
@@ -387,7 +387,7 @@
             },
             "betterstack_errors_microsoft_teams_integration": {
                 "current": "betterstack:index/errorsMicrosoftTeamsIntegration:ErrorsMicrosoftTeamsIntegration",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "routes": {
                         "maxItemsOne": false,
@@ -423,7 +423,7 @@
             },
             "betterstack_errors_slack_integration": {
                 "current": "betterstack:index/errorsSlackIntegration:ErrorsSlackIntegration",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "applications": {
                         "maxItemsOne": false,
@@ -449,7 +449,7 @@
             },
             "betterstack_escalation_policy": {
                 "current": "betterstack:index/escalationPolicy:EscalationPolicy",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "steps": {
                         "maxItemsOne": false,
@@ -474,11 +474,11 @@
             },
             "betterstack_escalation_policy_group": {
                 "current": "betterstack:index/escalationPolicyGroup:EscalationPolicyGroup",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_exploration": {
                 "current": "betterstack:index/exploration:Exploration",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "chart": {
                         "fields": {
@@ -589,11 +589,11 @@
             },
             "betterstack_exploration_group": {
                 "current": "betterstack:index/explorationGroup:ExplorationGroup",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_extracted_metric": {
                 "current": "betterstack:index/extractedMetric:ExtractedMetric",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "aggregations": {
                         "maxItemsOne": false
@@ -602,7 +602,7 @@
             },
             "betterstack_firewall": {
                 "current": "betterstack:index/firewall:Firewall",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "rules": {
                         "maxItemsOne": false,
@@ -618,7 +618,7 @@
             },
             "betterstack_firewall_rule": {
                 "current": "betterstack:index/firewallRule:FirewallRule",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "ip_addresses": {
                         "maxItemsOne": false
@@ -627,7 +627,7 @@
             },
             "betterstack_heartbeat": {
                 "current": "betterstack:index/heartbeat:Heartbeat",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "maintenance_days": {
                         "maxItemsOne": false
@@ -645,11 +645,11 @@
             },
             "betterstack_heartbeat_group": {
                 "current": "betterstack:index/heartbeatGroup:HeartbeatGroup",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_incidents_amazon_sns_integration": {
                 "current": "betterstack:index/incidentsAmazonSnsIntegration:IncidentsAmazonSnsIntegration",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "acknowledged_rules": {
                         "maxItemsOne": false
@@ -682,31 +682,31 @@
             },
             "betterstack_incidents_aws_cloudwatch_integration": {
                 "current": "betterstack:index/incidentsAwsCloudWatchIntegration:IncidentsAwsCloudWatchIntegration",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_incidents_azure_integration": {
                 "current": "betterstack:index/incidentsAzureIntegration:IncidentsAzureIntegration",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_incidents_datadog_integration": {
                 "current": "betterstack:index/incidentsDatadogIntegration:IncidentsDatadogIntegration",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_incidents_elastic_integration": {
                 "current": "betterstack:index/incidentsElasticIntegration:IncidentsElasticIntegration",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_incidents_google_monitoring_integration": {
                 "current": "betterstack:index/incidentsGoogleMonitoringIntegration:IncidentsGoogleMonitoringIntegration",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_incidents_grafana_integration": {
                 "current": "betterstack:index/incidentsGrafanaIntegration:IncidentsGrafanaIntegration",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_incidents_incoming_email_integration": {
                 "current": "betterstack:index/incidentsIncomingEmailIntegration:IncidentsIncomingEmailIntegration",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "acknowledged_rules": {
                         "maxItemsOne": false
@@ -739,7 +739,7 @@
             },
             "betterstack_incidents_incoming_webhook_integration": {
                 "current": "betterstack:index/incidentsIncomingWebhookIntegration:IncidentsIncomingWebhookIntegration",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "acknowledged_rules": {
                         "maxItemsOne": false
@@ -772,11 +772,11 @@
             },
             "betterstack_incidents_jira_integration": {
                 "current": "betterstack:index/incidentsJiraIntegration:IncidentsJiraIntegration",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_incidents_linear_integration": {
                 "current": "betterstack:index/incidentsLinearIntegration:IncidentsLinearIntegration",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "linear_labels": {
                         "maxItemsOne": false
@@ -785,11 +785,11 @@
             },
             "betterstack_incidents_new_relic_integration": {
                 "current": "betterstack:index/incidentsNewRelicIntegration:IncidentsNewRelicIntegration",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_incidents_outgoing_email_integration": {
                 "current": "betterstack:index/incidentsOutgoingEmailIntegration:IncidentsOutgoingEmailIntegration",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "recipients": {
                         "maxItemsOne": false
@@ -801,11 +801,11 @@
             },
             "betterstack_incidents_outgoing_pagerduty_integration": {
                 "current": "betterstack:index/incidentsOutgoingPagerDutyIntegration:IncidentsOutgoingPagerDutyIntegration",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_incidents_outgoing_webhook_integration": {
                 "current": "betterstack:index/incidentsOutgoingWebhookIntegration:IncidentsOutgoingWebhookIntegration",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "custom_webhook_template": {
                         "fields": {
@@ -825,15 +825,15 @@
             },
             "betterstack_incidents_prometheus_integration": {
                 "current": "betterstack:index/incidentsPrometheusIntegration:IncidentsPrometheusIntegration",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_incidents_splunk_on_call_integration": {
                 "current": "betterstack:index/incidentsSplunkOnCallIntegration:IncidentsSplunkOnCallIntegration",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_kafka": {
                 "current": "betterstack:index/kafka:Kafka",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "available_engine_versions": {
                         "maxItemsOne": false
@@ -881,11 +881,11 @@
             },
             "betterstack_kafka_topic": {
                 "current": "betterstack:index/kafkaTopic:KafkaTopic",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_kafka_user": {
                 "current": "betterstack:index/kafkaUser:KafkaUser",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "privileges": {
                         "maxItemsOne": false
@@ -894,7 +894,7 @@
             },
             "betterstack_kubernetes_cluster": {
                 "current": "betterstack:index/kubernetesCluster:KubernetesCluster",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "api_allowed_cidrs": {
                         "maxItemsOne": false
@@ -932,7 +932,7 @@
             },
             "betterstack_kubernetes_node_pool": {
                 "current": "betterstack:index/kubernetesNodePool:KubernetesNodePool",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "nodes": {
                         "maxItemsOne": false
@@ -944,11 +944,11 @@
             },
             "betterstack_kubernetes_scheduled_snapshot": {
                 "current": "betterstack:index/kubernetesScheduledSnapshot:KubernetesScheduledSnapshot",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_load_balancer": {
                 "current": "betterstack:index/loadBalancer:LoadBalancer",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "firewall_ids": {
                         "maxItemsOne": false
@@ -982,7 +982,7 @@
             },
             "betterstack_load_balancer_service": {
                 "current": "betterstack:index/loadBalancerService:LoadBalancerService",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "certificate_ids": {
                         "maxItemsOne": false
@@ -994,11 +994,11 @@
             },
             "betterstack_load_balancer_target": {
                 "current": "betterstack:index/loadBalancerTarget:LoadBalancerTarget",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_metadata": {
                 "current": "betterstack:index/metadata:Metadata",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "values": {
                         "maxItemsOne": false
@@ -1007,7 +1007,7 @@
             },
             "betterstack_monitor": {
                 "current": "betterstack:index/monitor:Monitor",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "expected_status_codes": {
                         "maxItemsOne": false
@@ -1034,11 +1034,11 @@
             },
             "betterstack_monitor_group": {
                 "current": "betterstack:index/monitorGroup:MonitorGroup",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_mysql": {
                 "current": "betterstack:index/mySQL:MySQL",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "available_engine_versions": {
                         "maxItemsOne": false
@@ -1073,15 +1073,15 @@
             },
             "betterstack_mysql_scheduled_snapshot": {
                 "current": "betterstack:index/mySQLScheduledSnapshot:MySQLScheduledSnapshot",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_network": {
                 "current": "betterstack:index/network:Network",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_object_cache": {
                 "current": "betterstack:index/objectCache:ObjectCache",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "buckets": {
                         "maxItemsOne": false
@@ -1110,11 +1110,11 @@
             },
             "betterstack_object_cache_bucket": {
                 "current": "betterstack:index/objectCacheBucket:ObjectCacheBucket",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_on_call_rotation": {
                 "current": "betterstack:index/onCallRotation:OnCallRotation",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "users": {
                         "maxItemsOne": false
@@ -1126,7 +1126,7 @@
             },
             "betterstack_on_call_schedule": {
                 "current": "betterstack:index/onCallSchedule:OnCallSchedule",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "on_call_users": {
                         "maxItemsOne": false,
@@ -1169,7 +1169,7 @@
             },
             "betterstack_otlp": {
                 "current": "betterstack:index/otlp:Otlp",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "header_names": {
                         "maxItemsOne": false
@@ -1181,7 +1181,7 @@
             },
             "betterstack_placement_group": {
                 "current": "betterstack:index/placementGroup:PlacementGroup",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "server_ids": {
                         "maxItemsOne": false
@@ -1190,7 +1190,7 @@
             },
             "betterstack_postgres": {
                 "current": "betterstack:index/postgres:Postgres",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "available_engine_versions": {
                         "maxItemsOne": false
@@ -1231,19 +1231,19 @@
             },
             "betterstack_postgres_database": {
                 "current": "betterstack:index/postgresDatabase:PostgresDatabase",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_postgres_scheduled_snapshot": {
                 "current": "betterstack:index/postgresScheduledSnapshot:PostgresScheduledSnapshot",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_postgres_user": {
                 "current": "betterstack:index/postgresUser:PostgresUser",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_release": {
                 "current": "betterstack:index/release:Release",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "environment": {
                         "maxItemsOne": false
@@ -1255,19 +1255,19 @@
             },
             "betterstack_reserved_ip": {
                 "current": "betterstack:index/reservedIp:ReservedIp",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_scheduled_snapshot": {
                 "current": "betterstack:index/scheduledSnapshot:ScheduledSnapshot",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_scheduled_volume_snapshot": {
                 "current": "betterstack:index/scheduledVolumeSnapshot:ScheduledVolumeSnapshot",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_server": {
                 "current": "betterstack:index/server:Server",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "cloudflare_records": {
                         "maxItemsOne": false
@@ -1294,7 +1294,7 @@
             },
             "betterstack_server_pool": {
                 "current": "betterstack:index/serverPool:ServerPool",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "defaults": {
                         "fields": {
@@ -1313,19 +1313,19 @@
             },
             "betterstack_server_private_ip": {
                 "current": "betterstack:index/serverPrivateIp:ServerPrivateIp",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_severity": {
                 "current": "betterstack:index/severity:Severity",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_severity_group": {
                 "current": "betterstack:index/severityGroup:SeverityGroup",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_source": {
                 "current": "betterstack:index/source:Source",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "blocked_metrics": {
                         "maxItemsOne": false
@@ -1352,19 +1352,19 @@
             },
             "betterstack_source_aws_account": {
                 "current": "betterstack:index/sourceAwsAccount:SourceAwsAccount",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_source_gcp_project": {
                 "current": "betterstack:index/sourceGcpProject:SourceGcpProject",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_source_group": {
                 "current": "betterstack:index/sourceGroup:SourceGroup",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_ssh_key": {
                 "current": "betterstack:index/sshKey:SshKey",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "server_ids": {
                         "maxItemsOne": false
@@ -1373,7 +1373,7 @@
             },
             "betterstack_status_page": {
                 "current": "betterstack:index/statusPage:StatusPage",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "ip_allowlist": {
                         "maxItemsOne": false
@@ -1413,11 +1413,11 @@
             },
             "betterstack_status_page_group": {
                 "current": "betterstack:index/statusPageGroup:StatusPageGroup",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_team": {
                 "current": "betterstack:index/team:Team",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "incident_grouping_metadata_scope": {
                         "maxItemsOne": false
@@ -1426,7 +1426,7 @@
             },
             "betterstack_team_member": {
                 "current": "betterstack:index/teamMember:TeamMember",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "mobile_app_platforms": {
                         "maxItemsOne": false
@@ -1435,7 +1435,7 @@
             },
             "betterstack_valkey": {
                 "current": "betterstack:index/valkey:Valkey",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "available_engine_versions": {
                         "maxItemsOne": false
@@ -1470,15 +1470,15 @@
             },
             "betterstack_valkey_scheduled_snapshot": {
                 "current": "betterstack:index/valkeyScheduledSnapshot:ValkeyScheduledSnapshot",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_volume": {
                 "current": "betterstack:index/volume:Volume",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_webhook": {
                 "current": "betterstack:index/webhook:Webhook",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "webhook_types": {
                         "maxItemsOne": false
@@ -1489,7 +1489,7 @@
         "datasources": {
             "betterstack_alert": {
                 "current": "betterstack:index/getAlert:getAlert",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "additional_conditions": {
                         "maxItemsOne": false,
@@ -1532,7 +1532,7 @@
             },
             "betterstack_application": {
                 "current": "betterstack:index/getApplication:getApplication",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "js_tag_configuration": {
                         "fields": {
@@ -1554,15 +1554,15 @@
             },
             "betterstack_application_group": {
                 "current": "betterstack:index/getApplicationGroup:getApplicationGroup",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_aws_log_group_subscription": {
                 "current": "betterstack:index/getAwsLogGroupSubscription:getAwsLogGroupSubscription",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_catalog_record": {
                 "current": "betterstack:index/getCatalogRecord:getCatalogRecord",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "attributes": {
                         "maxItemsOne": false,
@@ -1578,7 +1578,7 @@
             },
             "betterstack_catalog_relation": {
                 "current": "betterstack:index/getCatalogRelation:getCatalogRelation",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "attributes": {
                         "maxItemsOne": false
@@ -1587,7 +1587,7 @@
             },
             "betterstack_certificate": {
                 "current": "betterstack:index/getCertificate:getCertificate",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "domain_names": {
                         "maxItemsOne": false
@@ -1596,7 +1596,7 @@
             },
             "betterstack_clickhouse": {
                 "current": "betterstack:index/getClickHouse:getClickHouse",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "available_engine_versions": {
                         "maxItemsOne": false
@@ -1631,23 +1631,23 @@
             },
             "betterstack_clickhouse_scheduled_snapshot": {
                 "current": "betterstack:index/getClickHouseScheduledSnapshot:getClickHouseScheduledSnapshot",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_clickhouse_type": {
                 "current": "betterstack:index/getClickHouseType:getClickHouseType",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_clickhouse_version": {
                 "current": "betterstack:index/getClickHouseVersion:getClickHouseVersion",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_cloudflare_account": {
                 "current": "betterstack:index/getCloudflareAccount:getCloudflareAccount",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_collector": {
                 "current": "betterstack:index/getCollector:getCollector",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "blocked_metrics": {
                         "maxItemsOne": false
@@ -1662,7 +1662,7 @@
             },
             "betterstack_collector_target": {
                 "current": "betterstack:index/getCollectorTarget:getCollectorTarget",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "annotations": {
                         "fields": {
@@ -1675,7 +1675,7 @@
             },
             "betterstack_connection": {
                 "current": "betterstack:index/getConnection:getConnection",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "clusters": {
                         "maxItemsOne": false
@@ -1703,7 +1703,7 @@
             },
             "betterstack_dashboard": {
                 "current": "betterstack:index/getDashboard:getDashboard",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "charts": {
                         "maxItemsOne": false
@@ -1747,7 +1747,7 @@
             },
             "betterstack_dashboard_chart": {
                 "current": "betterstack:index/getDashboardChart:getDashboardChart",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "queries": {
                         "maxItemsOne": false,
@@ -1822,15 +1822,15 @@
             },
             "betterstack_dashboard_group": {
                 "current": "betterstack:index/getDashboardGroup:getDashboardGroup",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_dashboard_section": {
                 "current": "betterstack:index/getDashboardSection:getDashboardSection",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_dashboard_template": {
                 "current": "betterstack:index/getDashboardTemplate:getDashboardTemplate",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "categories": {
                         "maxItemsOne": false
@@ -1839,7 +1839,7 @@
             },
             "betterstack_errors_github_integration": {
                 "current": "betterstack:index/getErrorsGitHubIntegration:getErrorsGitHubIntegration",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "repositories": {
                         "maxItemsOne": false
@@ -1848,7 +1848,7 @@
             },
             "betterstack_errors_jira_integration": {
                 "current": "betterstack:index/getErrorsJiraIntegration:getErrorsJiraIntegration",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "applications": {
                         "maxItemsOne": false,
@@ -1874,7 +1874,7 @@
             },
             "betterstack_errors_linear_integration": {
                 "current": "betterstack:index/getErrorsLinearIntegration:getErrorsLinearIntegration",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "applications": {
                         "maxItemsOne": false,
@@ -1903,7 +1903,7 @@
             },
             "betterstack_errors_microsoft_teams_integration": {
                 "current": "betterstack:index/getErrorsMicrosoftTeamsIntegration:getErrorsMicrosoftTeamsIntegration",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "routes": {
                         "maxItemsOne": false,
@@ -1939,7 +1939,7 @@
             },
             "betterstack_errors_slack_integration": {
                 "current": "betterstack:index/getErrorsSlackIntegration:getErrorsSlackIntegration",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "applications": {
                         "maxItemsOne": false,
@@ -1965,7 +1965,7 @@
             },
             "betterstack_escalation_policy": {
                 "current": "betterstack:index/getEscalationPolicy:getEscalationPolicy",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "steps": {
                         "maxItemsOne": false,
@@ -1990,11 +1990,11 @@
             },
             "betterstack_escalation_policy_group": {
                 "current": "betterstack:index/getEscalationPolicyGroup:getEscalationPolicyGroup",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_exploration": {
                 "current": "betterstack:index/getExploration:getExploration",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "chart": {
                         "fields": {
@@ -2105,11 +2105,11 @@
             },
             "betterstack_exploration_group": {
                 "current": "betterstack:index/getExplorationGroup:getExplorationGroup",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_extracted_metric": {
                 "current": "betterstack:index/getExtractedMetric:getExtractedMetric",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "aggregations": {
                         "maxItemsOne": false
@@ -2118,7 +2118,7 @@
             },
             "betterstack_firewall": {
                 "current": "betterstack:index/getFirewall:getFirewall",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "rules": {
                         "maxItemsOne": false,
@@ -2134,7 +2134,7 @@
             },
             "betterstack_firewall_rule": {
                 "current": "betterstack:index/getFirewallRule:getFirewallRule",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "ip_addresses": {
                         "maxItemsOne": false
@@ -2143,11 +2143,11 @@
             },
             "betterstack_gcp_metric": {
                 "current": "betterstack:index/getGcpMetric:getGcpMetric",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_heartbeat": {
                 "current": "betterstack:index/getHeartbeat:getHeartbeat",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "maintenance_days": {
                         "maxItemsOne": false
@@ -2165,11 +2165,11 @@
             },
             "betterstack_heartbeat_group": {
                 "current": "betterstack:index/getHeartbeatGroup:getHeartbeatGroup",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_image": {
                 "current": "betterstack:index/getImage:getImage",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "ssh_key_types": {
                         "maxItemsOne": false
@@ -2178,7 +2178,7 @@
             },
             "betterstack_incidents_amazon_sns_integration": {
                 "current": "betterstack:index/getIncidentsAmazonSnsIntegration:getIncidentsAmazonSnsIntegration",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "acknowledged_rules": {
                         "maxItemsOne": false
@@ -2211,31 +2211,31 @@
             },
             "betterstack_incidents_aws_cloudwatch_integration": {
                 "current": "betterstack:index/getIncidentsAwsCloudWatchIntegration:getIncidentsAwsCloudWatchIntegration",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_incidents_azure_integration": {
                 "current": "betterstack:index/getIncidentsAzureIntegration:getIncidentsAzureIntegration",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_incidents_datadog_integration": {
                 "current": "betterstack:index/getIncidentsDatadogIntegration:getIncidentsDatadogIntegration",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_incidents_elastic_integration": {
                 "current": "betterstack:index/getIncidentsElasticIntegration:getIncidentsElasticIntegration",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_incidents_google_monitoring_integration": {
                 "current": "betterstack:index/getIncidentsGoogleMonitoringIntegration:getIncidentsGoogleMonitoringIntegration",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_incidents_grafana_integration": {
                 "current": "betterstack:index/getIncidentsGrafanaIntegration:getIncidentsGrafanaIntegration",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_incidents_incoming_email_integration": {
                 "current": "betterstack:index/getIncidentsIncomingEmailIntegration:getIncidentsIncomingEmailIntegration",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "acknowledged_rules": {
                         "maxItemsOne": false
@@ -2268,7 +2268,7 @@
             },
             "betterstack_incidents_incoming_webhook_integration": {
                 "current": "betterstack:index/getIncidentsIncomingWebhookIntegration:getIncidentsIncomingWebhookIntegration",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "acknowledged_rules": {
                         "maxItemsOne": false
@@ -2301,11 +2301,11 @@
             },
             "betterstack_incidents_jira_integration": {
                 "current": "betterstack:index/getIncidentsJiraIntegration:getIncidentsJiraIntegration",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_incidents_linear_integration": {
                 "current": "betterstack:index/getIncidentsLinearIntegration:getIncidentsLinearIntegration",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "linear_labels": {
                         "maxItemsOne": false
@@ -2314,11 +2314,11 @@
             },
             "betterstack_incidents_new_relic_integration": {
                 "current": "betterstack:index/getIncidentsNewRelicIntegration:getIncidentsNewRelicIntegration",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_incidents_outgoing_email_integration": {
                 "current": "betterstack:index/getIncidentsOutgoingEmailIntegration:getIncidentsOutgoingEmailIntegration",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "recipients": {
                         "maxItemsOne": false
@@ -2330,11 +2330,11 @@
             },
             "betterstack_incidents_outgoing_pagerduty_integration": {
                 "current": "betterstack:index/getIncidentsOutgoingPagerDutyIntegration:getIncidentsOutgoingPagerDutyIntegration",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_incidents_outgoing_webhook_integration": {
                 "current": "betterstack:index/getIncidentsOutgoingWebhookIntegration:getIncidentsOutgoingWebhookIntegration",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "custom_webhook_template": {
                         "fields": {
@@ -2354,11 +2354,11 @@
             },
             "betterstack_incidents_prometheus_integration": {
                 "current": "betterstack:index/getIncidentsPrometheusIntegration:getIncidentsPrometheusIntegration",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_incidents_slack_integration": {
                 "current": "betterstack:index/getIncidentsSlackIntegration:getIncidentsSlackIntegration",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "alert_options": {
                         "maxItemsOne": false
@@ -2373,11 +2373,11 @@
             },
             "betterstack_incidents_splunk_on_call_integration": {
                 "current": "betterstack:index/getIncidentsSplunkOnCallIntegration:getIncidentsSplunkOnCallIntegration",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_ip_list": {
                 "current": "betterstack:index/getIpList:getIpList",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "all_clusters": {
                         "maxItemsOne": false
@@ -2392,7 +2392,7 @@
             },
             "betterstack_kafka": {
                 "current": "betterstack:index/getKafka:getKafka",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "available_engine_versions": {
                         "maxItemsOne": false
@@ -2440,15 +2440,15 @@
             },
             "betterstack_kafka_topic": {
                 "current": "betterstack:index/getKafkaTopic:getKafkaTopic",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_kafka_type": {
                 "current": "betterstack:index/getKafkaType:getKafkaType",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_kafka_user": {
                 "current": "betterstack:index/getKafkaUser:getKafkaUser",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "privileges": {
                         "maxItemsOne": false
@@ -2457,11 +2457,11 @@
             },
             "betterstack_kafka_version": {
                 "current": "betterstack:index/getKafkaVersion:getKafkaVersion",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_kubernetes_cluster": {
                 "current": "betterstack:index/getKubernetesCluster:getKubernetesCluster",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "api_allowed_cidrs": {
                         "maxItemsOne": false
@@ -2499,7 +2499,7 @@
             },
             "betterstack_kubernetes_node_pool": {
                 "current": "betterstack:index/getKubernetesNodePool:getKubernetesNodePool",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "nodes": {
                         "maxItemsOne": false
@@ -2511,15 +2511,15 @@
             },
             "betterstack_kubernetes_scheduled_snapshot": {
                 "current": "betterstack:index/getKubernetesScheduledSnapshot:getKubernetesScheduledSnapshot",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_kubernetes_version": {
                 "current": "betterstack:index/getKubernetesVersion:getKubernetesVersion",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_load_balancer": {
                 "current": "betterstack:index/getLoadBalancer:getLoadBalancer",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "firewall_ids": {
                         "maxItemsOne": false
@@ -2553,7 +2553,7 @@
             },
             "betterstack_load_balancer_service": {
                 "current": "betterstack:index/getLoadBalancerService:getLoadBalancerService",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "certificate_ids": {
                         "maxItemsOne": false
@@ -2565,15 +2565,15 @@
             },
             "betterstack_load_balancer_target": {
                 "current": "betterstack:index/getLoadBalancerTarget:getLoadBalancerTarget",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_load_balancer_type": {
                 "current": "betterstack:index/getLoadBalancerType:getLoadBalancerType",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_metadata": {
                 "current": "betterstack:index/getMetadata:getMetadata",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "values": {
                         "maxItemsOne": false
@@ -2582,7 +2582,7 @@
             },
             "betterstack_monitor": {
                 "current": "betterstack:index/getMonitor:getMonitor",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "expected_status_codes": {
                         "maxItemsOne": false
@@ -2609,11 +2609,11 @@
             },
             "betterstack_monitor_group": {
                 "current": "betterstack:index/getMonitorGroup:getMonitorGroup",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_mysql": {
                 "current": "betterstack:index/getMySQL:getMySQL",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "available_engine_versions": {
                         "maxItemsOne": false
@@ -2648,23 +2648,23 @@
             },
             "betterstack_mysql_scheduled_snapshot": {
                 "current": "betterstack:index/getMySQLScheduledSnapshot:getMySQLScheduledSnapshot",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_mysql_type": {
                 "current": "betterstack:index/getMySQLType:getMySQLType",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_mysql_version": {
                 "current": "betterstack:index/getMySQLVersion:getMySQLVersion",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_network": {
                 "current": "betterstack:index/getNetwork:getNetwork",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_object_cache": {
                 "current": "betterstack:index/getObjectCache:getObjectCache",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "buckets": {
                         "maxItemsOne": false
@@ -2693,15 +2693,15 @@
             },
             "betterstack_object_cache_bucket": {
                 "current": "betterstack:index/getObjectCacheBucket:getObjectCacheBucket",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_object_cache_type": {
                 "current": "betterstack:index/getObjectCacheType:getObjectCacheType",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_on_call_rotation": {
                 "current": "betterstack:index/getOnCallRotation:getOnCallRotation",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "users": {
                         "maxItemsOne": false
@@ -2713,7 +2713,7 @@
             },
             "betterstack_on_call_schedule": {
                 "current": "betterstack:index/getOnCallSchedule:getOnCallSchedule",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "on_call_users": {
                         "maxItemsOne": false,
@@ -2756,7 +2756,7 @@
             },
             "betterstack_otlp": {
                 "current": "betterstack:index/getOtlp:getOtlp",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "header_names": {
                         "maxItemsOne": false
@@ -2768,7 +2768,7 @@
             },
             "betterstack_placement_group": {
                 "current": "betterstack:index/getPlacementGroup:getPlacementGroup",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "server_ids": {
                         "maxItemsOne": false
@@ -2777,7 +2777,7 @@
             },
             "betterstack_postgres": {
                 "current": "betterstack:index/getPostgres:getPostgres",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "available_engine_versions": {
                         "maxItemsOne": false
@@ -2818,31 +2818,31 @@
             },
             "betterstack_postgres_database": {
                 "current": "betterstack:index/getPostgresDatabase:getPostgresDatabase",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_postgres_scheduled_snapshot": {
                 "current": "betterstack:index/getPostgresScheduledSnapshot:getPostgresScheduledSnapshot",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_postgres_type": {
                 "current": "betterstack:index/getPostgresType:getPostgresType",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_postgres_user": {
                 "current": "betterstack:index/getPostgresUser:getPostgresUser",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_postgres_version": {
                 "current": "betterstack:index/getPostgresVersion:getPostgresVersion",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_quota": {
                 "current": "betterstack:index/getQuota:getQuota",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_release": {
                 "current": "betterstack:index/getRelease:getRelease",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "environment": {
                         "maxItemsOne": false
@@ -2854,23 +2854,23 @@
             },
             "betterstack_reserved_ip": {
                 "current": "betterstack:index/getReservedIp:getReservedIp",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_role": {
                 "current": "betterstack:index/getRole:getRole",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_scheduled_snapshot": {
                 "current": "betterstack:index/getScheduledSnapshot:getScheduledSnapshot",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_scheduled_volume_snapshot": {
                 "current": "betterstack:index/getScheduledVolumeSnapshot:getScheduledVolumeSnapshot",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_server": {
                 "current": "betterstack:index/getServer:getServer",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "cloudflare_records": {
                         "maxItemsOne": false
@@ -2897,7 +2897,7 @@
             },
             "betterstack_server_pool": {
                 "current": "betterstack:index/getServerPool:getServerPool",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "defaults": {
                         "fields": {
@@ -2916,23 +2916,23 @@
             },
             "betterstack_server_private_ip": {
                 "current": "betterstack:index/getServerPrivateIp:getServerPrivateIp",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_server_type": {
                 "current": "betterstack:index/getServerType:getServerType",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_severity": {
                 "current": "betterstack:index/getSeverity:getSeverity",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_severity_group": {
                 "current": "betterstack:index/getSeverityGroup:getSeverityGroup",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_source": {
                 "current": "betterstack:index/getSource:getSource",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "blocked_metrics": {
                         "maxItemsOne": false
@@ -2959,11 +2959,11 @@
             },
             "betterstack_source_group": {
                 "current": "betterstack:index/getSourceGroup:getSourceGroup",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_ssh_key": {
                 "current": "betterstack:index/getSshKey:getSshKey",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "server_ids": {
                         "maxItemsOne": false
@@ -2972,7 +2972,7 @@
             },
             "betterstack_status_page": {
                 "current": "betterstack:index/getStatusPage:getStatusPage",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "ip_allowlist": {
                         "maxItemsOne": false
@@ -3012,11 +3012,11 @@
             },
             "betterstack_status_page_group": {
                 "current": "betterstack:index/getStatusPageGroup:getStatusPageGroup",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_team": {
                 "current": "betterstack:index/getTeam:getTeam",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "incident_grouping_metadata_scope": {
                         "maxItemsOne": false
@@ -3025,7 +3025,7 @@
             },
             "betterstack_team_member": {
                 "current": "betterstack:index/getTeamMember:getTeamMember",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "mobile_app_platforms": {
                         "maxItemsOne": false
@@ -3034,7 +3034,7 @@
             },
             "betterstack_valkey": {
                 "current": "betterstack:index/getValkey:getValkey",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "available_engine_versions": {
                         "maxItemsOne": false
@@ -3069,23 +3069,23 @@
             },
             "betterstack_valkey_scheduled_snapshot": {
                 "current": "betterstack:index/getValkeyScheduledSnapshot:getValkeyScheduledSnapshot",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_valkey_type": {
                 "current": "betterstack:index/getValkeyType:getValkeyType",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_valkey_version": {
                 "current": "betterstack:index/getValkeyVersion:getValkeyVersion",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_volume": {
                 "current": "betterstack:index/getVolume:getVolume",
-                "majorVersion": 1
+                "majorVersion": 2
             },
             "betterstack_webhook": {
                 "current": "betterstack:index/getWebhook:getWebhook",
-                "majorVersion": 1,
+                "majorVersion": 2,
                 "fields": {
                     "webhook_types": {
                         "maxItemsOne": false

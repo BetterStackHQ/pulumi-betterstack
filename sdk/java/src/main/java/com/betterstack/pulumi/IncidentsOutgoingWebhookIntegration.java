@@ -319,14 +319,14 @@ public class IncidentsOutgoingWebhookIntegration extends com.pulumi.resources.Cu
         return this.onIncidentStarted;
     }
     /**
-     * Whether the integration is paused. A paused integration sends no webhooks.
+     * Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
      * 
      */
     @Export(name="paused", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> paused;
 
     /**
-     * @return Whether the integration is paused. A paused integration sends no webhooks.
+     * @return Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
      * 
      */
     public Output<Boolean> paused() {

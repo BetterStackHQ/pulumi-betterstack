@@ -131,7 +131,7 @@ func TestAccDeletionProtectionAloneSendsNothing(t *testing.T) {
 		Steps: []resource.TestStep{
 			{Config: config(true)},
 			{
-				PreConfig: func() { mock.FailRequest("PATCH", "/api/v4/sources/1", 422, `{"errors":"Platform can't be changed"}`) },
+				PreConfig: func() { mock.FailRequest("PATCH", "/api/v5/sources/1", 422, `{"errors":"Platform can't be changed"}`) },
 				Config:    config(false),
 				Check:     resource.TestCheckResourceAttr("betterstack_source.test", "deletion_protection", "false"),
 			},
@@ -191,7 +191,7 @@ func TestAccDeletionProtectionOffWithAnUnknownNameSendsTheUpdate(t *testing.T) {
 					"resource \"betterstack_source\" \"test\" {\n name = \"logs-${betterstack_source.other.id}\"\n platform = \"ruby\"\n deletion_protection = false\n}\n",
 				Check: func(*terraform.State) error {
 					for _, request := range mock.Requests() {
-						if strings.HasPrefix(request, "PATCH /api/v4/sources/1") {
+						if strings.HasPrefix(request, "PATCH /api/v5/sources/1") {
 							return nil
 						}
 					}
@@ -215,7 +215,7 @@ func TestAccDeletionProtectionOffSurvivesARefusedUpdate(t *testing.T) {
 		Steps: []resource.TestStep{
 			{Config: config(true, "prod-logs")},
 			{
-				PreConfig:   func() { mock.FailRequest("PATCH", "/api/v4/sources/1", 422, `{"errors":"Name is invalid"}`) },
+				PreConfig:   func() { mock.FailRequest("PATCH", "/api/v5/sources/1", 422, `{"errors":"Name is invalid"}`) },
 				Config:      config(false, "bad name"),
 				ExpectError: regexp.MustCompile(`Name is invalid`),
 			},

@@ -8,6 +8,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/boolplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/objectplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
@@ -349,7 +350,7 @@ func (r *IncidentsOutgoingWebhookIntegrationResource) Schema(ctx context.Context
 			"on_incident_reopened":               schema.BoolAttribute{Optional: true, Computed: true, Description: "Whether to send the webhook when an incident is reopened. Only for an incident_change webhook.", MarkdownDescription: "Whether to send the webhook when an incident is reopened. Only for an `incident_change` webhook.", Validators: []validator.Bool{appliesWhenConfigBool{When: []siblingCond{{Path: "trigger_type", Values: []string{"incident_change"}}}}}, PlanModifiers: []planmodifier.Bool{appliesWhenPlanBool{When: []siblingCond{{Path: "trigger_type", Values: []string{"incident_change"}}}, Default: types.BoolValue(true)}}},
 			"on_incident_resolved":               schema.BoolAttribute{Optional: true, Computed: true, Description: "Whether to send the webhook when an incident is resolved. Only for an incident_change webhook.", MarkdownDescription: "Whether to send the webhook when an incident is resolved. Only for an `incident_change` webhook.", Validators: []validator.Bool{appliesWhenConfigBool{When: []siblingCond{{Path: "trigger_type", Values: []string{"incident_change"}}}}}, PlanModifiers: []planmodifier.Bool{appliesWhenPlanBool{When: []siblingCond{{Path: "trigger_type", Values: []string{"incident_change"}}}, Default: types.BoolValue(true)}}},
 			"on_incident_started":                schema.BoolAttribute{Optional: true, Computed: true, Description: "Whether to send the webhook when an incident starts. Only for an incident_change webhook.", MarkdownDescription: "Whether to send the webhook when an incident starts. Only for an `incident_change` webhook.", Validators: []validator.Bool{appliesWhenConfigBool{When: []siblingCond{{Path: "trigger_type", Values: []string{"incident_change"}}}}}, PlanModifiers: []planmodifier.Bool{appliesWhenPlanBool{When: []siblingCond{{Path: "trigger_type", Values: []string{"incident_change"}}}, Default: types.BoolValue(true)}}},
-			"paused":                             schema.BoolAttribute{Computed: true, Description: "Whether the integration is paused. A paused integration sends no webhooks."},
+			"paused":                             schema.BoolAttribute{Optional: true, Computed: true, Description: "Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.", MarkdownDescription: "Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to `true` to pause it. On update, `false` unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.", PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}},
 			"team_id":                            schema.StringAttribute{Optional: true, Computed: true, Description: "Team that owns this integration, such as t123. Defaults to the provider's team_id. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.", MarkdownDescription: "Team that owns this integration, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_incidents_outgoing_webhook_integration"}}},
 			"team_name":                          schema.StringAttribute{Computed: true, Description: "Name of the team that owns this integration.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"trigger_type":                       schema.StringAttribute{Required: true, Description: "What triggers the webhook. Fixed once the integration is created.\n\n- incident_change: Sends the webhook when an incident starts, is acknowledged, resolved or reopened, or gets a comment.\n- on_call_change: Sends the webhook when the person on call changes, or when their holiday starts or ends during their shift.\n- monitor_change: Sends the webhook when a monitor is created, updated, paused, unpaused or removed.", MarkdownDescription: "What triggers the webhook. Fixed once the integration is created.\n\n- `incident_change`: Sends the webhook when an incident starts, is acknowledged, resolved or reopened, or gets a comment.\n- `on_call_change`: Sends the webhook when the person on call changes, or when their holiday starts or ends during their shift.\n- `monitor_change`: Sends the webhook when a monitor is created, updated, paused, unpaused or removed.", Validators: []validator.String{stringvalidator.OneOf("incident_change", "on_call_change", "monitor_change")}, PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_incidents_outgoing_webhook_integration"}}},
@@ -400,6 +401,9 @@ func (r *IncidentsOutgoingWebhookIntegrationResource) body(ctx context.Context, 
 	if !m.NotifyAlongsidePrimaryResponder.IsNull() && !m.NotifyAlongsidePrimaryResponder.IsUnknown() {
 		body["notify_alongside_primary_responder"] = m.NotifyAlongsidePrimaryResponder.ValueBool()
 	}
+	if !m.Paused.IsNull() && !m.Paused.IsUnknown() {
+		body["paused"] = m.Paused.ValueBool()
+	}
 	if !m.CustomWebhookTemplateAttributes.IsNull() && !m.CustomWebhookTemplateAttributes.IsUnknown() {
 		body["custom_webhook_template_attributes"] = expandIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes(ctx, m.CustomWebhookTemplateAttributes)
 	}
@@ -435,6 +439,9 @@ func (r *IncidentsOutgoingWebhookIntegrationResource) bodyForUpdate(ctx context.
 	}
 	if !m.NotifyAlongsidePrimaryResponder.IsNull() && !m.NotifyAlongsidePrimaryResponder.IsUnknown() {
 		body["notify_alongside_primary_responder"] = m.NotifyAlongsidePrimaryResponder.ValueBool()
+	}
+	if !m.Paused.IsNull() && !m.Paused.IsUnknown() {
+		body["paused"] = m.Paused.ValueBool()
 	}
 	if !m.CustomWebhookTemplateAttributes.IsNull() && !m.CustomWebhookTemplateAttributes.IsUnknown() {
 		body["custom_webhook_template_attributes"] = expandIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes(ctx, m.CustomWebhookTemplateAttributes)
@@ -702,7 +709,7 @@ func (r *IncidentsOutgoingWebhookIntegrationResource) Delete(ctx context.Context
 }
 
 // Attributes whose removal from the configuration keeps the server's value (no default, no null).
-var incidentsOutgoingWebhookIntegrationKeptOnRemoval = []string{"custom_webhook_template_attributes"}
+var incidentsOutgoingWebhookIntegrationKeptOnRemoval = []string{"custom_webhook_template_attributes", "paused"}
 
 func (r *IncidentsOutgoingWebhookIntegrationResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
 	refuseUnnamedTeam(ctx, req, resp, r.client, "incidents outgoing webhook integration")

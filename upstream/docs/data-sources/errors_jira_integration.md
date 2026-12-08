@@ -29,7 +29,7 @@ data "betterstack_errors_jira_integration" "example" {
 
 ### Read-Only
 
-- `applications` (Attributes List) Applications this integration files work items for, each with its environments. Empty means any application. An update replaces the whole list. (see [below for nested schema](#nestedatt--applications))
+- `applications` (Attributes Set) Applications this integration files work items for, each with its environments. Empty means any application. An update replaces the whole list. (see [below for nested schema](#nestedatt--applications))
 - `notifications` (Attributes) Which events file a Jira work item, as under **Automatic work item creation** in the web app. An update changes only the toggles sent. (see [below for nested schema](#nestedatt--notifications))
 - `occurrence_threshold_count` (Number) Number of occurrences for `notifications.occurrence_threshold`. A positive whole number.
 - `occurrence_threshold_interval` (String) Time window for `notifications.occurrence_threshold`. Valid values: `minute`, `hour`, `day`, `week`.

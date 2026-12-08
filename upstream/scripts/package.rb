@@ -61,7 +61,7 @@ module ProviderPackage
     raise "#{binary} was built from a tree with uncommitted files" if modified == "vcs.modified=true"
     if (tag = ENV["GORELEASER_CURRENT_TAG"])
       raise "#{binary} has no clean git stamp" unless modified == "vcs.modified=false"
-      version = info.find { |kind, path| kind == "mod" && path == "github.com/betterstackhq/terraform-provider-betterstack" }&.fetch(2, nil)
+      version = info.find { |kind, path| kind == "mod" && path == "github.com/betterstackhq/terraform-provider-betterstack/v2" }&.fetch(2, nil)
       raise "#{binary} is stamped #{version.inspect}, not #{tag}" unless version == tag
     end
     puts "Build stamp of #{File.basename(binary)} is clean"

@@ -27,7 +27,7 @@ class GetSourceResult:
     """
     A collection of values returned by getSource.
     """
-    def __init__(__self__, blocked_metrics=None, cluster=None, connected_source_ids=None, created_at=None, custom_bucket=None, data_region=None, deletion_protection=None, gcp_metrics_filters=None, id=None, ingesting_host=None, ingesting_paused=None, live_tail_pattern=None, live_tail_pattern_spans=None, logs_retention=None, metrics_retention=None, name=None, parent_source_id=None, platform=None, query_collections=None, scrape_frequency_secs=None, scrape_request_basic_auth_password=None, scrape_request_basic_auth_user=None, scrape_request_headers=None, scrape_urls=None, service_fields=None, skip_ssl_verify=None, source_group_id=None, source_types=None, table_name=None, team_id=None, team_name=None, token=None, updated_at=None, vrl_transformation_logs=None, vrl_transformation_spans=None):
+    def __init__(__self__, blocked_metrics=None, cluster=None, connected_source_ids=None, created_at=None, custom_bucket=None, data_region=None, deletion_protection=None, gcp_metrics_filters=None, id=None, ingesting_host=None, ingesting_paused=None, installation_guide_url=None, live_tail_pattern=None, live_tail_pattern_spans=None, logs_retention=None, metrics_retention=None, name=None, parent_source_id=None, platform=None, query_collections=None, scrape_frequency_secs=None, scrape_request_basic_auth_password=None, scrape_request_basic_auth_user=None, scrape_request_headers=None, scrape_urls=None, service_fields=None, skip_ssl_verify=None, source_group_id=None, source_types=None, table_name=None, team_id=None, team_name=None, token=None, updated_at=None, vrl_transformation_logs=None, vrl_transformation_spans=None):
         if blocked_metrics and not isinstance(blocked_metrics, list):
             raise TypeError("Expected argument 'blocked_metrics' to be a list")
         pulumi.set(__self__, "blocked_metrics", blocked_metrics)
@@ -61,6 +61,9 @@ class GetSourceResult:
         if ingesting_paused and not isinstance(ingesting_paused, bool):
             raise TypeError("Expected argument 'ingesting_paused' to be a bool")
         pulumi.set(__self__, "ingesting_paused", ingesting_paused)
+        if installation_guide_url and not isinstance(installation_guide_url, str):
+            raise TypeError("Expected argument 'installation_guide_url' to be a str")
+        pulumi.set(__self__, "installation_guide_url", installation_guide_url)
         if live_tail_pattern and not isinstance(live_tail_pattern, str):
             raise TypeError("Expected argument 'live_tail_pattern' to be a str")
         pulumi.set(__self__, "live_tail_pattern", live_tail_pattern)
@@ -188,6 +191,11 @@ class GetSourceResult:
     @pulumi.getter(name="ingestingPaused")
     def ingesting_paused(self) -> _builtins.bool:
         return pulumi.get(self, "ingesting_paused")
+
+    @_builtins.property
+    @pulumi.getter(name="installationGuideUrl")
+    def installation_guide_url(self) -> _builtins.str:
+        return pulumi.get(self, "installation_guide_url")
 
     @_builtins.property
     @pulumi.getter(name="liveTailPattern")
@@ -327,6 +335,7 @@ class AwaitableGetSourceResult(GetSourceResult):
             id=self.id,
             ingesting_host=self.ingesting_host,
             ingesting_paused=self.ingesting_paused,
+            installation_guide_url=self.installation_guide_url,
             live_tail_pattern=self.live_tail_pattern,
             live_tail_pattern_spans=self.live_tail_pattern_spans,
             logs_retention=self.logs_retention,
@@ -396,6 +405,7 @@ def get_source(id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         ingesting_host=pulumi.get(__ret__, 'ingesting_host'),
         ingesting_paused=pulumi.get(__ret__, 'ingesting_paused'),
+        installation_guide_url=pulumi.get(__ret__, 'installation_guide_url'),
         live_tail_pattern=pulumi.get(__ret__, 'live_tail_pattern'),
         live_tail_pattern_spans=pulumi.get(__ret__, 'live_tail_pattern_spans'),
         logs_retention=pulumi.get(__ret__, 'logs_retention'),
@@ -462,6 +472,7 @@ def get_source_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None
         id=pulumi.get(__response__, 'id'),
         ingesting_host=pulumi.get(__response__, 'ingesting_host'),
         ingesting_paused=pulumi.get(__response__, 'ingesting_paused'),
+        installation_guide_url=pulumi.get(__response__, 'installation_guide_url'),
         live_tail_pattern=pulumi.get(__response__, 'live_tail_pattern'),
         live_tail_pattern_spans=pulumi.get(__response__, 'live_tail_pattern_spans'),
         logs_retention=pulumi.get(__response__, 'logs_retention'),

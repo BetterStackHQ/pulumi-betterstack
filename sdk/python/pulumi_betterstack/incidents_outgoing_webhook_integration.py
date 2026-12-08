@@ -33,6 +33,7 @@ class IncidentsOutgoingWebhookIntegrationArgs:
                  on_incident_reopened: pulumi.Input[Optional[_builtins.bool]] = None,
                  on_incident_resolved: pulumi.Input[Optional[_builtins.bool]] = None,
                  on_incident_started: pulumi.Input[Optional[_builtins.bool]] = None,
+                 paused: pulumi.Input[Optional[_builtins.bool]] = None,
                  team_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a IncidentsOutgoingWebhookIntegration resource.
@@ -48,6 +49,7 @@ class IncidentsOutgoingWebhookIntegrationArgs:
         :param pulumi.Input[_builtins.bool] on_incident_reopened: Whether to send the webhook when an incident is reopened. Only for an 'incident_change' webhook. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_incident_resolved: Whether to send the webhook when an incident is resolved. Only for an 'incident_change' webhook. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_incident_started: Whether to send the webhook when an incident starts. Only for an 'incident_change' webhook. Defaults to true.
+        :param pulumi.Input[_builtins.bool] paused: Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this integration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         """
         pulumi.set(__self__, "trigger_type", trigger_type)
@@ -70,6 +72,8 @@ class IncidentsOutgoingWebhookIntegrationArgs:
             pulumi.set(__self__, "on_incident_resolved", on_incident_resolved)
         if on_incident_started is not None:
             pulumi.set(__self__, "on_incident_started", on_incident_started)
+        if paused is not None:
+            pulumi.set(__self__, "paused", paused)
         if team_id is not None:
             pulumi.set(__self__, "team_id", team_id)
 
@@ -206,6 +210,18 @@ class IncidentsOutgoingWebhookIntegrationArgs:
         pulumi.set(self, "on_incident_started", value)
 
     @_builtins.property
+    @pulumi.getter
+    def paused(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
+        """
+        return pulumi.get(self, "paused")
+
+    @paused.setter
+    def paused(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "paused", value)
+
+    @_builtins.property
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -249,7 +265,7 @@ class _IncidentsOutgoingWebhookIntegrationState:
         :param pulumi.Input[_builtins.bool] on_incident_reopened: Whether to send the webhook when an incident is reopened. Only for an 'incident_change' webhook. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_incident_resolved: Whether to send the webhook when an incident is resolved. Only for an 'incident_change' webhook. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_incident_started: Whether to send the webhook when an incident starts. Only for an 'incident_change' webhook. Defaults to true.
-        :param pulumi.Input[_builtins.bool] paused: Whether the integration is paused. A paused integration sends no webhooks.
+        :param pulumi.Input[_builtins.bool] paused: Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this integration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns this integration.
         :param pulumi.Input[Union[_builtins.str, 'IncidentsOutgoingWebhookIntegrationTriggerType']] trigger_type: What triggers the webhook. Fixed once the integration is created. 'incident_change': Sends the webhook when an incident starts, is acknowledged, resolved or reopened, or gets a comment. 'on_call_change': Sends the webhook when the person on call changes, or when their holiday starts or ends during their shift. 'monitor_change': Sends the webhook when a monitor is created, updated, paused, unpaused or removed.
@@ -410,7 +426,7 @@ class _IncidentsOutgoingWebhookIntegrationState:
     @pulumi.getter
     def paused(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the integration is paused. A paused integration sends no webhooks.
+        Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
         """
         return pulumi.get(self, "paused")
 
@@ -482,6 +498,7 @@ class IncidentsOutgoingWebhookIntegration(pulumi.CustomResource):
                  on_incident_reopened: pulumi.Input[Optional[_builtins.bool]] = None,
                  on_incident_resolved: pulumi.Input[Optional[_builtins.bool]] = None,
                  on_incident_started: pulumi.Input[Optional[_builtins.bool]] = None,
+                 paused: pulumi.Input[Optional[_builtins.bool]] = None,
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  trigger_type: pulumi.Input[Optional[Union[_builtins.str, 'IncidentsOutgoingWebhookIntegrationTriggerType']]] = None,
                  url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -583,6 +600,7 @@ class IncidentsOutgoingWebhookIntegration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] on_incident_reopened: Whether to send the webhook when an incident is reopened. Only for an 'incident_change' webhook. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_incident_resolved: Whether to send the webhook when an incident is resolved. Only for an 'incident_change' webhook. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_incident_started: Whether to send the webhook when an incident starts. Only for an 'incident_change' webhook. Defaults to true.
+        :param pulumi.Input[_builtins.bool] paused: Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this integration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[Union[_builtins.str, 'IncidentsOutgoingWebhookIntegrationTriggerType']] trigger_type: What triggers the webhook. Fixed once the integration is created. 'incident_change': Sends the webhook when an incident starts, is acknowledged, resolved or reopened, or gets a comment. 'on_call_change': Sends the webhook when the person on call changes, or when their holiday starts or ends during their shift. 'monitor_change': Sends the webhook when a monitor is created, updated, paused, unpaused or removed.
         :param pulumi.Input[_builtins.str] url: The URL the webhook is sent to. For an 'incident_change' webhook, it can use the `$INCIDENT_ID`, `$TEAM_ID` and `$METADATA` variables.
@@ -703,6 +721,7 @@ class IncidentsOutgoingWebhookIntegration(pulumi.CustomResource):
                  on_incident_reopened: pulumi.Input[Optional[_builtins.bool]] = None,
                  on_incident_resolved: pulumi.Input[Optional[_builtins.bool]] = None,
                  on_incident_started: pulumi.Input[Optional[_builtins.bool]] = None,
+                 paused: pulumi.Input[Optional[_builtins.bool]] = None,
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  trigger_type: pulumi.Input[Optional[Union[_builtins.str, 'IncidentsOutgoingWebhookIntegrationTriggerType']]] = None,
                  url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -724,6 +743,7 @@ class IncidentsOutgoingWebhookIntegration(pulumi.CustomResource):
             __props__.__dict__["on_incident_reopened"] = on_incident_reopened
             __props__.__dict__["on_incident_resolved"] = on_incident_resolved
             __props__.__dict__["on_incident_started"] = on_incident_started
+            __props__.__dict__["paused"] = paused
             __props__.__dict__["team_id"] = team_id
             if trigger_type is None and not opts.urn:
                 raise TypeError("Missing required property 'trigger_type'")
@@ -732,7 +752,6 @@ class IncidentsOutgoingWebhookIntegration(pulumi.CustomResource):
                 raise TypeError("Missing required property 'url'")
             __props__.__dict__["url"] = url
             __props__.__dict__["custom_webhook_template"] = None
-            __props__.__dict__["paused"] = None
             __props__.__dict__["team_name"] = None
         super(IncidentsOutgoingWebhookIntegration, __self__).__init__(
             'betterstack:index/incidentsOutgoingWebhookIntegration:IncidentsOutgoingWebhookIntegration',
@@ -776,7 +795,7 @@ class IncidentsOutgoingWebhookIntegration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] on_incident_reopened: Whether to send the webhook when an incident is reopened. Only for an 'incident_change' webhook. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_incident_resolved: Whether to send the webhook when an incident is resolved. Only for an 'incident_change' webhook. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_incident_started: Whether to send the webhook when an incident starts. Only for an 'incident_change' webhook. Defaults to true.
-        :param pulumi.Input[_builtins.bool] paused: Whether the integration is paused. A paused integration sends no webhooks.
+        :param pulumi.Input[_builtins.bool] paused: Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this integration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns this integration.
         :param pulumi.Input[Union[_builtins.str, 'IncidentsOutgoingWebhookIntegrationTriggerType']] trigger_type: What triggers the webhook. Fixed once the integration is created. 'incident_change': Sends the webhook when an incident starts, is acknowledged, resolved or reopened, or gets a comment. 'on_call_change': Sends the webhook when the person on call changes, or when their holiday starts or ends during their shift. 'monitor_change': Sends the webhook when a monitor is created, updated, paused, unpaused or removed.
@@ -887,7 +906,7 @@ class IncidentsOutgoingWebhookIntegration(pulumi.CustomResource):
     @pulumi.getter
     def paused(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the integration is paused. A paused integration sends no webhooks.
+        Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
         """
         return pulumi.get(self, "paused")
 

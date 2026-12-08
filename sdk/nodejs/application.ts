@@ -135,6 +135,10 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly deletionProtection: pulumi.Output<boolean>;
     /**
+     * The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     */
+    declare public /*out*/ readonly dsn: pulumi.Output<string>;
+    /**
      * Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
      */
     declare public readonly errorsRetention: pulumi.Output<number>;
@@ -207,7 +211,7 @@ export class Application extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly teamName: pulumi.Output<string>;
     /**
-     * Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      */
     declare public /*out*/ readonly token: pulumi.Output<string>;
     /**
@@ -261,6 +265,7 @@ export class Application extends pulumi.CustomResource {
             resourceInputs["customBucket"] = state?.customBucket;
             resourceInputs["dataRegion"] = state?.dataRegion;
             resourceInputs["deletionProtection"] = state?.deletionProtection;
+            resourceInputs["dsn"] = state?.dsn;
             resourceInputs["errorsRetention"] = state?.errorsRetention;
             resourceInputs["githubRepositoryName"] = state?.githubRepositoryName;
             resourceInputs["gitlabRepositoryName"] = state?.gitlabRepositoryName;
@@ -320,6 +325,7 @@ export class Application extends pulumi.CustomResource {
             resourceInputs["vrlTransformationWebEvents"] = args?.vrlTransformationWebEvents;
             resourceInputs["webEventsRetention"] = args?.webEventsRetention;
             resourceInputs["createdAt"] = undefined /*out*/;
+            resourceInputs["dsn"] = undefined /*out*/;
             resourceInputs["ingestingHost"] = undefined /*out*/;
             resourceInputs["jsTagOwnDomainStatus"] = undefined /*out*/;
             resourceInputs["jsTagToken"] = undefined /*out*/;
@@ -332,7 +338,7 @@ export class Application extends pulumi.CustomResource {
             resourceInputs["updatedAt"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["jsTagToken", "token"] };
+        const secretOpts = { additionalSecretOutputs: ["dsn", "jsTagToken", "token"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(Application.__pulumiType, name, resourceInputs, opts);
     }
@@ -378,6 +384,10 @@ export interface ApplicationState {
      * Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
+    /**
+     * The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     */
+    dsn?: pulumi.Input<string | undefined>;
     /**
      * Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
      */
@@ -451,7 +461,7 @@ export interface ApplicationState {
      */
     teamName?: pulumi.Input<string | undefined>;
     /**
-     * Ingestion token, the DSN to configure your SDK with. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      */
     token?: pulumi.Input<string | undefined>;
     /**

@@ -54,7 +54,7 @@ class SourceArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] blocked_metrics: Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] connected_source_ids: IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
         :param pulumi.Input['SourceCustomBucketArgs'] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `access_key_id` and `secret_access_key`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
-        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
+        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region. A DigitalOcean source must be in the EU, so leave `data_region` out or set it to 'europe'.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Sequence[pulumi.Input['SourceGcpMetricsFilterArgs']]] gcp_metrics_filters: Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. Each GCP metric's 'collected' says whether these rules collect it. Only for the 'gcp' platform.
         :param pulumi.Input[_builtins.bool] ingesting_paused: Whether ingestion is paused for this source. Defaults to false.
@@ -185,7 +185,7 @@ class SourceArgs:
     @pulumi.getter(name="dataRegion")
     def data_region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
+        The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region. A DigitalOcean source must be in the EU, so leave `data_region` out or set it to 'europe'.
         """
         return pulumi.get(self, "data_region")
 
@@ -423,6 +423,7 @@ class _SourceState:
                  gcp_metrics_filters: pulumi.Input[Optional[Sequence[pulumi.Input['SourceGcpMetricsFilterArgs']]]] = None,
                  ingesting_host: pulumi.Input[Optional[_builtins.str]] = None,
                  ingesting_paused: pulumi.Input[Optional[_builtins.bool]] = None,
+                 installation_guide_url: pulumi.Input[Optional[_builtins.str]] = None,
                  live_tail_pattern: pulumi.Input[Optional[_builtins.str]] = None,
                  live_tail_pattern_spans: pulumi.Input[Optional[_builtins.str]] = None,
                  logs_retention: pulumi.Input[Optional[_builtins.int]] = None,
@@ -455,11 +456,12 @@ class _SourceState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] connected_source_ids: IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
         :param pulumi.Input[_builtins.str] created_at: When the source was created.
         :param pulumi.Input['SourceCustomBucketArgs'] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `access_key_id` and `secret_access_key`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
-        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
+        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region. A DigitalOcean source must be in the EU, so leave `data_region` out or set it to 'europe'.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Sequence[pulumi.Input['SourceGcpMetricsFilterArgs']]] gcp_metrics_filters: Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. Each GCP metric's 'collected' says whether these rules collect it. Only for the 'gcp' platform.
         :param pulumi.Input[_builtins.str] ingesting_host: Host to send data to. null for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms, whose data Better Stack scrapes.
         :param pulumi.Input[_builtins.bool] ingesting_paused: Whether ingestion is paused for this source. Defaults to false.
+        :param pulumi.Input[_builtins.str] installation_guide_url: Link to the installation guide for the source's platform, with the steps to send it data. null for a platform without a guide.
         :param pulumi.Input[_builtins.str] live_tail_pattern: The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive logs.
         :param pulumi.Input[_builtins.str] live_tail_pattern_spans: The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive spans.
         :param pulumi.Input[_builtins.int] logs_retention: Days logs are kept, one of the retention periods your plan offers.
@@ -505,6 +507,8 @@ class _SourceState:
             pulumi.set(__self__, "ingesting_host", ingesting_host)
         if ingesting_paused is not None:
             pulumi.set(__self__, "ingesting_paused", ingesting_paused)
+        if installation_guide_url is not None:
+            pulumi.set(__self__, "installation_guide_url", installation_guide_url)
         if live_tail_pattern is not None:
             pulumi.set(__self__, "live_tail_pattern", live_tail_pattern)
         if live_tail_pattern_spans is not None:
@@ -618,7 +622,7 @@ class _SourceState:
     @pulumi.getter(name="dataRegion")
     def data_region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
+        The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region. A DigitalOcean source must be in the EU, so leave `data_region` out or set it to 'europe'.
         """
         return pulumi.get(self, "data_region")
 
@@ -673,6 +677,18 @@ class _SourceState:
     @ingesting_paused.setter
     def ingesting_paused(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "ingesting_paused", value)
+
+    @_builtins.property
+    @pulumi.getter(name="installationGuideUrl")
+    def installation_guide_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Link to the installation guide for the source's platform, with the steps to send it data. null for a platform without a guide.
+        """
+        return pulumi.get(self, "installation_guide_url")
+
+    @installation_guide_url.setter
+    def installation_guide_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "installation_guide_url", value)
 
     @_builtins.property
     @pulumi.getter(name="liveTailPattern")
@@ -1045,7 +1061,7 @@ class Source(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] blocked_metrics: Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] connected_source_ids: IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
         :param pulumi.Input[Union['SourceCustomBucketArgs', 'SourceCustomBucketArgsDict', 'outputs.SourceCustomBucket']] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `access_key_id` and `secret_access_key`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
-        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
+        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region. A DigitalOcean source must be in the EU, so leave `data_region` out or set it to 'europe'.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Sequence[pulumi.Input[Union['SourceGcpMetricsFilterArgs', 'SourceGcpMetricsFilterArgsDict', 'outputs.SourceGcpMetricsFilter']]]] gcp_metrics_filters: Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. Each GCP metric's 'collected' says whether these rules collect it. Only for the 'gcp' platform.
         :param pulumi.Input[_builtins.bool] ingesting_paused: Whether ingestion is paused for this source. Defaults to false.
@@ -1198,6 +1214,7 @@ class Source(pulumi.CustomResource):
             __props__.__dict__["cluster"] = None
             __props__.__dict__["created_at"] = None
             __props__.__dict__["ingesting_host"] = None
+            __props__.__dict__["installation_guide_url"] = None
             __props__.__dict__["parent_source_id"] = None
             __props__.__dict__["query_collections"] = None
             __props__.__dict__["source_types"] = None
@@ -1227,6 +1244,7 @@ class Source(pulumi.CustomResource):
             gcp_metrics_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SourceGcpMetricsFilterArgs', 'SourceGcpMetricsFilterArgsDict', 'outputs.SourceGcpMetricsFilter']]]]] = None,
             ingesting_host: pulumi.Input[Optional[_builtins.str]] = None,
             ingesting_paused: pulumi.Input[Optional[_builtins.bool]] = None,
+            installation_guide_url: pulumi.Input[Optional[_builtins.str]] = None,
             live_tail_pattern: pulumi.Input[Optional[_builtins.str]] = None,
             live_tail_pattern_spans: pulumi.Input[Optional[_builtins.str]] = None,
             logs_retention: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1263,11 +1281,12 @@ class Source(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] connected_source_ids: IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
         :param pulumi.Input[_builtins.str] created_at: When the source was created.
         :param pulumi.Input[Union['SourceCustomBucketArgs', 'SourceCustomBucketArgsDict', 'outputs.SourceCustomBucket']] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `access_key_id` and `secret_access_key`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
-        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
+        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region. A DigitalOcean source must be in the EU, so leave `data_region` out or set it to 'europe'.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this source is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Sequence[pulumi.Input[Union['SourceGcpMetricsFilterArgs', 'SourceGcpMetricsFilterArgsDict', 'outputs.SourceGcpMetricsFilter']]]] gcp_metrics_filters: Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. Each GCP metric's 'collected' says whether these rules collect it. Only for the 'gcp' platform.
         :param pulumi.Input[_builtins.str] ingesting_host: Host to send data to. null for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms, whose data Better Stack scrapes.
         :param pulumi.Input[_builtins.bool] ingesting_paused: Whether ingestion is paused for this source. Defaults to false.
+        :param pulumi.Input[_builtins.str] installation_guide_url: Link to the installation guide for the source's platform, with the steps to send it data. null for a platform without a guide.
         :param pulumi.Input[_builtins.str] live_tail_pattern: The pattern Live tail shows each log line with. Columns are wrapped in braces, such as `PID: {message_json.pid} {level} {message}`. null when the source doesn't receive logs. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive logs.
         :param pulumi.Input[_builtins.str] live_tail_pattern_spans: The pattern Live tail shows each span with. Columns are wrapped in braces, such as `{span.name} {duration}`. null when the source doesn't receive spans. See [Formatting logs](https://betterstack.com/docs/logs/using-logtail/formatting-logs/). Refused when the source doesn't receive spans.
         :param pulumi.Input[_builtins.int] logs_retention: Days logs are kept, one of the retention periods your plan offers.
@@ -1307,6 +1326,7 @@ class Source(pulumi.CustomResource):
         __props__.__dict__["gcp_metrics_filters"] = gcp_metrics_filters
         __props__.__dict__["ingesting_host"] = ingesting_host
         __props__.__dict__["ingesting_paused"] = ingesting_paused
+        __props__.__dict__["installation_guide_url"] = installation_guide_url
         __props__.__dict__["live_tail_pattern"] = live_tail_pattern
         __props__.__dict__["live_tail_pattern_spans"] = live_tail_pattern_spans
         __props__.__dict__["logs_retention"] = logs_retention
@@ -1377,7 +1397,7 @@ class Source(pulumi.CustomResource):
     @pulumi.getter(name="dataRegion")
     def data_region(self) -> pulumi.Output[_builtins.str]:
         """
-        The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region.
+        The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/). Can't be changed after the source is created. Defaults to the organization's default data region. A DigitalOcean source must be in the EU, so leave `data_region` out or set it to 'europe'.
         """
         return pulumi.get(self, "data_region")
 
@@ -1412,6 +1432,14 @@ class Source(pulumi.CustomResource):
         Whether ingestion is paused for this source. Defaults to false.
         """
         return pulumi.get(self, "ingesting_paused")
+
+    @_builtins.property
+    @pulumi.getter(name="installationGuideUrl")
+    def installation_guide_url(self) -> pulumi.Output[_builtins.str]:
+        """
+        Link to the installation guide for the source's platform, with the steps to send it data. null for a platform without a guide.
+        """
+        return pulumi.get(self, "installation_guide_url")
 
     @_builtins.property
     @pulumi.getter(name="liveTailPattern")

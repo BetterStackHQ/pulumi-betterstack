@@ -742,3 +742,93 @@ func TestAFailedUpdateKeepsThePlannedDeletionProtectionUnlessTheObjectWasRemoved
 		t.Fatalf("an object removed from state came back: %v", removed.State.Raw)
 	}
 }
+
+// An object and all it overlaps are one warning, with the places in columns as wide as their widest
+// value, the object itself first.
+func TestOverlapWarningListsThePlacesInColumns(t *testing.T) {
+	var diags diag.Diagnostics
+	cpu := gridPlace{noun: "dashboard chart", name: "CPU usage", x: 0, y: 7, w: 6, h: 4}
+	addOverlapWarnings(&diags, cpu, nil, "Consequence.")
+	if len(diags) != 0 {
+		t.Fatalf("an object that overlaps nothing got %v", diags)
+	}
+	addOverlapWarnings(&diags, cpu, []gridPlace{{noun: "dashboard chart", name: "Memory usage", x: 4, y: 9, w: 6, h: 4}}, "Consequence.")
+	addOverlapWarnings(&diags, cpu, []gridPlace{
+		{noun: "dashboard chart", name: "Memory usage", x: 11, y: 2900, w: 1, h: 50},
+		{noun: "dashboard section", name: "Hosts", x: 0, y: 118, w: 12, h: 1},
+		{noun: "dashboard chart", x: 0, y: 8, w: 12, h: 4},
+	}, "Consequence.")
+	if got, want := diags[0].Summary()+"\n"+diags[0].Detail(), `Dashboard chart "CPU usage" overlaps dashboard chart "Memory usage"
+  x=0 y=7  6x4  "CPU usage"
+  x=4 y=9  6x4  "Memory usage"
+
+Consequence.`; got != want {
+		t.Fatalf("got:\n%s\nwant:\n%s", got, want)
+	}
+	if got, want := diags[1].Summary()+"\n"+diags[1].Detail(), `Dashboard chart "CPU usage" overlaps 3 other objects
+  x=0  y=7      6x4   "CPU usage"
+  x=11 y=2900   1x50  "Memory usage"
+  x=0  y=118   12x1   section "Hosts"
+  x=0  y=8     12x4   (no name)
+
+Consequence.`; got != want {
+		t.Fatalf("got:\n%s\nwant:\n%s", got, want)
+	}
+}
+
+// Two objects planned onto each other are one finding, made by the one planned second, and an
+// object planned again, moved away or destroyed is compared at its last place only.
+func TestPlanPlaceFindsEachOverlapOnce(t *testing.T) {
+	grid := "dashboard chart/" + t.Name()
+	a := gridPlace{noun: "dashboard chart", name: "A", x: 0, y: 0, w: 6, h: 4}
+	b := gridPlace{noun: "dashboard chart", name: "B", x: 0, y: 2, w: 6, h: 4}
+	c := gridPlace{noun: "dashboard chart", name: "C", x: 6, y: 0, w: 6, h: 4}
+	if got := planPlace(grid, "a", &a); len(got) != 0 {
+		t.Fatalf("the first object overlaps %v", got)
+	}
+	if got := planPlace(grid, "a", &a); len(got) != 0 {
+		t.Fatalf("an object planned again overlaps itself: %v", got)
+	}
+	if got := planPlace(grid, "c", &c); len(got) != 0 {
+		t.Fatalf("an object beside another overlaps %v", got)
+	}
+	if got := planPlace(grid, "b", &b); len(got) != 1 || got[0] != a {
+		t.Fatalf("B on top of A found %v", got)
+	}
+	if got := append(planPlace(grid, "b", &b), planPlace(grid, "a", &a)...); len(got) != 0 {
+		t.Fatalf("a pair already found is found again when either is planned again: %v", got)
+	}
+	if got := planPlace(grid+"/other", "b", &b); len(got) != 0 {
+		t.Fatalf("an object of another grid overlaps %v", got)
+	}
+	below := gridPlace{noun: b.noun, name: b.name, x: 0, y: 4, w: 6, h: 4}
+	if got := planPlace(grid, "b", &below); len(got) != 0 {
+		t.Fatalf("B right below A overlaps %v", got)
+	}
+	// A swap is planned as the two final places, which don't overlap.
+	swap := grid + "/swap"
+	if got := append(planPlace(swap, "a", &below), planPlace(swap, "b", &a)...); len(got) != 0 {
+		t.Fatalf("two objects that swap places overlap %v", got)
+	}
+	planPlace(grid, "b", nil)
+	if got := planPlace(grid, "d", &below); len(got) != 0 {
+		t.Fatalf("an object in the place of a destroyed one overlaps %v", got)
+	}
+	// A created object moves from its configuration to its id. Planned at a place, it was compared
+	// then. Placed by the API, it is compared when it is created.
+	created := grid + "/created"
+	planPlace(created, "config of a", &a)
+	if got := settlePlace(created, "config of a", "1", a); len(got) != 0 {
+		t.Fatalf("a created object overlaps its own plan: %v", got)
+	}
+	if got := settlePlace(created, "config of b", "2", b); len(got) != 1 || got[0] != a {
+		t.Fatalf("B, placed by the API on top of A, found %v", got)
+	}
+	if got := planPlace(created, "config of c", &c); len(got) != 0 {
+		t.Fatalf("C beside the created ones overlaps %v", got)
+	}
+	section := gridPlace{noun: "dashboard section", name: "Backend", x: 0, y: 3, w: 12, h: 1}
+	if got := planPlace(grid, "section", &section); len(got) != 2 || got[0] != a || got[1] != c {
+		t.Fatalf("a section across A and C found %v", got)
+	}
+}

@@ -6,7 +6,7 @@ import (
 	"slices"
 	"sort"
 
-	"github.com/betterstackhq/terraform-provider-betterstack/internal/provider"
+	"github.com/betterstackhq/terraform-provider-betterstack/v2/internal/provider"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	pfprovider "github.com/hashicorp/terraform-plugin-framework/provider"
 )

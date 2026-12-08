@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack/internal"
+	"github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -20,7 +20,7 @@ import (
 //
 // import (
 //
-//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/betterstack"
+//	"github.com/betterstackhq/pulumi-betterstack/sdk/go/v2/betterstack"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -80,7 +80,7 @@ type LookupIncidentsOutgoingWebhookIntegrationResult struct {
 	OnIncidentResolved bool `pulumi:"onIncidentResolved"`
 	// Whether to send the webhook when an incident starts. Only for an 'incident_change' webhook. Defaults to true.
 	OnIncidentStarted bool `pulumi:"onIncidentStarted"`
-	// Whether the integration is paused. A paused integration sends no webhooks.
+	// Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429.
 	Paused bool `pulumi:"paused"`
 	// Team that owns this integration, such as 't123'. Defaults to the provider's `teamId`. Set it to look the object up in another team.
 	TeamId string `pulumi:"teamId"`
@@ -183,7 +183,7 @@ func (o LookupIncidentsOutgoingWebhookIntegrationResultOutput) OnIncidentStarted
 	return o.ApplyT(func(v LookupIncidentsOutgoingWebhookIntegrationResult) bool { return v.OnIncidentStarted }).(pulumi.BoolOutput)
 }
 
-// Whether the integration is paused. A paused integration sends no webhooks.
+// Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429.
 func (o LookupIncidentsOutgoingWebhookIntegrationResultOutput) Paused() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupIncidentsOutgoingWebhookIntegrationResult) bool { return v.Paused }).(pulumi.BoolOutput)
 }

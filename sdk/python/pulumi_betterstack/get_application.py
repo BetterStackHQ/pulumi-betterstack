@@ -27,7 +27,7 @@ class GetApplicationResult:
     """
     A collection of values returned by getApplication.
     """
-    def __init__(__self__, ai_prompt_template=None, application_group_id=None, code_mapping_source_root=None, code_mapping_stack_root=None, correlate_with_source_id=None, created_at=None, custom_bucket=None, data_region=None, deletion_protection=None, errors_retention=None, github_repository_name=None, gitlab_repository_name=None, id=None, ingesting_host=None, ingesting_paused=None, js_tag_configuration=None, js_tag_own_domain_status=None, js_tag_token=None, name=None, parent_source_id=None, platform=None, query_collections=None, replays_retention=None, source_types=None, spike_protection_baseline_multiplier=None, table_name=None, team_id=None, team_name=None, token=None, updated_at=None, vrl_transformation_exceptions=None, vrl_transformation_logs=None, vrl_transformation_replays=None, vrl_transformation_spans=None, vrl_transformation_web_events=None, web_events_retention=None):
+    def __init__(__self__, ai_prompt_template=None, application_group_id=None, code_mapping_source_root=None, code_mapping_stack_root=None, correlate_with_source_id=None, created_at=None, custom_bucket=None, data_region=None, deletion_protection=None, dsn=None, errors_retention=None, github_repository_name=None, gitlab_repository_name=None, id=None, ingesting_host=None, ingesting_paused=None, js_tag_configuration=None, js_tag_own_domain_status=None, js_tag_token=None, name=None, parent_source_id=None, platform=None, query_collections=None, replays_retention=None, source_types=None, spike_protection_baseline_multiplier=None, table_name=None, team_id=None, team_name=None, token=None, updated_at=None, vrl_transformation_exceptions=None, vrl_transformation_logs=None, vrl_transformation_replays=None, vrl_transformation_spans=None, vrl_transformation_web_events=None, web_events_retention=None):
         if ai_prompt_template and not isinstance(ai_prompt_template, str):
             raise TypeError("Expected argument 'ai_prompt_template' to be a str")
         pulumi.set(__self__, "ai_prompt_template", ai_prompt_template)
@@ -55,6 +55,9 @@ class GetApplicationResult:
         if deletion_protection and not isinstance(deletion_protection, bool):
             raise TypeError("Expected argument 'deletion_protection' to be a bool")
         pulumi.set(__self__, "deletion_protection", deletion_protection)
+        if dsn and not isinstance(dsn, str):
+            raise TypeError("Expected argument 'dsn' to be a str")
+        pulumi.set(__self__, "dsn", dsn)
         if errors_retention and not isinstance(errors_retention, int):
             raise TypeError("Expected argument 'errors_retention' to be a int")
         pulumi.set(__self__, "errors_retention", errors_retention)
@@ -181,6 +184,11 @@ class GetApplicationResult:
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> _builtins.bool:
         return pulumi.get(self, "deletion_protection")
+
+    @_builtins.property
+    @pulumi.getter
+    def dsn(self) -> _builtins.str:
+        return pulumi.get(self, "dsn")
 
     @_builtins.property
     @pulumi.getter(name="errorsRetention")
@@ -333,6 +341,7 @@ class AwaitableGetApplicationResult(GetApplicationResult):
             custom_bucket=self.custom_bucket,
             data_region=self.data_region,
             deletion_protection=self.deletion_protection,
+            dsn=self.dsn,
             errors_retention=self.errors_retention,
             github_repository_name=self.github_repository_name,
             gitlab_repository_name=self.gitlab_repository_name,
@@ -401,6 +410,7 @@ def get_application(id: Optional[_builtins.str] = None,
         custom_bucket=pulumi.get(__ret__, 'custom_bucket'),
         data_region=pulumi.get(__ret__, 'data_region'),
         deletion_protection=pulumi.get(__ret__, 'deletion_protection'),
+        dsn=pulumi.get(__ret__, 'dsn'),
         errors_retention=pulumi.get(__ret__, 'errors_retention'),
         github_repository_name=pulumi.get(__ret__, 'github_repository_name'),
         gitlab_repository_name=pulumi.get(__ret__, 'gitlab_repository_name'),
@@ -466,6 +476,7 @@ def get_application_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] =
         custom_bucket=pulumi.get(__response__, 'custom_bucket'),
         data_region=pulumi.get(__response__, 'data_region'),
         deletion_protection=pulumi.get(__response__, 'deletion_protection'),
+        dsn=pulumi.get(__response__, 'dsn'),
         errors_retention=pulumi.get(__response__, 'errors_retention'),
         github_repository_name=pulumi.get(__response__, 'github_repository_name'),
         gitlab_repository_name=pulumi.get(__response__, 'gitlab_repository_name'),

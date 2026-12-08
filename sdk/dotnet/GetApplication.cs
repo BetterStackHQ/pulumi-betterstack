@@ -150,6 +150,7 @@ namespace Pulumi.BetterStack
         public readonly Outputs.GetApplicationCustomBucketResult CustomBucket;
         public readonly string DataRegion;
         public readonly bool DeletionProtection;
+        public readonly string Dsn;
         public readonly int ErrorsRetention;
         public readonly string GithubRepositoryName;
         public readonly string GitlabRepositoryName;
@@ -197,6 +198,8 @@ namespace Pulumi.BetterStack
             string dataRegion,
 
             bool deletionProtection,
+
+            string dsn,
 
             int errorsRetention,
 
@@ -261,6 +264,7 @@ namespace Pulumi.BetterStack
             CustomBucket = customBucket;
             DataRegion = dataRegion;
             DeletionProtection = deletionProtection;
+            Dsn = dsn;
             ErrorsRetention = errorsRetention;
             GithubRepositoryName = githubRepositoryName;
             GitlabRepositoryName = gitlabRepositoryName;

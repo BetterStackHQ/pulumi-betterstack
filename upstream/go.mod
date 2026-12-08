@@ -1,4 +1,4 @@
-module github.com/betterstackhq/terraform-provider-betterstack
+module github.com/betterstackhq/terraform-provider-betterstack/v2
 
 go 1.25.8
 
