@@ -50,7 +50,7 @@ class ServerArgs:
         :param pulumi.Input[_builtins.str] server_type: The name of the server type, such as `AM4`. The type sets the server's size. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ssh_keys: The 'slug' of each of the server's SSH keys. We add them to the server at its first boot.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-        :param pulumi.Input[_builtins.bool] ai_engineer_access: Whether the Better Stack AI Engineer can sign in to the server over SSH. Can't be changed after the server is created. Defaults to true.
+        :param pulumi.Input[_builtins.bool] ai_engineer_access: Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22. Defaults to true.
         :param pulumi.Input[_builtins.bool] ddos_protection: Whether DDoS protection is on. Can't be changed after the server is created. Defaults to false.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this server is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The firewall attached to the server, as a list with at most one ID. Must belong to the server's team.
@@ -166,7 +166,7 @@ class ServerArgs:
     @pulumi.getter(name="aiEngineerAccess")
     def ai_engineer_access(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the Better Stack AI Engineer can sign in to the server over SSH. Can't be changed after the server is created. Defaults to true.
+        Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22. Defaults to true.
         """
         return pulumi.get(self, "ai_engineer_access")
 
@@ -381,7 +381,7 @@ class _ServerState:
         """
         Input properties used for looking up and filtering Server resources.
 
-        :param pulumi.Input[_builtins.bool] ai_engineer_access: Whether the Better Stack AI Engineer can sign in to the server over SSH. Can't be changed after the server is created. Defaults to true.
+        :param pulumi.Input[_builtins.bool] ai_engineer_access: Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22. Defaults to true.
         :param pulumi.Input[_builtins.str] claimed_at: When the server was claimed from its server pool. null for a server that's still in its pool, and for a server you created directly.
         :param pulumi.Input[Sequence[pulumi.Input['ServerCloudflareRecordArgs']]] cloudflare_records: The Cloudflare DNS records that point to the server. The list holds the A and AAAA records you asked for on create, and the CNAME, A and AAAA records of the server's subdomain in `onbetterstack.com`.
         :param pulumi.Input['ServerConnectionTrackingArgs'] connection_tracking: How many connections the server has, and the most it can have. When the server goes over its `budget`, new connections are dropped.
@@ -483,7 +483,7 @@ class _ServerState:
     @pulumi.getter(name="aiEngineerAccess")
     def ai_engineer_access(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the Better Stack AI Engineer can sign in to the server over SSH. Can't be changed after the server is created. Defaults to true.
+        Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22. Defaults to true.
         """
         return pulumi.get(self, "ai_engineer_access")
 
@@ -935,7 +935,7 @@ class Server(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] ai_engineer_access: Whether the Better Stack AI Engineer can sign in to the server over SSH. Can't be changed after the server is created. Defaults to true.
+        :param pulumi.Input[_builtins.bool] ai_engineer_access: Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22. Defaults to true.
         :param pulumi.Input[_builtins.bool] ddos_protection: Whether DDoS protection is on. Can't be changed after the server is created. Defaults to false.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this server is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The firewall attached to the server, as a list with at most one ID. Must belong to the server's team.
@@ -1141,7 +1141,7 @@ class Server(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] ai_engineer_access: Whether the Better Stack AI Engineer can sign in to the server over SSH. Can't be changed after the server is created. Defaults to true.
+        :param pulumi.Input[_builtins.bool] ai_engineer_access: Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22. Defaults to true.
         :param pulumi.Input[_builtins.str] claimed_at: When the server was claimed from its server pool. null for a server that's still in its pool, and for a server you created directly.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ServerCloudflareRecordArgs', 'ServerCloudflareRecordArgsDict', 'outputs.ServerCloudflareRecord']]]] cloudflare_records: The Cloudflare DNS records that point to the server. The list holds the A and AAAA records you asked for on create, and the CNAME, A and AAAA records of the server's subdomain in `onbetterstack.com`.
         :param pulumi.Input[Union['ServerConnectionTrackingArgs', 'ServerConnectionTrackingArgsDict', 'outputs.ServerConnectionTracking']] connection_tracking: How many connections the server has, and the most it can have. When the server goes over its `budget`, new connections are dropped.
@@ -1216,7 +1216,7 @@ class Server(pulumi.CustomResource):
     @pulumi.getter(name="aiEngineerAccess")
     def ai_engineer_access(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the Better Stack AI Engineer can sign in to the server over SSH. Can't be changed after the server is created. Defaults to true.
+        Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22. Defaults to true.
         """
         return pulumi.get(self, "ai_engineer_access")
 

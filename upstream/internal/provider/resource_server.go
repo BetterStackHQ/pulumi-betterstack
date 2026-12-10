@@ -437,7 +437,7 @@ func (r *ServerResource) Schema(ctx context.Context, req resource.SchemaRequest,
 		MarkdownDescription: "A virtual machine, with its size, image, networks, firewall, addresses and status.",
 		Attributes: map[string]schema.Attribute{
 			"id":                       schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
-			"ai_engineer_access":       schema.BoolAttribute{Optional: true, Computed: true, Description: "Whether the Better Stack AI Engineer can sign in to the server over SSH. Can't be changed after the server is created.", PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown(), replaceWarningBool{boolplanmodifier.RequiresReplaceIfConfigured(), "betterstack_server"}}},
+			"ai_engineer_access":       schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true), Description: "Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user betterstack-ai-engineer without SSH, so the commands also run when a firewall closes port 22.", MarkdownDescription: "Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22."},
 			"claimed_at":               schema.StringAttribute{Computed: true, Description: "When the server was claimed from its server pool. null for a server that's still in its pool, and for a server you created directly.", MarkdownDescription: "When the server was claimed from its server pool. `null` for a server that's still in its pool, and for a server you created directly."},
 			"cloudflare_records":       schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true, Description: "The record's ID."}, "type": schema.StringAttribute{Computed: true, Description: "The record type, A, AAAA or CNAME.", MarkdownDescription: "The record type, `A`, `AAAA` or `CNAME`."}, "domain": schema.StringAttribute{Computed: true, Description: "The Cloudflare zone of the record."}, "a_record": schema.StringAttribute{Computed: true, Description: "The record's name."}, "proxied": schema.BoolAttribute{Computed: true, Description: "Whether Cloudflare proxies the record."}, "ttl": schema.Int64Attribute{Computed: true, Description: "The record's TTL in seconds. 1 means automatic.", MarkdownDescription: "The record's TTL in seconds. `1` means automatic."}, "status": schema.StringAttribute{Computed: true, Description: "Whether we've created the record, pending, created or failed.", MarkdownDescription: "Whether we've created the record, `pending`, `created` or `failed`."}}}, Description: "The Cloudflare DNS records that point to the server. The list holds the A and AAAA records you asked for on create, and the CNAME, A and AAAA records of the server's subdomain in onbetterstack.com.", MarkdownDescription: "The Cloudflare DNS records that point to the server. The list holds the A and AAAA records you asked for on create, and the CNAME, A and AAAA records of the server's subdomain in `onbetterstack.com`."},
 			"connection_tracking":      schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"budget": schema.Int64Attribute{Computed: true, Description: "The most connections the server can have at once, 60,000 per vCPU of its type."}, "entries": schema.Int64Attribute{Computed: true, Description: "How many connections the server had at the last count. null before the first count.", MarkdownDescription: "How many connections the server had at the last count. `null` before the first count."}, "measured_at": schema.StringAttribute{Computed: true, Description: "When we last counted the connections. We count once a minute."}, "over_budget": schema.BoolAttribute{Computed: true, Description: "Whether the server has more connections than its budget. New connections are dropped until it's back under the budget.", MarkdownDescription: "Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget."}}, Description: "How many connections the server has, and the most it can have. When the server goes over its budget, new connections are dropped.", MarkdownDescription: "How many connections the server has, and the most it can have. When the server goes over its `budget`, new connections are dropped."},
@@ -569,6 +569,9 @@ func (r *ServerResource) bodyForUpdate(ctx context.Context, m ServerModel) map[s
 	if !m.Subdomain.IsNull() && !m.Subdomain.IsUnknown() {
 		body["subdomain"] = m.Subdomain.ValueBool()
 	}
+	if !m.AiEngineerAccess.IsNull() && !m.AiEngineerAccess.IsUnknown() {
+		body["ai_engineer_access"] = m.AiEngineerAccess.ValueBool()
+	}
 	if !m.VulnerabilityMonitoring.IsNull() && !m.VulnerabilityMonitoring.IsUnknown() {
 		body["vulnerability_monitoring"] = m.VulnerabilityMonitoring.ValueBool()
 	}
@@ -589,6 +592,7 @@ func (r *ServerResource) Create(ctx context.Context, req resource.CreateRequest,
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request ServerModel
 	resp.Diagnostics.Append(configWithPlannedUnknowns(ctx, req.Config, req.Plan, nullValue(req.Plan.Raw.Type()), &request)...)
+	request.AiEngineerAccess = plan.AiEngineerAccess               // its schema default travels when unset, so removing the line resets it
 	request.Subdomain = plan.Subdomain                             // its schema default travels when unset, so removing the line resets it
 	request.Term = plan.Term                                       // its schema default travels when unset, so removing the line resets it
 	request.VulnerabilityMonitoring = plan.VulnerabilityMonitoring // its schema default travels when unset, so removing the line resets it
@@ -927,6 +931,9 @@ func (r *ServerResource) Update(ctx context.Context, req resource.UpdateRequest,
 	}
 	// An unset line's default travels only when it changes the stored value (the line was just
 	// removed): resending an unchanged default can act on its own, e.g. unpause a group's members.
+	if !plan.AiEngineerAccess.Equal(state.AiEngineerAccess) {
+		request.AiEngineerAccess = plan.AiEngineerAccess
+	}
 	if !plan.Subdomain.Equal(state.Subdomain) {
 		request.Subdomain = plan.Subdomain
 	}
@@ -998,5 +1005,6 @@ func (r *ServerResource) ImportState(ctx context.Context, req resource.ImportSta
 	resource.ImportStatePassthroughID(ctx, path.Root("id"), req, resp)
 	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("term"), "monthly")...)
 	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("subdomain"), true)...)
+	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("ai_engineer_access"), true)...)
 	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("vulnerability_monitoring"), false)...)
 }

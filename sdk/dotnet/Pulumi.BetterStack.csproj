@@ -12,7 +12,7 @@
     <PackageProjectUrl>https://github.com/BetterStackHQ/pulumi-betterstack</PackageProjectUrl>
     <RepositoryUrl>https://github.com/BetterStackHQ/pulumi-betterstack</RepositoryUrl>
     <PackageIcon>logo.png</PackageIcon>
-    <Version>2.0.0</Version>
+    <Version>2.1.0</Version>
 
     <TargetFramework>net6.0</TargetFramework>
     <Nullable>enable</Nullable>

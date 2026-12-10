@@ -22,14 +22,14 @@ public final class ServerArgs extends com.pulumi.resources.ResourceArgs {
     public static final ServerArgs Empty = new ServerArgs();
 
     /**
-     * Whether the Better Stack AI Engineer can sign in to the server over SSH. Can&#39;t be changed after the server is created. Defaults to true.
+     * Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22. Defaults to true.
      * 
      */
     @Import(name="aiEngineerAccess")
     private @Nullable Output<Boolean> aiEngineerAccess;
 
     /**
-     * @return Whether the Better Stack AI Engineer can sign in to the server over SSH. Can&#39;t be changed after the server is created. Defaults to true.
+     * @return Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22. Defaults to true.
      * 
      */
     public Optional<Output<Boolean>> aiEngineerAccess() {
@@ -365,7 +365,7 @@ public final class ServerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aiEngineerAccess Whether the Better Stack AI Engineer can sign in to the server over SSH. Can&#39;t be changed after the server is created. Defaults to true.
+         * @param aiEngineerAccess Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22. Defaults to true.
          * 
          * @return builder
          * 
@@ -376,7 +376,7 @@ public final class ServerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aiEngineerAccess Whether the Better Stack AI Engineer can sign in to the server over SSH. Can&#39;t be changed after the server is created. Defaults to true.
+         * @param aiEngineerAccess Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22. Defaults to true.
          * 
          * @return builder
          * 

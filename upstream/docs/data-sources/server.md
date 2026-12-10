@@ -70,7 +70,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `subdomain` (Boolean) Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflare_records`.
 - `user_data` (String, Sensitive) A cloud-init `#cloud-config` document or a script that runs at the first boot, at most 32 KiB. A script starts with `#!`. We don't store it, and no response returns it.
 - `ddos_protection` (Boolean) Whether DDoS protection is on.
-- `ai_engineer_access` (Boolean) Whether the Better Stack AI Engineer can sign in to the server over SSH.
+- `ai_engineer_access` (Boolean) Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22.
 - `vulnerability_monitoring` (Boolean) Whether we scan the server daily for open ports and vulnerable software versions. Get the latest findings via [Get a server's security scan](https://betterstack.com/docs/cloud/api/servers/security-scan-server/).
 - `observability` (Boolean) Whether we installed the Better Stack collector when the server was created.
 - `nested_virtualization` (Boolean) Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines.

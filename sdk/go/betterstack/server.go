@@ -82,7 +82,7 @@ import (
 type Server struct {
 	pulumi.CustomResourceState
 
-	// Whether the Better Stack AI Engineer can sign in to the server over SSH. Can't be changed after the server is created. Defaults to true.
+	// Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22. Defaults to true.
 	AiEngineerAccess pulumi.BoolOutput `pulumi:"aiEngineerAccess"`
 	// When the server was claimed from its server pool. null for a server that's still in its pool, and for a server you created directly.
 	ClaimedAt pulumi.StringOutput `pulumi:"claimedAt"`
@@ -200,7 +200,7 @@ func GetServer(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Server resources.
 type serverState struct {
-	// Whether the Better Stack AI Engineer can sign in to the server over SSH. Can't be changed after the server is created. Defaults to true.
+	// Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22. Defaults to true.
 	AiEngineerAccess *bool `pulumi:"aiEngineerAccess"`
 	// When the server was claimed from its server pool. null for a server that's still in its pool, and for a server you created directly.
 	ClaimedAt *string `pulumi:"claimedAt"`
@@ -267,7 +267,7 @@ type serverState struct {
 }
 
 type ServerState struct {
-	// Whether the Better Stack AI Engineer can sign in to the server over SSH. Can't be changed after the server is created. Defaults to true.
+	// Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22. Defaults to true.
 	AiEngineerAccess pulumi.BoolPtrInput
 	// When the server was claimed from its server pool. null for a server that's still in its pool, and for a server you created directly.
 	ClaimedAt pulumi.StringPtrInput
@@ -338,7 +338,7 @@ func (ServerState) ElementType() reflect.Type {
 }
 
 type serverArgs struct {
-	// Whether the Better Stack AI Engineer can sign in to the server over SSH. Can't be changed after the server is created. Defaults to true.
+	// Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22. Defaults to true.
 	AiEngineerAccess *bool `pulumi:"aiEngineerAccess"`
 	// Whether DDoS protection is on. Can't be changed after the server is created. Defaults to false.
 	DdosProtection *bool `pulumi:"ddosProtection"`
@@ -382,7 +382,7 @@ type serverArgs struct {
 
 // The set of arguments for constructing a Server resource.
 type ServerArgs struct {
-	// Whether the Better Stack AI Engineer can sign in to the server over SSH. Can't be changed after the server is created. Defaults to true.
+	// Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22. Defaults to true.
 	AiEngineerAccess pulumi.BoolPtrInput
 	// Whether DDoS protection is on. Can't be changed after the server is created. Defaults to false.
 	DdosProtection pulumi.BoolPtrInput
@@ -511,7 +511,7 @@ func (o ServerOutput) ToServerOutputWithContext(ctx context.Context) ServerOutpu
 	return o
 }
 
-// Whether the Better Stack AI Engineer can sign in to the server over SSH. Can't be changed after the server is created. Defaults to true.
+// Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22. Defaults to true.
 func (o ServerOutput) AiEngineerAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Server) pulumi.BoolOutput { return v.AiEngineerAccess }).(pulumi.BoolOutput)
 }

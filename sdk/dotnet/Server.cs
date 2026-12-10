@@ -74,7 +74,7 @@ namespace Pulumi.BetterStack
     public partial class Server : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Whether the Better Stack AI Engineer can sign in to the server over SSH. Can't be changed after the server is created. Defaults to true.
+        /// Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22. Defaults to true.
         /// </summary>
         [Output("aiEngineerAccess")]
         public Output<bool> AiEngineerAccess { get; private set; } = null!;
@@ -317,7 +317,7 @@ namespace Pulumi.BetterStack
     public sealed class ServerArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether the Better Stack AI Engineer can sign in to the server over SSH. Can't be changed after the server is created. Defaults to true.
+        /// Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22. Defaults to true.
         /// </summary>
         [Input("aiEngineerAccess")]
         public Input<bool>? AiEngineerAccess { get; set; }
@@ -479,7 +479,7 @@ namespace Pulumi.BetterStack
     public sealed class ServerState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether the Better Stack AI Engineer can sign in to the server over SSH. Can't be changed after the server is created. Defaults to true.
+        /// Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22. Defaults to true.
         /// </summary>
         [Input("aiEngineerAccess")]
         public Input<bool>? AiEngineerAccess { get; set; }
