@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetValkey(ctx, &betterstack.LookupValkeyArgs{
-//				Name: pulumi.StringRef("example"),
+//				Name: pulumi.StringRef("web-cache"),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -70,7 +70,7 @@ type LookupValkeyResult struct {
 	LatestSnapshotAt        string            `pulumi:"latestSnapshotAt"`
 	MaxConnections          int               `pulumi:"maxConnections"`
 	Members                 []GetValkeyMember `pulumi:"members"`
-	Metadata                interface{}       `pulumi:"metadata"`
+	Metadata                map[string]string `pulumi:"metadata"`
 	Name                    string            `pulumi:"name"`
 	NetworkIds              []string          `pulumi:"networkIds"`
 	Persistence             string            `pulumi:"persistence"`
@@ -160,8 +160,8 @@ func (o LookupValkeyResultOutput) Members() GetValkeyMemberArrayOutput {
 	return o.ApplyT(func(v LookupValkeyResult) []GetValkeyMember { return v.Members }).(GetValkeyMemberArrayOutput)
 }
 
-func (o LookupValkeyResultOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v LookupValkeyResult) interface{} { return v.Metadata }).(pulumi.AnyOutput)
+func (o LookupValkeyResultOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupValkeyResult) map[string]string { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 func (o LookupValkeyResultOutput) Name() pulumi.StringOutput {

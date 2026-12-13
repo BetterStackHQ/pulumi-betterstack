@@ -72,7 +72,7 @@ class _PostgresScheduledSnapshotState:
         :param pulumi.Input[Union[_builtins.str, 'PostgresScheduledSnapshotFrequency']] frequency: How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         :param pulumi.Input[_builtins.str] last_run_at: When the schedule last ran, or null until the schedule first runs.
         :param pulumi.Input[_builtins.str] postgres_id: The ID of the PostgreSQL instance. Changing it replaces the resource.
-        :param pulumi.Input[_builtins.str] server_id: The ID of the server that runs the instance's primary. Changes when the instance fails over.
+        :param pulumi.Input[_builtins.str] server_id: The ID of the server the schedule's snapshots are taken from.
         :param pulumi.Input[_builtins.str] updated_at: When the schedule was last updated.
         """
         if created_at is not None:
@@ -140,7 +140,7 @@ class _PostgresScheduledSnapshotState:
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the server that runs the instance's primary. Changes when the instance fails over.
+        The ID of the server the schedule's snapshots are taken from.
         """
         return pulumi.get(self, "server_id")
 
@@ -180,12 +180,12 @@ class PostgresScheduledSnapshot(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.Postgres("example",
-            name="example",
+            name="web-pgdb",
             type="PG1",
             team_id="t123")
         example_postgres_scheduled_snapshot = betterstack.PostgresScheduledSnapshot("example",
             postgres_id=example.id,
-            frequency=betterstack.PostgresScheduledSnapshotFrequency.HOURLY)
+            frequency=betterstack.PostgresScheduledSnapshotFrequency.DAILY)
         ```
 
         This object lives under a parent collection, so its parent is part of its address.
@@ -220,12 +220,12 @@ class PostgresScheduledSnapshot(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.Postgres("example",
-            name="example",
+            name="web-pgdb",
             type="PG1",
             team_id="t123")
         example_postgres_scheduled_snapshot = betterstack.PostgresScheduledSnapshot("example",
             postgres_id=example.id,
-            frequency=betterstack.PostgresScheduledSnapshotFrequency.HOURLY)
+            frequency=betterstack.PostgresScheduledSnapshotFrequency.DAILY)
         ```
 
         This object lives under a parent collection, so its parent is part of its address.
@@ -302,7 +302,7 @@ class PostgresScheduledSnapshot(pulumi.CustomResource):
         :param pulumi.Input[Union[_builtins.str, 'PostgresScheduledSnapshotFrequency']] frequency: How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         :param pulumi.Input[_builtins.str] last_run_at: When the schedule last ran, or null until the schedule first runs.
         :param pulumi.Input[_builtins.str] postgres_id: The ID of the PostgreSQL instance. Changing it replaces the resource.
-        :param pulumi.Input[_builtins.str] server_id: The ID of the server that runs the instance's primary. Changes when the instance fails over.
+        :param pulumi.Input[_builtins.str] server_id: The ID of the server the schedule's snapshots are taken from.
         :param pulumi.Input[_builtins.str] updated_at: When the schedule was last updated.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -353,7 +353,7 @@ class PostgresScheduledSnapshot(pulumi.CustomResource):
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the server that runs the instance's primary. Changes when the instance fails over.
+        The ID of the server the schedule's snapshots are taken from.
         """
         return pulumi.get(self, "server_id")
 

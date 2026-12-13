@@ -9,8 +9,8 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/dynamicplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64default"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/setplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
@@ -25,6 +25,7 @@ import (
 var _ resource.Resource = &MysqlResource{}
 var _ resource.ResourceWithConfigure = &MysqlResource{}
 var _ resource.ResourceWithImportState = &MysqlResource{}
+var _ resource.ResourceWithUpgradeState = &MysqlResource{}
 var _ resource.ResourceWithModifyPlan = &MysqlResource{}
 
 type MysqlResource struct {
@@ -36,34 +37,34 @@ func NewMysqlResource() resource.Resource {
 }
 
 type MysqlModel struct {
-	Id                      types.String  `tfsdk:"id"`
-	AvailableEngineVersions types.List    `tfsdk:"available_engine_versions"`
-	CreatedAt               types.String  `tfsdk:"created_at"`
-	DefaultTimeZone         types.String  `tfsdk:"default_time_zone"`
-	DeletionProtection      types.Bool    `tfsdk:"deletion_protection"`
-	Endpoint                types.Object  `tfsdk:"endpoint"`
-	EnginePatchVersion      types.String  `tfsdk:"engine_patch_version"`
-	EngineVersion           types.String  `tfsdk:"engine_version"`
-	FirewallIds             types.Set     `tfsdk:"firewall_ids"`
-	LatestSnapshotAt        types.String  `tfsdk:"latest_snapshot_at"`
-	MaxAllowedPacket        types.Int64   `tfsdk:"max_allowed_packet"`
-	MaxConnections          types.Int64   `tfsdk:"max_connections"`
-	Members                 types.List    `tfsdk:"members"`
-	Metadata                types.Dynamic `tfsdk:"metadata"`
-	Name                    types.String  `tfsdk:"name"`
-	NetworkIds              types.Set     `tfsdk:"network_ids"`
-	PublicAccess            types.Bool    `tfsdk:"public_access"`
-	ReadOnly                types.Bool    `tfsdk:"read_only"`
-	ReplicaCount            types.Int64   `tfsdk:"replica_count"`
-	SqlMode                 types.String  `tfsdk:"sql_mode"`
-	SqlRequirePrimaryKey    types.Bool    `tfsdk:"sql_require_primary_key"`
-	Status                  types.String  `tfsdk:"status"`
-	StatusMessage           types.String  `tfsdk:"status_message"`
-	TeamId                  types.String  `tfsdk:"team_id"`
-	Term                    types.String  `tfsdk:"term"`
-	Type                    types.String  `tfsdk:"type"`
-	UpdatedAt               types.String  `tfsdk:"updated_at"`
-	UsableDiskGb            types.Int64   `tfsdk:"usable_disk_gb"`
+	Id                      types.String `tfsdk:"id"`
+	AvailableEngineVersions types.List   `tfsdk:"available_engine_versions"`
+	CreatedAt               types.String `tfsdk:"created_at"`
+	DefaultTimeZone         types.String `tfsdk:"default_time_zone"`
+	DeletionProtection      types.Bool   `tfsdk:"deletion_protection"`
+	Endpoint                types.Object `tfsdk:"endpoint"`
+	EnginePatchVersion      types.String `tfsdk:"engine_patch_version"`
+	EngineVersion           types.String `tfsdk:"engine_version"`
+	FirewallIds             types.Set    `tfsdk:"firewall_ids"`
+	LatestSnapshotAt        types.String `tfsdk:"latest_snapshot_at"`
+	MaxAllowedPacket        types.Int64  `tfsdk:"max_allowed_packet"`
+	MaxConnections          types.Int64  `tfsdk:"max_connections"`
+	Members                 types.List   `tfsdk:"members"`
+	Metadata                types.Map    `tfsdk:"metadata"`
+	Name                    types.String `tfsdk:"name"`
+	NetworkIds              types.Set    `tfsdk:"network_ids"`
+	PublicAccess            types.Bool   `tfsdk:"public_access"`
+	ReadOnly                types.Bool   `tfsdk:"read_only"`
+	ReplicaCount            types.Int64  `tfsdk:"replica_count"`
+	SqlMode                 types.String `tfsdk:"sql_mode"`
+	SqlRequirePrimaryKey    types.Bool   `tfsdk:"sql_require_primary_key"`
+	Status                  types.String `tfsdk:"status"`
+	StatusMessage           types.String `tfsdk:"status_message"`
+	TeamId                  types.String `tfsdk:"team_id"`
+	Term                    types.String `tfsdk:"term"`
+	Type                    types.String `tfsdk:"type"`
+	UpdatedAt               types.String `tfsdk:"updated_at"`
+	UsableDiskGb            types.Int64  `tfsdk:"usable_disk_gb"`
 }
 
 type MysqlEndpointModel struct {
@@ -425,10 +426,17 @@ func (r *MysqlResource) Metadata(ctx context.Context, req resource.MetadataReque
 	resp.TypeName = req.ProviderTypeName + "_mysql"
 }
 
+func (r *MysqlResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
+	var resp resource.SchemaResponse
+	r.Schema(ctx, resource.SchemaRequest{}, &resp)
+	return typedStateUpgraders(ctx, resp.Schema, nil)
+}
+
 func (r *MysqlResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description:         "A managed MySQL instance with a primary and up to two read replicas. Replicas copy the primary asynchronously.",
 		MarkdownDescription: "A managed MySQL instance with a primary and up to two read replicas. Replicas copy the primary asynchronously.",
+		Version:             1,
 		Attributes: map[string]schema.Attribute{
 			"id":                        schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"available_engine_versions": schema.ListAttribute{Computed: true, ElementType: types.StringType, Description: "The versions you can upgrade the instance to. An upgrade can't be undone."},
@@ -443,7 +451,7 @@ func (r *MysqlResource) Schema(ctx context.Context, req resource.SchemaRequest, 
 			"max_allowed_packet":        schema.Int64Attribute{Optional: true, Computed: true, Default: int64default.StaticInt64(67108864), Description: "The largest packet MySQL accepts, in bytes, from 16777216 to 1073741824.", MarkdownDescription: "The largest packet MySQL accepts, in bytes, from `16777216` to `1073741824`."},
 			"max_connections":           schema.Int64Attribute{Computed: true, Description: "How many clients can connect to the instance at once."},
 			"members":                   schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true}, "role": schema.StringAttribute{Computed: true}, "status": schema.StringAttribute{Computed: true}, "replication_lag_seconds": schema.Float64Attribute{Computed: true}, "disk_used_bytes": schema.Int64Attribute{Computed: true}, "private_ips": schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"network_id": schema.StringAttribute{Computed: true}, "ip_address": schema.StringAttribute{Computed: true}}}}, "created_at": schema.StringAttribute{Computed: true}}}, Description: "The instance's nodes, the primary and its replicas. A replica's replication_lag_seconds says how many seconds the replica is behind the primary. replication_lag_seconds is null on the primary.", MarkdownDescription: "The instance's nodes, the primary and its replicas. A replica's `replication_lag_seconds` says how many seconds the replica is behind the primary. `replication_lag_seconds` is `null` on the primary."},
-			"metadata":                  schema.DynamicAttribute{Optional: true, Computed: true, Description: "Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.", PlanModifiers: []planmodifier.Dynamic{dynamicplanmodifier.UseStateForUnknown()}},
+			"metadata":                  schema.MapAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.", PlanModifiers: []planmodifier.Map{mapplanmodifier.UseStateForUnknown()}},
 			"name":                      schema.StringAttribute{Required: true, Description: "The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't destroyed or failed.", MarkdownDescription: "The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't `destroyed` or `failed`."},
 			"network_ids":               schema.SetAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "The IDs of the private networks attached to every node. Each network must be in the instance's team.", PlanModifiers: []planmodifier.Set{setplanmodifier.UseStateForUnknown()}},
 			"public_access":             schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(false), Description: "Whether clients can also connect to the instance from the internet. Connections use TLS."},
@@ -453,7 +461,7 @@ func (r *MysqlResource) Schema(ctx context.Context, req resource.SchemaRequest, 
 			"sql_require_primary_key":   schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(false), Description: "Whether new tables must have a primary key."},
 			"status":                    schema.StringAttribute{Computed: true, Description: "The instance's status. After you create or restore an instance, get it until its status is running.\n\n- provisioning: We're starting the nodes and installing MySQL.\n- running: The instance is ready.\n- degraded: A node is down, replication is broken or the disk is almost full. status_message says which.\n- rescaling: We're changing the instance's type.\n- upgrading: We're upgrading the instance to a newer MySQL version.\n- restoring: We're restoring the instance from a snapshot.\n- failed: We couldn't create the instance. status_message says why. Create a new one instead.\n- destroyed: The instance is deleted.", MarkdownDescription: "The instance's status. After you create or restore an instance, get it until its status is `running`.\n\n- `provisioning`: We're starting the nodes and installing MySQL.\n- `running`: The instance is ready.\n- `degraded`: A node is down, replication is broken or the disk is almost full. `status_message` says which.\n- `rescaling`: We're changing the instance's type.\n- `upgrading`: We're upgrading the instance to a newer MySQL version.\n- `restoring`: We're restoring the instance from a snapshot.\n- `failed`: We couldn't create the instance. `status_message` says why. Create a new one instead.\n- `destroyed`: The instance is deleted."},
 			"status_message":            schema.StringAttribute{Computed: true, Description: "More about the status, such as what failed or which action didn't finish. null when there's nothing to report.", MarkdownDescription: "More about the status, such as what failed or which action didn't finish. `null` when there's nothing to report."},
-			"team_id":                   schema.StringAttribute{Required: true, Description: "The ID of the team that owns the instance. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.", MarkdownDescription: "The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_mysql"}}},
+			"team_id":                   schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the team that owns the instance. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's team_id. Required when the provider has none. Can't be changed after the instance is created.", MarkdownDescription: "The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the instance is created.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_mysql"}}},
 			"term":                      schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString("monthly"), Description: "The billing term. On update, a new term starts at once, and billing ends the current one.\n\n- monthly: Billed each month.\n- annual: Paid for a year at a time.", MarkdownDescription: "The billing term. On update, a new term starts at once, and billing ends the current one.\n\n- `monthly`: Billed each month.\n- `annual`: Paid for a year at a time.", Validators: []validator.String{stringvalidator.OneOf("monthly", "annual")}},
 			"type":                      schema.StringAttribute{Required: true, Description: "The instance's type, such as MY1, which sets its size. Get the types via List MySQL types (https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).", MarkdownDescription: "The instance's type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/)."},
 			"updated_at":                schema.StringAttribute{Computed: true, Description: "When the instance was last updated."},
@@ -516,13 +524,13 @@ func (r *MysqlResource) body(ctx context.Context, m MysqlModel) map[string]inter
 	}
 	if !m.TeamId.IsNull() && !m.TeamId.IsUnknown() {
 		body["team_id"] = m.TeamId.ValueString()
+	} else if team := r.client.tenants["team_id"]; team != "" {
+		body["team_id"] = team
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -554,12 +562,10 @@ func (r *MysqlResource) bodyForUpdate(ctx context.Context, m MysqlModel) map[str
 	if !m.Term.IsNull() && !m.Term.IsUnknown() {
 		body["term"] = m.Term.ValueString()
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -794,17 +800,15 @@ func populateMysql(ctx context.Context, m *MysqlModel, attrs map[string]interfac
 	if v, ok := stringFromAPI(attrs["team_id"]); ok {
 		m.TeamId = types.StringValue(v)
 	}
-	if raw, ok := attrs["metadata"]; ok && raw != nil {
-		var prior interface{}
-		if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-			if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-				prior, _ = tftypesToAPI(tv)
+	if raw, ok := attrs["metadata"].(map[string]interface{}); ok {
+		vals := make(map[string]string, len(raw))
+		for k, e := range raw {
+			if ev, ok := stringFromAPI(e); ok {
+				vals[k] = ev
 			}
 		}
-		raw = mergeAPIRead(raw, prior, apiValueShape{})
-		if dv, err := types.DynamicType.ValueFromTerraform(ctx, dynamicFromAPI(raw)); err == nil {
-			m.Metadata = dv.(types.Dynamic)
-		}
+		mv, _ := types.MapValueFrom(ctx, types.StringType, vals)
+		m.Metadata = mv
 	}
 }
 
@@ -889,6 +893,8 @@ func (r *MysqlResource) Delete(ctx context.Context, req resource.DeleteRequest, 
 var mysqlKeptOnRemoval = []string{"engine_version", "firewall_ids", "metadata", "network_ids"}
 
 func (r *MysqlResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	refuseUnnamedTeam(ctx, req, resp, r.client, "mysql")
+	refuseMissingTeam(ctx, req, resp, r.client, "mysql")
 	refuseProtectedDestroy(ctx, req, resp, "mysql")
 	warnKeptOnRemoval(ctx, "betterstack_mysql", req, resp, mysqlKeptOnRemoval)
 }

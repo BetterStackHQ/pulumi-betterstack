@@ -17,7 +17,7 @@ provider "betterstack" {
 }
 
 resource "betterstack_placement_group" "example" {
-  name           = "example"
+  name           = "db-spread"
   placement_type = "spread"
   team_id        = "t123"
 }
@@ -31,11 +31,11 @@ resource "betterstack_placement_group" "example" {
 - `placement_type` (String, Forces replacement) How we place the group's servers. When there isn't room, the server is still created, on another host. Can't be changed after the group is created.
   - `spread`: We put each server on a different host when we can.
   - `compact`: We put the servers on as few hosts as we can.
-- `team_id` (String, Forces replacement) The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 
 ### Optional
 
-- `metadata` (Dynamic, Computed) Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+- `metadata` (Map of String, Computed) Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+- `team_id` (String, Forces replacement) The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
 
 ### Read-Only
 

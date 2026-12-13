@@ -32,7 +32,7 @@ Set `id`, or filter attributes matching exactly one record.
 
 ### Read-Only
 
-- `escalation_policy_id` (String) ID of the escalation policy for alerts, or `null` to alert the current on-call person directly. Returned as a string.
+- `escalation_policy_id` (String) ID of the escalation policy for alerts, or `null` to alert the current on-call person directly.
 - `url` (String, Sensitive) The URL that receives your webhooks.
 - `paused` (Boolean) Whether the integration is paused. A paused integration opens no incidents.
 - `call` (Boolean) Whether to call the on-call person. Ignored while an escalation policy is set.

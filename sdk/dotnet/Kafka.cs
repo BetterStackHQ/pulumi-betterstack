@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.BetterStack
 {
     /// <summary>
-    /// A managed Kafka cluster with one or three brokers, running in KRaft mode.
+    /// A managed Kafka cluster with one or three brokers.
     /// 
     /// &gt; Destroying a Kafka cluster deletes its data for good, so `DeletionProtection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `DeletionProtection` to false and run pulumi up.
     /// 
@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
     /// {
     ///     var example = new BetterStack.Kafka("example", new()
     ///     {
-    ///         Name = "example",
+    ///         Name = "events-stream",
     ///         Type = "KA1",
     ///         TeamId = "t123",
     ///     });
@@ -111,7 +111,7 @@ namespace Pulumi.BetterStack
         /// Your own tags, as string keys and values. At most 10. An update replaces every tag.
         /// </summary>
         [Output("metadata")]
-        public Output<object> Metadata { get; private set; } = null!;
+        public Output<ImmutableDictionary<string, string>> Metadata { get; private set; } = null!;
 
         /// <summary>
         /// The number of copies that must confirm a write, '1' with one broker and '2' with three.
@@ -168,13 +168,13 @@ namespace Pulumi.BetterStack
         public Output<int> StorageBudgetBytes { get; private set; } = null!;
 
         /// <summary>
-        /// The storage your topics reserve, in bytes. Each topic reserves its `RetentionBytes` times its number of partitions, plus one segment for each partition.
+        /// The storage your topics reserve, in bytes.
         /// </summary>
         [Output("storageBudgetUsedBytes")]
         public Output<int> StorageBudgetUsedBytes { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the cluster. Can't be changed after the cluster is created.
+        /// The ID of the team that owns the cluster. Defaults to the provider's `TeamId`. Required when the provider has none. Can't be changed after the cluster is created.
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
@@ -292,11 +292,17 @@ namespace Pulumi.BetterStack
             set => _firewallIds = value;
         }
 
+        [Input("metadata")]
+        private InputMap<string>? _metadata;
+
         /// <summary>
         /// Your own tags, as string keys and values. At most 10. An update replaces every tag.
         /// </summary>
-        [Input("metadata")]
-        public Input<object>? Metadata { get; set; }
+        public InputMap<string> Metadata
+        {
+            get => _metadata ?? (_metadata = new InputMap<string>());
+            set => _metadata = value;
+        }
 
         /// <summary>
         /// The cluster's name, at most 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
@@ -323,10 +329,10 @@ namespace Pulumi.BetterStack
         public Input<bool>? PublicAccess { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the cluster. Can't be changed after the cluster is created.
+        /// The ID of the team that owns the cluster. Defaults to the provider's `TeamId`. Required when the provider has none. Can't be changed after the cluster is created.
         /// </summary>
-        [Input("teamId", required: true)]
-        public Input<string> TeamId { get; set; } = null!;
+        [Input("teamId")]
+        public Input<string>? TeamId { get; set; }
 
         /// <summary>
         /// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
@@ -426,11 +432,17 @@ namespace Pulumi.BetterStack
         [Input("maxPartitions")]
         public Input<int>? MaxPartitions { get; set; }
 
+        [Input("metadata")]
+        private InputMap<string>? _metadata;
+
         /// <summary>
         /// Your own tags, as string keys and values. At most 10. An update replaces every tag.
         /// </summary>
-        [Input("metadata")]
-        public Input<object>? Metadata { get; set; }
+        public InputMap<string> Metadata
+        {
+            get => _metadata ?? (_metadata = new InputMap<string>());
+            set => _metadata = value;
+        }
 
         /// <summary>
         /// The number of copies that must confirm a write, '1' with one broker and '2' with three.
@@ -493,13 +505,13 @@ namespace Pulumi.BetterStack
         public Input<int>? StorageBudgetBytes { get; set; }
 
         /// <summary>
-        /// The storage your topics reserve, in bytes. Each topic reserves its `RetentionBytes` times its number of partitions, plus one segment for each partition.
+        /// The storage your topics reserve, in bytes.
         /// </summary>
         [Input("storageBudgetUsedBytes")]
         public Input<int>? StorageBudgetUsedBytes { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the cluster. Can't be changed after the cluster is created.
+        /// The ID of the team that owns the cluster. Defaults to the provider's `TeamId`. Required when the provider has none. Can't be changed after the cluster is created.
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }

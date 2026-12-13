@@ -528,6 +528,7 @@ class IncidentsOutgoingPagerDutyIntegrationSeverity(_builtins.str, Enum):
 class IncidentsOutgoingWebhookIntegrationMetadataApiVersion(_builtins.str, Enum):
     V2 = "v2"
     V3 = "v3"
+    V4 = "v4"
 
 
 @pulumi.type_token("betterstack:index/incidentsOutgoingWebhookIntegrationTriggerType:IncidentsOutgoingWebhookIntegrationTriggerType")

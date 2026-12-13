@@ -20,14 +20,14 @@ public final class KafkaTopicState extends com.pulumi.resources.ResourceArgs {
     public static final KafkaTopicState Empty = new KafkaTopicState();
 
     /**
-     * The most disk space the topic can use on each broker, in bytes. The budget is `partitions` times `retentionBytes`, plus one segment for each partition.
+     * The most disk space the topic can use on each broker, in bytes.
      * 
      */
     @Import(name="budgetBytes")
     private @Nullable Output<Integer> budgetBytes;
 
     /**
-     * @return The most disk space the topic can use on each broker, in bytes. The budget is `partitions` times `retentionBytes`, plus one segment for each partition.
+     * @return The most disk space the topic can use on each broker, in bytes.
      * 
      */
     public Optional<Output<Integer>> budgetBytes() {
@@ -235,7 +235,7 @@ public final class KafkaTopicState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param budgetBytes The most disk space the topic can use on each broker, in bytes. The budget is `partitions` times `retentionBytes`, plus one segment for each partition.
+         * @param budgetBytes The most disk space the topic can use on each broker, in bytes.
          * 
          * @return builder
          * 
@@ -246,7 +246,7 @@ public final class KafkaTopicState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param budgetBytes The most disk space the topic can use on each broker, in bytes. The budget is `partitions` times `retentionBytes`, plus one segment for each partition.
+         * @param budgetBytes The most disk space the topic can use on each broker, in bytes.
          * 
          * @return builder
          * 

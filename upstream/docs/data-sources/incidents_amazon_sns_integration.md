@@ -36,7 +36,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `subscription_state` (String) Whether AWS has confirmed the SNS subscription.
   - `awaiting`: AWS hasn't confirmed the subscription yet.
   - `active`: AWS has confirmed the subscription.
-- `escalation_policy_id` (String) ID of the escalation policy for alerts, or `null` to alert the current on-call person directly. Returned as a string.
+- `escalation_policy_id` (String) ID of the escalation policy for alerts, or `null` to alert the current on-call person directly.
 - `url` (String, Sensitive) The endpoint to subscribe your Amazon SNS topic to. Leave **Enable raw message delivery** off on the subscription, or every notification is rejected with `400`.
 - `paused` (Boolean) Whether the integration is paused. A paused integration opens no incidents.
 - `call` (Boolean) Whether to call the on-call person. Ignored while an escalation policy is set.
@@ -60,7 +60,7 @@ Set `id`, or filter attributes matching exactly one record.
   - `all`: A notification resolves an incident when all of `resolved_rules` match.
 - `cause_field` (Attributes) How to extract the incident cause from the notification that starts an incident. Defaults to the whole message. (see [below for nested schema](#nestedatt--cause_field))
 - `title_field` (Attributes) How to extract a custom incident title from the notification that starts an incident, with the same keys as `cause_field`. By default, the title is the whole SNS `Subject`, with `field_target` set to `sns_envelope`, `target_field` to `Subject` and `match_type` to `match_everything`. `null` extracts no title. Leaving it out clears it, on create too. (see [below for nested schema](#nestedatt--title_field))
-- `started_alert_id_field` (Attributes) How to extract the alert ID from the notification that starts an incident, with the same keys as `cause_field`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't `unused`. (see [below for nested schema](#nestedatt--started_alert_id_field))
+- `started_alert_id_field` (Attributes) How to extract the alert ID from the notification that starts an incident, with the same keys as `cause_field`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't `unused`. (see [below for nested schema](#nestedatt--started_alert_id_field))
 - `acknowledged_alert_id_field` (Attributes) How to extract the alert ID from a notification that acknowledges an incident, with the same keys as `cause_field`. Required when `acknowledged_rule_type` isn't `unused`. (see [below for nested schema](#nestedatt--acknowledged_alert_id_field))
 - `resolved_alert_id_field` (Attributes) How to extract the alert ID from a notification that resolves an incident, with the same keys as `cause_field`. Required when `resolved_rule_type` isn't `unused`. (see [below for nested schema](#nestedatt--resolved_alert_id_field))
 - `other_started_fields` (Attributes List) Custom fields extracted from the notification that starts an incident, saved as incident metadata. (see [below for nested schema](#nestedatt--other_started_fields))

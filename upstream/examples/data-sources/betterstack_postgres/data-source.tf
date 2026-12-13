@@ -3,5 +3,5 @@ provider "betterstack" {
 }
 
 data "betterstack_postgres" "example" {
-  name = "example"
+  name = "web-pgdb"
 }

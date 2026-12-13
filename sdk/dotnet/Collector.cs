@@ -280,7 +280,7 @@ namespace Pulumi.BetterStack
         public Output<string> SourceId { get; private set; } = null!;
 
         /// <summary>
-        /// The collector's status, worked out from its hosts, one of 'pending', 'up', 'degraded', 'unknown', 'partially_up', 'unsupported_version' or 'down'.
+        /// The collector's status, one of 'pending', 'up', 'degraded', 'unknown', 'partially_up', 'unsupported_version' or 'down'.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -715,7 +715,7 @@ namespace Pulumi.BetterStack
         public Input<string>? SourceId { get; set; }
 
         /// <summary>
-        /// The collector's status, worked out from its hosts, one of 'pending', 'up', 'degraded', 'unknown', 'partially_up', 'unsupported_version' or 'down'.
+        /// The collector's status, one of 'pending', 'up', 'degraded', 'unknown', 'partially_up', 'unsupported_version' or 'down'.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

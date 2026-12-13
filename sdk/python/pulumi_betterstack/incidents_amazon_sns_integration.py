@@ -58,7 +58,7 @@ class IncidentsAmazonSnsIntegrationArgs:
         :param pulumi.Input['IncidentsAmazonSnsIntegrationCauseFieldArgs'] cause_field: How to extract the incident cause from the notification that starts an incident. Defaults to the whole message.
         :param pulumi.Input[_builtins.bool] critical_alert: Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input[_builtins.bool] email: Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
-        :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         :param pulumi.Input[Mapping[str, pulumi.Input['IncidentsAmazonSnsIntegrationMetadataArgs']]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] name: The name of the Amazon SNS integration shown in the dashboard.
         :param pulumi.Input[Sequence[pulumi.Input['IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldArgs']]] other_acknowledged_fields: Custom fields extracted from a notification that acknowledges an incident.
@@ -71,7 +71,7 @@ class IncidentsAmazonSnsIntegrationArgs:
         :param pulumi.Input[Union[_builtins.str, 'IncidentsAmazonSnsIntegrationResolvedRuleType']] resolved_rule_type: When notifications resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a notification that matches no open incident can still open one. Defaults to 'unused'. 'unused': Notifications never resolve an incident. 'any': A notification resolves an incident when at least one of `resolved_rules` matches. 'all': A notification resolves an incident when all of `resolved_rules` match.
         :param pulumi.Input[Sequence[pulumi.Input['IncidentsAmazonSnsIntegrationResolvedRuleArgs']]] resolved_rules: The conditions `resolved_rule_type` checks, with the same keys as `started_rules`. At least one is required when the type is 'any' or 'all'.
         :param pulumi.Input[_builtins.bool] sms: Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input['IncidentsAmazonSnsIntegrationStartedAlertIdFieldArgs'] started_alert_id_field: How to extract the alert ID from the notification that starts an incident, with the same keys as `cause_field`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't 'unused'.
+        :param pulumi.Input['IncidentsAmazonSnsIntegrationStartedAlertIdFieldArgs'] started_alert_id_field: How to extract the alert ID from the notification that starts an incident, with the same keys as `cause_field`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't 'unused'.
         :param pulumi.Input[Union[_builtins.str, 'IncidentsAmazonSnsIntegrationStartedRuleType']] started_rule_type: When notifications open an incident. Every value other than 'unused' needs at least one rule. When `started_alert_id_field` finds an alert ID that matches an open incident, the notification goes to that incident instead of opening a new one. Defaults to 'unused'. 'unused': Every notification that doesn't acknowledge or resolve an incident opens one. 'any': A notification opens an incident when at least one of `started_rules` matches. 'all': A notification opens an incident when all of `started_rules` match.
         :param pulumi.Input[Sequence[pulumi.Input['IncidentsAmazonSnsIntegrationStartedRuleArgs']]] started_rules: The conditions `started_rule_type` checks. At least one rule is required when the type is 'any' or 'all'.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this integration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
@@ -219,7 +219,7 @@ class IncidentsAmazonSnsIntegrationArgs:
     @pulumi.getter(name="escalationPolicyId")
     def escalation_policy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         """
         return pulumi.get(self, "escalation_policy_id")
 
@@ -375,7 +375,7 @@ class IncidentsAmazonSnsIntegrationArgs:
     @pulumi.getter(name="startedAlertIdField")
     def started_alert_id_field(self) -> pulumi.Input[Optional['IncidentsAmazonSnsIntegrationStartedAlertIdFieldArgs']]:
         """
-        How to extract the alert ID from the notification that starts an incident, with the same keys as `cause_field`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't 'unused'.
+        How to extract the alert ID from the notification that starts an incident, with the same keys as `cause_field`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't 'unused'.
         """
         return pulumi.get(self, "started_alert_id_field")
 
@@ -493,7 +493,7 @@ class _IncidentsAmazonSnsIntegrationState:
         :param pulumi.Input[_builtins.str] created_at: When the integration was created.
         :param pulumi.Input[_builtins.bool] critical_alert: Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input[_builtins.bool] email: Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
-        :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         :param pulumi.Input[Mapping[str, pulumi.Input['IncidentsAmazonSnsIntegrationMetadataArgs']]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] name: The name of the Amazon SNS integration shown in the dashboard.
         :param pulumi.Input[Sequence[pulumi.Input['IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldArgs']]] other_acknowledged_fields: Custom fields extracted from a notification that acknowledges an incident.
@@ -509,7 +509,7 @@ class _IncidentsAmazonSnsIntegrationState:
         :param pulumi.Input[_builtins.str] sample_headers: The headers of the sample notification saved in the dashboard to preview extraction.
         :param pulumi.Input[_builtins.str] sample_query_string: The query string of the sample notification saved in the dashboard to preview extraction.
         :param pulumi.Input[_builtins.bool] sms: Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input['IncidentsAmazonSnsIntegrationStartedAlertIdFieldArgs'] started_alert_id_field: How to extract the alert ID from the notification that starts an incident, with the same keys as `cause_field`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't 'unused'.
+        :param pulumi.Input['IncidentsAmazonSnsIntegrationStartedAlertIdFieldArgs'] started_alert_id_field: How to extract the alert ID from the notification that starts an incident, with the same keys as `cause_field`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't 'unused'.
         :param pulumi.Input[Union[_builtins.str, 'IncidentsAmazonSnsIntegrationStartedRuleType']] started_rule_type: When notifications open an incident. Every value other than 'unused' needs at least one rule. When `started_alert_id_field` finds an alert ID that matches an open incident, the notification goes to that incident instead of opening a new one. Defaults to 'unused'. 'unused': Every notification that doesn't acknowledge or resolve an incident opens one. 'any': A notification opens an incident when at least one of `started_rules` matches. 'all': A notification opens an incident when all of `started_rules` match.
         :param pulumi.Input[Sequence[pulumi.Input['IncidentsAmazonSnsIntegrationStartedRuleArgs']]] started_rules: The conditions `started_rule_type` checks. At least one rule is required when the type is 'any' or 'all'.
         :param pulumi.Input[_builtins.str] subscription_state: Whether AWS has confirmed the SNS subscription. 'awaiting': AWS hasn't confirmed the subscription yet. 'active': AWS has confirmed the subscription.
@@ -692,7 +692,7 @@ class _IncidentsAmazonSnsIntegrationState:
     @pulumi.getter(name="escalationPolicyId")
     def escalation_policy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         """
         return pulumi.get(self, "escalation_policy_id")
 
@@ -884,7 +884,7 @@ class _IncidentsAmazonSnsIntegrationState:
     @pulumi.getter(name="startedAlertIdField")
     def started_alert_id_field(self) -> pulumi.Input[Optional['IncidentsAmazonSnsIntegrationStartedAlertIdFieldArgs']]:
         """
-        How to extract the alert ID from the notification that starts an incident, with the same keys as `cause_field`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't 'unused'.
+        How to extract the alert ID from the notification that starts an incident, with the same keys as `cause_field`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't 'unused'.
         """
         return pulumi.get(self, "started_alert_id_field")
 
@@ -1094,8 +1094,6 @@ class IncidentsAmazonSnsIntegration(pulumi.CustomResource):
 
         > The `cause_field`, `title_field`, `started_alert_id_field`, `acknowledged_alert_id_field` and `resolved_alert_id_field` attributes each hold one extraction field, as an object or null. `other_started_fields`, `other_acknowledged_fields`, `other_resolved_fields`, `started_rules`, `acknowledged_rules` and `resolved_rules` are lists. Each list is the complete set for its event, and sending one replaces the current list.
 
-        > The receiving URL has the form `/api/v1/incoming-webhook/:token`. A new integration extracts the cause and alert ID from the message body, and the title from the SNS Subject. `topic_arn` and `subscription_state` are read-only.
-
         > Sending `metadata` replaces all of the integration's metadata keys, including keys added through the metadata endpoints at `/api/v4/metadata`. Leave `metadata` out to keep it unchanged, or send `{}` to clear it. Set an integration's metadata either here or through the metadata endpoints, not both.
 
         ## Import
@@ -1116,7 +1114,7 @@ class IncidentsAmazonSnsIntegration(pulumi.CustomResource):
         :param pulumi.Input[Union['IncidentsAmazonSnsIntegrationCauseFieldArgs', 'IncidentsAmazonSnsIntegrationCauseFieldArgsDict', 'outputs.IncidentsAmazonSnsIntegrationCauseField']] cause_field: How to extract the incident cause from the notification that starts an incident. Defaults to the whole message.
         :param pulumi.Input[_builtins.bool] critical_alert: Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input[_builtins.bool] email: Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
-        :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['IncidentsAmazonSnsIntegrationMetadataArgs', 'IncidentsAmazonSnsIntegrationMetadataArgsDict', 'outputs.IncidentsAmazonSnsIntegrationMetadata']]]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] name: The name of the Amazon SNS integration shown in the dashboard.
         :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldArgs', 'IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldArgsDict', 'outputs.IncidentsAmazonSnsIntegrationOtherAcknowledgedField']]]] other_acknowledged_fields: Custom fields extracted from a notification that acknowledges an incident.
@@ -1129,7 +1127,7 @@ class IncidentsAmazonSnsIntegration(pulumi.CustomResource):
         :param pulumi.Input[Union[_builtins.str, 'IncidentsAmazonSnsIntegrationResolvedRuleType']] resolved_rule_type: When notifications resolve an incident. Any value other than 'unused' needs `started_alert_id_field`, `resolved_alert_id_field` and at least one rule. Resolving is checked first, then acknowledging, then opening, and a notification that matches no open incident can still open one. Defaults to 'unused'. 'unused': Notifications never resolve an incident. 'any': A notification resolves an incident when at least one of `resolved_rules` matches. 'all': A notification resolves an incident when all of `resolved_rules` match.
         :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsAmazonSnsIntegrationResolvedRuleArgs', 'IncidentsAmazonSnsIntegrationResolvedRuleArgsDict', 'outputs.IncidentsAmazonSnsIntegrationResolvedRule']]]] resolved_rules: The conditions `resolved_rule_type` checks, with the same keys as `started_rules`. At least one is required when the type is 'any' or 'all'.
         :param pulumi.Input[_builtins.bool] sms: Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[Union['IncidentsAmazonSnsIntegrationStartedAlertIdFieldArgs', 'IncidentsAmazonSnsIntegrationStartedAlertIdFieldArgsDict', 'outputs.IncidentsAmazonSnsIntegrationStartedAlertIdField']] started_alert_id_field: How to extract the alert ID from the notification that starts an incident, with the same keys as `cause_field`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't 'unused'.
+        :param pulumi.Input[Union['IncidentsAmazonSnsIntegrationStartedAlertIdFieldArgs', 'IncidentsAmazonSnsIntegrationStartedAlertIdFieldArgsDict', 'outputs.IncidentsAmazonSnsIntegrationStartedAlertIdField']] started_alert_id_field: How to extract the alert ID from the notification that starts an incident, with the same keys as `cause_field`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't 'unused'.
         :param pulumi.Input[Union[_builtins.str, 'IncidentsAmazonSnsIntegrationStartedRuleType']] started_rule_type: When notifications open an incident. Every value other than 'unused' needs at least one rule. When `started_alert_id_field` finds an alert ID that matches an open incident, the notification goes to that incident instead of opening a new one. Defaults to 'unused'. 'unused': Every notification that doesn't acknowledge or resolve an incident opens one. 'any': A notification opens an incident when at least one of `started_rules` matches. 'all': A notification opens an incident when all of `started_rules` match.
         :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsAmazonSnsIntegrationStartedRuleArgs', 'IncidentsAmazonSnsIntegrationStartedRuleArgsDict', 'outputs.IncidentsAmazonSnsIntegrationStartedRule']]]] started_rules: The conditions `started_rule_type` checks. At least one rule is required when the type is 'any' or 'all'.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this integration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
@@ -1189,8 +1187,6 @@ class IncidentsAmazonSnsIntegration(pulumi.CustomResource):
         ```
 
         > The `cause_field`, `title_field`, `started_alert_id_field`, `acknowledged_alert_id_field` and `resolved_alert_id_field` attributes each hold one extraction field, as an object or null. `other_started_fields`, `other_acknowledged_fields`, `other_resolved_fields`, `started_rules`, `acknowledged_rules` and `resolved_rules` are lists. Each list is the complete set for its event, and sending one replaces the current list.
-
-        > The receiving URL has the form `/api/v1/incoming-webhook/:token`. A new integration extracts the cause and alert ID from the message body, and the title from the SNS Subject. `topic_arn` and `subscription_state` are read-only.
 
         > Sending `metadata` replaces all of the integration's metadata keys, including keys added through the metadata endpoints at `/api/v4/metadata`. Leave `metadata` out to keep it unchanged, or send `{}` to clear it. Set an integration's metadata either here or through the metadata endpoints, not both.
 
@@ -1350,7 +1346,7 @@ class IncidentsAmazonSnsIntegration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: When the integration was created.
         :param pulumi.Input[_builtins.bool] critical_alert: Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input[_builtins.bool] email: Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
-        :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['IncidentsAmazonSnsIntegrationMetadataArgs', 'IncidentsAmazonSnsIntegrationMetadataArgsDict', 'outputs.IncidentsAmazonSnsIntegrationMetadata']]]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] name: The name of the Amazon SNS integration shown in the dashboard.
         :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldArgs', 'IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldArgsDict', 'outputs.IncidentsAmazonSnsIntegrationOtherAcknowledgedField']]]] other_acknowledged_fields: Custom fields extracted from a notification that acknowledges an incident.
@@ -1366,7 +1362,7 @@ class IncidentsAmazonSnsIntegration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] sample_headers: The headers of the sample notification saved in the dashboard to preview extraction.
         :param pulumi.Input[_builtins.str] sample_query_string: The query string of the sample notification saved in the dashboard to preview extraction.
         :param pulumi.Input[_builtins.bool] sms: Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[Union['IncidentsAmazonSnsIntegrationStartedAlertIdFieldArgs', 'IncidentsAmazonSnsIntegrationStartedAlertIdFieldArgsDict', 'outputs.IncidentsAmazonSnsIntegrationStartedAlertIdField']] started_alert_id_field: How to extract the alert ID from the notification that starts an incident, with the same keys as `cause_field`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't 'unused'.
+        :param pulumi.Input[Union['IncidentsAmazonSnsIntegrationStartedAlertIdFieldArgs', 'IncidentsAmazonSnsIntegrationStartedAlertIdFieldArgsDict', 'outputs.IncidentsAmazonSnsIntegrationStartedAlertIdField']] started_alert_id_field: How to extract the alert ID from the notification that starts an incident, with the same keys as `cause_field`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't 'unused'.
         :param pulumi.Input[Union[_builtins.str, 'IncidentsAmazonSnsIntegrationStartedRuleType']] started_rule_type: When notifications open an incident. Every value other than 'unused' needs at least one rule. When `started_alert_id_field` finds an alert ID that matches an open incident, the notification goes to that incident instead of opening a new one. Defaults to 'unused'. 'unused': Every notification that doesn't acknowledge or resolve an incident opens one. 'any': A notification opens an incident when at least one of `started_rules` matches. 'all': A notification opens an incident when all of `started_rules` match.
         :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsAmazonSnsIntegrationStartedRuleArgs', 'IncidentsAmazonSnsIntegrationStartedRuleArgsDict', 'outputs.IncidentsAmazonSnsIntegrationStartedRule']]]] started_rules: The conditions `started_rule_type` checks. At least one rule is required when the type is 'any' or 'all'.
         :param pulumi.Input[_builtins.str] subscription_state: Whether AWS has confirmed the SNS subscription. 'awaiting': AWS hasn't confirmed the subscription yet. 'active': AWS has confirmed the subscription.
@@ -1487,7 +1483,7 @@ class IncidentsAmazonSnsIntegration(pulumi.CustomResource):
     @pulumi.getter(name="escalationPolicyId")
     def escalation_policy_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         """
         return pulumi.get(self, "escalation_policy_id")
 
@@ -1615,7 +1611,7 @@ class IncidentsAmazonSnsIntegration(pulumi.CustomResource):
     @pulumi.getter(name="startedAlertIdField")
     def started_alert_id_field(self) -> pulumi.Output['outputs.IncidentsAmazonSnsIntegrationStartedAlertIdField']:
         """
-        How to extract the alert ID from the notification that starts an incident, with the same keys as `cause_field`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't 'unused'.
+        How to extract the alert ID from the notification that starts an incident, with the same keys as `cause_field`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't 'unused'.
         """
         return pulumi.get(self, "started_alert_id_field")
 

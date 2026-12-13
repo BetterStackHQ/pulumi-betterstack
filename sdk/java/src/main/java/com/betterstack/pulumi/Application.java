@@ -256,14 +256,14 @@ public class Application extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.customBucket);
     }
     /**
-     * The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source&#39;s region, and a different region here is refused. Omit it to use the organization&#39;s default.
+     * The data region or dedicated cluster to store the application&#39;s data in. Get it via [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source&#39;s region, and a different region here is refused. Omit it to use the organization&#39;s default.
      * 
      */
     @Export(name="dataRegion", refs={String.class}, tree="[0]")
     private Output<String> dataRegion;
 
     /**
-     * @return The data region, &#39;europe&#39;, &#39;us&#39;, &#39;singapore&#39; or a dedicated cluster&#39;s name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source&#39;s region, and a different region here is refused. Omit it to use the organization&#39;s default.
+     * @return The data region or dedicated cluster to store the application&#39;s data in. Get it via [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source&#39;s region, and a different region here is refused. Omit it to use the organization&#39;s default.
      * 
      */
     public Output<String> dataRegion() {
@@ -298,14 +298,14 @@ public class Application extends com.pulumi.resources.CustomResource {
         return this.dsn;
     }
     /**
-     * Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan&#39;s default retention, or to a longer one your other applications already use.
+     * Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan&#39;s default retention, or to the longest retention your other applications use when that&#39;s longer.
      * 
      */
     @Export(name="errorsRetention", refs={Integer.class}, tree="[0]")
     private Output<Integer> errorsRetention;
 
     /**
-     * @return Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan&#39;s default retention, or to a longer one your other applications already use.
+     * @return Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan&#39;s default retention, or to the longest retention your other applications use when that&#39;s longer.
      * 
      */
     public Output<Integer> errorsRetention() {
@@ -578,14 +578,14 @@ public class Application extends com.pulumi.resources.CustomResource {
         return this.updatedAt;
     }
     /**
-     * The VRL program that groups incoming exceptions into errors. A new application starts with its platform&#39;s default grouping, which groups exceptions by error name and call stack on most platforms. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
+     * The VRL program that groups incoming exceptions into errors. A new application starts with its platform&#39;s default grouping. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
      * 
      */
     @Export(name="vrlTransformationExceptions", refs={String.class}, tree="[0]")
     private Output<String> vrlTransformationExceptions;
 
     /**
-     * @return The VRL program that groups incoming exceptions into errors. A new application starts with its platform&#39;s default grouping, which groups exceptions by error name and call stack on most platforms. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
+     * @return The VRL program that groups incoming exceptions into errors. A new application starts with its platform&#39;s default grouping. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
      * 
      */
     public Output<String> vrlTransformationExceptions() {

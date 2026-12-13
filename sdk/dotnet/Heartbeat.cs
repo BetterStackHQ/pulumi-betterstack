@@ -100,7 +100,7 @@ namespace Pulumi.BetterStack
     ///         },
     ///         MaintenanceFrom = "00:00:00",
     ///         MaintenanceTo = "06:00:00",
-    ///         MaintenanceTimezone = "London",
+    ///         MaintenanceTimezone = "Europe/London",
     ///     });
     /// 
     /// });
@@ -180,7 +180,7 @@ namespace Pulumi.BetterStack
         public Output<string?> MaintenanceFrom { get; private set; } = null!;
 
         /// <summary>
-        /// Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+        /// Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
         /// </summary>
         [Output("maintenanceTimezone")]
         public Output<string?> MaintenanceTimezone { get; private set; } = null!;
@@ -240,7 +240,7 @@ namespace Pulumi.BetterStack
         public Output<bool> Sms { get; private set; } = null!;
 
         /// <summary>
-        /// A sort value you can set through the API. The dashboard doesn't use it to order heartbeats.
+        /// A sort value you can set through the API.
         /// </summary>
         [Output("sortIndex")]
         public Output<int?> SortIndex { get; private set; } = null!;
@@ -280,6 +280,12 @@ namespace Pulumi.BetterStack
         /// </summary>
         [Output("url")]
         public Output<string> Url { get; private set; } = null!;
+
+        /// <summary>
+        /// Link to this heartbeat's page in the Better Stack web app.
+        /// </summary>
+        [Output("webUrl")]
+        public Output<string> WebUrl { get; private set; } = null!;
 
 
         /// <summary>
@@ -393,7 +399,7 @@ namespace Pulumi.BetterStack
         public Input<string>? MaintenanceFrom { get; set; }
 
         /// <summary>
-        /// Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+        /// Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
         /// </summary>
         [Input("maintenanceTimezone")]
         public Input<string>? MaintenanceTimezone { get; set; }
@@ -453,7 +459,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? Sms { get; set; }
 
         /// <summary>
-        /// A sort value you can set through the API. The dashboard doesn't use it to order heartbeats.
+        /// A sort value you can set through the API.
         /// </summary>
         [Input("sortIndex")]
         public Input<int>? SortIndex { get; set; }
@@ -545,7 +551,7 @@ namespace Pulumi.BetterStack
         public Input<string>? MaintenanceFrom { get; set; }
 
         /// <summary>
-        /// Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+        /// Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
         /// </summary>
         [Input("maintenanceTimezone")]
         public Input<string>? MaintenanceTimezone { get; set; }
@@ -611,7 +617,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? Sms { get; set; }
 
         /// <summary>
-        /// A sort value you can set through the API. The dashboard doesn't use it to order heartbeats.
+        /// A sort value you can set through the API.
         /// </summary>
         [Input("sortIndex")]
         public Input<int>? SortIndex { get; set; }
@@ -661,6 +667,12 @@ namespace Pulumi.BetterStack
                 _url = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        /// <summary>
+        /// Link to this heartbeat's page in the Better Stack web app.
+        /// </summary>
+        [Input("webUrl")]
+        public Input<string>? WebUrl { get; set; }
 
         public HeartbeatState()
         {

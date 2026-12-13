@@ -57,9 +57,9 @@ class ApplicationArgs:
         :param pulumi.Input[_builtins.str] code_mapping_stack_root: The absolute path to the root of the stack trace on your server, such as `/usr/src/app/`. Stack frames under it are mapped to files in the linked repository.
         :param pulumi.Input[_builtins.str] correlate_with_source_id: The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
         :param pulumi.Input['ApplicationCustomBucketArgs'] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the application uses Better Stack storage. Changing only `access_key_id` and `secret_access_key` rotates the bucket's key pair. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
-        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlate_with_source_id` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+        :param pulumi.Input[_builtins.str] data_region: The data region or dedicated cluster to store the application's data in. Get it via [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlate_with_source_id` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input[_builtins.int] errors_retention: Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
+        :param pulumi.Input[_builtins.int] errors_retention: Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to the longest retention your other applications use when that's longer.
         :param pulumi.Input[_builtins.str] github_repository_name: The linked GitHub repository for source-code mapping, as `owner/name`, such as `acme/web`. Connect it to your team with the [GitHub integration](https://betterstack.com/docs/errors/integrations/github/) first. Set it to an empty string to disconnect it. Can't be set together with `gitlab_repository_name`.
         :param pulumi.Input[_builtins.str] gitlab_repository_name: The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from your connected repositories. Set it to an empty string to disconnect it. Can't be set together with `github_repository_name`.
         :param pulumi.Input[_builtins.bool] ingesting_paused: Whether ingestion is paused for this application. Defaults to false.
@@ -67,7 +67,7 @@ class ApplicationArgs:
         :param pulumi.Input[_builtins.int] replays_retention: Days to keep session replays. Accepts one of the retention periods your plan offers, or the value already set. A change applies to every application connected to the same source. Only an application that records session replays accepts it.
         :param pulumi.Input[_builtins.int] spike_protection_baseline_multiplier: The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. null while spike protection is off. Remove the argument to turn spike protection off.
         :param pulumi.Input[_builtins.str] team_id: The team that owns the application, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
-        :param pulumi.Input[_builtins.str] vrl_transformation_exceptions: The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping, which groups exceptions by error name and call stack on most platforms. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
+        :param pulumi.Input[_builtins.str] vrl_transformation_exceptions: The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
         :param pulumi.Input[_builtins.str] vrl_transformation_logs: The VRL program applied to logs collected alongside errors, during ingestion. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/). Set it to an empty string to remove it.
         :param pulumi.Input[_builtins.str] vrl_transformation_replays: The VRL program applied to session replays during ingestion. Set it to an empty string to remove it.
         :param pulumi.Input[_builtins.str] vrl_transformation_spans: The VRL program applied to spans collected alongside errors, during ingestion. Set it to an empty string to remove it.
@@ -221,7 +221,7 @@ class ApplicationArgs:
     @pulumi.getter(name="dataRegion")
     def data_region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlate_with_source_id` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+        The data region or dedicated cluster to store the application's data in. Get it via [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlate_with_source_id` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
         """
         return pulumi.get(self, "data_region")
 
@@ -245,7 +245,7 @@ class ApplicationArgs:
     @pulumi.getter(name="errorsRetention")
     def errors_retention(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
+        Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to the longest retention your other applications use when that's longer.
         """
         return pulumi.get(self, "errors_retention")
 
@@ -341,7 +341,7 @@ class ApplicationArgs:
     @pulumi.getter(name="vrlTransformationExceptions")
     def vrl_transformation_exceptions(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping, which groups exceptions by error name and call stack on most platforms. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
+        The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
         """
         return pulumi.get(self, "vrl_transformation_exceptions")
 
@@ -459,10 +459,10 @@ class _ApplicationState:
         :param pulumi.Input[_builtins.str] correlate_with_source_id: The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
         :param pulumi.Input[_builtins.str] created_at: When the application was created.
         :param pulumi.Input['ApplicationCustomBucketArgs'] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the application uses Better Stack storage. Changing only `access_key_id` and `secret_access_key` rotates the bucket's key pair. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
-        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlate_with_source_id` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+        :param pulumi.Input[_builtins.str] data_region: The data region or dedicated cluster to store the application's data in. Get it via [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlate_with_source_id` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.str] dsn: The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
-        :param pulumi.Input[_builtins.int] errors_retention: Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
+        :param pulumi.Input[_builtins.int] errors_retention: Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to the longest retention your other applications use when that's longer.
         :param pulumi.Input[_builtins.str] github_repository_name: The linked GitHub repository for source-code mapping, as `owner/name`, such as `acme/web`. Connect it to your team with the [GitHub integration](https://betterstack.com/docs/errors/integrations/github/) first. Set it to an empty string to disconnect it. Can't be set together with `gitlab_repository_name`.
         :param pulumi.Input[_builtins.str] gitlab_repository_name: The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from your connected repositories. Set it to an empty string to disconnect it. Can't be set together with `github_repository_name`.
         :param pulumi.Input[_builtins.str] ingesting_host: Host to send data to.
@@ -482,7 +482,7 @@ class _ApplicationState:
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the application.
         :param pulumi.Input[_builtins.str] token: The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         :param pulumi.Input[_builtins.str] updated_at: When the application was last updated.
-        :param pulumi.Input[_builtins.str] vrl_transformation_exceptions: The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping, which groups exceptions by error name and call stack on most platforms. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
+        :param pulumi.Input[_builtins.str] vrl_transformation_exceptions: The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
         :param pulumi.Input[_builtins.str] vrl_transformation_logs: The VRL program applied to logs collected alongside errors, during ingestion. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/). Set it to an empty string to remove it.
         :param pulumi.Input[_builtins.str] vrl_transformation_replays: The VRL program applied to session replays during ingestion. Set it to an empty string to remove it.
         :param pulumi.Input[_builtins.str] vrl_transformation_spans: The VRL program applied to spans collected alongside errors, during ingestion. Set it to an empty string to remove it.
@@ -650,7 +650,7 @@ class _ApplicationState:
     @pulumi.getter(name="dataRegion")
     def data_region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlate_with_source_id` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+        The data region or dedicated cluster to store the application's data in. Get it via [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlate_with_source_id` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
         """
         return pulumi.get(self, "data_region")
 
@@ -686,7 +686,7 @@ class _ApplicationState:
     @pulumi.getter(name="errorsRetention")
     def errors_retention(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
+        Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to the longest retention your other applications use when that's longer.
         """
         return pulumi.get(self, "errors_retention")
 
@@ -926,7 +926,7 @@ class _ApplicationState:
     @pulumi.getter(name="vrlTransformationExceptions")
     def vrl_transformation_exceptions(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping, which groups exceptions by error name and call stack on most platforms. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
+        The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
         """
         return pulumi.get(self, "vrl_transformation_exceptions")
 
@@ -1095,9 +1095,9 @@ class Application(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] code_mapping_stack_root: The absolute path to the root of the stack trace on your server, such as `/usr/src/app/`. Stack frames under it are mapped to files in the linked repository.
         :param pulumi.Input[_builtins.str] correlate_with_source_id: The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
         :param pulumi.Input[Union['ApplicationCustomBucketArgs', 'ApplicationCustomBucketArgsDict', 'outputs.ApplicationCustomBucket']] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the application uses Better Stack storage. Changing only `access_key_id` and `secret_access_key` rotates the bucket's key pair. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
-        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlate_with_source_id` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+        :param pulumi.Input[_builtins.str] data_region: The data region or dedicated cluster to store the application's data in. Get it via [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlate_with_source_id` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input[_builtins.int] errors_retention: Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
+        :param pulumi.Input[_builtins.int] errors_retention: Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to the longest retention your other applications use when that's longer.
         :param pulumi.Input[_builtins.str] github_repository_name: The linked GitHub repository for source-code mapping, as `owner/name`, such as `acme/web`. Connect it to your team with the [GitHub integration](https://betterstack.com/docs/errors/integrations/github/) first. Set it to an empty string to disconnect it. Can't be set together with `gitlab_repository_name`.
         :param pulumi.Input[_builtins.str] gitlab_repository_name: The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from your connected repositories. Set it to an empty string to disconnect it. Can't be set together with `github_repository_name`.
         :param pulumi.Input[_builtins.bool] ingesting_paused: Whether ingestion is paused for this application. Defaults to false.
@@ -1107,7 +1107,7 @@ class Application(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] replays_retention: Days to keep session replays. Accepts one of the retention periods your plan offers, or the value already set. A change applies to every application connected to the same source. Only an application that records session replays accepts it.
         :param pulumi.Input[_builtins.int] spike_protection_baseline_multiplier: The baseline multiplier of spike protection, from 0 to 100. Lower values start sampling sooner, and higher values allow bigger bursts before sampling starts. null while spike protection is off. Remove the argument to turn spike protection off.
         :param pulumi.Input[_builtins.str] team_id: The team that owns the application, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
-        :param pulumi.Input[_builtins.str] vrl_transformation_exceptions: The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping, which groups exceptions by error name and call stack on most platforms. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
+        :param pulumi.Input[_builtins.str] vrl_transformation_exceptions: The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
         :param pulumi.Input[_builtins.str] vrl_transformation_logs: The VRL program applied to logs collected alongside errors, during ingestion. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/). Set it to an empty string to remove it.
         :param pulumi.Input[_builtins.str] vrl_transformation_replays: The VRL program applied to session replays during ingestion. Set it to an empty string to remove it.
         :param pulumi.Input[_builtins.str] vrl_transformation_spans: The VRL program applied to spans collected alongside errors, during ingestion. Set it to an empty string to remove it.
@@ -1331,10 +1331,10 @@ class Application(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] correlate_with_source_id: The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
         :param pulumi.Input[_builtins.str] created_at: When the application was created.
         :param pulumi.Input[Union['ApplicationCustomBucketArgs', 'ApplicationCustomBucketArgsDict', 'outputs.ApplicationCustomBucket']] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the application uses Better Stack storage. Changing only `access_key_id` and `secret_access_key` rotates the bucket's key pair. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
-        :param pulumi.Input[_builtins.str] data_region: The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlate_with_source_id` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+        :param pulumi.Input[_builtins.str] data_region: The data region or dedicated cluster to store the application's data in. Get it via [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlate_with_source_id` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.str] dsn: The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
-        :param pulumi.Input[_builtins.int] errors_retention: Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
+        :param pulumi.Input[_builtins.int] errors_retention: Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to the longest retention your other applications use when that's longer.
         :param pulumi.Input[_builtins.str] github_repository_name: The linked GitHub repository for source-code mapping, as `owner/name`, such as `acme/web`. Connect it to your team with the [GitHub integration](https://betterstack.com/docs/errors/integrations/github/) first. Set it to an empty string to disconnect it. Can't be set together with `gitlab_repository_name`.
         :param pulumi.Input[_builtins.str] gitlab_repository_name: The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from your connected repositories. Set it to an empty string to disconnect it. Can't be set together with `github_repository_name`.
         :param pulumi.Input[_builtins.str] ingesting_host: Host to send data to.
@@ -1354,7 +1354,7 @@ class Application(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the application.
         :param pulumi.Input[_builtins.str] token: The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         :param pulumi.Input[_builtins.str] updated_at: When the application was last updated.
-        :param pulumi.Input[_builtins.str] vrl_transformation_exceptions: The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping, which groups exceptions by error name and call stack on most platforms. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
+        :param pulumi.Input[_builtins.str] vrl_transformation_exceptions: The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
         :param pulumi.Input[_builtins.str] vrl_transformation_logs: The VRL program applied to logs collected alongside errors, during ingestion. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/). Set it to an empty string to remove it.
         :param pulumi.Input[_builtins.str] vrl_transformation_replays: The VRL program applied to session replays during ingestion. Set it to an empty string to remove it.
         :param pulumi.Input[_builtins.str] vrl_transformation_spans: The VRL program applied to spans collected alongside errors, during ingestion. Set it to an empty string to remove it.
@@ -1463,7 +1463,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="dataRegion")
     def data_region(self) -> pulumi.Output[_builtins.str]:
         """
-        The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlate_with_source_id` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+        The data region or dedicated cluster to store the application's data in. Get it via [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlate_with_source_id` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
         """
         return pulumi.get(self, "data_region")
 
@@ -1487,7 +1487,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="errorsRetention")
     def errors_retention(self) -> pulumi.Output[_builtins.int]:
         """
-        Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
+        Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to the longest retention your other applications use when that's longer.
         """
         return pulumi.get(self, "errors_retention")
 
@@ -1647,7 +1647,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="vrlTransformationExceptions")
     def vrl_transformation_exceptions(self) -> pulumi.Output[_builtins.str]:
         """
-        The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping, which groups exceptions by error name and call stack on most platforms. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
+        The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
         """
         return pulumi.get(self, "vrl_transformation_exceptions")
 

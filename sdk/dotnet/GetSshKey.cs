@@ -126,13 +126,13 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The type of the key, such as `ssh-ed25519`, which is the first word of `PublicKey`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+        /// The type of the key, such as `ssh-ed25519`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
         /// </summary>
         public readonly string KeyType;
         /// <summary>
         /// Your own tags, as string keys and values. At most 10.
         /// </summary>
-        public readonly object Metadata;
+        public readonly ImmutableDictionary<string, string> Metadata;
         /// <summary>
         /// One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key.
         /// </summary>
@@ -162,7 +162,7 @@ namespace Pulumi.BetterStack
 
             string keyType,
 
-            object metadata,
+            ImmutableDictionary<string, string> metadata,
 
             string publicKey,
 

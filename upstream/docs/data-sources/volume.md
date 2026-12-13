@@ -17,7 +17,7 @@ provider "betterstack" {
 }
 
 data "betterstack_volume" "example" {
-  name = "example"
+  name = "pvc-1769fb8d-6be3-4b70-810e-21004154a69b"
 }
 ```
 
@@ -56,8 +56,8 @@ Set `id`, or filter attributes matching exactly one record.
 - `lock` (Attributes) Our lock on the volume, or `null`. A locked volume can't be changed. Every change is refused with the code `locked`. (see [below for nested schema](#nestedatt--lock))
 - `created_at` (String (RFC 3339)) When the volume was created.
 - `updated_at` (String (RFC 3339)) When the volume was last updated.
-- `team_id` (String) The ID of the team that owns the volume. A volume belongs to the team of the server you created it on.
-- `metadata` (Dynamic) Your own tags, as string keys and values. At most 10.
+- `team_id` (String) The ID of the team that owns the volume. A volume belongs to the team of the server you created it on, even after you attach it to another server.
+- `metadata` (Map of String) Your own tags, as string keys and values. At most 10.
 - `deletion_protection` (Boolean) Whether destroying or replacing this volume is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 
 <a id="nestedatt--lock"></a>

@@ -14,12 +14,12 @@ import java.util.Objects;
 @CustomType
 public final class GetStatusPageSectionResource {
     /**
-     * @return For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource&#39;s `resourceId`. A `resourceId` sent along with it is ignored. null for every other type.
+     * @return For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. Send it in place of `resourceId`, and the value is found, or created if it doesn&#39;t exist yet. null for every other type.
      * 
      */
     private GetStatusPageSectionResourceCatalogReference catalogReference;
     /**
-     * @return For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization&#39;s dashboards. The chart decides the resource&#39;s `resourceId`, so a `resourceId` sent with `chartId` is ignored. null for every other type.
+     * @return For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization&#39;s dashboards. null for every other type.
      * 
      */
     private String chartId;
@@ -59,7 +59,7 @@ public final class GetStatusPageSectionResource {
      */
     private String publicName;
     /**
-     * @return ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn&#39;t need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
+     * @return ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn&#39;t need it, since we create the item for you. A `LogsChart` resource shows the chart in `chartId` instead, and a `CatalogReference` resource the value in `catalogReference`. `resourceId` is null for both. A `resourceId` sent for either is refused.
      * 
      */
     private String resourceId;
@@ -76,14 +76,14 @@ public final class GetStatusPageSectionResource {
 
     private GetStatusPageSectionResource() {}
     /**
-     * @return For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource&#39;s `resourceId`. A `resourceId` sent along with it is ignored. null for every other type.
+     * @return For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. Send it in place of `resourceId`, and the value is found, or created if it doesn&#39;t exist yet. null for every other type.
      * 
      */
     public GetStatusPageSectionResourceCatalogReference catalogReference() {
         return this.catalogReference;
     }
     /**
-     * @return For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization&#39;s dashboards. The chart decides the resource&#39;s `resourceId`, so a `resourceId` sent with `chartId` is ignored. null for every other type.
+     * @return For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization&#39;s dashboards. null for every other type.
      * 
      */
     public String chartId() {
@@ -139,7 +139,7 @@ public final class GetStatusPageSectionResource {
         return this.publicName;
     }
     /**
-     * @return ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn&#39;t need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
+     * @return ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn&#39;t need it, since we create the item for you. A `LogsChart` resource shows the chart in `chartId` instead, and a `CatalogReference` resource the value in `catalogReference`. `resourceId` is null for both. A `resourceId` sent for either is refused.
      * 
      */
     public String resourceId() {

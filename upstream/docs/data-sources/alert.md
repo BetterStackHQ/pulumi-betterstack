@@ -60,7 +60,9 @@ Set `id`, or filter attributes matching exactly one record.
 - `check_period` (Number) How often the alert is checked, in seconds. Not returned for `anomaly_rrcf` alerts. An update that sends `check_period` without `query_period` or `aggregation_interval` sets both of them to the same value.
 - `series_names` (List of String) The series the alert is limited to. An empty list means every series. Can't be combined with `series_names_except`.
 - `series_names_except` (List of String) The series the alert ignores while it watches every other series. Can't be combined with `series_names`, so it's empty when `series_names` is used.
-- `source_variable` (String) The sources the alert runs on, as `source:` followed by comma-separated source table names or `<source_id>:<type>` entries, such as `source:1729445:exceptions`, or `null` when none is set. With the `source_variable` and `platforms_single_source` modes, the value must start with `source:`.
+- `source_variable` (String) The sources the alert runs on, as `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`, or `null` when none is set. The answer always names the type. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. With the `source_variable` and `platforms_single_source` modes, the value must start with `source:`.
+  - On a dashboard chart: An ID sent without a type reads the source's metrics when it has any, otherwise its events.
+  - On an exploration: An ID sent without a type reads the source's events.
 - `source_mode` (String) How the alert picks its sources.
   - `source_variable`: Runs on the sources in `source_variable`.
   - `platforms_single_source`: Runs on the one source in `source_variable`, limited to `source_platforms`.
@@ -91,7 +93,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `critical_alert` (Boolean) Trigger critical push alerts that bypass silent mode. Left out of responses when the alert routes to an escalation policy. Sending `true` is refused on a plan without critical alerts, unless the alert already has them on. Defaults to `false` on create. An alert that routes to an escalation policy doesn't use it.
 - `created_at` (String (RFC 3339)) When the alert was created.
 - `updated_at` (String (RFC 3339)) When the alert was last updated.
-- `metadata` (Map of List of String) Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert's incidents. An update replaces all the metadata.
+- `metadata` (Map of List of String) Custom incident metadata, where each key you choose holds a list of strings. The metadata is added to the alert's incidents. An update replaces all the metadata.
 
 <a id="nestedatt--escalation_target"></a>
 ### Nested Schema for `escalation_target`

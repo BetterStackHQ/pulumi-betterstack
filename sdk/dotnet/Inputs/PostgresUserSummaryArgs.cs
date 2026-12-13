@@ -23,6 +23,10 @@ namespace Pulumi.BetterStack.Inputs
 
         [Input("privileges")]
         private InputMap<string>? _privileges;
+
+        /// <summary>
+        /// The user's access to each database, as a database name mapped to 'none', 'read', 'read_write' or 'all'.
+        /// </summary>
         public InputMap<string> Privileges
         {
             get => _privileges ?? (_privileges = new InputMap<string>());

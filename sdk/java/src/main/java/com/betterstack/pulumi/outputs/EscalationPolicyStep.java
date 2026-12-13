@@ -83,7 +83,7 @@ public final class EscalationPolicyStep {
      */
     private @Nullable String timeTo;
     /**
-     * @return The time zone of the time window. Required on &#39;time_branching&#39; steps.
+     * @return The time zone of the time window, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. Required on &#39;time_branching&#39; steps.
      * 
      */
     private @Nullable String timezone;
@@ -108,7 +108,7 @@ public final class EscalationPolicyStep {
      */
     private @Nullable String waitUntilTime;
     /**
-     * @return The time zone of `waitUntilTime`, as a time zone name such as `London` or `Eastern Time (US &amp; Canada)`.
+     * @return The time zone of `waitUntilTime`, as an IANA name such as `Europe/London` or `America/New_York`. A short name such as `London` is also accepted.
      * 
      */
     private @Nullable String waitUntilTimezone;
@@ -206,7 +206,7 @@ public final class EscalationPolicyStep {
         return Optional.ofNullable(this.timeTo);
     }
     /**
-     * @return The time zone of the time window. Required on &#39;time_branching&#39; steps.
+     * @return The time zone of the time window, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. Required on &#39;time_branching&#39; steps.
      * 
      */
     public Optional<String> timezone() {
@@ -241,7 +241,7 @@ public final class EscalationPolicyStep {
         return Optional.ofNullable(this.waitUntilTime);
     }
     /**
-     * @return The time zone of `waitUntilTime`, as a time zone name such as `London` or `Eastern Time (US &amp; Canada)`.
+     * @return The time zone of `waitUntilTime`, as an IANA name such as `Europe/London` or `America/New_York`. A short name such as `London` is also accepted.
      * 
      */
     public Optional<String> waitUntilTimezone() {

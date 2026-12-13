@@ -38,7 +38,7 @@ class GetKafkaVersionResult:
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> _builtins.str:
         """
-        The version as major and minor number, such as `4.4`. We pick the patch release and apply patch updates automatically.
+        The version as major and minor number, such as `4.4`.
         """
         return pulumi.get(self, "engine_version")
 
@@ -78,7 +78,7 @@ def get_kafka_version(engine_version: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str engine_version: The version as major and minor number, such as `4.4`. We pick the patch release and apply patch updates automatically.
+    :param _builtins.str engine_version: The version as major and minor number, such as `4.4`.
     """
     __args__ = dict()
     __args__['engineVersion'] = engine_version
@@ -105,7 +105,7 @@ def get_kafka_version_output(engine_version: pulumi.Input[Optional[_builtins.str
     ```
 
 
-    :param _builtins.str engine_version: The version as major and minor number, such as `4.4`. We pick the patch release and apply patch updates automatically.
+    :param _builtins.str engine_version: The version as major and minor number, such as `4.4`.
     """
     __args__ = dict()
     __args__['engineVersion'] = engine_version

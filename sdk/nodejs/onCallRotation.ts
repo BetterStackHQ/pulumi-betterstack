@@ -145,7 +145,7 @@ export class OnCallRotation extends pulumi.CustomResource {
      */
     declare public readonly applyFromTimezone: pulumi.Output<string>;
     /**
-     * The time zone `workingHours` are read in. Same as `timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set.
+     * The time zone `workingHours` are read in, as an IANA name such as `Europe/Prague`.
      */
     declare public /*out*/ readonly effectiveTimezone: pulumi.Output<string>;
     /**
@@ -173,7 +173,7 @@ export class OnCallRotation extends pulumi.CustomResource {
      */
     declare public readonly teamId: pulumi.Output<string>;
     /**
-     * Time zone for `workingHours` and for handovers across daylight saving changes. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
+     * Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
      */
     declare public readonly timezone: pulumi.Output<string>;
     /**
@@ -258,7 +258,7 @@ export interface OnCallRotationState {
      */
     applyFromTimezone?: pulumi.Input<string | undefined>;
     /**
-     * The time zone `workingHours` are read in. Same as `timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set.
+     * The time zone `workingHours` are read in, as an IANA name such as `Europe/Prague`.
      */
     effectiveTimezone?: pulumi.Input<string | undefined>;
     /**
@@ -286,7 +286,7 @@ export interface OnCallRotationState {
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
-     * Time zone for `workingHours` and for handovers across daylight saving changes. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
+     * Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
      */
     timezone?: pulumi.Input<string | undefined>;
     /**
@@ -336,7 +336,7 @@ export interface OnCallRotationArgs {
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
-     * Time zone for `workingHours` and for handovers across daylight saving changes. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
+     * Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
      */
     timezone?: pulumi.Input<string | undefined>;
     /**

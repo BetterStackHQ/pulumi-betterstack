@@ -148,7 +148,7 @@ namespace Pulumi.BetterStack
         public readonly string Image;
         public readonly ImmutableArray<Outputs.GetServerIpAddressResult> IpAddresses;
         public readonly Outputs.GetServerLockResult Lock;
-        public readonly object Metadata;
+        public readonly ImmutableDictionary<string, string> Metadata;
         public readonly string Name;
         public readonly bool NestedVirtualization;
         public readonly ImmutableArray<string> NetworkIds;
@@ -197,7 +197,7 @@ namespace Pulumi.BetterStack
 
             Outputs.GetServerLockResult @lock,
 
-            object metadata,
+            ImmutableDictionary<string, string> metadata,
 
             string name,
 

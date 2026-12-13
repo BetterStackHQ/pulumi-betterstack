@@ -121,7 +121,7 @@ type Connection struct {
 	Port pulumi.IntOutput `pulumi:"port"`
 	// An example 'curl' query to get started. When you create the connection, the query includes the password. Later responses show `INSERT_PASSWORD` in its place. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	SampleQuery pulumi.StringOutput `pulumi:"sampleQuery"`
-	// Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
 	TeamIds pulumi.StringArrayOutput `pulumi:"teamIds"`
 	// Names of the teams whose data this connection reaches.
 	TeamNames pulumi.StringArrayOutput `pulumi:"teamNames"`
@@ -196,7 +196,7 @@ type connectionState struct {
 	Port *int `pulumi:"port"`
 	// An example 'curl' query to get started. When you create the connection, the query includes the password. Later responses show `INSERT_PASSWORD` in its place. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	SampleQuery *string `pulumi:"sampleQuery"`
-	// Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
 	TeamIds []string `pulumi:"teamIds"`
 	// Names of the teams whose data this connection reaches.
 	TeamNames []string `pulumi:"teamNames"`
@@ -231,7 +231,7 @@ type ConnectionState struct {
 	Port pulumi.IntPtrInput
 	// An example 'curl' query to get started. When you create the connection, the query includes the password. Later responses show `INSERT_PASSWORD` in its place. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	SampleQuery pulumi.StringPtrInput
-	// Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
 	TeamIds pulumi.StringArrayInput
 	// Names of the teams whose data this connection reaches.
 	TeamNames pulumi.StringArrayInput
@@ -254,7 +254,7 @@ type connectionArgs struct {
 	IpAllowlist []string `pulumi:"ipAllowlist"`
 	// Free-form note.
 	Note *string `pulumi:"note"`
-	// Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
 	TeamIds []string `pulumi:"teamIds"`
 	// When the credential expires, or null if it never does. Leaving it out clears it, on create too.
 	ValidUntil *string `pulumi:"validUntil"`
@@ -270,7 +270,7 @@ type ConnectionArgs struct {
 	IpAllowlist pulumi.StringArrayInput
 	// Free-form note.
 	Note pulumi.StringPtrInput
-	// Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
 	TeamIds pulumi.StringArrayInput
 	// When the credential expires, or null if it never does. Leaving it out clears it, on create too.
 	ValidUntil pulumi.StringPtrInput
@@ -423,7 +423,7 @@ func (o ConnectionOutput) SampleQuery() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.SampleQuery }).(pulumi.StringOutput)
 }
 
-// Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+// Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
 func (o ConnectionOutput) TeamIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringArrayOutput { return v.TeamIds }).(pulumi.StringArrayOutput)
 }

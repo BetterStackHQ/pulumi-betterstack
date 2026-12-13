@@ -7,6 +7,8 @@ import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 
 public final class GetObjectCacheBucketPlainArgs extends com.pulumi.resources.InvokeArgs {
@@ -32,21 +34,39 @@ public final class GetObjectCacheBucketPlainArgs extends com.pulumi.resources.In
      * The ID of the object cache. Changing it replaces the resource.
      * 
      */
-    @Import(name="objectProxyId", required=true)
-    private String objectProxyId;
+    @Import(name="objectCacheId")
+    private @Nullable String objectCacheId;
 
     /**
      * @return The ID of the object cache. Changing it replaces the resource.
      * 
      */
-    public String objectProxyId() {
-        return this.objectProxyId;
+    public Optional<String> objectCacheId() {
+        return Optional.ofNullable(this.objectCacheId);
+    }
+
+    /**
+     * @deprecated Use `objectCacheId` instead.
+     * 
+     */
+    @Deprecated
+    @Import(name="objectProxyId")
+    private @Nullable String objectProxyId;
+
+    /**
+     * @deprecated Use `objectCacheId` instead.
+     * 
+     */
+    @Deprecated
+    public Optional<String> objectProxyId() {
+        return Optional.ofNullable(this.objectProxyId);
     }
 
     private GetObjectCacheBucketPlainArgs() {}
 
     private GetObjectCacheBucketPlainArgs(GetObjectCacheBucketPlainArgs $) {
         this.id = $.id;
+        this.objectCacheId = $.objectCacheId;
         this.objectProxyId = $.objectProxyId;
     }
 
@@ -80,12 +100,24 @@ public final class GetObjectCacheBucketPlainArgs extends com.pulumi.resources.In
         }
 
         /**
-         * @param objectProxyId The ID of the object cache. Changing it replaces the resource.
+         * @param objectCacheId The ID of the object cache. Changing it replaces the resource.
          * 
          * @return builder
          * 
          */
-        public Builder objectProxyId(String objectProxyId) {
+        public Builder objectCacheId(@Nullable String objectCacheId) {
+            $.objectCacheId = objectCacheId;
+            return this;
+        }
+
+        /**
+         * @return builder
+         * 
+         * @deprecated Use `objectCacheId` instead.
+         * 
+         */
+        @Deprecated
+        public Builder objectProxyId(@Nullable String objectProxyId) {
             $.objectProxyId = objectProxyId;
             return this;
         }
@@ -93,9 +125,6 @@ public final class GetObjectCacheBucketPlainArgs extends com.pulumi.resources.In
         public GetObjectCacheBucketPlainArgs build() {
             if ($.id == null) {
                 throw new MissingRequiredPropertyException("GetObjectCacheBucketPlainArgs", "id");
-            }
-            if ($.objectProxyId == null) {
-                throw new MissingRequiredPropertyException("GetObjectCacheBucketPlainArgs", "objectProxyId");
             }
             return $;
         }

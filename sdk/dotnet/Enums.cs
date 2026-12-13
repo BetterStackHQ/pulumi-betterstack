@@ -1396,6 +1396,7 @@ namespace Pulumi.BetterStack
 
         public static IncidentsOutgoingWebhookIntegrationMetadataApiVersion V2 { get; } = new IncidentsOutgoingWebhookIntegrationMetadataApiVersion("v2");
         public static IncidentsOutgoingWebhookIntegrationMetadataApiVersion V3 { get; } = new IncidentsOutgoingWebhookIntegrationMetadataApiVersion("v3");
+        public static IncidentsOutgoingWebhookIntegrationMetadataApiVersion V4 { get; } = new IncidentsOutgoingWebhookIntegrationMetadataApiVersion("v4");
 
         public static bool operator ==(IncidentsOutgoingWebhookIntegrationMetadataApiVersion left, IncidentsOutgoingWebhookIntegrationMetadataApiVersion right) => left.Equals(right);
         public static bool operator !=(IncidentsOutgoingWebhookIntegrationMetadataApiVersion left, IncidentsOutgoingWebhookIntegrationMetadataApiVersion right) => !left.Equals(right);

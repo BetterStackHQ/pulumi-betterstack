@@ -46,7 +46,7 @@ export interface GetKafkaTopicArgs {
  */
 export interface GetKafkaTopicResult {
     /**
-     * The most disk space the topic can use on each broker, in bytes. The budget is `partitions` times `retentionBytes`, plus one segment for each partition.
+     * The most disk space the topic can use on each broker, in bytes.
      */
     readonly budgetBytes: number;
     /**

@@ -240,6 +240,14 @@ func (m *MockAPI) Seed(resource string, vars map[string]string, id string) error
 	return m.SeedRecord(resource, vars, id, map[string]interface{}{})
 }
 
+// SeedTeamParent places the object a fixture's create takes its team from, in team t123. Nil places nothing.
+func (m *MockAPI) SeedTeamParent(parent *SmokeSeed) error {
+	if parent == nil {
+		return nil
+	}
+	return m.SeedRecord(parent.Resource, parent.Vars, parent.ID, map[string]interface{}{"team_id": "t123"})
+}
+
 // SeedRecord places a record with these attributes under an existing id, for data sources that
 // read what no resource creates.
 func (m *MockAPI) SeedRecord(resource string, vars map[string]string, id string, attrs map[string]interface{}) error {

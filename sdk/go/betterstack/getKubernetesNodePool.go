@@ -64,7 +64,7 @@ type LookupKubernetesNodePoolResult struct {
 	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId string `pulumi:"kubernetesClusterId"`
 	// The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
-	Labels interface{} `pulumi:"labels"`
+	Labels map[string]string `pulumi:"labels"`
 	// The node pool's name, unique among the cluster's node pools.
 	Name string `pulumi:"name"`
 	// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now.
@@ -77,7 +77,7 @@ type LookupKubernetesNodePoolResult struct {
 	Scaling GetKubernetesNodePoolScaling `pulumi:"scaling"`
 	// The server type of the workers.
 	ServerType string `pulumi:"serverType"`
-	// The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `nodeCount`. Scaling happens after you change `nodeCount`, or when the node pool has more or fewer workers than `nodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
+	// The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `nodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
 	Status string `pulumi:"status"`
 	// Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. null again once the node pool reaches `nodeCount`.
 	StatusMessage string `pulumi:"statusMessage"`
@@ -128,8 +128,8 @@ func (o LookupKubernetesNodePoolResultOutput) KubernetesClusterId() pulumi.Strin
 }
 
 // The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
-func (o LookupKubernetesNodePoolResultOutput) Labels() pulumi.AnyOutput {
-	return o.ApplyT(func(v LookupKubernetesNodePoolResult) interface{} { return v.Labels }).(pulumi.AnyOutput)
+func (o LookupKubernetesNodePoolResultOutput) Labels() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupKubernetesNodePoolResult) map[string]string { return v.Labels }).(pulumi.StringMapOutput)
 }
 
 // The node pool's name, unique among the cluster's node pools.
@@ -162,7 +162,7 @@ func (o LookupKubernetesNodePoolResultOutput) ServerType() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKubernetesNodePoolResult) string { return v.ServerType }).(pulumi.StringOutput)
 }
 
-// The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `nodeCount`. Scaling happens after you change `nodeCount`, or when the node pool has more or fewer workers than `nodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
+// The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `nodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
 func (o LookupKubernetesNodePoolResultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKubernetesNodePoolResult) string { return v.Status }).(pulumi.StringOutput)
 }

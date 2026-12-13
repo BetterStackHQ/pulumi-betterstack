@@ -5,9 +5,9 @@ package com.betterstack.pulumi.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
-import java.lang.Object;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 @CustomType
@@ -19,7 +19,7 @@ public final class GetCertificateResult {
     private String fingerprint;
     private String id;
     private String lastIssuedAt;
-    private Object metadata;
+    private Map<String,String> metadata;
     private String name;
     private String notValidAfter;
     private String notValidBefore;
@@ -51,7 +51,7 @@ public final class GetCertificateResult {
     public String lastIssuedAt() {
         return this.lastIssuedAt;
     }
-    public Object metadata() {
+    public Map<String,String> metadata() {
         return this.metadata;
     }
     public String name() {
@@ -95,7 +95,7 @@ public final class GetCertificateResult {
         private String fingerprint;
         private String id;
         private String lastIssuedAt;
-        private Object metadata;
+        private Map<String,String> metadata;
         private String name;
         private String notValidAfter;
         private String notValidBefore;
@@ -185,7 +185,7 @@ public final class GetCertificateResult {
             return this;
         }
         @CustomType.Setter
-        public Builder metadata(Object metadata) {
+        public Builder metadata(Map<String,String> metadata) {
             if (metadata == null) {
               throw new MissingRequiredPropertyException("GetCertificateResult", "metadata");
             }

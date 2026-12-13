@@ -68,7 +68,7 @@ type Certificate struct {
 	// When we last issued or renewed a managed certificate. Always null for an uploaded certificate.
 	LastIssuedAt pulumi.StringOutput `pulumi:"lastIssuedAt"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-	Metadata pulumi.AnyOutput `pulumi:"metadata"`
+	Metadata pulumi.StringMapOutput `pulumi:"metadata"`
 	// The certificate's name.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// When the certificate expires.
@@ -81,7 +81,7 @@ type Certificate struct {
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Why the certificate isn't issued yet, or why issuing it failed.
 	StatusMessage pulumi.StringOutput `pulumi:"statusMessage"`
-	// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// When the certificate was last changed.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -96,9 +96,6 @@ func NewCertificate(ctx *pulumi.Context,
 
 	if args.Name == nil {
 		return nil, errors.New("invalid value for required argument 'Name'")
-	}
-	if args.TeamId == nil {
-		return nil, errors.New("invalid value for required argument 'TeamId'")
 	}
 	if args.PrivateKey != nil {
 		args.PrivateKey = pulumi.ToSecret(args.PrivateKey).(pulumi.StringPtrInput)
@@ -143,7 +140,7 @@ type certificateState struct {
 	// When we last issued or renewed a managed certificate. Always null for an uploaded certificate.
 	LastIssuedAt *string `pulumi:"lastIssuedAt"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// The certificate's name.
 	Name *string `pulumi:"name"`
 	// When the certificate expires.
@@ -156,7 +153,7 @@ type certificateState struct {
 	Status *string `pulumi:"status"`
 	// Why the certificate isn't issued yet, or why issuing it failed.
 	StatusMessage *string `pulumi:"statusMessage"`
-	// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId *string `pulumi:"teamId"`
 	// When the certificate was last changed.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -176,7 +173,7 @@ type CertificateState struct {
 	// When we last issued or renewed a managed certificate. Always null for an uploaded certificate.
 	LastIssuedAt pulumi.StringPtrInput
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// The certificate's name.
 	Name pulumi.StringPtrInput
 	// When the certificate expires.
@@ -189,7 +186,7 @@ type CertificateState struct {
 	Status pulumi.StringPtrInput
 	// Why the certificate isn't issued yet, or why issuing it failed.
 	StatusMessage pulumi.StringPtrInput
-	// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId pulumi.StringPtrInput
 	// When the certificate was last changed.
 	UpdatedAt pulumi.StringPtrInput
@@ -207,13 +204,13 @@ type certificateArgs struct {
 	// The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
 	DomainNames []string `pulumi:"domainNames"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// The certificate's name.
 	Name string `pulumi:"name"`
 	// The certificate's private key in PEM format, without a passphrase. An uploaded certificate requires a private key. The key isn't returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 	PrivateKey *string `pulumi:"privateKey"`
-	// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-	TeamId string `pulumi:"teamId"`
+	// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
+	TeamId *string `pulumi:"teamId"`
 }
 
 // The set of arguments for constructing a Certificate resource.
@@ -225,13 +222,13 @@ type CertificateArgs struct {
 	// The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
 	DomainNames pulumi.StringArrayInput
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// The certificate's name.
 	Name pulumi.StringInput
 	// The certificate's private key in PEM format, without a passphrase. An uploaded certificate requires a private key. The key isn't returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 	PrivateKey pulumi.StringPtrInput
-	// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-	TeamId pulumi.StringInput
+	// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
+	TeamId pulumi.StringPtrInput
 }
 
 func (CertificateArgs) ElementType() reflect.Type {
@@ -352,8 +349,8 @@ func (o CertificateOutput) LastIssuedAt() pulumi.StringOutput {
 }
 
 // Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-func (o CertificateOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v *Certificate) pulumi.AnyOutput { return v.Metadata }).(pulumi.AnyOutput)
+func (o CertificateOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *Certificate) pulumi.StringMapOutput { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 // The certificate's name.
@@ -386,7 +383,7 @@ func (o CertificateOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringOutput { return v.StatusMessage }).(pulumi.StringOutput)
 }
 
-// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 func (o CertificateOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Certificate) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }

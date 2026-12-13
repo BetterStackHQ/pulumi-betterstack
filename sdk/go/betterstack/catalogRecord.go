@@ -172,8 +172,6 @@ import (
 //
 // This object lives under a parent collection, so its parent is part of its address.
 //
-// > A value is `{type: "String", value: "..."}` or a reference to an item in the organization. Write a reference as `{type: <ItemType>, item_id: <id>}`, or look the item up with `{type:, name:}` or `{type: "User", email:}`. Responses always return `{type:, item_id:, name:}`, plus `email` for a User. A reference's type is one of `User`, `Team`, `EscalationPolicy`, `OnCallSchedule`, `Monitor`, `SlackIntegration`, `LinearIntegration`, `JiraIntegration`, `MicrosoftTeamsIntegration`, `ZapierZap`, `OutgoingWebhook`, `PagerDutyIntegration` or `Source`. In requests and responses, a user's `itemId` is 'u123' or their e-mail, and a team's is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-//
 // ## Import
 //
 // Import an existing catalog record by its ID as `catalog_relation_id/id`. Get the ID via [List catalog records](https://betterstack.com/docs/uptime/api/list-all-catalog-records/).

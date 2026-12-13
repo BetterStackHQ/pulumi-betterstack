@@ -24,11 +24,11 @@ resource "betterstack_object_cache" "example" {
 }
 
 resource "betterstack_object_cache_bucket" "example" {
-  object_proxy_id          = betterstack_object_cache.example.id
+  object_cache_id          = betterstack_object_cache.example.id
   origin_endpoint          = "https://s3.us-west-2.amazonaws.com"
   origin_bucket            = "my-bucket"
-  origin_access_key_id     = "12345"
-  origin_secret_access_key = "example"
+  origin_access_key_id     = "fixture-r2-key-id"
+  origin_secret_access_key = "fixture-r2-secret"
 }
 ```
 
@@ -38,7 +38,7 @@ resource "betterstack_object_cache_bucket" "example" {
 
 This object lives under a parent collection, so its parent is part of its address.
 
-- `object_proxy_id` (String, Required) The ID of the object cache. Changing it replaces the resource.
+- `object_cache_id` (String, Required) The ID of the object cache. Changing it replaces the resource.
 
 ### Required
 
@@ -64,19 +64,19 @@ This object lives under a parent collection, so its parent is part of its addres
 
 ## Import
 
-Import an existing object cache bucket by its ID as `object_proxy_id/id`.
+Import an existing object cache bucket by its ID as `object_cache_id/id`.
 
 With Terraform 1.5 or later, use an `import` block:
 
 ```terraform
 import {
   to = betterstack_object_cache_bucket.example
-  id = "<object_proxy_id>/12345"
+  id = "<object_cache_id>/12345"
 }
 ```
 
 Or run `terraform import`:
 
 ```shell
-terraform import betterstack_object_cache_bucket.example <object_proxy_id>/12345
+terraform import betterstack_object_cache_bucket.example <object_cache_id>/12345
 ```

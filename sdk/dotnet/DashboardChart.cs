@@ -180,7 +180,7 @@ namespace Pulumi.BetterStack
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The chart's queries. You can write 'sql_expression', 'tail_query' and `StaticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces its queries with the ones sent, in order, and each keeps the ID of the query it replaces. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
+        /// The chart's queries. You can write 'sql_expression', 'tail_query' and `StaticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces its queries with the ones sent, in order. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
         /// </summary>
         [Output("queries")]
         public Output<ImmutableArray<Outputs.DashboardChartQuery>> Queries { get; private set; } = null!;
@@ -308,7 +308,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.DashboardChartQueryArgs>? _queries;
 
         /// <summary>
-        /// The chart's queries. You can write 'sql_expression', 'tail_query' and `StaticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces its queries with the ones sent, in order, and each keeps the ID of the query it replaces. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
+        /// The chart's queries. You can write 'sql_expression', 'tail_query' and `StaticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces its queries with the ones sent, in order. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
         /// </summary>
         public InputList<Inputs.DashboardChartQueryArgs> Queries
         {
@@ -400,7 +400,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.DashboardChartQueryGetArgs>? _queries;
 
         /// <summary>
-        /// The chart's queries. You can write 'sql_expression', 'tail_query' and `StaticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces its queries with the ones sent, in order, and each keeps the ID of the query it replaces. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
+        /// The chart's queries. You can write 'sql_expression', 'tail_query' and `StaticText` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces its queries with the ones sent, in order. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
         /// </summary>
         public InputList<Inputs.DashboardChartQueryGetArgs> Queries
         {

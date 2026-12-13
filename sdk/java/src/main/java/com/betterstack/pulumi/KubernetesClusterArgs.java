@@ -7,9 +7,9 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
-import java.lang.Object;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -69,13 +69,13 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
      * 
      */
     @Import(name="metadata")
-    private @Nullable Output<Object> metadata;
+    private @Nullable Output<Map<String,String>> metadata;
 
     /**
      * @return Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can&#39;t be set.
      * 
      */
-    public Optional<Output<Object>> metadata() {
+    public Optional<Output<Map<String,String>>> metadata() {
         return Optional.ofNullable(this.metadata);
     }
 
@@ -140,18 +140,18 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
      * 
      */
-    @Import(name="teamId", required=true)
-    private Output<String> teamId;
+    @Import(name="teamId")
+    private @Nullable Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * @return The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
      * 
      */
-    public Output<String> teamId() {
-        return this.teamId;
+    public Optional<Output<String>> teamId() {
+        return Optional.ofNullable(this.teamId);
     }
 
     /**
@@ -291,7 +291,7 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
          * @return builder
          * 
          */
-        public Builder metadata(@Nullable Output<Object> metadata) {
+        public Builder metadata(@Nullable Output<Map<String,String>> metadata) {
             $.metadata = metadata;
             return this;
         }
@@ -302,7 +302,7 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
          * @return builder
          * 
          */
-        public Builder metadata(Object metadata) {
+        public Builder metadata(Map<String,String> metadata) {
             return metadata(Output.of(metadata));
         }
 
@@ -401,18 +401,18 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param teamId The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+         * @param teamId The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
          * 
          * @return builder
          * 
          */
-        public Builder teamId(Output<String> teamId) {
+        public Builder teamId(@Nullable Output<String> teamId) {
             $.teamId = teamId;
             return this;
         }
 
         /**
-         * @param teamId The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+         * @param teamId The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
          * 
          * @return builder
          * 
@@ -445,9 +445,6 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
         public KubernetesClusterArgs build() {
             if ($.name == null) {
                 throw new MissingRequiredPropertyException("KubernetesClusterArgs", "name");
-            }
-            if ($.teamId == null) {
-                throw new MissingRequiredPropertyException("KubernetesClusterArgs", "teamId");
             }
             return $;
         }

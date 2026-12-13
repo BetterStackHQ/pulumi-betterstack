@@ -70,7 +70,7 @@ func (d *ObjectCacheTypeDataSource) Schema(ctx context.Context, req datasource.S
 			"availability":       schema.StringAttribute{Computed: true, Description: "Whether you can order the type.\n\n- global: You can order the type.\n- unavailable: The type is deprecated. Object caches that have it keep running, but you can't create or rescale an object cache to it.", MarkdownDescription: "Whether you can order the type.\n\n- `global`: You can order the type.\n- `unavailable`: The type is deprecated. Object caches that have it keep running, but you can't create or rescale an object cache to it."},
 			"max_cached_entries": schema.Int64Attribute{Computed: true, Description: "The most entries the cache holds."},
 			"replacement":        schema.StringAttribute{Computed: true, Description: "The name of the type to use in place of this deprecated one, or null for a type we offer.", MarkdownDescription: "The name of the type to use in place of this deprecated one, or `null` for a type we offer."},
-			"usable_cache_gb":    schema.Int64Attribute{Computed: true, Description: "The cache space on NVMe disks, in GB."},
+			"usable_cache_gb":    schema.Int64Attribute{Computed: true, Description: "The cache space, in GB."},
 		},
 	}
 	pulumiSchemaDocs(resp.Schema.Attributes)

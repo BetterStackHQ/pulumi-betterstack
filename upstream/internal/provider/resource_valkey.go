@@ -10,8 +10,8 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/boolplanmodifier"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/dynamicplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/setplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
@@ -26,6 +26,7 @@ import (
 var _ resource.Resource = &ValkeyResource{}
 var _ resource.ResourceWithConfigure = &ValkeyResource{}
 var _ resource.ResourceWithImportState = &ValkeyResource{}
+var _ resource.ResourceWithUpgradeState = &ValkeyResource{}
 var _ resource.ResourceWithModifyPlan = &ValkeyResource{}
 
 type ValkeyResource struct {
@@ -37,30 +38,30 @@ func NewValkeyResource() resource.Resource {
 }
 
 type ValkeyModel struct {
-	Id                      types.String  `tfsdk:"id"`
-	AvailableEngineVersions types.List    `tfsdk:"available_engine_versions"`
-	CreatedAt               types.String  `tfsdk:"created_at"`
-	DeletionProtection      types.Bool    `tfsdk:"deletion_protection"`
-	Endpoint                types.Object  `tfsdk:"endpoint"`
-	EngineVersion           types.String  `tfsdk:"engine_version"`
-	EvictionPolicy          types.String  `tfsdk:"eviction_policy"`
-	FirewallIds             types.Set     `tfsdk:"firewall_ids"`
-	LatestSnapshotAt        types.String  `tfsdk:"latest_snapshot_at"`
-	MaxConnections          types.Int64   `tfsdk:"max_connections"`
-	Members                 types.List    `tfsdk:"members"`
-	Metadata                types.Dynamic `tfsdk:"metadata"`
-	Name                    types.String  `tfsdk:"name"`
-	NetworkIds              types.Set     `tfsdk:"network_ids"`
-	Persistence             types.String  `tfsdk:"persistence"`
-	PublicAccess            types.Bool    `tfsdk:"public_access"`
-	ReplicaCount            types.Int64   `tfsdk:"replica_count"`
-	Status                  types.String  `tfsdk:"status"`
-	StatusMessage           types.String  `tfsdk:"status_message"`
-	TeamId                  types.String  `tfsdk:"team_id"`
-	Term                    types.String  `tfsdk:"term"`
-	Type                    types.String  `tfsdk:"type"`
-	UpdatedAt               types.String  `tfsdk:"updated_at"`
-	UsableMemoryGb          types.Int64   `tfsdk:"usable_memory_gb"`
+	Id                      types.String `tfsdk:"id"`
+	AvailableEngineVersions types.List   `tfsdk:"available_engine_versions"`
+	CreatedAt               types.String `tfsdk:"created_at"`
+	DeletionProtection      types.Bool   `tfsdk:"deletion_protection"`
+	Endpoint                types.Object `tfsdk:"endpoint"`
+	EngineVersion           types.String `tfsdk:"engine_version"`
+	EvictionPolicy          types.String `tfsdk:"eviction_policy"`
+	FirewallIds             types.Set    `tfsdk:"firewall_ids"`
+	LatestSnapshotAt        types.String `tfsdk:"latest_snapshot_at"`
+	MaxConnections          types.Int64  `tfsdk:"max_connections"`
+	Members                 types.List   `tfsdk:"members"`
+	Metadata                types.Map    `tfsdk:"metadata"`
+	Name                    types.String `tfsdk:"name"`
+	NetworkIds              types.Set    `tfsdk:"network_ids"`
+	Persistence             types.String `tfsdk:"persistence"`
+	PublicAccess            types.Bool   `tfsdk:"public_access"`
+	ReplicaCount            types.Int64  `tfsdk:"replica_count"`
+	Status                  types.String `tfsdk:"status"`
+	StatusMessage           types.String `tfsdk:"status_message"`
+	TeamId                  types.String `tfsdk:"team_id"`
+	Term                    types.String `tfsdk:"term"`
+	Type                    types.String `tfsdk:"type"`
+	UpdatedAt               types.String `tfsdk:"updated_at"`
+	UsableMemoryGb          types.Int64  `tfsdk:"usable_memory_gb"`
 }
 
 type ValkeyEndpointModel struct {
@@ -434,10 +435,17 @@ func (r *ValkeyResource) Metadata(ctx context.Context, req resource.MetadataRequ
 	resp.TypeName = req.ProviderTypeName + "_valkey"
 }
 
+func (r *ValkeyResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
+	var resp resource.SchemaResponse
+	r.Schema(ctx, resource.SchemaRequest{}, &resp)
+	return typedStateUpgraders(ctx, resp.Schema, nil)
+}
+
 func (r *ValkeyResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description:         "A managed Valkey instance, with one primary and up to two replicas.",
 		MarkdownDescription: "A managed Valkey instance, with one primary and up to two replicas.",
+		Version:             1,
 		Attributes: map[string]schema.Attribute{
 			"id":                        schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"available_engine_versions": schema.ListAttribute{Computed: true, ElementType: types.StringType, Description: "The versions you can upgrade the instance to now."},
@@ -450,7 +458,7 @@ func (r *ValkeyResource) Schema(ctx context.Context, req resource.SchemaRequest,
 			"latest_snapshot_at":        schema.StringAttribute{Computed: true, Description: "When the newest available snapshot was created, or null when the instance has no snapshot.", MarkdownDescription: "When the newest available snapshot was created, or `null` when the instance has no snapshot."},
 			"max_connections":           schema.Int64Attribute{Computed: true, Description: "The most client connections the type accepts."},
 			"members":                   schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true, Description: "The node's ID."}, "role": schema.StringAttribute{Computed: true, Description: "The node's role.\n\n- primary: The node accepts writes.\n- replica: The node copies the primary and serves reads.", MarkdownDescription: "The node's role.\n\n- `primary`: The node accepts writes.\n- `replica`: The node copies the primary and serves reads."}, "status": schema.StringAttribute{Computed: true, Description: "The node's state. Send traffic to a node only while it's running.\n\n- provisioning: We're creating the node.\n- syncing: The replica is copying the primary's data.\n- running: The node serves traffic.\n- down: The node doesn't respond.", MarkdownDescription: "The node's state. Send traffic to a node only while it's `running`.\n\n- `provisioning`: We're creating the node.\n- `syncing`: The replica is copying the primary's data.\n- `running`: The node serves traffic.\n- `down`: The node doesn't respond."}, "replication_lag_bytes": schema.Int64Attribute{Computed: true, Description: "How far the replica is behind the primary, in bytes, or null for the primary.", MarkdownDescription: "How far the replica is behind the primary, in bytes, or `null` for the primary."}, "private_ips": schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"network_id": schema.StringAttribute{Computed: true, Description: "The ID of the private network."}, "ip_address": schema.StringAttribute{Computed: true, Description: "The node's IP address in that network."}}}, Description: "The node's addresses in the attached private networks."}, "created_at": schema.StringAttribute{Computed: true, Description: "When the node was created."}}}, Description: "The instance's primary and replicas, with their addresses in your private networks."},
-			"metadata":                  schema.DynamicAttribute{Optional: true, Computed: true, Description: "Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.", PlanModifiers: []planmodifier.Dynamic{dynamicplanmodifier.UseStateForUnknown()}},
+			"metadata":                  schema.MapAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.", PlanModifiers: []planmodifier.Map{mapplanmodifier.UseStateForUnknown()}},
 			"name":                      schema.StringAttribute{Required: true, Description: "The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't destroyed or failed.", MarkdownDescription: "The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't `destroyed` or `failed`."},
 			"network_ids":               schema.SetAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "The IDs of the private networks attached to the instance.", PlanModifiers: []planmodifier.Set{setplanmodifier.UseStateForUnknown()}},
 			"persistence":               schema.StringAttribute{Optional: true, Computed: true, Description: "Whether Valkey keeps the data across restarts. Snapshots work either way.\n\n- rdb: Valkey keeps the data across restarts.\n- none: Valkey keeps the data in memory only, as a pure cache.", MarkdownDescription: "Whether Valkey keeps the data across restarts. Snapshots work either way.\n\n- `rdb`: Valkey keeps the data across restarts.\n- `none`: Valkey keeps the data in memory only, as a pure cache.", Validators: []validator.String{stringvalidator.OneOf("rdb", "none")}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
@@ -458,7 +466,7 @@ func (r *ValkeyResource) Schema(ctx context.Context, req resource.SchemaRequest,
 			"replica_count":             schema.Int64Attribute{Optional: true, Computed: true, Description: "How many replicas the instance has besides the primary, from 0 to 2. We add or remove replicas shortly after the response.", MarkdownDescription: "How many replicas the instance has besides the primary, from `0` to `2`. We add or remove replicas shortly after the response.", PlanModifiers: []planmodifier.Int64{int64planmodifier.UseStateForUnknown()}},
 			"status":                    schema.StringAttribute{Computed: true, Description: "The instance's state. A new instance is ready once it's running. A running instance can still be adding a replica or opening its public TLS endpoint.\n\n- provisioning: We're creating the instance.\n- running: The instance is ready.\n- degraded: A node doesn't respond. status_message says which.\n- rescaling: We're changing the type. When the change doesn't complete, status_message says so, and so do the instance's events.\n- upgrading: We're upgrading the Valkey version. The upgrade is done when the instance is running on the new engine_version. When the instance is running on the old version, the upgrade failed.\n- restoring: We're restoring a snapshot onto the instance. The restore is done when the instance is running.\n- failed: The instance couldn't be created. A failed instance stays in this state.\n- destroyed: The instance is deleted.", MarkdownDescription: "The instance's state. A new instance is ready once it's `running`. A `running` instance can still be adding a replica or opening its public TLS endpoint.\n\n- `provisioning`: We're creating the instance.\n- `running`: The instance is ready.\n- `degraded`: A node doesn't respond. `status_message` says which.\n- `rescaling`: We're changing the type. When the change doesn't complete, `status_message` says so, and so do the instance's events.\n- `upgrading`: We're upgrading the Valkey version. The upgrade is done when the instance is `running` on the new `engine_version`. When the instance is `running` on the old version, the upgrade failed.\n- `restoring`: We're restoring a snapshot onto the instance. The restore is done when the instance is `running`.\n- `failed`: The instance couldn't be created. A failed instance stays in this state.\n- `destroyed`: The instance is deleted."},
 			"status_message":            schema.StringAttribute{Computed: true, Description: "What needs attention now, such as a node that doesn't respond or a rescale or upgrade that didn't complete. null when nothing needs attention.", MarkdownDescription: "What needs attention now, such as a node that doesn't respond or a rescale or upgrade that didn't complete. `null` when nothing needs attention."},
-			"team_id":                   schema.StringAttribute{Required: true, Description: "The ID of the team that owns the instance. Can't be changed after the instance is created.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_valkey"}}},
+			"team_id":                   schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the team that owns the instance. Defaults to the provider's team_id. Required when the provider has none. Can't be changed after the instance is created.", MarkdownDescription: "The ID of the team that owns the instance. Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the instance is created.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_valkey"}}},
 			"term":                      schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString("monthly"), Description: "The billing term. On update, a new term starts at once, and billing ends the current one.\n\n- monthly: Billed each month.\n- annual: Paid for a year at a time.", MarkdownDescription: "The billing term. On update, a new term starts at once, and billing ends the current one.\n\n- `monthly`: Billed each month.\n- `annual`: Paid for a year at a time.", Validators: []validator.String{stringvalidator.OneOf("monthly", "annual")}},
 			"type":                      schema.StringAttribute{Required: true, Description: "The instance's type, such as VK2. Get the types via List Valkey types (https://betterstack.com/docs/cloud/api/valkey-types/list-valkey-types/).", MarkdownDescription: "The instance's type, such as `VK2`. Get the types via [List Valkey types](https://betterstack.com/docs/cloud/api/valkey-types/list-valkey-types/)."},
 			"updated_at":                schema.StringAttribute{Computed: true, Description: "When the instance was last changed."},
@@ -515,13 +523,13 @@ func (r *ValkeyResource) body(ctx context.Context, m ValkeyModel) map[string]int
 	}
 	if !m.TeamId.IsNull() && !m.TeamId.IsUnknown() {
 		body["team_id"] = m.TeamId.ValueString()
+	} else if team := r.client.tenants["team_id"]; team != "" {
+		body["team_id"] = team
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -547,12 +555,10 @@ func (r *ValkeyResource) bodyForUpdate(ctx context.Context, m ValkeyModel) map[s
 	if !m.Term.IsNull() && !m.Term.IsUnknown() {
 		body["term"] = m.Term.ValueString()
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -749,17 +755,15 @@ func populateValkey(ctx context.Context, m *ValkeyModel, attrs map[string]interf
 	if v, ok := stringFromAPI(attrs["team_id"]); ok {
 		m.TeamId = types.StringValue(v)
 	}
-	if raw, ok := attrs["metadata"]; ok && raw != nil {
-		var prior interface{}
-		if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-			if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-				prior, _ = tftypesToAPI(tv)
+	if raw, ok := attrs["metadata"].(map[string]interface{}); ok {
+		vals := make(map[string]string, len(raw))
+		for k, e := range raw {
+			if ev, ok := stringFromAPI(e); ok {
+				vals[k] = ev
 			}
 		}
-		raw = mergeAPIRead(raw, prior, apiValueShape{})
-		if dv, err := types.DynamicType.ValueFromTerraform(ctx, dynamicFromAPI(raw)); err == nil {
-			m.Metadata = dv.(types.Dynamic)
-		}
+		mv, _ := types.MapValueFrom(ctx, types.StringType, vals)
+		m.Metadata = mv
 	}
 }
 
@@ -829,6 +833,8 @@ func (r *ValkeyResource) Delete(ctx context.Context, req resource.DeleteRequest,
 var valkeyKeptOnRemoval = []string{"engine_version", "eviction_policy", "firewall_ids", "metadata", "network_ids", "persistence", "public_access", "replica_count"}
 
 func (r *ValkeyResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	refuseUnnamedTeam(ctx, req, resp, r.client, "valkey")
+	refuseMissingTeam(ctx, req, resp, r.client, "valkey")
 	refuseProtectedDestroy(ctx, req, resp, "valkey")
 	warnKeptOnRemoval(ctx, "betterstack_valkey", req, resp, valkeyKeptOnRemoval)
 }

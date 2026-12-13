@@ -103,7 +103,7 @@ def get_scheduled_snapshot(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_scheduled_snapshot(server_id="12345")
+    example = betterstack.get_scheduled_snapshot(server_id="7e297181-f678-4b87-a2cf-704540457066")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -133,7 +133,7 @@ def get_scheduled_snapshot_output(id: pulumi.Input[Optional[Optional[_builtins.s
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_scheduled_snapshot(server_id="12345")
+    example = betterstack.get_scheduled_snapshot(server_id="7e297181-f678-4b87-a2cf-704540457066")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

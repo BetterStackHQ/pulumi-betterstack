@@ -32,7 +32,7 @@ data "betterstack_object_cache_type" "example" {
 ### Read-Only
 
 - `name` (String) The type's name, such as `OP100`. Send it as `type` when you create or rescale an object cache.
-- `usable_cache_gb` (Number) The cache space on NVMe disks, in GB.
+- `usable_cache_gb` (Number) The cache space, in GB.
 - `max_cached_entries` (Number) The most entries the cache holds.
 - `availability` (String) Whether you can order the type.
   - `global`: You can order the type.

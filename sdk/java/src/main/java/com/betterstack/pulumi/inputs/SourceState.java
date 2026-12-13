@@ -56,6 +56,21 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * The ID of the collector this source belongs to, or null. Get and change a collector&#39;s settings with [Get a collector](https://betterstack.com/docs/logs/api/get-a-single-collector/) and [Update a collector](https://betterstack.com/docs/logs/api/update-a-collector/).
+     * 
+     */
+    @Import(name="collectorId")
+    private @Nullable Output<String> collectorId;
+
+    /**
+     * @return The ID of the collector this source belongs to, or null. Get and change a collector&#39;s settings with [Get a collector](https://betterstack.com/docs/logs/api/get-a-single-collector/) and [Update a collector](https://betterstack.com/docs/logs/api/update-a-collector/).
+     * 
+     */
+    public Optional<Output<String>> collectorId() {
+        return Optional.ofNullable(this.collectorId);
+    }
+
+    /**
      * IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
      * 
      */
@@ -555,6 +570,7 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
     private SourceState(SourceState $) {
         this.blockedMetrics = $.blockedMetrics;
         this.cluster = $.cluster;
+        this.collectorId = $.collectorId;
         this.connectedSourceIds = $.connectedSourceIds;
         this.createdAt = $.createdAt;
         this.customBucket = $.customBucket;
@@ -658,6 +674,27 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder cluster(String cluster) {
             return cluster(Output.of(cluster));
+        }
+
+        /**
+         * @param collectorId The ID of the collector this source belongs to, or null. Get and change a collector&#39;s settings with [Get a collector](https://betterstack.com/docs/logs/api/get-a-single-collector/) and [Update a collector](https://betterstack.com/docs/logs/api/update-a-collector/).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder collectorId(@Nullable Output<String> collectorId) {
+            $.collectorId = collectorId;
+            return this;
+        }
+
+        /**
+         * @param collectorId The ID of the collector this source belongs to, or null. Get and change a collector&#39;s settings with [Get a collector](https://betterstack.com/docs/logs/api/get-a-single-collector/) and [Update a collector](https://betterstack.com/docs/logs/api/update-a-collector/).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder collectorId(String collectorId) {
+            return collectorId(Output.of(collectorId));
         }
 
         /**

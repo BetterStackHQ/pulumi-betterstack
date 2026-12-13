@@ -32,7 +32,7 @@ export function getClickHouseVersion(args: GetClickHouseVersionArgs, opts?: pulu
  */
 export interface GetClickHouseVersionArgs {
     /**
-     * The ClickHouse LTS version as major and minor, such as `26.8`. We install its latest patch release and keep it updated.
+     * The ClickHouse LTS version as major and minor, such as `26.8`.
      */
     engineVersion: string;
 }
@@ -42,7 +42,7 @@ export interface GetClickHouseVersionArgs {
  */
 export interface GetClickHouseVersionResult {
     /**
-     * The ClickHouse LTS version as major and minor, such as `26.8`. We install its latest patch release and keep it updated.
+     * The ClickHouse LTS version as major and minor, such as `26.8`.
      */
     readonly engineVersion: string;
     /**
@@ -78,7 +78,7 @@ export function getClickHouseVersionOutput(args: GetClickHouseVersionOutputArgs,
  */
 export interface GetClickHouseVersionOutputArgs {
     /**
-     * The ClickHouse LTS version as major and minor, such as `26.8`. We install its latest patch release and keep it updated.
+     * The ClickHouse LTS version as major and minor, such as `26.8`.
      */
     engineVersion: pulumi.Input<string>;
 }

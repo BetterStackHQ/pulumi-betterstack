@@ -60,8 +60,6 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
- * > The 'alerting_rule' attribute is accepted on create and update but never returned.
- *
  * ## Import
  *
  * Import an existing Google Monitoring integration by its ID. Get the ID via [List Google Monitoring integrations](https://betterstack.com/docs/uptime/api/list-all-google-monitoring-integrations/).

@@ -64,7 +64,7 @@ func (d *CloudflareAccountDataSource) Schema(ctx context.Context, req datasource
 			"id":        schema.StringAttribute{Optional: true, Computed: true, Description: "Look up by id, or by team_id or name."},
 			"available": schema.BoolAttribute{Computed: true, Description: "Whether we can add DNS records in the account. An account is unavailable when Cloudflare no longer grants access to it. Connect the account again in Better Stack → Integrations → Cloudflare (https://cloud.betterstack.com/team/t0/integrations/cloudflare).", MarkdownDescription: "Whether we can add DNS records in the account. An account is unavailable when Cloudflare no longer grants access to it. Connect the account again in [Better Stack → Integrations → Cloudflare](https://cloud.betterstack.com/team/t0/integrations/cloudflare)."},
 			"name":      schema.StringAttribute{Optional: true, Computed: true, Description: "The account's name."},
-			"primary":   schema.BoolAttribute{Computed: true, Description: "Whether the account is your team's primary Cloudflare account. The web app picks the primary account first when you add DNS records to a new server. A team with connected accounts has one primary account."},
+			"primary":   schema.BoolAttribute{Computed: true, Description: "Whether the account is your team's primary Cloudflare account."},
 			"team_id":   schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the team the account is connected to, such as t123.", MarkdownDescription: "The ID of the team the account is connected to, such as `t123`."},
 		},
 	}

@@ -276,6 +276,20 @@ public class TeamMember extends com.pulumi.resources.CustomResource {
     public Output<String> teamId() {
         return this.teamId;
     }
+    /**
+     * The member&#39;s time zone as an IANA name, such as `Europe/Prague`, or null when it isn&#39;t known. Absent on a pending invitation.
+     * 
+     */
+    @Export(name="timeZone", refs={String.class}, tree="[0]")
+    private Output<String> timeZone;
+
+    /**
+     * @return The member&#39;s time zone as an IANA name, such as `Europe/Prague`, or null when it isn&#39;t known. Absent on a pending invitation.
+     * 
+     */
+    public Output<String> timeZone() {
+        return this.timeZone;
+    }
 
     /**
      *

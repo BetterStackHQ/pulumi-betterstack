@@ -59,7 +59,7 @@ export interface GetKubernetesNodePoolResult {
     /**
      * The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
      */
-    readonly labels: any;
+    readonly labels: {[key: string]: string};
     /**
      * The node pool's name, unique among the cluster's node pools.
      */
@@ -85,7 +85,7 @@ export interface GetKubernetesNodePoolResult {
      */
     readonly serverType: string;
     /**
-     * The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `nodeCount`. Scaling happens after you change `nodeCount`, or when the node pool has more or fewer workers than `nodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
+     * The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `nodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
      */
     readonly status: string;
     /**

@@ -149,6 +149,7 @@ namespace Pulumi.BetterStack
     {
         public readonly ImmutableArray<string> BlockedMetrics;
         public readonly string Cluster;
+        public readonly string CollectorId;
         public readonly ImmutableArray<string> ConnectedSourceIds;
         public readonly string CreatedAt;
         public readonly Outputs.GetSourceCustomBucketResult CustomBucket;
@@ -189,6 +190,8 @@ namespace Pulumi.BetterStack
             ImmutableArray<string> blockedMetrics,
 
             string cluster,
+
+            string collectorId,
 
             ImmutableArray<string> connectedSourceIds,
 
@@ -260,6 +263,7 @@ namespace Pulumi.BetterStack
         {
             BlockedMetrics = blockedMetrics;
             Cluster = cluster;
+            CollectorId = collectorId;
             ConnectedSourceIds = connectedSourceIds;
             CreatedAt = createdAt;
             CustomBucket = customBucket;

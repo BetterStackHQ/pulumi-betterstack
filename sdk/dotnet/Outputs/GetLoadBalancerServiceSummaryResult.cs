@@ -66,7 +66,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly bool StickySessions;
         /// <summary>
-        /// The latest health of each target, updated about every 30 seconds.
+        /// The latest health of each target.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetLoadBalancerServiceSummaryTargetHealthResult> TargetHealths;
         /// <summary>

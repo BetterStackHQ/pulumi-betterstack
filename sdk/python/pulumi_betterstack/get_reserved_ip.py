@@ -102,7 +102,7 @@ class GetReservedIpResult:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Any:
+    def metadata(self) -> Mapping[str, _builtins.str]:
         """
         Your own tags, as string keys and values. At most 10.
         """

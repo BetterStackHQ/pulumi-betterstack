@@ -216,14 +216,14 @@ public final class LoadBalancerServiceSummaryArgs extends com.pulumi.resources.R
     }
 
     /**
-     * The latest health of each target, updated about every 30 seconds.
+     * The latest health of each target.
      * 
      */
     @Import(name="targetHealths")
     private @Nullable Output<List<LoadBalancerServiceSummaryTargetHealthArgs>> targetHealths;
 
     /**
-     * @return The latest health of each target, updated about every 30 seconds.
+     * @return The latest health of each target.
      * 
      */
     public Optional<Output<List<LoadBalancerServiceSummaryTargetHealthArgs>>> targetHealths() {
@@ -567,7 +567,7 @@ public final class LoadBalancerServiceSummaryArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param targetHealths The latest health of each target, updated about every 30 seconds.
+         * @param targetHealths The latest health of each target.
          * 
          * @return builder
          * 
@@ -578,7 +578,7 @@ public final class LoadBalancerServiceSummaryArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param targetHealths The latest health of each target, updated about every 30 seconds.
+         * @param targetHealths The latest health of each target.
          * 
          * @return builder
          * 
@@ -588,7 +588,7 @@ public final class LoadBalancerServiceSummaryArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param targetHealths The latest health of each target, updated about every 30 seconds.
+         * @param targetHealths The latest health of each target.
          * 
          * @return builder
          * 

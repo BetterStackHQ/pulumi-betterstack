@@ -62,14 +62,14 @@ public final class StatusPageGroupState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Display order among the organization&#39;s status page groups. Lower values come first. Writes also accept it as &#39;position&#39;.
+     * Display order among the organization&#39;s status page groups. Lower values come first.
      * 
      */
     @Import(name="sortIndex")
     private @Nullable Output<Integer> sortIndex;
 
     /**
-     * @return Display order among the organization&#39;s status page groups. Lower values come first. Writes also accept it as &#39;position&#39;.
+     * @return Display order among the organization&#39;s status page groups. Lower values come first.
      * 
      */
     public Optional<Output<Integer>> sortIndex() {
@@ -183,7 +183,7 @@ public final class StatusPageGroupState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param sortIndex Display order among the organization&#39;s status page groups. Lower values come first. Writes also accept it as &#39;position&#39;.
+         * @param sortIndex Display order among the organization&#39;s status page groups. Lower values come first.
          * 
          * @return builder
          * 
@@ -194,7 +194,7 @@ public final class StatusPageGroupState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param sortIndex Display order among the organization&#39;s status page groups. Lower values come first. Writes also accept it as &#39;position&#39;.
+         * @param sortIndex Display order among the organization&#39;s status page groups. Lower values come first.
          * 
          * @return builder
          * 

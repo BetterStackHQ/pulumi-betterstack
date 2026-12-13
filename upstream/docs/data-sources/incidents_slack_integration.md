@@ -79,7 +79,7 @@ Read-Only:
 
 - `type` (String) Type of routing target.
   - `team`: A team, notified through the channels turned on in this entry.
-  - `policy`: An escalation policy.
+  - `policy`: An escalation policy, which alerts through its own steps.
   - `escalation_policy`: An escalation policy, the same as `policy`.
 - `id` (String) A team's ID from [List teams](https://betterstack.com/docs/uptime/api/teams/list/), such as `t123`, or an escalation policy's ID from [List escalation policies](https://betterstack.com/docs/uptime/api/list-all-escalation-policies/).
 - `name` (String) Team or escalation policy name.

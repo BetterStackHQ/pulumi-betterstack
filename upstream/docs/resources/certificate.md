@@ -29,7 +29,6 @@ resource "betterstack_certificate" "example" {
 ### Required
 
 - `name` (String) The certificate's name.
-- `team_id` (String, Forces replacement) The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 
 ### Optional
 
@@ -38,8 +37,9 @@ resource "betterstack_certificate" "example" {
   - `managed`: We issue and renew the certificate with Let's Encrypt. Send `domain_names`.
 - `domain_names` (List of String, Forces replacement) The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
 - `certificate` (String, Forces replacement) The certificate chain in PEM format, with the certificate first. An uploaded certificate requires it. A managed certificate has none until we issue it.
-- `metadata` (Dynamic, Computed) Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+- `metadata` (Map of String, Computed) Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 - `private_key` (String, Sensitive, Forces replacement) The certificate's private key in PEM format, without a passphrase. An uploaded certificate requires a private key. The key isn't returned after it's saved. Better Stack never returns it, so Terraform keeps the value you set.
+- `team_id` (String, Forces replacement) The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
 
 ### Read-Only
 

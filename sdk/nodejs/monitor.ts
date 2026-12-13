@@ -219,7 +219,7 @@ export class Monitor extends pulumi.CustomResource {
      */
     declare public readonly maintenanceFrom: pulumi.Output<string | undefined>;
     /**
-     * The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn't set, which works as UTC. Defaults to `UTC`.
+     * The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn't set, which works as UTC. Defaults to `UTC`.
      */
     declare public readonly maintenanceTimezone: pulumi.Output<string>;
     /**
@@ -338,6 +338,10 @@ export class Monitor extends pulumi.CustomResource {
      * Whether a check fails on an invalid SSL certificate. Defaults to true.
      */
     declare public readonly verifySsl: pulumi.Output<boolean>;
+    /**
+     * Link to this monitor's page in the Better Stack web app.
+     */
+    declare public /*out*/ readonly webUrl: pulumi.Output<string>;
 
     /**
      * Create a Monitor resource with the given unique name, arguments, and options.
@@ -405,6 +409,7 @@ export class Monitor extends pulumi.CustomResource {
             resourceInputs["updatedAt"] = state?.updatedAt;
             resourceInputs["url"] = state?.url;
             resourceInputs["verifySsl"] = state?.verifySsl;
+            resourceInputs["webUrl"] = state?.webUrl;
         } else {
             const args = argsOrState as MonitorArgs | undefined;
             resourceInputs["authPassword"] = args?.authPassword ? pulumi.secret(args.authPassword) : undefined;
@@ -460,6 +465,7 @@ export class Monitor extends pulumi.CustomResource {
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["teamName"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
+            resourceInputs["webUrl"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const secretOpts = { additionalSecretOutputs: ["authPassword", "authUsername", "environmentVariables"] };
@@ -565,7 +571,7 @@ export interface MonitorState {
      */
     maintenanceFrom?: pulumi.Input<string | undefined>;
     /**
-     * The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn't set, which works as UTC. Defaults to `UTC`.
+     * The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn't set, which works as UTC. Defaults to `UTC`.
      */
     maintenanceTimezone?: pulumi.Input<string | undefined>;
     /**
@@ -684,6 +690,10 @@ export interface MonitorState {
      * Whether a check fails on an invalid SSL certificate. Defaults to true.
      */
     verifySsl?: pulumi.Input<boolean | undefined>;
+    /**
+     * Link to this monitor's page in the Better Stack web app.
+     */
+    webUrl?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -763,7 +773,7 @@ export interface MonitorArgs {
      */
     maintenanceFrom?: pulumi.Input<string | undefined>;
     /**
-     * The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn't set, which works as UTC. Defaults to `UTC`.
+     * The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn't set, which works as UTC. Defaults to `UTC`.
      */
     maintenanceTimezone?: pulumi.Input<string | undefined>;
     /**

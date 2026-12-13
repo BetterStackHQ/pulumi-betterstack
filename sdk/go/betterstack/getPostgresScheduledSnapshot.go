@@ -69,7 +69,7 @@ type LookupPostgresScheduledSnapshotResult struct {
 	LastRunAt string `pulumi:"lastRunAt"`
 	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId string `pulumi:"postgresId"`
-	// The ID of the server that runs the instance's primary. Changes when the instance fails over.
+	// The ID of the server the schedule's snapshots are taken from.
 	ServerId string `pulumi:"serverId"`
 	// When the schedule was last updated.
 	UpdatedAt string `pulumi:"updatedAt"`
@@ -132,7 +132,7 @@ func (o LookupPostgresScheduledSnapshotResultOutput) PostgresId() pulumi.StringO
 	return o.ApplyT(func(v LookupPostgresScheduledSnapshotResult) string { return v.PostgresId }).(pulumi.StringOutput)
 }
 
-// The ID of the server that runs the instance's primary. Changes when the instance fails over.
+// The ID of the server the schedule's snapshots are taken from.
 func (o LookupPostgresScheduledSnapshotResultOutput) ServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPostgresScheduledSnapshotResult) string { return v.ServerId }).(pulumi.StringOutput)
 }

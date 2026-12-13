@@ -145,6 +145,12 @@ namespace Pulumi.BetterStack
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
 
+        /// <summary>
+        /// The member's time zone as an IANA name, such as `Europe/Prague`, or null when it isn't known. Absent on a pending invitation.
+        /// </summary>
+        [Output("timeZone")]
+        public Output<string> TimeZone { get; private set; } = null!;
+
 
         /// <summary>
         /// Create a TeamMember resource with the given unique name, arguments, and options.
@@ -295,6 +301,12 @@ namespace Pulumi.BetterStack
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }
+
+        /// <summary>
+        /// The member's time zone as an IANA name, such as `Europe/Prague`, or null when it isn't known. Absent on a pending invitation.
+        /// </summary>
+        [Input("timeZone")]
+        public Input<string>? TimeZone { get; set; }
 
         public TeamMemberState()
         {

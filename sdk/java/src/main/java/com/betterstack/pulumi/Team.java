@@ -134,8 +134,6 @@ import javax.annotation.Nullable;
  * 
  * &gt; A team&#39;s `id` is a string with a &#39;t&#39; prefix, such as `&#34;t123&#34;`, the same form the other Better Stack APIs use for &#39;team_id&#39;.
  * 
- * &gt; When a change&#39;s incident settings are refused, nothing changes. When a new team&#39;s incident settings are refused, the team isn&#39;t created.
- * 
  * ## Import
  * 
  * Import an existing team by its ID. Get the ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
@@ -190,14 +188,14 @@ public class Team extends com.pulumi.resources.CustomResource {
         return this.incidentGroupingMetadataScope;
     }
     /**
-     * Seconds within which a new incident is grouped with an earlier one that&#39;s still open, for example &#39;300&#39; for 5 minutes. &#39;0&#39; never groups incidents. From &#39;0&#39; to &#39;2147483647&#39;, and new teams start at &#39;300&#39;. Defaults to &#39;300&#39;.
+     * Seconds within which a new incident is grouped with an earlier one that&#39;s still open, for example &#39;300&#39; for 5 minutes. &#39;0&#39; never groups incidents. Defaults to &#39;300&#39;. Defaults to &#39;300&#39;.
      * 
      */
     @Export(name="incidentGroupingPeriod", refs={Integer.class}, tree="[0]")
     private Output<Integer> incidentGroupingPeriod;
 
     /**
-     * @return Seconds within which a new incident is grouped with an earlier one that&#39;s still open, for example &#39;300&#39; for 5 minutes. &#39;0&#39; never groups incidents. From &#39;0&#39; to &#39;2147483647&#39;, and new teams start at &#39;300&#39;. Defaults to &#39;300&#39;.
+     * @return Seconds within which a new incident is grouped with an earlier one that&#39;s still open, for example &#39;300&#39; for 5 minutes. &#39;0&#39; never groups incidents. Defaults to &#39;300&#39;. Defaults to &#39;300&#39;.
      * 
      */
     public Output<Integer> incidentGroupingPeriod() {

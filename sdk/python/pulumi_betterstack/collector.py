@@ -459,7 +459,7 @@ class _CollectorState:
         :param pulumi.Input[Sequence[pulumi.Input['CollectorServiceFieldArgs']]] service_fields: Log fields that break data down by service. Each entry needs a `name_key`, and `type_key` can be null to skip it. The list replaces the existing one, and `[]` removes them all.
         :param pulumi.Input[_builtins.str] source_group_id: Source group the collector's source belongs to, or null when it's in no group. Get the IDs via [List source groups](https://betterstack.com/docs/logs/api/list-all-existing-source-groups/).
         :param pulumi.Input[_builtins.str] source_id: ID of the source the collector sends data to.
-        :param pulumi.Input[_builtins.str] status: The collector's status, worked out from its hosts, one of 'pending', 'up', 'degraded', 'unknown', 'partially_up', 'unsupported_version' or 'down'.
+        :param pulumi.Input[_builtins.str] status: The collector's status, one of 'pending', 'up', 'degraded', 'unknown', 'partially_up', 'unsupported_version' or 'down'.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the collector, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the collector.
         :param pulumi.Input[_builtins.str] updated_at: When the collector was last updated.
@@ -858,7 +858,7 @@ class _CollectorState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The collector's status, worked out from its hosts, one of 'pending', 'up', 'degraded', 'unknown', 'partially_up', 'unsupported_version' or 'down'.
+        The collector's status, one of 'pending', 'up', 'degraded', 'unknown', 'partially_up', 'unsupported_version' or 'down'.
         """
         return pulumi.get(self, "status")
 
@@ -1286,7 +1286,7 @@ class Collector(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['CollectorServiceFieldArgs', 'CollectorServiceFieldArgsDict', 'outputs.CollectorServiceField']]]] service_fields: Log fields that break data down by service. Each entry needs a `name_key`, and `type_key` can be null to skip it. The list replaces the existing one, and `[]` removes them all.
         :param pulumi.Input[_builtins.str] source_group_id: Source group the collector's source belongs to, or null when it's in no group. Get the IDs via [List source groups](https://betterstack.com/docs/logs/api/list-all-existing-source-groups/).
         :param pulumi.Input[_builtins.str] source_id: ID of the source the collector sends data to.
-        :param pulumi.Input[_builtins.str] status: The collector's status, worked out from its hosts, one of 'pending', 'up', 'degraded', 'unknown', 'partially_up', 'unsupported_version' or 'down'.
+        :param pulumi.Input[_builtins.str] status: The collector's status, one of 'pending', 'up', 'degraded', 'unknown', 'partially_up', 'unsupported_version' or 'down'.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the collector, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the collector.
         :param pulumi.Input[_builtins.str] updated_at: When the collector was last updated.
@@ -1550,7 +1550,7 @@ class Collector(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The collector's status, worked out from its hosts, one of 'pending', 'up', 'degraded', 'unknown', 'partially_up', 'unsupported_version' or 'down'.
+        The collector's status, one of 'pending', 'up', 'degraded', 'unknown', 'partially_up', 'unsupported_version' or 'down'.
         """
         return pulumi.get(self, "status")
 

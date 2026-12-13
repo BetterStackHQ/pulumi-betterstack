@@ -80,14 +80,14 @@ public final class ConnectionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Teams whose data this connection reaches, as &#39;t&#39;-prefixed team IDs such as &#39;t123&#39;. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * Teams whose data this connection reaches, as &#39;t&#39;-prefixed team IDs such as &#39;t123&#39;. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
      * 
      */
     @Import(name="teamIds", required=true)
     private Output<List<String>> teamIds;
 
     /**
-     * @return Teams whose data this connection reaches, as &#39;t&#39;-prefixed team IDs such as &#39;t123&#39;. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * @return Teams whose data this connection reaches, as &#39;t&#39;-prefixed team IDs such as &#39;t123&#39;. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
      * 
      */
     public Output<List<String>> teamIds() {
@@ -253,7 +253,7 @@ public final class ConnectionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamIds Teams whose data this connection reaches, as &#39;t&#39;-prefixed team IDs such as &#39;t123&#39;. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+         * @param teamIds Teams whose data this connection reaches, as &#39;t&#39;-prefixed team IDs such as &#39;t123&#39;. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
          * 
          * @return builder
          * 
@@ -264,7 +264,7 @@ public final class ConnectionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamIds Teams whose data this connection reaches, as &#39;t&#39;-prefixed team IDs such as &#39;t123&#39;. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+         * @param teamIds Teams whose data this connection reaches, as &#39;t&#39;-prefixed team IDs such as &#39;t123&#39;. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
          * 
          * @return builder
          * 
@@ -274,7 +274,7 @@ public final class ConnectionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamIds Teams whose data this connection reaches, as &#39;t&#39;-prefixed team IDs such as &#39;t123&#39;. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+         * @param teamIds Teams whose data this connection reaches, as &#39;t&#39;-prefixed team IDs such as &#39;t123&#39;. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
          * 
          * @return builder
          * 

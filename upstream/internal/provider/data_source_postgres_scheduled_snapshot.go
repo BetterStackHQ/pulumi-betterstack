@@ -34,7 +34,7 @@ func (d *PostgresScheduledSnapshotDataSource) Schema(ctx context.Context, req da
 			"frequency":   schema.StringAttribute{Computed: true, Description: "How often we create a snapshot. A monthly schedule follows calendar months.", MarkdownDescription: "How often we create a snapshot. A `monthly` schedule follows calendar months."},
 			"last_run_at": schema.StringAttribute{Computed: true, Description: "When the schedule last ran, or null until the schedule first runs.", MarkdownDescription: "When the schedule last ran, or `null` until the schedule first runs."},
 			"postgres_id": schema.StringAttribute{Required: true, Description: "The ID of the PostgreSQL instance."},
-			"server_id":   schema.StringAttribute{Computed: true, Description: "The ID of the server that runs the instance's primary. Changes when the instance fails over."},
+			"server_id":   schema.StringAttribute{Computed: true, Description: "The ID of the server the schedule's snapshots are taken from."},
 			"updated_at":  schema.StringAttribute{Computed: true, Description: "When the schedule was last updated."},
 		},
 	}

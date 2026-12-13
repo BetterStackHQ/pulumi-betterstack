@@ -14,7 +14,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getObjectCacheBucket({
- *     objectProxyId: "12345",
+ *     objectCacheId: "12345",
  *     id: "12345",
  * });
  * ```
@@ -23,6 +23,7 @@ export function getObjectCacheBucket(args: GetObjectCacheBucketArgs, opts?: pulu
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("betterstack:index/getObjectCacheBucket:getObjectCacheBucket", {
         "id": args.id,
+        "objectCacheId": args.objectCacheId,
         "objectProxyId": args.objectProxyId,
     }, opts);
 }
@@ -38,7 +39,11 @@ export interface GetObjectCacheBucketArgs {
     /**
      * The ID of the object cache. Changing it replaces the resource.
      */
-    objectProxyId: string;
+    objectCacheId?: string;
+    /**
+     * @deprecated Use `objectCacheId` instead.
+     */
+    objectProxyId?: string;
 }
 
 /**
@@ -60,7 +65,11 @@ export interface GetObjectCacheBucketResult {
     /**
      * The ID of the object cache. Changing it replaces the resource.
      */
-    readonly objectProxyId: string;
+    readonly objectCacheId: string;
+    /**
+     * @deprecated Use `objectCacheId` instead.
+     */
+    readonly objectProxyId?: string;
     /**
      * The access key ID for your storage provider. Not returned after it's saved.
      */
@@ -108,7 +117,7 @@ export interface GetObjectCacheBucketResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getObjectCacheBucket({
- *     objectProxyId: "12345",
+ *     objectCacheId: "12345",
  *     id: "12345",
  * });
  * ```
@@ -117,6 +126,7 @@ export function getObjectCacheBucketOutput(args: GetObjectCacheBucketOutputArgs,
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("betterstack:index/getObjectCacheBucket:getObjectCacheBucket", {
         "id": args.id,
+        "objectCacheId": args.objectCacheId,
         "objectProxyId": args.objectProxyId,
     }, opts);
 }
@@ -132,5 +142,9 @@ export interface GetObjectCacheBucketOutputArgs {
     /**
      * The ID of the object cache. Changing it replaces the resource.
      */
-    objectProxyId: pulumi.Input<string>;
+    objectCacheId?: pulumi.Input<string | undefined>;
+    /**
+     * @deprecated Use `objectCacheId` instead.
+     */
+    objectProxyId?: pulumi.Input<string | undefined>;
 }

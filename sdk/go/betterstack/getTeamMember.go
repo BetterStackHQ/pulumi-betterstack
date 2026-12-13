@@ -82,6 +82,8 @@ type LookupTeamMemberResult struct {
 	RoleId string `pulumi:"roleId"`
 	// Team the membership is in, such as 't123'. Defaults to the provider's `teamId`. Set it to look the object up in another team.
 	TeamId string `pulumi:"teamId"`
+	// The member's time zone as an IANA name, such as `Europe/Prague`, or null when it isn't known. Absent on a pending invitation.
+	TimeZone string `pulumi:"timeZone"`
 }
 
 func LookupTeamMemberOutput(ctx *pulumi.Context, args LookupTeamMemberOutputArgs, opts ...pulumi.InvokeOption) LookupTeamMemberResultOutput {
@@ -171,6 +173,11 @@ func (o LookupTeamMemberResultOutput) RoleId() pulumi.StringOutput {
 // Team the membership is in, such as 't123'. Defaults to the provider's `teamId`. Set it to look the object up in another team.
 func (o LookupTeamMemberResultOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupTeamMemberResult) string { return v.TeamId }).(pulumi.StringOutput)
+}
+
+// The member's time zone as an IANA name, such as `Europe/Prague`, or null when it isn't known. Absent on a pending invitation.
+func (o LookupTeamMemberResultOutput) TimeZone() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupTeamMemberResult) string { return v.TimeZone }).(pulumi.StringOutput)
 }
 
 func init() {

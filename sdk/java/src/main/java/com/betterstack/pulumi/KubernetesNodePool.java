@@ -14,9 +14,9 @@ import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import java.lang.Integer;
-import java.lang.Object;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import javax.annotation.Nullable;
 
 /**
@@ -49,13 +49,13 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var example = new KubernetesCluster("example", KubernetesClusterArgs.builder()
- *             .name("example")
+ *             .name("bookstore-k8s")
  *             .teamId("t123")
  *             .build());
  * 
  *         var exampleKubernetesNodePool = new KubernetesNodePool("exampleKubernetesNodePool", KubernetesNodePoolArgs.builder()
  *             .kubernetesClusterId(example.id())
- *             .name("example")
+ *             .name("workers")
  *             .serverType("AM2")
  *             .build());
  * 
@@ -97,14 +97,14 @@ public class KubernetesNodePool extends com.pulumi.resources.CustomResource {
      * The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
      * 
      */
-    @Export(name="labels", refs={Object.class}, tree="[0]")
-    private Output<Object> labels;
+    @Export(name="labels", refs={Map.class,String.class}, tree="[0,1,1]")
+    private Output<Map<String,String>> labels;
 
     /**
      * @return The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
      * 
      */
-    public Output<Object> labels() {
+    public Output<Map<String,String>> labels() {
         return this.labels;
     }
     /**
@@ -192,14 +192,14 @@ public class KubernetesNodePool extends com.pulumi.resources.CustomResource {
         return this.serverType;
     }
     /**
-     * The node pool&#39;s state. The node pool is ready when the cluster is &#39;running&#39; and every worker of the node pool is &#39;ready&#39;. &#39;active&#39;: The node pool isn&#39;t changing size. The node pool&#39;s workers can still be joining or being replaced. `scaling`: We&#39;re adding or removing workers to reach `nodeCount`. Scaling happens after you change `nodeCount`, or when the node pool has more or fewer workers than `nodeCount`. &#39;deleting&#39;: We&#39;re removing the node pool. &#39;destroyed&#39;: The node pool is deleted.
+     * The node pool&#39;s state. The node pool is ready when the cluster is &#39;running&#39; and every worker of the node pool is &#39;ready&#39;. &#39;active&#39;: The node pool isn&#39;t changing size. The node pool&#39;s workers can still be joining or being replaced. `scaling`: We&#39;re adding or removing workers to reach `nodeCount`. &#39;deleting&#39;: We&#39;re removing the node pool. &#39;destroyed&#39;: The node pool is deleted.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The node pool&#39;s state. The node pool is ready when the cluster is &#39;running&#39; and every worker of the node pool is &#39;ready&#39;. &#39;active&#39;: The node pool isn&#39;t changing size. The node pool&#39;s workers can still be joining or being replaced. `scaling`: We&#39;re adding or removing workers to reach `nodeCount`. Scaling happens after you change `nodeCount`, or when the node pool has more or fewer workers than `nodeCount`. &#39;deleting&#39;: We&#39;re removing the node pool. &#39;destroyed&#39;: The node pool is deleted.
+     * @return The node pool&#39;s state. The node pool is ready when the cluster is &#39;running&#39; and every worker of the node pool is &#39;ready&#39;. &#39;active&#39;: The node pool isn&#39;t changing size. The node pool&#39;s workers can still be joining or being replaced. `scaling`: We&#39;re adding or removing workers to reach `nodeCount`. &#39;deleting&#39;: We&#39;re removing the node pool. &#39;destroyed&#39;: The node pool is deleted.
      * 
      */
     public Output<String> status() {

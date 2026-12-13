@@ -48,13 +48,13 @@ export interface GetSshKeyResult {
      */
     readonly id: string;
     /**
-     * The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+     * The type of the key, such as `ssh-ed25519`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
      */
     readonly keyType: string;
     /**
      * Your own tags, as string keys and values. At most 10.
      */
-    readonly metadata: any;
+    readonly metadata: {[key: string]: string};
     /**
      * One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key.
      */

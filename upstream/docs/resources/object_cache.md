@@ -31,7 +31,6 @@ resource "betterstack_object_cache" "example" {
 - `name` (String) The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't `failed` or `destroyed`.
 - `type` (String) The object cache's type, such as `OP100`.
 - `buckets` (Attributes List) The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys. (see [below for nested schema](#nestedatt--buckets))
-- `team_id` (String, Forces replacement) The ID of the team that owns the object cache. Can't be changed after the object cache is created.
 
 ### Optional
 
@@ -42,7 +41,7 @@ resource "betterstack_object_cache" "example" {
 - `cache_ttl_seconds` (Number) How long we keep an object in the cache, in seconds, from 60 to 2592000. Defaults to `86400`.
 - `listing_cache_ttl_seconds` (Number) How long we keep a bucket listing in the cache, in seconds, from 0 to 86400. `0` turns listing caching off. Defaults to `0`.
 - `fsync` (Boolean) Whether a write waits until your storage provider has stored the object. With `false`, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to `true`.
-- `metadata` (Dynamic, Computed) Your own tags, as string keys and values. At most 10. An update replaces every tag.
+- `metadata` (Map of String, Computed) Your own tags, as string keys and values. At most 10. An update replaces every tag.
 - `public_access` (Boolean) Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to `false`.
 - `public_ipv4` (Boolean, Forces replacement) Whether the object cache has a public IPv4 address. Can't be changed after the object cache is created. Defaults to `false`.
 - `placement_group_id` (String, Forces replacement) The ID of your placement group the object cache was created in, or `null` when the object cache is in none. Can't be changed after the object cache is created.
@@ -51,6 +50,7 @@ resource "betterstack_object_cache" "example" {
 - `term` (String) The billing term. A change applies at once, from `monthly` to `annual` or back. Billing ends the current term and starts the new one. Defaults to `monthly`.
   - `monthly`: Billed each month.
   - `annual`: Paid for a year at a time.
+- `team_id` (String, Forces replacement) The ID of the team that owns the object cache. Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the object cache is created.
 
 ### Read-Only
 

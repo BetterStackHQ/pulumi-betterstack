@@ -16,6 +16,10 @@ public final class PostgresUserSummary {
     private @Nullable String createdAt;
     private @Nullable Boolean defaultUser;
     private @Nullable String id;
+    /**
+     * @return The user&#39;s access to each database, as a database name mapped to &#39;none&#39;, &#39;read&#39;, &#39;read_write&#39; or &#39;all&#39;.
+     * 
+     */
     private @Nullable Map<String,String> privileges;
     private @Nullable String username;
 
@@ -29,6 +33,10 @@ public final class PostgresUserSummary {
     public Optional<String> id() {
         return Optional.ofNullable(this.id);
     }
+    /**
+     * @return The user&#39;s access to each database, as a database name mapped to &#39;none&#39;, &#39;read&#39;, &#39;read_write&#39; or &#39;all&#39;.
+     * 
+     */
     public Map<String,String> privileges() {
         return this.privileges == null ? Map.of() : this.privileges;
     }

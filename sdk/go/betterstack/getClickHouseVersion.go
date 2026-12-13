@@ -52,13 +52,13 @@ func GetClickHouseVersion(ctx *pulumi.Context, args *GetClickHouseVersionArgs, o
 
 // A collection of arguments for invoking getClickHouseVersion.
 type GetClickHouseVersionArgs struct {
-	// The ClickHouse LTS version as major and minor, such as `26.8`. We install its latest patch release and keep it updated.
+	// The ClickHouse LTS version as major and minor, such as `26.8`.
 	EngineVersion string `pulumi:"engineVersion"`
 }
 
 // A collection of values returned by getClickHouseVersion.
 type GetClickHouseVersionResult struct {
-	// The ClickHouse LTS version as major and minor, such as `26.8`. We install its latest patch release and keep it updated.
+	// The ClickHouse LTS version as major and minor, such as `26.8`.
 	EngineVersion string `pulumi:"engineVersion"`
 	// Whether a new instance gets this version when you leave out `engineVersion`.
 	Latest bool `pulumi:"latest"`
@@ -71,7 +71,7 @@ func GetClickHouseVersionOutput(ctx *pulumi.Context, args GetClickHouseVersionOu
 
 // A collection of arguments for invoking getClickHouseVersion.
 type GetClickHouseVersionOutputArgs struct {
-	// The ClickHouse LTS version as major and minor, such as `26.8`. We install its latest patch release and keep it updated.
+	// The ClickHouse LTS version as major and minor, such as `26.8`.
 	EngineVersion pulumi.StringInput `pulumi:"engineVersion"`
 }
 
@@ -94,7 +94,7 @@ func (o GetClickHouseVersionResultOutput) ToGetClickHouseVersionResultOutputWith
 	return o
 }
 
-// The ClickHouse LTS version as major and minor, such as `26.8`. We install its latest patch release and keep it updated.
+// The ClickHouse LTS version as major and minor, such as `26.8`.
 func (o GetClickHouseVersionResultOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClickHouseVersionResult) string { return v.EngineVersion }).(pulumi.StringOutput)
 }

@@ -11,9 +11,9 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Boolean;
 import java.lang.Integer;
-import java.lang.Object;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -178,13 +178,13 @@ public final class ClickHouseState extends com.pulumi.resources.ResourceArgs {
      * 
      */
     @Import(name="metadata")
-    private @Nullable Output<Object> metadata;
+    private @Nullable Output<Map<String,String>> metadata;
 
     /**
      * @return Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      * 
      */
-    public Optional<Output<Object>> metadata() {
+    public Optional<Output<Map<String,String>>> metadata() {
         return Optional.ofNullable(this.metadata);
     }
 
@@ -234,14 +234,14 @@ public final class ClickHouseState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The instance&#39;s state. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: The instance works, but needs attention. `statusMessage` says why. &#39;rescaling&#39;: We&#39;re changing the type. When the change doesn&#39;t complete, the instance returns to &#39;running&#39; with a `statusMessage`. &#39;upgrading&#39;: We&#39;re upgrading the ClickHouse version. The upgrade is done when the instance is &#39;running&#39; on the new `engineVersion`. When the instance is &#39;running&#39; on the old version with a `statusMessage`, the upgrade failed. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. The instance is &#39;running&#39; again once ClickHouse responds to queries. &#39;failed&#39;: The instance couldn&#39;t be created or recovered. A failed instance stays in this state. &#39;destroyed&#39;: The instance is deleted.
+     * The instance&#39;s state. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: The instance works, but needs attention. `statusMessage` says why. &#39;rescaling&#39;: We&#39;re changing the type. When the change doesn&#39;t complete, the instance returns to &#39;running&#39; with a `statusMessage`. &#39;upgrading&#39;: We&#39;re upgrading the ClickHouse version. The upgrade is done when the instance is &#39;running&#39; on the new `engineVersion`. When the instance is &#39;running&#39; on the old version with a `statusMessage`, the upgrade failed. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. &#39;failed&#39;: The instance couldn&#39;t be created or recovered. A failed instance stays in this state. &#39;destroyed&#39;: The instance is deleted.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The instance&#39;s state. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: The instance works, but needs attention. `statusMessage` says why. &#39;rescaling&#39;: We&#39;re changing the type. When the change doesn&#39;t complete, the instance returns to &#39;running&#39; with a `statusMessage`. &#39;upgrading&#39;: We&#39;re upgrading the ClickHouse version. The upgrade is done when the instance is &#39;running&#39; on the new `engineVersion`. When the instance is &#39;running&#39; on the old version with a `statusMessage`, the upgrade failed. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. The instance is &#39;running&#39; again once ClickHouse responds to queries. &#39;failed&#39;: The instance couldn&#39;t be created or recovered. A failed instance stays in this state. &#39;destroyed&#39;: The instance is deleted.
+     * @return The instance&#39;s state. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: The instance works, but needs attention. `statusMessage` says why. &#39;rescaling&#39;: We&#39;re changing the type. When the change doesn&#39;t complete, the instance returns to &#39;running&#39; with a `statusMessage`. &#39;upgrading&#39;: We&#39;re upgrading the ClickHouse version. The upgrade is done when the instance is &#39;running&#39; on the new `engineVersion`. When the instance is &#39;running&#39; on the old version with a `statusMessage`, the upgrade failed. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. &#39;failed&#39;: The instance couldn&#39;t be created or recovered. A failed instance stays in this state. &#39;destroyed&#39;: The instance is deleted.
      * 
      */
     public Optional<Output<String>> status() {
@@ -264,14 +264,14 @@ public final class ClickHouseState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can&#39;t be changed after the instance is created.
+     * The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none. Can&#39;t be changed after the instance is created.
      * 
      */
     @Import(name="teamId")
     private @Nullable Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can&#39;t be changed after the instance is created.
+     * @return The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none. Can&#39;t be changed after the instance is created.
      * 
      */
     public Optional<Output<String>> teamId() {
@@ -644,7 +644,7 @@ public final class ClickHouseState extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder metadata(@Nullable Output<Object> metadata) {
+        public Builder metadata(@Nullable Output<Map<String,String>> metadata) {
             $.metadata = metadata;
             return this;
         }
@@ -655,7 +655,7 @@ public final class ClickHouseState extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder metadata(Object metadata) {
+        public Builder metadata(Map<String,String> metadata) {
             return metadata(Output.of(metadata));
         }
 
@@ -733,7 +733,7 @@ public final class ClickHouseState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The instance&#39;s state. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: The instance works, but needs attention. `statusMessage` says why. &#39;rescaling&#39;: We&#39;re changing the type. When the change doesn&#39;t complete, the instance returns to &#39;running&#39; with a `statusMessage`. &#39;upgrading&#39;: We&#39;re upgrading the ClickHouse version. The upgrade is done when the instance is &#39;running&#39; on the new `engineVersion`. When the instance is &#39;running&#39; on the old version with a `statusMessage`, the upgrade failed. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. The instance is &#39;running&#39; again once ClickHouse responds to queries. &#39;failed&#39;: The instance couldn&#39;t be created or recovered. A failed instance stays in this state. &#39;destroyed&#39;: The instance is deleted.
+         * @param status The instance&#39;s state. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: The instance works, but needs attention. `statusMessage` says why. &#39;rescaling&#39;: We&#39;re changing the type. When the change doesn&#39;t complete, the instance returns to &#39;running&#39; with a `statusMessage`. &#39;upgrading&#39;: We&#39;re upgrading the ClickHouse version. The upgrade is done when the instance is &#39;running&#39; on the new `engineVersion`. When the instance is &#39;running&#39; on the old version with a `statusMessage`, the upgrade failed. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. &#39;failed&#39;: The instance couldn&#39;t be created or recovered. A failed instance stays in this state. &#39;destroyed&#39;: The instance is deleted.
          * 
          * @return builder
          * 
@@ -744,7 +744,7 @@ public final class ClickHouseState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The instance&#39;s state. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: The instance works, but needs attention. `statusMessage` says why. &#39;rescaling&#39;: We&#39;re changing the type. When the change doesn&#39;t complete, the instance returns to &#39;running&#39; with a `statusMessage`. &#39;upgrading&#39;: We&#39;re upgrading the ClickHouse version. The upgrade is done when the instance is &#39;running&#39; on the new `engineVersion`. When the instance is &#39;running&#39; on the old version with a `statusMessage`, the upgrade failed. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. The instance is &#39;running&#39; again once ClickHouse responds to queries. &#39;failed&#39;: The instance couldn&#39;t be created or recovered. A failed instance stays in this state. &#39;destroyed&#39;: The instance is deleted.
+         * @param status The instance&#39;s state. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: The instance works, but needs attention. `statusMessage` says why. &#39;rescaling&#39;: We&#39;re changing the type. When the change doesn&#39;t complete, the instance returns to &#39;running&#39; with a `statusMessage`. &#39;upgrading&#39;: We&#39;re upgrading the ClickHouse version. The upgrade is done when the instance is &#39;running&#39; on the new `engineVersion`. When the instance is &#39;running&#39; on the old version with a `statusMessage`, the upgrade failed. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. &#39;failed&#39;: The instance couldn&#39;t be created or recovered. A failed instance stays in this state. &#39;destroyed&#39;: The instance is deleted.
          * 
          * @return builder
          * 
@@ -775,7 +775,7 @@ public final class ClickHouseState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can&#39;t be changed after the instance is created.
+         * @param teamId The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none. Can&#39;t be changed after the instance is created.
          * 
          * @return builder
          * 
@@ -786,7 +786,7 @@ public final class ClickHouseState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can&#39;t be changed after the instance is created.
+         * @param teamId The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none. Can&#39;t be changed after the instance is created.
          * 
          * @return builder
          * 

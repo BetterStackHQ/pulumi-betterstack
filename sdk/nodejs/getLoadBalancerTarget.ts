@@ -60,7 +60,7 @@ export interface GetLoadBalancerTargetResult {
     /**
      * The tags a server must have to receive traffic, as string pairs. A server must have every pair.
      */
-    readonly selector: any;
+    readonly selector: {[key: string]: string};
     /**
      * The ID of the server to send traffic to.
      */

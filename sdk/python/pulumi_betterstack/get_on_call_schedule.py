@@ -27,7 +27,7 @@ class GetOnCallScheduleResult:
     """
     A collection of values returned by getOnCallSchedule.
     """
-    def __init__(__self__, default_schedule=None, id=None, name=None, on_call_users=None, shifts=None, slack_group_handle=None, slack_groups=None, team_id=None, team_name=None, use_existing_slack_group=None):
+    def __init__(__self__, default_schedule=None, id=None, name=None, on_call_users=None, shifts=None, slack_group_handle=None, slack_groups=None, team_id=None, team_name=None, use_existing_slack_group=None, web_url=None):
         if default_schedule and not isinstance(default_schedule, bool):
             raise TypeError("Expected argument 'default_schedule' to be a bool")
         pulumi.set(__self__, "default_schedule", default_schedule)
@@ -58,6 +58,9 @@ class GetOnCallScheduleResult:
         if use_existing_slack_group and not isinstance(use_existing_slack_group, bool):
             raise TypeError("Expected argument 'use_existing_slack_group' to be a bool")
         pulumi.set(__self__, "use_existing_slack_group", use_existing_slack_group)
+        if web_url and not isinstance(web_url, str):
+            raise TypeError("Expected argument 'web_url' to be a str")
+        pulumi.set(__self__, "web_url", web_url)
 
     @_builtins.property
     @pulumi.getter(name="defaultSchedule")
@@ -109,6 +112,11 @@ class GetOnCallScheduleResult:
     def use_existing_slack_group(self) -> _builtins.bool:
         return pulumi.get(self, "use_existing_slack_group")
 
+    @_builtins.property
+    @pulumi.getter(name="webUrl")
+    def web_url(self) -> _builtins.str:
+        return pulumi.get(self, "web_url")
+
 
 class AwaitableGetOnCallScheduleResult(GetOnCallScheduleResult):
     # pylint: disable=using-constant-test
@@ -125,7 +133,8 @@ class AwaitableGetOnCallScheduleResult(GetOnCallScheduleResult):
             slack_groups=self.slack_groups,
             team_id=self.team_id,
             team_name=self.team_name,
-            use_existing_slack_group=self.use_existing_slack_group)
+            use_existing_slack_group=self.use_existing_slack_group,
+            web_url=self.web_url)
 
 
 def get_on_call_schedule(id: Optional[_builtins.str] = None,
@@ -165,7 +174,8 @@ def get_on_call_schedule(id: Optional[_builtins.str] = None,
         slack_groups=pulumi.get(__ret__, 'slack_groups'),
         team_id=pulumi.get(__ret__, 'team_id'),
         team_name=pulumi.get(__ret__, 'team_name'),
-        use_existing_slack_group=pulumi.get(__ret__, 'use_existing_slack_group'))
+        use_existing_slack_group=pulumi.get(__ret__, 'use_existing_slack_group'),
+        web_url=pulumi.get(__ret__, 'web_url'))
 def get_on_call_schedule_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                 name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                 team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
@@ -202,4 +212,5 @@ def get_on_call_schedule_output(id: pulumi.Input[Optional[Optional[_builtins.str
         slack_groups=pulumi.get(__response__, 'slack_groups'),
         team_id=pulumi.get(__response__, 'team_id'),
         team_name=pulumi.get(__response__, 'team_name'),
-        use_existing_slack_group=pulumi.get(__response__, 'use_existing_slack_group')))
+        use_existing_slack_group=pulumi.get(__response__, 'use_existing_slack_group'),
+        web_url=pulumi.get(__response__, 'web_url')))

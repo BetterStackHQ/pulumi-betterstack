@@ -78,7 +78,7 @@ type LookupServerPoolResult struct {
 	MaxSize int `pulumi:"maxSize"`
 	// The fewest spare servers the pool keeps, from 0 up to `maxSize`.
 	MinSize int `pulumi:"minSize"`
-	// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+	// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
 	Name string `pulumi:"name"`
 	// Whether the spare servers get a public IPv4 address. A server without one has only IPv6.
 	PublicIpv4 bool `pulumi:"publicIpv4"`
@@ -183,7 +183,7 @@ func (o LookupServerPoolResultOutput) MinSize() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupServerPoolResult) int { return v.MinSize }).(pulumi.IntOutput)
 }
 
-// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
 func (o LookupServerPoolResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServerPoolResult) string { return v.Name }).(pulumi.StringOutput)
 }

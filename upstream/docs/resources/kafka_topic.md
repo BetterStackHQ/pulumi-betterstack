@@ -19,14 +19,14 @@ provider "betterstack" {
 }
 
 resource "betterstack_kafka" "example" {
-  name    = "example"
+  name    = "events-stream"
   type    = "KA1"
   team_id = "t123"
 }
 
 resource "betterstack_kafka_topic" "example" {
   kafka_id = betterstack_kafka.example.id
-  name     = "example"
+  name     = "orders"
 }
 ```
 
@@ -59,7 +59,7 @@ This object lives under a parent collection, so its parent is part of its addres
 - `id` (String) The ID of this Kafka topic.
 - `id` (String) The topic's ID, a UUID. Get, update and delete a topic by this ID, never by its name.
 - `replication_factor` (Number) The number of copies of each partition, the same as the cluster's number of brokers.
-- `budget_bytes` (Number) The most disk space the topic can use on each broker, in bytes. The budget is `partitions` times `retention_bytes`, plus one segment for each partition.
+- `budget_bytes` (Number) The most disk space the topic can use on each broker, in bytes.
 - `created_at` (String (RFC 3339)) When the topic was created.
 - `updated_at` (String (RFC 3339)) When the topic was last updated.
 

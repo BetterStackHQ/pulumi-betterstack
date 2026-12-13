@@ -19,7 +19,7 @@ provider "betterstack" {
 }
 
 resource "betterstack_load_balancer" "example" {
-  name    = "example"
+  name    = "web-balancer"
   type    = "LB1"
   team_id = "t123"
 }
@@ -48,7 +48,7 @@ This object lives under a parent collection, so its parent is part of its addres
 ### Optional
 
 - `server_id` (String, Forces replacement) The ID of the server to send traffic to. The server must be in the load balancer's team. A load balancer can have each server as a target once.
-- `selector` (Dynamic, Forces replacement) The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can't be empty.
+- `selector` (Map of String, Forces replacement) The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can't be empty.
 - `use_private_ip` (Boolean, Forces replacement) Whether to send traffic to the servers' private IP on a network they share with the load balancer, instead of their public IP. Defaults to `false`.
 
 ### Read-Only

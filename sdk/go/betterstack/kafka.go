@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A managed Kafka cluster with one or three brokers, running in KRaft mode.
+// A managed Kafka cluster with one or three brokers.
 //
 // > Destroying a Kafka cluster deletes its data for good, so `deletionProtection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `deletionProtection` to false and run pulumi up.
 //
@@ -31,7 +31,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.NewKafka(ctx, "example", &betterstack.KafkaArgs{
-//				Name:   pulumi.String("example"),
+//				Name:   pulumi.String("events-stream"),
 //				Type:   pulumi.String("KA1"),
 //				TeamId: pulumi.String("t123"),
 //			})
@@ -77,7 +77,7 @@ type Kafka struct {
 	// The most partitions the cluster's type allows across all topics.
 	MaxPartitions pulumi.IntOutput `pulumi:"maxPartitions"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag.
-	Metadata pulumi.AnyOutput `pulumi:"metadata"`
+	Metadata pulumi.StringMapOutput `pulumi:"metadata"`
 	// The number of copies that must confirm a write, '1' with one broker and '2' with three.
 	MinInsyncReplicas pulumi.IntOutput `pulumi:"minInsyncReplicas"`
 	// The cluster's name, at most 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
@@ -96,9 +96,9 @@ type Kafka struct {
 	StatusMessage pulumi.StringOutput `pulumi:"statusMessage"`
 	// The storage budget of each broker, in bytes. All topics together must fit in it.
 	StorageBudgetBytes pulumi.IntOutput `pulumi:"storageBudgetBytes"`
-	// The storage your topics reserve, in bytes. Each topic reserves its `retentionBytes` times its number of partitions, plus one segment for each partition.
+	// The storage your topics reserve, in bytes.
 	StorageBudgetUsedBytes pulumi.IntOutput `pulumi:"storageBudgetUsedBytes"`
-	// The ID of the team that owns the cluster. Can't be changed after the cluster is created.
+	// The ID of the team that owns the cluster. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the cluster is created.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringOutput `pulumi:"term"`
@@ -123,9 +123,6 @@ func NewKafka(ctx *pulumi.Context,
 
 	if args.Name == nil {
 		return nil, errors.New("invalid value for required argument 'Name'")
-	}
-	if args.TeamId == nil {
-		return nil, errors.New("invalid value for required argument 'TeamId'")
 	}
 	if args.Type == nil {
 		return nil, errors.New("invalid value for required argument 'Type'")
@@ -174,7 +171,7 @@ type kafkaState struct {
 	// The most partitions the cluster's type allows across all topics.
 	MaxPartitions *int `pulumi:"maxPartitions"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// The number of copies that must confirm a write, '1' with one broker and '2' with three.
 	MinInsyncReplicas *int `pulumi:"minInsyncReplicas"`
 	// The cluster's name, at most 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
@@ -193,9 +190,9 @@ type kafkaState struct {
 	StatusMessage *string `pulumi:"statusMessage"`
 	// The storage budget of each broker, in bytes. All topics together must fit in it.
 	StorageBudgetBytes *int `pulumi:"storageBudgetBytes"`
-	// The storage your topics reserve, in bytes. Each topic reserves its `retentionBytes` times its number of partitions, plus one segment for each partition.
+	// The storage your topics reserve, in bytes.
 	StorageBudgetUsedBytes *int `pulumi:"storageBudgetUsedBytes"`
-	// The ID of the team that owns the cluster. Can't be changed after the cluster is created.
+	// The ID of the team that owns the cluster. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the cluster is created.
 	TeamId *string `pulumi:"teamId"`
 	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
@@ -233,7 +230,7 @@ type KafkaState struct {
 	// The most partitions the cluster's type allows across all topics.
 	MaxPartitions pulumi.IntPtrInput
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// The number of copies that must confirm a write, '1' with one broker and '2' with three.
 	MinInsyncReplicas pulumi.IntPtrInput
 	// The cluster's name, at most 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
@@ -252,9 +249,9 @@ type KafkaState struct {
 	StatusMessage pulumi.StringPtrInput
 	// The storage budget of each broker, in bytes. All topics together must fit in it.
 	StorageBudgetBytes pulumi.IntPtrInput
-	// The storage your topics reserve, in bytes. Each topic reserves its `retentionBytes` times its number of partitions, plus one segment for each partition.
+	// The storage your topics reserve, in bytes.
 	StorageBudgetUsedBytes pulumi.IntPtrInput
-	// The ID of the team that owns the cluster. Can't be changed after the cluster is created.
+	// The ID of the team that owns the cluster. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the cluster is created.
 	TeamId pulumi.StringPtrInput
 	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
@@ -284,15 +281,15 @@ type kafkaArgs struct {
 	// The IDs of the firewalls attached to every broker. A cluster can have one firewall.
 	FirewallIds []string `pulumi:"firewallIds"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// The cluster's name, at most 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
 	Name string `pulumi:"name"`
 	// The IDs of your networks attached to every broker.
 	NetworkIds []string `pulumi:"networkIds"`
 	// Whether the cluster also has public endpoints. Clients connect with TLS and SCRAM on both the private and the public endpoints.
 	PublicAccess *bool `pulumi:"publicAccess"`
-	// The ID of the team that owns the cluster. Can't be changed after the cluster is created.
-	TeamId string `pulumi:"teamId"`
+	// The ID of the team that owns the cluster. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the cluster is created.
+	TeamId *string `pulumi:"teamId"`
 	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
 	// The cluster's type, such as `KA1`.
@@ -310,15 +307,15 @@ type KafkaArgs struct {
 	// The IDs of the firewalls attached to every broker. A cluster can have one firewall.
 	FirewallIds pulumi.StringArrayInput
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// The cluster's name, at most 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
 	Name pulumi.StringInput
 	// The IDs of your networks attached to every broker.
 	NetworkIds pulumi.StringArrayInput
 	// Whether the cluster also has public endpoints. Clients connect with TLS and SCRAM on both the private and the public endpoints.
 	PublicAccess pulumi.BoolPtrInput
-	// The ID of the team that owns the cluster. Can't be changed after the cluster is created.
-	TeamId pulumi.StringInput
+	// The ID of the team that owns the cluster. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the cluster is created.
+	TeamId pulumi.StringPtrInput
 	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
 	// The cluster's type, such as `KA1`.
@@ -463,8 +460,8 @@ func (o KafkaOutput) MaxPartitions() pulumi.IntOutput {
 }
 
 // Your own tags, as string keys and values. At most 10. An update replaces every tag.
-func (o KafkaOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v *Kafka) pulumi.AnyOutput { return v.Metadata }).(pulumi.AnyOutput)
+func (o KafkaOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *Kafka) pulumi.StringMapOutput { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 // The number of copies that must confirm a write, '1' with one broker and '2' with three.
@@ -512,12 +509,12 @@ func (o KafkaOutput) StorageBudgetBytes() pulumi.IntOutput {
 	return o.ApplyT(func(v *Kafka) pulumi.IntOutput { return v.StorageBudgetBytes }).(pulumi.IntOutput)
 }
 
-// The storage your topics reserve, in bytes. Each topic reserves its `retentionBytes` times its number of partitions, plus one segment for each partition.
+// The storage your topics reserve, in bytes.
 func (o KafkaOutput) StorageBudgetUsedBytes() pulumi.IntOutput {
 	return o.ApplyT(func(v *Kafka) pulumi.IntOutput { return v.StorageBudgetUsedBytes }).(pulumi.IntOutput)
 }
 
-// The ID of the team that owns the cluster. Can't be changed after the cluster is created.
+// The ID of the team that owns the cluster. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the cluster is created.
 func (o KafkaOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Kafka) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }

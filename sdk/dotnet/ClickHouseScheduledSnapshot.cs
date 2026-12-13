@@ -24,7 +24,7 @@ namespace Pulumi.BetterStack
     /// {
     ///     var example = new BetterStack.ClickHouse("example", new()
     ///     {
-    ///         Name = "example",
+    ///         Name = "web-analytics",
     ///         Type = "CH1",
     ///         TeamId = "t123",
     ///     });
@@ -76,7 +76,7 @@ namespace Pulumi.BetterStack
         public Output<string> LastRunAt { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the server that runs the instance.
+        /// The ID of the server the schedule's snapshots are taken from.
         /// </summary>
         [Output("serverId")]
         public Output<string> ServerId { get; private set; } = null!;
@@ -179,7 +179,7 @@ namespace Pulumi.BetterStack
         public Input<string>? LastRunAt { get; set; }
 
         /// <summary>
-        /// The ID of the server that runs the instance.
+        /// The ID of the server the schedule's snapshots are taken from.
         /// </summary>
         [Input("serverId")]
         public Input<string>? ServerId { get; set; }

@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
     /// {
     ///     var example = new BetterStack.Valkey("example", new()
     ///     {
-    ///         Name = "example",
+    ///         Name = "web-cache",
     ///         Type = "VK1",
     ///         TeamId = "t123",
     ///     });
@@ -109,7 +109,7 @@ namespace Pulumi.BetterStack
         /// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         /// </summary>
         [Output("metadata")]
-        public Output<object> Metadata { get; private set; } = null!;
+        public Output<ImmutableDictionary<string, string>> Metadata { get; private set; } = null!;
 
         /// <summary>
         /// The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't 'destroyed' or 'failed'.
@@ -154,7 +154,7 @@ namespace Pulumi.BetterStack
         public Output<string> StatusMessage { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the instance. Can't be changed after the instance is created.
+        /// The ID of the team that owns the instance. Defaults to the provider's `TeamId`. Required when the provider has none. Can't be changed after the instance is created.
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
@@ -260,11 +260,17 @@ namespace Pulumi.BetterStack
             set => _firewallIds = value;
         }
 
+        [Input("metadata")]
+        private InputMap<string>? _metadata;
+
         /// <summary>
         /// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         /// </summary>
-        [Input("metadata")]
-        public Input<object>? Metadata { get; set; }
+        public InputMap<string> Metadata
+        {
+            get => _metadata ?? (_metadata = new InputMap<string>());
+            set => _metadata = value;
+        }
 
         /// <summary>
         /// The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't 'destroyed' or 'failed'.
@@ -303,10 +309,10 @@ namespace Pulumi.BetterStack
         public Input<int>? ReplicaCount { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the instance. Can't be changed after the instance is created.
+        /// The ID of the team that owns the instance. Defaults to the provider's `TeamId`. Required when the provider has none. Can't be changed after the instance is created.
         /// </summary>
-        [Input("teamId", required: true)]
-        public Input<string> TeamId { get; set; } = null!;
+        [Input("teamId")]
+        public Input<string>? TeamId { get; set; }
 
         /// <summary>
         /// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
@@ -406,11 +412,17 @@ namespace Pulumi.BetterStack
             set => _members = value;
         }
 
+        [Input("metadata")]
+        private InputMap<string>? _metadata;
+
         /// <summary>
         /// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         /// </summary>
-        [Input("metadata")]
-        public Input<object>? Metadata { get; set; }
+        public InputMap<string> Metadata
+        {
+            get => _metadata ?? (_metadata = new InputMap<string>());
+            set => _metadata = value;
+        }
 
         /// <summary>
         /// The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't 'destroyed' or 'failed'.
@@ -461,7 +473,7 @@ namespace Pulumi.BetterStack
         public Input<string>? StatusMessage { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the instance. Can't be changed after the instance is created.
+        /// The ID of the team that owns the instance. Defaults to the provider's `TeamId`. Required when the provider has none. Can't be changed after the instance is created.
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }

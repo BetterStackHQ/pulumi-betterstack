@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetKafkaTopicResult {
     /**
-     * @return The most disk space the topic can use on each broker, in bytes. The budget is `partitions` times `retentionBytes`, plus one segment for each partition.
+     * @return The most disk space the topic can use on each broker, in bytes.
      * 
      */
     private Integer budgetBytes;
@@ -80,7 +80,7 @@ public final class GetKafkaTopicResult {
 
     private GetKafkaTopicResult() {}
     /**
-     * @return The most disk space the topic can use on each broker, in bytes. The budget is `partitions` times `retentionBytes`, plus one segment for each partition.
+     * @return The most disk space the topic can use on each broker, in bytes.
      * 
      */
     public Integer budgetBytes() {

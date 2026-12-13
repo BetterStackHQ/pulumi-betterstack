@@ -141,14 +141,14 @@ public final class IncidentsAmazonSnsIntegrationArgs extends com.pulumi.resource
     }
 
     /**
-     * ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+     * ID of the escalation policy for alerts, or null to alert the current on-call person directly.
      * 
      */
     @Import(name="escalationPolicyId")
     private @Nullable Output<String> escalationPolicyId;
 
     /**
-     * @return ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+     * @return ID of the escalation policy for alerts, or null to alert the current on-call person directly.
      * 
      */
     public Optional<Output<String>> escalationPolicyId() {
@@ -336,14 +336,14 @@ public final class IncidentsAmazonSnsIntegrationArgs extends com.pulumi.resource
     }
 
     /**
-     * How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn&#39;t &#39;unused&#39;.
+     * How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn&#39;t &#39;unused&#39;.
      * 
      */
     @Import(name="startedAlertIdField")
     private @Nullable Output<IncidentsAmazonSnsIntegrationStartedAlertIdFieldArgs> startedAlertIdField;
 
     /**
-     * @return How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn&#39;t &#39;unused&#39;.
+     * @return How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn&#39;t &#39;unused&#39;.
      * 
      */
     public Optional<Output<IncidentsAmazonSnsIntegrationStartedAlertIdFieldArgs>> startedAlertIdField() {
@@ -652,7 +652,7 @@ public final class IncidentsAmazonSnsIntegrationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param escalationPolicyId ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+         * @param escalationPolicyId ID of the escalation policy for alerts, or null to alert the current on-call person directly.
          * 
          * @return builder
          * 
@@ -663,7 +663,7 @@ public final class IncidentsAmazonSnsIntegrationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param escalationPolicyId ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+         * @param escalationPolicyId ID of the escalation policy for alerts, or null to alert the current on-call person directly.
          * 
          * @return builder
          * 
@@ -985,7 +985,7 @@ public final class IncidentsAmazonSnsIntegrationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param startedAlertIdField How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn&#39;t &#39;unused&#39;.
+         * @param startedAlertIdField How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn&#39;t &#39;unused&#39;.
          * 
          * @return builder
          * 
@@ -996,7 +996,7 @@ public final class IncidentsAmazonSnsIntegrationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param startedAlertIdField How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn&#39;t &#39;unused&#39;.
+         * @param startedAlertIdField How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn&#39;t &#39;unused&#39;.
          * 
          * @return builder
          * 

@@ -14,7 +14,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getScheduledSnapshot({
- *     serverId: "12345",
+ *     serverId: "7e297181-f678-4b87-a2cf-704540457066",
  * });
  * ```
  *
@@ -58,7 +58,7 @@ export interface GetScheduledSnapshotResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getScheduledSnapshot({
- *     serverId: "12345",
+ *     serverId: "7e297181-f678-4b87-a2cf-704540457066",
  * });
  * ```
  *

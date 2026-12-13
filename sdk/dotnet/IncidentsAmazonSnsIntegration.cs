@@ -92,8 +92,6 @@ namespace Pulumi.BetterStack
     /// 
     /// &gt; The `CauseField`, `TitleField`, `StartedAlertIdField`, `AcknowledgedAlertIdField` and `ResolvedAlertIdField` attributes each hold one extraction field, as an object or null. `OtherStartedFields`, `OtherAcknowledgedFields`, `OtherResolvedFields`, `StartedRules`, `AcknowledgedRules` and `ResolvedRules` are lists. Each list is the complete set for its event, and sending one replaces the current list.
     /// 
-    /// &gt; The receiving URL has the form `/api/v1/incoming-webhook/:token`. A new integration extracts the cause and alert ID from the message body, and the title from the SNS Subject. `TopicArn` and `SubscriptionState` are read-only.
-    /// 
     /// &gt; Sending `Metadata` replaces all of the integration's metadata keys, including keys added through the metadata endpoints at `/api/v4/metadata`. Leave `Metadata` out to keep it unchanged, or send `{}` to clear it. Set an integration's metadata either here or through the metadata endpoints, not both.
     /// 
     /// ## Import
@@ -156,7 +154,7 @@ namespace Pulumi.BetterStack
         public Output<bool> Email { get; private set; } = null!;
 
         /// <summary>
-        /// ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        /// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         /// </summary>
         [Output("escalationPolicyId")]
         public Output<string?> EscalationPolicyId { get; private set; } = null!;
@@ -252,7 +250,7 @@ namespace Pulumi.BetterStack
         public Output<bool> Sms { get; private set; } = null!;
 
         /// <summary>
-        /// How to extract the alert ID from the notification that starts an incident, with the same keys as `CauseField`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `AcknowledgedRuleType` or `ResolvedRuleType` isn't 'unused'.
+        /// How to extract the alert ID from the notification that starts an incident, with the same keys as `CauseField`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `AcknowledgedRuleType` or `ResolvedRuleType` isn't 'unused'.
         /// </summary>
         [Output("startedAlertIdField")]
         public Output<Outputs.IncidentsAmazonSnsIntegrationStartedAlertIdField> StartedAlertIdField { get; private set; } = null!;
@@ -417,7 +415,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? Email { get; set; }
 
         /// <summary>
-        /// ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        /// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         /// </summary>
         [Input("escalationPolicyId")]
         public Input<string>? EscalationPolicyId { get; set; }
@@ -525,7 +523,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? Sms { get; set; }
 
         /// <summary>
-        /// How to extract the alert ID from the notification that starts an incident, with the same keys as `CauseField`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `AcknowledgedRuleType` or `ResolvedRuleType` isn't 'unused'.
+        /// How to extract the alert ID from the notification that starts an incident, with the same keys as `CauseField`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `AcknowledgedRuleType` or `ResolvedRuleType` isn't 'unused'.
         /// </summary>
         [Input("startedAlertIdField")]
         public Input<Inputs.IncidentsAmazonSnsIntegrationStartedAlertIdFieldArgs>? StartedAlertIdField { get; set; }
@@ -629,7 +627,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? Email { get; set; }
 
         /// <summary>
-        /// ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        /// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         /// </summary>
         [Input("escalationPolicyId")]
         public Input<string>? EscalationPolicyId { get; set; }
@@ -755,7 +753,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? Sms { get; set; }
 
         /// <summary>
-        /// How to extract the alert ID from the notification that starts an incident, with the same keys as `CauseField`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `AcknowledgedRuleType` or `ResolvedRuleType` isn't 'unused'.
+        /// How to extract the alert ID from the notification that starts an incident, with the same keys as `CauseField`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `AcknowledgedRuleType` or `ResolvedRuleType` isn't 'unused'.
         /// </summary>
         [Input("startedAlertIdField")]
         public Input<Inputs.IncidentsAmazonSnsIntegrationStartedAlertIdFieldGetArgs>? StartedAlertIdField { get; set; }

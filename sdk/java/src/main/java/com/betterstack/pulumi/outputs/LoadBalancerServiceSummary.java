@@ -82,7 +82,7 @@ public final class LoadBalancerServiceSummary {
      */
     private @Nullable Boolean stickySessions;
     /**
-     * @return The latest health of each target, updated about every 30 seconds.
+     * @return The latest health of each target.
      * 
      */
     private @Nullable List<LoadBalancerServiceSummaryTargetHealth> targetHealths;
@@ -185,7 +185,7 @@ public final class LoadBalancerServiceSummary {
         return Optional.ofNullable(this.stickySessions);
     }
     /**
-     * @return The latest health of each target, updated about every 30 seconds.
+     * @return The latest health of each target.
      * 
      */
     public List<LoadBalancerServiceSummaryTargetHealth> targetHealths() {

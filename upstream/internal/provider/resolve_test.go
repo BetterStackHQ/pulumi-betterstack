@@ -702,6 +702,13 @@ func TestATimeZoneConfiguredUnderItsOtherNamePlansNoChange(t *testing.T) {
 	if got := plan(types.StringValue("Tokyo"), types.StringValue("Europe/Prague")); got.ValueString() != "Europe/Prague" {
 		t.Fatalf("another zone must plan the change: %v", got)
 	}
+	// A legacy tzdb ID in the configuration names the zone a read returns under its current ID.
+	if got := plan(types.StringValue("Europe/Kyiv"), types.StringValue("Europe/Kiev")); got.ValueString() != "Europe/Kyiv" {
+		t.Fatalf("a legacy ID of the same zone must plan the state's ID: %v", got)
+	}
+	if got := plan(types.StringValue("Europe/Kyiv"), types.StringValue("Kyiv")); got.ValueString() != "Europe/Kyiv" {
+		t.Fatalf("a Rails name whose ID tzdb renamed must plan the state's ID: %v", got)
+	}
 	if got := plan(types.StringNull(), types.StringValue("Asia/Tokyo")); got.ValueString() != "Asia/Tokyo" {
 		t.Fatalf("a create must plan the configured zone: %v", got)
 	}

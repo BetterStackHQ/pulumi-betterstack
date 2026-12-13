@@ -3,7 +3,7 @@ provider "betterstack" {
 }
 
 resource "betterstack_load_balancer" "example" {
-  name    = "example"
+  name    = "web-balancer"
   type    = "LB1"
   team_id = "t123"
 }

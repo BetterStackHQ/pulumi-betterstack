@@ -23,7 +23,6 @@ __all__ = ['PostgresArgs', 'Postgres']
 class PostgresArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
-                 team_id: pulumi.Input[_builtins.str],
                  type: pulumi.Input[_builtins.str],
                  database: pulumi.Input[Optional[_builtins.str]] = None,
                  deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -31,18 +30,18 @@ class PostgresArgs:
                  firewall_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  idle_in_transaction_session_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  log_min_duration_statement: pulumi.Input[Optional[_builtins.int]] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  public_access: pulumi.Input[Optional[_builtins.bool]] = None,
                  replica_count: pulumi.Input[Optional[_builtins.int]] = None,
                  statement_timeout: pulumi.Input[Optional[_builtins.int]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  term: pulumi.Input[Optional[Union[_builtins.str, 'PostgresTerm']]] = None,
                  work_mem_mb: pulumi.Input[Optional[_builtins.int]] = None):
         """
         The set of arguments for constructing a Postgres resource.
 
         :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
         :param pulumi.Input[_builtins.str] type: The instance's type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
         :param pulumi.Input[_builtins.str] database: The name of the instance's first database. Defaults to 'defaultdb'. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this postgres is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
@@ -50,16 +49,16 @@ class PostgresArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to every node. An instance can have at most one firewall.
         :param pulumi.Input[_builtins.int] idle_in_transaction_session_timeout: How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from '0' to '86400000'. Set it to '0' for no limit. Defaults to '0'.
         :param pulumi.Input[_builtins.int] log_min_duration_statement: How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to '600000'. Set it to `-1` to log none. Defaults to `-1`.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to every node. Each network must be in the instance's team.
         :param pulumi.Input[_builtins.bool] public_access: Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
         :param pulumi.Input[_builtins.int] replica_count: How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
         :param pulumi.Input[_builtins.int] statement_timeout: How long a statement can run before PostgreSQL cancels it, in milliseconds, from '0' to '3600000'. Set it to '0' for no limit. Defaults to '0'.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the instance is created.
         :param pulumi.Input[Union[_builtins.str, 'PostgresTerm']] term: The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[_builtins.int] work_mem_mb: The memory each sort or hash operation can use, in MiB, from '1' to '256'. Defaults to '4'.
         """
         pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "team_id", team_id)
         pulumi.set(__self__, "type", type)
         if database is not None:
             pulumi.set(__self__, "database", database)
@@ -83,6 +82,8 @@ class PostgresArgs:
             pulumi.set(__self__, "replica_count", replica_count)
         if statement_timeout is not None:
             pulumi.set(__self__, "statement_timeout", statement_timeout)
+        if team_id is not None:
+            pulumi.set(__self__, "team_id", team_id)
         if term is not None:
             pulumi.set(__self__, "term", term)
         if work_mem_mb is not None:
@@ -99,18 +100,6 @@ class PostgresArgs:
     @name.setter
     def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
-
-    @_builtins.property
-    @pulumi.getter(name="teamId")
-    def team_id(self) -> pulumi.Input[_builtins.str]:
-        """
-        The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
-        """
-        return pulumi.get(self, "team_id")
-
-    @team_id.setter
-    def team_id(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "team_id", value)
 
     @_builtins.property
     @pulumi.getter
@@ -198,14 +187,14 @@ class PostgresArgs:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[Any]:
+    def metadata(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[Any]):
+    def metadata(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
@@ -257,6 +246,18 @@ class PostgresArgs:
         pulumi.set(self, "statement_timeout", value)
 
     @_builtins.property
+    @pulumi.getter(name="teamId")
+    def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the instance is created.
+        """
+        return pulumi.get(self, "team_id")
+
+    @team_id.setter
+    def team_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "team_id", value)
+
+    @_builtins.property
     @pulumi.getter
     def term(self) -> pulumi.Input[Optional[Union[_builtins.str, 'PostgresTerm']]]:
         """
@@ -299,7 +300,7 @@ class _PostgresState:
                  max_connections: pulumi.Input[Optional[_builtins.int]] = None,
                  max_pooled_connections: pulumi.Input[Optional[_builtins.int]] = None,
                  members: pulumi.Input[Optional[Sequence[pulumi.Input['PostgresMemberArgs']]]] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  public_access: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -333,7 +334,7 @@ class _PostgresState:
         :param pulumi.Input[_builtins.int] max_connections: How many clients can connect straight to PostgreSQL at once, without going through PgBouncer.
         :param pulumi.Input[_builtins.int] max_pooled_connections: How many clients can connect through PgBouncer at once.
         :param pulumi.Input[Sequence[pulumi.Input['PostgresMemberArgs']]] members: The instance's nodes, the primary and its replicas.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to every node. Each network must be in the instance's team.
         :param pulumi.Input[_builtins.bool] public_access: Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
@@ -342,7 +343,7 @@ class _PostgresState:
         :param pulumi.Input[_builtins.int] statement_timeout: How long a statement can run before PostgreSQL cancels it, in milliseconds, from '0' to '3600000'. Set it to '0' for no limit. Defaults to '0'.
         :param pulumi.Input[_builtins.str] status: The instance's status. After you create or restore an instance, get it until its status is 'running'. A failed or destroyed instance stays that way. 'provisioning': We're setting up the instance. 'running': The instance is ready. 'degraded': A node is down, replication is broken or the disk is nearly full. `status_message` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading PostgreSQL to a new major version. 'restoring': We're restoring the instance from a snapshot. 'failed': Setting up the instance failed. `status_message` says why. 'destroyed': The instance is deleted.
         :param pulumi.Input[_builtins.str] status_message: More about the status, such as why the instance failed or is degraded, that a replica is being rebuilt, or that an action didn't finish.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the instance is created.
         :param pulumi.Input[Union[_builtins.str, 'PostgresTerm']] term: The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[_builtins.str] type: The instance's type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
         :param pulumi.Input[_builtins.str] updated_at: When the instance was last updated.
@@ -595,14 +596,14 @@ class _PostgresState:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[Any]:
+    def metadata(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[Any]):
+    def metadata(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
@@ -705,7 +706,7 @@ class _PostgresState:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+        The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the instance is created.
         """
         return pulumi.get(self, "team_id")
 
@@ -798,7 +799,7 @@ class Postgres(pulumi.CustomResource):
                  firewall_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  idle_in_transaction_session_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  log_min_duration_statement: pulumi.Input[Optional[_builtins.int]] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  public_access: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -821,7 +822,7 @@ class Postgres(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.Postgres("example",
-            name="example",
+            name="web-pgdb",
             type="PG1",
             team_id="t123")
         ```
@@ -843,13 +844,13 @@ class Postgres(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to every node. An instance can have at most one firewall.
         :param pulumi.Input[_builtins.int] idle_in_transaction_session_timeout: How long a session can stay idle inside a transaction before PostgreSQL ends it, in milliseconds, from '0' to '86400000'. Set it to '0' for no limit. Defaults to '0'.
         :param pulumi.Input[_builtins.int] log_min_duration_statement: How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to '600000'. Set it to `-1` to log none. Defaults to `-1`.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to every node. Each network must be in the instance's team.
         :param pulumi.Input[_builtins.bool] public_access: Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
         :param pulumi.Input[_builtins.int] replica_count: How many read replicas the instance has, from '0' to '2'. Defaults to '0'.
         :param pulumi.Input[_builtins.int] statement_timeout: How long a statement can run before PostgreSQL cancels it, in milliseconds, from '0' to '3600000'. Set it to '0' for no limit. Defaults to '0'.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the instance is created.
         :param pulumi.Input[Union[_builtins.str, 'PostgresTerm']] term: The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[_builtins.str] type: The instance's type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
         :param pulumi.Input[_builtins.int] work_mem_mb: The memory each sort or hash operation can use, in MiB, from '1' to '256'. Defaults to '4'.
@@ -872,7 +873,7 @@ class Postgres(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.Postgres("example",
-            name="example",
+            name="web-pgdb",
             type="PG1",
             team_id="t123")
         ```
@@ -907,7 +908,7 @@ class Postgres(pulumi.CustomResource):
                  firewall_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  idle_in_transaction_session_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  log_min_duration_statement: pulumi.Input[Optional[_builtins.int]] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  public_access: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -940,8 +941,6 @@ class Postgres(pulumi.CustomResource):
             __props__.__dict__["public_access"] = public_access
             __props__.__dict__["replica_count"] = replica_count
             __props__.__dict__["statement_timeout"] = statement_timeout
-            if team_id is None and not opts.urn:
-                raise TypeError("Missing required property 'team_id'")
             __props__.__dict__["team_id"] = team_id
             __props__.__dict__["term"] = term
             if type is None and not opts.urn:
@@ -988,7 +987,7 @@ class Postgres(pulumi.CustomResource):
             max_connections: pulumi.Input[Optional[_builtins.int]] = None,
             max_pooled_connections: pulumi.Input[Optional[_builtins.int]] = None,
             members: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PostgresMemberArgs', 'PostgresMemberArgsDict', 'outputs.PostgresMember']]]]] = None,
-            metadata: Optional[Any] = None,
+            metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             public_access: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1026,7 +1025,7 @@ class Postgres(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] max_connections: How many clients can connect straight to PostgreSQL at once, without going through PgBouncer.
         :param pulumi.Input[_builtins.int] max_pooled_connections: How many clients can connect through PgBouncer at once.
         :param pulumi.Input[Sequence[pulumi.Input[Union['PostgresMemberArgs', 'PostgresMemberArgsDict', 'outputs.PostgresMember']]]] members: The instance's nodes, the primary and its replicas.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to every node. Each network must be in the instance's team.
         :param pulumi.Input[_builtins.bool] public_access: Whether clients can also connect to the instance from the internet. Connections use TLS. Defaults to false.
@@ -1035,7 +1034,7 @@ class Postgres(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] statement_timeout: How long a statement can run before PostgreSQL cancels it, in milliseconds, from '0' to '3600000'. Set it to '0' for no limit. Defaults to '0'.
         :param pulumi.Input[_builtins.str] status: The instance's status. After you create or restore an instance, get it until its status is 'running'. A failed or destroyed instance stays that way. 'provisioning': We're setting up the instance. 'running': The instance is ready. 'degraded': A node is down, replication is broken or the disk is nearly full. `status_message` says which. 'rescaling': We're changing the instance's type. 'upgrading': We're upgrading PostgreSQL to a new major version. 'restoring': We're restoring the instance from a snapshot. 'failed': Setting up the instance failed. `status_message` says why. 'destroyed': The instance is deleted.
         :param pulumi.Input[_builtins.str] status_message: More about the status, such as why the instance failed or is degraded, that a replica is being rebuilt, or that an action didn't finish.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the instance is created.
         :param pulumi.Input[Union[_builtins.str, 'PostgresTerm']] term: The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[_builtins.str] type: The instance's type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
         :param pulumi.Input[_builtins.str] updated_at: When the instance was last updated.
@@ -1202,7 +1201,7 @@ class Postgres(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> pulumi.Output[Any]:
+    def metadata(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
         Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         """
@@ -1276,7 +1275,7 @@ class Postgres(pulumi.CustomResource):
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+        The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the instance is created.
         """
         return pulumi.get(self, "team_id")
 

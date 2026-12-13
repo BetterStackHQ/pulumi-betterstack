@@ -66,7 +66,7 @@ type GetObjectCacheTypeResult struct {
 	Name string `pulumi:"name"`
 	// The name of the type to use in place of this deprecated one, or null for a type we offer.
 	Replacement string `pulumi:"replacement"`
-	// The cache space on NVMe disks, in GB.
+	// The cache space, in GB.
 	UsableCacheGb int `pulumi:"usableCacheGb"`
 }
 
@@ -120,7 +120,7 @@ func (o GetObjectCacheTypeResultOutput) Replacement() pulumi.StringOutput {
 	return o.ApplyT(func(v GetObjectCacheTypeResult) string { return v.Replacement }).(pulumi.StringOutput)
 }
 
-// The cache space on NVMe disks, in GB.
+// The cache space, in GB.
 func (o GetObjectCacheTypeResultOutput) UsableCacheGb() pulumi.IntOutput {
 	return o.ApplyT(func(v GetObjectCacheTypeResult) int { return v.UsableCacheGb }).(pulumi.IntOutput)
 }

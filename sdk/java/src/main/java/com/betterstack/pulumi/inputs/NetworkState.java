@@ -77,14 +77,14 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
      * 
      */
     @Import(name="teamId")
     private @Nullable Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * @return The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
      * 
      */
     public Optional<Output<String>> teamId() {
@@ -220,7 +220,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+         * @param teamId The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+         * @param teamId The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
          * 
          * @return builder
          * 

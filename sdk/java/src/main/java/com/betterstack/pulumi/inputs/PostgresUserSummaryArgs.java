@@ -38,9 +38,17 @@ public final class PostgresUserSummaryArgs extends com.pulumi.resources.Resource
         return Optional.ofNullable(this.id);
     }
 
+    /**
+     * The user&#39;s access to each database, as a database name mapped to &#39;none&#39;, &#39;read&#39;, &#39;read_write&#39; or &#39;all&#39;.
+     * 
+     */
     @Import(name="privileges")
     private @Nullable Output<Map<String,String>> privileges;
 
+    /**
+     * @return The user&#39;s access to each database, as a database name mapped to &#39;none&#39;, &#39;read&#39;, &#39;read_write&#39; or &#39;all&#39;.
+     * 
+     */
     public Optional<Output<Map<String,String>>> privileges() {
         return Optional.ofNullable(this.privileges);
     }
@@ -107,11 +115,23 @@ public final class PostgresUserSummaryArgs extends com.pulumi.resources.Resource
             return id(Output.of(id));
         }
 
+        /**
+         * @param privileges The user&#39;s access to each database, as a database name mapped to &#39;none&#39;, &#39;read&#39;, &#39;read_write&#39; or &#39;all&#39;.
+         * 
+         * @return builder
+         * 
+         */
         public Builder privileges(@Nullable Output<Map<String,String>> privileges) {
             $.privileges = privileges;
             return this;
         }
 
+        /**
+         * @param privileges The user&#39;s access to each database, as a database name mapped to &#39;none&#39;, &#39;read&#39;, &#39;read_write&#39; or &#39;all&#39;.
+         * 
+         * @return builder
+         * 
+         */
         public Builder privileges(Map<String,String> privileges) {
             return privileges(Output.of(privileges));
         }

@@ -57,7 +57,7 @@ public final class GetIncidentsSlackIntegrationAlertOption {
      */
     private String teamName;
     /**
-     * @return Type of routing target. &#39;team&#39;: A team, notified through the channels turned on in this entry. &#39;policy&#39;: An escalation policy. &#39;escalation_policy&#39;: An escalation policy, the same as &#39;policy&#39;.
+     * @return Type of routing target. &#39;team&#39;: A team, notified through the channels turned on in this entry. &#39;policy&#39;: An escalation policy, which alerts through its own steps. &#39;escalation_policy&#39;: An escalation policy, the same as &#39;policy&#39;.
      * 
      */
     private String type;
@@ -127,7 +127,7 @@ public final class GetIncidentsSlackIntegrationAlertOption {
         return this.teamName;
     }
     /**
-     * @return Type of routing target. &#39;team&#39;: A team, notified through the channels turned on in this entry. &#39;policy&#39;: An escalation policy. &#39;escalation_policy&#39;: An escalation policy, the same as &#39;policy&#39;.
+     * @return Type of routing target. &#39;team&#39;: A team, notified through the channels turned on in this entry. &#39;policy&#39;: An escalation policy, which alerts through its own steps. &#39;escalation_policy&#39;: An escalation policy, the same as &#39;policy&#39;.
      * 
      */
     public String type() {

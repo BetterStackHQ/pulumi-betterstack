@@ -43,8 +43,8 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var example = new Webhook("example", WebhookArgs.builder()
- *             .name("example")
- *             .url("https://example.com")
+ *             .name("prod-events")
+ *             .url("https://hooks.example.com/cloud")
  *             .webhookTypes("server")
  *             .teamId("t123")
  *             .build());
@@ -53,8 +53,6 @@ import javax.annotation.Nullable;
  * }
  * }
  * </pre>
- * 
- * &gt; The servers behind managed services, such as a MySQL instance&#39;s nodes, send no notifications.
  * 
  * ## Import
  * 
@@ -138,14 +136,14 @@ public class Webhook extends com.pulumi.resources.CustomResource {
         return this.status;
     }
     /**
-     * The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
      * 
      */
     @Export(name="teamId", refs={String.class}, tree="[0]")
     private Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * @return The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
      * 
      */
     public Output<String> teamId() {
@@ -180,14 +178,14 @@ public class Webhook extends com.pulumi.resources.CustomResource {
         return this.url;
     }
     /**
-     * The kinds of resources we notify about. Accepts &#39;server&#39;, &#39;snapshot&#39;, &#39;reserved_ip&#39;, &#39;network&#39;, &#39;firewall&#39;, &#39;ssh_key&#39;, &#39;placement_group&#39;, &#39;scheduled_snapshot&#39;, &#39;load_balancer&#39;, &#39;certificate&#39;, &#39;volume&#39;, &#39;volume_snapshot&#39;, &#39;scheduled_volume_snapshot&#39;, &#39;valkey&#39;, &#39;mysql&#39;, &#39;postgres&#39;, &#39;clickhouse&#39;, &#39;kafka&#39; and &#39;object_proxy&#39;. &#39;object_proxy&#39; covers object caches. A notification names its kind in its &#39;object&#39; field.
+     * The kinds of resources we notify about. Accepts &#39;server&#39;, &#39;snapshot&#39;, &#39;reserved_ip&#39;, &#39;network&#39;, &#39;firewall&#39;, &#39;ssh_key&#39;, &#39;placement_group&#39;, &#39;scheduled_snapshot&#39;, &#39;load_balancer&#39;, &#39;certificate&#39;, &#39;volume&#39;, &#39;volume_snapshot&#39;, &#39;scheduled_volume_snapshot&#39;, &#39;valkey&#39;, &#39;mysql&#39;, &#39;postgres&#39;, &#39;clickhouse&#39;, &#39;kafka&#39;, &#39;object_proxy&#39;, &#39;sandbox&#39;, &#39;sandbox_snapshot&#39; and &#39;sandbox_secret&#39;. &#39;object_proxy&#39; covers object caches. A notification names its kind in its &#39;object&#39; field.
      * 
      */
     @Export(name="webhookTypes", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> webhookTypes;
 
     /**
-     * @return The kinds of resources we notify about. Accepts &#39;server&#39;, &#39;snapshot&#39;, &#39;reserved_ip&#39;, &#39;network&#39;, &#39;firewall&#39;, &#39;ssh_key&#39;, &#39;placement_group&#39;, &#39;scheduled_snapshot&#39;, &#39;load_balancer&#39;, &#39;certificate&#39;, &#39;volume&#39;, &#39;volume_snapshot&#39;, &#39;scheduled_volume_snapshot&#39;, &#39;valkey&#39;, &#39;mysql&#39;, &#39;postgres&#39;, &#39;clickhouse&#39;, &#39;kafka&#39; and &#39;object_proxy&#39;. &#39;object_proxy&#39; covers object caches. A notification names its kind in its &#39;object&#39; field.
+     * @return The kinds of resources we notify about. Accepts &#39;server&#39;, &#39;snapshot&#39;, &#39;reserved_ip&#39;, &#39;network&#39;, &#39;firewall&#39;, &#39;ssh_key&#39;, &#39;placement_group&#39;, &#39;scheduled_snapshot&#39;, &#39;load_balancer&#39;, &#39;certificate&#39;, &#39;volume&#39;, &#39;volume_snapshot&#39;, &#39;scheduled_volume_snapshot&#39;, &#39;valkey&#39;, &#39;mysql&#39;, &#39;postgres&#39;, &#39;clickhouse&#39;, &#39;kafka&#39;, &#39;object_proxy&#39;, &#39;sandbox&#39;, &#39;sandbox_snapshot&#39; and &#39;sandbox_secret&#39;. &#39;object_proxy&#39; covers object caches. A notification names its kind in its &#39;object&#39; field.
      * 
      */
     public Output<List<String>> webhookTypes() {

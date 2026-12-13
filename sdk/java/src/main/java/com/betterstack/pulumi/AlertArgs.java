@@ -151,14 +151,14 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart every 60 to 900 seconds, longer for a longer `queryPeriod`.
+     * How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
      * 
      */
     @Import(name="checkPeriod")
     private @Nullable Output<Integer> checkPeriod;
 
     /**
-     * @return How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart every 60 to 900 seconds, longer for a longer `queryPeriod`.
+     * @return How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
      * 
      */
     public Optional<Output<Integer>> checkPeriod() {
@@ -301,14 +301,14 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert&#39;s incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
+     * Custom incident metadata, where each key you choose holds a list of strings. The metadata is added to the alert&#39;s incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<Map<String,List<String>>> metadata;
 
     /**
-     * @return Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert&#39;s incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
+     * @return Custom incident metadata, where each key you choose holds a list of strings. The metadata is added to the alert&#39;s incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
      * 
      */
     public Optional<Output<Map<String,List<String>>>> metadata() {
@@ -511,14 +511,14 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The sources the alert runs on, as `source:` followed by comma-separated source table names or `&lt;source_id&gt;:&lt;type&gt;` entries, such as `source:1729445:exceptions`, or null when none is set. With the `sourceVariable` and &#39;platforms_single_source&#39; modes, the value must start with `source:`.
+     * The sources the alert runs on, as `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`, or null when none is set. The answer always names the type. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. With the `sourceVariable` and &#39;platforms_single_source&#39; modes, the value must start with `source:`. On a dashboard chart: An ID sent without a type reads the source&#39;s metrics when it has any, otherwise its events. On an exploration: An ID sent without a type reads the source&#39;s events.
      * 
      */
     @Import(name="sourceVariable")
     private @Nullable Output<String> sourceVariable;
 
     /**
-     * @return The sources the alert runs on, as `source:` followed by comma-separated source table names or `&lt;source_id&gt;:&lt;type&gt;` entries, such as `source:1729445:exceptions`, or null when none is set. With the `sourceVariable` and &#39;platforms_single_source&#39; modes, the value must start with `source:`.
+     * @return The sources the alert runs on, as `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`, or null when none is set. The answer always names the type. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. With the `sourceVariable` and &#39;platforms_single_source&#39; modes, the value must start with `source:`. On a dashboard chart: An ID sent without a type reads the source&#39;s metrics when it has any, otherwise its events. On an exploration: An ID sent without a type reads the source&#39;s events.
      * 
      */
     public Optional<Output<String>> sourceVariable() {
@@ -864,7 +864,7 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param checkPeriod How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart every 60 to 900 seconds, longer for a longer `queryPeriod`.
+         * @param checkPeriod How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
          * 
          * @return builder
          * 
@@ -875,7 +875,7 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param checkPeriod How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart every 60 to 900 seconds, longer for a longer `queryPeriod`.
+         * @param checkPeriod How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
          * 
          * @return builder
          * 
@@ -1074,7 +1074,7 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert&#39;s incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
+         * @param metadata Custom incident metadata, where each key you choose holds a list of strings. The metadata is added to the alert&#39;s incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
          * 
          * @return builder
          * 
@@ -1085,7 +1085,7 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert&#39;s incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
+         * @param metadata Custom incident metadata, where each key you choose holds a list of strings. The metadata is added to the alert&#39;s incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
          * 
          * @return builder
          * 
@@ -1458,7 +1458,7 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceVariable The sources the alert runs on, as `source:` followed by comma-separated source table names or `&lt;source_id&gt;:&lt;type&gt;` entries, such as `source:1729445:exceptions`, or null when none is set. With the `sourceVariable` and &#39;platforms_single_source&#39; modes, the value must start with `source:`.
+         * @param sourceVariable The sources the alert runs on, as `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`, or null when none is set. The answer always names the type. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. With the `sourceVariable` and &#39;platforms_single_source&#39; modes, the value must start with `source:`. On a dashboard chart: An ID sent without a type reads the source&#39;s metrics when it has any, otherwise its events. On an exploration: An ID sent without a type reads the source&#39;s events.
          * 
          * @return builder
          * 
@@ -1469,7 +1469,7 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceVariable The sources the alert runs on, as `source:` followed by comma-separated source table names or `&lt;source_id&gt;:&lt;type&gt;` entries, such as `source:1729445:exceptions`, or null when none is set. With the `sourceVariable` and &#39;platforms_single_source&#39; modes, the value must start with `source:`.
+         * @param sourceVariable The sources the alert runs on, as `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`, or null when none is set. The answer always names the type. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. With the `sourceVariable` and &#39;platforms_single_source&#39; modes, the value must start with `source:`. On a dashboard chart: An ID sent without a type reads the source&#39;s metrics when it has any, otherwise its events. On an exploration: An ID sent without a type reads the source&#39;s events.
          * 
          * @return builder
          * 

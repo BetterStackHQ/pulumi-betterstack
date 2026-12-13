@@ -51,14 +51,14 @@ public final class OnCallRotationState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The time zone `workingHours` are read in. Same as `timezone` when it&#39;s set, otherwise the schedule&#39;s default time zone, or `UTC` when neither is set.
+     * The time zone `workingHours` are read in, as an IANA name such as `Europe/Prague`.
      * 
      */
     @Import(name="effectiveTimezone")
     private @Nullable Output<String> effectiveTimezone;
 
     /**
-     * @return The time zone `workingHours` are read in. Same as `timezone` when it&#39;s set, otherwise the schedule&#39;s default time zone, or `UTC` when neither is set.
+     * @return The time zone `workingHours` are read in, as an IANA name such as `Europe/Prague`.
      * 
      */
     public Optional<Output<String>> effectiveTimezone() {
@@ -156,14 +156,14 @@ public final class OnCallRotationState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Time zone for `workingHours` and for handovers across daylight saving changes. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
+     * Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
      * 
      */
     @Import(name="timezone")
     private @Nullable Output<String> timezone;
 
     /**
-     * @return Time zone for `workingHours` and for handovers across daylight saving changes. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
+     * @return Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
      * 
      */
     public Optional<Output<String>> timezone() {
@@ -278,7 +278,7 @@ public final class OnCallRotationState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param effectiveTimezone The time zone `workingHours` are read in. Same as `timezone` when it&#39;s set, otherwise the schedule&#39;s default time zone, or `UTC` when neither is set.
+         * @param effectiveTimezone The time zone `workingHours` are read in, as an IANA name such as `Europe/Prague`.
          * 
          * @return builder
          * 
@@ -289,7 +289,7 @@ public final class OnCallRotationState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param effectiveTimezone The time zone `workingHours` are read in. Same as `timezone` when it&#39;s set, otherwise the schedule&#39;s default time zone, or `UTC` when neither is set.
+         * @param effectiveTimezone The time zone `workingHours` are read in, as an IANA name such as `Europe/Prague`.
          * 
          * @return builder
          * 
@@ -445,7 +445,7 @@ public final class OnCallRotationState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param timezone Time zone for `workingHours` and for handovers across daylight saving changes. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
+         * @param timezone Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
          * 
          * @return builder
          * 
@@ -456,7 +456,7 @@ public final class OnCallRotationState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param timezone Time zone for `workingHours` and for handovers across daylight saving changes. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
+         * @param timezone Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
          * 
          * @return builder
          * 

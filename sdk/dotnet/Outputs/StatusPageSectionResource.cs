@@ -14,11 +14,11 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class StatusPageSectionResource
     {
         /// <summary>
-        /// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `ResourceId`. A `ResourceId` sent along with it is ignored. null for every other type.
+        /// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. Send it in place of `ResourceId`, and the value is found, or created if it doesn't exist yet. null for every other type.
         /// </summary>
         public readonly Outputs.StatusPageSectionResourceCatalogReference? CatalogReference;
         /// <summary>
-        /// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `ResourceId`, so a `ResourceId` sent with `ChartId` is ignored. null for every other type.
+        /// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. null for every other type.
         /// </summary>
         public readonly string? ChartId;
         /// <summary>
@@ -50,7 +50,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string? PublicName;
         /// <summary>
-        /// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `CatalogReference` names a catalog value or whose `ChartId` names a dashboard chart.
+        /// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. A `LogsChart` resource shows the chart in `ChartId` instead, and a `CatalogReference` resource the value in `CatalogReference`. `ResourceId` is null for both. A `ResourceId` sent for either is refused.
         /// </summary>
         public readonly string? ResourceId;
         /// <summary>

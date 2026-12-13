@@ -29,7 +29,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.NewNetwork(ctx, "example", &betterstack.NetworkArgs{
-//				Name:           pulumi.String("example"),
+//				Name:           pulumi.String("internal"),
 //				IpPrefix:       pulumi.String("10.0.0.0"),
 //				IpPrefixLength: pulumi.Int(16),
 //				TeamId:         pulumi.String("t123"),
@@ -63,7 +63,7 @@ type Network struct {
 	IpPrefixLength pulumi.IntOutput `pulumi:"ipPrefixLength"`
 	// The network's name.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// When the network was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -84,9 +84,6 @@ func NewNetwork(ctx *pulumi.Context,
 	}
 	if args.Name == nil {
 		return nil, errors.New("invalid value for required argument 'Name'")
-	}
-	if args.TeamId == nil {
-		return nil, errors.New("invalid value for required argument 'TeamId'")
 	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource Network
@@ -119,7 +116,7 @@ type networkState struct {
 	IpPrefixLength *int `pulumi:"ipPrefixLength"`
 	// The network's name.
 	Name *string `pulumi:"name"`
-	// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId *string `pulumi:"teamId"`
 	// When the network was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -134,7 +131,7 @@ type NetworkState struct {
 	IpPrefixLength pulumi.IntPtrInput
 	// The network's name.
 	Name pulumi.StringPtrInput
-	// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId pulumi.StringPtrInput
 	// When the network was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -151,8 +148,8 @@ type networkArgs struct {
 	IpPrefixLength int `pulumi:"ipPrefixLength"`
 	// The network's name.
 	Name string `pulumi:"name"`
-	// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-	TeamId string `pulumi:"teamId"`
+	// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
+	TeamId *string `pulumi:"teamId"`
 }
 
 // The set of arguments for constructing a Network resource.
@@ -163,8 +160,8 @@ type NetworkArgs struct {
 	IpPrefixLength pulumi.IntInput
 	// The network's name.
 	Name pulumi.StringInput
-	// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-	TeamId pulumi.StringInput
+	// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
+	TeamId pulumi.StringPtrInput
 }
 
 func (NetworkArgs) ElementType() reflect.Type {
@@ -274,7 +271,7 @@ func (o NetworkOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Network) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 func (o NetworkOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Network) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }

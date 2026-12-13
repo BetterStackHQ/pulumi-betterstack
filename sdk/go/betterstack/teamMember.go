@@ -130,6 +130,8 @@ type TeamMember struct {
 	RoleId pulumi.StringOutput `pulumi:"roleId"`
 	// Team the membership is in, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
+	// The member's time zone as an IANA name, such as `Europe/Prague`, or null when it isn't known. Absent on a pending invitation.
+	TimeZone pulumi.StringOutput `pulumi:"timeZone"`
 }
 
 // NewTeamMember registers a new resource with the given unique name, arguments, and options.
@@ -185,6 +187,8 @@ type teamMemberState struct {
 	RoleId *string `pulumi:"roleId"`
 	// Team the membership is in, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
+	// The member's time zone as an IANA name, such as `Europe/Prague`, or null when it isn't known. Absent on a pending invitation.
+	TimeZone *string `pulumi:"timeZone"`
 }
 
 type TeamMemberState struct {
@@ -208,6 +212,8 @@ type TeamMemberState struct {
 	RoleId pulumi.StringPtrInput
 	// Team the membership is in, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
+	// The member's time zone as an IANA name, such as `Europe/Prague`, or null when it isn't known. Absent on a pending invitation.
+	TimeZone pulumi.StringPtrInput
 }
 
 func (TeamMemberState) ElementType() reflect.Type {
@@ -376,6 +382,11 @@ func (o TeamMemberOutput) RoleId() pulumi.StringOutput {
 // Team the membership is in, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 func (o TeamMemberOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TeamMember) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
+}
+
+// The member's time zone as an IANA name, such as `Europe/Prague`, or null when it isn't known. Absent on a pending invitation.
+func (o TeamMemberOutput) TimeZone() pulumi.StringOutput {
+	return o.ApplyT(func(v *TeamMember) pulumi.StringOutput { return v.TimeZone }).(pulumi.StringOutput)
 }
 
 type TeamMemberArrayOutput struct{ *pulumi.OutputState }

@@ -3,7 +3,7 @@ provider "betterstack" {
 }
 
 resource "betterstack_mysql" "example" {
-  name    = "example"
+  name    = "web-db"
   type    = "MY1"
   team_id = "t123"
 }

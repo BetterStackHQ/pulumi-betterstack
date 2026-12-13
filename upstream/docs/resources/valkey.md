@@ -19,7 +19,7 @@ provider "betterstack" {
 }
 
 resource "betterstack_valkey" "example" {
-  name    = "example"
+  name    = "web-cache"
   type    = "VK1"
   team_id = "t123"
 }
@@ -31,7 +31,6 @@ resource "betterstack_valkey" "example" {
 
 - `name` (String) The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't `destroyed` or `failed`.
 - `type` (String) The instance's type, such as `VK2`. Get the types via [List Valkey types](https://betterstack.com/docs/cloud/api/valkey-types/list-valkey-types/).
-- `team_id` (String, Forces replacement) The ID of the team that owns the instance. Can't be changed after the instance is created.
 
 ### Optional
 
@@ -56,7 +55,8 @@ resource "betterstack_valkey" "example" {
 - `term` (String) The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to `monthly`.
   - `monthly`: Billed each month.
   - `annual`: Paid for a year at a time.
-- `metadata` (Dynamic, Computed) Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
+- `team_id` (String, Forces replacement) The ID of the team that owns the instance. Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the instance is created.
+- `metadata` (Map of String, Computed) Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
 
 ### Read-Only
 

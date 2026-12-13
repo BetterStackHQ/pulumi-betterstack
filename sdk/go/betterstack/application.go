@@ -140,13 +140,13 @@ type Application struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Your own S3-compatible bucket to archive data in, or null when the application uses Better Stack storage. Changing only `accessKeyId` and `secretAccessKey` rotates the bucket's key pair. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket ApplicationCustomBucketPtrOutput `pulumi:"customBucket"`
-	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+	// The data region or dedicated cluster to store the application's data in. Get it via [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
 	DataRegion pulumi.StringOutput `pulumi:"dataRegion"`
 	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
 	// The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Dsn pulumi.StringOutput `pulumi:"dsn"`
-	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
+	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to the longest retention your other applications use when that's longer.
 	ErrorsRetention pulumi.IntOutput `pulumi:"errorsRetention"`
 	// The linked GitHub repository for source-code mapping, as `owner/name`, such as `acme/web`. Connect it to your team with the [GitHub integration](https://betterstack.com/docs/errors/integrations/github/) first. Set it to an empty string to disconnect it. Can't be set together with `gitlabRepositoryName`.
 	GithubRepositoryName pulumi.StringPtrOutput `pulumi:"githubRepositoryName"`
@@ -186,7 +186,7 @@ type Application struct {
 	Token pulumi.StringOutput `pulumi:"token"`
 	// When the application was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
-	// The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping, which groups exceptions by error name and call stack on most platforms. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
+	// The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
 	VrlTransformationExceptions pulumi.StringOutput `pulumi:"vrlTransformationExceptions"`
 	// The VRL program applied to logs collected alongside errors, during ingestion. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/). Set it to an empty string to remove it.
 	VrlTransformationLogs pulumi.StringOutput `pulumi:"vrlTransformationLogs"`
@@ -256,13 +256,13 @@ type applicationState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// Your own S3-compatible bucket to archive data in, or null when the application uses Better Stack storage. Changing only `accessKeyId` and `secretAccessKey` rotates the bucket's key pair. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket *ApplicationCustomBucket `pulumi:"customBucket"`
-	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+	// The data region or dedicated cluster to store the application's data in. Get it via [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
 	DataRegion *string `pulumi:"dataRegion"`
 	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Dsn *string `pulumi:"dsn"`
-	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
+	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to the longest retention your other applications use when that's longer.
 	ErrorsRetention *int `pulumi:"errorsRetention"`
 	// The linked GitHub repository for source-code mapping, as `owner/name`, such as `acme/web`. Connect it to your team with the [GitHub integration](https://betterstack.com/docs/errors/integrations/github/) first. Set it to an empty string to disconnect it. Can't be set together with `gitlabRepositoryName`.
 	GithubRepositoryName *string `pulumi:"githubRepositoryName"`
@@ -302,7 +302,7 @@ type applicationState struct {
 	Token *string `pulumi:"token"`
 	// When the application was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
-	// The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping, which groups exceptions by error name and call stack on most platforms. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
+	// The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
 	VrlTransformationExceptions *string `pulumi:"vrlTransformationExceptions"`
 	// The VRL program applied to logs collected alongside errors, during ingestion. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/). Set it to an empty string to remove it.
 	VrlTransformationLogs *string `pulumi:"vrlTransformationLogs"`
@@ -331,13 +331,13 @@ type ApplicationState struct {
 	CreatedAt pulumi.StringPtrInput
 	// Your own S3-compatible bucket to archive data in, or null when the application uses Better Stack storage. Changing only `accessKeyId` and `secretAccessKey` rotates the bucket's key pair. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket ApplicationCustomBucketPtrInput
-	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+	// The data region or dedicated cluster to store the application's data in. Get it via [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
 	DataRegion pulumi.StringPtrInput
 	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
 	// The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Dsn pulumi.StringPtrInput
-	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
+	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to the longest retention your other applications use when that's longer.
 	ErrorsRetention pulumi.IntPtrInput
 	// The linked GitHub repository for source-code mapping, as `owner/name`, such as `acme/web`. Connect it to your team with the [GitHub integration](https://betterstack.com/docs/errors/integrations/github/) first. Set it to an empty string to disconnect it. Can't be set together with `gitlabRepositoryName`.
 	GithubRepositoryName pulumi.StringPtrInput
@@ -377,7 +377,7 @@ type ApplicationState struct {
 	Token pulumi.StringPtrInput
 	// When the application was last updated.
 	UpdatedAt pulumi.StringPtrInput
-	// The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping, which groups exceptions by error name and call stack on most platforms. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
+	// The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
 	VrlTransformationExceptions pulumi.StringPtrInput
 	// The VRL program applied to logs collected alongside errors, during ingestion. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/). Set it to an empty string to remove it.
 	VrlTransformationLogs pulumi.StringPtrInput
@@ -408,11 +408,11 @@ type applicationArgs struct {
 	CorrelateWithSourceId *string `pulumi:"correlateWithSourceId"`
 	// Your own S3-compatible bucket to archive data in, or null when the application uses Better Stack storage. Changing only `accessKeyId` and `secretAccessKey` rotates the bucket's key pair. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket *ApplicationCustomBucket `pulumi:"customBucket"`
-	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+	// The data region or dedicated cluster to store the application's data in. Get it via [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
 	DataRegion *string `pulumi:"dataRegion"`
 	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
+	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to the longest retention your other applications use when that's longer.
 	ErrorsRetention *int `pulumi:"errorsRetention"`
 	// The linked GitHub repository for source-code mapping, as `owner/name`, such as `acme/web`. Connect it to your team with the [GitHub integration](https://betterstack.com/docs/errors/integrations/github/) first. Set it to an empty string to disconnect it. Can't be set together with `gitlabRepositoryName`.
 	GithubRepositoryName *string `pulumi:"githubRepositoryName"`
@@ -432,7 +432,7 @@ type applicationArgs struct {
 	SpikeProtectionBaselineMultiplier *int `pulumi:"spikeProtectionBaselineMultiplier"`
 	// The team that owns the application, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
-	// The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping, which groups exceptions by error name and call stack on most platforms. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
+	// The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
 	VrlTransformationExceptions *string `pulumi:"vrlTransformationExceptions"`
 	// The VRL program applied to logs collected alongside errors, during ingestion. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/). Set it to an empty string to remove it.
 	VrlTransformationLogs *string `pulumi:"vrlTransformationLogs"`
@@ -460,11 +460,11 @@ type ApplicationArgs struct {
 	CorrelateWithSourceId pulumi.StringPtrInput
 	// Your own S3-compatible bucket to archive data in, or null when the application uses Better Stack storage. Changing only `accessKeyId` and `secretAccessKey` rotates the bucket's key pair. Changing `name`, `endpoint` or `keepDataAfterRetention`, or adding or removing it, replaces the resource.
 	CustomBucket ApplicationCustomBucketPtrInput
-	// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+	// The data region or dedicated cluster to store the application's data in. Get it via [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
 	DataRegion pulumi.StringPtrInput
 	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
-	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
+	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to the longest retention your other applications use when that's longer.
 	ErrorsRetention pulumi.IntPtrInput
 	// The linked GitHub repository for source-code mapping, as `owner/name`, such as `acme/web`. Connect it to your team with the [GitHub integration](https://betterstack.com/docs/errors/integrations/github/) first. Set it to an empty string to disconnect it. Can't be set together with `gitlabRepositoryName`.
 	GithubRepositoryName pulumi.StringPtrInput
@@ -484,7 +484,7 @@ type ApplicationArgs struct {
 	SpikeProtectionBaselineMultiplier pulumi.IntPtrInput
 	// The team that owns the application, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
-	// The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping, which groups exceptions by error name and call stack on most platforms. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
+	// The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
 	VrlTransformationExceptions pulumi.StringPtrInput
 	// The VRL program applied to logs collected alongside errors, during ingestion. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/). Set it to an empty string to remove it.
 	VrlTransformationLogs pulumi.StringPtrInput
@@ -620,7 +620,7 @@ func (o ApplicationOutput) CustomBucket() ApplicationCustomBucketPtrOutput {
 	return o.ApplyT(func(v *Application) ApplicationCustomBucketPtrOutput { return v.CustomBucket }).(ApplicationCustomBucketPtrOutput)
 }
 
-// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+// The data region or dedicated cluster to store the application's data in. Get it via [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
 func (o ApplicationOutput) DataRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.DataRegion }).(pulumi.StringOutput)
 }
@@ -635,7 +635,7 @@ func (o ApplicationOutput) Dsn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.Dsn }).(pulumi.StringOutput)
 }
 
-// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
+// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to the longest retention your other applications use when that's longer.
 func (o ApplicationOutput) ErrorsRetention() pulumi.IntOutput {
 	return o.ApplyT(func(v *Application) pulumi.IntOutput { return v.ErrorsRetention }).(pulumi.IntOutput)
 }
@@ -735,7 +735,7 @@ func (o ApplicationOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.UpdatedAt }).(pulumi.StringOutput)
 }
 
-// The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping, which groups exceptions by error name and call stack on most platforms. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
+// The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
 func (o ApplicationOutput) VrlTransformationExceptions() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.VrlTransformationExceptions }).(pulumi.StringOutput)
 }

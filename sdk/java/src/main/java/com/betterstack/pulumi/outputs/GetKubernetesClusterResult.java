@@ -9,9 +9,9 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.Integer;
-import java.lang.Object;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 @CustomType
@@ -25,7 +25,7 @@ public final class GetKubernetesClusterResult {
     private String id;
     private String kubeconfigRotatedAt;
     private String latestSnapshotAt;
-    private Object metadata;
+    private Map<String,String> metadata;
     private String name;
     private List<String> networkIds;
     private List<GetKubernetesClusterNodePool> nodePools;
@@ -68,7 +68,7 @@ public final class GetKubernetesClusterResult {
     public String latestSnapshotAt() {
         return this.latestSnapshotAt;
     }
-    public Object metadata() {
+    public Map<String,String> metadata() {
         return this.metadata;
     }
     public String name() {
@@ -129,7 +129,7 @@ public final class GetKubernetesClusterResult {
         private String id;
         private String kubeconfigRotatedAt;
         private String latestSnapshotAt;
-        private Object metadata;
+        private Map<String,String> metadata;
         private String name;
         private List<String> networkIds;
         private List<GetKubernetesClusterNodePool> nodePools;
@@ -253,7 +253,7 @@ public final class GetKubernetesClusterResult {
             return this;
         }
         @CustomType.Setter
-        public Builder metadata(Object metadata) {
+        public Builder metadata(Map<String,String> metadata) {
             if (metadata == null) {
               throw new MissingRequiredPropertyException("GetKubernetesClusterResult", "metadata");
             }

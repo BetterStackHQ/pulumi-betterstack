@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetKafkaVersionResult {
     /**
-     * @return The version as major and minor number, such as `4.4`. We pick the patch release and apply patch updates automatically.
+     * @return The version as major and minor number, such as `4.4`.
      * 
      */
     private String engineVersion;
@@ -24,7 +24,7 @@ public final class GetKafkaVersionResult {
 
     private GetKafkaVersionResult() {}
     /**
-     * @return The version as major and minor number, such as `4.4`. We pick the patch release and apply patch updates automatically.
+     * @return The version as major and minor number, such as `4.4`.
      * 
      */
     public String engineVersion() {

@@ -45,7 +45,7 @@ data "betterstack_kafka_topic" "example" {
   - `compact`: Keeps only the latest message for each key.
   - `compact_delete`: Keeps only the latest message for each key, and also deletes messages past retention. Kafka calls it `compact,delete`.
 - `max_message_bytes` (Number) The largest message the topic accepts, in bytes, from 1024 to 8388608.
-- `budget_bytes` (Number) The most disk space the topic can use on each broker, in bytes. The budget is `partitions` times `retention_bytes`, plus one segment for each partition.
+- `budget_bytes` (Number) The most disk space the topic can use on each broker, in bytes.
 - `created_at` (String (RFC 3339)) When the topic was created.
 - `updated_at` (String (RFC 3339)) When the topic was last updated.
 - `deletion_protection` (Boolean) Whether destroying or replacing this kafka topic is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.

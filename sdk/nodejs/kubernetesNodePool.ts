@@ -17,12 +17,12 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = new betterstack.KubernetesCluster("example", {
- *     name: "example",
+ *     name: "bookstore-k8s",
  *     teamId: "t123",
  * });
  * const exampleKubernetesNodePool = new betterstack.KubernetesNodePool("example", {
  *     kubernetesClusterId: example.id,
- *     name: "example",
+ *     name: "workers",
  *     serverType: "AM2",
  * });
  * ```
@@ -74,7 +74,7 @@ export class KubernetesNodePool extends pulumi.CustomResource {
     /**
      * The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
      */
-    declare public readonly labels: pulumi.Output<any>;
+    declare public readonly labels: pulumi.Output<{[key: string]: string}>;
     /**
      * The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
      */
@@ -100,7 +100,7 @@ export class KubernetesNodePool extends pulumi.CustomResource {
      */
     declare public readonly serverType: pulumi.Output<string>;
     /**
-     * The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `nodeCount`. Scaling happens after you change `nodeCount`, or when the node pool has more or fewer workers than `nodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
+     * The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `nodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -175,7 +175,7 @@ export interface KubernetesNodePoolState {
     /**
      * The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
      */
-    labels?: any | undefined;
+    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
      */
@@ -201,7 +201,7 @@ export interface KubernetesNodePoolState {
      */
     serverType?: pulumi.Input<string | undefined>;
     /**
-     * The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `nodeCount`. Scaling happens after you change `nodeCount`, or when the node pool has more or fewer workers than `nodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
+     * The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `nodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -225,7 +225,7 @@ export interface KubernetesNodePoolArgs {
     /**
      * The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
      */
-    labels?: any | undefined;
+    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
      */

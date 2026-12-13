@@ -6,8 +6,8 @@ package com.betterstack.pulumi.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
-import java.lang.Object;
 import java.lang.String;
+import java.util.Map;
 import java.util.Objects;
 
 @CustomType
@@ -31,7 +31,7 @@ public final class GetLoadBalancerTargetResult {
      * @return The tags a server must have to receive traffic, as string pairs. A server must have every pair.
      * 
      */
-    private Object selector;
+    private Map<String,String> selector;
     /**
      * @return The ID of the server to send traffic to.
      * 
@@ -79,7 +79,7 @@ public final class GetLoadBalancerTargetResult {
      * @return The tags a server must have to receive traffic, as string pairs. A server must have every pair.
      * 
      */
-    public Object selector() {
+    public Map<String,String> selector() {
         return this.selector;
     }
     /**
@@ -123,7 +123,7 @@ public final class GetLoadBalancerTargetResult {
         private String createdAt;
         private String id;
         private String loadBalancerId;
-        private Object selector;
+        private Map<String,String> selector;
         private String serverId;
         private String type;
         private String updatedAt;
@@ -166,7 +166,7 @@ public final class GetLoadBalancerTargetResult {
             return this;
         }
         @CustomType.Setter
-        public Builder selector(Object selector) {
+        public Builder selector(Map<String,String> selector) {
             if (selector == null) {
               throw new MissingRequiredPropertyException("GetLoadBalancerTargetResult", "selector");
             }

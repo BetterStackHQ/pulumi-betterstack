@@ -16,13 +16,13 @@ import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import java.lang.Boolean;
 import java.lang.Integer;
-import java.lang.Object;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import javax.annotation.Nullable;
 
 /**
- * A managed Kafka cluster with one or three brokers, running in KRaft mode.
+ * A managed Kafka cluster with one or three brokers.
  * 
  * &gt; Destroying a Kafka cluster deletes its data for good, so `deletionProtection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `deletionProtection` to false and run pulumi up.
  * 
@@ -51,7 +51,7 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var example = new Kafka("example", KafkaArgs.builder()
- *             .name("example")
+ *             .name("events-stream")
  *             .type("KA1")
  *             .teamId("t123")
  *             .build());
@@ -218,14 +218,14 @@ public class Kafka extends com.pulumi.resources.CustomResource {
      * Your own tags, as string keys and values. At most 10. An update replaces every tag.
      * 
      */
-    @Export(name="metadata", refs={Object.class}, tree="[0]")
-    private Output<Object> metadata;
+    @Export(name="metadata", refs={Map.class,String.class}, tree="[0,1,1]")
+    private Output<Map<String,String>> metadata;
 
     /**
      * @return Your own tags, as string keys and values. At most 10. An update replaces every tag.
      * 
      */
-    public Output<Object> metadata() {
+    public Output<Map<String,String>> metadata() {
         return this.metadata;
     }
     /**
@@ -355,28 +355,28 @@ public class Kafka extends com.pulumi.resources.CustomResource {
         return this.storageBudgetBytes;
     }
     /**
-     * The storage your topics reserve, in bytes. Each topic reserves its `retentionBytes` times its number of partitions, plus one segment for each partition.
+     * The storage your topics reserve, in bytes.
      * 
      */
     @Export(name="storageBudgetUsedBytes", refs={Integer.class}, tree="[0]")
     private Output<Integer> storageBudgetUsedBytes;
 
     /**
-     * @return The storage your topics reserve, in bytes. Each topic reserves its `retentionBytes` times its number of partitions, plus one segment for each partition.
+     * @return The storage your topics reserve, in bytes.
      * 
      */
     public Output<Integer> storageBudgetUsedBytes() {
         return this.storageBudgetUsedBytes;
     }
     /**
-     * The ID of the team that owns the cluster. Can&#39;t be changed after the cluster is created.
+     * The ID of the team that owns the cluster. Defaults to the provider&#39;s `teamId`. Required when the provider has none. Can&#39;t be changed after the cluster is created.
      * 
      */
     @Export(name="teamId", refs={String.class}, tree="[0]")
     private Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the cluster. Can&#39;t be changed after the cluster is created.
+     * @return The ID of the team that owns the cluster. Defaults to the provider&#39;s `teamId`. Required when the provider has none. Can&#39;t be changed after the cluster is created.
      * 
      */
     public Output<String> teamId() {

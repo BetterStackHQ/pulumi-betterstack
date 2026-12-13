@@ -22,21 +22,22 @@ class PlacementGroupArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
                  placement_type: pulumi.Input[Union[_builtins.str, 'PlacementGroupPlacementType']],
-                 team_id: pulumi.Input[_builtins.str],
-                 metadata: Optional[Any] = None):
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a PlacementGroup resource.
 
         :param pulumi.Input[_builtins.str] name: The group's name.
         :param pulumi.Input[Union[_builtins.str, 'PlacementGroupPlacementType']] placement_type: How we place the group's servers. When there isn't room, the server is still created, on another host. Can't be changed after the group is created. 'spread': We put each server on a different host when we can. 'compact': We put the servers on as few hosts as we can.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "placement_type", placement_type)
-        pulumi.set(__self__, "team_id", team_id)
         if metadata is not None:
             pulumi.set(__self__, "metadata", metadata)
+        if team_id is not None:
+            pulumi.set(__self__, "team_id", team_id)
 
     @_builtins.property
     @pulumi.getter
@@ -63,35 +64,35 @@ class PlacementGroupArgs:
         pulumi.set(self, "placement_type", value)
 
     @_builtins.property
-    @pulumi.getter(name="teamId")
-    def team_id(self) -> pulumi.Input[_builtins.str]:
-        """
-        The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-        """
-        return pulumi.get(self, "team_id")
-
-    @team_id.setter
-    def team_id(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "team_id", value)
-
-    @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[Any]:
+    def metadata(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[Any]):
+    def metadata(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "metadata", value)
+
+    @_builtins.property
+    @pulumi.getter(name="teamId")
+    def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
+        """
+        return pulumi.get(self, "team_id")
+
+    @team_id.setter
+    def team_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "team_id", value)
 
 
 @pulumi.input_type
 class _PlacementGroupState:
     def __init__(__self__, *,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  placement_type: pulumi.Input[Optional[Union[_builtins.str, 'PlacementGroupPlacementType']]] = None,
                  server_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -101,11 +102,11 @@ class _PlacementGroupState:
         Input properties used for looking up and filtering PlacementGroup resources.
 
         :param pulumi.Input[_builtins.str] created_at: When the group was created.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] name: The group's name.
         :param pulumi.Input[Union[_builtins.str, 'PlacementGroupPlacementType']] placement_type: How we place the group's servers. When there isn't room, the server is still created, on another host. Can't be changed after the group is created. 'spread': We put each server on a different host when we can. 'compact': We put the servers on as few hosts as we can.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] server_ids: The IDs of the servers in the group. A server joins the group when you create it with 'placement_group_id'.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[_builtins.str] updated_at: When the group was last updated.
         """
         if created_at is not None:
@@ -137,14 +138,14 @@ class _PlacementGroupState:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[Any]:
+    def metadata(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[Any]):
+    def metadata(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
@@ -187,7 +188,7 @@ class _PlacementGroupState:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         """
         return pulumi.get(self, "team_id")
 
@@ -214,7 +215,7 @@ class PlacementGroup(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  placement_type: pulumi.Input[Optional[Union[_builtins.str, 'PlacementGroupPlacementType']]] = None,
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -229,7 +230,7 @@ class PlacementGroup(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.PlacementGroup("example",
-            name="example",
+            name="db-spread",
             placement_type=betterstack.PlacementGroupPlacementType.SPREAD,
             team_id="t123")
         ```
@@ -245,10 +246,10 @@ class PlacementGroup(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] name: The group's name.
         :param pulumi.Input[Union[_builtins.str, 'PlacementGroupPlacementType']] placement_type: How we place the group's servers. When there isn't room, the server is still created, on another host. Can't be changed after the group is created. 'spread': We put each server on a different host when we can. 'compact': We put the servers on as few hosts as we can.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         """
         ...
     @overload
@@ -266,7 +267,7 @@ class PlacementGroup(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.PlacementGroup("example",
-            name="example",
+            name="db-spread",
             placement_type=betterstack.PlacementGroupPlacementType.SPREAD,
             team_id="t123")
         ```
@@ -295,7 +296,7 @@ class PlacementGroup(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  placement_type: pulumi.Input[Optional[Union[_builtins.str, 'PlacementGroupPlacementType']]] = None,
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -315,8 +316,6 @@ class PlacementGroup(pulumi.CustomResource):
             if placement_type is None and not opts.urn:
                 raise TypeError("Missing required property 'placement_type'")
             __props__.__dict__["placement_type"] = placement_type
-            if team_id is None and not opts.urn:
-                raise TypeError("Missing required property 'team_id'")
             __props__.__dict__["team_id"] = team_id
             __props__.__dict__["created_at"] = None
             __props__.__dict__["server_ids"] = None
@@ -332,7 +331,7 @@ class PlacementGroup(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
-            metadata: Optional[Any] = None,
+            metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             placement_type: pulumi.Input[Optional[Union[_builtins.str, 'PlacementGroupPlacementType']]] = None,
             server_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -346,11 +345,11 @@ class PlacementGroup(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: When the group was created.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] name: The group's name.
         :param pulumi.Input[Union[_builtins.str, 'PlacementGroupPlacementType']] placement_type: How we place the group's servers. When there isn't room, the server is still created, on another host. Can't be changed after the group is created. 'spread': We put each server on a different host when we can. 'compact': We put the servers on as few hosts as we can.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] server_ids: The IDs of the servers in the group. A server joins the group when you create it with 'placement_group_id'.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[_builtins.str] updated_at: When the group was last updated.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -376,7 +375,7 @@ class PlacementGroup(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> pulumi.Output[Any]:
+    def metadata(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
         Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         """
@@ -410,7 +409,7 @@ class PlacementGroup(pulumi.CustomResource):
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         """
         return pulumi.get(self, "team_id")
 

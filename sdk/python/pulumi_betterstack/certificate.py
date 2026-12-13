@@ -21,25 +21,24 @@ __all__ = ['CertificateArgs', 'Certificate']
 class CertificateArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
-                 team_id: pulumi.Input[_builtins.str],
                  certificate: pulumi.Input[Optional[_builtins.str]] = None,
                  certificate_type: pulumi.Input[Optional[Union[_builtins.str, 'CertificateType']]] = None,
                  domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 metadata: Optional[Any] = None,
-                 private_key: pulumi.Input[Optional[_builtins.str]] = None):
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 private_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Certificate resource.
 
         :param pulumi.Input[_builtins.str] name: The certificate's name.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         :param pulumi.Input[_builtins.str] certificate: The certificate chain in PEM format, with the certificate first. An uploaded certificate requires it. A managed certificate has none until we issue it.
         :param pulumi.Input[Union[_builtins.str, 'CertificateType']] certificate_type: Whether you upload the certificate or we issue it. Defaults to 'uploaded'. 'uploaded': You upload the certificate. Send `certificate` and `private_key`. 'managed': We issue and renew the certificate with Let's Encrypt. Send `domain_names`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domain_names: The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] private_key: The certificate's private key in PEM format, without a passphrase. An uploaded certificate requires a private key. The key isn't returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         """
         pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "team_id", team_id)
         if certificate is not None:
             pulumi.set(__self__, "certificate", certificate)
         if certificate_type is not None:
@@ -50,6 +49,8 @@ class CertificateArgs:
             pulumi.set(__self__, "metadata", metadata)
         if private_key is not None:
             pulumi.set(__self__, "private_key", private_key)
+        if team_id is not None:
+            pulumi.set(__self__, "team_id", team_id)
 
     @_builtins.property
     @pulumi.getter
@@ -62,18 +63,6 @@ class CertificateArgs:
     @name.setter
     def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
-
-    @_builtins.property
-    @pulumi.getter(name="teamId")
-    def team_id(self) -> pulumi.Input[_builtins.str]:
-        """
-        The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-        """
-        return pulumi.get(self, "team_id")
-
-    @team_id.setter
-    def team_id(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "team_id", value)
 
     @_builtins.property
     @pulumi.getter
@@ -113,14 +102,14 @@ class CertificateArgs:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[Any]:
+    def metadata(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[Any]):
+    def metadata(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
@@ -135,6 +124,18 @@ class CertificateArgs:
     def private_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "private_key", value)
 
+    @_builtins.property
+    @pulumi.getter(name="teamId")
+    def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
+        """
+        return pulumi.get(self, "team_id")
+
+    @team_id.setter
+    def team_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "team_id", value)
+
 
 @pulumi.input_type
 class _CertificateState:
@@ -145,7 +146,7 @@ class _CertificateState:
                  domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  fingerprint: pulumi.Input[Optional[_builtins.str]] = None,
                  last_issued_at: pulumi.Input[Optional[_builtins.str]] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  not_valid_after: pulumi.Input[Optional[_builtins.str]] = None,
                  not_valid_before: pulumi.Input[Optional[_builtins.str]] = None,
@@ -163,14 +164,14 @@ class _CertificateState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domain_names: The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
         :param pulumi.Input[_builtins.str] fingerprint: The certificate's SHA-256 fingerprint.
         :param pulumi.Input[_builtins.str] last_issued_at: When we last issued or renewed a managed certificate. Always null for an uploaded certificate.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] name: The certificate's name.
         :param pulumi.Input[_builtins.str] not_valid_after: When the certificate expires.
         :param pulumi.Input[_builtins.str] not_valid_before: When the certificate becomes valid.
         :param pulumi.Input[_builtins.str] private_key: The certificate's private key in PEM format, without a passphrase. An uploaded certificate requires a private key. The key isn't returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] status: Whether the certificate is ready. 'pending': We haven't issued the certificate yet. 'issued': The certificate is ready. An uploaded certificate starts in this state. 'failed': We couldn't issue the certificate. `status_message` says why, and we try again every day.
         :param pulumi.Input[_builtins.str] status_message: Why the certificate isn't issued yet, or why issuing it failed.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[_builtins.str] updated_at: When the certificate was last changed.
         """
         if certificate is not None:
@@ -278,14 +279,14 @@ class _CertificateState:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[Any]:
+    def metadata(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[Any]):
+    def metadata(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
@@ -364,7 +365,7 @@ class _CertificateState:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         """
         return pulumi.get(self, "team_id")
 
@@ -394,7 +395,7 @@ class Certificate(pulumi.CustomResource):
                  certificate: pulumi.Input[Optional[_builtins.str]] = None,
                  certificate_type: pulumi.Input[Optional[Union[_builtins.str, 'CertificateType']]] = None,
                  domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  private_key: pulumi.Input[Optional[_builtins.str]] = None,
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -429,10 +430,10 @@ class Certificate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] certificate: The certificate chain in PEM format, with the certificate first. An uploaded certificate requires it. A managed certificate has none until we issue it.
         :param pulumi.Input[Union[_builtins.str, 'CertificateType']] certificate_type: Whether you upload the certificate or we issue it. Defaults to 'uploaded'. 'uploaded': You upload the certificate. Send `certificate` and `private_key`. 'managed': We issue and renew the certificate with Let's Encrypt. Send `domain_names`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domain_names: The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] name: The certificate's name.
         :param pulumi.Input[_builtins.str] private_key: The certificate's private key in PEM format, without a passphrase. An uploaded certificate requires a private key. The key isn't returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         """
         ...
     @overload
@@ -483,7 +484,7 @@ class Certificate(pulumi.CustomResource):
                  certificate: pulumi.Input[Optional[_builtins.str]] = None,
                  certificate_type: pulumi.Input[Optional[Union[_builtins.str, 'CertificateType']]] = None,
                  domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  private_key: pulumi.Input[Optional[_builtins.str]] = None,
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -504,8 +505,6 @@ class Certificate(pulumi.CustomResource):
                 raise TypeError("Missing required property 'name'")
             __props__.__dict__["name"] = name
             __props__.__dict__["private_key"] = None if private_key is None else pulumi.Output.secret(private_key)
-            if team_id is None and not opts.urn:
-                raise TypeError("Missing required property 'team_id'")
             __props__.__dict__["team_id"] = team_id
             __props__.__dict__["created_at"] = None
             __props__.__dict__["fingerprint"] = None
@@ -533,7 +532,7 @@ class Certificate(pulumi.CustomResource):
             domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             fingerprint: pulumi.Input[Optional[_builtins.str]] = None,
             last_issued_at: pulumi.Input[Optional[_builtins.str]] = None,
-            metadata: Optional[Any] = None,
+            metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             not_valid_after: pulumi.Input[Optional[_builtins.str]] = None,
             not_valid_before: pulumi.Input[Optional[_builtins.str]] = None,
@@ -555,14 +554,14 @@ class Certificate(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domain_names: The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.
         :param pulumi.Input[_builtins.str] fingerprint: The certificate's SHA-256 fingerprint.
         :param pulumi.Input[_builtins.str] last_issued_at: When we last issued or renewed a managed certificate. Always null for an uploaded certificate.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] name: The certificate's name.
         :param pulumi.Input[_builtins.str] not_valid_after: When the certificate expires.
         :param pulumi.Input[_builtins.str] not_valid_before: When the certificate becomes valid.
         :param pulumi.Input[_builtins.str] private_key: The certificate's private key in PEM format, without a passphrase. An uploaded certificate requires a private key. The key isn't returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] status: Whether the certificate is ready. 'pending': We haven't issued the certificate yet. 'issued': The certificate is ready. An uploaded certificate starts in this state. 'failed': We couldn't issue the certificate. `status_message` says why, and we try again every day.
         :param pulumi.Input[_builtins.str] status_message: Why the certificate isn't issued yet, or why issuing it failed.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[_builtins.str] updated_at: When the certificate was last changed.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -636,7 +635,7 @@ class Certificate(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> pulumi.Output[Any]:
+    def metadata(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
         Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         """
@@ -694,7 +693,7 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         """
         return pulumi.get(self, "team_id")
 

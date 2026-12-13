@@ -24,7 +24,7 @@ namespace Pulumi.BetterStack
     /// {
     ///     var example = new BetterStack.Network("example", new()
     ///     {
-    ///         Name = "example",
+    ///         Name = "internal",
     ///         IpPrefix = "10.0.0.0",
     ///         IpPrefixLength = 16,
     ///         TeamId = "t123",
@@ -71,7 +71,7 @@ namespace Pulumi.BetterStack
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        /// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `TeamId`. Required when the provider has none.
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
@@ -148,10 +148,10 @@ namespace Pulumi.BetterStack
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        /// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `TeamId`. Required when the provider has none.
         /// </summary>
-        [Input("teamId", required: true)]
-        public Input<string> TeamId { get; set; } = null!;
+        [Input("teamId")]
+        public Input<string>? TeamId { get; set; }
 
         public NetworkArgs()
         {
@@ -186,7 +186,7 @@ namespace Pulumi.BetterStack
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        /// The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `TeamId`. Required when the provider has none.
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }

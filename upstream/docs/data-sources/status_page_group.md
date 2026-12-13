@@ -27,6 +27,6 @@ data "betterstack_status_page_group" "example" {
 
 - `organization_id` (String) Organization the group belongs to, such as `123`. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses.
 - `name` (String) Group name.
-- `sort_index` (Number) Display order among the organization's status page groups. Lower values come first. Writes also accept it as `position`.
+- `sort_index` (Number) Display order among the organization's status page groups. Lower values come first.
 - `created_at` (String (RFC 3339)) When the status page group was created.
 - `updated_at` (String (RFC 3339)) When the status page group was last updated.

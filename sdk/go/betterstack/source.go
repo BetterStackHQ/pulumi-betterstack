@@ -99,6 +99,8 @@ type Source struct {
 	BlockedMetrics pulumi.StringArrayOutput `pulumi:"blockedMetrics"`
 	// The cluster the source's data is stored on, by its name. To connect Grafana to this data, send it as the `cluster` of [Create a connection](https://betterstack.com/docs/logs/api/connections/create/).
 	Cluster pulumi.StringOutput `pulumi:"cluster"`
+	// The ID of the collector this source belongs to, or null. Get and change a collector's settings with [Get a collector](https://betterstack.com/docs/logs/api/get-a-single-collector/) and [Update a collector](https://betterstack.com/docs/logs/api/update-a-collector/).
+	CollectorId pulumi.StringOutput `pulumi:"collectorId"`
 	// IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
 	ConnectedSourceIds pulumi.StringArrayOutput `pulumi:"connectedSourceIds"`
 	// When the source was created.
@@ -215,6 +217,8 @@ type sourceState struct {
 	BlockedMetrics []string `pulumi:"blockedMetrics"`
 	// The cluster the source's data is stored on, by its name. To connect Grafana to this data, send it as the `cluster` of [Create a connection](https://betterstack.com/docs/logs/api/connections/create/).
 	Cluster *string `pulumi:"cluster"`
+	// The ID of the collector this source belongs to, or null. Get and change a collector's settings with [Get a collector](https://betterstack.com/docs/logs/api/get-a-single-collector/) and [Update a collector](https://betterstack.com/docs/logs/api/update-a-collector/).
+	CollectorId *string `pulumi:"collectorId"`
 	// IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
 	ConnectedSourceIds []string `pulumi:"connectedSourceIds"`
 	// When the source was created.
@@ -288,6 +292,8 @@ type SourceState struct {
 	BlockedMetrics pulumi.StringArrayInput
 	// The cluster the source's data is stored on, by its name. To connect Grafana to this data, send it as the `cluster` of [Create a connection](https://betterstack.com/docs/logs/api/connections/create/).
 	Cluster pulumi.StringPtrInput
+	// The ID of the collector this source belongs to, or null. Get and change a collector's settings with [Get a collector](https://betterstack.com/docs/logs/api/get-a-single-collector/) and [Update a collector](https://betterstack.com/docs/logs/api/update-a-collector/).
+	CollectorId pulumi.StringPtrInput
 	// IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
 	ConnectedSourceIds pulumi.StringArrayInput
 	// When the source was created.
@@ -558,6 +564,11 @@ func (o SourceOutput) BlockedMetrics() pulumi.StringArrayOutput {
 // The cluster the source's data is stored on, by its name. To connect Grafana to this data, send it as the `cluster` of [Create a connection](https://betterstack.com/docs/logs/api/connections/create/).
 func (o SourceOutput) Cluster() pulumi.StringOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringOutput { return v.Cluster }).(pulumi.StringOutput)
+}
+
+// The ID of the collector this source belongs to, or null. Get and change a collector's settings with [Get a collector](https://betterstack.com/docs/logs/api/get-a-single-collector/) and [Update a collector](https://betterstack.com/docs/logs/api/update-a-collector/).
+func (o SourceOutput) CollectorId() pulumi.StringOutput {
+	return o.ApplyT(func(v *Source) pulumi.StringOutput { return v.CollectorId }).(pulumi.StringOutput)
 }
 
 // IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.

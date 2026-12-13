@@ -17,7 +17,7 @@ provider "betterstack" {
 }
 
 resource "betterstack_clickhouse" "example" {
-  name    = "example"
+  name    = "web-analytics"
   type    = "CH1"
   team_id = "t123"
 }
@@ -44,7 +44,7 @@ This object lives under a parent collection, so its parent is part of its addres
 
 - `id` (String) The ID of this ClickHouse scheduled snapshot.
 - `id` (String) The schedule's ID, a UUID.
-- `server_id` (String) The ID of the server that runs the instance.
+- `server_id` (String) The ID of the server the schedule's snapshots are taken from.
 - `last_run_at` (String (RFC 3339)) When the schedule last created a snapshot, or `null` until the first one.
 - `created_at` (String (RFC 3339)) When the schedule was created.
 - `updated_at` (String (RFC 3339)) When the schedule was last updated.

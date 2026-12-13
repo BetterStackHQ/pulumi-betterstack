@@ -3,6 +3,6 @@ provider "betterstack" {
 }
 
 resource "betterstack_firewall" "example" {
-  name    = "example"
+  name    = "web"
   team_id = "t123"
 }

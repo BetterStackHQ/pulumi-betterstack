@@ -2,12 +2,12 @@
 page_title: "betterstack_kafka Data Source - terraform-provider-betterstack"
 subcategory: "Cloud"
 description: |-
-  A managed Kafka cluster with one or three brokers, running in KRaft mode.
+  A managed Kafka cluster with one or three brokers.
 ---
 
 # betterstack_kafka (Data Source)
 
-A managed Kafka cluster with one or three brokers, running in KRaft mode.
+A managed Kafka cluster with one or three brokers.
 
 ## Example Usage
 
@@ -17,7 +17,7 @@ provider "betterstack" {
 }
 
 data "betterstack_kafka" "example" {
-  name = "example"
+  name = "events-stream"
 }
 ```
 
@@ -48,7 +48,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `usable_storage_gb` (Number) The storage for your topics on each broker, in GiB.
 - `max_partitions` (Number) The most partitions the cluster's type allows across all topics.
 - `storage_budget_bytes` (Number) The storage budget of each broker, in bytes. All topics together must fit in it.
-- `storage_budget_used_bytes` (Number) The storage your topics reserve, in bytes. Each topic reserves its `retention_bytes` times its number of partitions, plus one segment for each partition.
+- `storage_budget_used_bytes` (Number) The storage your topics reserve, in bytes.
 - `partition_count` (Number) The number of partitions across all topics.
 - `engine_version` (String) The Kafka version as major and minor, such as `4.4`.
 - `engine_patch_version` (String) The exact Kafka release installed, such as `4.4.0`.
@@ -67,7 +67,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `created_at` (String (RFC 3339)) When the cluster was created.
 - `updated_at` (String (RFC 3339)) When the cluster was last updated.
 - `team_id` (String) The ID of the team that owns the cluster.
-- `metadata` (Dynamic) Your own tags, as string keys and values. At most 10.
+- `metadata` (Map of String) Your own tags, as string keys and values. At most 10.
 - `deletion_protection` (Boolean) Whether destroying or replacing this kafka is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 
 <a id="nestedatt--endpoint"></a>

@@ -78,14 +78,14 @@ public final class ClickHouseScheduledSnapshotState extends com.pulumi.resources
     }
 
     /**
-     * The ID of the server that runs the instance.
+     * The ID of the server the schedule&#39;s snapshots are taken from.
      * 
      */
     @Import(name="serverId")
     private @Nullable Output<String> serverId;
 
     /**
-     * @return The ID of the server that runs the instance.
+     * @return The ID of the server the schedule&#39;s snapshots are taken from.
      * 
      */
     public Optional<Output<String>> serverId() {
@@ -241,7 +241,7 @@ public final class ClickHouseScheduledSnapshotState extends com.pulumi.resources
         }
 
         /**
-         * @param serverId The ID of the server that runs the instance.
+         * @param serverId The ID of the server the schedule&#39;s snapshots are taken from.
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class ClickHouseScheduledSnapshotState extends com.pulumi.resources
         }
 
         /**
-         * @param serverId The ID of the server that runs the instance.
+         * @param serverId The ID of the server the schedule&#39;s snapshots are taken from.
          * 
          * @return builder
          * 

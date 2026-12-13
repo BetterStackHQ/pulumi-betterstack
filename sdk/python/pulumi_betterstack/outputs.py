@@ -1467,7 +1467,7 @@ class CatalogRelationAttribute(dict):
         """
         :param _builtins.str name: Attribute name. Names must be unique within the relation.
         :param _builtins.str id: ID of an existing attribute to keep. Leave it out to keep the attribute with the same name, or to add a new one.
-        :param _builtins.int position: Display order, set by the order of the list. Primary attributes count from 0 and added attributes from 1000.
+        :param _builtins.int position: Display order, set by the order of the list.
         :param _builtins.bool primary: Whether records are matched by this attribute. Defaults to false.
         """
         pulumi.set(__self__, "name", name)
@@ -1498,7 +1498,7 @@ class CatalogRelationAttribute(dict):
     @pulumi.getter
     def position(self) -> Optional[_builtins.int]:
         """
-        Display order, set by the order of the list. Primary attributes count from 0 and added attributes from 1000.
+        Display order, set by the order of the list.
         """
         return pulumi.get(self, "position")
 
@@ -3249,7 +3249,7 @@ class DashboardChartQuery(dict):
         :param Sequence['DashboardChartQueryPointSizeArgs'] point_size: Point size blocks of a 'query_builder' or 'tail_query_builder' query. Left out when not set. Read-only.
         :param _builtins.str pql_query: PQL source of a 'pql_expression' query. Read-only.
         :param _builtins.str query_type: The query's type. You can write 'sql_expression', 'tail_query' and `static_text` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnel_query`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
-        :param _builtins.str source_variable: The sources the query reads, as a 'source' variable's name such as 'source', or `source:` with specific sources such as `source:1729445:exceptions`. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to 'source'.
+        :param _builtins.str source_variable: The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to 'source'.
         :param _builtins.str sql_query: The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnel_query` queries.
         :param _builtins.str static_text: The Markdown text a `static_text` query shows. Left out when not set.
         :param Sequence['DashboardChartQueryWhereArgs'] where: Where blocks of a 'query_builder' or 'tail_query_builder' query, as an empty list when there are none. Read-only.
@@ -3386,7 +3386,7 @@ class DashboardChartQuery(dict):
     @pulumi.getter(name="sourceVariable")
     def source_variable(self) -> Optional[_builtins.str]:
         """
-        The sources the query reads, as a 'source' variable's name such as 'source', or `source:` with specific sources such as `source:1729445:exceptions`. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to 'source'.
+        The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to 'source'.
         """
         return pulumi.get(self, "source_variable")
 
@@ -7899,11 +7899,11 @@ class EscalationPolicyStep(dict):
         :param Sequence['EscalationPolicyStepStepMemberArgs'] step_members: Who or what the step notifies, at least one member. Required on 'escalation' steps. Each member has a `type`, plus an `id`, `email` or `metadata_key` depending on the type.
         :param _builtins.str time_from: Start of the time window, in `HH:MM` format. Required on 'time_branching' steps.
         :param _builtins.str time_to: End of the time window, in `HH:MM` format. Required on 'time_branching' steps.
-        :param _builtins.str timezone: The time zone of the time window. Required on 'time_branching' steps.
+        :param _builtins.str timezone: The time zone of the time window, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. Required on 'time_branching' steps.
         :param _builtins.int wait_before: How long the step waits after the previous step, in seconds, from '0' to '691200', which is 8 days. Defaults to '0'. Leave it out when the step waits until a time of day with `wait_until_time`.
         :param Sequence[_builtins.str] wait_until_days: The days on which `wait_until_time` applies, out of 'mon', 'tue', 'wed', 'thu', 'fri', 'sat' and 'sun'. Defaults to every day.
         :param _builtins.str wait_until_time: The time of day the step runs, in `HH:MM` format, instead of waiting `wait_before`. Requires `wait_until_timezone`. Responses show it in place of `wait_before` on such steps.
-        :param _builtins.str wait_until_timezone: The time zone of `wait_until_time`, as a time zone name such as `London` or `Eastern Time (US & Canada)`.
+        :param _builtins.str wait_until_timezone: The time zone of `wait_until_time`, as an IANA name such as `Europe/London` or `America/New_York`. A short name such as `London` is also accepted.
         """
         pulumi.set(__self__, "type", type)
         if action_type is not None:
@@ -8059,7 +8059,7 @@ class EscalationPolicyStep(dict):
     @pulumi.getter
     def timezone(self) -> Optional[_builtins.str]:
         """
-        The time zone of the time window. Required on 'time_branching' steps.
+        The time zone of the time window, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. Required on 'time_branching' steps.
         """
         return pulumi.get(self, "timezone")
 
@@ -8091,7 +8091,7 @@ class EscalationPolicyStep(dict):
     @pulumi.getter(name="waitUntilTimezone")
     def wait_until_timezone(self) -> Optional[_builtins.str]:
         """
-        The time zone of `wait_until_time`, as a time zone name such as `London` or `Eastern Time (US & Canada)`.
+        The time zone of `wait_until_time`, as an IANA name such as `Europe/London` or `America/New_York`. A short name such as `London` is also accepted.
         """
         return pulumi.get(self, "wait_until_timezone")
 
@@ -9398,7 +9398,7 @@ class ExplorationQuery(dict):
         :param Sequence['ExplorationQueryPointSizeArgs'] point_size: Point size blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
         :param _builtins.str pql_query: The PQL the query is written in. Present only for 'pql_expression' queries.
         :param _builtins.str query_type: Query type. A read-only query can't be edited, only replaced with a writable one. Responses can also hold 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the web app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `static_text`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. Read-only. 'tail_query_builder': A tail chart's query made in the query builder. Read-only. 'query_builder': A query made in the query builder. Read-only. `funnel_query`: A funnel's one query. You can write it through the API.
-        :param _builtins.str source_variable: The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `<source_id>:<type>`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
+        :param _builtins.str source_variable: The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to 'source' on create.
         :param _builtins.str sql_query: The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnel_query` queries, and omitted when not set. Read-only except for 'sql_expression'.
         :param _builtins.str static_text: The query's Markdown content. Present only for `static_text` queries, and omitted when not set.
         :param Sequence['ExplorationQueryWhereArgs'] where: Where blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
@@ -9535,7 +9535,7 @@ class ExplorationQuery(dict):
     @pulumi.getter(name="sourceVariable")
     def source_variable(self) -> Optional[_builtins.str]:
         """
-        The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `<source_id>:<type>`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
+        The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to 'source' on create.
         """
         return pulumi.get(self, "source_variable")
 
@@ -18199,7 +18199,7 @@ class LoadBalancerServiceSummary(dict):
         :param _builtins.int sticky_cookie_lifetime_seconds: How long the sticky session cookie lasts, in seconds.
         :param _builtins.str sticky_cookie_name: The name of the sticky session cookie.
         :param _builtins.bool sticky_sessions: Whether a cookie sends each client to the same target.
-        :param Sequence['LoadBalancerServiceSummaryTargetHealthArgs'] target_healths: The latest health of each target, updated about every 30 seconds.
+        :param Sequence['LoadBalancerServiceSummaryTargetHealthArgs'] target_healths: The latest health of each target.
         :param _builtins.str updated_at: When the service was last updated.
         """
         if certificate_ids is not None:
@@ -18341,7 +18341,7 @@ class LoadBalancerServiceSummary(dict):
     @pulumi.getter(name="targetHealths")
     def target_healths(self) -> Optional[Sequence['outputs.LoadBalancerServiceSummaryTargetHealth']]:
         """
-        The latest health of each target, updated about every 30 seconds.
+        The latest health of each target.
         """
         return pulumi.get(self, "target_healths")
 
@@ -20474,6 +20474,9 @@ class PostgresUserSummary(dict):
                  id: Optional[_builtins.str] = None,
                  privileges: Optional[Mapping[str, _builtins.str]] = None,
                  username: Optional[_builtins.str] = None):
+        """
+        :param Mapping[str, _builtins.str] privileges: The user's access to each database, as a database name mapped to 'none', 'read', 'read_write' or 'all'.
+        """
         if created_at is not None:
             pulumi.set(__self__, "created_at", created_at)
         if default_user is not None:
@@ -20503,6 +20506,9 @@ class PostgresUserSummary(dict):
     @_builtins.property
     @pulumi.getter
     def privileges(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        The user's access to each database, as a database name mapped to 'none', 'read', 'read_write' or 'all'.
+        """
         return pulumi.get(self, "privileges")
 
     @_builtins.property
@@ -20689,9 +20695,9 @@ class ServerConnectionTracking(dict):
                  measured_at: Optional[_builtins.str] = None,
                  over_budget: Optional[_builtins.bool] = None):
         """
-        :param _builtins.int budget: The most connections the server can have at once, 60,000 per vCPU of its type.
+        :param _builtins.int budget: The most connections the server can have at once.
         :param _builtins.int entries: How many connections the server had at the last count. null before the first count.
-        :param _builtins.str measured_at: When we last counted the connections. We count once a minute.
+        :param _builtins.str measured_at: When we last counted the connections.
         :param _builtins.bool over_budget: Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget.
         """
         if budget is not None:
@@ -20707,7 +20713,7 @@ class ServerConnectionTracking(dict):
     @pulumi.getter
     def budget(self) -> Optional[_builtins.int]:
         """
-        The most connections the server can have at once, 60,000 per vCPU of its type.
+        The most connections the server can have at once.
         """
         return pulumi.get(self, "budget")
 
@@ -20723,7 +20729,7 @@ class ServerConnectionTracking(dict):
     @pulumi.getter(name="measuredAt")
     def measured_at(self) -> Optional[_builtins.str]:
         """
-        When we last counted the connections. We count once a minute.
+        When we last counted the connections.
         """
         return pulumi.get(self, "measured_at")
 
@@ -21169,7 +21175,7 @@ class SourceQueryCollections(dict):
         :param _builtins.str app_filter: The condition that keeps only the source's rows in its parent's raw collections. null unless the source is connected to a source.
         :param _builtins.str database: The ClickHouse database that holds the source's data.
         :param _builtins.str metrics_app_filter: The condition that keeps only the source's rows in its parent's metrics collection. null unless the source is connected to a source.
-        :param Mapping[str, _builtins.str] recent: The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
+        :param Mapping[str, _builtins.str] recent: The collection with the most recent data, keyed by the kind of data, such as 'logs' or 'metrics'.
         :param _builtins.str s3: The collection that holds older rows of every type.
         :param _builtins.str table: The physical table, as `database.table`.
         """
@@ -21214,7 +21220,7 @@ class SourceQueryCollections(dict):
     @pulumi.getter
     def recent(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
+        The collection with the most recent data, keyed by the kind of data, such as 'logs' or 'metrics'.
         """
         return pulumi.get(self, "recent")
 
@@ -21441,8 +21447,8 @@ class StatusPageSectionResource(dict):
                  resource_type: Optional[_builtins.str] = None,
                  widget_type: Optional[_builtins.str] = None):
         """
-        :param 'StatusPageSectionResourceCatalogReferenceArgs' catalog_reference: For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `resource_id`. A `resource_id` sent along with it is ignored. null for every other type.
-        :param _builtins.str chart_id: For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `resource_id`, so a `resource_id` sent with `chart_id` is ignored. null for every other type.
+        :param 'StatusPageSectionResourceCatalogReferenceArgs' catalog_reference: For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. Send it in place of `resource_id`, and the value is found, or created if it doesn't exist yet. null for every other type.
+        :param _builtins.str chart_id: For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. null for every other type.
         :param _builtins.str explanation: Text shown to visitors in a tooltip next to the resource.
         :param _builtins.str id: The resource's ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
         :param _builtins.str mark_as_degraded_for: When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `mark_as_degraded_metadata_rule`.
@@ -21450,7 +21456,7 @@ class StatusPageSectionResource(dict):
         :param _builtins.str mark_as_down_for: When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `mark_as_down_metadata_rule`.
         :param 'StatusPageSectionResourceMarkAsDownMetadataRuleArgs' mark_as_down_metadata_rule: Metadata rule used when `mark_as_down_for` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
         :param _builtins.str public_name: Name shown publicly. Required for a new resource.
-        :param _builtins.str resource_id: ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalog_reference` names a catalog value or whose `chart_id` names a dashboard chart.
+        :param _builtins.str resource_id: ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. A `LogsChart` resource shows the chart in `chart_id` instead, and a `CatalogReference` resource the value in `catalog_reference`. `resource_id` is null for both. A `resource_id` sent for either is refused.
         :param _builtins.str resource_type: Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that creates incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resource_id`. `LogsChart`: Shows a dashboard chart, given in `chart_id`. `CatalogReference`: Shows a catalog value, given in `catalog_reference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
         :param _builtins.str widget_type: How the resource is shown on the page. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
         """
@@ -21483,7 +21489,7 @@ class StatusPageSectionResource(dict):
     @pulumi.getter(name="catalogReference")
     def catalog_reference(self) -> Optional['outputs.StatusPageSectionResourceCatalogReference']:
         """
-        For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `resource_id`. A `resource_id` sent along with it is ignored. null for every other type.
+        For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. Send it in place of `resource_id`, and the value is found, or created if it doesn't exist yet. null for every other type.
         """
         return pulumi.get(self, "catalog_reference")
 
@@ -21491,7 +21497,7 @@ class StatusPageSectionResource(dict):
     @pulumi.getter(name="chartId")
     def chart_id(self) -> Optional[_builtins.str]:
         """
-        For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `resource_id`, so a `resource_id` sent with `chart_id` is ignored. null for every other type.
+        For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. null for every other type.
         """
         return pulumi.get(self, "chart_id")
 
@@ -21555,7 +21561,7 @@ class StatusPageSectionResource(dict):
     @pulumi.getter(name="resourceId")
     def resource_id(self) -> Optional[_builtins.str]:
         """
-        ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalog_reference` names a catalog value or whose `chart_id` names a dashboard chart.
+        ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. A `LogsChart` resource shows the chart in `chart_id` instead, and a `CatalogReference` resource the value in `catalog_reference`. `resource_id` is null for both. A `resource_id` sent for either is refused.
         """
         return pulumi.get(self, "resource_id")
 
@@ -23017,7 +23023,7 @@ class GetCatalogRelationAttributeResult(dict):
         """
         :param _builtins.str id: ID of an existing attribute to keep. Leave it out to keep the attribute with the same name, or to add a new one.
         :param _builtins.str name: Attribute name. Names must be unique within the relation.
-        :param _builtins.int position: Display order, set by the order of the list. Primary attributes count from 0 and added attributes from 1000.
+        :param _builtins.int position: Display order, set by the order of the list.
         :param _builtins.bool primary: Whether records are matched by this attribute. Defaults to false.
         """
         pulumi.set(__self__, "id", id)
@@ -23045,7 +23051,7 @@ class GetCatalogRelationAttributeResult(dict):
     @pulumi.getter
     def position(self) -> _builtins.int:
         """
-        Display order, set by the order of the list. Primary attributes count from 0 and added attributes from 1000.
+        Display order, set by the order of the list.
         """
         return pulumi.get(self, "position")
 
@@ -24308,7 +24314,7 @@ class GetDashboardChartQueryResult(dict):
         :param Sequence['GetDashboardChartQueryPointSizeArgs'] point_size: Point size blocks of a 'query_builder' or 'tail_query_builder' query. Left out when not set. Read-only.
         :param _builtins.str pql_query: PQL source of a 'pql_expression' query. Read-only.
         :param _builtins.str query_type: The query's type. You can write 'sql_expression', 'tail_query' and `static_text` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnel_query`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
-        :param _builtins.str source_variable: The sources the query reads, as a 'source' variable's name such as 'source', or `source:` with specific sources such as `source:1729445:exceptions`. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to 'source'.
+        :param _builtins.str source_variable: The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to 'source'.
         :param _builtins.str sql_query: The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnel_query` queries.
         :param _builtins.str static_text: The Markdown text a `static_text` query shows. Left out when not set.
         :param Sequence['GetDashboardChartQueryWhereArgs'] where: Where blocks of a 'query_builder' or 'tail_query_builder' query, as an empty list when there are none. Read-only.
@@ -24427,7 +24433,7 @@ class GetDashboardChartQueryResult(dict):
     @pulumi.getter(name="sourceVariable")
     def source_variable(self) -> _builtins.str:
         """
-        The sources the query reads, as a 'source' variable's name such as 'source', or `source:` with specific sources such as `source:1729445:exceptions`. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to 'source'.
+        The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to 'source'.
         """
         return pulumi.get(self, "source_variable")
 
@@ -27994,12 +28000,12 @@ class GetEscalationPolicyStepResult(dict):
         :param Sequence['GetEscalationPolicyStepStepMemberArgs'] step_members: Who or what the step notifies, at least one member. Required on 'escalation' steps. Each member has a `type`, plus an `id`, `email` or `metadata_key` depending on the type.
         :param _builtins.str time_from: Start of the time window, in `HH:MM` format. Required on 'time_branching' steps.
         :param _builtins.str time_to: End of the time window, in `HH:MM` format. Required on 'time_branching' steps.
-        :param _builtins.str timezone: The time zone of the time window. Required on 'time_branching' steps.
+        :param _builtins.str timezone: The time zone of the time window, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. Required on 'time_branching' steps.
         :param _builtins.str type: The step type. 'escalation': Notifies people or integrations. 'time_branching': Acts when the incident happens in a time window, and otherwise continues with the next step. 'metadata_branching': Acts when the incident's metadata matches a value, and otherwise continues with the next step. 'instructions': Posts instructions into the incident timeline. 'resolve_remove': Resolves or removes the incident.
         :param _builtins.int wait_before: How long the step waits after the previous step, in seconds, from '0' to '691200', which is 8 days. Defaults to '0'. Leave it out when the step waits until a time of day with `wait_until_time`.
         :param Sequence[_builtins.str] wait_until_days: The days on which `wait_until_time` applies, out of 'mon', 'tue', 'wed', 'thu', 'fri', 'sat' and 'sun'. Defaults to every day.
         :param _builtins.str wait_until_time: The time of day the step runs, in `HH:MM` format, instead of waiting `wait_before`. Requires `wait_until_timezone`. Responses show it in place of `wait_before` on such steps.
-        :param _builtins.str wait_until_timezone: The time zone of `wait_until_time`, as a time zone name such as `London` or `Eastern Time (US & Canada)`.
+        :param _builtins.str wait_until_timezone: The time zone of `wait_until_time`, as an IANA name such as `Europe/London` or `America/New_York`. A short name such as `London` is also accepted.
         """
         pulumi.set(__self__, "action_type", action_type)
         pulumi.set(__self__, "days", days)
@@ -28129,7 +28135,7 @@ class GetEscalationPolicyStepResult(dict):
     @pulumi.getter
     def timezone(self) -> _builtins.str:
         """
-        The time zone of the time window. Required on 'time_branching' steps.
+        The time zone of the time window, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. Required on 'time_branching' steps.
         """
         return pulumi.get(self, "timezone")
 
@@ -28169,7 +28175,7 @@ class GetEscalationPolicyStepResult(dict):
     @pulumi.getter(name="waitUntilTimezone")
     def wait_until_timezone(self) -> _builtins.str:
         """
-        The time zone of `wait_until_time`, as a time zone name such as `London` or `Eastern Time (US & Canada)`.
+        The time zone of `wait_until_time`, as an IANA name such as `Europe/London` or `America/New_York`. A short name such as `London` is also accepted.
         """
         return pulumi.get(self, "wait_until_timezone")
 
@@ -29176,7 +29182,7 @@ class GetExplorationQueryResult(dict):
         :param Sequence['GetExplorationQueryPointSizeArgs'] point_size: Point size blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
         :param _builtins.str pql_query: The PQL the query is written in. Present only for 'pql_expression' queries.
         :param _builtins.str query_type: Query type. A read-only query can't be edited, only replaced with a writable one. Responses can also hold 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the web app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `static_text`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. Read-only. 'tail_query_builder': A tail chart's query made in the query builder. Read-only. 'query_builder': A query made in the query builder. Read-only. `funnel_query`: A funnel's one query. You can write it through the API.
-        :param _builtins.str source_variable: The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `<source_id>:<type>`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
+        :param _builtins.str source_variable: The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to 'source' on create.
         :param _builtins.str sql_query: The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnel_query` queries, and omitted when not set. Read-only except for 'sql_expression'.
         :param _builtins.str static_text: The query's Markdown content. Present only for `static_text` queries, and omitted when not set.
         :param Sequence['GetExplorationQueryWhereArgs'] where: Where blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
@@ -29295,7 +29301,7 @@ class GetExplorationQueryResult(dict):
     @pulumi.getter(name="sourceVariable")
     def source_variable(self) -> _builtins.str:
         """
-        The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `<source_id>:<type>`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
+        The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to 'source' on create.
         """
         return pulumi.get(self, "source_variable")
 
@@ -34719,7 +34725,7 @@ class GetIncidentsSlackIntegrationAlertOptionResult(dict):
         :param _builtins.bool sms: Whether to notify the team by SMS. Only on 'team' entries.
         :param _builtins.str team_id: The escalation policy's team, as its team ID such as 't123'. Only on policy entries.
         :param _builtins.str team_name: The escalation policy's team name. Only on policy entries.
-        :param _builtins.str type: Type of routing target. 'team': A team, notified through the channels turned on in this entry. 'policy': An escalation policy. 'escalation_policy': An escalation policy, the same as 'policy'.
+        :param _builtins.str type: Type of routing target. 'team': A team, notified through the channels turned on in this entry. 'policy': An escalation policy, which alerts through its own steps. 'escalation_policy': An escalation policy, the same as 'policy'.
         """
         pulumi.set(__self__, "call", call)
         pulumi.set(__self__, "critical_alert", critical_alert)
@@ -34808,7 +34814,7 @@ class GetIncidentsSlackIntegrationAlertOptionResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Type of routing target. 'team': A team, notified through the channels turned on in this entry. 'policy': An escalation policy. 'escalation_policy': An escalation policy, the same as 'policy'.
+        Type of routing target. 'team': A team, notified through the channels turned on in this entry. 'policy': An escalation policy, which alerts through its own steps. 'escalation_policy': An escalation policy, the same as 'policy'.
         """
         return pulumi.get(self, "type")
 
@@ -35942,7 +35948,7 @@ class GetLoadBalancerServiceSummaryResult(dict):
         :param _builtins.int sticky_cookie_lifetime_seconds: How long the sticky session cookie lasts, in seconds.
         :param _builtins.str sticky_cookie_name: The name of the sticky session cookie.
         :param _builtins.bool sticky_sessions: Whether a cookie sends each client to the same target.
-        :param Sequence['GetLoadBalancerServiceSummaryTargetHealthArgs'] target_healths: The latest health of each target, updated about every 30 seconds.
+        :param Sequence['GetLoadBalancerServiceSummaryTargetHealthArgs'] target_healths: The latest health of each target.
         :param _builtins.str updated_at: When the service was last updated.
         """
         pulumi.set(__self__, "certificate_ids", certificate_ids)
@@ -36069,7 +36075,7 @@ class GetLoadBalancerServiceSummaryResult(dict):
     @pulumi.getter(name="targetHealths")
     def target_healths(self) -> Sequence['outputs.GetLoadBalancerServiceSummaryTargetHealthResult']:
         """
-        The latest health of each target, updated about every 30 seconds.
+        The latest health of each target.
         """
         return pulumi.get(self, "target_healths")
 
@@ -37603,6 +37609,9 @@ class GetPostgresUserSummaryResult(dict):
                  id: _builtins.str,
                  privileges: Mapping[str, _builtins.str],
                  username: _builtins.str):
+        """
+        :param Mapping[str, _builtins.str] privileges: The user's access to each database, as a database name mapped to 'none', 'read', 'read_write' or 'all'.
+        """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "default_user", default_user)
         pulumi.set(__self__, "id", id)
@@ -37627,6 +37636,9 @@ class GetPostgresUserSummaryResult(dict):
     @_builtins.property
     @pulumi.getter
     def privileges(self) -> Mapping[str, _builtins.str]:
+        """
+        The user's access to each database, as a database name mapped to 'none', 'read', 'read_write' or 'all'.
+        """
         return pulumi.get(self, "privileges")
 
     @_builtins.property
@@ -39607,9 +39619,9 @@ class GetServerConnectionTrackingResult(dict):
                  measured_at: _builtins.str,
                  over_budget: _builtins.bool):
         """
-        :param _builtins.int budget: The most connections the server can have at once, 60,000 per vCPU of its type.
+        :param _builtins.int budget: The most connections the server can have at once.
         :param _builtins.int entries: How many connections the server had at the last count. null before the first count.
-        :param _builtins.str measured_at: When we last counted the connections. We count once a minute.
+        :param _builtins.str measured_at: When we last counted the connections.
         :param _builtins.bool over_budget: Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget.
         """
         pulumi.set(__self__, "budget", budget)
@@ -39621,7 +39633,7 @@ class GetServerConnectionTrackingResult(dict):
     @pulumi.getter
     def budget(self) -> _builtins.int:
         """
-        The most connections the server can have at once, 60,000 per vCPU of its type.
+        The most connections the server can have at once.
         """
         return pulumi.get(self, "budget")
 
@@ -39637,7 +39649,7 @@ class GetServerConnectionTrackingResult(dict):
     @pulumi.getter(name="measuredAt")
     def measured_at(self) -> _builtins.str:
         """
-        When we last counted the connections. We count once a minute.
+        When we last counted the connections.
         """
         return pulumi.get(self, "measured_at")
 
@@ -39947,7 +39959,7 @@ class GetSourceQueryCollectionsResult(dict):
         :param _builtins.str app_filter: The condition that keeps only the source's rows in its parent's raw collections. null unless the source is connected to a source.
         :param _builtins.str database: The ClickHouse database that holds the source's data.
         :param _builtins.str metrics_app_filter: The condition that keeps only the source's rows in its parent's metrics collection. null unless the source is connected to a source.
-        :param Mapping[str, _builtins.str] recent: The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
+        :param Mapping[str, _builtins.str] recent: The collection with the most recent data, keyed by the kind of data, such as 'logs' or 'metrics'.
         :param _builtins.str s3: The collection that holds older rows of every type.
         :param _builtins.str table: The physical table, as `database.table`.
         """
@@ -39986,7 +39998,7 @@ class GetSourceQueryCollectionsResult(dict):
     @pulumi.getter
     def recent(self) -> Mapping[str, _builtins.str]:
         """
-        The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
+        The collection with the most recent data, keyed by the kind of data, such as 'logs' or 'metrics'.
         """
         return pulumi.get(self, "recent")
 
@@ -40150,8 +40162,8 @@ class GetStatusPageSectionResourceResult(dict):
                  resource_type: _builtins.str,
                  widget_type: _builtins.str):
         """
-        :param 'GetStatusPageSectionResourceCatalogReferenceArgs' catalog_reference: For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `resource_id`. A `resource_id` sent along with it is ignored. null for every other type.
-        :param _builtins.str chart_id: For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `resource_id`, so a `resource_id` sent with `chart_id` is ignored. null for every other type.
+        :param 'GetStatusPageSectionResourceCatalogReferenceArgs' catalog_reference: For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. Send it in place of `resource_id`, and the value is found, or created if it doesn't exist yet. null for every other type.
+        :param _builtins.str chart_id: For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. null for every other type.
         :param _builtins.str explanation: Text shown to visitors in a tooltip next to the resource.
         :param _builtins.str id: The resource's ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
         :param _builtins.str mark_as_degraded_for: When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `mark_as_degraded_metadata_rule`.
@@ -40159,7 +40171,7 @@ class GetStatusPageSectionResourceResult(dict):
         :param _builtins.str mark_as_down_for: When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `mark_as_down_metadata_rule`.
         :param 'GetStatusPageSectionResourceMarkAsDownMetadataRuleArgs' mark_as_down_metadata_rule: Metadata rule used when `mark_as_down_for` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
         :param _builtins.str public_name: Name shown publicly. Required for a new resource.
-        :param _builtins.str resource_id: ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalog_reference` names a catalog value or whose `chart_id` names a dashboard chart.
+        :param _builtins.str resource_id: ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. A `LogsChart` resource shows the chart in `chart_id` instead, and a `CatalogReference` resource the value in `catalog_reference`. `resource_id` is null for both. A `resource_id` sent for either is refused.
         :param _builtins.str resource_type: Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that creates incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resource_id`. `LogsChart`: Shows a dashboard chart, given in `chart_id`. `CatalogReference`: Shows a catalog value, given in `catalog_reference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
         :param _builtins.str widget_type: How the resource is shown on the page. 'plain': Shows only the current status. `history`: Shows the current status and a history of it. 'intraday_history': Shows the current status and a detailed history of it. 'response_times': Shows a history of the status and a response times chart, for a monitor or a logs chart. 'intraday_response_times': Shows a detailed history of the status and a response times chart, for a monitor or a logs chart. 'chart_only': Shows only the chart, for a logs chart.
         """
@@ -40180,7 +40192,7 @@ class GetStatusPageSectionResourceResult(dict):
     @pulumi.getter(name="catalogReference")
     def catalog_reference(self) -> 'outputs.GetStatusPageSectionResourceCatalogReferenceResult':
         """
-        For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `resource_id`. A `resource_id` sent along with it is ignored. null for every other type.
+        For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. Send it in place of `resource_id`, and the value is found, or created if it doesn't exist yet. null for every other type.
         """
         return pulumi.get(self, "catalog_reference")
 
@@ -40188,7 +40200,7 @@ class GetStatusPageSectionResourceResult(dict):
     @pulumi.getter(name="chartId")
     def chart_id(self) -> _builtins.str:
         """
-        For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `resource_id`, so a `resource_id` sent with `chart_id` is ignored. null for every other type.
+        For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. null for every other type.
         """
         return pulumi.get(self, "chart_id")
 
@@ -40252,7 +40264,7 @@ class GetStatusPageSectionResourceResult(dict):
     @pulumi.getter(name="resourceId")
     def resource_id(self) -> _builtins.str:
         """
-        ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalog_reference` names a catalog value or whose `chart_id` names a dashboard chart.
+        ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. A `LogsChart` resource shows the chart in `chart_id` instead, and a `CatalogReference` resource the value in `catalog_reference`. `resource_id` is null for both. A `resource_id` sent for either is refused.
         """
         return pulumi.get(self, "resource_id")
 

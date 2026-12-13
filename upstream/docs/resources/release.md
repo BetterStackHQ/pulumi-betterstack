@@ -60,7 +60,7 @@ resource "betterstack_release" "staging" {
 ### Optional
 
 - `environment` (List of String, Forces replacement) Environments this release was deployed to. A single string is accepted too. Added to any environments the release already has. Better Stack never returns it, so Terraform keeps the value you set.
-- `team_id` (String, Forces replacement) The team the release is for, as `t123` or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team's applications. An unknown team is refused. Better Stack never returns it, so Terraform keeps the value you set.
+- `team_id` (String, Forces replacement) The ID of the team the release is for, such as `t123`. Get it via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). When you send only a version, the release is registered only on this team's applications. Better Stack never returns it, so Terraform keeps the value you set.
 
 ### Read-Only
 
@@ -70,7 +70,7 @@ resource "betterstack_release" "staging" {
   - `detected`: The release was found in the first event that carries its version.
   - `reported`: The release was registered through this API, MCP or the Sentry CLI.
 - `first_seen_at` (String (RFC 3339)) When the release was registered or first seen in an event, whichever came first. Later registrations and events don't change it.
-- `last_seen_at` (String (RFC 3339)) When an event last carried the release. A registered release shows its registration time until its first event. `null` for a release with no event since this field was added.
+- `last_seen_at` (String (RFC 3339)) When an event last carried the release. A registered release shows its registration time until its first event.
 - `created_at` (String (RFC 3339)) When the release was created.
 - `updated_at` (String (RFC 3339)) When the release was last updated.
 

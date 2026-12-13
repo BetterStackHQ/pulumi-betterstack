@@ -5,9 +5,9 @@ package com.betterstack.pulumi.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
-import java.lang.Object;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -33,14 +33,14 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in &#39;ssh_key_types&#39;.
+     * The type of the key, such as `ssh-ed25519`. A server accepts the key only when its image lists the type in &#39;ssh_key_types&#39;.
      * 
      */
     @Import(name="keyType")
     private @Nullable Output<String> keyType;
 
     /**
-     * @return The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in &#39;ssh_key_types&#39;.
+     * @return The type of the key, such as `ssh-ed25519`. A server accepts the key only when its image lists the type in &#39;ssh_key_types&#39;.
      * 
      */
     public Optional<Output<String>> keyType() {
@@ -52,13 +52,13 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
      * 
      */
     @Import(name="metadata")
-    private @Nullable Output<Object> metadata;
+    private @Nullable Output<Map<String,String>> metadata;
 
     /**
      * @return Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
-    public Optional<Output<Object>> metadata() {
+    public Optional<Output<Map<String,String>>> metadata() {
         return Optional.ofNullable(this.metadata);
     }
 
@@ -108,14 +108,14 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
      * 
      */
     @Import(name="teamId")
     private @Nullable Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * @return The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
      * 
      */
     public Optional<Output<String>> teamId() {
@@ -190,7 +190,7 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param keyType The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in &#39;ssh_key_types&#39;.
+         * @param keyType The type of the key, such as `ssh-ed25519`. A server accepts the key only when its image lists the type in &#39;ssh_key_types&#39;.
          * 
          * @return builder
          * 
@@ -201,7 +201,7 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param keyType The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in &#39;ssh_key_types&#39;.
+         * @param keyType The type of the key, such as `ssh-ed25519`. A server accepts the key only when its image lists the type in &#39;ssh_key_types&#39;.
          * 
          * @return builder
          * 
@@ -216,7 +216,7 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder metadata(@Nullable Output<Object> metadata) {
+        public Builder metadata(@Nullable Output<Map<String,String>> metadata) {
             $.metadata = metadata;
             return this;
         }
@@ -227,7 +227,7 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder metadata(Object metadata) {
+        public Builder metadata(Map<String,String> metadata) {
             return metadata(Output.of(metadata));
         }
 
@@ -305,7 +305,7 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+         * @param teamId The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
          * 
          * @return builder
          * 
@@ -316,7 +316,7 @@ public final class SshKeyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+         * @param teamId The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
          * 
          * @return builder
          * 

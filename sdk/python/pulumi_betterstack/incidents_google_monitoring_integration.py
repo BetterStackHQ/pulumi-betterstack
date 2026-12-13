@@ -454,8 +454,6 @@ class IncidentsGoogleMonitoringIntegration(pulumi.CustomResource):
             escalation_policy_id=on_call.id)
         ```
 
-        > The 'alerting_rule' attribute is accepted on create and update but never returned.
-
         ## Import
 
         Import an existing Google Monitoring integration by its ID. Get the ID via [List Google Monitoring integrations](https://betterstack.com/docs/uptime/api/list-all-google-monitoring-integrations/).
@@ -534,8 +532,6 @@ class IncidentsGoogleMonitoringIntegration(pulumi.CustomResource):
             team_wait=180,
             escalation_policy_id=on_call.id)
         ```
-
-        > The 'alerting_rule' attribute is accepted on create and update but never returned.
 
         ## Import
 

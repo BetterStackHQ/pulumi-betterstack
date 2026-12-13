@@ -47,14 +47,14 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var example = new Kafka("example", KafkaArgs.builder()
- *             .name("example")
+ *             .name("events-stream")
  *             .type("KA1")
  *             .teamId("t123")
  *             .build());
  * 
  *         var exampleKafkaTopic = new KafkaTopic("exampleKafkaTopic", KafkaTopicArgs.builder()
  *             .kafkaId(example.id())
- *             .name("example")
+ *             .name("orders")
  *             .build());
  * 
  *     }
@@ -76,14 +76,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="betterstack:index/kafkaTopic:KafkaTopic")
 public class KafkaTopic extends com.pulumi.resources.CustomResource {
     /**
-     * The most disk space the topic can use on each broker, in bytes. The budget is `partitions` times `retentionBytes`, plus one segment for each partition.
+     * The most disk space the topic can use on each broker, in bytes.
      * 
      */
     @Export(name="budgetBytes", refs={Integer.class}, tree="[0]")
     private Output<Integer> budgetBytes;
 
     /**
-     * @return The most disk space the topic can use on each broker, in bytes. The budget is `partitions` times `retentionBytes`, plus one segment for each partition.
+     * @return The most disk space the topic can use on each broker, in bytes.
      * 
      */
     public Output<Integer> budgetBytes() {

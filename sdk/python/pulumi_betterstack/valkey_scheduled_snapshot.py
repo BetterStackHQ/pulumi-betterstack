@@ -71,7 +71,7 @@ class _ValkeyScheduledSnapshotState:
         :param pulumi.Input[_builtins.str] created_at: When the schedule was created.
         :param pulumi.Input[Union[_builtins.str, 'ValkeyScheduledSnapshotFrequency']] frequency: How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         :param pulumi.Input[_builtins.str] last_run_at: When the schedule last ran, or null before the first run.
-        :param pulumi.Input[_builtins.str] server_id: The ID of the server that runs the instance's current primary. Changes after a failover.
+        :param pulumi.Input[_builtins.str] server_id: The ID of the server the schedule's snapshots are taken from.
         :param pulumi.Input[_builtins.str] updated_at: When the schedule was last updated.
         :param pulumi.Input[_builtins.str] valkey_id: The ID of the Valkey instance. Changing it replaces the resource.
         """
@@ -128,7 +128,7 @@ class _ValkeyScheduledSnapshotState:
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the server that runs the instance's current primary. Changes after a failover.
+        The ID of the server the schedule's snapshots are taken from.
         """
         return pulumi.get(self, "server_id")
 
@@ -180,12 +180,12 @@ class ValkeyScheduledSnapshot(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.Valkey("example",
-            name="example",
+            name="web-cache",
             type="VK1",
             team_id="t123")
         example_valkey_scheduled_snapshot = betterstack.ValkeyScheduledSnapshot("example",
             valkey_id=example.id,
-            frequency=betterstack.ValkeyScheduledSnapshotFrequency.HOURLY)
+            frequency=betterstack.ValkeyScheduledSnapshotFrequency.DAILY)
         ```
 
         This object lives under a parent collection, so its parent is part of its address.
@@ -220,12 +220,12 @@ class ValkeyScheduledSnapshot(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.Valkey("example",
-            name="example",
+            name="web-cache",
             type="VK1",
             team_id="t123")
         example_valkey_scheduled_snapshot = betterstack.ValkeyScheduledSnapshot("example",
             valkey_id=example.id,
-            frequency=betterstack.ValkeyScheduledSnapshotFrequency.HOURLY)
+            frequency=betterstack.ValkeyScheduledSnapshotFrequency.DAILY)
         ```
 
         This object lives under a parent collection, so its parent is part of its address.
@@ -301,7 +301,7 @@ class ValkeyScheduledSnapshot(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: When the schedule was created.
         :param pulumi.Input[Union[_builtins.str, 'ValkeyScheduledSnapshotFrequency']] frequency: How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         :param pulumi.Input[_builtins.str] last_run_at: When the schedule last ran, or null before the first run.
-        :param pulumi.Input[_builtins.str] server_id: The ID of the server that runs the instance's current primary. Changes after a failover.
+        :param pulumi.Input[_builtins.str] server_id: The ID of the server the schedule's snapshots are taken from.
         :param pulumi.Input[_builtins.str] updated_at: When the schedule was last updated.
         :param pulumi.Input[_builtins.str] valkey_id: The ID of the Valkey instance. Changing it replaces the resource.
         """
@@ -345,7 +345,7 @@ class ValkeyScheduledSnapshot(pulumi.CustomResource):
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the server that runs the instance's current primary. Changes after a failover.
+        The ID of the server the schedule's snapshots are taken from.
         """
         return pulumi.get(self, "server_id")
 

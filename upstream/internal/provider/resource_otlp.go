@@ -7,7 +7,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/dynamicplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
@@ -20,6 +20,7 @@ import (
 var _ resource.Resource = &OtlpResource{}
 var _ resource.ResourceWithConfigure = &OtlpResource{}
 var _ resource.ResourceWithImportState = &OtlpResource{}
+var _ resource.ResourceWithUpgradeState = &OtlpResource{}
 var _ resource.ResourceWithModifyPlan = &OtlpResource{}
 
 type OtlpResource struct {
@@ -31,37 +32,44 @@ func NewOtlpResource() resource.Resource {
 }
 
 type OtlpModel struct {
-	Id              types.String  `tfsdk:"id"`
-	CreatedAt       types.String  `tfsdk:"created_at"`
-	Endpoint        types.String  `tfsdk:"endpoint"`
-	HeaderNames     types.List    `tfsdk:"header_names"`
-	Headers         types.Dynamic `tfsdk:"headers"`
-	LastDeliveredAt types.String  `tfsdk:"last_delivered_at"`
-	LastError       types.String  `tfsdk:"last_error"`
-	LastErrorAt     types.String  `tfsdk:"last_error_at"`
-	Name            types.String  `tfsdk:"name"`
-	PausedReason    types.String  `tfsdk:"paused_reason"`
-	ResourceTypes   types.List    `tfsdk:"resource_types"`
-	Status          types.String  `tfsdk:"status"`
-	TeamId          types.String  `tfsdk:"team_id"`
-	Temporality     types.String  `tfsdk:"temporality"`
-	UpdatedAt       types.String  `tfsdk:"updated_at"`
+	Id              types.String `tfsdk:"id"`
+	CreatedAt       types.String `tfsdk:"created_at"`
+	Endpoint        types.String `tfsdk:"endpoint"`
+	HeaderNames     types.List   `tfsdk:"header_names"`
+	Headers         types.Map    `tfsdk:"headers"`
+	LastDeliveredAt types.String `tfsdk:"last_delivered_at"`
+	LastError       types.String `tfsdk:"last_error"`
+	LastErrorAt     types.String `tfsdk:"last_error_at"`
+	Name            types.String `tfsdk:"name"`
+	PausedReason    types.String `tfsdk:"paused_reason"`
+	ResourceTypes   types.List   `tfsdk:"resource_types"`
+	Status          types.String `tfsdk:"status"`
+	TeamId          types.String `tfsdk:"team_id"`
+	Temporality     types.String `tfsdk:"temporality"`
+	UpdatedAt       types.String `tfsdk:"updated_at"`
 }
 
 func (r *OtlpResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
 	resp.TypeName = req.ProviderTypeName + "_otlp"
 }
 
+func (r *OtlpResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
+	var resp resource.SchemaResponse
+	r.Schema(ctx, resource.SchemaRequest{}, &resp)
+	return typedStateUpgraders(ctx, resp.Schema, nil)
+}
+
 func (r *OtlpResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description:         "An export that sends the metrics of a team's servers in this zone to your OTLP receiver every minute.",
 		MarkdownDescription: "An export that sends the metrics of a team's servers in this zone to your OTLP receiver every minute.",
+		Version:             1,
 		Attributes: map[string]schema.Attribute{
 			"id":                schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"created_at":        schema.StringAttribute{Computed: true, Description: "When the export was created.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"endpoint":          schema.StringAttribute{Required: true, Description: "The base URL of your OTLP receiver over HTTP, such as https://otlp.example.com. We add /v1/metrics unless the URL already ends with it. Must use https and have up to 2048 characters. Can't include credentials, a query string or a fragment. An IP address in a private, loopback, link-local or multicast range is refused.", MarkdownDescription: "The base URL of your OTLP receiver over HTTP, such as `https://otlp.example.com`. We add `/v1/metrics` unless the URL already ends with it. Must use `https` and have up to 2048 characters. Can't include credentials, a query string or a fragment. An IP address in a private, loopback, link-local or multicast range is refused."},
 			"header_names":      schema.ListAttribute{Computed: true, ElementType: types.StringType, Description: "The names of the export's headers, in alphabetical order."},
-			"headers":           schema.DynamicAttribute{Optional: true, Computed: true, Description: "The headers your receiver needs, such as Authorization, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set Content-Type, Content-Encoding and User-Agent ourselves, and connection and proxy headers such as Host, Connection or X-Forwarded-For aren't allowed. An update replaces all headers. Responses show only the names, in header_names.", MarkdownDescription: "The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `header_names`.", Sensitive: true, PlanModifiers: []planmodifier.Dynamic{dynamicplanmodifier.UseStateForUnknown()}},
+			"headers":           schema.MapAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "The headers your receiver needs, such as Authorization, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set Content-Type, Content-Encoding and User-Agent ourselves, and connection and proxy headers such as Host, Connection or X-Forwarded-For aren't allowed. An update replaces all headers. Responses show only the names, in header_names.", MarkdownDescription: "The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `header_names`.", Sensitive: true, PlanModifiers: []planmodifier.Map{mapplanmodifier.UseStateForUnknown()}},
 			"last_delivered_at": schema.StringAttribute{Computed: true, Description: "When the receiver last accepted a request."},
 			"last_error":        schema.StringAttribute{Computed: true, Description: "Why the last delivery failed, such as HTTP 401, or how many data points the receiver rejected. last_error is null after a delivery without a problem.", MarkdownDescription: "Why the last delivery failed, such as HTTP 401, or how many data points the receiver rejected. `last_error` is `null` after a delivery without a problem."},
 			"last_error_at":     schema.StringAttribute{Computed: true, Description: "When the error in last_error happened.", MarkdownDescription: "When the error in `last_error` happened."},
@@ -69,7 +77,7 @@ func (r *OtlpResource) Schema(ctx context.Context, req resource.SchemaRequest, r
 			"paused_reason":     schema.StringAttribute{Computed: true, Description: "Why we paused the export, or null while the export is active or when you paused it.\n\n- delivery_failed: No request reached the receiver for 24 hours.\n- destination_refused: The endpoint's hostname resolved to a private or otherwise refused address.", MarkdownDescription: "Why we paused the export, or `null` while the export is active or when you paused it.\n\n- `delivery_failed`: No request reached the receiver for 24 hours.\n- `destination_refused`: The endpoint's hostname resolved to a private or otherwise refused address."},
 			"resource_types":    schema.ListAttribute{Required: true, ElementType: types.StringType, Description: "The kinds of resources the export sends metrics of. Use server. Can't be empty.", MarkdownDescription: "The kinds of resources the export sends metrics of. Use `server`. Can't be empty."},
 			"status":            schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString("active"), Description: "Whether the export is sending. A paused export set to active again sends metrics from that moment on.\n\n- active: The export sends metrics every minute.\n- paused: The export sends nothing.", MarkdownDescription: "Whether the export is sending. A paused export set to `active` again sends metrics from that moment on.\n\n- `active`: The export sends metrics every minute.\n- `paused`: The export sends nothing.", Validators: []validator.String{stringvalidator.OneOf("active", "paused")}},
-			"team_id":           schema.StringAttribute{Required: true, Description: "The ID of the team whose metrics the export sends. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/).", MarkdownDescription: "The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_otlp"}}},
+			"team_id":           schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the team whose metrics the export sends. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's team_id. Required when the provider has none.", MarkdownDescription: "The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_otlp"}}},
 			"temporality":       schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString("cumulative"), Description: "How we send the byte counters. Defaults to cumulative.\n\n- cumulative: Each data point holds the total since the series started.\n- delta: Each data point holds the bytes of one interval. Prometheus-based backends refuse delta.", MarkdownDescription: "How we send the byte counters. Defaults to `cumulative`.\n\n- `cumulative`: Each data point holds the total since the series started.\n- `delta`: Each data point holds the bytes of one interval. Prometheus-based backends refuse `delta`.", Validators: []validator.String{stringvalidator.OneOf("cumulative", "delta")}},
 			"updated_at":        schema.StringAttribute{Computed: true, Description: "When the export was last updated."},
 		},
@@ -94,12 +102,10 @@ func (r *OtlpResource) body(ctx context.Context, m OtlpModel) map[string]interfa
 	if !m.Endpoint.IsNull() && !m.Endpoint.IsUnknown() {
 		body["endpoint"] = m.Endpoint.ValueString()
 	}
-	if !m.Headers.IsNull() && !m.Headers.IsUnknown() && !m.Headers.IsUnderlyingValueNull() && !m.Headers.IsUnderlyingValueUnknown() {
-		if tv, err := m.Headers.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["headers"] = projectAPIWrite(av, apiValueShape{WriteOnly: true})
-			}
-		}
+	if !m.Headers.IsNull() && !m.Headers.IsUnknown() {
+		vals := map[string]string{}
+		m.Headers.ElementsAs(ctx, &vals, false)
+		body["headers"] = vals
 	}
 	if !m.ResourceTypes.IsNull() && !m.ResourceTypes.IsUnknown() {
 		var vals []string
@@ -114,6 +120,8 @@ func (r *OtlpResource) body(ctx context.Context, m OtlpModel) map[string]interfa
 	}
 	if !m.TeamId.IsNull() && !m.TeamId.IsUnknown() {
 		body["team_id"] = m.TeamId.ValueString()
+	} else if team := r.client.tenants["team_id"]; team != "" {
+		body["team_id"] = team
 	}
 	return body
 }
@@ -127,12 +135,10 @@ func (r *OtlpResource) bodyForUpdate(ctx context.Context, m OtlpModel) map[strin
 	if !m.Endpoint.IsNull() && !m.Endpoint.IsUnknown() {
 		body["endpoint"] = m.Endpoint.ValueString()
 	}
-	if !m.Headers.IsNull() && !m.Headers.IsUnknown() && !m.Headers.IsUnderlyingValueNull() && !m.Headers.IsUnderlyingValueUnknown() {
-		if tv, err := m.Headers.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["headers"] = projectAPIWrite(av, apiValueShape{WriteOnly: true})
-			}
-		}
+	if !m.Headers.IsNull() && !m.Headers.IsUnknown() {
+		vals := map[string]string{}
+		m.Headers.ElementsAs(ctx, &vals, false)
+		body["headers"] = vals
 	}
 	if !m.ResourceTypes.IsNull() && !m.ResourceTypes.IsUnknown() {
 		var vals []string
@@ -355,6 +361,8 @@ func (r *OtlpResource) Delete(ctx context.Context, req resource.DeleteRequest, r
 var otlpKeptOnRemoval = []string{"headers"}
 
 func (r *OtlpResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	refuseUnnamedTeam(ctx, req, resp, r.client, "otlp")
+	refuseMissingTeam(ctx, req, resp, r.client, "otlp")
 	warnKeptOnRemoval(ctx, "betterstack_otlp", req, resp, otlpKeptOnRemoval)
 }
 

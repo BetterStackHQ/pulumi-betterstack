@@ -415,6 +415,7 @@ class _SourceState:
     def __init__(__self__, *,
                  blocked_metrics: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  cluster: pulumi.Input[Optional[_builtins.str]] = None,
+                 collector_id: pulumi.Input[Optional[_builtins.str]] = None,
                  connected_source_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  custom_bucket: pulumi.Input[Optional['SourceCustomBucketArgs']] = None,
@@ -453,6 +454,7 @@ class _SourceState:
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] blocked_metrics: Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
         :param pulumi.Input[_builtins.str] cluster: The cluster the source's data is stored on, by its name. To connect Grafana to this data, send it as the `cluster` of [Create a connection](https://betterstack.com/docs/logs/api/connections/create/).
+        :param pulumi.Input[_builtins.str] collector_id: The ID of the collector this source belongs to, or null. Get and change a collector's settings with [Get a collector](https://betterstack.com/docs/logs/api/get-a-single-collector/) and [Update a collector](https://betterstack.com/docs/logs/api/update-a-collector/).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] connected_source_ids: IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
         :param pulumi.Input[_builtins.str] created_at: When the source was created.
         :param pulumi.Input['SourceCustomBucketArgs'] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `access_key_id` and `secret_access_key`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
@@ -491,6 +493,8 @@ class _SourceState:
             pulumi.set(__self__, "blocked_metrics", blocked_metrics)
         if cluster is not None:
             pulumi.set(__self__, "cluster", cluster)
+        if collector_id is not None:
+            pulumi.set(__self__, "collector_id", collector_id)
         if connected_source_ids is not None:
             pulumi.set(__self__, "connected_source_ids", connected_source_ids)
         if created_at is not None:
@@ -581,6 +585,18 @@ class _SourceState:
     @cluster.setter
     def cluster(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cluster", value)
+
+    @_builtins.property
+    @pulumi.getter(name="collectorId")
+    def collector_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the collector this source belongs to, or null. Get and change a collector's settings with [Get a collector](https://betterstack.com/docs/logs/api/get-a-single-collector/) and [Update a collector](https://betterstack.com/docs/logs/api/update-a-collector/).
+        """
+        return pulumi.get(self, "collector_id")
+
+    @collector_id.setter
+    def collector_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "collector_id", value)
 
     @_builtins.property
     @pulumi.getter(name="connectedSourceIds")
@@ -1212,6 +1228,7 @@ class Source(pulumi.CustomResource):
             __props__.__dict__["vrl_transformation_logs"] = vrl_transformation_logs
             __props__.__dict__["vrl_transformation_spans"] = vrl_transformation_spans
             __props__.__dict__["cluster"] = None
+            __props__.__dict__["collector_id"] = None
             __props__.__dict__["created_at"] = None
             __props__.__dict__["ingesting_host"] = None
             __props__.__dict__["installation_guide_url"] = None
@@ -1236,6 +1253,7 @@ class Source(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             blocked_metrics: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             cluster: pulumi.Input[Optional[_builtins.str]] = None,
+            collector_id: pulumi.Input[Optional[_builtins.str]] = None,
             connected_source_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             custom_bucket: pulumi.Input[Optional[Union['SourceCustomBucketArgs', 'SourceCustomBucketArgsDict', 'outputs.SourceCustomBucket']]] = None,
@@ -1278,6 +1296,7 @@ class Source(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] blocked_metrics: Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
         :param pulumi.Input[_builtins.str] cluster: The cluster the source's data is stored on, by its name. To connect Grafana to this data, send it as the `cluster` of [Create a connection](https://betterstack.com/docs/logs/api/connections/create/).
+        :param pulumi.Input[_builtins.str] collector_id: The ID of the collector this source belongs to, or null. Get and change a collector's settings with [Get a collector](https://betterstack.com/docs/logs/api/get-a-single-collector/) and [Update a collector](https://betterstack.com/docs/logs/api/update-a-collector/).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] connected_source_ids: IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
         :param pulumi.Input[_builtins.str] created_at: When the source was created.
         :param pulumi.Input[Union['SourceCustomBucketArgs', 'SourceCustomBucketArgsDict', 'outputs.SourceCustomBucket']] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `access_key_id` and `secret_access_key`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
@@ -1318,6 +1337,7 @@ class Source(pulumi.CustomResource):
 
         __props__.__dict__["blocked_metrics"] = blocked_metrics
         __props__.__dict__["cluster"] = cluster
+        __props__.__dict__["collector_id"] = collector_id
         __props__.__dict__["connected_source_ids"] = connected_source_ids
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["custom_bucket"] = custom_bucket
@@ -1368,6 +1388,14 @@ class Source(pulumi.CustomResource):
         The cluster the source's data is stored on, by its name. To connect Grafana to this data, send it as the `cluster` of [Create a connection](https://betterstack.com/docs/logs/api/connections/create/).
         """
         return pulumi.get(self, "cluster")
+
+    @_builtins.property
+    @pulumi.getter(name="collectorId")
+    def collector_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        The ID of the collector this source belongs to, or null. Get and change a collector's settings with [Get a collector](https://betterstack.com/docs/logs/api/get-a-single-collector/) and [Update a collector](https://betterstack.com/docs/logs/api/update-a-collector/).
+        """
+        return pulumi.get(self, "collector_id")
 
     @_builtins.property
     @pulumi.getter(name="connectedSourceIds")

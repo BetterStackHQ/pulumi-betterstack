@@ -7,8 +7,8 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/dynamicplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/listplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
@@ -20,6 +20,7 @@ import (
 var _ resource.Resource = &CertificateResource{}
 var _ resource.ResourceWithConfigure = &CertificateResource{}
 var _ resource.ResourceWithImportState = &CertificateResource{}
+var _ resource.ResourceWithUpgradeState = &CertificateResource{}
 var _ resource.ResourceWithModifyPlan = &CertificateResource{}
 
 type CertificateResource struct {
@@ -31,32 +32,39 @@ func NewCertificateResource() resource.Resource {
 }
 
 type CertificateModel struct {
-	Id              types.String  `tfsdk:"id"`
-	Certificate     types.String  `tfsdk:"certificate"`
-	CertificateType types.String  `tfsdk:"certificate_type"`
-	CreatedAt       types.String  `tfsdk:"created_at"`
-	DomainNames     types.List    `tfsdk:"domain_names"`
-	Fingerprint     types.String  `tfsdk:"fingerprint"`
-	LastIssuedAt    types.String  `tfsdk:"last_issued_at"`
-	Metadata        types.Dynamic `tfsdk:"metadata"`
-	Name            types.String  `tfsdk:"name"`
-	NotValidAfter   types.String  `tfsdk:"not_valid_after"`
-	NotValidBefore  types.String  `tfsdk:"not_valid_before"`
-	PrivateKey      types.String  `tfsdk:"private_key"`
-	Status          types.String  `tfsdk:"status"`
-	StatusMessage   types.String  `tfsdk:"status_message"`
-	TeamId          types.String  `tfsdk:"team_id"`
-	UpdatedAt       types.String  `tfsdk:"updated_at"`
+	Id              types.String `tfsdk:"id"`
+	Certificate     types.String `tfsdk:"certificate"`
+	CertificateType types.String `tfsdk:"certificate_type"`
+	CreatedAt       types.String `tfsdk:"created_at"`
+	DomainNames     types.List   `tfsdk:"domain_names"`
+	Fingerprint     types.String `tfsdk:"fingerprint"`
+	LastIssuedAt    types.String `tfsdk:"last_issued_at"`
+	Metadata        types.Map    `tfsdk:"metadata"`
+	Name            types.String `tfsdk:"name"`
+	NotValidAfter   types.String `tfsdk:"not_valid_after"`
+	NotValidBefore  types.String `tfsdk:"not_valid_before"`
+	PrivateKey      types.String `tfsdk:"private_key"`
+	Status          types.String `tfsdk:"status"`
+	StatusMessage   types.String `tfsdk:"status_message"`
+	TeamId          types.String `tfsdk:"team_id"`
+	UpdatedAt       types.String `tfsdk:"updated_at"`
 }
 
 func (r *CertificateResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
 	resp.TypeName = req.ProviderTypeName + "_certificate"
 }
 
+func (r *CertificateResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
+	var resp resource.SchemaResponse
+	r.Schema(ctx, resource.SchemaRequest{}, &resp)
+	return typedStateUpgraders(ctx, resp.Schema, nil)
+}
+
 func (r *CertificateResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description:         "A TLS certificate for the https services of your load balancers. You either upload the certificate, or we issue and renew it with Let's Encrypt. A certificate works in every availability zone.",
 		MarkdownDescription: "A TLS certificate for the `https` services of your load balancers. You either upload the certificate, or we issue and renew it with Let's Encrypt. A certificate works in every availability zone.",
+		Version:             1,
 		Attributes: map[string]schema.Attribute{
 			"id":               schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"certificate":      schema.StringAttribute{Optional: true, Description: "The certificate chain in PEM format, with the certificate first. An uploaded certificate requires it. A managed certificate has none until we issue it.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_certificate"}}},
@@ -65,14 +73,14 @@ func (r *CertificateResource) Schema(ctx context.Context, req resource.SchemaReq
 			"domain_names":     schema.ListAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself.", PlanModifiers: []planmodifier.List{listplanmodifier.UseStateForUnknown(), replaceWarningList{listplanmodifier.RequiresReplaceIfConfigured(), "betterstack_certificate"}}},
 			"fingerprint":      schema.StringAttribute{Computed: true, Description: "The certificate's SHA-256 fingerprint."},
 			"last_issued_at":   schema.StringAttribute{Computed: true, Description: "When we last issued or renewed a managed certificate. Always null for an uploaded certificate.", MarkdownDescription: "When we last issued or renewed a managed certificate. Always `null` for an uploaded certificate."},
-			"metadata":         schema.DynamicAttribute{Optional: true, Computed: true, Description: "Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.", PlanModifiers: []planmodifier.Dynamic{dynamicplanmodifier.UseStateForUnknown()}},
+			"metadata":         schema.MapAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.", PlanModifiers: []planmodifier.Map{mapplanmodifier.UseStateForUnknown()}},
 			"name":             schema.StringAttribute{Required: true, Description: "The certificate's name."},
 			"not_valid_after":  schema.StringAttribute{Computed: true, Description: "When the certificate expires."},
 			"not_valid_before": schema.StringAttribute{Computed: true, Description: "When the certificate becomes valid."},
 			"private_key":      schema.StringAttribute{Optional: true, Computed: true, Description: "The certificate's private key in PEM format, without a passphrase. An uploaded certificate requires a private key. The key isn't returned after it's saved.", Sensitive: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_certificate"}}},
 			"status":           schema.StringAttribute{Computed: true, Description: "Whether the certificate is ready.\n\n- pending: We haven't issued the certificate yet.\n- issued: The certificate is ready. An uploaded certificate starts in this state.\n- failed: We couldn't issue the certificate. status_message says why, and we try again every day.", MarkdownDescription: "Whether the certificate is ready.\n\n- `pending`: We haven't issued the certificate yet.\n- `issued`: The certificate is ready. An uploaded certificate starts in this state.\n- `failed`: We couldn't issue the certificate. `status_message` says why, and we try again every day."},
 			"status_message":   schema.StringAttribute{Computed: true, Description: "Why the certificate isn't issued yet, or why issuing it failed."},
-			"team_id":          schema.StringAttribute{Required: true, Description: "The ID of the team that owns the certificate. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/).", MarkdownDescription: "The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_certificate"}}},
+			"team_id":          schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the team that owns the certificate. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's team_id. Required when the provider has none.", MarkdownDescription: "The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_certificate"}}},
 			"updated_at":       schema.StringAttribute{Computed: true, Description: "When the certificate was last changed."},
 		},
 	}
@@ -109,13 +117,13 @@ func (r *CertificateResource) body(ctx context.Context, m CertificateModel) map[
 	}
 	if !m.TeamId.IsNull() && !m.TeamId.IsUnknown() {
 		body["team_id"] = m.TeamId.ValueString()
+	} else if team := r.client.tenants["team_id"]; team != "" {
+		body["team_id"] = team
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -126,12 +134,10 @@ func (r *CertificateResource) bodyForUpdate(ctx context.Context, m CertificateMo
 	if !m.Name.IsNull() && !m.Name.IsUnknown() {
 		body["name"] = m.Name.ValueString()
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -282,17 +288,15 @@ func populateCertificate(ctx context.Context, m *CertificateModel, attrs map[str
 	if v, ok := stringFromAPI(attrs["team_id"]); ok {
 		m.TeamId = types.StringValue(v)
 	}
-	if raw, ok := attrs["metadata"]; ok && raw != nil {
-		var prior interface{}
-		if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-			if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-				prior, _ = tftypesToAPI(tv)
+	if raw, ok := attrs["metadata"].(map[string]interface{}); ok {
+		vals := make(map[string]string, len(raw))
+		for k, e := range raw {
+			if ev, ok := stringFromAPI(e); ok {
+				vals[k] = ev
 			}
 		}
-		raw = mergeAPIRead(raw, prior, apiValueShape{})
-		if dv, err := types.DynamicType.ValueFromTerraform(ctx, dynamicFromAPI(raw)); err == nil {
-			m.Metadata = dv.(types.Dynamic)
-		}
+		mv, _ := types.MapValueFrom(ctx, types.StringType, vals)
+		m.Metadata = mv
 	}
 }
 
@@ -350,6 +354,8 @@ func (r *CertificateResource) Delete(ctx context.Context, req resource.DeleteReq
 var certificateKeptOnRemoval = []string{"metadata"}
 
 func (r *CertificateResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	refuseUnnamedTeam(ctx, req, resp, r.client, "certificate")
+	refuseMissingTeam(ctx, req, resp, r.client, "certificate")
 	warnKeptOnRemoval(ctx, "betterstack_certificate", req, resp, certificateKeptOnRemoval)
 }
 

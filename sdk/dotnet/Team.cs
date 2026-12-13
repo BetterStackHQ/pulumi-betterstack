@@ -84,8 +84,6 @@ namespace Pulumi.BetterStack
     /// 
     /// &gt; A team's `Id` is a string with a 't' prefix, such as `"t123"`, the same form the other Better Stack APIs use for 'team_id'.
     /// 
-    /// &gt; When a change's incident settings are refused, nothing changes. When a new team's incident settings are refused, the team isn't created.
-    /// 
     /// ## Import
     /// 
     /// Import an existing team by its ID. Get the ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
@@ -116,7 +114,7 @@ namespace Pulumi.BetterStack
         public Output<ImmutableArray<string>> IncidentGroupingMetadataScope { get; private set; } = null!;
 
         /// <summary>
-        /// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
+        /// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. Defaults to '300'. Defaults to '300'.
         /// </summary>
         [Output("incidentGroupingPeriod")]
         public Output<int> IncidentGroupingPeriod { get; private set; } = null!;
@@ -253,7 +251,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
+        /// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. Defaults to '300'. Defaults to '300'.
         /// </summary>
         [Input("incidentGroupingPeriod")]
         public Input<int>? IncidentGroupingPeriod { get; set; }
@@ -345,7 +343,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
+        /// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. Defaults to '300'. Defaults to '300'.
         /// </summary>
         [Input("incidentGroupingPeriod")]
         public Input<int>? IncidentGroupingPeriod { get; set; }

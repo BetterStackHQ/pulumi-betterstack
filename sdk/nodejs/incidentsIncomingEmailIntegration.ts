@@ -134,7 +134,7 @@ export class IncidentsIncomingEmailIntegration extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly emailAddress: pulumi.Output<string>;
     /**
-     * ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+     * ID of the escalation policy for alerts, or null to alert the current on-call person directly.
      */
     declare public readonly escalationPolicyId: pulumi.Output<string | undefined>;
     /**
@@ -340,7 +340,7 @@ export interface IncidentsIncomingEmailIntegrationState {
      */
     emailAddress?: pulumi.Input<string | undefined>;
     /**
-     * ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+     * ID of the escalation policy for alerts, or null to alert the current on-call person directly.
      */
     escalationPolicyId?: pulumi.Input<string | undefined>;
     /**
@@ -458,7 +458,7 @@ export interface IncidentsIncomingEmailIntegrationArgs {
      */
     email?: pulumi.Input<boolean | undefined>;
     /**
-     * ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+     * ID of the escalation policy for alerts, or null to alert the current on-call person directly.
      */
     escalationPolicyId?: pulumi.Input<string | undefined>;
     /**

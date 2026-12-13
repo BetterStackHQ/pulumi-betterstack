@@ -142,7 +142,7 @@ namespace Pulumi.BetterStack
         public readonly string Fingerprint;
         public readonly string Id;
         public readonly string LastIssuedAt;
-        public readonly object Metadata;
+        public readonly ImmutableDictionary<string, string> Metadata;
         public readonly string Name;
         public readonly string NotValidAfter;
         public readonly string NotValidBefore;
@@ -168,7 +168,7 @@ namespace Pulumi.BetterStack
 
             string lastIssuedAt,
 
-            object metadata,
+            ImmutableDictionary<string, string> metadata,
 
             string name,
 

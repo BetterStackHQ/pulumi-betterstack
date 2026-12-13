@@ -22,19 +22,20 @@ class NetworkArgs:
                  ip_prefix: pulumi.Input[_builtins.str],
                  ip_prefix_length: pulumi.Input[_builtins.int],
                  name: pulumi.Input[_builtins.str],
-                 team_id: pulumi.Input[_builtins.str]):
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Network resource.
 
         :param pulumi.Input[_builtins.str] ip_prefix: The IPv4 or IPv6 address the network's range starts at, such as `10.0.0.0`.
         :param pulumi.Input[_builtins.int] ip_prefix_length: The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts '0' to '128'. Use at most '32' for an IPv4 range.
         :param pulumi.Input[_builtins.str] name: The network's name.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         """
         pulumi.set(__self__, "ip_prefix", ip_prefix)
         pulumi.set(__self__, "ip_prefix_length", ip_prefix_length)
         pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "team_id", team_id)
+        if team_id is not None:
+            pulumi.set(__self__, "team_id", team_id)
 
     @_builtins.property
     @pulumi.getter(name="ipPrefix")
@@ -74,14 +75,14 @@ class NetworkArgs:
 
     @_builtins.property
     @pulumi.getter(name="teamId")
-    def team_id(self) -> pulumi.Input[_builtins.str]:
+    def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         """
         return pulumi.get(self, "team_id")
 
     @team_id.setter
-    def team_id(self, value: pulumi.Input[_builtins.str]):
+    def team_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "team_id", value)
 
 
@@ -101,7 +102,7 @@ class _NetworkState:
         :param pulumi.Input[_builtins.str] ip_prefix: The IPv4 or IPv6 address the network's range starts at, such as `10.0.0.0`.
         :param pulumi.Input[_builtins.int] ip_prefix_length: The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts '0' to '128'. Use at most '32' for an IPv4 range.
         :param pulumi.Input[_builtins.str] name: The network's name.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[_builtins.str] updated_at: When the network was last updated.
         """
         if created_at is not None:
@@ -169,7 +170,7 @@ class _NetworkState:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         """
         return pulumi.get(self, "team_id")
 
@@ -211,7 +212,7 @@ class Network(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.Network("example",
-            name="example",
+            name="internal",
             ip_prefix="10.0.0.0",
             ip_prefix_length=16,
             team_id="t123")
@@ -233,7 +234,7 @@ class Network(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] ip_prefix: The IPv4 or IPv6 address the network's range starts at, such as `10.0.0.0`.
         :param pulumi.Input[_builtins.int] ip_prefix_length: The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts '0' to '128'. Use at most '32' for an IPv4 range.
         :param pulumi.Input[_builtins.str] name: The network's name.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         """
         ...
     @overload
@@ -251,7 +252,7 @@ class Network(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.Network("example",
-            name="example",
+            name="internal",
             ip_prefix="10.0.0.0",
             ip_prefix_length=16,
             team_id="t123")
@@ -305,8 +306,6 @@ class Network(pulumi.CustomResource):
             if name is None and not opts.urn:
                 raise TypeError("Missing required property 'name'")
             __props__.__dict__["name"] = name
-            if team_id is None and not opts.urn:
-                raise TypeError("Missing required property 'team_id'")
             __props__.__dict__["team_id"] = team_id
             __props__.__dict__["created_at"] = None
             __props__.__dict__["updated_at"] = None
@@ -337,7 +336,7 @@ class Network(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] ip_prefix: The IPv4 or IPv6 address the network's range starts at, such as `10.0.0.0`.
         :param pulumi.Input[_builtins.int] ip_prefix_length: The prefix length of the network's range, such as '24' for an IPv4 range of 256 addresses. Accepts '0' to '128'. Use at most '32' for an IPv4 range.
         :param pulumi.Input[_builtins.str] name: The network's name.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[_builtins.str] updated_at: When the network was last updated.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -388,7 +387,7 @@ class Network(pulumi.CustomResource):
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         """
         return pulumi.get(self, "team_id")
 

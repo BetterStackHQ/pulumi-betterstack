@@ -25,11 +25,11 @@ import * as utilities from "./utilities";
  *     }],
  * });
  * const exampleObjectCacheBucket = new betterstack.ObjectCacheBucket("example", {
- *     objectProxyId: example.id,
+ *     objectCacheId: example.id,
  *     originEndpoint: "https://s3.us-west-2.amazonaws.com",
  *     originBucket: "my-bucket",
- *     originAccessKeyId: "12345",
- *     originSecretAccessKey: "example",
+ *     originAccessKeyId: "fixture-r2-key-id",
+ *     originSecretAccessKey: "fixture-r2-secret",
  * });
  * ```
  *
@@ -37,10 +37,10 @@ import * as utilities from "./utilities";
  *
  * ## Import
  *
- * Import an existing object cache bucket by its ID as `object_proxy_id/id`.
+ * Import an existing object cache bucket by its ID as `object_cache_id/id`.
  *
  * ```sh
- * $ pulumi import betterstack:index/objectCacheBucket:ObjectCacheBucket example <object_proxy_id>/12345
+ * $ pulumi import betterstack:index/objectCacheBucket:ObjectCacheBucket example <object_cache_id>/12345
  * ```
  */
 export class ObjectCacheBucket extends pulumi.CustomResource {
@@ -81,6 +81,12 @@ export class ObjectCacheBucket extends pulumi.CustomResource {
     declare public readonly name: pulumi.Output<string>;
     /**
      * The ID of the object cache. Changing it replaces the resource.
+     */
+    declare public readonly objectCacheId: pulumi.Output<string>;
+    /**
+     * The old name of `objectCacheId`, still accepted. Use `objectCacheId` instead.
+     *
+     * @deprecated Use `objectCacheId` instead.
      */
     declare public readonly objectProxyId: pulumi.Output<string>;
     /**
@@ -135,6 +141,7 @@ export class ObjectCacheBucket extends pulumi.CustomResource {
             const state = argsOrState as ObjectCacheBucketState | undefined;
             resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["name"] = state?.name;
+            resourceInputs["objectCacheId"] = state?.objectCacheId;
             resourceInputs["objectProxyId"] = state?.objectProxyId;
             resourceInputs["originAccessKeyId"] = state?.originAccessKeyId;
             resourceInputs["originBucket"] = state?.originBucket;
@@ -147,9 +154,6 @@ export class ObjectCacheBucket extends pulumi.CustomResource {
             resourceInputs["scopedCredentials"] = state?.scopedCredentials;
         } else {
             const args = argsOrState as ObjectCacheBucketArgs | undefined;
-            if (args?.objectProxyId === undefined && !opts.urn) {
-                throw new Error("Missing required property 'objectProxyId'");
-            }
             if (args?.originAccessKeyId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'originAccessKeyId'");
             }
@@ -163,6 +167,7 @@ export class ObjectCacheBucket extends pulumi.CustomResource {
                 throw new Error("Missing required property 'originSecretAccessKey'");
             }
             resourceInputs["name"] = args?.name;
+            resourceInputs["objectCacheId"] = args?.objectCacheId;
             resourceInputs["objectProxyId"] = args?.objectProxyId;
             resourceInputs["originAccessKeyId"] = args?.originAccessKeyId ? pulumi.secret(args.originAccessKeyId) : undefined;
             resourceInputs["originBucket"] = args?.originBucket;
@@ -196,6 +201,12 @@ export interface ObjectCacheBucketState {
     name?: pulumi.Input<string | undefined>;
     /**
      * The ID of the object cache. Changing it replaces the resource.
+     */
+    objectCacheId?: pulumi.Input<string | undefined>;
+    /**
+     * The old name of `objectCacheId`, still accepted. Use `objectCacheId` instead.
+     *
+     * @deprecated Use `objectCacheId` instead.
      */
     objectProxyId?: pulumi.Input<string | undefined>;
     /**
@@ -247,7 +258,13 @@ export interface ObjectCacheBucketArgs {
     /**
      * The ID of the object cache. Changing it replaces the resource.
      */
-    objectProxyId: pulumi.Input<string>;
+    objectCacheId?: pulumi.Input<string | undefined>;
+    /**
+     * The old name of `objectCacheId`, still accepted. Use `objectCacheId` instead.
+     *
+     * @deprecated Use `objectCacheId` instead.
+     */
+    objectProxyId?: pulumi.Input<string | undefined>;
     /**
      * The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
      */

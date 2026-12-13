@@ -58,11 +58,11 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var exampleObjectCacheBucket = new ObjectCacheBucket("exampleObjectCacheBucket", ObjectCacheBucketArgs.builder()
- *             .objectProxyId(example.id())
+ *             .objectCacheId(example.id())
  *             .originEndpoint("https://s3.us-west-2.amazonaws.com")
  *             .originBucket("my-bucket")
- *             .originAccessKeyId("12345")
- *             .originSecretAccessKey("example")
+ *             .originAccessKeyId("fixture-r2-key-id")
+ *             .originSecretAccessKey("fixture-r2-secret")
  *             .build());
  * 
  *     }
@@ -74,10 +74,10 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * Import an existing object cache bucket by its ID as `object_proxy_id/id`.
+ * Import an existing object cache bucket by its ID as `object_cache_id/id`.
  * 
  * ```sh
- * $ pulumi import betterstack:index/objectCacheBucket:ObjectCacheBucket example &lt;object_proxy_id&gt;/12345
+ * $ pulumi import betterstack:index/objectCacheBucket:ObjectCacheBucket example &lt;object_cache_id&gt;/12345
  * ```
  * 
  */
@@ -115,11 +115,28 @@ public class ObjectCacheBucket extends com.pulumi.resources.CustomResource {
      * The ID of the object cache. Changing it replaces the resource.
      * 
      */
+    @Export(name="objectCacheId", refs={String.class}, tree="[0]")
+    private Output<String> objectCacheId;
+
+    /**
+     * @return The ID of the object cache. Changing it replaces the resource.
+     * 
+     */
+    public Output<String> objectCacheId() {
+        return this.objectCacheId;
+    }
+    /**
+     * The old name of `objectCacheId`, still accepted. Use `objectCacheId` instead.
+     * 
+     * @deprecated Use `objectCacheId` instead.
+     * 
+     */
+    @Deprecated
     @Export(name="objectProxyId", refs={String.class}, tree="[0]")
     private Output<String> objectProxyId;
 
     /**
-     * @return The ID of the object cache. Changing it replaces the resource.
+     * @return The old name of `objectCacheId`, still accepted. Use `objectCacheId` instead.
      * 
      */
     public Output<String> objectProxyId() {

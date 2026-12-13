@@ -7,6 +7,7 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
 var _ datasource.DataSource = &ReservedIpDataSource{}
@@ -33,7 +34,7 @@ func (d *ReservedIpDataSource) Schema(ctx context.Context, req datasource.Schema
 			"created_at": schema.StringAttribute{Computed: true, Description: "When the reserved IP was created."},
 			"gateway":    schema.StringAttribute{Computed: true, Description: "The gateway for the address, for when you configure the server's network yourself."},
 			"ip":         schema.StringAttribute{Computed: true, Description: "The IP address."},
-			"metadata":   schema.DynamicAttribute{Computed: true, Description: "Your own tags, as string keys and values. At most 10."},
+			"metadata":   schema.MapAttribute{Computed: true, ElementType: types.StringType, Description: "Your own tags, as string keys and values. At most 10."},
 			"name":       schema.StringAttribute{Computed: true, Description: "The reserved IP's name, unique in the organization."},
 			"ptr_record": schema.StringAttribute{Computed: true, Description: "The reverse DNS name for the address. A ptr_record you send when you assign the address replaces this one while the address stays assigned.", MarkdownDescription: "The reverse DNS name for the address. A `ptr_record` you send when you assign the address replaces this one while the address stays assigned."},
 			"server":     schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true, Description: "The server's ID."}, "name": schema.StringAttribute{Computed: true, Description: "The server's name."}, "status": schema.StringAttribute{Computed: true, Description: "The server's status, such as running.", MarkdownDescription: "The server's status, such as `running`."}}, Description: "The server the address is assigned to, or null when the address isn't assigned.", MarkdownDescription: "The server the address is assigned to, or `null` when the address isn't assigned."},

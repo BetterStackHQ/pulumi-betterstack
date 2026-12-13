@@ -10,9 +10,9 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.Integer;
-import java.lang.Object;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 @CustomType
@@ -33,7 +33,7 @@ public final class GetPostgresResult {
     private Integer maxConnections;
     private Integer maxPooledConnections;
     private List<GetPostgresMember> members;
-    private Object metadata;
+    private Map<String,String> metadata;
     private String name;
     private List<String> networkIds;
     private Boolean publicAccess;
@@ -99,7 +99,7 @@ public final class GetPostgresResult {
     public List<GetPostgresMember> members() {
         return this.members;
     }
-    public Object metadata() {
+    public Map<String,String> metadata() {
         return this.metadata;
     }
     public String name() {
@@ -173,7 +173,7 @@ public final class GetPostgresResult {
         private Integer maxConnections;
         private Integer maxPooledConnections;
         private List<GetPostgresMember> members;
-        private Object metadata;
+        private Map<String,String> metadata;
         private String name;
         private List<String> networkIds;
         private Boolean publicAccess;
@@ -367,7 +367,7 @@ public final class GetPostgresResult {
             return members(List.of(members));
         }
         @CustomType.Setter
-        public Builder metadata(Object metadata) {
+        public Builder metadata(Map<String,String> metadata) {
             if (metadata == null) {
               throw new MissingRequiredPropertyException("GetPostgresResult", "metadata");
             }

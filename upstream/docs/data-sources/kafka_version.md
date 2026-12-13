@@ -31,5 +31,5 @@ data "betterstack_kafka_version" "example" {
 
 ### Read-Only
 
-- `engine_version` (String) The version as major and minor number, such as `4.4`. We pick the patch release and apply patch updates automatically.
+- `engine_version` (String) The version as major and minor number, such as `4.4`.
 - `latest` (Boolean) Whether new clusters get this version by default.

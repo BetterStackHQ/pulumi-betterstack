@@ -18,14 +18,14 @@ public final class ServerConnectionTrackingArgs extends com.pulumi.resources.Res
     public static final ServerConnectionTrackingArgs Empty = new ServerConnectionTrackingArgs();
 
     /**
-     * The most connections the server can have at once, 60,000 per vCPU of its type.
+     * The most connections the server can have at once.
      * 
      */
     @Import(name="budget")
     private @Nullable Output<Integer> budget;
 
     /**
-     * @return The most connections the server can have at once, 60,000 per vCPU of its type.
+     * @return The most connections the server can have at once.
      * 
      */
     public Optional<Output<Integer>> budget() {
@@ -48,14 +48,14 @@ public final class ServerConnectionTrackingArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * When we last counted the connections. We count once a minute.
+     * When we last counted the connections.
      * 
      */
     @Import(name="measuredAt")
     private @Nullable Output<String> measuredAt;
 
     /**
-     * @return When we last counted the connections. We count once a minute.
+     * @return When we last counted the connections.
      * 
      */
     public Optional<Output<String>> measuredAt() {
@@ -105,7 +105,7 @@ public final class ServerConnectionTrackingArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param budget The most connections the server can have at once, 60,000 per vCPU of its type.
+         * @param budget The most connections the server can have at once.
          * 
          * @return builder
          * 
@@ -116,7 +116,7 @@ public final class ServerConnectionTrackingArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param budget The most connections the server can have at once, 60,000 per vCPU of its type.
+         * @param budget The most connections the server can have at once.
          * 
          * @return builder
          * 
@@ -147,7 +147,7 @@ public final class ServerConnectionTrackingArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param measuredAt When we last counted the connections. We count once a minute.
+         * @param measuredAt When we last counted the connections.
          * 
          * @return builder
          * 
@@ -158,7 +158,7 @@ public final class ServerConnectionTrackingArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param measuredAt When we last counted the connections. We count once a minute.
+         * @param measuredAt When we last counted the connections.
          * 
          * @return builder
          * 

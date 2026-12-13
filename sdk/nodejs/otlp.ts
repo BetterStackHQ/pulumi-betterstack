@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = new betterstack.Otlp("example", {
- *     name: "example",
+ *     name: "metrics-to-telemetry",
  *     endpoint: "https://otlp.example.com",
  *     resourceTypes: ["server"],
  *     teamId: "t123",
@@ -77,7 +77,7 @@ export class Otlp extends pulumi.CustomResource {
     /**
      * The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
      */
-    declare public readonly headers: pulumi.Output<any>;
+    declare public readonly headers: pulumi.Output<{[key: string]: string}>;
     /**
      * When the receiver last accepted a request.
      */
@@ -107,7 +107,7 @@ export class Otlp extends pulumi.CustomResource {
      */
     declare public readonly status: pulumi.Output<string>;
     /**
-     * The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
     declare public readonly teamId: pulumi.Output<string>;
     /**
@@ -157,9 +157,6 @@ export class Otlp extends pulumi.CustomResource {
             if (args?.resourceTypes === undefined && !opts.urn) {
                 throw new Error("Missing required property 'resourceTypes'");
             }
-            if (args?.teamId === undefined && !opts.urn) {
-                throw new Error("Missing required property 'teamId'");
-            }
             resourceInputs["endpoint"] = args?.endpoint;
             resourceInputs["headers"] = args?.headers ? pulumi.secret(args.headers) : undefined;
             resourceInputs["name"] = args?.name;
@@ -201,7 +198,7 @@ export interface OtlpState {
     /**
      * The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
      */
-    headers?: any | undefined;
+    headers?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * When the receiver last accepted a request.
      */
@@ -231,7 +228,7 @@ export interface OtlpState {
      */
     status?: pulumi.Input<string | enums.OtlpStatus | undefined>;
     /**
-     * The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
@@ -255,7 +252,7 @@ export interface OtlpArgs {
     /**
      * The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
      */
-    headers?: any | undefined;
+    headers?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The export's name, up to 255 characters. Must be unique in the organization.
      */
@@ -269,9 +266,9 @@ export interface OtlpArgs {
      */
     status?: pulumi.Input<string | enums.OtlpStatus | undefined>;
     /**
-     * The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
-    teamId: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
     /**
      * How we send the byte counters. Defaults to 'cumulative'. Defaults to 'cumulative'. 'cumulative': Each data point holds the total since the series started. 'delta': Each data point holds the bytes of one interval. Prometheus-based backends refuse 'delta'.
      */

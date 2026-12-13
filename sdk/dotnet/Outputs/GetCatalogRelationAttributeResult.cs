@@ -22,7 +22,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Display order, set by the order of the list. Primary attributes count from 0 and added attributes from 1000.
+        /// Display order, set by the order of the list.
         /// </summary>
         public readonly int Position;
         /// <summary>

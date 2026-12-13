@@ -58,21 +58,21 @@ type LookupOtlpArgs struct {
 
 // A collection of values returned by getOtlp.
 type LookupOtlpResult struct {
-	CreatedAt       string      `pulumi:"createdAt"`
-	Endpoint        string      `pulumi:"endpoint"`
-	HeaderNames     []string    `pulumi:"headerNames"`
-	Headers         interface{} `pulumi:"headers"`
-	Id              string      `pulumi:"id"`
-	LastDeliveredAt string      `pulumi:"lastDeliveredAt"`
-	LastError       string      `pulumi:"lastError"`
-	LastErrorAt     string      `pulumi:"lastErrorAt"`
-	Name            string      `pulumi:"name"`
-	PausedReason    string      `pulumi:"pausedReason"`
-	ResourceTypes   []string    `pulumi:"resourceTypes"`
-	Status          string      `pulumi:"status"`
-	TeamId          string      `pulumi:"teamId"`
-	Temporality     string      `pulumi:"temporality"`
-	UpdatedAt       string      `pulumi:"updatedAt"`
+	CreatedAt       string            `pulumi:"createdAt"`
+	Endpoint        string            `pulumi:"endpoint"`
+	HeaderNames     []string          `pulumi:"headerNames"`
+	Headers         map[string]string `pulumi:"headers"`
+	Id              string            `pulumi:"id"`
+	LastDeliveredAt string            `pulumi:"lastDeliveredAt"`
+	LastError       string            `pulumi:"lastError"`
+	LastErrorAt     string            `pulumi:"lastErrorAt"`
+	Name            string            `pulumi:"name"`
+	PausedReason    string            `pulumi:"pausedReason"`
+	ResourceTypes   []string          `pulumi:"resourceTypes"`
+	Status          string            `pulumi:"status"`
+	TeamId          string            `pulumi:"teamId"`
+	Temporality     string            `pulumi:"temporality"`
+	UpdatedAt       string            `pulumi:"updatedAt"`
 }
 
 func LookupOtlpOutput(ctx *pulumi.Context, args LookupOtlpOutputArgs, opts ...pulumi.InvokeOption) LookupOtlpResultOutput {
@@ -117,8 +117,8 @@ func (o LookupOtlpResultOutput) HeaderNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupOtlpResult) []string { return v.HeaderNames }).(pulumi.StringArrayOutput)
 }
 
-func (o LookupOtlpResultOutput) Headers() pulumi.AnyOutput {
-	return o.ApplyT(func(v LookupOtlpResult) interface{} { return v.Headers }).(pulumi.AnyOutput)
+func (o LookupOtlpResultOutput) Headers() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupOtlpResult) map[string]string { return v.Headers }).(pulumi.StringMapOutput)
 }
 
 func (o LookupOtlpResultOutput) Id() pulumi.StringOutput {

@@ -31,7 +31,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.NewPostgres(ctx, "example", &betterstack.PostgresArgs{
-//				Name:   pulumi.String("example"),
+//				Name:   pulumi.String("web-pgdb"),
 //				Type:   pulumi.String("PG1"),
 //				TeamId: pulumi.String("t123"),
 //			})
@@ -85,7 +85,7 @@ type Postgres struct {
 	// The instance's nodes, the primary and its replicas.
 	Members PostgresMemberArrayOutput `pulumi:"members"`
 	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
-	Metadata pulumi.AnyOutput `pulumi:"metadata"`
+	Metadata pulumi.StringMapOutput `pulumi:"metadata"`
 	// The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The IDs of the private networks attached to every node. Each network must be in the instance's team.
@@ -102,7 +102,7 @@ type Postgres struct {
 	Status pulumi.StringOutput `pulumi:"status"`
 	// More about the status, such as why the instance failed or is degraded, that a replica is being rebuilt, or that an action didn't finish.
 	StatusMessage pulumi.StringOutput `pulumi:"statusMessage"`
-	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringOutput `pulumi:"term"`
@@ -127,9 +127,6 @@ func NewPostgres(ctx *pulumi.Context,
 
 	if args.Name == nil {
 		return nil, errors.New("invalid value for required argument 'Name'")
-	}
-	if args.TeamId == nil {
-		return nil, errors.New("invalid value for required argument 'TeamId'")
 	}
 	if args.Type == nil {
 		return nil, errors.New("invalid value for required argument 'Type'")
@@ -188,7 +185,7 @@ type postgresState struct {
 	// The instance's nodes, the primary and its replicas.
 	Members []PostgresMember `pulumi:"members"`
 	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
 	Name *string `pulumi:"name"`
 	// The IDs of the private networks attached to every node. Each network must be in the instance's team.
@@ -205,7 +202,7 @@ type postgresState struct {
 	Status *string `pulumi:"status"`
 	// More about the status, such as why the instance failed or is degraded, that a replica is being rebuilt, or that an action didn't finish.
 	StatusMessage *string `pulumi:"statusMessage"`
-	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
 	TeamId *string `pulumi:"teamId"`
 	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
@@ -253,7 +250,7 @@ type PostgresState struct {
 	// The instance's nodes, the primary and its replicas.
 	Members PostgresMemberArrayInput
 	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
 	Name pulumi.StringPtrInput
 	// The IDs of the private networks attached to every node. Each network must be in the instance's team.
@@ -270,7 +267,7 @@ type PostgresState struct {
 	Status pulumi.StringPtrInput
 	// More about the status, such as why the instance failed or is degraded, that a replica is being rebuilt, or that an action didn't finish.
 	StatusMessage pulumi.StringPtrInput
-	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
 	TeamId pulumi.StringPtrInput
 	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
@@ -304,7 +301,7 @@ type postgresArgs struct {
 	// How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to '600000'. Set it to `-1` to log none. Defaults to `-1`.
 	LogMinDurationStatement *int `pulumi:"logMinDurationStatement"`
 	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
 	Name string `pulumi:"name"`
 	// The IDs of the private networks attached to every node. Each network must be in the instance's team.
@@ -315,8 +312,8 @@ type postgresArgs struct {
 	ReplicaCount *int `pulumi:"replicaCount"`
 	// How long a statement can run before PostgreSQL cancels it, in milliseconds, from '0' to '3600000'. Set it to '0' for no limit. Defaults to '0'.
 	StatementTimeout *int `pulumi:"statementTimeout"`
-	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
-	TeamId string `pulumi:"teamId"`
+	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
+	TeamId *string `pulumi:"teamId"`
 	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
 	// The instance's type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
@@ -340,7 +337,7 @@ type PostgresArgs struct {
 	// How long a statement must run before PostgreSQL logs it, in milliseconds, from `-1` to '600000'. Set it to `-1` to log none. Defaults to `-1`.
 	LogMinDurationStatement pulumi.IntPtrInput
 	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
 	Name pulumi.StringInput
 	// The IDs of the private networks attached to every node. Each network must be in the instance's team.
@@ -351,8 +348,8 @@ type PostgresArgs struct {
 	ReplicaCount pulumi.IntPtrInput
 	// How long a statement can run before PostgreSQL cancels it, in milliseconds, from '0' to '3600000'. Set it to '0' for no limit. Defaults to '0'.
 	StatementTimeout pulumi.IntPtrInput
-	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
-	TeamId pulumi.StringInput
+	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
+	TeamId pulumi.StringPtrInput
 	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
 	// The instance's type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).
@@ -524,8 +521,8 @@ func (o PostgresOutput) Members() PostgresMemberArrayOutput {
 }
 
 // Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
-func (o PostgresOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v *Postgres) pulumi.AnyOutput { return v.Metadata }).(pulumi.AnyOutput)
+func (o PostgresOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *Postgres) pulumi.StringMapOutput { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 // The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't 'destroyed' or 'failed'.
@@ -568,7 +565,7 @@ func (o PostgresOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.StringOutput { return v.StatusMessage }).(pulumi.StringOutput)
 }
 
-// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
 func (o PostgresOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Postgres) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }

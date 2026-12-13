@@ -208,14 +208,14 @@ public class ExtractedMetric extends com.pulumi.resources.CustomResource {
         return this.teamId;
     }
     /**
-     * ClickHouse type the value is stored as. Valid values: &#39;string&#39;, &#39;string_low_cardinality&#39;, &#39;int64_delta&#39;, &#39;int64&#39;, &#39;uint64_delta&#39;, &#39;uint64&#39;, &#39;float64_delta&#39;, &#39;datetime64_delta&#39;, &#39;boolean&#39;.
+     * ClickHouse type the value is stored as. &#39;string&#39;: Text. &#39;string_low_cardinality&#39;: Text with few distinct values, such as a status or a host name. &#39;int64_delta&#39;: A whole number, stored with delta encoding. &#39;int64&#39;: A whole number. &#39;uint64_delta&#39;: A whole number of zero or more, stored with delta encoding. &#39;uint64&#39;: A whole number of zero or more. &#39;float64_delta&#39;: A decimal number, stored with delta encoding. &#39;datetime64_delta&#39;: A date and time, stored with delta encoding. &#39;boolean&#39;: True or false.
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return ClickHouse type the value is stored as. Valid values: &#39;string&#39;, &#39;string_low_cardinality&#39;, &#39;int64_delta&#39;, &#39;int64&#39;, &#39;uint64_delta&#39;, &#39;uint64&#39;, &#39;float64_delta&#39;, &#39;datetime64_delta&#39;, &#39;boolean&#39;.
+     * @return ClickHouse type the value is stored as. &#39;string&#39;: Text. &#39;string_low_cardinality&#39;: Text with few distinct values, such as a status or a host name. &#39;int64_delta&#39;: A whole number, stored with delta encoding. &#39;int64&#39;: A whole number. &#39;uint64_delta&#39;: A whole number of zero or more, stored with delta encoding. &#39;uint64&#39;: A whole number of zero or more. &#39;float64_delta&#39;: A decimal number, stored with delta encoding. &#39;datetime64_delta&#39;: A date and time, stored with delta encoding. &#39;boolean&#39;: True or false.
      * 
      */
     public Output<String> type() {

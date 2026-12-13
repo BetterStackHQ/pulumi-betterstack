@@ -169,6 +169,21 @@ public final class TeamMemberState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.teamId);
     }
 
+    /**
+     * The member&#39;s time zone as an IANA name, such as `Europe/Prague`, or null when it isn&#39;t known. Absent on a pending invitation.
+     * 
+     */
+    @Import(name="timeZone")
+    private @Nullable Output<String> timeZone;
+
+    /**
+     * @return The member&#39;s time zone as an IANA name, such as `Europe/Prague`, or null when it isn&#39;t known. Absent on a pending invitation.
+     * 
+     */
+    public Optional<Output<String>> timeZone() {
+        return Optional.ofNullable(this.timeZone);
+    }
+
     private TeamMemberState() {}
 
     private TeamMemberState(TeamMemberState $) {
@@ -182,6 +197,7 @@ public final class TeamMemberState extends com.pulumi.resources.ResourceArgs {
         this.role = $.role;
         this.roleId = $.roleId;
         this.teamId = $.teamId;
+        this.timeZone = $.timeZone;
     }
 
     public static Builder builder() {
@@ -440,6 +456,27 @@ public final class TeamMemberState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder teamId(String teamId) {
             return teamId(Output.of(teamId));
+        }
+
+        /**
+         * @param timeZone The member&#39;s time zone as an IANA name, such as `Europe/Prague`, or null when it isn&#39;t known. Absent on a pending invitation.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder timeZone(@Nullable Output<String> timeZone) {
+            $.timeZone = timeZone;
+            return this;
+        }
+
+        /**
+         * @param timeZone The member&#39;s time zone as an IANA name, such as `Europe/Prague`, or null when it isn&#39;t known. Absent on a pending invitation.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder timeZone(String timeZone) {
+            return timeZone(Output.of(timeZone));
         }
 
         public TeamMemberState build() {

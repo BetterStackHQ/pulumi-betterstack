@@ -19,7 +19,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = new betterstack.KubernetesCluster("example", {
- *     name: "example",
+ *     name: "bookstore-k8s",
  *     teamId: "t123",
  * });
  * ```
@@ -97,7 +97,7 @@ export class KubernetesCluster extends pulumi.CustomResource {
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
      */
-    declare public readonly metadata: pulumi.Output<any>;
+    declare public readonly metadata: pulumi.Output<{[key: string]: string}>;
     /**
      * The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
      */
@@ -139,7 +139,7 @@ export class KubernetesCluster extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly statusMessage: pulumi.Output<string>;
     /**
-     * The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
     declare public readonly teamId: pulumi.Output<string>;
     /**
@@ -190,9 +190,6 @@ export class KubernetesCluster extends pulumi.CustomResource {
             const args = argsOrState as KubernetesClusterArgs | undefined;
             if (args?.name === undefined && !opts.urn) {
                 throw new Error("Missing required property 'name'");
-            }
-            if (args?.teamId === undefined && !opts.urn) {
-                throw new Error("Missing required property 'teamId'");
             }
             resourceInputs["apiAllowedCidrs"] = args?.apiAllowedCidrs;
             resourceInputs["deletionProtection"] = args?.deletionProtection;
@@ -261,7 +258,7 @@ export interface KubernetesClusterState {
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
      */
-    metadata?: any | undefined;
+    metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
      */
@@ -303,7 +300,7 @@ export interface KubernetesClusterState {
      */
     statusMessage?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
@@ -335,7 +332,7 @@ export interface KubernetesClusterArgs {
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
      */
-    metadata?: any | undefined;
+    metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
      */
@@ -353,9 +350,9 @@ export interface KubernetesClusterArgs {
      */
     serviceCidr?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
-    teamId: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
     /**
      * The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. Get the versions via [List Kubernetes versions](https://betterstack.com/docs/cloud/api/kubernetes-versions/list-kubernetes-versions/).
      */

@@ -70,6 +70,7 @@ public final class GetMonitorResult {
     private String updatedAt;
     private String url;
     private Boolean verifySsl;
+    private String webUrl;
 
     private GetMonitorResult() {}
     public String authPassword() {
@@ -234,6 +235,9 @@ public final class GetMonitorResult {
     public Boolean verifySsl() {
         return this.verifySsl;
     }
+    public String webUrl() {
+        return this.webUrl;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -298,6 +302,7 @@ public final class GetMonitorResult {
         private String updatedAt;
         private String url;
         private Boolean verifySsl;
+        private String webUrl;
         public Builder() {}
         public Builder(GetMonitorResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -355,6 +360,7 @@ public final class GetMonitorResult {
     	      this.updatedAt = defaults.updatedAt;
     	      this.url = defaults.url;
     	      this.verifySsl = defaults.verifySsl;
+    	      this.webUrl = defaults.webUrl;
         }
 
         @CustomType.Setter
@@ -801,6 +807,14 @@ public final class GetMonitorResult {
             this.verifySsl = verifySsl;
             return this;
         }
+        @CustomType.Setter
+        public Builder webUrl(String webUrl) {
+            if (webUrl == null) {
+              throw new MissingRequiredPropertyException("GetMonitorResult", "webUrl");
+            }
+            this.webUrl = webUrl;
+            return this;
+        }
         public GetMonitorResult build() {
             final var _resultValue = new GetMonitorResult();
             _resultValue.authPassword = authPassword;
@@ -857,6 +871,7 @@ public final class GetMonitorResult {
             _resultValue.updatedAt = updatedAt;
             _resultValue.url = url;
             _resultValue.verifySsl = verifySsl;
+            _resultValue.webUrl = webUrl;
             return _resultValue;
         }
     }

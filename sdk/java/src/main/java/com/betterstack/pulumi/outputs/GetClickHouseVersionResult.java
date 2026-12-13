@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetClickHouseVersionResult {
     /**
-     * @return The ClickHouse LTS version as major and minor, such as `26.8`. We install its latest patch release and keep it updated.
+     * @return The ClickHouse LTS version as major and minor, such as `26.8`.
      * 
      */
     private String engineVersion;
@@ -24,7 +24,7 @@ public final class GetClickHouseVersionResult {
 
     private GetClickHouseVersionResult() {}
     /**
-     * @return The ClickHouse LTS version as major and minor, such as `26.8`. We install its latest patch release and keep it updated.
+     * @return The ClickHouse LTS version as major and minor, such as `26.8`.
      * 
      */
     public String engineVersion() {

@@ -53,7 +53,7 @@ func (r *MysqlScheduledSnapshotResource) Schema(ctx context.Context, req resourc
 			"frequency":   schema.StringAttribute{Required: true, Description: "How often we create a snapshot. A monthly schedule follows calendar months.", MarkdownDescription: "How often we create a snapshot. A `monthly` schedule follows calendar months.", Validators: []validator.String{stringvalidator.OneOf("hourly", "daily", "weekly", "monthly")}},
 			"last_run_at": schema.StringAttribute{Computed: true, Description: "When the schedule last created a snapshot, or null before the first one.", MarkdownDescription: "When the schedule last created a snapshot, or `null` before the first one."},
 			"mysql_id":    schema.StringAttribute{Required: true, Description: "The ID of the MySQL instance the schedule belongs to.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_mysql_scheduled_snapshot"}}},
-			"server_id":   schema.StringAttribute{Computed: true, Description: "The ID of the server that runs the instance's primary. Changes when the instance fails over."},
+			"server_id":   schema.StringAttribute{Computed: true, Description: "The ID of the server the schedule's snapshots are taken from."},
 			"updated_at":  schema.StringAttribute{Computed: true, Description: "When the schedule was last updated."},
 		},
 	}

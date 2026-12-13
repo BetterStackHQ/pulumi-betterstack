@@ -156,7 +156,7 @@ namespace Pulumi.BetterStack
         public Output<string> SampleQuery { get; private set; } = null!;
 
         /// <summary>
-        /// Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        /// Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
         /// </summary>
         [Output("teamIds")]
         public Output<ImmutableArray<string>> TeamIds { get; private set; } = null!;
@@ -265,7 +265,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _teamIds;
 
         /// <summary>
-        /// Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        /// Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
         /// </summary>
         public InputList<string> TeamIds
         {
@@ -401,7 +401,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _teamIds;
 
         /// <summary>
-        /// Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        /// Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
         /// </summary>
         public InputList<string> TeamIds
         {

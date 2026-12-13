@@ -421,7 +421,7 @@ class GetStatusPageResult:
     @pulumi.getter(name="publicUrl")
     def public_url(self) -> _builtins.str:
         """
-        The address visitors open the page at. The `custom_domain` when the page has one, otherwise the betterstack.com `subdomain`.
+        The address visitors open the page at.
         """
         return pulumi.get(self, "public_url")
 
@@ -485,7 +485,7 @@ class GetStatusPageResult:
     @pulumi.getter
     def timezone(self) -> _builtins.str:
         """
-        Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+        Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
         """
         return pulumi.get(self, "timezone")
 

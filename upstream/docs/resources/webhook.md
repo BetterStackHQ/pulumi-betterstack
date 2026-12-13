@@ -17,8 +17,8 @@ provider "betterstack" {
 }
 
 resource "betterstack_webhook" "example" {
-  name          = "example"
-  url           = "https://example.com"
+  name          = "prod-events"
+  url           = "https://hooks.example.com/cloud"
   webhook_types = ["server"]
   team_id       = "t123"
 }
@@ -30,14 +30,14 @@ resource "betterstack_webhook" "example" {
 
 - `name` (String) The webhook's name.
 - `url` (String) The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use [Test a webhook](https://betterstack.com/docs/cloud/api/webhooks/test-webhook/).
-- `webhook_types` (List of String) The kinds of resources we notify about. Accepts `server`, `snapshot`, `reserved_ip`, `network`, `firewall`, `ssh_key`, `placement_group`, `scheduled_snapshot`, `load_balancer`, `certificate`, `volume`, `volume_snapshot`, `scheduled_volume_snapshot`, `valkey`, `mysql`, `postgres`, `clickhouse`, `kafka` and `object_proxy`. `object_proxy` covers object caches. A notification names its kind in its `object` field.
-- `team_id` (String, Forces replacement) The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+- `webhook_types` (List of String) The kinds of resources we notify about. Accepts `server`, `snapshot`, `reserved_ip`, `network`, `firewall`, `ssh_key`, `placement_group`, `scheduled_snapshot`, `load_balancer`, `certificate`, `volume`, `volume_snapshot`, `scheduled_volume_snapshot`, `valkey`, `mysql`, `postgres`, `clickhouse`, `kafka`, `object_proxy`, `sandbox`, `sandbox_snapshot` and `sandbox_secret`. `object_proxy` covers object caches. A notification names its kind in its `object` field.
 
 ### Optional
 
 - `status` (String) Whether we send notifications to the webhook. Defaults to `active`.
   - `active`: We send notifications.
   - `paused`: We send no notifications until you set it back to `active`.
+- `team_id` (String, Forces replacement) The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
 
 ### Read-Only
 
@@ -47,8 +47,6 @@ resource "betterstack_webhook" "example" {
 - `secret` (String, Sensitive) The secret we sign notifications with. Each notification has an `X-Signature` header, `sha256=` followed by the HMAC-SHA256 of the body made with this secret. We create the secret with the webhook, and every response includes it. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
 - `created_at` (String (RFC 3339)) When the webhook was created.
 - `updated_at` (String (RFC 3339)) When the webhook was last updated.
-
--> The servers behind managed services, such as a MySQL instance's nodes, send no notifications.
 
 ## Import
 

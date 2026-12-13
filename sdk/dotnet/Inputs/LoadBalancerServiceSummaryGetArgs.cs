@@ -100,7 +100,7 @@ namespace Pulumi.BetterStack.Inputs
         private InputList<Inputs.LoadBalancerServiceSummaryTargetHealthGetArgs>? _targetHealths;
 
         /// <summary>
-        /// The latest health of each target, updated about every 30 seconds.
+        /// The latest health of each target.
         /// </summary>
         public InputList<Inputs.LoadBalancerServiceSummaryTargetHealthGetArgs> TargetHealths
         {

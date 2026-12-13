@@ -9,6 +9,8 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 
 public final class NetworkArgs extends com.pulumi.resources.ResourceArgs {
@@ -61,18 +63,18 @@ public final class NetworkArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
      * 
      */
-    @Import(name="teamId", required=true)
-    private Output<String> teamId;
+    @Import(name="teamId")
+    private @Nullable Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * @return The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
      * 
      */
-    public Output<String> teamId() {
-        return this.teamId;
+    public Optional<Output<String>> teamId() {
+        return Optional.ofNullable(this.teamId);
     }
 
     private NetworkArgs() {}
@@ -166,18 +168,18 @@ public final class NetworkArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+         * @param teamId The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
          * 
          * @return builder
          * 
          */
-        public Builder teamId(Output<String> teamId) {
+        public Builder teamId(@Nullable Output<String> teamId) {
             $.teamId = teamId;
             return this;
         }
 
         /**
-         * @param teamId The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+         * @param teamId The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
          * 
          * @return builder
          * 
@@ -195,9 +197,6 @@ public final class NetworkArgs extends com.pulumi.resources.ResourceArgs {
             }
             if ($.name == null) {
                 throw new MissingRequiredPropertyException("NetworkArgs", "name");
-            }
-            if ($.teamId == null) {
-                throw new MissingRequiredPropertyException("NetworkArgs", "teamId");
             }
             return $;
         }

@@ -17,7 +17,7 @@ provider "betterstack" {
 }
 
 resource "betterstack_load_balancer" "example" {
-  name    = "example"
+  name    = "web-balancer"
   type    = "LB1"
   team_id = "t123"
 }
@@ -29,7 +29,6 @@ resource "betterstack_load_balancer" "example" {
 
 - `name` (String) The load balancer's name. Must be unique among your organization's load balancers that aren't `failed` or `destroyed`.
 - `type` (String) The load balancer's type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
-- `team_id` (String, Forces replacement) The ID of the team that owns the load balancer. Can't be changed after the load balancer is created.
 
 ### Optional
 
@@ -37,12 +36,13 @@ resource "betterstack_load_balancer" "example" {
   - `round_robin`: Sends each new connection to the next target in turn.
   - `least_connections`: Sends each new connection to the target with the fewest open connections.
   - `source_ip`: Sends all connections from one client IP to the same target.
-- `metadata` (Dynamic, Computed) Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
+- `metadata` (Map of String, Computed) Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
 - `network_ids` (Set of String, Computed) The IDs of the networks attached to the load balancer.
 - `firewall_ids` (Set of String, Computed) The IDs of the firewalls attached to the load balancer, at most one.
 - `term` (String) The billing term. A change applies at once, from `monthly` to `annual` or back. Billing ends the current term and starts the new one. Defaults to `monthly`.
   - `monthly`: Billed each month.
   - `annual`: Paid for a year at a time.
+- `team_id` (String, Forces replacement) The ID of the team that owns the load balancer. Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the load balancer is created.
 
 ### Read-Only
 
@@ -99,7 +99,7 @@ Optional:
 - `sticky_cookie_lifetime_seconds` (Number) How long the sticky session cookie lasts, in seconds.
 - `proxy_protocol` (String) The PROXY protocol version the targets accept, or `disabled`. Valid values: `disabled`, `v1`, `v2`.
 - `certificate_ids` (List of String) The IDs of the certificates the service presents.
-- `target_health` (Attributes List) The latest health of each target, updated about every 30 seconds. (see [below for nested schema](#nestedatt--services--target_health))
+- `target_health` (Attributes List) The latest health of each target. (see [below for nested schema](#nestedatt--services--target_health))
 - `health_check` (Attributes) How the service checks that its targets are healthy. (see [below for nested schema](#nestedatt--services--health_check))
 - `created_at` (String (RFC 3339)) When the service was created.
 - `updated_at` (String (RFC 3339)) When the service was last updated.

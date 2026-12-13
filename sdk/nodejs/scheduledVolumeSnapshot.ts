@@ -22,7 +22,7 @@ import * as utilities from "./utilities";
  *     teamId: "t123",
  * });
  * const exampleNetwork = new betterstack.Network("example", {
- *     name: "example",
+ *     name: "internal",
  *     ipPrefix: "10.0.0.0",
  *     ipPrefixLength: 16,
  *     teamId: "t123",
@@ -36,13 +36,13 @@ import * as utilities from "./utilities";
  *     networkIds: [exampleNetwork.id],
  * });
  * const exampleVolume = new betterstack.Volume("example", {
- *     name: "example",
+ *     name: "pvc-1769fb8d-6be3-4b70-810e-21004154a69b",
  *     sizeGb: 10,
  *     serverId: exampleServer.id,
  * });
  * const exampleScheduledVolumeSnapshot = new betterstack.ScheduledVolumeSnapshot("example", {
  *     volumeId: exampleVolume.id,
- *     frequency: betterstack.ScheduledVolumeSnapshotFrequency.Hourly,
+ *     frequency: betterstack.ScheduledVolumeSnapshotFrequency.Daily,
  * });
  * ```
  *

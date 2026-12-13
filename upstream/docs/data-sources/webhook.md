@@ -32,7 +32,7 @@ data "betterstack_webhook" "example" {
 - `id` (String) The webhook's ID, a UUID.
 - `name` (String) The webhook's name.
 - `url` (String) The URL we send notifications to.
-- `webhook_types` (List of String) The kinds of resources we notify about. Accepts `server`, `snapshot`, `reserved_ip`, `network`, `firewall`, `ssh_key`, `placement_group`, `scheduled_snapshot`, `load_balancer`, `certificate`, `volume`, `volume_snapshot`, `scheduled_volume_snapshot`, `valkey`, `mysql`, `postgres`, `clickhouse`, `kafka` and `object_proxy`. `object_proxy` covers object caches. A notification names its kind in its `object` field.
+- `webhook_types` (List of String) The kinds of resources we notify about. Accepts `server`, `snapshot`, `reserved_ip`, `network`, `firewall`, `ssh_key`, `placement_group`, `scheduled_snapshot`, `load_balancer`, `certificate`, `volume`, `volume_snapshot`, `scheduled_volume_snapshot`, `valkey`, `mysql`, `postgres`, `clickhouse`, `kafka`, `object_proxy`, `sandbox`, `sandbox_snapshot` and `sandbox_secret`. `object_proxy` covers object caches. A notification names its kind in its `object` field.
 - `status` (String) Whether we send notifications to the webhook.
   - `active`: We send notifications.
   - `paused`: We send no notifications until you set it back to `active`.

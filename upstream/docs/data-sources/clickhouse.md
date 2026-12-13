@@ -17,7 +17,7 @@ provider "betterstack" {
 }
 
 data "betterstack_clickhouse" "example" {
-  name = "example"
+  name = "web-analytics"
 }
 ```
 
@@ -35,7 +35,7 @@ Set `id`, or filter attributes matching exactly one record.
   - `degraded`: The instance works, but needs attention. `status_message` says why.
   - `rescaling`: We're changing the type. When the change doesn't complete, the instance returns to `running` with a `status_message`.
   - `upgrading`: We're upgrading the ClickHouse version. The upgrade is done when the instance is `running` on the new `engine_version`. When the instance is `running` on the old version with a `status_message`, the upgrade failed.
-  - `restoring`: We're restoring a snapshot onto the instance. The instance is `running` again once ClickHouse responds to queries.
+  - `restoring`: We're restoring a snapshot onto the instance.
   - `failed`: The instance couldn't be created or recovered. A failed instance stays in this state.
   - `destroyed`: The instance is deleted.
 
@@ -62,7 +62,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `created_at` (String (RFC 3339)) When the instance was created.
 - `updated_at` (String (RFC 3339)) When the instance was last updated.
 - `team_id` (String) The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-- `metadata` (Dynamic) Your own tags, as string keys and values. At most 10.
+- `metadata` (Map of String) Your own tags, as string keys and values. At most 10.
 - `deletion_protection` (Boolean) Whether destroying or replacing this clickhouse is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 
 <a id="nestedatt--endpoint"></a>

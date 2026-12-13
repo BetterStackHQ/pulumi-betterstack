@@ -14,7 +14,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = new betterstack.Network("example", {
- *     name: "example",
+ *     name: "internal",
  *     ipPrefix: "10.0.0.0",
  *     ipPrefixLength: 16,
  *     teamId: "t123",
@@ -76,7 +76,7 @@ export class Network extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
     declare public readonly teamId: pulumi.Output<string>;
     /**
@@ -114,9 +114,6 @@ export class Network extends pulumi.CustomResource {
             if (args?.name === undefined && !opts.urn) {
                 throw new Error("Missing required property 'name'");
             }
-            if (args?.teamId === undefined && !opts.urn) {
-                throw new Error("Missing required property 'teamId'");
-            }
             resourceInputs["ipPrefix"] = args?.ipPrefix;
             resourceInputs["ipPrefixLength"] = args?.ipPrefixLength;
             resourceInputs["name"] = args?.name;
@@ -150,7 +147,7 @@ export interface NetworkState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
@@ -176,7 +173,7 @@ export interface NetworkArgs {
      */
     name: pulumi.Input<string>;
     /**
-     * The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
-    teamId: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
 }

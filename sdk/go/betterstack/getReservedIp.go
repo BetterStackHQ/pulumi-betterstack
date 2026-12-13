@@ -65,7 +65,7 @@ type LookupReservedIpResult struct {
 	// The IP address.
 	Ip string `pulumi:"ip"`
 	// Your own tags, as string keys and values. At most 10.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// The reserved IP's name, unique in the organization.
 	Name string `pulumi:"name"`
 	// The reverse DNS name for the address. A `ptrRecord` you send when you assign the address replaces this one while the address stays assigned.
@@ -135,8 +135,8 @@ func (o LookupReservedIpResultOutput) Ip() pulumi.StringOutput {
 }
 
 // Your own tags, as string keys and values. At most 10.
-func (o LookupReservedIpResultOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v LookupReservedIpResult) interface{} { return v.Metadata }).(pulumi.AnyOutput)
+func (o LookupReservedIpResultOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupReservedIpResult) map[string]string { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 // The reserved IP's name, unique in the organization.

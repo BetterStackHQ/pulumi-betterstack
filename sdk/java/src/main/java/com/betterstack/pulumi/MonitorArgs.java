@@ -295,14 +295,14 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn&#39;t set, which works as UTC. Defaults to `UTC`.
+     * The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn&#39;t set, which works as UTC. Defaults to `UTC`.
      * 
      */
     @Import(name="maintenanceTimezone")
     private @Nullable Output<String> maintenanceTimezone;
 
     /**
-     * @return The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn&#39;t set, which works as UTC. Defaults to `UTC`.
+     * @return The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn&#39;t set, which works as UTC. Defaults to `UTC`.
      * 
      */
     public Optional<Output<String>> maintenanceTimezone() {
@@ -1170,7 +1170,7 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maintenanceTimezone The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn&#39;t set, which works as UTC. Defaults to `UTC`.
+         * @param maintenanceTimezone The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn&#39;t set, which works as UTC. Defaults to `UTC`.
          * 
          * @return builder
          * 
@@ -1181,7 +1181,7 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maintenanceTimezone The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn&#39;t set, which works as UTC. Defaults to `UTC`.
+         * @param maintenanceTimezone The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn&#39;t set, which works as UTC. Defaults to `UTC`.
          * 
          * @return builder
          * 

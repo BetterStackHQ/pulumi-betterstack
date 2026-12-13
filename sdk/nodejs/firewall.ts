@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = new betterstack.Firewall("example", {
- *     name: "example",
+ *     name: "web",
  *     teamId: "t123",
  * });
  * ```
@@ -71,7 +71,7 @@ export class Firewall extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly rules: pulumi.Output<outputs.FirewallRuleSummary[]>;
     /**
-     * The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
     declare public readonly teamId: pulumi.Output<string>;
     /**
@@ -102,9 +102,6 @@ export class Firewall extends pulumi.CustomResource {
             if (args?.name === undefined && !opts.urn) {
                 throw new Error("Missing required property 'name'");
             }
-            if (args?.teamId === undefined && !opts.urn) {
-                throw new Error("Missing required property 'teamId'");
-            }
             resourceInputs["name"] = args?.name;
             resourceInputs["teamId"] = args?.teamId;
             resourceInputs["createdAt"] = undefined /*out*/;
@@ -133,7 +130,7 @@ export interface FirewallState {
      */
     rules?: pulumi.Input<pulumi.Input<inputs.FirewallRuleSummary>[] | undefined>;
     /**
-     * The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
@@ -151,7 +148,7 @@ export interface FirewallArgs {
      */
     name: pulumi.Input<string>;
     /**
-     * The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
-    teamId: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
 }

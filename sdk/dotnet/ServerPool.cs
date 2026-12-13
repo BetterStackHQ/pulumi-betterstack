@@ -115,7 +115,7 @@ namespace Pulumi.BetterStack
         public Output<int> MinSize { get; private set; } = null!;
 
         /// <summary>
-        /// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+        /// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -151,7 +151,7 @@ namespace Pulumi.BetterStack
         public Output<int> TargetSize { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the pool and its servers.
+        /// The ID of the team that owns the pool and its servers. Defaults to the provider's `TeamId`. Required when the provider has none.
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
@@ -258,7 +258,7 @@ namespace Pulumi.BetterStack
         public Input<int>? MinSize { get; set; }
 
         /// <summary>
-        /// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+        /// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
@@ -288,10 +288,10 @@ namespace Pulumi.BetterStack
         public Input<string>? SnapshotId { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the pool and its servers.
+        /// The ID of the team that owns the pool and its servers. Defaults to the provider's `TeamId`. Required when the provider has none.
         /// </summary>
-        [Input("teamId", required: true)]
-        public Input<string> TeamId { get; set; } = null!;
+        [Input("teamId")]
+        public Input<string>? TeamId { get; set; }
 
         public ServerPoolArgs()
         {
@@ -362,7 +362,7 @@ namespace Pulumi.BetterStack
         public Input<int>? MinSize { get; set; }
 
         /// <summary>
-        /// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+        /// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -398,7 +398,7 @@ namespace Pulumi.BetterStack
         public Input<int>? TargetSize { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the pool and its servers.
+        /// The ID of the team that owns the pool and its servers. Defaults to the provider's `TeamId`. Required when the provider has none.
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }

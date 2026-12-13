@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * A managed Kafka cluster with one or three brokers, running in KRaft mode.
+ * A managed Kafka cluster with one or three brokers.
  *
  * ## Example Usage
  *
@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getKafka({
- *     name: "example",
+ *     name: "events-stream",
  * });
  * ```
  *
@@ -57,7 +57,7 @@ export interface GetKafkaResult {
     readonly firewallIds: string[];
     readonly id: string;
     readonly maxPartitions: number;
-    readonly metadata: any;
+    readonly metadata: {[key: string]: string};
     readonly minInsyncReplicas: number;
     readonly name: string;
     readonly networkIds: string[];
@@ -77,7 +77,7 @@ export interface GetKafkaResult {
     readonly users: outputs.GetKafkaUserSummary[];
 }
 /**
- * A managed Kafka cluster with one or three brokers, running in KRaft mode.
+ * A managed Kafka cluster with one or three brokers.
  *
  * ## Example Usage
  *
@@ -86,7 +86,7 @@ export interface GetKafkaResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getKafka({
- *     name: "example",
+ *     name: "events-stream",
  * });
  * ```
  *

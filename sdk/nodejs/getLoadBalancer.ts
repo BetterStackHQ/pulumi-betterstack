@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getLoadBalancer({
- *     name: "example",
+ *     name: "web-balancer",
  * });
  * ```
  *
@@ -51,7 +51,7 @@ export interface GetLoadBalancerResult {
     readonly createdAt: string;
     readonly firewallIds: string[];
     readonly id: string;
-    readonly metadata: any;
+    readonly metadata: {[key: string]: string};
     readonly name: string;
     readonly networkIds: string[];
     readonly privateIps: outputs.GetLoadBalancerPrivateIp[];
@@ -75,7 +75,7 @@ export interface GetLoadBalancerResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getLoadBalancer({
- *     name: "example",
+ *     name: "web-balancer",
  * });
  * ```
  *

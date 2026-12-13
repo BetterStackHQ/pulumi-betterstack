@@ -26,7 +26,7 @@ class GetObjectCacheBucketResult:
     """
     A collection of values returned by getObjectCacheBucket.
     """
-    def __init__(__self__, created_at=None, id=None, name=None, object_proxy_id=None, origin_access_key_id=None, origin_bucket=None, origin_creation_date=None, origin_endpoint=None, origin_force_path_style=None, origin_prefix=None, origin_region=None, origin_secret_access_key=None, scoped_credentials=None):
+    def __init__(__self__, created_at=None, id=None, name=None, object_cache_id=None, object_proxy_id=None, origin_access_key_id=None, origin_bucket=None, origin_creation_date=None, origin_endpoint=None, origin_force_path_style=None, origin_prefix=None, origin_region=None, origin_secret_access_key=None, scoped_credentials=None):
         if created_at and not isinstance(created_at, str):
             raise TypeError("Expected argument 'created_at' to be a str")
         pulumi.set(__self__, "created_at", created_at)
@@ -36,6 +36,9 @@ class GetObjectCacheBucketResult:
         if name and not isinstance(name, str):
             raise TypeError("Expected argument 'name' to be a str")
         pulumi.set(__self__, "name", name)
+        if object_cache_id and not isinstance(object_cache_id, str):
+            raise TypeError("Expected argument 'object_cache_id' to be a str")
+        pulumi.set(__self__, "object_cache_id", object_cache_id)
         if object_proxy_id and not isinstance(object_proxy_id, str):
             raise TypeError("Expected argument 'object_proxy_id' to be a str")
         pulumi.set(__self__, "object_proxy_id", object_proxy_id)
@@ -92,11 +95,17 @@ class GetObjectCacheBucketResult:
         return pulumi.get(self, "name")
 
     @_builtins.property
-    @pulumi.getter(name="objectProxyId")
-    def object_proxy_id(self) -> _builtins.str:
+    @pulumi.getter(name="objectCacheId")
+    def object_cache_id(self) -> _builtins.str:
         """
         The ID of the object cache. Changing it replaces the resource.
         """
+        return pulumi.get(self, "object_cache_id")
+
+    @_builtins.property
+    @pulumi.getter(name="objectProxyId")
+    @_utilities.deprecated("""Use `object_cache_id` instead.""")
+    def object_proxy_id(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "object_proxy_id")
 
     @_builtins.property
@@ -181,6 +190,7 @@ class AwaitableGetObjectCacheBucketResult(GetObjectCacheBucketResult):
             created_at=self.created_at,
             id=self.id,
             name=self.name,
+            object_cache_id=self.object_cache_id,
             object_proxy_id=self.object_proxy_id,
             origin_access_key_id=self.origin_access_key_id,
             origin_bucket=self.origin_bucket,
@@ -194,6 +204,7 @@ class AwaitableGetObjectCacheBucketResult(GetObjectCacheBucketResult):
 
 
 def get_object_cache_bucket(id: Optional[_builtins.str] = None,
+                            object_cache_id: Optional[_builtins.str] = None,
                             object_proxy_id: Optional[_builtins.str] = None,
                             opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetObjectCacheBucketResult:
     """
@@ -205,16 +216,17 @@ def get_object_cache_bucket(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_object_cache_bucket(object_proxy_id="12345",
+    example = betterstack.get_object_cache_bucket(object_cache_id="12345",
         id="12345")
     ```
 
 
     :param _builtins.str id: The bucket's ID, a UUID.
-    :param _builtins.str object_proxy_id: The ID of the object cache. Changing it replaces the resource.
+    :param _builtins.str object_cache_id: The ID of the object cache. Changing it replaces the resource.
     """
     __args__ = dict()
     __args__['id'] = id
+    __args__['objectCacheId'] = object_cache_id
     __args__['objectProxyId'] = object_proxy_id
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('betterstack:index/getObjectCacheBucket:getObjectCacheBucket', __args__, opts=opts, typ=GetObjectCacheBucketResult).value
@@ -223,6 +235,7 @@ def get_object_cache_bucket(id: Optional[_builtins.str] = None,
         created_at=pulumi.get(__ret__, 'created_at'),
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
+        object_cache_id=pulumi.get(__ret__, 'object_cache_id'),
         object_proxy_id=pulumi.get(__ret__, 'object_proxy_id'),
         origin_access_key_id=pulumi.get(__ret__, 'origin_access_key_id'),
         origin_bucket=pulumi.get(__ret__, 'origin_bucket'),
@@ -234,7 +247,8 @@ def get_object_cache_bucket(id: Optional[_builtins.str] = None,
         origin_secret_access_key=pulumi.get(__ret__, 'origin_secret_access_key'),
         scoped_credentials=pulumi.get(__ret__, 'scoped_credentials'))
 def get_object_cache_bucket_output(id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   object_proxy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   object_cache_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   object_proxy_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetObjectCacheBucketResult]:
     """
     A bucket an object cache serves. Each one maps to a bucket at your S3-compatible storage provider.
@@ -245,16 +259,17 @@ def get_object_cache_bucket_output(id: pulumi.Input[Optional[_builtins.str]] = N
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_object_cache_bucket(object_proxy_id="12345",
+    example = betterstack.get_object_cache_bucket(object_cache_id="12345",
         id="12345")
     ```
 
 
     :param _builtins.str id: The bucket's ID, a UUID.
-    :param _builtins.str object_proxy_id: The ID of the object cache. Changing it replaces the resource.
+    :param _builtins.str object_cache_id: The ID of the object cache. Changing it replaces the resource.
     """
     __args__ = dict()
     __args__['id'] = id
+    __args__['objectCacheId'] = object_cache_id
     __args__['objectProxyId'] = object_proxy_id
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('betterstack:index/getObjectCacheBucket:getObjectCacheBucket', __args__, opts=opts, typ=GetObjectCacheBucketResult)
@@ -262,6 +277,7 @@ def get_object_cache_bucket_output(id: pulumi.Input[Optional[_builtins.str]] = N
         created_at=pulumi.get(__response__, 'created_at'),
         id=pulumi.get(__response__, 'id'),
         name=pulumi.get(__response__, 'name'),
+        object_cache_id=pulumi.get(__response__, 'object_cache_id'),
         object_proxy_id=pulumi.get(__response__, 'object_proxy_id'),
         origin_access_key_id=pulumi.get(__response__, 'origin_access_key_id'),
         origin_bucket=pulumi.get(__response__, 'origin_bucket'),

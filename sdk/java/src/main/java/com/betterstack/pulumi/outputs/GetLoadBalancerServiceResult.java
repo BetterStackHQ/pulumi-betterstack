@@ -86,7 +86,7 @@ public final class GetLoadBalancerServiceResult {
      */
     private Boolean stickySessions;
     /**
-     * @return The latest health of each target, updated about every 30 seconds.
+     * @return The latest health of each target.
      * 
      */
     private List<GetLoadBalancerServiceTargetHealth> targetHealths;
@@ -196,7 +196,7 @@ public final class GetLoadBalancerServiceResult {
         return this.stickySessions;
     }
     /**
-     * @return The latest health of each target, updated about every 30 seconds.
+     * @return The latest health of each target.
      * 
      */
     public List<GetLoadBalancerServiceTargetHealth> targetHealths() {

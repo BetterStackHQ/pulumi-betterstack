@@ -69,7 +69,7 @@ type LookupKubernetesScheduledSnapshotResult struct {
 	KubernetesClusterId string `pulumi:"kubernetesClusterId"`
 	// When the schedule last created a snapshot, or null until the schedule first runs.
 	LastRunAt string `pulumi:"lastRunAt"`
-	// The ID of the server that runs the cluster's control plane.
+	// The ID of the server the schedule's snapshots are taken from.
 	ServerId string `pulumi:"serverId"`
 	// When the schedule was last updated.
 	UpdatedAt string `pulumi:"updatedAt"`
@@ -132,7 +132,7 @@ func (o LookupKubernetesScheduledSnapshotResultOutput) LastRunAt() pulumi.String
 	return o.ApplyT(func(v LookupKubernetesScheduledSnapshotResult) string { return v.LastRunAt }).(pulumi.StringOutput)
 }
 
-// The ID of the server that runs the cluster's control plane.
+// The ID of the server the schedule's snapshots are taken from.
 func (o LookupKubernetesScheduledSnapshotResultOutput) ServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKubernetesScheduledSnapshotResult) string { return v.ServerId }).(pulumi.StringOutput)
 }

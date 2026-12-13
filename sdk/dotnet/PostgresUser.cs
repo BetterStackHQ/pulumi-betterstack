@@ -24,7 +24,7 @@ namespace Pulumi.BetterStack
     /// {
     ///     var example = new BetterStack.Postgres("example", new()
     ///     {
-    ///         Name = "example",
+    ///         Name = "web-pgdb",
     ///         Type = "PG1",
     ///         TeamId = "t123",
     ///     });
@@ -32,7 +32,7 @@ namespace Pulumi.BetterStack
     ///     var examplePostgresUser = new BetterStack.PostgresUser("example", new()
     ///     {
     ///         PostgresId = example.Id,
-    ///         Username = "example",
+    ///         Username = "reporting",
     ///     });
     /// 
     /// });
@@ -73,7 +73,7 @@ namespace Pulumi.BetterStack
         /// The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
         /// </summary>
         [Output("privileges")]
-        public Output<object> Privileges { get; private set; } = null!;
+        public Output<ImmutableDictionary<string, string>> Privileges { get; private set; } = null!;
 
         /// <summary>
         /// The user's name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres' or 'pgbouncer', or start with `pg_`. Can't be changed after the user is created.
@@ -134,11 +134,17 @@ namespace Pulumi.BetterStack
         [Input("postgresId", required: true)]
         public Input<string> PostgresId { get; set; } = null!;
 
+        [Input("privileges")]
+        private InputMap<string>? _privileges;
+
         /// <summary>
         /// The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
         /// </summary>
-        [Input("privileges")]
-        public Input<object>? Privileges { get; set; }
+        public InputMap<string> Privileges
+        {
+            get => _privileges ?? (_privileges = new InputMap<string>());
+            set => _privileges = value;
+        }
 
         /// <summary>
         /// The user's name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres' or 'pgbouncer', or start with `pg_`. Can't be changed after the user is created.
@@ -172,11 +178,17 @@ namespace Pulumi.BetterStack
         [Input("postgresId")]
         public Input<string>? PostgresId { get; set; }
 
+        [Input("privileges")]
+        private InputMap<string>? _privileges;
+
         /// <summary>
         /// The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
         /// </summary>
-        [Input("privileges")]
-        public Input<object>? Privileges { get; set; }
+        public InputMap<string> Privileges
+        {
+            get => _privileges ?? (_privileges = new InputMap<string>());
+            set => _privileges = value;
+        }
 
         /// <summary>
         /// The user's name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres' or 'pgbouncer', or start with `pg_`. Can't be changed after the user is created.

@@ -66,6 +66,7 @@ type LookupSourceArgs struct {
 type LookupSourceResult struct {
 	BlockedMetrics                 []string                       `pulumi:"blockedMetrics"`
 	Cluster                        string                         `pulumi:"cluster"`
+	CollectorId                    string                         `pulumi:"collectorId"`
 	ConnectedSourceIds             []string                       `pulumi:"connectedSourceIds"`
 	CreatedAt                      string                         `pulumi:"createdAt"`
 	CustomBucket                   GetSourceCustomBucket          `pulumi:"customBucket"`
@@ -140,6 +141,10 @@ func (o LookupSourceResultOutput) BlockedMetrics() pulumi.StringArrayOutput {
 
 func (o LookupSourceResultOutput) Cluster() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSourceResult) string { return v.Cluster }).(pulumi.StringOutput)
+}
+
+func (o LookupSourceResultOutput) CollectorId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupSourceResult) string { return v.CollectorId }).(pulumi.StringOutput)
 }
 
 func (o LookupSourceResultOutput) ConnectedSourceIds() pulumi.StringArrayOutput {

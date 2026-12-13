@@ -82,7 +82,7 @@ class GetStatusPageGroupResult:
     @pulumi.getter(name="sortIndex")
     def sort_index(self) -> _builtins.int:
         """
-        Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
+        Display order among the organization's status page groups. Lower values come first.
         """
         return pulumi.get(self, "sort_index")
 

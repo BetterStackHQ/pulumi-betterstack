@@ -60,10 +60,10 @@ type LookupSshKeyResult struct {
 	CreatedAt string `pulumi:"createdAt"`
 	// The ID of the SSH key to look up.
 	Id string `pulumi:"id"`
-	// The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+	// The type of the key, such as `ssh-ed25519`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
 	KeyType string `pulumi:"keyType"`
 	// Your own tags, as string keys and values. At most 10.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key.
 	PublicKey string `pulumi:"publicKey"`
 	// The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can't get it.
@@ -116,14 +116,14 @@ func (o LookupSshKeyResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSshKeyResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+// The type of the key, such as `ssh-ed25519`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
 func (o LookupSshKeyResultOutput) KeyType() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSshKeyResult) string { return v.KeyType }).(pulumi.StringOutput)
 }
 
 // Your own tags, as string keys and values. At most 10.
-func (o LookupSshKeyResultOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v LookupSshKeyResult) interface{} { return v.Metadata }).(pulumi.AnyOutput)
+func (o LookupSshKeyResultOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupSshKeyResult) map[string]string { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 // One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key.

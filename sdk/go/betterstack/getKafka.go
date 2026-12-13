@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A managed Kafka cluster with one or three brokers, running in KRaft mode.
+// A managed Kafka cluster with one or three brokers.
 //
 // ## Example Usage
 //
@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetKafka(ctx, &betterstack.LookupKafkaArgs{
-//				Name: pulumi.StringRef("example"),
+//				Name: pulumi.StringRef("events-stream"),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -70,7 +70,7 @@ type LookupKafkaResult struct {
 	FirewallIds             []string               `pulumi:"firewallIds"`
 	Id                      string                 `pulumi:"id"`
 	MaxPartitions           int                    `pulumi:"maxPartitions"`
-	Metadata                interface{}            `pulumi:"metadata"`
+	Metadata                map[string]string      `pulumi:"metadata"`
 	MinInsyncReplicas       int                    `pulumi:"minInsyncReplicas"`
 	Name                    string                 `pulumi:"name"`
 	NetworkIds              []string               `pulumi:"networkIds"`
@@ -165,8 +165,8 @@ func (o LookupKafkaResultOutput) MaxPartitions() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupKafkaResult) int { return v.MaxPartitions }).(pulumi.IntOutput)
 }
 
-func (o LookupKafkaResultOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v LookupKafkaResult) interface{} { return v.Metadata }).(pulumi.AnyOutput)
+func (o LookupKafkaResultOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupKafkaResult) map[string]string { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 func (o LookupKafkaResultOutput) MinInsyncReplicas() pulumi.IntOutput {

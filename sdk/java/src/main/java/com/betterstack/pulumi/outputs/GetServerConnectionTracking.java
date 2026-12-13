@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetServerConnectionTracking {
     /**
-     * @return The most connections the server can have at once, 60,000 per vCPU of its type.
+     * @return The most connections the server can have at once.
      * 
      */
     private Integer budget;
@@ -23,7 +23,7 @@ public final class GetServerConnectionTracking {
      */
     private Integer entries;
     /**
-     * @return When we last counted the connections. We count once a minute.
+     * @return When we last counted the connections.
      * 
      */
     private String measuredAt;
@@ -35,7 +35,7 @@ public final class GetServerConnectionTracking {
 
     private GetServerConnectionTracking() {}
     /**
-     * @return The most connections the server can have at once, 60,000 per vCPU of its type.
+     * @return The most connections the server can have at once.
      * 
      */
     public Integer budget() {
@@ -49,7 +49,7 @@ public final class GetServerConnectionTracking {
         return this.entries;
     }
     /**
-     * @return When we last counted the connections. We count once a minute.
+     * @return When we last counted the connections.
      * 
      */
     public String measuredAt() {

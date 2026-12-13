@@ -33,7 +33,7 @@ func (d *StatusPageGroupDataSource) Schema(ctx context.Context, req datasource.S
 			"created_at":      schema.StringAttribute{Computed: true, Description: "When the status page group was created."},
 			"name":            schema.StringAttribute{Computed: true, Description: "Group name."},
 			"organization_id": schema.StringAttribute{Computed: true, Description: "Organization the group belongs to, such as 123. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses.", MarkdownDescription: "Organization the group belongs to, such as `123`. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses."},
-			"sort_index":      schema.Int64Attribute{Computed: true, Description: "Display order among the organization's status page groups. Lower values come first. Writes also accept it as position.", MarkdownDescription: "Display order among the organization's status page groups. Lower values come first. Writes also accept it as `position`."},
+			"sort_index":      schema.Int64Attribute{Computed: true, Description: "Display order among the organization's status page groups. Lower values come first."},
 			"updated_at":      schema.StringAttribute{Computed: true, Description: "When the status page group was last updated."},
 		},
 	}

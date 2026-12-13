@@ -5,9 +5,9 @@ package com.betterstack.pulumi.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
-import java.lang.Object;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 @CustomType
@@ -26,7 +26,7 @@ public final class GetPlacementGroupResult {
      * @return Your own tags, as string keys and values. At most 10.
      * 
      */
-    private Object metadata;
+    private Map<String,String> metadata;
     /**
      * @return The group&#39;s name.
      * 
@@ -72,7 +72,7 @@ public final class GetPlacementGroupResult {
      * @return Your own tags, as string keys and values. At most 10.
      * 
      */
-    public Object metadata() {
+    public Map<String,String> metadata() {
         return this.metadata;
     }
     /**
@@ -122,7 +122,7 @@ public final class GetPlacementGroupResult {
     public static final class Builder {
         private String createdAt;
         private String id;
-        private Object metadata;
+        private Map<String,String> metadata;
         private String name;
         private String placementType;
         private List<String> serverIds;
@@ -158,7 +158,7 @@ public final class GetPlacementGroupResult {
             return this;
         }
         @CustomType.Setter
-        public Builder metadata(Object metadata) {
+        public Builder metadata(Map<String,String> metadata) {
             if (metadata == null) {
               throw new MissingRequiredPropertyException("GetPlacementGroupResult", "metadata");
             }

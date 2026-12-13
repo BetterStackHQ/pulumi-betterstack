@@ -91,6 +91,10 @@ export class Source extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly cluster: pulumi.Output<string>;
     /**
+     * The ID of the collector this source belongs to, or null. Get and change a collector's settings with [Get a collector](https://betterstack.com/docs/logs/api/get-a-single-collector/) and [Update a collector](https://betterstack.com/docs/logs/api/update-a-collector/).
+     */
+    declare public /*out*/ readonly collectorId: pulumi.Output<string>;
+    /**
      * IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
      */
     declare public readonly connectedSourceIds: pulumi.Output<string[]>;
@@ -238,6 +242,7 @@ export class Source extends pulumi.CustomResource {
             const state = argsOrState as SourceState | undefined;
             resourceInputs["blockedMetrics"] = state?.blockedMetrics;
             resourceInputs["cluster"] = state?.cluster;
+            resourceInputs["collectorId"] = state?.collectorId;
             resourceInputs["connectedSourceIds"] = state?.connectedSourceIds;
             resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["customBucket"] = state?.customBucket;
@@ -304,6 +309,7 @@ export class Source extends pulumi.CustomResource {
             resourceInputs["vrlTransformationLogs"] = args?.vrlTransformationLogs;
             resourceInputs["vrlTransformationSpans"] = args?.vrlTransformationSpans;
             resourceInputs["cluster"] = undefined /*out*/;
+            resourceInputs["collectorId"] = undefined /*out*/;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["ingestingHost"] = undefined /*out*/;
             resourceInputs["installationGuideUrl"] = undefined /*out*/;
@@ -334,6 +340,10 @@ export interface SourceState {
      * The cluster the source's data is stored on, by its name. To connect Grafana to this data, send it as the `cluster` of [Create a connection](https://betterstack.com/docs/logs/api/connections/create/).
      */
     cluster?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the collector this source belongs to, or null. Get and change a collector's settings with [Get a collector](https://betterstack.com/docs/logs/api/get-a-single-collector/) and [Update a collector](https://betterstack.com/docs/logs/api/update-a-collector/).
+     */
+    collectorId?: pulumi.Input<string | undefined>;
     /**
      * IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
      */

@@ -87,7 +87,7 @@ type LookupLoadBalancerServiceResult struct {
 	StickyCookieName string `pulumi:"stickyCookieName"`
 	// Whether a cookie sends each client to the same target. Only 'http' and 'https' services can use sticky sessions.
 	StickySessions bool `pulumi:"stickySessions"`
-	// The latest health of each target, updated about every 30 seconds.
+	// The latest health of each target.
 	TargetHealths []GetLoadBalancerServiceTargetHealth `pulumi:"targetHealths"`
 	// When the service was last updated.
 	UpdatedAt string `pulumi:"updatedAt"`
@@ -195,7 +195,7 @@ func (o LookupLoadBalancerServiceResultOutput) StickySessions() pulumi.BoolOutpu
 	return o.ApplyT(func(v LookupLoadBalancerServiceResult) bool { return v.StickySessions }).(pulumi.BoolOutput)
 }
 
-// The latest health of each target, updated about every 30 seconds.
+// The latest health of each target.
 func (o LookupLoadBalancerServiceResultOutput) TargetHealths() GetLoadBalancerServiceTargetHealthArrayOutput {
 	return o.ApplyT(func(v LookupLoadBalancerServiceResult) []GetLoadBalancerServiceTargetHealth { return v.TargetHealths }).(GetLoadBalancerServiceTargetHealthArrayOutput)
 }

@@ -25,7 +25,7 @@ resource "betterstack_ssh_key" "example" {
 }
 
 resource "betterstack_network" "example" {
-  name             = "example"
+  name             = "internal"
   ip_prefix        = "10.0.0.0"
   ip_prefix_length = 16
   team_id          = "t123"
@@ -41,7 +41,7 @@ resource "betterstack_server" "example" {
 }
 
 resource "betterstack_volume" "example" {
-  name      = "example"
+  name      = "pvc-1769fb8d-6be3-4b70-810e-21004154a69b"
   size_gb   = 10
   server_id = betterstack_server.example.id
 }
@@ -61,7 +61,8 @@ resource "betterstack_volume" "example" {
 - `volume_type` (String, Forces replacement) The kind of storage, always `nvme`. Valid values: `nvme`. Defaults to `nvme`.
 - `format` (String, Forces replacement) The filesystem we created on the volume, or `null` for a volume without a filesystem. Valid values: `ext4`, `xfs`.
 - `auto_mount` (Boolean, Forces replacement) Whether the server mounts the volume automatically when it's attached. Needs a `format`. Defaults to `false`.
-- `metadata` (Dynamic, Computed) Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+- `team_id` (String, Forces replacement) The ID of the team that owns the volume. A volume belongs to the team of the server you created it on, even after you attach it to another server. Defaults to that team. Must be the team of the server you create the volume on. Keep it unchanged when you attach the volume to a server in another team.
+- `metadata` (Map of String, Computed) Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 
 ### Read-Only
 
@@ -85,7 +86,6 @@ resource "betterstack_volume" "example" {
 - `lock` (Attributes) Our lock on the volume, or `null`. A locked volume can't be changed. Every change is refused with the code `locked`. (see [below for nested schema](#nestedatt--lock))
 - `created_at` (String (RFC 3339)) When the volume was created.
 - `updated_at` (String (RFC 3339)) When the volume was last updated.
-- `team_id` (String) The ID of the team that owns the volume. A volume belongs to the team of the server you created it on.
 
 <a id="nestedatt--lock"></a>
 ### Nested Schema for `lock`

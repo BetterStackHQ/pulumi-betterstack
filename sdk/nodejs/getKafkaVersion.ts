@@ -32,7 +32,7 @@ export function getKafkaVersion(args: GetKafkaVersionArgs, opts?: pulumi.InvokeO
  */
 export interface GetKafkaVersionArgs {
     /**
-     * The version as major and minor number, such as `4.4`. We pick the patch release and apply patch updates automatically.
+     * The version as major and minor number, such as `4.4`.
      */
     engineVersion: string;
 }
@@ -42,7 +42,7 @@ export interface GetKafkaVersionArgs {
  */
 export interface GetKafkaVersionResult {
     /**
-     * The version as major and minor number, such as `4.4`. We pick the patch release and apply patch updates automatically.
+     * The version as major and minor number, such as `4.4`.
      */
     readonly engineVersion: string;
     /**
@@ -78,7 +78,7 @@ export function getKafkaVersionOutput(args: GetKafkaVersionOutputArgs, opts?: pu
  */
 export interface GetKafkaVersionOutputArgs {
     /**
-     * The version as major and minor number, such as `4.4`. We pick the patch release and apply patch updates automatically.
+     * The version as major and minor number, such as `4.4`.
      */
     engineVersion: pulumi.Input<string>;
 }

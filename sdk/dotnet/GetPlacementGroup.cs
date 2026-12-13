@@ -128,7 +128,7 @@ namespace Pulumi.BetterStack
         /// <summary>
         /// Your own tags, as string keys and values. At most 10.
         /// </summary>
-        public readonly object Metadata;
+        public readonly ImmutableDictionary<string, string> Metadata;
         /// <summary>
         /// The group's name.
         /// </summary>
@@ -156,7 +156,7 @@ namespace Pulumi.BetterStack
 
             string id,
 
-            object metadata,
+            ImmutableDictionary<string, string> metadata,
 
             string name,
 

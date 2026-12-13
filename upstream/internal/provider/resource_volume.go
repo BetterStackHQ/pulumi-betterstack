@@ -10,7 +10,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/boolplanmodifier"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/dynamicplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
@@ -23,6 +23,7 @@ import (
 var _ resource.Resource = &VolumeResource{}
 var _ resource.ResourceWithConfigure = &VolumeResource{}
 var _ resource.ResourceWithImportState = &VolumeResource{}
+var _ resource.ResourceWithUpgradeState = &VolumeResource{}
 var _ resource.ResourceWithModifyPlan = &VolumeResource{}
 
 type VolumeResource struct {
@@ -34,23 +35,23 @@ func NewVolumeResource() resource.Resource {
 }
 
 type VolumeModel struct {
-	Id                 types.String  `tfsdk:"id"`
-	AutoMount          types.Bool    `tfsdk:"auto_mount"`
-	CreatedAt          types.String  `tfsdk:"created_at"`
-	DeletionProtection types.Bool    `tfsdk:"deletion_protection"`
-	DevicePath         types.String  `tfsdk:"device_path"`
-	FailureReason      types.String  `tfsdk:"failure_reason"`
-	Format             types.String  `tfsdk:"format"`
-	Lock               types.Object  `tfsdk:"lock"`
-	Metadata           types.Dynamic `tfsdk:"metadata"`
-	MountPath          types.String  `tfsdk:"mount_path"`
-	Name               types.String  `tfsdk:"name"`
-	ServerId           types.String  `tfsdk:"server_id"`
-	SizeGb             types.Int64   `tfsdk:"size_gb"`
-	Status             types.String  `tfsdk:"status"`
-	TeamId             types.String  `tfsdk:"team_id"`
-	UpdatedAt          types.String  `tfsdk:"updated_at"`
-	VolumeType         types.String  `tfsdk:"volume_type"`
+	Id                 types.String `tfsdk:"id"`
+	AutoMount          types.Bool   `tfsdk:"auto_mount"`
+	CreatedAt          types.String `tfsdk:"created_at"`
+	DeletionProtection types.Bool   `tfsdk:"deletion_protection"`
+	DevicePath         types.String `tfsdk:"device_path"`
+	FailureReason      types.String `tfsdk:"failure_reason"`
+	Format             types.String `tfsdk:"format"`
+	Lock               types.Object `tfsdk:"lock"`
+	Metadata           types.Map    `tfsdk:"metadata"`
+	MountPath          types.String `tfsdk:"mount_path"`
+	Name               types.String `tfsdk:"name"`
+	ServerId           types.String `tfsdk:"server_id"`
+	SizeGb             types.Int64  `tfsdk:"size_gb"`
+	Status             types.String `tfsdk:"status"`
+	TeamId             types.String `tfsdk:"team_id"`
+	UpdatedAt          types.String `tfsdk:"updated_at"`
+	VolumeType         types.String `tfsdk:"volume_type"`
 }
 
 type VolumeLockModel struct {
@@ -117,10 +118,17 @@ func (r *VolumeResource) Metadata(ctx context.Context, req resource.MetadataRequ
 	resp.TypeName = req.ProviderTypeName + "_volume"
 }
 
+func (r *VolumeResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
+	var resp resource.SchemaResponse
+	r.Schema(ctx, resource.SchemaRequest{}, &resp)
+	return typedStateUpgraders(ctx, resp.Schema, nil)
+}
+
 func (r *VolumeResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description:         "An NVMe disk that adds storage to a server. A volume is attached to one server at a time.",
 		MarkdownDescription: "An NVMe disk that adds storage to a server. A volume is attached to one server at a time.",
+		Version:             1,
 		Attributes: map[string]schema.Attribute{
 			"id":                  schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"auto_mount":          schema.BoolAttribute{Optional: true, Computed: true, Description: "Whether the server mounts the volume automatically when it's attached. Needs a format.", MarkdownDescription: "Whether the server mounts the volume automatically when it's attached. Needs a `format`.", PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown(), replaceWarningBool{boolplanmodifier.RequiresReplaceIfConfigured(), "betterstack_volume"}}},
@@ -130,13 +138,13 @@ func (r *VolumeResource) Schema(ctx context.Context, req resource.SchemaRequest,
 			"failure_reason":      schema.StringAttribute{Computed: true, Description: "Why the last change to the volume failed, such as an attach, detach or resize. The reason stays after the volume is back to available or attached.", MarkdownDescription: "Why the last change to the volume failed, such as an attach, detach or resize. The reason stays after the volume is back to `available` or `attached`."},
 			"format":              schema.StringAttribute{Optional: true, Description: "The filesystem we created on the volume, or null for a volume without a filesystem.", MarkdownDescription: "The filesystem we created on the volume, or `null` for a volume without a filesystem.", Validators: []validator.String{stringvalidator.OneOf("ext4", "xfs")}, PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_volume"}}},
 			"lock":                schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"reason": schema.StringAttribute{Computed: true, Description: "Why we locked the volume."}, "details": schema.StringAttribute{Computed: true, Description: "More about the lock, or null.", MarkdownDescription: "More about the lock, or `null`."}, "locked_at": schema.StringAttribute{Computed: true, Description: "When we locked the volume."}}, Description: "Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the code locked.", MarkdownDescription: "Our lock on the volume, or `null`. A locked volume can't be changed. Every change is refused with the code `locked`."},
-			"metadata":            schema.DynamicAttribute{Optional: true, Computed: true, Description: "Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.", PlanModifiers: []planmodifier.Dynamic{dynamicplanmodifier.UseStateForUnknown()}},
+			"metadata":            schema.MapAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.", PlanModifiers: []planmodifier.Map{mapplanmodifier.UseStateForUnknown()}},
 			"mount_path":          schema.StringAttribute{Computed: true, Description: "Where the server mounts the volume, under /mnt, or null when the volume isn't mounted.", MarkdownDescription: "Where the server mounts the volume, under `/mnt`, or `null` when the volume isn't mounted."},
 			"name":                schema.StringAttribute{Required: true, Description: "The volume's name. Must be unique among the organization's volumes. A deleted volume's name can be used again."},
 			"server_id":           schema.StringAttribute{Required: true, Description: "The ID of the server the volume is attached to, or null when the volume isn't attached. The server must be running or stopped.", MarkdownDescription: "The ID of the server the volume is attached to, or `null` when the volume isn't attached. The server must be running or stopped."},
 			"size_gb":             schema.Int64Attribute{Required: true, Description: "The volume's size in GiB, from 1 to 3072. Can't be made smaller."},
 			"status":              schema.StringAttribute{Computed: true, Description: "The volume's state. While a change to the volume is in progress, other changes to it are refused.\n\n- creating: We're creating the volume.\n- attaching: We're attaching the volume to a server.\n- attached: The volume is attached to a server.\n- detaching: We're detaching the volume.\n- available: The volume isn't attached to a server. A new volume that ends up available couldn't be attached, and failure_reason says why.\n- moving: We're copying the volume to the host of the server you're attaching it to.\n- resizing: We're growing the volume.\n- snapshotting: We're creating a snapshot of the volume.\n- deleting: We're deleting the volume.\n- failed: We couldn't create the volume. A failed volume stays in this state.\n- destroyed: The volume is deleted.", MarkdownDescription: "The volume's state. While a change to the volume is in progress, other changes to it are refused.\n\n- `creating`: We're creating the volume.\n- `attaching`: We're attaching the volume to a server.\n- `attached`: The volume is attached to a server.\n- `detaching`: We're detaching the volume.\n- `available`: The volume isn't attached to a server. A new volume that ends up `available` couldn't be attached, and `failure_reason` says why.\n- `moving`: We're copying the volume to the host of the server you're attaching it to.\n- `resizing`: We're growing the volume.\n- `snapshotting`: We're creating a snapshot of the volume.\n- `deleting`: We're deleting the volume.\n- `failed`: We couldn't create the volume. A failed volume stays in this state.\n- `destroyed`: The volume is deleted."},
-			"team_id":             schema.StringAttribute{Computed: true, Description: "The ID of the team that owns the volume. A volume belongs to the team of the server you created it on.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
+			"team_id":             schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the team that owns the volume. A volume belongs to the team of the server you created it on, even after you attach it to another server. Defaults to that team. Must be the team of the server you create the volume on. Keep it unchanged when you attach the volume to a server in another team.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), refuseTeamMove{}}},
 			"updated_at":          schema.StringAttribute{Computed: true, Description: "When the volume was last updated."},
 			"volume_type":         schema.StringAttribute{Optional: true, Computed: true, Description: "The kind of storage, always nvme.", MarkdownDescription: "The kind of storage, always `nvme`.", Validators: []validator.String{stringvalidator.OneOf("nvme")}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_volume"}}},
 		},
@@ -173,12 +181,13 @@ func (r *VolumeResource) body(ctx context.Context, m VolumeModel) map[string]int
 	if !m.AutoMount.IsNull() && !m.AutoMount.IsUnknown() {
 		body["auto_mount"] = m.AutoMount.ValueBool()
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.TeamId.IsNull() && !m.TeamId.IsUnknown() {
+		body["team_id"] = m.TeamId.ValueString()
+	}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -189,12 +198,10 @@ func (r *VolumeResource) bodyForUpdate(ctx context.Context, m VolumeModel) map[s
 	if !m.Name.IsNull() && !m.Name.IsUnknown() {
 		body["name"] = m.Name.ValueString()
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -206,6 +213,10 @@ func (r *VolumeResource) Create(ctx context.Context, req resource.CreateRequest,
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request VolumeModel
 	resp.Diagnostics.Append(configWithPlannedUnknowns(ctx, req.Config, req.Plan, nullValue(req.Plan.Raw.Type()), &request)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	request.TeamId = teamOfParent(ctx, r.client, serverBinding, "server_id", "server", request.ServerId, request.TeamId, &resp.Diagnostics)
 	if resp.Diagnostics.HasError() {
 		return
 	}
@@ -347,17 +358,15 @@ func populateVolume(ctx context.Context, m *VolumeModel, attrs map[string]interf
 	if v, ok := stringFromAPI(attrs["team_id"]); ok {
 		m.TeamId = types.StringValue(v)
 	}
-	if raw, ok := attrs["metadata"]; ok && raw != nil {
-		var prior interface{}
-		if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-			if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-				prior, _ = tftypesToAPI(tv)
+	if raw, ok := attrs["metadata"].(map[string]interface{}); ok {
+		vals := make(map[string]string, len(raw))
+		for k, e := range raw {
+			if ev, ok := stringFromAPI(e); ok {
+				vals[k] = ev
 			}
 		}
-		raw = mergeAPIRead(raw, prior, apiValueShape{})
-		if dv, err := types.DynamicType.ValueFromTerraform(ctx, dynamicFromAPI(raw)); err == nil {
-			m.Metadata = dv.(types.Dynamic)
-		}
+		mv, _ := types.MapValueFrom(ctx, types.StringType, vals)
+		m.Metadata = mv
 	}
 }
 
@@ -430,6 +439,7 @@ func (r *VolumeResource) Delete(ctx context.Context, req resource.DeleteRequest,
 var volumeKeptOnRemoval = []string{"metadata"}
 
 func (r *VolumeResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	checkTeamOfParent(ctx, req, resp, r.client, serverBinding, "server_id", "server")
 	refuseProtectedDestroy(ctx, req, resp, "volume")
 	warnKeptOnRemoval(ctx, "betterstack_volume", req, resp, volumeKeptOnRemoval)
 }

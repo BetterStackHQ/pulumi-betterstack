@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getVolume({
- *     name: "example",
+ *     name: "pvc-1769fb8d-6be3-4b70-810e-21004154a69b",
  * });
  * ```
  *
@@ -56,7 +56,7 @@ export interface GetVolumeResult {
     readonly format: string;
     readonly id: string;
     readonly lock: outputs.GetVolumeLock;
-    readonly metadata: any;
+    readonly metadata: {[key: string]: string};
     readonly mountPath: string;
     readonly name: string;
     readonly serverId: string;
@@ -76,7 +76,7 @@ export interface GetVolumeResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getVolume({
- *     name: "example",
+ *     name: "pvc-1769fb8d-6be3-4b70-810e-21004154a69b",
  * });
  * ```
  *

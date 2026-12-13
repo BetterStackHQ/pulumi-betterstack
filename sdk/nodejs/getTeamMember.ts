@@ -94,6 +94,10 @@ export interface GetTeamMemberResult {
      * Team the membership is in, such as 't123'. Defaults to the provider's `teamId`. Set it to look the object up in another team.
      */
     readonly teamId: string;
+    /**
+     * The member's time zone as an IANA name, such as `Europe/Prague`, or null when it isn't known. Absent on a pending invitation.
+     */
+    readonly timeZone: string;
 }
 /**
  * A member of a team, or a pending invitation to join it, with the member's role or the role the invitation gives.

@@ -73,7 +73,7 @@ type LookupServerResult struct {
 	Image                   string                      `pulumi:"image"`
 	IpAddresses             []GetServerIpAddress        `pulumi:"ipAddresses"`
 	Lock                    GetServerLock               `pulumi:"lock"`
-	Metadata                interface{}                 `pulumi:"metadata"`
+	Metadata                map[string]string           `pulumi:"metadata"`
 	Name                    string                      `pulumi:"name"`
 	NestedVirtualization    bool                        `pulumi:"nestedVirtualization"`
 	NetworkIds              []string                    `pulumi:"networkIds"`
@@ -179,8 +179,8 @@ func (o LookupServerResultOutput) Lock() GetServerLockOutput {
 	return o.ApplyT(func(v LookupServerResult) GetServerLock { return v.Lock }).(GetServerLockOutput)
 }
 
-func (o LookupServerResultOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v LookupServerResult) interface{} { return v.Metadata }).(pulumi.AnyOutput)
+func (o LookupServerResultOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupServerResult) map[string]string { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 func (o LookupServerResultOutput) Name() pulumi.StringOutput {

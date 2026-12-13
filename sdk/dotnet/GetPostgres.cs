@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetPostgres.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "web-pgdb",
         ///     });
         /// 
         /// });
@@ -52,7 +52,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetPostgres.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "web-pgdb",
         ///     });
         /// 
         /// });
@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetPostgres.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "web-pgdb",
         ///     });
         /// 
         /// });
@@ -145,7 +145,7 @@ namespace Pulumi.BetterStack
         public readonly int MaxConnections;
         public readonly int MaxPooledConnections;
         public readonly ImmutableArray<Outputs.GetPostgresMemberResult> Members;
-        public readonly object Metadata;
+        public readonly ImmutableDictionary<string, string> Metadata;
         public readonly string Name;
         public readonly ImmutableArray<string> NetworkIds;
         public readonly bool PublicAccess;
@@ -196,7 +196,7 @@ namespace Pulumi.BetterStack
 
             ImmutableArray<Outputs.GetPostgresMemberResult> members,
 
-            object metadata,
+            ImmutableDictionary<string, string> metadata,
 
             string name,
 

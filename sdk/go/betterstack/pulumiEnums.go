@@ -7456,6 +7456,7 @@ type IncidentsOutgoingWebhookIntegrationMetadataApiVersion string
 const (
 	IncidentsOutgoingWebhookIntegrationMetadataApiVersionV2 = IncidentsOutgoingWebhookIntegrationMetadataApiVersion("v2")
 	IncidentsOutgoingWebhookIntegrationMetadataApiVersionV3 = IncidentsOutgoingWebhookIntegrationMetadataApiVersion("v3")
+	IncidentsOutgoingWebhookIntegrationMetadataApiVersionV4 = IncidentsOutgoingWebhookIntegrationMetadataApiVersion("v4")
 )
 
 func (IncidentsOutgoingWebhookIntegrationMetadataApiVersion) ElementType() reflect.Type {
@@ -7582,6 +7583,7 @@ func (o IncidentsOutgoingWebhookIntegrationMetadataApiVersionPtrOutput) ToString
 //
 //	IncidentsOutgoingWebhookIntegrationMetadataApiVersionV2
 //	IncidentsOutgoingWebhookIntegrationMetadataApiVersionV3
+//	IncidentsOutgoingWebhookIntegrationMetadataApiVersionV4
 type IncidentsOutgoingWebhookIntegrationMetadataApiVersionInput interface {
 	pulumi.Input
 

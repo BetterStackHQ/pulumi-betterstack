@@ -19,13 +19,13 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = new betterstack.Kafka("example", {
- *     name: "example",
+ *     name: "events-stream",
  *     type: "KA1",
  *     teamId: "t123",
  * });
  * const exampleKafkaTopic = new betterstack.KafkaTopic("example", {
  *     kafkaId: example.id,
- *     name: "example",
+ *     name: "orders",
  * });
  * ```
  *
@@ -68,7 +68,7 @@ export class KafkaTopic extends pulumi.CustomResource {
     }
 
     /**
-     * The most disk space the topic can use on each broker, in bytes. The budget is `partitions` times `retentionBytes`, plus one segment for each partition.
+     * The most disk space the topic can use on each broker, in bytes.
      */
     declare public /*out*/ readonly budgetBytes: pulumi.Output<number>;
     /**
@@ -172,7 +172,7 @@ export class KafkaTopic extends pulumi.CustomResource {
  */
 export interface KafkaTopicState {
     /**
-     * The most disk space the topic can use on each broker, in bytes. The budget is `partitions` times `retentionBytes`, plus one segment for each partition.
+     * The most disk space the topic can use on each broker, in bytes.
      */
     budgetBytes?: pulumi.Input<number | undefined>;
     /**

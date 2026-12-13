@@ -94,7 +94,7 @@ namespace Pulumi.BetterStack
     public sealed class GetKafkaVersionArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The version as major and minor number, such as `4.4`. We pick the patch release and apply patch updates automatically.
+        /// The version as major and minor number, such as `4.4`.
         /// </summary>
         [Input("engineVersion", required: true)]
         public string EngineVersion { get; set; } = null!;
@@ -108,7 +108,7 @@ namespace Pulumi.BetterStack
     public sealed class GetKafkaVersionInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The version as major and minor number, such as `4.4`. We pick the patch release and apply patch updates automatically.
+        /// The version as major and minor number, such as `4.4`.
         /// </summary>
         [Input("engineVersion", required: true)]
         public Input<string> EngineVersion { get; set; } = null!;
@@ -124,7 +124,7 @@ namespace Pulumi.BetterStack
     public sealed class GetKafkaVersionResult
     {
         /// <summary>
-        /// The version as major and minor number, such as `4.4`. We pick the patch release and apply patch updates automatically.
+        /// The version as major and minor number, such as `4.4`.
         /// </summary>
         public readonly string EngineVersion;
         /// <summary>

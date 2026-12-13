@@ -135,8 +135,6 @@ import javax.annotation.Nullable;
  * 
  * &gt; The `causeField`, `titleField`, `startedAlertIdField`, `acknowledgedAlertIdField` and `resolvedAlertIdField` attributes each hold one extraction field, as an object or null. `otherStartedFields`, `otherAcknowledgedFields`, `otherResolvedFields`, `startedRules`, `acknowledgedRules` and `resolvedRules` are lists. Each list is the complete set for its event, and sending one replaces the current list.
  * 
- * &gt; The receiving URL has the form `/api/v1/incoming-webhook/:token`. A new integration extracts the cause and alert ID from the message body, and the title from the SNS Subject. `topicArn` and `subscriptionState` are read-only.
- * 
  * &gt; Sending `metadata` replaces all of the integration&#39;s metadata keys, including keys added through the metadata endpoints at `/api/v4/metadata`. Leave `metadata` out to keep it unchanged, or send `{}` to clear it. Set an integration&#39;s metadata either here or through the metadata endpoints, not both.
  * 
  * ## Import
@@ -263,14 +261,14 @@ public class IncidentsAmazonSnsIntegration extends com.pulumi.resources.CustomRe
         return this.email;
     }
     /**
-     * ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+     * ID of the escalation policy for alerts, or null to alert the current on-call person directly.
      * 
      */
     @Export(name="escalationPolicyId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> escalationPolicyId;
 
     /**
-     * @return ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+     * @return ID of the escalation policy for alerts, or null to alert the current on-call person directly.
      * 
      */
     public Output<Optional<String>> escalationPolicyId() {
@@ -487,14 +485,14 @@ public class IncidentsAmazonSnsIntegration extends com.pulumi.resources.CustomRe
         return this.sms;
     }
     /**
-     * How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn&#39;t &#39;unused&#39;.
+     * How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn&#39;t &#39;unused&#39;.
      * 
      */
     @Export(name="startedAlertIdField", refs={IncidentsAmazonSnsIntegrationStartedAlertIdField.class}, tree="[0]")
     private Output<IncidentsAmazonSnsIntegrationStartedAlertIdField> startedAlertIdField;
 
     /**
-     * @return How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn&#39;t &#39;unused&#39;.
+     * @return How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn&#39;t &#39;unused&#39;.
      * 
      */
     public Output<IncidentsAmazonSnsIntegrationStartedAlertIdField> startedAlertIdField() {

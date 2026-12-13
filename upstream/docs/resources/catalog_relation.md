@@ -75,7 +75,7 @@ Optional:
 
 Read-Only:
 
-- `position` (Number) Display order, set by the order of the list. Primary attributes count from 0 and added attributes from 1000.
+- `position` (Number) Display order, set by the order of the list.
 
 ## Import
 

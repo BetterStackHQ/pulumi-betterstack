@@ -24,7 +24,7 @@ import * as utilities from "./utilities";
  *     teamId: "t123",
  * });
  * const exampleNetwork = new betterstack.Network("example", {
- *     name: "example",
+ *     name: "internal",
  *     ipPrefix: "10.0.0.0",
  *     ipPrefixLength: 16,
  *     teamId: "t123",
@@ -96,7 +96,7 @@ export class Server extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly connectionTracking: pulumi.Output<outputs.ServerConnectionTracking>;
     /**
-     * When the server was created. For a server moved to your team from another team's server pool, when it was moved.
+     * When the server was created.
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
     /**
@@ -130,7 +130,7 @@ export class Server extends pulumi.CustomResource {
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
-    declare public readonly metadata: pulumi.Output<any>;
+    declare public readonly metadata: pulumi.Output<{[key: string]: string}>;
     /**
      * The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
      */
@@ -188,7 +188,7 @@ export class Server extends pulumi.CustomResource {
      */
     declare public readonly subdomain: pulumi.Output<boolean>;
     /**
-     * The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
     declare public readonly teamId: pulumi.Output<string>;
     /**
@@ -267,9 +267,6 @@ export class Server extends pulumi.CustomResource {
             if (args?.sshKeys === undefined && !opts.urn) {
                 throw new Error("Missing required property 'sshKeys'");
             }
-            if (args?.teamId === undefined && !opts.urn) {
-                throw new Error("Missing required property 'teamId'");
-            }
             resourceInputs["aiEngineerAccess"] = args?.aiEngineerAccess;
             resourceInputs["ddosProtection"] = args?.ddosProtection;
             resourceInputs["deletionProtection"] = args?.deletionProtection;
@@ -331,7 +328,7 @@ export interface ServerState {
      */
     connectionTracking?: pulumi.Input<inputs.ServerConnectionTracking | undefined>;
     /**
-     * When the server was created. For a server moved to your team from another team's server pool, when it was moved.
+     * When the server was created.
      */
     createdAt?: pulumi.Input<string | undefined>;
     /**
@@ -365,7 +362,7 @@ export interface ServerState {
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
-    metadata?: any | undefined;
+    metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
      */
@@ -423,7 +420,7 @@ export interface ServerState {
      */
     subdomain?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
@@ -471,7 +468,7 @@ export interface ServerArgs {
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
-    metadata?: any | undefined;
+    metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
      */
@@ -513,9 +510,9 @@ export interface ServerArgs {
      */
     subdomain?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
-    teamId: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
     /**
      * The billing term. The server's public IPs and add-ons are billed on the same term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
      */

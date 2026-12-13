@@ -168,12 +168,12 @@ class PostgresDatabase(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.Postgres("example",
-            name="example",
+            name="web-pgdb",
             type="PG1",
             team_id="t123")
         example_postgres_database = betterstack.PostgresDatabase("example",
             postgres_id=example.id,
-            name="example")
+            name="defaultdb")
         ```
 
         This object lives under a parent collection, so its parent is part of its address.
@@ -213,12 +213,12 @@ class PostgresDatabase(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.Postgres("example",
-            name="example",
+            name="web-pgdb",
             type="PG1",
             team_id="t123")
         example_postgres_database = betterstack.PostgresDatabase("example",
             postgres_id=example.id,
-            name="example")
+            name="defaultdb")
         ```
 
         This object lives under a parent collection, so its parent is part of its address.

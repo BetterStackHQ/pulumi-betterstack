@@ -17,7 +17,7 @@ provider "betterstack" {
 }
 
 resource "betterstack_network" "example" {
-  name             = "example"
+  name             = "internal"
   ip_prefix        = "10.0.0.0"
   ip_prefix_length = 16
   team_id          = "t123"
@@ -31,7 +31,10 @@ resource "betterstack_network" "example" {
 - `name` (String) The network's name.
 - `ip_prefix` (String, Forces replacement) The IPv4 or IPv6 address the network's range starts at, such as `10.0.0.0`.
 - `ip_prefix_length` (Number, Forces replacement) The prefix length of the network's range, such as `24` for an IPv4 range of 256 addresses. Accepts `0` to `128`. Use at most `32` for an IPv4 range.
-- `team_id` (String, Forces replacement) The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+
+### Optional
+
+- `team_id` (String, Forces replacement) The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
 
 ### Read-Only
 

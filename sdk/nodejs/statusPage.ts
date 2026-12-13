@@ -239,7 +239,7 @@ export class StatusPage extends pulumi.CustomResource {
      */
     declare public readonly passwordEnabled: pulumi.Output<boolean>;
     /**
-     * The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+     * The address visitors open the page at.
      */
     declare public /*out*/ readonly publicUrl: pulumi.Output<string>;
     /**
@@ -271,7 +271,7 @@ export class StatusPage extends pulumi.CustomResource {
      */
     declare public readonly theme: pulumi.Output<string>;
     /**
-     * Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+     * Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
      */
     declare public readonly timezone: pulumi.Output<string>;
     /**
@@ -534,7 +534,7 @@ export interface StatusPageState {
      */
     passwordEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+     * The address visitors open the page at.
      */
     publicUrl?: pulumi.Input<string | undefined>;
     /**
@@ -566,7 +566,7 @@ export interface StatusPageState {
      */
     theme?: pulumi.Input<string | enums.StatusPageTheme | undefined>;
     /**
-     * Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+     * Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
      */
     timezone?: pulumi.Input<string | undefined>;
     /**
@@ -728,7 +728,7 @@ export interface StatusPageArgs {
      */
     theme?: pulumi.Input<string | enums.StatusPageTheme | undefined>;
     /**
-     * Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+     * Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
      */
     timezone: pulumi.Input<string>;
     /**

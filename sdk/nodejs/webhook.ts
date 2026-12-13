@@ -17,14 +17,12 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = new betterstack.Webhook("example", {
- *     name: "example",
- *     url: "https://example.com",
+ *     name: "prod-events",
+ *     url: "https://hooks.example.com/cloud",
  *     webhookTypes: ["server"],
  *     teamId: "t123",
  * });
  * ```
- *
- * > The servers behind managed services, such as a MySQL instance's nodes, send no notifications.
  *
  * ## Import
  *
@@ -83,7 +81,7 @@ export class Webhook extends pulumi.CustomResource {
      */
     declare public readonly status: pulumi.Output<string>;
     /**
-     * The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
     declare public readonly teamId: pulumi.Output<string>;
     /**
@@ -95,7 +93,7 @@ export class Webhook extends pulumi.CustomResource {
      */
     declare public readonly url: pulumi.Output<string>;
     /**
-     * The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
+     * The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka', 'object_proxy', 'sandbox', 'sandbox_snapshot' and 'sandbox_secret'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
      */
     declare public readonly webhookTypes: pulumi.Output<string[]>;
 
@@ -125,9 +123,6 @@ export class Webhook extends pulumi.CustomResource {
             const args = argsOrState as WebhookArgs | undefined;
             if (args?.name === undefined && !opts.urn) {
                 throw new Error("Missing required property 'name'");
-            }
-            if (args?.teamId === undefined && !opts.urn) {
-                throw new Error("Missing required property 'teamId'");
             }
             if (args?.url === undefined && !opts.urn) {
                 throw new Error("Missing required property 'url'");
@@ -177,7 +172,7 @@ export interface WebhookState {
      */
     status?: pulumi.Input<string | enums.WebhookStatus | undefined>;
     /**
-     * The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
@@ -189,7 +184,7 @@ export interface WebhookState {
      */
     url?: pulumi.Input<string | undefined>;
     /**
-     * The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
+     * The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka', 'object_proxy', 'sandbox', 'sandbox_snapshot' and 'sandbox_secret'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
      */
     webhookTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
@@ -207,15 +202,15 @@ export interface WebhookArgs {
      */
     status?: pulumi.Input<string | enums.WebhookStatus | undefined>;
     /**
-     * The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
-    teamId: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
     /**
      * The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use [Test a webhook](https://betterstack.com/docs/cloud/api/webhooks/test-webhook/).
      */
     url: pulumi.Input<string>;
     /**
-     * The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
+     * The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka', 'object_proxy', 'sandbox', 'sandbox_snapshot' and 'sandbox_secret'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
      */
     webhookTypes: pulumi.Input<pulumi.Input<string>[]>;
 }

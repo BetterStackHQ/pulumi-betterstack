@@ -67,8 +67,6 @@ resource "betterstack_incidents_aws_cloudwatch_integration" "alert_through_an_es
 - `webhook_url` (String, Sensitive) The URL to paste into AWS CloudWatch. Alerts AWS CloudWatch sends to it open incidents. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
 - `team_name` (String) Name of the team that owns this integration.
 
--> The `alerting_rule` attribute is accepted on create and update but never returned.
-
 ## Import
 
 Import an existing AWS CloudWatch integration by its ID. Get the ID via [List AWS CloudWatch integrations](https://betterstack.com/docs/uptime/api/list-all-aws-cloudwatch-integrations/).

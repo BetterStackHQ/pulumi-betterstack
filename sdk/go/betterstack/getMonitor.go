@@ -116,6 +116,7 @@ type LookupMonitorResult struct {
 	UpdatedAt                     string                        `pulumi:"updatedAt"`
 	Url                           string                        `pulumi:"url"`
 	VerifySsl                     bool                          `pulumi:"verifySsl"`
+	WebUrl                        string                        `pulumi:"webUrl"`
 }
 
 func LookupMonitorOutput(ctx *pulumi.Context, args LookupMonitorOutputArgs, opts ...pulumi.InvokeOption) LookupMonitorResultOutput {
@@ -366,6 +367,10 @@ func (o LookupMonitorResultOutput) Url() pulumi.StringOutput {
 
 func (o LookupMonitorResultOutput) VerifySsl() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupMonitorResult) bool { return v.VerifySsl }).(pulumi.BoolOutput)
+}
+
+func (o LookupMonitorResultOutput) WebUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupMonitorResult) string { return v.WebUrl }).(pulumi.StringOutput)
 }
 
 func init() {

@@ -33,7 +33,7 @@ namespace Pulumi.BetterStack
     /// 
     ///     var exampleNetwork = new BetterStack.Network("example", new()
     ///     {
-    ///         Name = "example",
+    ///         Name = "internal",
     ///         IpPrefix = "10.0.0.0",
     ///         IpPrefixLength = 16,
     ///         TeamId = "t123",
@@ -57,7 +57,7 @@ namespace Pulumi.BetterStack
     /// 
     ///     var exampleVolume = new BetterStack.Volume("example", new()
     ///     {
-    ///         Name = "example",
+    ///         Name = "pvc-1769fb8d-6be3-4b70-810e-21004154a69b",
     ///         SizeGb = 10,
     ///         ServerId = exampleServer.Id,
     ///     });
@@ -124,7 +124,7 @@ namespace Pulumi.BetterStack
         /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
         [Output("metadata")]
-        public Output<object> Metadata { get; private set; } = null!;
+        public Output<ImmutableDictionary<string, string>> Metadata { get; private set; } = null!;
 
         /// <summary>
         /// Where the server mounts the volume, under `/mnt`, or null when the volume isn't mounted.
@@ -157,7 +157,7 @@ namespace Pulumi.BetterStack
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the volume. A volume belongs to the team of the server you created it on.
+        /// The ID of the team that owns the volume. A volume belongs to the team of the server you created it on, even after you attach it to another server. Defaults to that team. Must be the team of the server you create the volume on. Keep it unchanged when you attach the volume to a server in another team.
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
@@ -239,11 +239,17 @@ namespace Pulumi.BetterStack
         [Input("format")]
         public InputUnion<string, Pulumi.BetterStack.VolumeFormat>? Format { get; set; }
 
+        [Input("metadata")]
+        private InputMap<string>? _metadata;
+
         /// <summary>
         /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
-        [Input("metadata")]
-        public Input<object>? Metadata { get; set; }
+        public InputMap<string> Metadata
+        {
+            get => _metadata ?? (_metadata = new InputMap<string>());
+            set => _metadata = value;
+        }
 
         /// <summary>
         /// The volume's name. Must be unique among the organization's volumes. A deleted volume's name can be used again.
@@ -262,6 +268,12 @@ namespace Pulumi.BetterStack
         /// </summary>
         [Input("sizeGb", required: true)]
         public Input<int> SizeGb { get; set; } = null!;
+
+        /// <summary>
+        /// The ID of the team that owns the volume. A volume belongs to the team of the server you created it on, even after you attach it to another server. Defaults to that team. Must be the team of the server you create the volume on. Keep it unchanged when you attach the volume to a server in another team.
+        /// </summary>
+        [Input("teamId")]
+        public Input<string>? TeamId { get; set; }
 
         /// <summary>
         /// The kind of storage, always 'nvme'. Valid values: 'nvme'. Defaults to 'nvme'.
@@ -319,11 +331,17 @@ namespace Pulumi.BetterStack
         [Input("lock")]
         public Input<Inputs.VolumeLockGetArgs>? Lock { get; set; }
 
+        [Input("metadata")]
+        private InputMap<string>? _metadata;
+
         /// <summary>
         /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
-        [Input("metadata")]
-        public Input<object>? Metadata { get; set; }
+        public InputMap<string> Metadata
+        {
+            get => _metadata ?? (_metadata = new InputMap<string>());
+            set => _metadata = value;
+        }
 
         /// <summary>
         /// Where the server mounts the volume, under `/mnt`, or null when the volume isn't mounted.
@@ -356,7 +374,7 @@ namespace Pulumi.BetterStack
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the volume. A volume belongs to the team of the server you created it on.
+        /// The ID of the team that owns the volume. A volume belongs to the team of the server you created it on, even after you attach it to another server. Defaults to that team. Must be the team of the server you create the volume on. Keep it unchanged when you attach the volume to a server in another team.
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }

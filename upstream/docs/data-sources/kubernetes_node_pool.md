@@ -38,11 +38,11 @@ data "betterstack_kubernetes_node_pool" "example" {
 - `name` (String) The node pool's name, unique among the cluster's node pools.
 - `server_type` (String) The server type of the workers.
 - `node_count` (Number) How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now.
-- `labels` (Dynamic) The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
+- `labels` (Map of String) The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
 - `taints` (Attributes List) The Kubernetes taints of the workers, or an empty list when there are none. (see [below for nested schema](#nestedatt--taints))
 - `status` (String) The node pool's state. The node pool is ready when the cluster is `running` and every worker of the node pool is `ready`.
   - `active`: The node pool isn't changing size. The node pool's workers can still be joining or being replaced.
-  - `scaling`: We're adding or removing workers to reach `node_count`. Scaling happens after you change `node_count`, or when the node pool has more or fewer workers than `node_count`.
+  - `scaling`: We're adding or removing workers to reach `node_count`.
   - `deleting`: We're removing the node pool.
   - `destroyed`: The node pool is deleted.
 - `status_message` (String) Why the node pool has fewer workers than `node_count`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. `null` again once the node pool reaches `node_count`.

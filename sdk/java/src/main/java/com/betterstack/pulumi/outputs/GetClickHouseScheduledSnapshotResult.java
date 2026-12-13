@@ -36,7 +36,7 @@ public final class GetClickHouseScheduledSnapshotResult {
      */
     private String lastRunAt;
     /**
-     * @return The ID of the server that runs the instance.
+     * @return The ID of the server the schedule&#39;s snapshots are taken from.
      * 
      */
     private String serverId;
@@ -83,7 +83,7 @@ public final class GetClickHouseScheduledSnapshotResult {
         return this.lastRunAt;
     }
     /**
-     * @return The ID of the server that runs the instance.
+     * @return The ID of the server the schedule&#39;s snapshots are taken from.
      * 
      */
     public String serverId() {

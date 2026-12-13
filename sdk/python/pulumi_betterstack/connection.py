@@ -32,7 +32,7 @@ class ConnectionArgs:
         The set of arguments for constructing a Connection resource.
 
         :param pulumi.Input[Union[_builtins.str, 'ConnectionClientType']] client_type: Client protocol. Valid values: 'clickhouse', 'grafana'.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] team_ids: Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] team_ids: Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
         :param pulumi.Input[_builtins.str] cluster: The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data. `cluster` is then null.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_allowlist: Allowed source IPs or CIDRs. Defaults to `[]`.
         :param pulumi.Input[_builtins.str] note: Free-form note.
@@ -65,7 +65,7 @@ class ConnectionArgs:
     @pulumi.getter(name="teamIds")
     def team_ids(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
         """
         return pulumi.get(self, "team_ids")
 
@@ -156,7 +156,7 @@ class _ConnectionState:
         :param pulumi.Input[_builtins.str] password: Connection password. Returned only when the connection is created and never again, so save it then. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         :param pulumi.Input[_builtins.int] port: Connection port.
         :param pulumi.Input[_builtins.str] sample_query: An example 'curl' query to get started. When you create the connection, the query includes the password. Later responses show `INSERT_PASSWORD` in its place. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] team_ids: Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] team_ids: Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] team_names: Names of the teams whose data this connection reaches.
         :param pulumi.Input[_builtins.str] username: The username to connect with.
         :param pulumi.Input[_builtins.str] valid_until: When the credential expires, or null if it never does. Leaving it out clears it, on create too.
@@ -342,7 +342,7 @@ class _ConnectionState:
     @pulumi.getter(name="teamIds")
     def team_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
         """
         return pulumi.get(self, "team_ids")
 
@@ -455,7 +455,7 @@ class Connection(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] cluster: The one cluster the connection points at, by its name. [Get a source](https://betterstack.com/docs/logs/api/get-a-single-source/) returns the `cluster` its data is stored on. Required for a Grafana connection. A ClickHouse connection that names one reaches only that cluster. Leave it out for a ClickHouse connection that reaches every cluster where its teams store data. `cluster` is then null.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_allowlist: Allowed source IPs or CIDRs. Defaults to `[]`.
         :param pulumi.Input[_builtins.str] note: Free-form note.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] team_ids: Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] team_ids: Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
         :param pulumi.Input[_builtins.str] valid_until: When the credential expires, or null if it never does. Leaving it out clears it, on create too.
         """
         ...
@@ -610,7 +610,7 @@ class Connection(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] password: Connection password. Returned only when the connection is created and never again, so save it then. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         :param pulumi.Input[_builtins.int] port: Connection port.
         :param pulumi.Input[_builtins.str] sample_query: An example 'curl' query to get started. When you create the connection, the query includes the password. Later responses show `INSERT_PASSWORD` in its place. Not returned when listing connections. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] team_ids: Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] team_ids: Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] team_names: Names of the teams whose data this connection reaches.
         :param pulumi.Input[_builtins.str] username: The username to connect with.
         :param pulumi.Input[_builtins.str] valid_until: When the credential expires, or null if it never does. Leaving it out clears it, on create too.
@@ -737,7 +737,7 @@ class Connection(pulumi.CustomResource):
     @pulumi.getter(name="teamIds")
     def team_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
         """
         return pulumi.get(self, "team_ids")
 

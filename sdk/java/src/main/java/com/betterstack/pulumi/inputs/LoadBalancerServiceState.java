@@ -219,14 +219,14 @@ public final class LoadBalancerServiceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The latest health of each target, updated about every 30 seconds.
+     * The latest health of each target.
      * 
      */
     @Import(name="targetHealths")
     private @Nullable Output<List<LoadBalancerServiceTargetHealthArgs>> targetHealths;
 
     /**
-     * @return The latest health of each target, updated about every 30 seconds.
+     * @return The latest health of each target.
      * 
      */
     public Optional<Output<List<LoadBalancerServiceTargetHealthArgs>>> targetHealths() {
@@ -610,7 +610,7 @@ public final class LoadBalancerServiceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param targetHealths The latest health of each target, updated about every 30 seconds.
+         * @param targetHealths The latest health of each target.
          * 
          * @return builder
          * 
@@ -621,7 +621,7 @@ public final class LoadBalancerServiceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param targetHealths The latest health of each target, updated about every 30 seconds.
+         * @param targetHealths The latest health of each target.
          * 
          * @return builder
          * 
@@ -631,7 +631,7 @@ public final class LoadBalancerServiceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param targetHealths The latest health of each target, updated about every 30 seconds.
+         * @param targetHealths The latest health of each target.
          * 
          * @return builder
          * 

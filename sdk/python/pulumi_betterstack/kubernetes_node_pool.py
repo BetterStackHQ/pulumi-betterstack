@@ -24,7 +24,7 @@ class KubernetesNodePoolArgs:
                  kubernetes_cluster_id: pulumi.Input[_builtins.str],
                  name: pulumi.Input[_builtins.str],
                  server_type: pulumi.Input[_builtins.str],
-                 labels: Optional[Any] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  node_count: pulumi.Input[Optional[_builtins.int]] = None,
                  taints: pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesNodePoolTaintArgs']]]] = None):
         """
@@ -33,7 +33,7 @@ class KubernetesNodePoolArgs:
         :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the Kubernetes cluster. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] name: The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
         :param pulumi.Input[_builtins.str] server_type: The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
-        :param Any labels: The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
         :param pulumi.Input[_builtins.int] node_count: How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
         :param pulumi.Input[Sequence[pulumi.Input['KubernetesNodePoolTaintArgs']]] taints: The Kubernetes taints of the workers, or an empty list when there are none.
         """
@@ -85,14 +85,14 @@ class KubernetesNodePoolArgs:
 
     @_builtins.property
     @pulumi.getter
-    def labels(self) -> Optional[Any]:
+    def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
         """
         return pulumi.get(self, "labels")
 
     @labels.setter
-    def labels(self, value: Optional[Any]):
+    def labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "labels", value)
 
     @_builtins.property
@@ -124,7 +124,7 @@ class KubernetesNodePoolArgs:
 class _KubernetesNodePoolState:
     def __init__(__self__, *,
                  kubernetes_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 labels: Optional[Any] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  node_count: pulumi.Input[Optional[_builtins.int]] = None,
                  nodes: pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesNodePoolNodeArgs']]]] = None,
@@ -138,14 +138,14 @@ class _KubernetesNodePoolState:
         Input properties used for looking up and filtering KubernetesNodePool resources.
 
         :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the Kubernetes cluster. Changing it replaces the resource.
-        :param Any labels: The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
         :param pulumi.Input[_builtins.str] name: The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
         :param pulumi.Input[_builtins.int] node_count: How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
         :param pulumi.Input[Sequence[pulumi.Input['KubernetesNodePoolNodeArgs']]] nodes: The node pool's workers. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
         :param pulumi.Input[_builtins.int] nodes_ready: How many workers of the node pool are 'ready'.
         :param pulumi.Input['KubernetesNodePoolScalingArgs'] scaling: How a change of size is going while `status` is `scaling`, or null otherwise.
         :param pulumi.Input[_builtins.str] server_type: The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
-        :param pulumi.Input[_builtins.str] status: The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `node_count`. Scaling happens after you change `node_count`, or when the node pool has more or fewer workers than `node_count`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
+        :param pulumi.Input[_builtins.str] status: The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `node_count`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
         :param pulumi.Input[_builtins.str] status_message: Why the node pool has fewer workers than `node_count`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. null again once the node pool reaches `node_count`.
         :param pulumi.Input[Sequence[pulumi.Input['KubernetesNodePoolTaintArgs']]] taints: The Kubernetes taints of the workers, or an empty list when there are none.
         """
@@ -186,14 +186,14 @@ class _KubernetesNodePoolState:
 
     @_builtins.property
     @pulumi.getter
-    def labels(self) -> Optional[Any]:
+    def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
         """
         return pulumi.get(self, "labels")
 
     @labels.setter
-    def labels(self, value: Optional[Any]):
+    def labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "labels", value)
 
     @_builtins.property
@@ -272,7 +272,7 @@ class _KubernetesNodePoolState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `node_count`. Scaling happens after you change `node_count`, or when the node pool has more or fewer workers than `node_count`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
+        The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `node_count`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
         """
         return pulumi.get(self, "status")
 
@@ -312,7 +312,7 @@ class KubernetesNodePool(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  kubernetes_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 labels: Optional[Any] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  node_count: pulumi.Input[Optional[_builtins.int]] = None,
                  server_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -328,11 +328,11 @@ class KubernetesNodePool(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.KubernetesCluster("example",
-            name="example",
+            name="bookstore-k8s",
             team_id="t123")
         example_kubernetes_node_pool = betterstack.KubernetesNodePool("example",
             kubernetes_cluster_id=example.id,
-            name="example",
+            name="workers",
             server_type="AM2")
         ```
 
@@ -352,7 +352,7 @@ class KubernetesNodePool(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the Kubernetes cluster. Changing it replaces the resource.
-        :param Any labels: The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
         :param pulumi.Input[_builtins.str] name: The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
         :param pulumi.Input[_builtins.int] node_count: How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
         :param pulumi.Input[_builtins.str] server_type: The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
@@ -374,11 +374,11 @@ class KubernetesNodePool(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.KubernetesCluster("example",
-            name="example",
+            name="bookstore-k8s",
             team_id="t123")
         example_kubernetes_node_pool = betterstack.KubernetesNodePool("example",
             kubernetes_cluster_id=example.id,
-            name="example",
+            name="workers",
             server_type="AM2")
         ```
 
@@ -411,7 +411,7 @@ class KubernetesNodePool(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  kubernetes_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 labels: Optional[Any] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  node_count: pulumi.Input[Optional[_builtins.int]] = None,
                  server_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -453,7 +453,7 @@ class KubernetesNodePool(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             kubernetes_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-            labels: Optional[Any] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             node_count: pulumi.Input[Optional[_builtins.int]] = None,
             nodes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['KubernetesNodePoolNodeArgs', 'KubernetesNodePoolNodeArgsDict', 'outputs.KubernetesNodePoolNode']]]]] = None,
@@ -471,14 +471,14 @@ class KubernetesNodePool(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the Kubernetes cluster. Changing it replaces the resource.
-        :param Any labels: The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
         :param pulumi.Input[_builtins.str] name: The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
         :param pulumi.Input[_builtins.int] node_count: How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
         :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesNodePoolNodeArgs', 'KubernetesNodePoolNodeArgsDict', 'outputs.KubernetesNodePoolNode']]]] nodes: The node pool's workers. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
         :param pulumi.Input[_builtins.int] nodes_ready: How many workers of the node pool are 'ready'.
         :param pulumi.Input[Union['KubernetesNodePoolScalingArgs', 'KubernetesNodePoolScalingArgsDict', 'outputs.KubernetesNodePoolScaling']] scaling: How a change of size is going while `status` is `scaling`, or null otherwise.
         :param pulumi.Input[_builtins.str] server_type: The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
-        :param pulumi.Input[_builtins.str] status: The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `node_count`. Scaling happens after you change `node_count`, or when the node pool has more or fewer workers than `node_count`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
+        :param pulumi.Input[_builtins.str] status: The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `node_count`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
         :param pulumi.Input[_builtins.str] status_message: Why the node pool has fewer workers than `node_count`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. null again once the node pool reaches `node_count`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesNodePoolTaintArgs', 'KubernetesNodePoolTaintArgsDict', 'outputs.KubernetesNodePoolTaint']]]] taints: The Kubernetes taints of the workers, or an empty list when there are none.
         """
@@ -509,7 +509,7 @@ class KubernetesNodePool(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def labels(self) -> pulumi.Output[Any]:
+    def labels(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
         The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
         """
@@ -567,7 +567,7 @@ class KubernetesNodePool(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `node_count`. Scaling happens after you change `node_count`, or when the node pool has more or fewer workers than `node_count`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
+        The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `node_count`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
         """
         return pulumi.get(self, "status")
 

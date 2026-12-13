@@ -23,9 +23,9 @@ class OtlpArgs:
                  endpoint: pulumi.Input[_builtins.str],
                  name: pulumi.Input[_builtins.str],
                  resource_types: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
-                 team_id: pulumi.Input[_builtins.str],
-                 headers: Optional[Any] = None,
+                 headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  status: pulumi.Input[Optional[Union[_builtins.str, 'OtlpStatus']]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  temporality: pulumi.Input[Optional[Union[_builtins.str, 'OtlpTemporality']]] = None):
         """
         The set of arguments for constructing a Otlp resource.
@@ -33,19 +33,20 @@ class OtlpArgs:
         :param pulumi.Input[_builtins.str] endpoint: The base URL of your OTLP receiver over HTTP, such as `https://otlp.example.com`. We add `/v1/metrics` unless the URL already ends with it. Must use 'https' and have up to 2048 characters. Can't include credentials, a query string or a fragment. An IP address in a private, loopback, link-local or multicast range is refused.
         :param pulumi.Input[_builtins.str] name: The export's name, up to 255 characters. Must be unique in the organization.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_types: The kinds of resources the export sends metrics of. Use 'server'. Can't be empty.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-        :param Any headers: The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `header_names`. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] headers: The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `header_names`. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[Union[_builtins.str, 'OtlpStatus']] status: Whether the export is sending. A paused export set to 'active' again sends metrics from that moment on. Defaults to 'active'. 'active': The export sends metrics every minute. 'paused': The export sends nothing.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[Union[_builtins.str, 'OtlpTemporality']] temporality: How we send the byte counters. Defaults to 'cumulative'. Defaults to 'cumulative'. 'cumulative': Each data point holds the total since the series started. 'delta': Each data point holds the bytes of one interval. Prometheus-based backends refuse 'delta'.
         """
         pulumi.set(__self__, "endpoint", endpoint)
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "resource_types", resource_types)
-        pulumi.set(__self__, "team_id", team_id)
         if headers is not None:
             pulumi.set(__self__, "headers", headers)
         if status is not None:
             pulumi.set(__self__, "status", status)
+        if team_id is not None:
+            pulumi.set(__self__, "team_id", team_id)
         if temporality is not None:
             pulumi.set(__self__, "temporality", temporality)
 
@@ -86,27 +87,15 @@ class OtlpArgs:
         pulumi.set(self, "resource_types", value)
 
     @_builtins.property
-    @pulumi.getter(name="teamId")
-    def team_id(self) -> pulumi.Input[_builtins.str]:
-        """
-        The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-        """
-        return pulumi.get(self, "team_id")
-
-    @team_id.setter
-    def team_id(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "team_id", value)
-
-    @_builtins.property
     @pulumi.getter
-    def headers(self) -> Optional[Any]:
+    def headers(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `header_names`. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "headers")
 
     @headers.setter
-    def headers(self, value: Optional[Any]):
+    def headers(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "headers", value)
 
     @_builtins.property
@@ -120,6 +109,18 @@ class OtlpArgs:
     @status.setter
     def status(self, value: pulumi.Input[Optional[Union[_builtins.str, 'OtlpStatus']]]):
         pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="teamId")
+    def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
+        """
+        return pulumi.get(self, "team_id")
+
+    @team_id.setter
+    def team_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "team_id", value)
 
     @_builtins.property
     @pulumi.getter
@@ -140,7 +141,7 @@ class _OtlpState:
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                  header_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 headers: Optional[Any] = None,
+                 headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  last_delivered_at: pulumi.Input[Optional[_builtins.str]] = None,
                  last_error: pulumi.Input[Optional[_builtins.str]] = None,
                  last_error_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -157,7 +158,7 @@ class _OtlpState:
         :param pulumi.Input[_builtins.str] created_at: When the export was created.
         :param pulumi.Input[_builtins.str] endpoint: The base URL of your OTLP receiver over HTTP, such as `https://otlp.example.com`. We add `/v1/metrics` unless the URL already ends with it. Must use 'https' and have up to 2048 characters. Can't include credentials, a query string or a fragment. An IP address in a private, loopback, link-local or multicast range is refused.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] header_names: The names of the export's headers, in alphabetical order.
-        :param Any headers: The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `header_names`. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] headers: The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `header_names`. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] last_delivered_at: When the receiver last accepted a request.
         :param pulumi.Input[_builtins.str] last_error: Why the last delivery failed, such as HTTP 401, or how many data points the receiver rejected. `last_error` is null after a delivery without a problem.
         :param pulumi.Input[_builtins.str] last_error_at: When the error in `last_error` happened.
@@ -165,7 +166,7 @@ class _OtlpState:
         :param pulumi.Input[_builtins.str] paused_reason: Why we paused the export, or null while the export is active or when you paused it. 'delivery_failed': No request reached the receiver for 24 hours. 'destination_refused': The endpoint's hostname resolved to a private or otherwise refused address.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_types: The kinds of resources the export sends metrics of. Use 'server'. Can't be empty.
         :param pulumi.Input[Union[_builtins.str, 'OtlpStatus']] status: Whether the export is sending. A paused export set to 'active' again sends metrics from that moment on. Defaults to 'active'. 'active': The export sends metrics every minute. 'paused': The export sends nothing.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[Union[_builtins.str, 'OtlpTemporality']] temporality: How we send the byte counters. Defaults to 'cumulative'. Defaults to 'cumulative'. 'cumulative': Each data point holds the total since the series started. 'delta': Each data point holds the bytes of one interval. Prometheus-based backends refuse 'delta'.
         :param pulumi.Input[_builtins.str] updated_at: When the export was last updated.
         """
@@ -236,14 +237,14 @@ class _OtlpState:
 
     @_builtins.property
     @pulumi.getter
-    def headers(self) -> Optional[Any]:
+    def headers(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `header_names`. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "headers")
 
     @headers.setter
-    def headers(self, value: Optional[Any]):
+    def headers(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "headers", value)
 
     @_builtins.property
@@ -334,7 +335,7 @@ class _OtlpState:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         """
         return pulumi.get(self, "team_id")
 
@@ -374,7 +375,7 @@ class Otlp(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  endpoint: pulumi.Input[Optional[_builtins.str]] = None,
-                 headers: Optional[Any] = None,
+                 headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  status: pulumi.Input[Optional[Union[_builtins.str, 'OtlpStatus']]] = None,
@@ -391,7 +392,7 @@ class Otlp(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.Otlp("example",
-            name="example",
+            name="metrics-to-telemetry",
             endpoint="https://otlp.example.com",
             resource_types=["server"],
             team_id="t123")
@@ -411,11 +412,11 @@ class Otlp(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] endpoint: The base URL of your OTLP receiver over HTTP, such as `https://otlp.example.com`. We add `/v1/metrics` unless the URL already ends with it. Must use 'https' and have up to 2048 characters. Can't include credentials, a query string or a fragment. An IP address in a private, loopback, link-local or multicast range is refused.
-        :param Any headers: The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `header_names`. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] headers: The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `header_names`. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] name: The export's name, up to 255 characters. Must be unique in the organization.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_types: The kinds of resources the export sends metrics of. Use 'server'. Can't be empty.
         :param pulumi.Input[Union[_builtins.str, 'OtlpStatus']] status: Whether the export is sending. A paused export set to 'active' again sends metrics from that moment on. Defaults to 'active'. 'active': The export sends metrics every minute. 'paused': The export sends nothing.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[Union[_builtins.str, 'OtlpTemporality']] temporality: How we send the byte counters. Defaults to 'cumulative'. Defaults to 'cumulative'. 'cumulative': Each data point holds the total since the series started. 'delta': Each data point holds the bytes of one interval. Prometheus-based backends refuse 'delta'.
         """
         ...
@@ -434,7 +435,7 @@ class Otlp(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.Otlp("example",
-            name="example",
+            name="metrics-to-telemetry",
             endpoint="https://otlp.example.com",
             resource_types=["server"],
             team_id="t123")
@@ -467,7 +468,7 @@ class Otlp(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  endpoint: pulumi.Input[Optional[_builtins.str]] = None,
-                 headers: Optional[Any] = None,
+                 headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  status: pulumi.Input[Optional[Union[_builtins.str, 'OtlpStatus']]] = None,
@@ -493,8 +494,6 @@ class Otlp(pulumi.CustomResource):
                 raise TypeError("Missing required property 'resource_types'")
             __props__.__dict__["resource_types"] = resource_types
             __props__.__dict__["status"] = status
-            if team_id is None and not opts.urn:
-                raise TypeError("Missing required property 'team_id'")
             __props__.__dict__["team_id"] = team_id
             __props__.__dict__["temporality"] = temporality
             __props__.__dict__["created_at"] = None
@@ -519,7 +518,7 @@ class Otlp(pulumi.CustomResource):
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             endpoint: pulumi.Input[Optional[_builtins.str]] = None,
             header_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            headers: Optional[Any] = None,
+            headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             last_delivered_at: pulumi.Input[Optional[_builtins.str]] = None,
             last_error: pulumi.Input[Optional[_builtins.str]] = None,
             last_error_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -540,7 +539,7 @@ class Otlp(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: When the export was created.
         :param pulumi.Input[_builtins.str] endpoint: The base URL of your OTLP receiver over HTTP, such as `https://otlp.example.com`. We add `/v1/metrics` unless the URL already ends with it. Must use 'https' and have up to 2048 characters. Can't include credentials, a query string or a fragment. An IP address in a private, loopback, link-local or multicast range is refused.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] header_names: The names of the export's headers, in alphabetical order.
-        :param Any headers: The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `header_names`. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] headers: The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `header_names`. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] last_delivered_at: When the receiver last accepted a request.
         :param pulumi.Input[_builtins.str] last_error: Why the last delivery failed, such as HTTP 401, or how many data points the receiver rejected. `last_error` is null after a delivery without a problem.
         :param pulumi.Input[_builtins.str] last_error_at: When the error in `last_error` happened.
@@ -548,7 +547,7 @@ class Otlp(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] paused_reason: Why we paused the export, or null while the export is active or when you paused it. 'delivery_failed': No request reached the receiver for 24 hours. 'destination_refused': The endpoint's hostname resolved to a private or otherwise refused address.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_types: The kinds of resources the export sends metrics of. Use 'server'. Can't be empty.
         :param pulumi.Input[Union[_builtins.str, 'OtlpStatus']] status: Whether the export is sending. A paused export set to 'active' again sends metrics from that moment on. Defaults to 'active'. 'active': The export sends metrics every minute. 'paused': The export sends nothing.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[Union[_builtins.str, 'OtlpTemporality']] temporality: How we send the byte counters. Defaults to 'cumulative'. Defaults to 'cumulative'. 'cumulative': Each data point holds the total since the series started. 'delta': Each data point holds the bytes of one interval. Prometheus-based backends refuse 'delta'.
         :param pulumi.Input[_builtins.str] updated_at: When the export was last updated.
         """
@@ -598,7 +597,7 @@ class Otlp(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def headers(self) -> pulumi.Output[Any]:
+    def headers(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
         The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren't allowed. An update replaces all headers. Responses show only the names, in `header_names`. Better Stack never returns it, so Pulumi keeps the value you set.
         """
@@ -664,7 +663,7 @@ class Otlp(pulumi.CustomResource):
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         """
         return pulumi.get(self, "team_id")
 

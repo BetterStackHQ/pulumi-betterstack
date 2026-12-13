@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetLoadBalancer(ctx, &betterstack.LookupLoadBalancerArgs{
-//				Name: pulumi.StringRef("example"),
+//				Name: pulumi.StringRef("web-balancer"),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -64,7 +64,7 @@ type LookupLoadBalancerResult struct {
 	CreatedAt       string                          `pulumi:"createdAt"`
 	FirewallIds     []string                        `pulumi:"firewallIds"`
 	Id              string                          `pulumi:"id"`
-	Metadata        interface{}                     `pulumi:"metadata"`
+	Metadata        map[string]string               `pulumi:"metadata"`
 	Name            string                          `pulumi:"name"`
 	NetworkIds      []string                        `pulumi:"networkIds"`
 	PrivateIps      []GetLoadBalancerPrivateIp      `pulumi:"privateIps"`
@@ -130,8 +130,8 @@ func (o LookupLoadBalancerResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupLoadBalancerResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-func (o LookupLoadBalancerResultOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v LookupLoadBalancerResult) interface{} { return v.Metadata }).(pulumi.AnyOutput)
+func (o LookupLoadBalancerResultOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupLoadBalancerResult) map[string]string { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 func (o LookupLoadBalancerResultOutput) Name() pulumi.StringOutput {

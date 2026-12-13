@@ -18,13 +18,13 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = new betterstack.Postgres("example", {
- *     name: "example",
+ *     name: "web-pgdb",
  *     type: "PG1",
  *     teamId: "t123",
  * });
  * const examplePostgresDatabase = new betterstack.PostgresDatabase("example", {
  *     postgresId: example.id,
- *     name: "example",
+ *     name: "defaultdb",
  * });
  * ```
  *

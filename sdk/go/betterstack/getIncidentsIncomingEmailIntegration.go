@@ -76,7 +76,7 @@ type LookupIncidentsIncomingEmailIntegrationResult struct {
 	Email bool `pulumi:"email"`
 	// The address to forward your e-mails to. E-mails sent to it open incidents.
 	EmailAddress string `pulumi:"emailAddress"`
-	// ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+	// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
 	EscalationPolicyId string `pulumi:"escalationPolicyId"`
 	// The ID of the incoming e-mail integration to look up.
 	Id string `pulumi:"id"`
@@ -205,7 +205,7 @@ func (o LookupIncidentsIncomingEmailIntegrationResultOutput) EmailAddress() pulu
 	return o.ApplyT(func(v LookupIncidentsIncomingEmailIntegrationResult) string { return v.EmailAddress }).(pulumi.StringOutput)
 }
 
-// ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
 func (o LookupIncidentsIncomingEmailIntegrationResultOutput) EscalationPolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupIncidentsIncomingEmailIntegrationResult) string { return v.EscalationPolicyId }).(pulumi.StringOutput)
 }

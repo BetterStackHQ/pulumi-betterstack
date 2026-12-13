@@ -71,7 +71,7 @@ class GetKafkaTopicResult:
     @pulumi.getter(name="budgetBytes")
     def budget_bytes(self) -> _builtins.int:
         """
-        The most disk space the topic can use on each broker, in bytes. The budget is `partitions` times `retention_bytes`, plus one segment for each partition.
+        The most disk space the topic can use on each broker, in bytes.
         """
         return pulumi.get(self, "budget_bytes")
 

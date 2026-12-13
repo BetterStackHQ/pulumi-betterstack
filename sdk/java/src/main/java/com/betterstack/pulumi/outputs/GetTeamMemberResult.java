@@ -67,6 +67,11 @@ public final class GetTeamMemberResult {
      * 
      */
     private String teamId;
+    /**
+     * @return The member&#39;s time zone as an IANA name, such as `Europe/Prague`, or null when it isn&#39;t known. Absent on a pending invitation.
+     * 
+     */
+    private String timeZone;
 
     private GetTeamMemberResult() {}
     /**
@@ -146,6 +151,13 @@ public final class GetTeamMemberResult {
     public String teamId() {
         return this.teamId;
     }
+    /**
+     * @return The member&#39;s time zone as an IANA name, such as `Europe/Prague`, or null when it isn&#39;t known. Absent on a pending invitation.
+     * 
+     */
+    public String timeZone() {
+        return this.timeZone;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -167,6 +179,7 @@ public final class GetTeamMemberResult {
         private String role;
         private String roleId;
         private String teamId;
+        private String timeZone;
         public Builder() {}
         public Builder(GetTeamMemberResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -181,6 +194,7 @@ public final class GetTeamMemberResult {
     	      this.role = defaults.role;
     	      this.roleId = defaults.roleId;
     	      this.teamId = defaults.teamId;
+    	      this.timeZone = defaults.timeZone;
         }
 
         @CustomType.Setter
@@ -274,6 +288,14 @@ public final class GetTeamMemberResult {
             this.teamId = teamId;
             return this;
         }
+        @CustomType.Setter
+        public Builder timeZone(String timeZone) {
+            if (timeZone == null) {
+              throw new MissingRequiredPropertyException("GetTeamMemberResult", "timeZone");
+            }
+            this.timeZone = timeZone;
+            return this;
+        }
         public GetTeamMemberResult build() {
             final var _resultValue = new GetTeamMemberResult();
             _resultValue.createdAt = createdAt;
@@ -287,6 +309,7 @@ public final class GetTeamMemberResult {
             _resultValue.role = role;
             _resultValue.roleId = roleId;
             _resultValue.teamId = teamId;
+            _resultValue.timeZone = timeZone;
             return _resultValue;
         }
     }

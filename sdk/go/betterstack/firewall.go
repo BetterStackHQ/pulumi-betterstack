@@ -29,7 +29,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.NewFirewall(ctx, "example", &betterstack.FirewallArgs{
-//				Name:   pulumi.String("example"),
+//				Name:   pulumi.String("web"),
 //				TeamId: pulumi.String("t123"),
 //			})
 //			if err != nil {
@@ -57,7 +57,7 @@ type Firewall struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The firewall's rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).
 	Rules FirewallRuleSummaryArrayOutput `pulumi:"rules"`
-	// The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// When the firewall was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -72,9 +72,6 @@ func NewFirewall(ctx *pulumi.Context,
 
 	if args.Name == nil {
 		return nil, errors.New("invalid value for required argument 'Name'")
-	}
-	if args.TeamId == nil {
-		return nil, errors.New("invalid value for required argument 'TeamId'")
 	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource Firewall
@@ -105,7 +102,7 @@ type firewallState struct {
 	Name *string `pulumi:"name"`
 	// The firewall's rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).
 	Rules []FirewallRuleSummary `pulumi:"rules"`
-	// The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId *string `pulumi:"teamId"`
 	// When the firewall was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -118,7 +115,7 @@ type FirewallState struct {
 	Name pulumi.StringPtrInput
 	// The firewall's rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).
 	Rules FirewallRuleSummaryArrayInput
-	// The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId pulumi.StringPtrInput
 	// When the firewall was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -131,16 +128,16 @@ func (FirewallState) ElementType() reflect.Type {
 type firewallArgs struct {
 	// The firewall's name, unique in your organization.
 	Name string `pulumi:"name"`
-	// The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-	TeamId string `pulumi:"teamId"`
+	// The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
+	TeamId *string `pulumi:"teamId"`
 }
 
 // The set of arguments for constructing a Firewall resource.
 type FirewallArgs struct {
 	// The firewall's name, unique in your organization.
 	Name pulumi.StringInput
-	// The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-	TeamId pulumi.StringInput
+	// The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
+	TeamId pulumi.StringPtrInput
 }
 
 func (FirewallArgs) ElementType() reflect.Type {
@@ -245,7 +242,7 @@ func (o FirewallOutput) Rules() FirewallRuleSummaryArrayOutput {
 	return o.ApplyT(func(v *Firewall) FirewallRuleSummaryArrayOutput { return v.Rules }).(FirewallRuleSummaryArrayOutput)
 }
 
-// The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+// The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 func (o FirewallOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Firewall) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }

@@ -67,8 +67,6 @@ resource "betterstack_incidents_prometheus_integration" "alert_through_an_escala
 - `webhook_url` (String, Sensitive) The URL to paste into Prometheus. Alerts Prometheus sends to it open incidents. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
 - `team_name` (String) Name of the team that owns this integration.
 
--> You can send `alerting_rule` on create and update, but responses don't return it.
-
 ## Import
 
 Import an existing Prometheus integration by its ID. Get the ID via [List Prometheus integrations](https://betterstack.com/docs/uptime/api/list-all-prometheus-integrations/).

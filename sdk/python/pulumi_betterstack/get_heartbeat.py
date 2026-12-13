@@ -27,7 +27,7 @@ class GetHeartbeatResult:
     """
     A collection of values returned by getHeartbeat.
     """
-    def __init__(__self__, call=None, created_at=None, critical_alert=None, deletion_protection=None, email=None, escalation_policy_id=None, grace=None, heartbeat_group_id=None, id=None, maintenance_days=None, maintenance_from=None, maintenance_timezone=None, maintenance_to=None, metadata=None, name=None, paused=None, paused_at=None, period=None, push=None, server_timezone=None, sms=None, sort_index=None, status=None, team_id=None, team_name=None, team_wait=None, updated_at=None, url=None):
+    def __init__(__self__, call=None, created_at=None, critical_alert=None, deletion_protection=None, email=None, escalation_policy_id=None, grace=None, heartbeat_group_id=None, id=None, maintenance_days=None, maintenance_from=None, maintenance_timezone=None, maintenance_to=None, metadata=None, name=None, paused=None, paused_at=None, period=None, push=None, server_timezone=None, sms=None, sort_index=None, status=None, team_id=None, team_name=None, team_wait=None, updated_at=None, url=None, web_url=None):
         if call and not isinstance(call, bool):
             raise TypeError("Expected argument 'call' to be a bool")
         pulumi.set(__self__, "call", call)
@@ -112,6 +112,9 @@ class GetHeartbeatResult:
         if url and not isinstance(url, str):
             raise TypeError("Expected argument 'url' to be a str")
         pulumi.set(__self__, "url", url)
+        if web_url and not isinstance(web_url, str):
+            raise TypeError("Expected argument 'web_url' to be a str")
+        pulumi.set(__self__, "web_url", web_url)
 
     @_builtins.property
     @pulumi.getter
@@ -253,6 +256,11 @@ class GetHeartbeatResult:
     def url(self) -> _builtins.str:
         return pulumi.get(self, "url")
 
+    @_builtins.property
+    @pulumi.getter(name="webUrl")
+    def web_url(self) -> _builtins.str:
+        return pulumi.get(self, "web_url")
+
 
 class AwaitableGetHeartbeatResult(GetHeartbeatResult):
     # pylint: disable=using-constant-test
@@ -287,7 +295,8 @@ class AwaitableGetHeartbeatResult(GetHeartbeatResult):
             team_name=self.team_name,
             team_wait=self.team_wait,
             updated_at=self.updated_at,
-            url=self.url)
+            url=self.url,
+            web_url=self.web_url)
 
 
 def get_heartbeat(id: Optional[_builtins.str] = None,
@@ -345,7 +354,8 @@ def get_heartbeat(id: Optional[_builtins.str] = None,
         team_name=pulumi.get(__ret__, 'team_name'),
         team_wait=pulumi.get(__ret__, 'team_wait'),
         updated_at=pulumi.get(__ret__, 'updated_at'),
-        url=pulumi.get(__ret__, 'url'))
+        url=pulumi.get(__ret__, 'url'),
+        web_url=pulumi.get(__ret__, 'web_url'))
 def get_heartbeat_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                          name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                          status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
@@ -400,4 +410,5 @@ def get_heartbeat_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = N
         team_name=pulumi.get(__response__, 'team_name'),
         team_wait=pulumi.get(__response__, 'team_wait'),
         updated_at=pulumi.get(__response__, 'updated_at'),
-        url=pulumi.get(__response__, 'url')))
+        url=pulumi.get(__response__, 'url'),
+        web_url=pulumi.get(__response__, 'web_url')))

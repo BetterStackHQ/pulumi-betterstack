@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getValkey({
- *     name: "example",
+ *     name: "web-cache",
  * });
  * ```
  *
@@ -57,7 +57,7 @@ export interface GetValkeyResult {
     readonly latestSnapshotAt: string;
     readonly maxConnections: number;
     readonly members: outputs.GetValkeyMember[];
-    readonly metadata: any;
+    readonly metadata: {[key: string]: string};
     readonly name: string;
     readonly networkIds: string[];
     readonly persistence: string;
@@ -81,7 +81,7 @@ export interface GetValkeyResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getValkey({
- *     name: "example",
+ *     name: "web-cache",
  * });
  * ```
  *

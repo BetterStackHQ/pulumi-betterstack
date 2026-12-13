@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetKubernetesCluster.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "bookstore-k8s",
         ///     });
         /// 
         /// });
@@ -52,7 +52,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetKubernetesCluster.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "bookstore-k8s",
         ///     });
         /// 
         /// });
@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetKubernetesCluster.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "bookstore-k8s",
         ///     });
         /// 
         /// });
@@ -138,7 +138,7 @@ namespace Pulumi.BetterStack
         public readonly string Id;
         public readonly string KubeconfigRotatedAt;
         public readonly string LatestSnapshotAt;
-        public readonly object Metadata;
+        public readonly ImmutableDictionary<string, string> Metadata;
         public readonly string Name;
         public readonly ImmutableArray<string> NetworkIds;
         public readonly ImmutableArray<Outputs.GetKubernetesClusterNodePoolResult> NodePools;
@@ -173,7 +173,7 @@ namespace Pulumi.BetterStack
 
             string latestSnapshotAt,
 
-            object metadata,
+            ImmutableDictionary<string, string> metadata,
 
             string name,
 

@@ -64,7 +64,7 @@ type LookupTeamResult struct {
 	Id string `pulumi:"id"`
 	// Metadata keys whose values must match for incidents to be grouped. New teams start with `["Origin"]`. null groups the same way as `["Origin"]`.
 	IncidentGroupingMetadataScope []string `pulumi:"incidentGroupingMetadataScope"`
-	// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'.
+	// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. Defaults to '300'.
 	IncidentGroupingPeriod int `pulumi:"incidentGroupingPeriod"`
 	// The URL the team's logo was fetched from.
 	LogoRemoteUrl string `pulumi:"logoRemoteUrl"`
@@ -140,7 +140,7 @@ func (o LookupTeamResultOutput) IncidentGroupingMetadataScope() pulumi.StringArr
 	return o.ApplyT(func(v LookupTeamResult) []string { return v.IncidentGroupingMetadataScope }).(pulumi.StringArrayOutput)
 }
 
-// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'.
+// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. Defaults to '300'.
 func (o LookupTeamResultOutput) IncidentGroupingPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupTeamResult) int { return v.IncidentGroupingPeriod }).(pulumi.IntOutput)
 }

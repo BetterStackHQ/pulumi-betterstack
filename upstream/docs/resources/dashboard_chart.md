@@ -97,7 +97,7 @@ This object lives under a parent collection, so its parent is part of its addres
   - `funnel_trend_chart`: Holds a `funnel_query` query made in the app.
   - `anomalies_chart`: Accepts `tail_query` queries.
   - `hierarchy_chart`: Accepts `sql_expression` queries.
-- `queries` (Attributes List) The chart's queries. You can write `sql_expression`, `tail_query` and `static_text` queries. Other types, such as `query_builder`, `pql_expression` and PromQL, are returned but can't be written. Updating a chart replaces its queries with the ones sent, in order, and each keeps the ID of the query it replaces. A chart other than `static_text_chart` needs at least one query, and only a `line_chart` can have more than one. (see [below for nested schema](#nestedatt--queries))
+- `queries` (Attributes List) The chart's queries. You can write `sql_expression`, `tail_query` and `static_text` queries. Other types, such as `query_builder`, `pql_expression` and PromQL, are returned but can't be written. Updating a chart replaces its queries with the ones sent, in order. A chart other than `static_text_chart` needs at least one query, and only a `line_chart` can have more than one. (see [below for nested schema](#nestedatt--queries))
 
 ### Optional
 
@@ -123,7 +123,7 @@ Optional:
 
 - `query_type` (String) The query's type. You can write `sql_expression`, `tail_query` and `static_text` queries. Queries built in the web app's editor can also be `pql_expression`, `query_builder`, `tail_query_builder`, `funnel_query`, `promql_query`, `promql_v2_query` or `promql_via_llm`, and can't be written.
 - `name` (String) The query's name. Left out when the query has none.
-- `source_variable` (String) The sources the query reads, as a `source` variable's name such as `source`, or `source:` with specific sources such as `source:1729445:exceptions`. An `sql_expression` query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to `source`.
+- `source_variable` (String) The sources the query reads, as a `source` variable's name such as `source`, or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An `sql_expression` query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to `source`.
 - `sql_query` (String) The SQL the query runs. Returned for `sql_expression`, `pql_expression`, `query_builder`, `tail_query_builder` and `funnel_query` queries.
 - `pql_query` (String) PQL source of a `pql_expression` query. Read-only.
 - `where_condition` (String) The filter of a `tail_query` or `tail_query_builder` query. Left out when not set.

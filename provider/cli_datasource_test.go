@@ -91,6 +91,9 @@ func readManagedDataSource(t *testing.T, info tfbridge.ProviderInfo, ds *tfbridg
 			return err
 		}
 	}
+	if err := mock.SeedTeamParent(fx.TeamParent); err != nil {
+		return err
+	}
 	mock.InjectItemFields(fx.Resource, fx.ComputedItemFields)
 	mock.InjectOnCreate(fx.Resource, fx.Settle)
 
@@ -188,11 +191,12 @@ func dataSourceArgs(ds *tfbridge.DataSourceInfo, tfType string, info tfbridge.Pr
 }
 
 // pulumiPropertyNames maps a Terraform schema's attributes (inputs only, when inputsOnly is given)
-// to the Pulumi names the program uses.
+// to the Pulumi names the program uses. A deprecated input is an old name of another one, which a
+// program sets instead: the two are exactly one of.
 func pulumiPropertyNames(res *tfbridge.ResourceInfo, sch shim.SchemaMap, inputsOnly ...bool) map[string]bool {
 	names := map[string]bool{}
 	sch.Range(func(key string, s shim.Schema) bool {
-		if len(inputsOnly) > 0 && inputsOnly[0] && !s.Required() && !s.Optional() {
+		if len(inputsOnly) > 0 && inputsOnly[0] && (!s.Required() && !s.Optional() || s.Deprecated() != "") {
 			return true
 		}
 		names[tfbridge.TerraformToPulumiNameV2(key, sch, res.Fields)] = true

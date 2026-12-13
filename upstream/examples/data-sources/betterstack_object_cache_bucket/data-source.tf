@@ -3,6 +3,6 @@ provider "betterstack" {
 }
 
 data "betterstack_object_cache_bucket" "example" {
-  object_proxy_id = "12345"
+  object_cache_id = "12345"
   id              = "12345"
 }

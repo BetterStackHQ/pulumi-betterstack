@@ -71,6 +71,7 @@ type LookupOnCallScheduleResult struct {
 	TeamId                string                        `pulumi:"teamId"`
 	TeamName              string                        `pulumi:"teamName"`
 	UseExistingSlackGroup bool                          `pulumi:"useExistingSlackGroup"`
+	WebUrl                string                        `pulumi:"webUrl"`
 }
 
 func LookupOnCallScheduleOutput(ctx *pulumi.Context, args LookupOnCallScheduleOutputArgs, opts ...pulumi.InvokeOption) LookupOnCallScheduleResultOutput {
@@ -142,6 +143,10 @@ func (o LookupOnCallScheduleResultOutput) TeamName() pulumi.StringOutput {
 
 func (o LookupOnCallScheduleResultOutput) UseExistingSlackGroup() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupOnCallScheduleResult) bool { return v.UseExistingSlackGroup }).(pulumi.BoolOutput)
+}
+
+func (o LookupOnCallScheduleResultOutput) WebUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupOnCallScheduleResult) string { return v.WebUrl }).(pulumi.StringOutput)
 }
 
 func init() {

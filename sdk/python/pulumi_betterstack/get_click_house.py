@@ -155,7 +155,7 @@ class GetClickHouseResult:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Any:
+    def metadata(self) -> Mapping[str, _builtins.str]:
         return pulumi.get(self, "metadata")
 
     @_builtins.property
@@ -258,7 +258,7 @@ def get_click_house(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_click_house(name="example")
+    example = betterstack.get_click_house(name="web-analytics")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -307,7 +307,7 @@ def get_click_house_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] =
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_click_house(name="example")
+    example = betterstack.get_click_house(name="web-analytics")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

@@ -65,7 +65,7 @@ class StatusPageArgs:
 
         :param pulumi.Input[_builtins.str] company_name: Company name shown on the page.
         :param pulumi.Input[_builtins.str] subdomain: Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
-        :param pulumi.Input[_builtins.str] timezone: Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+        :param pulumi.Input[_builtins.str] timezone: Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
         :param pulumi.Input[_builtins.str] announcement: Announcement banner text.
         :param pulumi.Input[_builtins.str] announcement_embed_css: Your own CSS for the announcement on the embeddable widget.
         :param pulumi.Input[_builtins.str] announcement_embed_link: Link the announcement points to on the embeddable widget. Defaults to the status page.
@@ -204,7 +204,7 @@ class StatusPageArgs:
     @pulumi.getter
     def timezone(self) -> pulumi.Input[_builtins.str]:
         """
-        Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+        Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
         """
         return pulumi.get(self, "timezone")
 
@@ -713,7 +713,7 @@ class _StatusPageState:
         :param pulumi.Input[_builtins.str] organization_id: The ID of the organization the page belongs to, such as '123'. Get the ID from `organization_id` in [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Required on create when you sign in with OAuth and can access more than one organization.
         :param pulumi.Input[_builtins.str] password: Password visitors enter to view the page. Never returned. Setting a password also turns on `password_enabled`, unless `password_enabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.bool] password_enabled: Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
-        :param pulumi.Input[_builtins.str] public_url: The address visitors open the page at. The `custom_domain` when the page has one, otherwise the betterstack.com `subdomain`.
+        :param pulumi.Input[_builtins.str] public_url: The address visitors open the page at.
         :param pulumi.Input[_builtins.bool] published: Whether the page is published and publicly visible. An unpublished page is a draft. Publishing a draft fails when the organization already has as many published status pages as its plan allows. Defaults to true.
         :param pulumi.Input[_builtins.bool] require_sso: Whether visitors must sign in with SSO to view the page. Needs SSO set up for your organization, and can't be on together with `password_enabled`. Defaults to false.
         :param pulumi.Input[Sequence[pulumi.Input['StatusPageSectionArgs']]] sections: The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
@@ -721,7 +721,7 @@ class _StatusPageState:
         :param pulumi.Input[_builtins.str] subdomain: Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
         :param pulumi.Input[_builtins.bool] subscribable: Whether visitors can subscribe to updates. Defaults to false.
         :param pulumi.Input[Union[_builtins.str, 'StatusPageTheme']] theme: Color theme. Only the 'v2' design uses it. Valid values: 'light', 'dark', 'system'. Defaults to 'light'.
-        :param pulumi.Input[_builtins.str] timezone: Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+        :param pulumi.Input[_builtins.str] timezone: Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
         :param pulumi.Input[_builtins.bool] treat_not_monitored_as_operational: Whether the days a resource wasn't monitored show as operational in its history and count toward its uptime, instead of showing as not monitored. Defaults to false.
         :param pulumi.Input[_builtins.str] updated_at: When the status page was last updated.
         :param pulumi.Input[_builtins.bool] whitelabeled: Whether to remove Better Stack branding from the page. Defaults to false.
@@ -1189,7 +1189,7 @@ class _StatusPageState:
     @pulumi.getter(name="publicUrl")
     def public_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The address visitors open the page at. The `custom_domain` when the page has one, otherwise the betterstack.com `subdomain`.
+        The address visitors open the page at.
         """
         return pulumi.get(self, "public_url")
 
@@ -1285,7 +1285,7 @@ class _StatusPageState:
     @pulumi.getter
     def timezone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+        Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
         """
         return pulumi.get(self, "timezone")
 
@@ -1488,7 +1488,7 @@ class StatusPage(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] subdomain: Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
         :param pulumi.Input[_builtins.bool] subscribable: Whether visitors can subscribe to updates. Defaults to false.
         :param pulumi.Input[Union[_builtins.str, 'StatusPageTheme']] theme: Color theme. Only the 'v2' design uses it. Valid values: 'light', 'dark', 'system'. Defaults to 'light'.
-        :param pulumi.Input[_builtins.str] timezone: Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+        :param pulumi.Input[_builtins.str] timezone: Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
         :param pulumi.Input[_builtins.bool] treat_not_monitored_as_operational: Whether the days a resource wasn't monitored show as operational in its history and count toward its uptime, instead of showing as not monitored. Defaults to false.
         :param pulumi.Input[_builtins.bool] whitelabeled: Whether to remove Better Stack branding from the page. Defaults to false.
         """
@@ -1778,7 +1778,7 @@ class StatusPage(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] organization_id: The ID of the organization the page belongs to, such as '123'. Get the ID from `organization_id` in [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Required on create when you sign in with OAuth and can access more than one organization.
         :param pulumi.Input[_builtins.str] password: Password visitors enter to view the page. Never returned. Setting a password also turns on `password_enabled`, unless `password_enabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.bool] password_enabled: Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
-        :param pulumi.Input[_builtins.str] public_url: The address visitors open the page at. The `custom_domain` when the page has one, otherwise the betterstack.com `subdomain`.
+        :param pulumi.Input[_builtins.str] public_url: The address visitors open the page at.
         :param pulumi.Input[_builtins.bool] published: Whether the page is published and publicly visible. An unpublished page is a draft. Publishing a draft fails when the organization already has as many published status pages as its plan allows. Defaults to true.
         :param pulumi.Input[_builtins.bool] require_sso: Whether visitors must sign in with SSO to view the page. Needs SSO set up for your organization, and can't be on together with `password_enabled`. Defaults to false.
         :param pulumi.Input[Sequence[pulumi.Input[Union['StatusPageSectionArgs', 'StatusPageSectionArgsDict', 'outputs.StatusPageSection']]]] sections: The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
@@ -1786,7 +1786,7 @@ class StatusPage(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] subdomain: Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
         :param pulumi.Input[_builtins.bool] subscribable: Whether visitors can subscribe to updates. Defaults to false.
         :param pulumi.Input[Union[_builtins.str, 'StatusPageTheme']] theme: Color theme. Only the 'v2' design uses it. Valid values: 'light', 'dark', 'system'. Defaults to 'light'.
-        :param pulumi.Input[_builtins.str] timezone: Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+        :param pulumi.Input[_builtins.str] timezone: Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
         :param pulumi.Input[_builtins.bool] treat_not_monitored_as_operational: Whether the days a resource wasn't monitored show as operational in its history and count toward its uptime, instead of showing as not monitored. Defaults to false.
         :param pulumi.Input[_builtins.str] updated_at: When the status page was last updated.
         :param pulumi.Input[_builtins.bool] whitelabeled: Whether to remove Better Stack branding from the page. Defaults to false.
@@ -2092,7 +2092,7 @@ class StatusPage(pulumi.CustomResource):
     @pulumi.getter(name="publicUrl")
     def public_url(self) -> pulumi.Output[_builtins.str]:
         """
-        The address visitors open the page at. The `custom_domain` when the page has one, otherwise the betterstack.com `subdomain`.
+        The address visitors open the page at.
         """
         return pulumi.get(self, "public_url")
 
@@ -2156,7 +2156,7 @@ class StatusPage(pulumi.CustomResource):
     @pulumi.getter
     def timezone(self) -> pulumi.Output[_builtins.str]:
         """
-        Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+        Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
         """
         return pulumi.get(self, "timezone")
 

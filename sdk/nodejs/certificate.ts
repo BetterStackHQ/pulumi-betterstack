@@ -87,7 +87,7 @@ export class Certificate extends pulumi.CustomResource {
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
-    declare public readonly metadata: pulumi.Output<any>;
+    declare public readonly metadata: pulumi.Output<{[key: string]: string}>;
     /**
      * The certificate's name.
      */
@@ -113,7 +113,7 @@ export class Certificate extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly statusMessage: pulumi.Output<string>;
     /**
-     * The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
     declare public readonly teamId: pulumi.Output<string>;
     /**
@@ -153,9 +153,6 @@ export class Certificate extends pulumi.CustomResource {
             const args = argsOrState as CertificateArgs | undefined;
             if (args?.name === undefined && !opts.urn) {
                 throw new Error("Missing required property 'name'");
-            }
-            if (args?.teamId === undefined && !opts.urn) {
-                throw new Error("Missing required property 'teamId'");
             }
             resourceInputs["certificate"] = args?.certificate;
             resourceInputs["certificateType"] = args?.certificateType;
@@ -211,7 +208,7 @@ export interface CertificateState {
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
-    metadata?: any | undefined;
+    metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The certificate's name.
      */
@@ -237,7 +234,7 @@ export interface CertificateState {
      */
     statusMessage?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
@@ -265,7 +262,7 @@ export interface CertificateArgs {
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
-    metadata?: any | undefined;
+    metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The certificate's name.
      */
@@ -275,7 +272,7 @@ export interface CertificateArgs {
      */
     privateKey?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
-    teamId: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
 }

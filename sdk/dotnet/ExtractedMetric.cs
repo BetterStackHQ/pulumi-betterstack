@@ -125,7 +125,7 @@ namespace Pulumi.BetterStack
         public Output<string> TeamId { get; private set; } = null!;
 
         /// <summary>
-        /// ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+        /// ClickHouse type the value is stored as. 'string': Text. 'string_low_cardinality': Text with few distinct values, such as a status or a host name. 'int64_delta': A whole number, stored with delta encoding. 'int64': A whole number. 'uint64_delta': A whole number of zero or more, stored with delta encoding. 'uint64': A whole number of zero or more. 'float64_delta': A decimal number, stored with delta encoding. 'datetime64_delta': A date and time, stored with delta encoding. 'boolean': True or false.
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -220,7 +220,7 @@ namespace Pulumi.BetterStack
         public Input<string>? TeamId { get; set; }
 
         /// <summary>
-        /// ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+        /// ClickHouse type the value is stored as. 'string': Text. 'string_low_cardinality': Text with few distinct values, such as a status or a host name. 'int64_delta': A whole number, stored with delta encoding. 'int64': A whole number. 'uint64_delta': A whole number of zero or more, stored with delta encoding. 'uint64': A whole number of zero or more. 'float64_delta': A decimal number, stored with delta encoding. 'datetime64_delta': A date and time, stored with delta encoding. 'boolean': True or false.
         /// </summary>
         [Input("type")]
         public InputUnion<string, Pulumi.BetterStack.ExtractedMetricType>? Type { get; set; }
@@ -276,7 +276,7 @@ namespace Pulumi.BetterStack
         public Input<string>? TeamId { get; set; }
 
         /// <summary>
-        /// ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+        /// ClickHouse type the value is stored as. 'string': Text. 'string_low_cardinality': Text with few distinct values, such as a status or a host name. 'int64_delta': A whole number, stored with delta encoding. 'int64': A whole number. 'uint64_delta': A whole number of zero or more, stored with delta encoding. 'uint64': A whole number of zero or more. 'float64_delta': A decimal number, stored with delta encoding. 'datetime64_delta': A date and time, stored with delta encoding. 'boolean': True or false.
         /// </summary>
         [Input("type")]
         public InputUnion<string, Pulumi.BetterStack.ExtractedMetricType>? Type { get; set; }

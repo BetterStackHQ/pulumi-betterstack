@@ -44,7 +44,7 @@ export interface GetOtlpResult {
     readonly createdAt: string;
     readonly endpoint: string;
     readonly headerNames: string[];
-    readonly headers: any;
+    readonly headers: {[key: string]: string};
     readonly id: string;
     readonly lastDeliveredAt: string;
     readonly lastError: string;

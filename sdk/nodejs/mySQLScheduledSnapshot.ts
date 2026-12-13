@@ -17,13 +17,13 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = new betterstack.MySQL("example", {
- *     name: "example",
+ *     name: "web-db",
  *     type: "MY1",
  *     teamId: "t123",
  * });
  * const exampleMySQLScheduledSnapshot = new betterstack.MySQLScheduledSnapshot("example", {
  *     mysqlId: example.id,
- *     frequency: betterstack.MySQLScheduledSnapshotFrequency.Hourly,
+ *     frequency: betterstack.MySQLScheduledSnapshotFrequency.Daily,
  * });
  * ```
  *
@@ -82,7 +82,7 @@ export class MySQLScheduledSnapshot extends pulumi.CustomResource {
      */
     declare public readonly mysqlId: pulumi.Output<string>;
     /**
-     * The ID of the server that runs the instance's primary. Changes when the instance fails over.
+     * The ID of the server the schedule's snapshots are taken from.
      */
     declare public /*out*/ readonly serverId: pulumi.Output<string>;
     /**
@@ -150,7 +150,7 @@ export interface MySQLScheduledSnapshotState {
      */
     mysqlId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the server that runs the instance's primary. Changes when the instance fails over.
+     * The ID of the server the schedule's snapshots are taken from.
      */
     serverId?: pulumi.Input<string | undefined>;
     /**

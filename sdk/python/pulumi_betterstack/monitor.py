@@ -87,7 +87,7 @@ class MonitorArgs:
         :param pulumi.Input[Union[_builtins.str, 'MonitorIpVersion']] ip_version: The IP version to check over. null checks over both IPv4 and IPv6. 'ipv4': Checks over IPv4 only. 'ipv6': Checks over IPv6 only.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] maintenance_days: Days of the week the maintenance window applies to, any of 'mon', 'tue', 'wed', 'thu', 'fri', 'sat' and 'sun'. An overnight window belongs to the day it starts. Defaults to `["mon", "tue", "wed", "thu", "fri", "sat", "sun"]`.
         :param pulumi.Input[_builtins.str] maintenance_from: Start of the daily maintenance window, when we don't check, as `HH:MM:SS`, like `01:00:00`. null when no window is set.
-        :param pulumi.Input[_builtins.str] maintenance_timezone: The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn't set, which works as UTC. Defaults to `UTC`.
+        :param pulumi.Input[_builtins.str] maintenance_timezone: The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn't set, which works as UTC. Defaults to `UTC`.
         :param pulumi.Input[_builtins.str] maintenance_to: End of the daily maintenance window, as `HH:MM:SS`, like `03:00:00`. Required with `maintenance_from`. null when no window is set.
         :param pulumi.Input[Mapping[str, pulumi.Input['MonitorMetadataArgs']]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Values under one key must all be the same type and can't repeat. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] monitor_group_id: ID of the monitor group this monitor belongs to.
@@ -423,7 +423,7 @@ class MonitorArgs:
     @pulumi.getter(name="maintenanceTimezone")
     def maintenance_timezone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn't set, which works as UTC. Defaults to `UTC`.
+        The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn't set, which works as UTC. Defaults to `UTC`.
         """
         return pulumi.get(self, "maintenance_timezone")
 
@@ -787,7 +787,8 @@ class _MonitorState:
                  team_wait: pulumi.Input[Optional[_builtins.int]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None,
                  url: pulumi.Input[Optional[_builtins.str]] = None,
-                 verify_ssl: pulumi.Input[Optional[_builtins.bool]] = None):
+                 verify_ssl: pulumi.Input[Optional[_builtins.bool]] = None,
+                 web_url: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Monitor resources.
 
@@ -814,7 +815,7 @@ class _MonitorState:
         :param pulumi.Input[_builtins.str] last_checked_at: When the monitor was last checked.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] maintenance_days: Days of the week the maintenance window applies to, any of 'mon', 'tue', 'wed', 'thu', 'fri', 'sat' and 'sun'. An overnight window belongs to the day it starts. Defaults to `["mon", "tue", "wed", "thu", "fri", "sat", "sun"]`.
         :param pulumi.Input[_builtins.str] maintenance_from: Start of the daily maintenance window, when we don't check, as `HH:MM:SS`, like `01:00:00`. null when no window is set.
-        :param pulumi.Input[_builtins.str] maintenance_timezone: The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn't set, which works as UTC. Defaults to `UTC`.
+        :param pulumi.Input[_builtins.str] maintenance_timezone: The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn't set, which works as UTC. Defaults to `UTC`.
         :param pulumi.Input[_builtins.str] maintenance_to: End of the daily maintenance window, as `HH:MM:SS`, like `03:00:00`. Required with `maintenance_from`. null when no window is set.
         :param pulumi.Input[Mapping[str, pulumi.Input['MonitorMetadataArgs']]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Values under one key must all be the same type and can't repeat. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] monitor_group_id: ID of the monitor group this monitor belongs to.
@@ -844,6 +845,7 @@ class _MonitorState:
         :param pulumi.Input[_builtins.str] updated_at: When the monitor was last updated.
         :param pulumi.Input[_builtins.str] url: The URL of your website, or the host to check for 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns' monitors, without a protocol. null on 'playwright' monitors. Required for every type except 'playwright', which accepts `scenario_name` instead. At least one of `url` or `scenario_name` must be configured.
         :param pulumi.Input[_builtins.bool] verify_ssl: Whether a check fails on an invalid SSL certificate. Defaults to true.
+        :param pulumi.Input[_builtins.str] web_url: Link to this monitor's page in the Better Stack web app.
         """
         if auth_password is not None:
             pulumi.set(__self__, "auth_password", auth_password)
@@ -951,6 +953,8 @@ class _MonitorState:
             pulumi.set(__self__, "url", url)
         if verify_ssl is not None:
             pulumi.set(__self__, "verify_ssl", verify_ssl)
+        if web_url is not None:
+            pulumi.set(__self__, "web_url", web_url)
 
     @_builtins.property
     @pulumi.getter(name="authPassword")
@@ -1232,7 +1236,7 @@ class _MonitorState:
     @pulumi.getter(name="maintenanceTimezone")
     def maintenance_timezone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn't set, which works as UTC. Defaults to `UTC`.
+        The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn't set, which works as UTC. Defaults to `UTC`.
         """
         return pulumi.get(self, "maintenance_timezone")
 
@@ -1588,6 +1592,18 @@ class _MonitorState:
     def verify_ssl(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "verify_ssl", value)
 
+    @_builtins.property
+    @pulumi.getter(name="webUrl")
+    def web_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Link to this monitor's page in the Better Stack web app.
+        """
+        return pulumi.get(self, "web_url")
+
+    @web_url.setter
+    def web_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "web_url", value)
+
 
 @pulumi.type_token("betterstack:index/monitor:Monitor")
 class Monitor(pulumi.CustomResource):
@@ -1747,7 +1763,7 @@ class Monitor(pulumi.CustomResource):
         :param pulumi.Input[Union[_builtins.str, 'MonitorIpVersion']] ip_version: The IP version to check over. null checks over both IPv4 and IPv6. 'ipv4': Checks over IPv4 only. 'ipv6': Checks over IPv6 only.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] maintenance_days: Days of the week the maintenance window applies to, any of 'mon', 'tue', 'wed', 'thu', 'fri', 'sat' and 'sun'. An overnight window belongs to the day it starts. Defaults to `["mon", "tue", "wed", "thu", "fri", "sat", "sun"]`.
         :param pulumi.Input[_builtins.str] maintenance_from: Start of the daily maintenance window, when we don't check, as `HH:MM:SS`, like `01:00:00`. null when no window is set.
-        :param pulumi.Input[_builtins.str] maintenance_timezone: The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn't set, which works as UTC. Defaults to `UTC`.
+        :param pulumi.Input[_builtins.str] maintenance_timezone: The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn't set, which works as UTC. Defaults to `UTC`.
         :param pulumi.Input[_builtins.str] maintenance_to: End of the daily maintenance window, as `HH:MM:SS`, like `03:00:00`. Required with `maintenance_from`. null when no window is set.
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['MonitorMetadataArgs', 'MonitorMetadataArgsDict', 'outputs.MonitorMetadata']]]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Values under one key must all be the same type and can't repeat. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] monitor_group_id: ID of the monitor group this monitor belongs to.
@@ -1988,6 +2004,7 @@ class Monitor(pulumi.CustomResource):
             __props__.__dict__["status"] = None
             __props__.__dict__["team_name"] = None
             __props__.__dict__["updated_at"] = None
+            __props__.__dict__["web_url"] = None
         secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["authPassword", "authUsername", "environmentVariables"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(Monitor, __self__).__init__(
@@ -2052,7 +2069,8 @@ class Monitor(pulumi.CustomResource):
             team_wait: pulumi.Input[Optional[_builtins.int]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
             url: pulumi.Input[Optional[_builtins.str]] = None,
-            verify_ssl: pulumi.Input[Optional[_builtins.bool]] = None) -> 'Monitor':
+            verify_ssl: pulumi.Input[Optional[_builtins.bool]] = None,
+            web_url: pulumi.Input[Optional[_builtins.str]] = None) -> 'Monitor':
         """
         Get an existing Monitor resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -2083,7 +2101,7 @@ class Monitor(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] last_checked_at: When the monitor was last checked.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] maintenance_days: Days of the week the maintenance window applies to, any of 'mon', 'tue', 'wed', 'thu', 'fri', 'sat' and 'sun'. An overnight window belongs to the day it starts. Defaults to `["mon", "tue", "wed", "thu", "fri", "sat", "sun"]`.
         :param pulumi.Input[_builtins.str] maintenance_from: Start of the daily maintenance window, when we don't check, as `HH:MM:SS`, like `01:00:00`. null when no window is set.
-        :param pulumi.Input[_builtins.str] maintenance_timezone: The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn't set, which works as UTC. Defaults to `UTC`.
+        :param pulumi.Input[_builtins.str] maintenance_timezone: The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn't set, which works as UTC. Defaults to `UTC`.
         :param pulumi.Input[_builtins.str] maintenance_to: End of the daily maintenance window, as `HH:MM:SS`, like `03:00:00`. Required with `maintenance_from`. null when no window is set.
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['MonitorMetadataArgs', 'MonitorMetadataArgsDict', 'outputs.MonitorMetadata']]]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Values under one key must all be the same type and can't repeat. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] monitor_group_id: ID of the monitor group this monitor belongs to.
@@ -2113,6 +2131,7 @@ class Monitor(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] updated_at: When the monitor was last updated.
         :param pulumi.Input[_builtins.str] url: The URL of your website, or the host to check for 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns' monitors, without a protocol. null on 'playwright' monitors. Required for every type except 'playwright', which accepts `scenario_name` instead. At least one of `url` or `scenario_name` must be configured.
         :param pulumi.Input[_builtins.bool] verify_ssl: Whether a check fails on an invalid SSL certificate. Defaults to true.
+        :param pulumi.Input[_builtins.str] web_url: Link to this monitor's page in the Better Stack web app.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -2171,6 +2190,7 @@ class Monitor(pulumi.CustomResource):
         __props__.__dict__["updated_at"] = updated_at
         __props__.__dict__["url"] = url
         __props__.__dict__["verify_ssl"] = verify_ssl
+        __props__.__dict__["web_url"] = web_url
         return Monitor(resource_name, opts=opts, __props__=__props__)
 
     @_builtins.property
@@ -2361,7 +2381,7 @@ class Monitor(pulumi.CustomResource):
     @pulumi.getter(name="maintenanceTimezone")
     def maintenance_timezone(self) -> pulumi.Output[_builtins.str]:
         """
-        The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn't set, which works as UTC. Defaults to `UTC`.
+        The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn't set, which works as UTC. Defaults to `UTC`.
         """
         return pulumi.get(self, "maintenance_timezone")
 
@@ -2596,4 +2616,12 @@ class Monitor(pulumi.CustomResource):
         Whether a check fails on an invalid SSL certificate. Defaults to true.
         """
         return pulumi.get(self, "verify_ssl")
+
+    @_builtins.property
+    @pulumi.getter(name="webUrl")
+    def web_url(self) -> pulumi.Output[_builtins.str]:
+        """
+        Link to this monitor's page in the Better Stack web app.
+        """
+        return pulumi.get(self, "web_url")
 

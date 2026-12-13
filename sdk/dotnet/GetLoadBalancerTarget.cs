@@ -147,7 +147,7 @@ namespace Pulumi.BetterStack
         /// <summary>
         /// The tags a server must have to receive traffic, as string pairs. A server must have every pair.
         /// </summary>
-        public readonly object Selector;
+        public readonly ImmutableDictionary<string, string> Selector;
         /// <summary>
         /// The ID of the server to send traffic to.
         /// </summary>
@@ -173,7 +173,7 @@ namespace Pulumi.BetterStack
 
             string loadBalancerId,
 
-            object selector,
+            ImmutableDictionary<string, string> selector,
 
             string serverId,
 

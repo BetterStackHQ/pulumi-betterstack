@@ -49,6 +49,9 @@ func TestUpgrade(t *testing.T) {
 						t.Fatal(err)
 					}
 				}
+				if err := mock.SeedTeamParent(fx.TeamParent); err != nil {
+					t.Fatal(err)
+				}
 				mock.InjectItemFields(fx.Resource, fx.ComputedItemFields)
 				mock.InjectOnCreate(fx.Resource, fx.Settle)
 

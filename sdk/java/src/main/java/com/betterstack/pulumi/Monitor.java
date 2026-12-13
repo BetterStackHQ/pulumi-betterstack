@@ -488,14 +488,14 @@ public class Monitor extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.maintenanceFrom);
     }
     /**
-     * The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn&#39;t set, which works as UTC. Defaults to `UTC`.
+     * The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn&#39;t set, which works as UTC. Defaults to `UTC`.
      * 
      */
     @Export(name="maintenanceTimezone", refs={String.class}, tree="[0]")
     private Output<String> maintenanceTimezone;
 
     /**
-     * @return The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn&#39;t set, which works as UTC. Defaults to `UTC`.
+     * @return The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn&#39;t set, which works as UTC. Defaults to `UTC`.
      * 
      */
     public Output<String> maintenanceTimezone() {
@@ -906,6 +906,20 @@ public class Monitor extends com.pulumi.resources.CustomResource {
      */
     public Output<Boolean> verifySsl() {
         return this.verifySsl;
+    }
+    /**
+     * Link to this monitor&#39;s page in the Better Stack web app.
+     * 
+     */
+    @Export(name="webUrl", refs={String.class}, tree="[0]")
+    private Output<String> webUrl;
+
+    /**
+     * @return Link to this monitor&#39;s page in the Better Stack web app.
+     * 
+     */
+    public Output<String> webUrl() {
+        return this.webUrl;
     }
 
     /**

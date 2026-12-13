@@ -103,8 +103,6 @@ Optional:
 - `name` (String) Referenced item's name, or `null` when the item has no name or no longer exists. An item can also be found by its name instead of `item_id`. A monitor, a Slack integration and a Zapier Zap can't be looked up by name.
 - `email` (String) Referenced user's e-mail, returned for a User. A user can also be found by e-mail.
 
--> A value is `{type: "String", value: "..."}` or a reference to an item in the organization. Write a reference as `{type: <ItemType>, item_id: <id>}`, or look the item up with `{type:, name:}` or `{type: "User", email:}`. Responses always return `{type:, item_id:, name:}`, plus `email` for a User. A reference's type is one of `User`, `Team`, `EscalationPolicy`, `OnCallSchedule`, `Monitor`, `SlackIntegration`, `LinearIntegration`, `JiraIntegration`, `MicrosoftTeamsIntegration`, `ZapierZap`, `OutgoingWebhook`, `PagerDutyIntegration` or `Source`. In requests and responses, a user's `item_id` is `u123` or their e-mail, and a team's is `t123`. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-
 ## Import
 
 Import an existing catalog record by its ID as `catalog_relation_id/id`. Get the ID via [List catalog records](https://betterstack.com/docs/uptime/api/list-all-catalog-records/).

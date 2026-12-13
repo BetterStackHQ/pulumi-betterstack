@@ -134,6 +134,7 @@ func (p *BetterStackProvider) Configure(ctx context.Context, req provider.Config
 		tenants["team_id"] = v
 	}
 	client := NewClient(token, cfg.Endpoint.ValueString(), tenants, p.userAgent)
+	client.unknownTeam = cfg.TeamId.IsUnknown()
 	client.baseURLVars = cfg.baseURLVariables.values()
 	controls := []struct {
 		name     string

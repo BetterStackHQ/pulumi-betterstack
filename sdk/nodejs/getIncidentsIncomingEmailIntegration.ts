@@ -84,7 +84,7 @@ export interface GetIncidentsIncomingEmailIntegrationResult {
      */
     readonly emailAddress: string;
     /**
-     * ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+     * ID of the escalation policy for alerts, or null to alert the current on-call person directly.
      */
     readonly escalationPolicyId: string;
     /**

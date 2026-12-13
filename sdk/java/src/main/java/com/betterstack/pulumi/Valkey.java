@@ -14,9 +14,9 @@ import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import java.lang.Boolean;
 import java.lang.Integer;
-import java.lang.Object;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import javax.annotation.Nullable;
 
 /**
@@ -49,7 +49,7 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var example = new Valkey("example", ValkeyArgs.builder()
- *             .name("example")
+ *             .name("web-cache")
  *             .type("VK1")
  *             .teamId("t123")
  *             .build());
@@ -214,14 +214,14 @@ public class Valkey extends com.pulumi.resources.CustomResource {
      * Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      * 
      */
-    @Export(name="metadata", refs={Object.class}, tree="[0]")
-    private Output<Object> metadata;
+    @Export(name="metadata", refs={Map.class,String.class}, tree="[0,1,1]")
+    private Output<Map<String,String>> metadata;
 
     /**
      * @return Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      * 
      */
-    public Output<Object> metadata() {
+    public Output<Map<String,String>> metadata() {
         return this.metadata;
     }
     /**
@@ -323,14 +323,14 @@ public class Valkey extends com.pulumi.resources.CustomResource {
         return this.statusMessage;
     }
     /**
-     * The ID of the team that owns the instance. Can&#39;t be changed after the instance is created.
+     * The ID of the team that owns the instance. Defaults to the provider&#39;s `teamId`. Required when the provider has none. Can&#39;t be changed after the instance is created.
      * 
      */
     @Export(name="teamId", refs={String.class}, tree="[0]")
     private Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the instance. Can&#39;t be changed after the instance is created.
+     * @return The ID of the team that owns the instance. Defaults to the provider&#39;s `teamId`. Required when the provider has none. Can&#39;t be changed after the instance is created.
      * 
      */
     public Output<String> teamId() {

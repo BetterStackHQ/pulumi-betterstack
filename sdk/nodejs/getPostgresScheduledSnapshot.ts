@@ -66,7 +66,7 @@ export interface GetPostgresScheduledSnapshotResult {
      */
     readonly postgresId: string;
     /**
-     * The ID of the server that runs the instance's primary. Changes when the instance fails over.
+     * The ID of the server the schedule's snapshots are taken from.
      */
     readonly serverId: string;
     /**

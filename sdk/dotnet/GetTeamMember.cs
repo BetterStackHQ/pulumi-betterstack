@@ -185,6 +185,10 @@ namespace Pulumi.BetterStack
         /// Team the membership is in, such as 't123'. Defaults to the provider's `TeamId`. Set it to look the object up in another team.
         /// </summary>
         public readonly string TeamId;
+        /// <summary>
+        /// The member's time zone as an IANA name, such as `Europe/Prague`, or null when it isn't known. Absent on a pending invitation.
+        /// </summary>
+        public readonly string TimeZone;
 
         [OutputConstructor]
         private GetTeamMemberResult(
@@ -208,7 +212,9 @@ namespace Pulumi.BetterStack
 
             string roleId,
 
-            string teamId)
+            string teamId,
+
+            string timeZone)
         {
             CreatedAt = createdAt;
             DeletionProtection = deletionProtection;
@@ -221,6 +227,7 @@ namespace Pulumi.BetterStack
             Role = role;
             RoleId = roleId;
             TeamId = teamId;
+            TimeZone = timeZone;
         }
     }
 }

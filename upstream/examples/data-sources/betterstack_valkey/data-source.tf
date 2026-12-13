@@ -3,5 +3,5 @@ provider "betterstack" {
 }
 
 data "betterstack_valkey" "example" {
-  name = "example"
+  name = "web-cache"
 }

@@ -73,7 +73,7 @@ export class ReservedIp extends pulumi.CustomResource {
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
-    declare public readonly metadata: pulumi.Output<any>;
+    declare public readonly metadata: pulumi.Output<{[key: string]: string}>;
     /**
      * The reserved IP's name, unique in the organization.
      */
@@ -91,7 +91,7 @@ export class ReservedIp extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly serverId: pulumi.Output<string>;
     /**
-     * The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
     declare public readonly teamId: pulumi.Output<string>;
     /**
@@ -134,9 +134,6 @@ export class ReservedIp extends pulumi.CustomResource {
             resourceInputs["updatedAt"] = state?.updatedAt;
         } else {
             const args = argsOrState as ReservedIpArgs | undefined;
-            if (args?.teamId === undefined && !opts.urn) {
-                throw new Error("Missing required property 'teamId'");
-            }
             if (args?.type === undefined && !opts.urn) {
                 throw new Error("Missing required property 'type'");
             }
@@ -177,7 +174,7 @@ export interface ReservedIpState {
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
-    metadata?: any | undefined;
+    metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The reserved IP's name, unique in the organization.
      */
@@ -195,7 +192,7 @@ export interface ReservedIpState {
      */
     serverId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
@@ -219,7 +216,7 @@ export interface ReservedIpArgs {
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
-    metadata?: any | undefined;
+    metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The reserved IP's name, unique in the organization.
      */
@@ -229,9 +226,9 @@ export interface ReservedIpArgs {
      */
     ptrRecord?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
-    teamId: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
     /**
      * The billing term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
      */

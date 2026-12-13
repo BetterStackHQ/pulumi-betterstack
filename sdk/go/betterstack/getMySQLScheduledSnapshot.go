@@ -69,7 +69,7 @@ type LookupMySQLScheduledSnapshotResult struct {
 	LastRunAt string `pulumi:"lastRunAt"`
 	// The ID of the MySQL instance the schedule belongs to. Changing it replaces the resource.
 	MysqlId string `pulumi:"mysqlId"`
-	// The ID of the server that runs the instance's primary. Changes when the instance fails over.
+	// The ID of the server the schedule's snapshots are taken from.
 	ServerId string `pulumi:"serverId"`
 	// When the schedule was last updated.
 	UpdatedAt string `pulumi:"updatedAt"`
@@ -132,7 +132,7 @@ func (o LookupMySQLScheduledSnapshotResultOutput) MysqlId() pulumi.StringOutput 
 	return o.ApplyT(func(v LookupMySQLScheduledSnapshotResult) string { return v.MysqlId }).(pulumi.StringOutput)
 }
 
-// The ID of the server that runs the instance's primary. Changes when the instance fails over.
+// The ID of the server the schedule's snapshots are taken from.
 func (o LookupMySQLScheduledSnapshotResultOutput) ServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupMySQLScheduledSnapshotResult) string { return v.ServerId }).(pulumi.StringOutput)
 }

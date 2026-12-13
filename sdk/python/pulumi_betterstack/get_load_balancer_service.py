@@ -193,7 +193,7 @@ class GetLoadBalancerServiceResult:
     @pulumi.getter(name="targetHealths")
     def target_healths(self) -> Sequence['outputs.GetLoadBalancerServiceTargetHealthResult']:
         """
-        The latest health of each target, updated about every 30 seconds.
+        The latest health of each target.
         """
         return pulumi.get(self, "target_healths")
 

@@ -69,7 +69,7 @@ type LookupClickHouseScheduledSnapshotResult struct {
 	Id string `pulumi:"id"`
 	// When the schedule last created a snapshot, or null until the first one.
 	LastRunAt string `pulumi:"lastRunAt"`
-	// The ID of the server that runs the instance.
+	// The ID of the server the schedule's snapshots are taken from.
 	ServerId string `pulumi:"serverId"`
 	// When the schedule was last updated.
 	UpdatedAt string `pulumi:"updatedAt"`
@@ -132,7 +132,7 @@ func (o LookupClickHouseScheduledSnapshotResultOutput) LastRunAt() pulumi.String
 	return o.ApplyT(func(v LookupClickHouseScheduledSnapshotResult) string { return v.LastRunAt }).(pulumi.StringOutput)
 }
 
-// The ID of the server that runs the instance.
+// The ID of the server the schedule's snapshots are taken from.
 func (o LookupClickHouseScheduledSnapshotResultOutput) ServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupClickHouseScheduledSnapshotResult) string { return v.ServerId }).(pulumi.StringOutput)
 }

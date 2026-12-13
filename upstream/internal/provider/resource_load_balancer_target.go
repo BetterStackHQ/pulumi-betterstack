@@ -12,7 +12,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/boolplanmodifier"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/dynamicplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
@@ -24,6 +24,7 @@ import (
 var _ resource.Resource = &LoadBalancerTargetResource{}
 var _ resource.ResourceWithConfigure = &LoadBalancerTargetResource{}
 var _ resource.ResourceWithImportState = &LoadBalancerTargetResource{}
+var _ resource.ResourceWithUpgradeState = &LoadBalancerTargetResource{}
 
 type LoadBalancerTargetResource struct {
 	client *Client
@@ -34,29 +35,36 @@ func NewLoadBalancerTargetResource() resource.Resource {
 }
 
 type LoadBalancerTargetModel struct {
-	Id             types.String  `tfsdk:"id"`
-	CreatedAt      types.String  `tfsdk:"created_at"`
-	LoadBalancerId types.String  `tfsdk:"load_balancer_id"`
-	Selector       types.Dynamic `tfsdk:"selector"`
-	ServerId       types.String  `tfsdk:"server_id"`
-	Type           types.String  `tfsdk:"type"`
-	UpdatedAt      types.String  `tfsdk:"updated_at"`
-	UsePrivateIp   types.Bool    `tfsdk:"use_private_ip"`
+	Id             types.String `tfsdk:"id"`
+	CreatedAt      types.String `tfsdk:"created_at"`
+	LoadBalancerId types.String `tfsdk:"load_balancer_id"`
+	Selector       types.Map    `tfsdk:"selector"`
+	ServerId       types.String `tfsdk:"server_id"`
+	Type           types.String `tfsdk:"type"`
+	UpdatedAt      types.String `tfsdk:"updated_at"`
+	UsePrivateIp   types.Bool   `tfsdk:"use_private_ip"`
 }
 
 func (r *LoadBalancerTargetResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
 	resp.TypeName = req.ProviderTypeName + "_load_balancer_target"
 }
 
+func (r *LoadBalancerTargetResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
+	var resp resource.SchemaResponse
+	r.Schema(ctx, resource.SchemaRequest{}, &resp)
+	return typedStateUpgraders(ctx, resp.Schema, nil)
+}
+
 func (r *LoadBalancerTargetResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description:         "A server, or every server with a set of tags, that a load balancer sends traffic to.",
 		MarkdownDescription: "A server, or every server with a set of tags, that a load balancer sends traffic to.",
+		Version:             1,
 		Attributes: map[string]schema.Attribute{
 			"id":               schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"created_at":       schema.StringAttribute{Computed: true, Description: "When the target was added.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"load_balancer_id": schema.StringAttribute{Required: true, Description: "The ID of the load balancer.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_load_balancer_target"}}},
-			"selector":         schema.DynamicAttribute{Optional: true, Description: "The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can't be empty.", PlanModifiers: []planmodifier.Dynamic{replaceWarningDynamic{dynamicplanmodifier.RequiresReplace(), "betterstack_load_balancer_target"}}},
+			"selector":         schema.MapAttribute{Optional: true, ElementType: types.StringType, Description: "The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can't be empty.", PlanModifiers: []planmodifier.Map{replaceWarningMap{mapplanmodifier.RequiresReplace(), "betterstack_load_balancer_target"}}},
 			"server_id":        schema.StringAttribute{Optional: true, Description: "The ID of the server to send traffic to. The server must be in the load balancer's team. A load balancer can have each server as a target once.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_load_balancer_target"}}},
 			"type":             schema.StringAttribute{Required: true, Description: "What the target points at.\n\n- server: One server. Send server_id and leave out selector.\n- label_selector: Every server that has the tags in selector. Send selector and leave out server_id.", MarkdownDescription: "What the target points at.\n\n- `server`: One server. Send `server_id` and leave out `selector`.\n- `label_selector`: Every server that has the tags in `selector`. Send `selector` and leave out `server_id`.", Validators: []validator.String{stringvalidator.OneOf("server", "label_selector")}, PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_load_balancer_target"}}},
 			"updated_at":       schema.StringAttribute{Computed: true, Description: "When the target was last updated."},
@@ -83,12 +91,10 @@ func (r *LoadBalancerTargetResource) body(ctx context.Context, m LoadBalancerTar
 	if !m.ServerId.IsNull() && !m.ServerId.IsUnknown() {
 		body["server_id"] = m.ServerId.ValueString()
 	}
-	if !m.Selector.IsNull() && !m.Selector.IsUnknown() && !m.Selector.IsUnderlyingValueNull() && !m.Selector.IsUnderlyingValueUnknown() {
-		if tv, err := m.Selector.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["selector"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Selector.IsNull() && !m.Selector.IsUnknown() {
+		vals := map[string]string{}
+		m.Selector.ElementsAs(ctx, &vals, false)
+		body["selector"] = vals
 	}
 	if !m.UsePrivateIp.IsNull() && !m.UsePrivateIp.IsUnknown() {
 		body["use_private_ip"] = m.UsePrivateIp.ValueBool()
@@ -102,7 +108,7 @@ func (r *LoadBalancerTargetResource) updateBody(ctx context.Context, config, pla
 	if !state.ServerId.IsNull() && !state.ServerId.IsUnknown() && plan.ServerId.IsNull() {
 		body["server_id"] = nil
 	}
-	if !state.Selector.IsNull() && !state.Selector.IsUnknown() && !state.Selector.IsUnderlyingValueNull() && !state.Selector.IsUnderlyingValueUnknown() && plan.Selector.IsNull() {
+	if !state.Selector.IsNull() && !state.Selector.IsUnknown() && plan.Selector.IsNull() {
 		body["selector"] = nil
 	}
 	return body
@@ -197,19 +203,19 @@ func populateLoadBalancerTarget(ctx context.Context, m *LoadBalancerTargetModel,
 	}
 	if rawValue, exists := attrs["selector"]; exists {
 		if rawValue == nil {
-			m.Selector = types.DynamicNull()
+			if m.Selector.IsNull() || m.Selector.IsUnknown() || len(m.Selector.Elements()) > 0 {
+				m.Selector = types.MapNull(types.StringType)
+			}
 		} else {
-			if raw, ok := attrs["selector"]; ok && raw != nil {
-				var prior interface{}
-				if !m.Selector.IsNull() && !m.Selector.IsUnknown() && !m.Selector.IsUnderlyingValueNull() && !m.Selector.IsUnderlyingValueUnknown() {
-					if tv, err := m.Selector.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-						prior, _ = tftypesToAPI(tv)
+			if raw, ok := attrs["selector"].(map[string]interface{}); ok {
+				vals := make(map[string]string, len(raw))
+				for k, e := range raw {
+					if ev, ok := stringFromAPI(e); ok {
+						vals[k] = ev
 					}
 				}
-				raw = mergeAPIRead(raw, prior, apiValueShape{})
-				if dv, err := types.DynamicType.ValueFromTerraform(ctx, dynamicFromAPI(raw)); err == nil {
-					m.Selector = dv.(types.Dynamic)
-				}
+				mv, _ := types.MapValueFrom(ctx, types.StringType, vals)
+				m.Selector = mv
 			}
 		}
 	}

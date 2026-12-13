@@ -105,7 +105,7 @@ export interface GetLoadBalancerServiceResult {
      */
     readonly stickySessions: boolean;
     /**
-     * The latest health of each target, updated about every 30 seconds.
+     * The latest health of each target.
      */
     readonly targetHealths: outputs.GetLoadBalancerServiceTargetHealth[];
     /**

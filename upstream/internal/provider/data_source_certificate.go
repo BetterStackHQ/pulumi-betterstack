@@ -38,7 +38,7 @@ func (d *CertificateDataSource) Schema(ctx context.Context, req datasource.Schem
 			"domain_names":     schema.ListAttribute{Computed: true, ElementType: types.StringType, Description: "The domains the certificate covers, from 1 to 100. A managed certificate requires them and can't use wildcard domains. An uploaded certificate gets its domains from the certificate itself."},
 			"fingerprint":      schema.StringAttribute{Computed: true, Description: "The certificate's SHA-256 fingerprint."},
 			"last_issued_at":   schema.StringAttribute{Computed: true, Description: "When we last issued or renewed a managed certificate. Always null for an uploaded certificate.", MarkdownDescription: "When we last issued or renewed a managed certificate. Always `null` for an uploaded certificate."},
-			"metadata":         schema.DynamicAttribute{Computed: true, Description: "Your own tags, as string keys and values. At most 10."},
+			"metadata":         schema.MapAttribute{Computed: true, ElementType: types.StringType, Description: "Your own tags, as string keys and values. At most 10."},
 			"name":             schema.StringAttribute{Optional: true, Computed: true, Description: "The certificate's name."},
 			"not_valid_after":  schema.StringAttribute{Computed: true, Description: "When the certificate expires."},
 			"not_valid_before": schema.StringAttribute{Computed: true, Description: "When the certificate becomes valid."},

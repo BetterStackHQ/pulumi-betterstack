@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetPostgres(ctx, &betterstack.LookupPostgresArgs{
-//				Name: pulumi.StringRef("example"),
+//				Name: pulumi.StringRef("web-pgdb"),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -75,7 +75,7 @@ type LookupPostgresResult struct {
 	MaxConnections                  int                      `pulumi:"maxConnections"`
 	MaxPooledConnections            int                      `pulumi:"maxPooledConnections"`
 	Members                         []GetPostgresMember      `pulumi:"members"`
-	Metadata                        interface{}              `pulumi:"metadata"`
+	Metadata                        map[string]string        `pulumi:"metadata"`
 	Name                            string                   `pulumi:"name"`
 	NetworkIds                      []string                 `pulumi:"networkIds"`
 	PublicAccess                    bool                     `pulumi:"publicAccess"`
@@ -188,8 +188,8 @@ func (o LookupPostgresResultOutput) Members() GetPostgresMemberArrayOutput {
 	return o.ApplyT(func(v LookupPostgresResult) []GetPostgresMember { return v.Members }).(GetPostgresMemberArrayOutput)
 }
 
-func (o LookupPostgresResultOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v LookupPostgresResult) interface{} { return v.Metadata }).(pulumi.AnyOutput)
+func (o LookupPostgresResultOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupPostgresResult) map[string]string { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 func (o LookupPostgresResultOutput) Name() pulumi.StringOutput {

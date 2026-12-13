@@ -276,7 +276,7 @@ namespace Pulumi.BetterStack
         public Output<string?> MaintenanceFrom { get; private set; } = null!;
 
         /// <summary>
-        /// The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn't set, which works as UTC. Defaults to `UTC`.
+        /// The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn't set, which works as UTC. Defaults to `UTC`.
         /// </summary>
         [Output("maintenanceTimezone")]
         public Output<string> MaintenanceTimezone { get; private set; } = null!;
@@ -454,6 +454,12 @@ namespace Pulumi.BetterStack
         /// </summary>
         [Output("verifySsl")]
         public Output<bool> VerifySsl { get; private set; } = null!;
+
+        /// <summary>
+        /// Link to this monitor's page in the Better Stack web app.
+        /// </summary>
+        [Output("webUrl")]
+        public Output<string> WebUrl { get; private set; } = null!;
 
 
         /// <summary>
@@ -659,7 +665,7 @@ namespace Pulumi.BetterStack
         public Input<string>? MaintenanceFrom { get; set; }
 
         /// <summary>
-        /// The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn't set, which works as UTC. Defaults to `UTC`.
+        /// The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn't set, which works as UTC. Defaults to `UTC`.
         /// </summary>
         [Input("maintenanceTimezone")]
         public Input<string>? MaintenanceTimezone { get; set; }
@@ -1021,7 +1027,7 @@ namespace Pulumi.BetterStack
         public Input<string>? MaintenanceFrom { get; set; }
 
         /// <summary>
-        /// The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn't set, which works as UTC. Defaults to `UTC`.
+        /// The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn't set, which works as UTC. Defaults to `UTC`.
         /// </summary>
         [Input("maintenanceTimezone")]
         public Input<string>? MaintenanceTimezone { get; set; }
@@ -1217,6 +1223,12 @@ namespace Pulumi.BetterStack
         /// </summary>
         [Input("verifySsl")]
         public Input<bool>? VerifySsl { get; set; }
+
+        /// <summary>
+        /// Link to this monitor's page in the Better Stack web app.
+        /// </summary>
+        [Input("webUrl")]
+        public Input<string>? WebUrl { get; set; }
 
         public MonitorState()
         {

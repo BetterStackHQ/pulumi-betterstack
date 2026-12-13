@@ -76,10 +76,10 @@ Set `id`, or filter attributes matching exactly one record.
 - `nested_virtualization` (Boolean) Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines.
 - `connection_tracking` (Attributes) How many connections the server has, and the most it can have. When the server goes over its `budget`, new connections are dropped. (see [below for nested schema](#nestedatt--connection_tracking))
 - `lock` (Attributes) Why and when we locked the server. `null` when the server isn't locked. A locked server keeps running, but its network is cut and you can't change it. (see [below for nested schema](#nestedatt--lock))
-- `created_at` (String (RFC 3339)) When the server was created. For a server moved to your team from another team's server pool, when it was moved.
+- `created_at` (String (RFC 3339)) When the server was created.
 - `updated_at` (String (RFC 3339)) When the server was last updated.
 - `team_id` (String) The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-- `metadata` (Dynamic) Your own tags, as string keys and values. At most 10.
+- `metadata` (Map of String) Your own tags, as string keys and values. At most 10.
 - `deletion_protection` (Boolean) Whether destroying or replacing this server is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 
 <a id="nestedatt--ip_addresses"></a>
@@ -120,9 +120,9 @@ Read-Only:
 
 Read-Only:
 
-- `budget` (Number) The most connections the server can have at once, 60,000 per vCPU of its type.
+- `budget` (Number) The most connections the server can have at once.
 - `entries` (Number) How many connections the server had at the last count. `null` before the first count.
-- `measured_at` (String (RFC 3339)) When we last counted the connections. We count once a minute.
+- `measured_at` (String (RFC 3339)) When we last counted the connections.
 - `over_budget` (Boolean) Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget.
 
 <a id="nestedatt--lock"></a>

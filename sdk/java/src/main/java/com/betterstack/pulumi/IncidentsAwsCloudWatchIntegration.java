@@ -124,8 +124,6 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * &gt; The &#39;alerting_rule&#39; attribute is accepted on create and update but never returned.
- * 
  * ## Import
  * 
  * Import an existing AWS CloudWatch integration by its ID. Get the ID via [List AWS CloudWatch integrations](https://betterstack.com/docs/uptime/api/list-all-aws-cloudwatch-integrations/).

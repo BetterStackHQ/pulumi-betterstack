@@ -8,7 +8,7 @@ import * as enums from "./types/enums";
 import * as utilities from "./utilities";
 
 /**
- * A managed Kafka cluster with one or three brokers, running in KRaft mode.
+ * A managed Kafka cluster with one or three brokers.
  *
  * > Destroying a Kafka cluster deletes its data for good, so `deletionProtection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `deletionProtection` to false and run pulumi up.
  *
@@ -19,7 +19,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = new betterstack.Kafka("example", {
- *     name: "example",
+ *     name: "events-stream",
  *     type: "KA1",
  *     teamId: "t123",
  * });
@@ -106,7 +106,7 @@ export class Kafka extends pulumi.CustomResource {
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag.
      */
-    declare public readonly metadata: pulumi.Output<any>;
+    declare public readonly metadata: pulumi.Output<{[key: string]: string}>;
     /**
      * The number of copies that must confirm a write, '1' with one broker and '2' with three.
      */
@@ -144,11 +144,11 @@ export class Kafka extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly storageBudgetBytes: pulumi.Output<number>;
     /**
-     * The storage your topics reserve, in bytes. Each topic reserves its `retentionBytes` times its number of partitions, plus one segment for each partition.
+     * The storage your topics reserve, in bytes.
      */
     declare public /*out*/ readonly storageBudgetUsedBytes: pulumi.Output<number>;
     /**
-     * The ID of the team that owns the cluster. Can't be changed after the cluster is created.
+     * The ID of the team that owns the cluster. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the cluster is created.
      */
     declare public readonly teamId: pulumi.Output<string>;
     /**
@@ -221,9 +221,6 @@ export class Kafka extends pulumi.CustomResource {
             const args = argsOrState as KafkaArgs | undefined;
             if (args?.name === undefined && !opts.urn) {
                 throw new Error("Missing required property 'name'");
-            }
-            if (args?.teamId === undefined && !opts.urn) {
-                throw new Error("Missing required property 'teamId'");
             }
             if (args?.type === undefined && !opts.urn) {
                 throw new Error("Missing required property 'type'");
@@ -309,7 +306,7 @@ export interface KafkaState {
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag.
      */
-    metadata?: any | undefined;
+    metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The number of copies that must confirm a write, '1' with one broker and '2' with three.
      */
@@ -347,11 +344,11 @@ export interface KafkaState {
      */
     storageBudgetBytes?: pulumi.Input<number | undefined>;
     /**
-     * The storage your topics reserve, in bytes. Each topic reserves its `retentionBytes` times its number of partitions, plus one segment for each partition.
+     * The storage your topics reserve, in bytes.
      */
     storageBudgetUsedBytes?: pulumi.Input<number | undefined>;
     /**
-     * The ID of the team that owns the cluster. Can't be changed after the cluster is created.
+     * The ID of the team that owns the cluster. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the cluster is created.
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
@@ -403,7 +400,7 @@ export interface KafkaArgs {
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag.
      */
-    metadata?: any | undefined;
+    metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The cluster's name, at most 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
      */
@@ -417,9 +414,9 @@ export interface KafkaArgs {
      */
     publicAccess?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of the team that owns the cluster. Can't be changed after the cluster is created.
+     * The ID of the team that owns the cluster. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the cluster is created.
      */
-    teamId: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
     /**
      * The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
      */

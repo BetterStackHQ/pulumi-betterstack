@@ -13,9 +13,9 @@ import com.pulumi.core.annotations.Import;
 import java.lang.Boolean;
 import java.lang.Double;
 import java.lang.Integer;
-import java.lang.Object;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -195,13 +195,13 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
      * 
      */
     @Import(name="metadata")
-    private @Nullable Output<Object> metadata;
+    private @Nullable Output<Map<String,String>> metadata;
 
     /**
      * @return Your own tags, as string keys and values. At most 10. An update replaces every tag.
      * 
      */
-    public Optional<Output<Object>> metadata() {
+    public Optional<Output<Map<String,String>>> metadata() {
         return Optional.ofNullable(this.metadata);
     }
 
@@ -311,14 +311,14 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the team that owns the object cache. Can&#39;t be changed after the object cache is created.
+     * The ID of the team that owns the object cache. Defaults to the provider&#39;s `teamId`. Required when the provider has none. Can&#39;t be changed after the object cache is created.
      * 
      */
     @Import(name="teamId")
     private @Nullable Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the object cache. Can&#39;t be changed after the object cache is created.
+     * @return The ID of the team that owns the object cache. Defaults to the provider&#39;s `teamId`. Required when the provider has none. Can&#39;t be changed after the object cache is created.
      * 
      */
     public Optional<Output<String>> teamId() {
@@ -709,7 +709,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder metadata(@Nullable Output<Object> metadata) {
+        public Builder metadata(@Nullable Output<Map<String,String>> metadata) {
             $.metadata = metadata;
             return this;
         }
@@ -720,7 +720,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder metadata(Object metadata) {
+        public Builder metadata(Map<String,String> metadata) {
             return metadata(Output.of(metadata));
         }
 
@@ -882,7 +882,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the object cache. Can&#39;t be changed after the object cache is created.
+         * @param teamId The ID of the team that owns the object cache. Defaults to the provider&#39;s `teamId`. Required when the provider has none. Can&#39;t be changed after the object cache is created.
          * 
          * @return builder
          * 
@@ -893,7 +893,7 @@ public final class ObjectCacheState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the object cache. Can&#39;t be changed after the object cache is created.
+         * @param teamId The ID of the team that owns the object cache. Defaults to the provider&#39;s `teamId`. Required when the provider has none. Can&#39;t be changed after the object cache is created.
          * 
          * @return builder
          * 

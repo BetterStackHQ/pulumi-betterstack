@@ -149,7 +149,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string LastRunAt;
         /// <summary>
-        /// The ID of the server that runs the instance's current primary. Changes after a failover.
+        /// The ID of the server the schedule's snapshots are taken from.
         /// </summary>
         public readonly string ServerId;
         /// <summary>

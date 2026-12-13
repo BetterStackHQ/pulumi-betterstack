@@ -31,7 +31,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.NewValkey(ctx, "example", &betterstack.ValkeyArgs{
-//				Name:   pulumi.String("example"),
+//				Name:   pulumi.String("web-cache"),
 //				Type:   pulumi.String("VK1"),
 //				TeamId: pulumi.String("t123"),
 //			})
@@ -75,7 +75,7 @@ type Valkey struct {
 	// The instance's primary and replicas, with their addresses in your private networks.
 	Members ValkeyMemberArrayOutput `pulumi:"members"`
 	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
-	Metadata pulumi.AnyOutput `pulumi:"metadata"`
+	Metadata pulumi.StringMapOutput `pulumi:"metadata"`
 	// The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't 'destroyed' or 'failed'.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The IDs of the private networks attached to the instance.
@@ -90,7 +90,7 @@ type Valkey struct {
 	Status pulumi.StringOutput `pulumi:"status"`
 	// What needs attention now, such as a node that doesn't respond or a rescale or upgrade that didn't complete. null when nothing needs attention.
 	StatusMessage pulumi.StringOutput `pulumi:"statusMessage"`
-	// The ID of the team that owns the instance. Can't be changed after the instance is created.
+	// The ID of the team that owns the instance. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringOutput `pulumi:"term"`
@@ -111,9 +111,6 @@ func NewValkey(ctx *pulumi.Context,
 
 	if args.Name == nil {
 		return nil, errors.New("invalid value for required argument 'Name'")
-	}
-	if args.TeamId == nil {
-		return nil, errors.New("invalid value for required argument 'TeamId'")
 	}
 	if args.Type == nil {
 		return nil, errors.New("invalid value for required argument 'Type'")
@@ -162,7 +159,7 @@ type valkeyState struct {
 	// The instance's primary and replicas, with their addresses in your private networks.
 	Members []ValkeyMember `pulumi:"members"`
 	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't 'destroyed' or 'failed'.
 	Name *string `pulumi:"name"`
 	// The IDs of the private networks attached to the instance.
@@ -177,7 +174,7 @@ type valkeyState struct {
 	Status *string `pulumi:"status"`
 	// What needs attention now, such as a node that doesn't respond or a rescale or upgrade that didn't complete. null when nothing needs attention.
 	StatusMessage *string `pulumi:"statusMessage"`
-	// The ID of the team that owns the instance. Can't be changed after the instance is created.
+	// The ID of the team that owns the instance. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
 	TeamId *string `pulumi:"teamId"`
 	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
@@ -211,7 +208,7 @@ type ValkeyState struct {
 	// The instance's primary and replicas, with their addresses in your private networks.
 	Members ValkeyMemberArrayInput
 	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't 'destroyed' or 'failed'.
 	Name pulumi.StringPtrInput
 	// The IDs of the private networks attached to the instance.
@@ -226,7 +223,7 @@ type ValkeyState struct {
 	Status pulumi.StringPtrInput
 	// What needs attention now, such as a node that doesn't respond or a rescale or upgrade that didn't complete. null when nothing needs attention.
 	StatusMessage pulumi.StringPtrInput
-	// The ID of the team that owns the instance. Can't be changed after the instance is created.
+	// The ID of the team that owns the instance. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
 	TeamId pulumi.StringPtrInput
 	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
@@ -252,7 +249,7 @@ type valkeyArgs struct {
 	// The ID of the firewall attached to the instance. An instance can have at most one firewall.
 	FirewallIds []string `pulumi:"firewallIds"`
 	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't 'destroyed' or 'failed'.
 	Name string `pulumi:"name"`
 	// The IDs of the private networks attached to the instance.
@@ -263,8 +260,8 @@ type valkeyArgs struct {
 	PublicAccess *bool `pulumi:"publicAccess"`
 	// How many replicas the instance has besides the primary, from '0' to '2'. We add or remove replicas shortly after the response.
 	ReplicaCount *int `pulumi:"replicaCount"`
-	// The ID of the team that owns the instance. Can't be changed after the instance is created.
-	TeamId string `pulumi:"teamId"`
+	// The ID of the team that owns the instance. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
+	TeamId *string `pulumi:"teamId"`
 	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
 	// The instance's type, such as `VK2`. Get the types via [List Valkey types](https://betterstack.com/docs/cloud/api/valkey-types/list-valkey-types/).
@@ -282,7 +279,7 @@ type ValkeyArgs struct {
 	// The ID of the firewall attached to the instance. An instance can have at most one firewall.
 	FirewallIds pulumi.StringArrayInput
 	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't 'destroyed' or 'failed'.
 	Name pulumi.StringInput
 	// The IDs of the private networks attached to the instance.
@@ -293,8 +290,8 @@ type ValkeyArgs struct {
 	PublicAccess pulumi.BoolPtrInput
 	// How many replicas the instance has besides the primary, from '0' to '2'. We add or remove replicas shortly after the response.
 	ReplicaCount pulumi.IntPtrInput
-	// The ID of the team that owns the instance. Can't be changed after the instance is created.
-	TeamId pulumi.StringInput
+	// The ID of the team that owns the instance. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
+	TeamId pulumi.StringPtrInput
 	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
 	// The instance's type, such as `VK2`. Get the types via [List Valkey types](https://betterstack.com/docs/cloud/api/valkey-types/list-valkey-types/).
@@ -439,8 +436,8 @@ func (o ValkeyOutput) Members() ValkeyMemberArrayOutput {
 }
 
 // Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
-func (o ValkeyOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v *Valkey) pulumi.AnyOutput { return v.Metadata }).(pulumi.AnyOutput)
+func (o ValkeyOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *Valkey) pulumi.StringMapOutput { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 // The instance's name, at most 255 characters. Must be unique among your organization's Valkey instances that aren't 'destroyed' or 'failed'.
@@ -478,7 +475,7 @@ func (o ValkeyOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v *Valkey) pulumi.StringOutput { return v.StatusMessage }).(pulumi.StringOutput)
 }
 
-// The ID of the team that owns the instance. Can't be changed after the instance is created.
+// The ID of the team that owns the instance. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
 func (o ValkeyOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Valkey) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }

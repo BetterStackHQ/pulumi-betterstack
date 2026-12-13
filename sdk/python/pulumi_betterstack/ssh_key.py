@@ -21,25 +21,26 @@ class SshKeyArgs:
     def __init__(__self__, *,
                  public_key: pulumi.Input[_builtins.str],
                  slug: pulumi.Input[_builtins.str],
-                 team_id: pulumi.Input[_builtins.str],
-                 metadata: Optional[Any] = None,
-                 server_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 server_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a SshKey resource.
 
         :param pulumi.Input[_builtins.str] public_key: One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
         :param pulumi.Input[_builtins.str] slug: The key's name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's `slug` stays taken until the key is removed from every zone.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] server_ids: The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         """
         pulumi.set(__self__, "public_key", public_key)
         pulumi.set(__self__, "slug", slug)
-        pulumi.set(__self__, "team_id", team_id)
         if metadata is not None:
             pulumi.set(__self__, "metadata", metadata)
         if server_ids is not None:
             pulumi.set(__self__, "server_ids", server_ids)
+        if team_id is not None:
+            pulumi.set(__self__, "team_id", team_id)
 
     @_builtins.property
     @pulumi.getter(name="publicKey")
@@ -66,27 +67,15 @@ class SshKeyArgs:
         pulumi.set(self, "slug", value)
 
     @_builtins.property
-    @pulumi.getter(name="teamId")
-    def team_id(self) -> pulumi.Input[_builtins.str]:
-        """
-        The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-        """
-        return pulumi.get(self, "team_id")
-
-    @team_id.setter
-    def team_id(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "team_id", value)
-
-    @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[Any]:
+    def metadata(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[Any]):
+    def metadata(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
@@ -101,13 +90,25 @@ class SshKeyArgs:
     def server_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "server_ids", value)
 
+    @_builtins.property
+    @pulumi.getter(name="teamId")
+    def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
+        """
+        return pulumi.get(self, "team_id")
+
+    @team_id.setter
+    def team_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "team_id", value)
+
 
 @pulumi.input_type
 class _SshKeyState:
     def __init__(__self__, *,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  key_type: pulumi.Input[Optional[_builtins.str]] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  public_key: pulumi.Input[Optional[_builtins.str]] = None,
                  server_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  slug: pulumi.Input[Optional[_builtins.str]] = None,
@@ -117,12 +118,12 @@ class _SshKeyState:
         Input properties used for looking up and filtering SshKey resources.
 
         :param pulumi.Input[_builtins.str] created_at: When the key was created.
-        :param pulumi.Input[_builtins.str] key_type: The type of the key, such as `ssh-ed25519`, which is the first word of `public_key`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+        :param pulumi.Input[_builtins.str] key_type: The type of the key, such as `ssh-ed25519`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] public_key: One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] server_ids: The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] slug: The key's name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's `slug` stays taken until the key is removed from every zone.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[_builtins.str] updated_at: When the key was last updated.
         """
         if created_at is not None:
@@ -158,7 +159,7 @@ class _SshKeyState:
     @pulumi.getter(name="keyType")
     def key_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the key, such as `ssh-ed25519`, which is the first word of `public_key`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+        The type of the key, such as `ssh-ed25519`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
         """
         return pulumi.get(self, "key_type")
 
@@ -168,14 +169,14 @@ class _SshKeyState:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[Any]:
+    def metadata(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[Any]):
+    def metadata(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
@@ -218,7 +219,7 @@ class _SshKeyState:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         """
         return pulumi.get(self, "team_id")
 
@@ -245,7 +246,7 @@ class SshKey(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  public_key: pulumi.Input[Optional[_builtins.str]] = None,
                  server_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  slug: pulumi.Input[Optional[_builtins.str]] = None,
@@ -281,11 +282,11 @@ class SshKey(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] public_key: One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] server_ids: The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] slug: The key's name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's `slug` stays taken until the key is removed from every zone.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         """
         ...
     @overload
@@ -336,7 +337,7 @@ class SshKey(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  public_key: pulumi.Input[Optional[_builtins.str]] = None,
                  server_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  slug: pulumi.Input[Optional[_builtins.str]] = None,
@@ -358,8 +359,6 @@ class SshKey(pulumi.CustomResource):
             if slug is None and not opts.urn:
                 raise TypeError("Missing required property 'slug'")
             __props__.__dict__["slug"] = slug
-            if team_id is None and not opts.urn:
-                raise TypeError("Missing required property 'team_id'")
             __props__.__dict__["team_id"] = team_id
             __props__.__dict__["created_at"] = None
             __props__.__dict__["key_type"] = None
@@ -376,7 +375,7 @@ class SshKey(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             key_type: pulumi.Input[Optional[_builtins.str]] = None,
-            metadata: Optional[Any] = None,
+            metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             public_key: pulumi.Input[Optional[_builtins.str]] = None,
             server_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             slug: pulumi.Input[Optional[_builtins.str]] = None,
@@ -390,12 +389,12 @@ class SshKey(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: When the key was created.
-        :param pulumi.Input[_builtins.str] key_type: The type of the key, such as `ssh-ed25519`, which is the first word of `public_key`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+        :param pulumi.Input[_builtins.str] key_type: The type of the key, such as `ssh-ed25519`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] public_key: One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] server_ids: The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] slug: The key's name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's `slug` stays taken until the key is removed from every zone.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[_builtins.str] updated_at: When the key was last updated.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -424,13 +423,13 @@ class SshKey(pulumi.CustomResource):
     @pulumi.getter(name="keyType")
     def key_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the key, such as `ssh-ed25519`, which is the first word of `public_key`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+        The type of the key, such as `ssh-ed25519`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
         """
         return pulumi.get(self, "key_type")
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> pulumi.Output[Any]:
+    def metadata(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
         Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         """
@@ -464,7 +463,7 @@ class SshKey(pulumi.CustomResource):
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         """
         return pulumi.get(self, "team_id")
 

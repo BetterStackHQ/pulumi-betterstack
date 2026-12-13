@@ -52,13 +52,13 @@ func GetKafkaVersion(ctx *pulumi.Context, args *GetKafkaVersionArgs, opts ...pul
 
 // A collection of arguments for invoking getKafkaVersion.
 type GetKafkaVersionArgs struct {
-	// The version as major and minor number, such as `4.4`. We pick the patch release and apply patch updates automatically.
+	// The version as major and minor number, such as `4.4`.
 	EngineVersion string `pulumi:"engineVersion"`
 }
 
 // A collection of values returned by getKafkaVersion.
 type GetKafkaVersionResult struct {
-	// The version as major and minor number, such as `4.4`. We pick the patch release and apply patch updates automatically.
+	// The version as major and minor number, such as `4.4`.
 	EngineVersion string `pulumi:"engineVersion"`
 	// Whether new clusters get this version by default.
 	Latest bool `pulumi:"latest"`
@@ -71,7 +71,7 @@ func GetKafkaVersionOutput(ctx *pulumi.Context, args GetKafkaVersionOutputArgs, 
 
 // A collection of arguments for invoking getKafkaVersion.
 type GetKafkaVersionOutputArgs struct {
-	// The version as major and minor number, such as `4.4`. We pick the patch release and apply patch updates automatically.
+	// The version as major and minor number, such as `4.4`.
 	EngineVersion pulumi.StringInput `pulumi:"engineVersion"`
 }
 
@@ -94,7 +94,7 @@ func (o GetKafkaVersionResultOutput) ToGetKafkaVersionResultOutputWithContext(ct
 	return o
 }
 
-// The version as major and minor number, such as `4.4`. We pick the patch release and apply patch updates automatically.
+// The version as major and minor number, such as `4.4`.
 func (o GetKafkaVersionResultOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKafkaVersionResult) string { return v.EngineVersion }).(pulumi.StringOutput)
 }

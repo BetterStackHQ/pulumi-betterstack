@@ -39,6 +39,7 @@ Omitting all lookup inputs selects the API's `default` object.
 - `slack_groups` (Attributes List) The state of the handle's user group in each connected Slack workspace. (see [below for nested schema](#nestedatt--slack_groups))
 - `on_call_users` (Attributes List) Users on call now, or at `from` when you send it. Each user's entry under `relationships` also has a `meta` object with `email`, `on_holiday` and `holiday_ends_at`. (see [below for nested schema](#nestedatt--on_call_users))
 - `shifts` (Attributes List) Who is on call from `from` to `to`, oldest first. Each entry is one part of a shift and the people on call during it. Where an override covers part of a shift, the override's entry replaces that part. Without `from` and `to`, `shifts` holds only the shift running now. Returned when you get or list schedules. (see [below for nested schema](#nestedatt--shifts))
+- `web_url` (String) Link to this schedule's page in the Better Stack web app.
 - `team_name` (String) Name of the team that owns the schedule.
 
 <a id="nestedatt--slack_groups"></a>

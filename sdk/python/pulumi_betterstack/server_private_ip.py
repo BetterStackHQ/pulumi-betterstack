@@ -186,7 +186,7 @@ class ServerPrivateIp(pulumi.CustomResource):
             public_key="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEF0uIiLF54lpavoiG7O95cChLJ80vbi0Nh08Kf3+G/a me@example.com",
             team_id="t123")
         example_network = betterstack.Network("example",
-            name="example",
+            name="internal",
             ip_prefix="10.0.0.0",
             ip_prefix_length=16,
             team_id="t123")
@@ -241,7 +241,7 @@ class ServerPrivateIp(pulumi.CustomResource):
             public_key="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEF0uIiLF54lpavoiG7O95cChLJ80vbi0Nh08Kf3+G/a me@example.com",
             team_id="t123")
         example_network = betterstack.Network("example",
-            name="example",
+            name="internal",
             ip_prefix="10.0.0.0",
             ip_prefix_length=16,
             team_id="t123")

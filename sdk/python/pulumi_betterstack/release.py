@@ -29,7 +29,7 @@ class ReleaseArgs:
         :param pulumi.Input[_builtins.str] application_id: IDs of the applications to register this release on. For a connected application, the release is registered on the application it's connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.
         :param pulumi.Input[_builtins.str] version: Release version or commit ref.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] environment: Environments this release was deployed to. A single string is accepted too. Added to any environments the release already has. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.str] team_id: The team the release is for, as 't123' or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team's applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team the release is for, such as 't123'. Get it via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). When you send only a version, the release is registered only on this team's applications. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         pulumi.set(__self__, "application_id", application_id)
         pulumi.set(__self__, "version", version)
@@ -78,7 +78,7 @@ class ReleaseArgs:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The team the release is for, as 't123' or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team's applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+        The ID of the team the release is for, such as 't123'. Get it via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). When you send only a version, the release is registered only on this team's applications. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "team_id")
 
@@ -108,9 +108,9 @@ class _ReleaseState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] environment: Environments this release was deployed to. A single string is accepted too. Added to any environments the release already has. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] environments: Environments this release was deployed to. Registering only a version, without 'applications', adds the environment to that version's release on every application that has one.
         :param pulumi.Input[_builtins.str] first_seen_at: When the release was registered or first seen in an event, whichever came first. Later registrations and events don't change it.
-        :param pulumi.Input[_builtins.str] last_seen_at: When an event last carried the release. A registered release shows its registration time until its first event. null for a release with no event since this field was added.
+        :param pulumi.Input[_builtins.str] last_seen_at: When an event last carried the release. A registered release shows its registration time until its first event.
         :param pulumi.Input[_builtins.str] origin: How the release first became known. 'detected': The release was found in the first event that carries its version. 'reported': The release was registered through this API, MCP or the Sentry CLI.
-        :param pulumi.Input[_builtins.str] team_id: The team the release is for, as 't123' or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team's applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team the release is for, such as 't123'. Get it via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). When you send only a version, the release is registered only on this team's applications. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] updated_at: When the release was last updated.
         :param pulumi.Input[_builtins.str] version: Release version or commit ref.
         """
@@ -199,7 +199,7 @@ class _ReleaseState:
     @pulumi.getter(name="lastSeenAt")
     def last_seen_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        When an event last carried the release. A registered release shows its registration time until its first event. null for a release with no event since this field was added.
+        When an event last carried the release. A registered release shows its registration time until its first event.
         """
         return pulumi.get(self, "last_seen_at")
 
@@ -223,7 +223,7 @@ class _ReleaseState:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The team the release is for, as 't123' or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team's applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+        The ID of the team the release is for, such as 't123'. Get it via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). When you send only a version, the release is registered only on this team's applications. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "team_id")
 
@@ -322,7 +322,7 @@ class Release(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] application_id: IDs of the applications to register this release on. For a connected application, the release is registered on the application it's connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] environment: Environments this release was deployed to. A single string is accepted too. Added to any environments the release already has. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.str] team_id: The team the release is for, as 't123' or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team's applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team the release is for, such as 't123'. Get it via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). When you send only a version, the release is registered only on this team's applications. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] version: Release version or commit ref.
         """
         ...
@@ -456,9 +456,9 @@ class Release(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] environment: Environments this release was deployed to. A single string is accepted too. Added to any environments the release already has. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] environments: Environments this release was deployed to. Registering only a version, without 'applications', adds the environment to that version's release on every application that has one.
         :param pulumi.Input[_builtins.str] first_seen_at: When the release was registered or first seen in an event, whichever came first. Later registrations and events don't change it.
-        :param pulumi.Input[_builtins.str] last_seen_at: When an event last carried the release. A registered release shows its registration time until its first event. null for a release with no event since this field was added.
+        :param pulumi.Input[_builtins.str] last_seen_at: When an event last carried the release. A registered release shows its registration time until its first event.
         :param pulumi.Input[_builtins.str] origin: How the release first became known. 'detected': The release was found in the first event that carries its version. 'reported': The release was registered through this API, MCP or the Sentry CLI.
-        :param pulumi.Input[_builtins.str] team_id: The team the release is for, as 't123' or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team's applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team the release is for, such as 't123'. Get it via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). When you send only a version, the release is registered only on this team's applications. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] updated_at: When the release was last updated.
         :param pulumi.Input[_builtins.str] version: Release version or commit ref.
         """
@@ -522,7 +522,7 @@ class Release(pulumi.CustomResource):
     @pulumi.getter(name="lastSeenAt")
     def last_seen_at(self) -> pulumi.Output[_builtins.str]:
         """
-        When an event last carried the release. A registered release shows its registration time until its first event. null for a release with no event since this field was added.
+        When an event last carried the release. A registered release shows its registration time until its first event.
         """
         return pulumi.get(self, "last_seen_at")
 
@@ -538,7 +538,7 @@ class Release(pulumi.CustomResource):
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The team the release is for, as 't123' or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team's applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+        The ID of the team the release is for, such as 't123'. Get it via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). When you send only a version, the release is registered only on this team's applications. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "team_id")
 

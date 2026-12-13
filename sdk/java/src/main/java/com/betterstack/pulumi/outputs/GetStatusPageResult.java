@@ -176,7 +176,7 @@ public final class GetStatusPageResult {
      */
     private Boolean passwordEnabled;
     /**
-     * @return The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+     * @return The address visitors open the page at.
      * 
      */
     private String publicUrl;
@@ -216,7 +216,7 @@ public final class GetStatusPageResult {
      */
     private String theme;
     /**
-     * @return Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+     * @return Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
      * 
      */
     private String timezone;
@@ -462,7 +462,7 @@ public final class GetStatusPageResult {
         return this.passwordEnabled;
     }
     /**
-     * @return The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+     * @return The address visitors open the page at.
      * 
      */
     public String publicUrl() {
@@ -518,7 +518,7 @@ public final class GetStatusPageResult {
         return this.theme;
     }
     /**
-     * @return Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+     * @return Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
      * 
      */
     public String timezone() {

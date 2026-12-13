@@ -212,14 +212,14 @@ public class OnCallRotation extends com.pulumi.resources.CustomResource {
         return this.applyFromTimezone;
     }
     /**
-     * The time zone `workingHours` are read in. Same as `timezone` when it&#39;s set, otherwise the schedule&#39;s default time zone, or `UTC` when neither is set.
+     * The time zone `workingHours` are read in, as an IANA name such as `Europe/Prague`.
      * 
      */
     @Export(name="effectiveTimezone", refs={String.class}, tree="[0]")
     private Output<String> effectiveTimezone;
 
     /**
-     * @return The time zone `workingHours` are read in. Same as `timezone` when it&#39;s set, otherwise the schedule&#39;s default time zone, or `UTC` when neither is set.
+     * @return The time zone `workingHours` are read in, as an IANA name such as `Europe/Prague`.
      * 
      */
     public Output<String> effectiveTimezone() {
@@ -310,14 +310,14 @@ public class OnCallRotation extends com.pulumi.resources.CustomResource {
         return this.teamId;
     }
     /**
-     * Time zone for `workingHours` and for handovers across daylight saving changes. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
+     * Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
      * 
      */
     @Export(name="timezone", refs={String.class}, tree="[0]")
     private Output<String> timezone;
 
     /**
-     * @return Time zone for `workingHours` and for handovers across daylight saving changes. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
+     * @return Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
      * 
      */
     public Output<String> timezone() {

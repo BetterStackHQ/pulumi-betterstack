@@ -46,7 +46,7 @@ func (r *StatusPageGroupResource) Schema(ctx context.Context, req resource.Schem
 			"created_at":      schema.StringAttribute{Computed: true, Description: "When the status page group was created.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"name":            schema.StringAttribute{Required: true, Description: "Group name."},
 			"organization_id": schema.StringAttribute{Optional: true, Computed: true, Description: "Organization the group belongs to, such as 123. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses.", MarkdownDescription: "Organization the group belongs to, such as `123`. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_status_page_group"}}},
-			"sort_index":      schema.Int64Attribute{Optional: true, Description: "Display order among the organization's status page groups. Lower values come first. Writes also accept it as position.", MarkdownDescription: "Display order among the organization's status page groups. Lower values come first. Writes also accept it as `position`."},
+			"sort_index":      schema.Int64Attribute{Optional: true, Description: "Display order among the organization's status page groups. Lower values come first."},
 			"updated_at":      schema.StringAttribute{Computed: true, Description: "When the status page group was last updated."},
 		},
 	}
@@ -65,7 +65,7 @@ func (r *StatusPageGroupResource) Configure(ctx context.Context, req resource.Co
 func (r *StatusPageGroupResource) body(ctx context.Context, m StatusPageGroupModel) map[string]interface{} {
 	body := map[string]interface{}{}
 	if !m.OrganizationId.IsNull() && !m.OrganizationId.IsUnknown() {
-		body["organization_id"] = idToAPI(m.OrganizationId.ValueString())
+		body["organization_id"] = m.OrganizationId.ValueString()
 	}
 	if !m.Name.IsNull() && !m.Name.IsUnknown() {
 		body["name"] = m.Name.ValueString()

@@ -29,7 +29,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			example, err := betterstack.NewClickHouse(ctx, "example", &betterstack.ClickHouseArgs{
-//				Name:   pulumi.String("example"),
+//				Name:   pulumi.String("web-analytics"),
 //				Type:   pulumi.String("CH1"),
 //				TeamId: pulumi.String("t123"),
 //			})
@@ -69,7 +69,7 @@ type ClickHouseScheduledSnapshot struct {
 	Frequency pulumi.StringOutput `pulumi:"frequency"`
 	// When the schedule last created a snapshot, or null until the first one.
 	LastRunAt pulumi.StringOutput `pulumi:"lastRunAt"`
-	// The ID of the server that runs the instance.
+	// The ID of the server the schedule's snapshots are taken from.
 	ServerId pulumi.StringOutput `pulumi:"serverId"`
 	// When the schedule was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -119,7 +119,7 @@ type clickHouseScheduledSnapshotState struct {
 	Frequency *string `pulumi:"frequency"`
 	// When the schedule last created a snapshot, or null until the first one.
 	LastRunAt *string `pulumi:"lastRunAt"`
-	// The ID of the server that runs the instance.
+	// The ID of the server the schedule's snapshots are taken from.
 	ServerId *string `pulumi:"serverId"`
 	// When the schedule was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -134,7 +134,7 @@ type ClickHouseScheduledSnapshotState struct {
 	Frequency pulumi.StringPtrInput
 	// When the schedule last created a snapshot, or null until the first one.
 	LastRunAt pulumi.StringPtrInput
-	// The ID of the server that runs the instance.
+	// The ID of the server the schedule's snapshots are taken from.
 	ServerId pulumi.StringPtrInput
 	// When the schedule was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -266,7 +266,7 @@ func (o ClickHouseScheduledSnapshotOutput) LastRunAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClickHouseScheduledSnapshot) pulumi.StringOutput { return v.LastRunAt }).(pulumi.StringOutput)
 }
 
-// The ID of the server that runs the instance.
+// The ID of the server the schedule's snapshots are taken from.
 func (o ClickHouseScheduledSnapshotOutput) ServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClickHouseScheduledSnapshot) pulumi.StringOutput { return v.ServerId }).(pulumi.StringOutput)
 }

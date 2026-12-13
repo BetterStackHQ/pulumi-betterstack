@@ -24,7 +24,6 @@ class ObjectCacheArgs:
     def __init__(__self__, *,
                  buckets: pulumi.Input[Sequence[pulumi.Input['ObjectCacheBucketSummaryArgs']]],
                  name: pulumi.Input[_builtins.str],
-                 team_id: pulumi.Input[_builtins.str],
                  type: pulumi.Input[_builtins.str],
                  cache_ttl_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  eviction_policy: pulumi.Input[Optional[Union[_builtins.str, 'ObjectCacheEvictionPolicy']]] = None,
@@ -32,18 +31,18 @@ class ObjectCacheArgs:
                  fsync: pulumi.Input[Optional[_builtins.bool]] = None,
                  listing_cache_ttl_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  max_capacity_gb: pulumi.Input[Optional[_builtins.int]] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  public_access: pulumi.Input[Optional[_builtins.bool]] = None,
                  public_ipv4: pulumi.Input[Optional[_builtins.bool]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  term: pulumi.Input[Optional[Union[_builtins.str, 'ObjectCacheTerm']]] = None):
         """
         The set of arguments for constructing a ObjectCache resource.
 
         :param pulumi.Input[Sequence[pulumi.Input['ObjectCacheBucketSummaryArgs']]] buckets: The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
         :param pulumi.Input[_builtins.str] name: The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the object cache. Can't be changed after the object cache is created.
         :param pulumi.Input[_builtins.str] type: The object cache's type, such as `OP100`.
         :param pulumi.Input[_builtins.int] cache_ttl_seconds: How long we keep an object in the cache, in seconds, from 60 to 2592000. Defaults to '86400'.
         :param pulumi.Input[Union[_builtins.str, 'ObjectCacheEvictionPolicy']] eviction_policy: Which cached objects we remove first when the cache is full. Defaults to 'least_frequently_used'. 'least_frequently_used': Removes the objects read least often, so a frequently read object survives a flood of one-off reads. 'least_recently_used': Removes the objects read longest ago, which suits workloads that scan through data.
@@ -51,16 +50,16 @@ class ObjectCacheArgs:
         :param pulumi.Input[_builtins.bool] fsync: Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
         :param pulumi.Input[_builtins.int] listing_cache_ttl_seconds: How long we keep a bucket listing in the cache, in seconds, from 0 to 86400. '0' turns listing caching off. Defaults to '0'.
         :param pulumi.Input[_builtins.int] max_capacity_gb: The cache space to use, in GB, from 10 to `usable_cache_gb`.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the networks attached to the object cache.
         :param pulumi.Input[_builtins.str] placement_group_id: The ID of your placement group the object cache was created in, or null when the object cache is in none. Can't be changed after the object cache is created.
         :param pulumi.Input[_builtins.bool] public_access: Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
         :param pulumi.Input[_builtins.bool] public_ipv4: Whether the object cache has a public IPv4 address. Can't be changed after the object cache is created. Defaults to false.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the object cache. Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the object cache is created.
         :param pulumi.Input[Union[_builtins.str, 'ObjectCacheTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         pulumi.set(__self__, "buckets", buckets)
         pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "team_id", team_id)
         pulumi.set(__self__, "type", type)
         if cache_ttl_seconds is not None:
             pulumi.set(__self__, "cache_ttl_seconds", cache_ttl_seconds)
@@ -84,6 +83,8 @@ class ObjectCacheArgs:
             pulumi.set(__self__, "public_access", public_access)
         if public_ipv4 is not None:
             pulumi.set(__self__, "public_ipv4", public_ipv4)
+        if team_id is not None:
+            pulumi.set(__self__, "team_id", team_id)
         if term is not None:
             pulumi.set(__self__, "term", term)
 
@@ -110,18 +111,6 @@ class ObjectCacheArgs:
     @name.setter
     def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
-
-    @_builtins.property
-    @pulumi.getter(name="teamId")
-    def team_id(self) -> pulumi.Input[_builtins.str]:
-        """
-        The ID of the team that owns the object cache. Can't be changed after the object cache is created.
-        """
-        return pulumi.get(self, "team_id")
-
-    @team_id.setter
-    def team_id(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "team_id", value)
 
     @_builtins.property
     @pulumi.getter
@@ -209,14 +198,14 @@ class ObjectCacheArgs:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[Any]:
+    def metadata(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Your own tags, as string keys and values. At most 10. An update replaces every tag.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[Any]):
+    def metadata(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
@@ -268,6 +257,18 @@ class ObjectCacheArgs:
         pulumi.set(self, "public_ipv4", value)
 
     @_builtins.property
+    @pulumi.getter(name="teamId")
+    def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the team that owns the object cache. Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the object cache is created.
+        """
+        return pulumi.get(self, "team_id")
+
+    @team_id.setter
+    def team_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "team_id", value)
+
+    @_builtins.property
     @pulumi.getter
     def term(self) -> pulumi.Input[Optional[Union[_builtins.str, 'ObjectCacheTerm']]]:
         """
@@ -294,7 +295,7 @@ class _ObjectCacheState:
                  fsync: pulumi.Input[Optional[_builtins.bool]] = None,
                  listing_cache_ttl_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  max_capacity_gb: pulumi.Input[Optional[_builtins.int]] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -321,7 +322,7 @@ class _ObjectCacheState:
         :param pulumi.Input[_builtins.bool] fsync: Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
         :param pulumi.Input[_builtins.int] listing_cache_ttl_seconds: How long we keep a bucket listing in the cache, in seconds, from 0 to 86400. '0' turns listing caching off. Defaults to '0'.
         :param pulumi.Input[_builtins.int] max_capacity_gb: The cache space to use, in GB, from 10 to `usable_cache_gb`.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag.
         :param pulumi.Input[_builtins.str] name: The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the networks attached to the object cache.
         :param pulumi.Input[_builtins.str] placement_group_id: The ID of your placement group the object cache was created in, or null when the object cache is in none. Can't be changed after the object cache is created.
@@ -329,7 +330,7 @@ class _ObjectCacheState:
         :param pulumi.Input[_builtins.bool] public_ipv4: Whether the object cache has a public IPv4 address. Can't be changed after the object cache is created. Defaults to false.
         :param pulumi.Input[_builtins.str] status: The object cache's state. 'provisioning': We're starting the object cache. 'running': The object cache is ready. 'degraded': Part of the object cache isn't working. `status_message` says why. An original bucket that is down leaves the object cache 'running'. 'rescaling': We're changing the object cache's type. The rescale is done when the object cache is 'running' with the new `type`. When the object cache turns 'degraded', the rescale didn't finish. 'failed': We couldn't create the object cache. `status_message` says why. Create a new one instead. 'destroyed': The object cache is deleted.
         :param pulumi.Input[_builtins.str] status_message: Why the object cache failed or is 'degraded', or null when there's nothing to report.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the object cache. Can't be changed after the object cache is created.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the object cache. Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the object cache is created.
         :param pulumi.Input[Union[_builtins.str, 'ObjectCacheTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[_builtins.str] type: The object cache's type, such as `OP100`.
         :param pulumi.Input[_builtins.str] updated_at: When the object cache was last updated.
@@ -518,14 +519,14 @@ class _ObjectCacheState:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[Any]:
+    def metadata(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Your own tags, as string keys and values. At most 10. An update replaces every tag.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[Any]):
+    def metadata(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
@@ -616,7 +617,7 @@ class _ObjectCacheState:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the team that owns the object cache. Can't be changed after the object cache is created.
+        The ID of the team that owns the object cache. Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the object cache is created.
         """
         return pulumi.get(self, "team_id")
 
@@ -686,7 +687,7 @@ class ObjectCache(pulumi.CustomResource):
                  fsync: pulumi.Input[Optional[_builtins.bool]] = None,
                  listing_cache_ttl_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  max_capacity_gb: pulumi.Input[Optional[_builtins.int]] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -735,13 +736,13 @@ class ObjectCache(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] fsync: Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
         :param pulumi.Input[_builtins.int] listing_cache_ttl_seconds: How long we keep a bucket listing in the cache, in seconds, from 0 to 86400. '0' turns listing caching off. Defaults to '0'.
         :param pulumi.Input[_builtins.int] max_capacity_gb: The cache space to use, in GB, from 10 to `usable_cache_gb`.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag.
         :param pulumi.Input[_builtins.str] name: The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the networks attached to the object cache.
         :param pulumi.Input[_builtins.str] placement_group_id: The ID of your placement group the object cache was created in, or null when the object cache is in none. Can't be changed after the object cache is created.
         :param pulumi.Input[_builtins.bool] public_access: Whether the object cache also has a public HTTPS endpoint. A change applies shortly after the response. Defaults to false.
         :param pulumi.Input[_builtins.bool] public_ipv4: Whether the object cache has a public IPv4 address. Can't be changed after the object cache is created. Defaults to false.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the object cache. Can't be changed after the object cache is created.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the object cache. Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the object cache is created.
         :param pulumi.Input[Union[_builtins.str, 'ObjectCacheTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[_builtins.str] type: The object cache's type, such as `OP100`.
         """
@@ -803,7 +804,7 @@ class ObjectCache(pulumi.CustomResource):
                  fsync: pulumi.Input[Optional[_builtins.bool]] = None,
                  listing_cache_ttl_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  max_capacity_gb: pulumi.Input[Optional[_builtins.int]] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -838,8 +839,6 @@ class ObjectCache(pulumi.CustomResource):
             __props__.__dict__["placement_group_id"] = placement_group_id
             __props__.__dict__["public_access"] = public_access
             __props__.__dict__["public_ipv4"] = public_ipv4
-            if team_id is None and not opts.urn:
-                raise TypeError("Missing required property 'team_id'")
             __props__.__dict__["team_id"] = team_id
             __props__.__dict__["term"] = term
             if type is None and not opts.urn:
@@ -874,7 +873,7 @@ class ObjectCache(pulumi.CustomResource):
             fsync: pulumi.Input[Optional[_builtins.bool]] = None,
             listing_cache_ttl_seconds: pulumi.Input[Optional[_builtins.int]] = None,
             max_capacity_gb: pulumi.Input[Optional[_builtins.int]] = None,
-            metadata: Optional[Any] = None,
+            metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -905,7 +904,7 @@ class ObjectCache(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] fsync: Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later. Defaults to true.
         :param pulumi.Input[_builtins.int] listing_cache_ttl_seconds: How long we keep a bucket listing in the cache, in seconds, from 0 to 86400. '0' turns listing caching off. Defaults to '0'.
         :param pulumi.Input[_builtins.int] max_capacity_gb: The cache space to use, in GB, from 10 to `usable_cache_gb`.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag.
         :param pulumi.Input[_builtins.str] name: The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the networks attached to the object cache.
         :param pulumi.Input[_builtins.str] placement_group_id: The ID of your placement group the object cache was created in, or null when the object cache is in none. Can't be changed after the object cache is created.
@@ -913,7 +912,7 @@ class ObjectCache(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] public_ipv4: Whether the object cache has a public IPv4 address. Can't be changed after the object cache is created. Defaults to false.
         :param pulumi.Input[_builtins.str] status: The object cache's state. 'provisioning': We're starting the object cache. 'running': The object cache is ready. 'degraded': Part of the object cache isn't working. `status_message` says why. An original bucket that is down leaves the object cache 'running'. 'rescaling': We're changing the object cache's type. The rescale is done when the object cache is 'running' with the new `type`. When the object cache turns 'degraded', the rescale didn't finish. 'failed': We couldn't create the object cache. `status_message` says why. Create a new one instead. 'destroyed': The object cache is deleted.
         :param pulumi.Input[_builtins.str] status_message: Why the object cache failed or is 'degraded', or null when there's nothing to report.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the object cache. Can't be changed after the object cache is created.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the object cache. Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the object cache is created.
         :param pulumi.Input[Union[_builtins.str, 'ObjectCacheTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[_builtins.str] type: The object cache's type, such as `OP100`.
         :param pulumi.Input[_builtins.str] updated_at: When the object cache was last updated.
@@ -1039,7 +1038,7 @@ class ObjectCache(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> pulumi.Output[Any]:
+    def metadata(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
         Your own tags, as string keys and values. At most 10. An update replaces every tag.
         """
@@ -1105,7 +1104,7 @@ class ObjectCache(pulumi.CustomResource):
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the team that owns the object cache. Can't be changed after the object cache is created.
+        The ID of the team that owns the object cache. Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the object cache is created.
         """
         return pulumi.get(self, "team_id")
 

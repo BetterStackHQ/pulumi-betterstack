@@ -17,7 +17,7 @@ provider "betterstack" {
 }
 
 resource "betterstack_load_balancer" "example" {
-  name    = "example"
+  name    = "web-balancer"
   type    = "LB1"
   team_id = "t123"
 }
@@ -63,7 +63,7 @@ This object lives under a parent collection, so its parent is part of its addres
 
 - `id` (String) The ID of this load balancer service.
 - `id` (String) The service's ID.
-- `target_health` (Attributes List) The latest health of each target, updated about every 30 seconds. (see [below for nested schema](#nestedatt--target_health))
+- `target_health` (Attributes List) The latest health of each target. (see [below for nested schema](#nestedatt--target_health))
 - `created_at` (String (RFC 3339)) When the service was created.
 - `updated_at` (String (RFC 3339)) When the service was last updated.
 

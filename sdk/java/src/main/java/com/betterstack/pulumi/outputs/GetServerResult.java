@@ -12,9 +12,9 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.Integer;
-import java.lang.Object;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 @CustomType
@@ -32,7 +32,7 @@ public final class GetServerResult {
     private String image;
     private List<GetServerIpAddress> ipAddresses;
     private GetServerLock lock;
-    private Object metadata;
+    private Map<String,String> metadata;
     private String name;
     private Boolean nestedVirtualization;
     private List<String> networkIds;
@@ -93,7 +93,7 @@ public final class GetServerResult {
     public GetServerLock lock() {
         return this.lock;
     }
-    public Object metadata() {
+    public Map<String,String> metadata() {
         return this.metadata;
     }
     public String name() {
@@ -176,7 +176,7 @@ public final class GetServerResult {
         private String image;
         private List<GetServerIpAddress> ipAddresses;
         private GetServerLock lock;
-        private Object metadata;
+        private Map<String,String> metadata;
         private String name;
         private Boolean nestedVirtualization;
         private List<String> networkIds;
@@ -348,7 +348,7 @@ public final class GetServerResult {
             return this;
         }
         @CustomType.Setter
-        public Builder metadata(Object metadata) {
+        public Builder metadata(Map<String,String> metadata) {
             if (metadata == null) {
               throw new MissingRequiredPropertyException("GetServerResult", "metadata");
             }

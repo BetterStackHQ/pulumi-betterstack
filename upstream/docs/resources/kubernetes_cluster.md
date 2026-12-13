@@ -19,7 +19,7 @@ provider "betterstack" {
 }
 
 resource "betterstack_kubernetes_cluster" "example" {
-  name    = "example"
+  name    = "bookstore-k8s"
   team_id = "t123"
 }
 ```
@@ -29,7 +29,6 @@ resource "betterstack_kubernetes_cluster" "example" {
 ### Required
 
 - `name` (String) The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't `failed` or `destroyed`.
-- `team_id` (String, Forces replacement) The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 
 ### Optional
 
@@ -40,7 +39,8 @@ resource "betterstack_kubernetes_cluster" "example" {
 - `service_cidr` (String, Forces replacement) The IPv4 range for Kubernetes services. Can't overlap `pod_cidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.43.0.0/16`.
 - `network_ids` (Set of String, Computed) The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
 - `firewall_ids` (Set of String, Computed) The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
-- `metadata` (Dynamic, Computed) Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
+- `team_id` (String, Forces replacement) The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
+- `metadata` (Map of String, Computed) Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
 
 ### Read-Only
 

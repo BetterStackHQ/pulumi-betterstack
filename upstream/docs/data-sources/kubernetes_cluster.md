@@ -17,7 +17,7 @@ provider "betterstack" {
 }
 
 data "betterstack_kubernetes_cluster" "example" {
-  name = "example"
+  name = "bookstore-k8s"
 }
 ```
 
@@ -59,7 +59,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `created_at` (String (RFC 3339)) When the cluster was created.
 - `updated_at` (String (RFC 3339)) When the cluster was last updated.
 - `team_id` (String) The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-- `metadata` (Dynamic) Your own tags, as string keys and values. At most 10.
+- `metadata` (Map of String) Your own tags, as string keys and values. At most 10.
 - `deletion_protection` (Boolean) Whether destroying or replacing this kubernetes cluster is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 
 <a id="nestedatt--endpoint"></a>

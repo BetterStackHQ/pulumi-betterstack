@@ -104,8 +104,6 @@ import (
 //
 // > The `causeField`, `titleField`, `startedAlertIdField`, `acknowledgedAlertIdField` and `resolvedAlertIdField` attributes each hold one extraction field, as an object or null. `otherStartedFields`, `otherAcknowledgedFields`, `otherResolvedFields`, `startedRules`, `acknowledgedRules` and `resolvedRules` are lists. Each list is the complete set for its event, and sending one replaces the current list.
 //
-// > The receiving URL has the form `/api/v1/incoming-webhook/:token`. A new integration extracts the cause and alert ID from the message body, and the title from the SNS Subject. `topicArn` and `subscriptionState` are read-only.
-//
 // > Sending `metadata` replaces all of the integration's metadata keys, including keys added through the metadata endpoints at `/api/v4/metadata`. Leave `metadata` out to keep it unchanged, or send `{}` to clear it. Set an integration's metadata either here or through the metadata endpoints, not both.
 //
 // ## Import
@@ -134,7 +132,7 @@ type IncidentsAmazonSnsIntegration struct {
 	CriticalAlert pulumi.BoolOutput `pulumi:"criticalAlert"`
 	// Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
 	Email pulumi.BoolOutput `pulumi:"email"`
-	// ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+	// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
 	EscalationPolicyId pulumi.StringPtrOutput `pulumi:"escalationPolicyId"`
 	// Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
 	Metadata IncidentsAmazonSnsIntegrationMetadataMapOutput `pulumi:"metadata"`
@@ -166,7 +164,7 @@ type IncidentsAmazonSnsIntegration struct {
 	SampleQueryString pulumi.StringOutput `pulumi:"sampleQueryString"`
 	// Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Sms pulumi.BoolOutput `pulumi:"sms"`
-	// How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn't 'unused'.
+	// How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn't 'unused'.
 	StartedAlertIdField IncidentsAmazonSnsIntegrationStartedAlertIdFieldOutput `pulumi:"startedAlertIdField"`
 	// When notifications open an incident. Every value other than 'unused' needs at least one rule. When `startedAlertIdField` finds an alert ID that matches an open incident, the notification goes to that incident instead of opening a new one. Defaults to 'unused'. 'unused': Every notification that doesn't acknowledge or resolve an incident opens one. 'any': A notification opens an incident when at least one of `startedRules` matches. 'all': A notification opens an incident when all of `startedRules` match.
 	StartedRuleType pulumi.StringOutput `pulumi:"startedRuleType"`
@@ -240,7 +238,7 @@ type incidentsAmazonSnsIntegrationState struct {
 	CriticalAlert *bool `pulumi:"criticalAlert"`
 	// Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
 	Email *bool `pulumi:"email"`
-	// ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+	// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
 	EscalationPolicyId *string `pulumi:"escalationPolicyId"`
 	// Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
 	Metadata map[string]IncidentsAmazonSnsIntegrationMetadata `pulumi:"metadata"`
@@ -272,7 +270,7 @@ type incidentsAmazonSnsIntegrationState struct {
 	SampleQueryString *string `pulumi:"sampleQueryString"`
 	// Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Sms *bool `pulumi:"sms"`
-	// How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn't 'unused'.
+	// How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn't 'unused'.
 	StartedAlertIdField *IncidentsAmazonSnsIntegrationStartedAlertIdField `pulumi:"startedAlertIdField"`
 	// When notifications open an incident. Every value other than 'unused' needs at least one rule. When `startedAlertIdField` finds an alert ID that matches an open incident, the notification goes to that incident instead of opening a new one. Defaults to 'unused'. 'unused': Every notification that doesn't acknowledge or resolve an incident opens one. 'any': A notification opens an incident when at least one of `startedRules` matches. 'all': A notification opens an incident when all of `startedRules` match.
 	StartedRuleType *string `pulumi:"startedRuleType"`
@@ -313,7 +311,7 @@ type IncidentsAmazonSnsIntegrationState struct {
 	CriticalAlert pulumi.BoolPtrInput
 	// Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
 	Email pulumi.BoolPtrInput
-	// ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+	// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
 	EscalationPolicyId pulumi.StringPtrInput
 	// Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
 	Metadata IncidentsAmazonSnsIntegrationMetadataMapInput
@@ -345,7 +343,7 @@ type IncidentsAmazonSnsIntegrationState struct {
 	SampleQueryString pulumi.StringPtrInput
 	// Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Sms pulumi.BoolPtrInput
-	// How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn't 'unused'.
+	// How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn't 'unused'.
 	StartedAlertIdField IncidentsAmazonSnsIntegrationStartedAlertIdFieldPtrInput
 	// When notifications open an incident. Every value other than 'unused' needs at least one rule. When `startedAlertIdField` finds an alert ID that matches an open incident, the notification goes to that incident instead of opening a new one. Defaults to 'unused'. 'unused': Every notification that doesn't acknowledge or resolve an incident opens one. 'any': A notification opens an incident when at least one of `startedRules` matches. 'all': A notification opens an incident when all of `startedRules` match.
 	StartedRuleType pulumi.StringPtrInput
@@ -388,7 +386,7 @@ type incidentsAmazonSnsIntegrationArgs struct {
 	CriticalAlert *bool `pulumi:"criticalAlert"`
 	// Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
 	Email *bool `pulumi:"email"`
-	// ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+	// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
 	EscalationPolicyId *string `pulumi:"escalationPolicyId"`
 	// Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
 	Metadata map[string]IncidentsAmazonSnsIntegrationMetadata `pulumi:"metadata"`
@@ -414,7 +412,7 @@ type incidentsAmazonSnsIntegrationArgs struct {
 	ResolvedRules []IncidentsAmazonSnsIntegrationResolvedRule `pulumi:"resolvedRules"`
 	// Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Sms *bool `pulumi:"sms"`
-	// How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn't 'unused'.
+	// How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn't 'unused'.
 	StartedAlertIdField *IncidentsAmazonSnsIntegrationStartedAlertIdField `pulumi:"startedAlertIdField"`
 	// When notifications open an incident. Every value other than 'unused' needs at least one rule. When `startedAlertIdField` finds an alert ID that matches an open incident, the notification goes to that incident instead of opening a new one. Defaults to 'unused'. 'unused': Every notification that doesn't acknowledge or resolve an incident opens one. 'any': A notification opens an incident when at least one of `startedRules` matches. 'all': A notification opens an incident when all of `startedRules` match.
 	StartedRuleType *string `pulumi:"startedRuleType"`
@@ -444,7 +442,7 @@ type IncidentsAmazonSnsIntegrationArgs struct {
 	CriticalAlert pulumi.BoolPtrInput
 	// Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
 	Email pulumi.BoolPtrInput
-	// ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+	// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
 	EscalationPolicyId pulumi.StringPtrInput
 	// Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
 	Metadata IncidentsAmazonSnsIntegrationMetadataMapInput
@@ -470,7 +468,7 @@ type IncidentsAmazonSnsIntegrationArgs struct {
 	ResolvedRules IncidentsAmazonSnsIntegrationResolvedRuleArrayInput
 	// Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Sms pulumi.BoolPtrInput
-	// How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn't 'unused'.
+	// How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn't 'unused'.
 	StartedAlertIdField IncidentsAmazonSnsIntegrationStartedAlertIdFieldPtrInput
 	// When notifications open an incident. Every value other than 'unused' needs at least one rule. When `startedAlertIdField` finds an alert ID that matches an open incident, the notification goes to that incident instead of opening a new one. Defaults to 'unused'. 'unused': Every notification that doesn't acknowledge or resolve an incident opens one. 'any': A notification opens an incident when at least one of `startedRules` matches. 'all': A notification opens an incident when all of `startedRules` match.
 	StartedRuleType pulumi.StringPtrInput
@@ -617,7 +615,7 @@ func (o IncidentsAmazonSnsIntegrationOutput) Email() pulumi.BoolOutput {
 	return o.ApplyT(func(v *IncidentsAmazonSnsIntegration) pulumi.BoolOutput { return v.Email }).(pulumi.BoolOutput)
 }
 
-// ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
 func (o IncidentsAmazonSnsIntegrationOutput) EscalationPolicyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsAmazonSnsIntegration) pulumi.StringPtrOutput { return v.EscalationPolicyId }).(pulumi.StringPtrOutput)
 }
@@ -709,7 +707,7 @@ func (o IncidentsAmazonSnsIntegrationOutput) Sms() pulumi.BoolOutput {
 	return o.ApplyT(func(v *IncidentsAmazonSnsIntegration) pulumi.BoolOutput { return v.Sms }).(pulumi.BoolOutput)
 }
 
-// How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn't 'unused'.
+// How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn't 'unused'.
 func (o IncidentsAmazonSnsIntegrationOutput) StartedAlertIdField() IncidentsAmazonSnsIntegrationStartedAlertIdFieldOutput {
 	return o.ApplyT(func(v *IncidentsAmazonSnsIntegration) IncidentsAmazonSnsIntegrationStartedAlertIdFieldOutput {
 		return v.StartedAlertIdField

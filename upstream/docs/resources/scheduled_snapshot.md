@@ -23,7 +23,7 @@ resource "betterstack_ssh_key" "example" {
 }
 
 resource "betterstack_network" "example" {
-  name             = "example"
+  name             = "internal"
   ip_prefix        = "10.0.0.0"
   ip_prefix_length = 16
   team_id          = "t123"
@@ -40,7 +40,7 @@ resource "betterstack_server" "example" {
 
 resource "betterstack_scheduled_snapshot" "example" {
   server_id = betterstack_server.example.id
-  frequency = "hourly"
+  frequency = "daily"
 }
 ```
 

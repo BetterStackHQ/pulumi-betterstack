@@ -101,7 +101,8 @@ class _OnCallScheduleState:
                  slack_groups: pulumi.Input[Optional[Sequence[pulumi.Input['OnCallScheduleSlackGroupArgs']]]] = None,
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  team_name: pulumi.Input[Optional[_builtins.str]] = None,
-                 use_existing_slack_group: pulumi.Input[Optional[_builtins.bool]] = None):
+                 use_existing_slack_group: pulumi.Input[Optional[_builtins.bool]] = None,
+                 web_url: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering OnCallSchedule resources.
 
@@ -114,6 +115,7 @@ class _OnCallScheduleState:
         :param pulumi.Input[_builtins.str] team_id: Team that owns the schedule, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the schedule.
         :param pulumi.Input[_builtins.bool] use_existing_slack_group: Whether `slack_group_handle` names a user group that already exists in your connected Slack workspace, instead of a new group we create. An existing group keeps its other members. A handle that one of your Slack user groups already uses is refused unless this is true, and a handle no group uses is refused when it's true. Sent without `slack_group_handle`, the setting applies to the current handle. Defaults to false.
+        :param pulumi.Input[_builtins.str] web_url: Link to this schedule's page in the Better Stack web app.
         """
         if default_schedule is not None:
             pulumi.set(__self__, "default_schedule", default_schedule)
@@ -133,6 +135,8 @@ class _OnCallScheduleState:
             pulumi.set(__self__, "team_name", team_name)
         if use_existing_slack_group is not None:
             pulumi.set(__self__, "use_existing_slack_group", use_existing_slack_group)
+        if web_url is not None:
+            pulumi.set(__self__, "web_url", web_url)
 
     @_builtins.property
     @pulumi.getter(name="defaultSchedule")
@@ -241,6 +245,18 @@ class _OnCallScheduleState:
     @use_existing_slack_group.setter
     def use_existing_slack_group(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "use_existing_slack_group", value)
+
+    @_builtins.property
+    @pulumi.getter(name="webUrl")
+    def web_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Link to this schedule's page in the Better Stack web app.
+        """
+        return pulumi.get(self, "web_url")
+
+    @web_url.setter
+    def web_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "web_url", value)
 
 
 @pulumi.type_token("betterstack:index/onCallSchedule:OnCallSchedule")
@@ -380,6 +396,7 @@ class OnCallSchedule(pulumi.CustomResource):
             __props__.__dict__["shifts"] = None
             __props__.__dict__["slack_groups"] = None
             __props__.__dict__["team_name"] = None
+            __props__.__dict__["web_url"] = None
         super(OnCallSchedule, __self__).__init__(
             'betterstack:index/onCallSchedule:OnCallSchedule',
             resource_name,
@@ -398,7 +415,8 @@ class OnCallSchedule(pulumi.CustomResource):
             slack_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OnCallScheduleSlackGroupArgs', 'OnCallScheduleSlackGroupArgsDict', 'outputs.OnCallScheduleSlackGroup']]]]] = None,
             team_id: pulumi.Input[Optional[_builtins.str]] = None,
             team_name: pulumi.Input[Optional[_builtins.str]] = None,
-            use_existing_slack_group: pulumi.Input[Optional[_builtins.bool]] = None) -> 'OnCallSchedule':
+            use_existing_slack_group: pulumi.Input[Optional[_builtins.bool]] = None,
+            web_url: pulumi.Input[Optional[_builtins.str]] = None) -> 'OnCallSchedule':
         """
         Get an existing OnCallSchedule resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -415,6 +433,7 @@ class OnCallSchedule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] team_id: Team that owns the schedule, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the schedule.
         :param pulumi.Input[_builtins.bool] use_existing_slack_group: Whether `slack_group_handle` names a user group that already exists in your connected Slack workspace, instead of a new group we create. An existing group keeps its other members. A handle that one of your Slack user groups already uses is refused unless this is true, and a handle no group uses is refused when it's true. Sent without `slack_group_handle`, the setting applies to the current handle. Defaults to false.
+        :param pulumi.Input[_builtins.str] web_url: Link to this schedule's page in the Better Stack web app.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -429,6 +448,7 @@ class OnCallSchedule(pulumi.CustomResource):
         __props__.__dict__["team_id"] = team_id
         __props__.__dict__["team_name"] = team_name
         __props__.__dict__["use_existing_slack_group"] = use_existing_slack_group
+        __props__.__dict__["web_url"] = web_url
         return OnCallSchedule(resource_name, opts=opts, __props__=__props__)
 
     @_builtins.property
@@ -502,4 +522,12 @@ class OnCallSchedule(pulumi.CustomResource):
         Whether `slack_group_handle` names a user group that already exists in your connected Slack workspace, instead of a new group we create. An existing group keeps its other members. A handle that one of your Slack user groups already uses is refused unless this is true, and a handle no group uses is refused when it's true. Sent without `slack_group_handle`, the setting applies to the current handle. Defaults to false.
         """
         return pulumi.get(self, "use_existing_slack_group")
+
+    @_builtins.property
+    @pulumi.getter(name="webUrl")
+    def web_url(self) -> pulumi.Output[_builtins.str]:
+        """
+        Link to this schedule's page in the Better Stack web app.
+        """
+        return pulumi.get(self, "web_url")
 

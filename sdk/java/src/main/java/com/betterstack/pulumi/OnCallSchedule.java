@@ -230,6 +230,20 @@ public class OnCallSchedule extends com.pulumi.resources.CustomResource {
     public Output<Boolean> useExistingSlackGroup() {
         return this.useExistingSlackGroup;
     }
+    /**
+     * Link to this schedule&#39;s page in the Better Stack web app.
+     * 
+     */
+    @Export(name="webUrl", refs={String.class}, tree="[0]")
+    private Output<String> webUrl;
+
+    /**
+     * @return Link to this schedule&#39;s page in the Better Stack web app.
+     * 
+     */
+    public Output<String> webUrl() {
+        return this.webUrl;
+    }
 
     /**
      *

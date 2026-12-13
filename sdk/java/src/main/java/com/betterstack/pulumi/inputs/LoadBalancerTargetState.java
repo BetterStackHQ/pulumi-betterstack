@@ -8,8 +8,8 @@ import com.pulumi.core.Either;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Boolean;
-import java.lang.Object;
 import java.lang.String;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -54,13 +54,13 @@ public final class LoadBalancerTargetState extends com.pulumi.resources.Resource
      * 
      */
     @Import(name="selector")
-    private @Nullable Output<Object> selector;
+    private @Nullable Output<Map<String,String>> selector;
 
     /**
      * @return The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can&#39;t be empty.
      * 
      */
-    public Optional<Output<Object>> selector() {
+    public Optional<Output<Map<String,String>>> selector() {
         return Optional.ofNullable(this.selector);
     }
 
@@ -202,7 +202,7 @@ public final class LoadBalancerTargetState extends com.pulumi.resources.Resource
          * @return builder
          * 
          */
-        public Builder selector(@Nullable Output<Object> selector) {
+        public Builder selector(@Nullable Output<Map<String,String>> selector) {
             $.selector = selector;
             return this;
         }
@@ -213,7 +213,7 @@ public final class LoadBalancerTargetState extends com.pulumi.resources.Resource
          * @return builder
          * 
          */
-        public Builder selector(Object selector) {
+        public Builder selector(Map<String,String> selector) {
             return selector(Output.of(selector));
         }
 

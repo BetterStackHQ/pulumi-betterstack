@@ -125,6 +125,10 @@ export class TeamMember extends pulumi.CustomResource {
      * Team the membership is in, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
      */
     declare public readonly teamId: pulumi.Output<string>;
+    /**
+     * The member's time zone as an IANA name, such as `Europe/Prague`, or null when it isn't known. Absent on a pending invitation.
+     */
+    declare public /*out*/ readonly timeZone: pulumi.Output<string>;
 
     /**
      * Create a TeamMember resource with the given unique name, arguments, and options.
@@ -149,6 +153,7 @@ export class TeamMember extends pulumi.CustomResource {
             resourceInputs["role"] = state?.role;
             resourceInputs["roleId"] = state?.roleId;
             resourceInputs["teamId"] = state?.teamId;
+            resourceInputs["timeZone"] = state?.timeZone;
         } else {
             const args = argsOrState as TeamMemberArgs | undefined;
             if (args?.email === undefined && !opts.urn) {
@@ -164,6 +169,7 @@ export class TeamMember extends pulumi.CustomResource {
             resourceInputs["invitedAt"] = undefined /*out*/;
             resourceInputs["lastName"] = undefined /*out*/;
             resourceInputs["mobileAppPlatforms"] = undefined /*out*/;
+            resourceInputs["timeZone"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(TeamMember.__pulumiType, name, resourceInputs, opts);
@@ -214,6 +220,10 @@ export interface TeamMemberState {
      * Team the membership is in, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
      */
     teamId?: pulumi.Input<string | undefined>;
+    /**
+     * The member's time zone as an IANA name, such as `Europe/Prague`, or null when it isn't known. Absent on a pending invitation.
+     */
+    timeZone?: pulumi.Input<string | undefined>;
 }
 
 /**

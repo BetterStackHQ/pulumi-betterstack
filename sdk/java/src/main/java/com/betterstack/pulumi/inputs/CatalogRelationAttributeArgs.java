@@ -49,14 +49,14 @@ public final class CatalogRelationAttributeArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Display order, set by the order of the list. Primary attributes count from 0 and added attributes from 1000.
+     * Display order, set by the order of the list.
      * 
      */
     @Import(name="position")
     private @Nullable Output<Integer> position;
 
     /**
-     * @return Display order, set by the order of the list. Primary attributes count from 0 and added attributes from 1000.
+     * @return Display order, set by the order of the list.
      * 
      */
     public Optional<Output<Integer>> position() {
@@ -148,7 +148,7 @@ public final class CatalogRelationAttributeArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param position Display order, set by the order of the list. Primary attributes count from 0 and added attributes from 1000.
+         * @param position Display order, set by the order of the list.
          * 
          * @return builder
          * 
@@ -159,7 +159,7 @@ public final class CatalogRelationAttributeArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param position Display order, set by the order of the list. Primary attributes count from 0 and added attributes from 1000.
+         * @param position Display order, set by the order of the list.
          * 
          * @return builder
          * 

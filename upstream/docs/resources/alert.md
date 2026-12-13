@@ -38,7 +38,7 @@ resource "betterstack_alert" "error_spike" {
   alert_type           = "threshold"
   operator             = "higher_than"
   value                = 100
-  source_variable      = "source:${betterstack_source.app.table_name}"
+  source_variable      = "source:${betterstack_source.app.id}:logs"
   aggregation_interval = 300
   check_period         = 60
   confirmation_period  = 300
@@ -83,10 +83,12 @@ Configure exactly one of these: `dashboard_id` with `chart_id`, or `exploration_
 - `confirmation_period` (Number) How long the condition must hold before an incident starts, in seconds, from `0` to `86400`. `0` starts it at once. Defaults to `60`.
 - `recovery_period` (Number) Seconds the value must stay recovered before the incident resolves on its own, or `null` to never resolve it automatically. Defaults to `60`. Set it to `-1` to clear it.
 - `aggregation_interval` (Number, Computed) The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to `query_period`, then `check_period`, then 60.
-- `check_period` (Number, Computed) How often the alert is checked, in seconds. Not returned for `anomaly_rrcf` alerts. An update that sends `check_period` without `query_period` or `aggregation_interval` sets both of them to the same value. A create that leaves it out checks every `aggregation_interval`, or on a tail chart every 60 to 900 seconds, longer for a longer `query_period`.
+- `check_period` (Number, Computed) How often the alert is checked, in seconds. Not returned for `anomaly_rrcf` alerts. An update that sends `check_period` without `query_period` or `aggregation_interval` sets both of them to the same value. A create that leaves it out checks every `aggregation_interval`, or on a tail chart at an interval that grows with `query_period`.
 - `series_names` (List of String, Computed) The series the alert is limited to. An empty list means every series. Can't be combined with `series_names_except`. Setting either one replaces both.
 - `series_names_except` (List of String, Computed) The series the alert ignores while it watches every other series. Can't be combined with `series_names`, so it's empty when `series_names` is used. Setting either one replaces both.
-- `source_variable` (String, Computed) The sources the alert runs on, as `source:` followed by comma-separated source table names or `<source_id>:<type>` entries, such as `source:1729445:exceptions`, or `null` when none is set. With the `source_variable` and `platforms_single_source` modes, the value must start with `source:`.
+- `source_variable` (String, Computed) The sources the alert runs on, as `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`, or `null` when none is set. The answer always names the type. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. With the `source_variable` and `platforms_single_source` modes, the value must start with `source:`.
+  - On a dashboard chart: An ID sent without a type reads the source's metrics when it has any, otherwise its events.
+  - On an exploration: An ID sent without a type reads the source's events.
 - `source_mode` (String) How the alert picks its sources. Defaults to `source_variable`.
   - `source_variable`: Runs on the sources in `source_variable`.
   - `platforms_single_source`: Runs on the one source in `source_variable`, limited to `source_platforms`.
@@ -115,7 +117,7 @@ Configure exactly one of these: `dashboard_id` with `chart_id`, or `exploration_
 - `email` (Boolean) Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to `false` on create. An alert that routes to an escalation policy doesn't use it.
 - `push` (Boolean) Trigger mobile push alerts. Left out of responses when the alert routes to an escalation policy. Sending `true` is refused on a plan without push notifications, unless the alert already has them on. Defaults to `false` on create. An alert that routes to an escalation policy doesn't use it.
 - `critical_alert` (Boolean) Trigger critical push alerts that bypass silent mode. Left out of responses when the alert routes to an escalation policy. Sending `true` is refused on a plan without critical alerts, unless the alert already has them on. Defaults to `false` on create. An alert that routes to an escalation policy doesn't use it.
-- `metadata` (Map of List of String) Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as `null`.
+- `metadata` (Map of List of String) Custom incident metadata, where each key you choose holds a list of strings. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as `null`.
 
 ### Read-Only
 
@@ -159,8 +161,6 @@ Optional:
 - `values` (List of String) The values the alert uses for the variable, as strings.
 
 -> To pause an alert, update it with `paused: true`.
-
--> The `escalation_target` attribute holds the ID of an escalation policy in Incidents.
 
 ## Import
 

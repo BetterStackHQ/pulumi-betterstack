@@ -93,7 +93,7 @@ class GetKubernetesScheduledSnapshotResult:
     @pulumi.getter(name="serverId")
     def server_id(self) -> _builtins.str:
         """
-        The ID of the server that runs the cluster's control plane.
+        The ID of the server the schedule's snapshots are taken from.
         """
         return pulumi.get(self, "server_id")
 

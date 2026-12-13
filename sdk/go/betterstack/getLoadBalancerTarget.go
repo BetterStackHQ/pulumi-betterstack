@@ -66,7 +66,7 @@ type LookupLoadBalancerTargetResult struct {
 	// The ID of the load balancer. Changing it replaces the resource.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
 	// The tags a server must have to receive traffic, as string pairs. A server must have every pair.
-	Selector interface{} `pulumi:"selector"`
+	Selector map[string]string `pulumi:"selector"`
 	// The ID of the server to send traffic to.
 	ServerId string `pulumi:"serverId"`
 	// What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server that has the tags in `selector`. Send `selector` and leave out `serverId`.
@@ -125,8 +125,8 @@ func (o LookupLoadBalancerTargetResultOutput) LoadBalancerId() pulumi.StringOutp
 }
 
 // The tags a server must have to receive traffic, as string pairs. A server must have every pair.
-func (o LookupLoadBalancerTargetResultOutput) Selector() pulumi.AnyOutput {
-	return o.ApplyT(func(v LookupLoadBalancerTargetResult) interface{} { return v.Selector }).(pulumi.AnyOutput)
+func (o LookupLoadBalancerTargetResultOutput) Selector() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupLoadBalancerTargetResult) map[string]string { return v.Selector }).(pulumi.StringMapOutput)
 }
 
 // The ID of the server to send traffic to.

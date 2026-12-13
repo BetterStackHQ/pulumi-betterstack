@@ -3,8 +3,8 @@ provider "betterstack" {
 }
 
 resource "betterstack_webhook" "example" {
-  name          = "example"
-  url           = "https://example.com"
+  name          = "prod-events"
+  url           = "https://hooks.example.com/cloud"
   webhook_types = ["server"]
   team_id       = "t123"
 }

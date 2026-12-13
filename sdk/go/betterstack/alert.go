@@ -64,8 +64,8 @@ import (
 //				AlertType:   pulumi.String(betterstack.AlertTypeThreshold),
 //				Operator:    pulumi.String(betterstack.AlertOperatorHigherThan),
 //				Value:       pulumi.Float64(100),
-//				SourceVariable: app.TableName.ApplyT(func(tableName string) (string, error) {
-//					return fmt.Sprintf("source:%v", tableName), nil
+//				SourceVariable: app.ID().ApplyT(func(id pulumi.ID) (string, error) {
+//					return fmt.Sprintf("source:%v:logs", id), nil
 //				}).(pulumi.StringOutput),
 //				AggregationInterval: pulumi.Int(300),
 //				CheckPeriod:         pulumi.Int(60),
@@ -86,8 +86,6 @@ import (
 // Configure exactly one of these: `dashboardId` with `chartId`, or `explorationId`. The provider checks this when it plans the resource, before it creates or replaces anything.
 //
 // > To pause an alert, update it with `paused: true`.
-//
-// > The `escalationTarget` attribute holds the ID of an escalation policy in Incidents.
 //
 // ## Import
 //
@@ -115,7 +113,7 @@ type Alert struct {
 	Call pulumi.BoolOutput `pulumi:"call"`
 	// Chart this alert watches, on the dashboard in `dashboardId`. null for an alert on an exploration. Can't be changed after the alert is created.
 	ChartId pulumi.StringPtrOutput `pulumi:"chartId"`
-	// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart every 60 to 900 seconds, longer for a longer `queryPeriod`.
+	// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
 	CheckPeriod pulumi.IntOutput `pulumi:"checkPeriod"`
 	// How long the condition must hold before an incident starts, in seconds, from '0' to '86400'. '0' starts it at once. Defaults to '60'.
 	ConfirmationPeriod pulumi.IntOutput `pulumi:"confirmationPeriod"`
@@ -137,7 +135,7 @@ type Alert struct {
 	IncidentName pulumi.StringPtrOutput `pulumi:"incidentName"`
 	// Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
 	IncidentPerSeries pulumi.BoolOutput `pulumi:"incidentPerSeries"`
-	// Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
+	// Custom incident metadata, where each key you choose holds a list of strings. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
 	Metadata pulumi.StringArrayMapOutput `pulumi:"metadata"`
 	// Alert name. Until you rename the alert, its name follows the chart's name.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -167,7 +165,7 @@ type Alert struct {
 	SourceMode pulumi.StringOutput `pulumi:"sourceMode"`
 	// Platforms that limit the sources and services the alert runs on, for the 'platforms_single_source' and 'platforms_all_sources' source modes. Defaults to `[]`.
 	SourcePlatforms pulumi.StringArrayOutput `pulumi:"sourcePlatforms"`
-	// The sources the alert runs on, as `source:` followed by comma-separated source table names or `<source_id>:<type>` entries, such as `source:1729445:exceptions`, or null when none is set. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
+	// The sources the alert runs on, as `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`, or null when none is set. The answer always names the type. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`. On a dashboard chart: An ID sent without a type reads the source's metrics when it has any, otherwise its events. On an exploration: An ID sent without a type reads the source's events.
 	SourceVariable pulumi.StringOutput `pulumi:"sourceVariable"`
 	// The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and is null. Returned for threshold alerts only.
 	StringValue pulumi.StringPtrOutput `pulumi:"stringValue"`
@@ -233,7 +231,7 @@ type alertState struct {
 	Call *bool `pulumi:"call"`
 	// Chart this alert watches, on the dashboard in `dashboardId`. null for an alert on an exploration. Can't be changed after the alert is created.
 	ChartId *string `pulumi:"chartId"`
-	// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart every 60 to 900 seconds, longer for a longer `queryPeriod`.
+	// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
 	CheckPeriod *int `pulumi:"checkPeriod"`
 	// How long the condition must hold before an incident starts, in seconds, from '0' to '86400'. '0' starts it at once. Defaults to '60'.
 	ConfirmationPeriod *int `pulumi:"confirmationPeriod"`
@@ -255,7 +253,7 @@ type alertState struct {
 	IncidentName *string `pulumi:"incidentName"`
 	// Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
 	IncidentPerSeries *bool `pulumi:"incidentPerSeries"`
-	// Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
+	// Custom incident metadata, where each key you choose holds a list of strings. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
 	Metadata map[string][]string `pulumi:"metadata"`
 	// Alert name. Until you rename the alert, its name follows the chart's name.
 	Name *string `pulumi:"name"`
@@ -285,7 +283,7 @@ type alertState struct {
 	SourceMode *string `pulumi:"sourceMode"`
 	// Platforms that limit the sources and services the alert runs on, for the 'platforms_single_source' and 'platforms_all_sources' source modes. Defaults to `[]`.
 	SourcePlatforms []string `pulumi:"sourcePlatforms"`
-	// The sources the alert runs on, as `source:` followed by comma-separated source table names or `<source_id>:<type>` entries, such as `source:1729445:exceptions`, or null when none is set. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
+	// The sources the alert runs on, as `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`, or null when none is set. The answer always names the type. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`. On a dashboard chart: An ID sent without a type reads the source's metrics when it has any, otherwise its events. On an exploration: An ID sent without a type reads the source's events.
 	SourceVariable *string `pulumi:"sourceVariable"`
 	// The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and is null. Returned for threshold alerts only.
 	StringValue *string `pulumi:"stringValue"`
@@ -316,7 +314,7 @@ type AlertState struct {
 	Call pulumi.BoolPtrInput
 	// Chart this alert watches, on the dashboard in `dashboardId`. null for an alert on an exploration. Can't be changed after the alert is created.
 	ChartId pulumi.StringPtrInput
-	// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart every 60 to 900 seconds, longer for a longer `queryPeriod`.
+	// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
 	CheckPeriod pulumi.IntPtrInput
 	// How long the condition must hold before an incident starts, in seconds, from '0' to '86400'. '0' starts it at once. Defaults to '60'.
 	ConfirmationPeriod pulumi.IntPtrInput
@@ -338,7 +336,7 @@ type AlertState struct {
 	IncidentName pulumi.StringPtrInput
 	// Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
 	IncidentPerSeries pulumi.BoolPtrInput
-	// Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
+	// Custom incident metadata, where each key you choose holds a list of strings. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
 	Metadata pulumi.StringArrayMapInput
 	// Alert name. Until you rename the alert, its name follows the chart's name.
 	Name pulumi.StringPtrInput
@@ -368,7 +366,7 @@ type AlertState struct {
 	SourceMode pulumi.StringPtrInput
 	// Platforms that limit the sources and services the alert runs on, for the 'platforms_single_source' and 'platforms_all_sources' source modes. Defaults to `[]`.
 	SourcePlatforms pulumi.StringArrayInput
-	// The sources the alert runs on, as `source:` followed by comma-separated source table names or `<source_id>:<type>` entries, such as `source:1729445:exceptions`, or null when none is set. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
+	// The sources the alert runs on, as `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`, or null when none is set. The answer always names the type. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`. On a dashboard chart: An ID sent without a type reads the source's metrics when it has any, otherwise its events. On an exploration: An ID sent without a type reads the source's events.
 	SourceVariable pulumi.StringPtrInput
 	// The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and is null. Returned for threshold alerts only.
 	StringValue pulumi.StringPtrInput
@@ -403,7 +401,7 @@ type alertArgs struct {
 	Call *bool `pulumi:"call"`
 	// Chart this alert watches, on the dashboard in `dashboardId`. null for an alert on an exploration. Can't be changed after the alert is created.
 	ChartId *string `pulumi:"chartId"`
-	// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart every 60 to 900 seconds, longer for a longer `queryPeriod`.
+	// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
 	CheckPeriod *int `pulumi:"checkPeriod"`
 	// How long the condition must hold before an incident starts, in seconds, from '0' to '86400'. '0' starts it at once. Defaults to '60'.
 	ConfirmationPeriod *int `pulumi:"confirmationPeriod"`
@@ -423,7 +421,7 @@ type alertArgs struct {
 	IncidentName *string `pulumi:"incidentName"`
 	// Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
 	IncidentPerSeries *bool `pulumi:"incidentPerSeries"`
-	// Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
+	// Custom incident metadata, where each key you choose holds a list of strings. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
 	Metadata map[string][]string `pulumi:"metadata"`
 	// Alert name. Until you rename the alert, its name follows the chart's name.
 	Name string `pulumi:"name"`
@@ -451,7 +449,7 @@ type alertArgs struct {
 	SourceMode *string `pulumi:"sourceMode"`
 	// Platforms that limit the sources and services the alert runs on, for the 'platforms_single_source' and 'platforms_all_sources' source modes. Defaults to `[]`.
 	SourcePlatforms []string `pulumi:"sourcePlatforms"`
-	// The sources the alert runs on, as `source:` followed by comma-separated source table names or `<source_id>:<type>` entries, such as `source:1729445:exceptions`, or null when none is set. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
+	// The sources the alert runs on, as `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`, or null when none is set. The answer always names the type. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`. On a dashboard chart: An ID sent without a type reads the source's metrics when it has any, otherwise its events. On an exploration: An ID sent without a type reads the source's events.
 	SourceVariable *string `pulumi:"sourceVariable"`
 	// The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and is null. Returned for threshold alerts only.
 	StringValue *string `pulumi:"stringValue"`
@@ -481,7 +479,7 @@ type AlertArgs struct {
 	Call pulumi.BoolPtrInput
 	// Chart this alert watches, on the dashboard in `dashboardId`. null for an alert on an exploration. Can't be changed after the alert is created.
 	ChartId pulumi.StringPtrInput
-	// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart every 60 to 900 seconds, longer for a longer `queryPeriod`.
+	// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
 	CheckPeriod pulumi.IntPtrInput
 	// How long the condition must hold before an incident starts, in seconds, from '0' to '86400'. '0' starts it at once. Defaults to '60'.
 	ConfirmationPeriod pulumi.IntPtrInput
@@ -501,7 +499,7 @@ type AlertArgs struct {
 	IncidentName pulumi.StringPtrInput
 	// Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
 	IncidentPerSeries pulumi.BoolPtrInput
-	// Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
+	// Custom incident metadata, where each key you choose holds a list of strings. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
 	Metadata pulumi.StringArrayMapInput
 	// Alert name. Until you rename the alert, its name follows the chart's name.
 	Name pulumi.StringInput
@@ -529,7 +527,7 @@ type AlertArgs struct {
 	SourceMode pulumi.StringPtrInput
 	// Platforms that limit the sources and services the alert runs on, for the 'platforms_single_source' and 'platforms_all_sources' source modes. Defaults to `[]`.
 	SourcePlatforms pulumi.StringArrayInput
-	// The sources the alert runs on, as `source:` followed by comma-separated source table names or `<source_id>:<type>` entries, such as `source:1729445:exceptions`, or null when none is set. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
+	// The sources the alert runs on, as `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`, or null when none is set. The answer always names the type. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`. On a dashboard chart: An ID sent without a type reads the source's metrics when it has any, otherwise its events. On an exploration: An ID sent without a type reads the source's events.
 	SourceVariable pulumi.StringPtrInput
 	// The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and is null. Returned for threshold alerts only.
 	StringValue pulumi.StringPtrInput
@@ -668,7 +666,7 @@ func (o AlertOutput) ChartId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Alert) pulumi.StringPtrOutput { return v.ChartId }).(pulumi.StringPtrOutput)
 }
 
-// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart every 60 to 900 seconds, longer for a longer `queryPeriod`.
+// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
 func (o AlertOutput) CheckPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v *Alert) pulumi.IntOutput { return v.CheckPeriod }).(pulumi.IntOutput)
 }
@@ -723,7 +721,7 @@ func (o AlertOutput) IncidentPerSeries() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Alert) pulumi.BoolOutput { return v.IncidentPerSeries }).(pulumi.BoolOutput)
 }
 
-// Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
+// Custom incident metadata, where each key you choose holds a list of strings. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
 func (o AlertOutput) Metadata() pulumi.StringArrayMapOutput {
 	return o.ApplyT(func(v *Alert) pulumi.StringArrayMapOutput { return v.Metadata }).(pulumi.StringArrayMapOutput)
 }
@@ -798,7 +796,7 @@ func (o AlertOutput) SourcePlatforms() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Alert) pulumi.StringArrayOutput { return v.SourcePlatforms }).(pulumi.StringArrayOutput)
 }
 
-// The sources the alert runs on, as `source:` followed by comma-separated source table names or `<source_id>:<type>` entries, such as `source:1729445:exceptions`, or null when none is set. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
+// The sources the alert runs on, as `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`, or null when none is set. The answer always names the type. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. With the `sourceVariable` and 'platforms_single_source' modes, the value must start with `source:`. On a dashboard chart: An ID sent without a type reads the source's metrics when it has any, otherwise its events. On an exploration: An ID sent without a type reads the source's events.
 func (o AlertOutput) SourceVariable() pulumi.StringOutput {
 	return o.ApplyT(func(v *Alert) pulumi.StringOutput { return v.SourceVariable }).(pulumi.StringOutput)
 }

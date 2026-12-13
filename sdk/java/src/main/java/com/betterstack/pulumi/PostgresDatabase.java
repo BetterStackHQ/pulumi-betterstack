@@ -48,14 +48,14 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var example = new Postgres("example", PostgresArgs.builder()
- *             .name("example")
+ *             .name("web-pgdb")
  *             .type("PG1")
  *             .teamId("t123")
  *             .build());
  * 
  *         var examplePostgresDatabase = new PostgresDatabase("examplePostgresDatabase", PostgresDatabaseArgs.builder()
  *             .postgresId(example.id())
- *             .name("example")
+ *             .name("defaultdb")
  *             .build());
  * 
  *     }

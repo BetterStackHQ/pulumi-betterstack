@@ -43,14 +43,14 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var example = new Postgres("example", PostgresArgs.builder()
- *             .name("example")
+ *             .name("web-pgdb")
  *             .type("PG1")
  *             .teamId("t123")
  *             .build());
  * 
  *         var examplePostgresScheduledSnapshot = new PostgresScheduledSnapshot("examplePostgresScheduledSnapshot", PostgresScheduledSnapshotArgs.builder()
  *             .postgresId(example.id())
- *             .frequency("hourly")
+ *             .frequency("daily")
  *             .build());
  * 
  *     }
@@ -128,14 +128,14 @@ public class PostgresScheduledSnapshot extends com.pulumi.resources.CustomResour
         return this.postgresId;
     }
     /**
-     * The ID of the server that runs the instance&#39;s primary. Changes when the instance fails over.
+     * The ID of the server the schedule&#39;s snapshots are taken from.
      * 
      */
     @Export(name="serverId", refs={String.class}, tree="[0]")
     private Output<String> serverId;
 
     /**
-     * @return The ID of the server that runs the instance&#39;s primary. Changes when the instance fails over.
+     * @return The ID of the server the schedule&#39;s snapshots are taken from.
      * 
      */
     public Output<String> serverId() {

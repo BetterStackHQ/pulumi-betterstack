@@ -10,7 +10,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/boolplanmodifier"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/dynamicplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/setplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
@@ -25,6 +25,7 @@ import (
 var _ resource.Resource = &ServerResource{}
 var _ resource.ResourceWithConfigure = &ServerResource{}
 var _ resource.ResourceWithImportState = &ServerResource{}
+var _ resource.ResourceWithUpgradeState = &ServerResource{}
 var _ resource.ResourceWithModifyPlan = &ServerResource{}
 
 type ServerResource struct {
@@ -36,39 +37,39 @@ func NewServerResource() resource.Resource {
 }
 
 type ServerModel struct {
-	Id                      types.String  `tfsdk:"id"`
-	AiEngineerAccess        types.Bool    `tfsdk:"ai_engineer_access"`
-	ClaimedAt               types.String  `tfsdk:"claimed_at"`
-	CloudflareRecords       types.List    `tfsdk:"cloudflare_records"`
-	ConnectionTracking      types.Object  `tfsdk:"connection_tracking"`
-	CreatedAt               types.String  `tfsdk:"created_at"`
-	DdosProtection          types.Bool    `tfsdk:"ddos_protection"`
-	DeletionProtection      types.Bool    `tfsdk:"deletion_protection"`
-	DiskSizeGb              types.Int64   `tfsdk:"disk_size_gb"`
-	FirewallIds             types.Set     `tfsdk:"firewall_ids"`
-	Image                   types.String  `tfsdk:"image"`
-	IpAddresses             types.List    `tfsdk:"ip_addresses"`
-	Lock                    types.Object  `tfsdk:"lock"`
-	Metadata                types.Dynamic `tfsdk:"metadata"`
-	Name                    types.String  `tfsdk:"name"`
-	NestedVirtualization    types.Bool    `tfsdk:"nested_virtualization"`
-	NetworkIds              types.Set     `tfsdk:"network_ids"`
-	Observability           types.Bool    `tfsdk:"observability"`
-	PlacementGroupId        types.String  `tfsdk:"placement_group_id"`
-	PoolId                  types.String  `tfsdk:"pool_id"`
-	PrivateIps              types.List    `tfsdk:"private_ips"`
-	PublicIpv4              types.Bool    `tfsdk:"public_ipv4"`
-	RescueState             types.String  `tfsdk:"rescue_state"`
-	ReservedIpIds           types.Set     `tfsdk:"reserved_ip_ids"`
-	ServerType              types.String  `tfsdk:"server_type"`
-	SshKeys                 types.Set     `tfsdk:"ssh_keys"`
-	Status                  types.String  `tfsdk:"status"`
-	Subdomain               types.Bool    `tfsdk:"subdomain"`
-	TeamId                  types.String  `tfsdk:"team_id"`
-	Term                    types.String  `tfsdk:"term"`
-	UpdatedAt               types.String  `tfsdk:"updated_at"`
-	UserData                types.String  `tfsdk:"user_data"`
-	VulnerabilityMonitoring types.Bool    `tfsdk:"vulnerability_monitoring"`
+	Id                      types.String `tfsdk:"id"`
+	AiEngineerAccess        types.Bool   `tfsdk:"ai_engineer_access"`
+	ClaimedAt               types.String `tfsdk:"claimed_at"`
+	CloudflareRecords       types.List   `tfsdk:"cloudflare_records"`
+	ConnectionTracking      types.Object `tfsdk:"connection_tracking"`
+	CreatedAt               types.String `tfsdk:"created_at"`
+	DdosProtection          types.Bool   `tfsdk:"ddos_protection"`
+	DeletionProtection      types.Bool   `tfsdk:"deletion_protection"`
+	DiskSizeGb              types.Int64  `tfsdk:"disk_size_gb"`
+	FirewallIds             types.Set    `tfsdk:"firewall_ids"`
+	Image                   types.String `tfsdk:"image"`
+	IpAddresses             types.List   `tfsdk:"ip_addresses"`
+	Lock                    types.Object `tfsdk:"lock"`
+	Metadata                types.Map    `tfsdk:"metadata"`
+	Name                    types.String `tfsdk:"name"`
+	NestedVirtualization    types.Bool   `tfsdk:"nested_virtualization"`
+	NetworkIds              types.Set    `tfsdk:"network_ids"`
+	Observability           types.Bool   `tfsdk:"observability"`
+	PlacementGroupId        types.String `tfsdk:"placement_group_id"`
+	PoolId                  types.String `tfsdk:"pool_id"`
+	PrivateIps              types.List   `tfsdk:"private_ips"`
+	PublicIpv4              types.Bool   `tfsdk:"public_ipv4"`
+	RescueState             types.String `tfsdk:"rescue_state"`
+	ReservedIpIds           types.Set    `tfsdk:"reserved_ip_ids"`
+	ServerType              types.String `tfsdk:"server_type"`
+	SshKeys                 types.Set    `tfsdk:"ssh_keys"`
+	Status                  types.String `tfsdk:"status"`
+	Subdomain               types.Bool   `tfsdk:"subdomain"`
+	TeamId                  types.String `tfsdk:"team_id"`
+	Term                    types.String `tfsdk:"term"`
+	UpdatedAt               types.String `tfsdk:"updated_at"`
+	UserData                types.String `tfsdk:"user_data"`
+	VulnerabilityMonitoring types.Bool   `tfsdk:"vulnerability_monitoring"`
 }
 
 type ServerIpAddressesModel struct {
@@ -431,17 +432,24 @@ func (r *ServerResource) Metadata(ctx context.Context, req resource.MetadataRequ
 	resp.TypeName = req.ProviderTypeName + "_server"
 }
 
+func (r *ServerResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
+	var resp resource.SchemaResponse
+	r.Schema(ctx, resource.SchemaRequest{}, &resp)
+	return typedStateUpgraders(ctx, resp.Schema, nil)
+}
+
 func (r *ServerResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description:         "A virtual machine, with its size, image, networks, firewall, addresses and status.",
 		MarkdownDescription: "A virtual machine, with its size, image, networks, firewall, addresses and status.",
+		Version:             1,
 		Attributes: map[string]schema.Attribute{
 			"id":                       schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"ai_engineer_access":       schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true), Description: "Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user betterstack-ai-engineer without SSH, so the commands also run when a firewall closes port 22.", MarkdownDescription: "Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22."},
 			"claimed_at":               schema.StringAttribute{Computed: true, Description: "When the server was claimed from its server pool. null for a server that's still in its pool, and for a server you created directly.", MarkdownDescription: "When the server was claimed from its server pool. `null` for a server that's still in its pool, and for a server you created directly."},
 			"cloudflare_records":       schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true, Description: "The record's ID."}, "type": schema.StringAttribute{Computed: true, Description: "The record type, A, AAAA or CNAME.", MarkdownDescription: "The record type, `A`, `AAAA` or `CNAME`."}, "domain": schema.StringAttribute{Computed: true, Description: "The Cloudflare zone of the record."}, "a_record": schema.StringAttribute{Computed: true, Description: "The record's name."}, "proxied": schema.BoolAttribute{Computed: true, Description: "Whether Cloudflare proxies the record."}, "ttl": schema.Int64Attribute{Computed: true, Description: "The record's TTL in seconds. 1 means automatic.", MarkdownDescription: "The record's TTL in seconds. `1` means automatic."}, "status": schema.StringAttribute{Computed: true, Description: "Whether we've created the record, pending, created or failed.", MarkdownDescription: "Whether we've created the record, `pending`, `created` or `failed`."}}}, Description: "The Cloudflare DNS records that point to the server. The list holds the A and AAAA records you asked for on create, and the CNAME, A and AAAA records of the server's subdomain in onbetterstack.com.", MarkdownDescription: "The Cloudflare DNS records that point to the server. The list holds the A and AAAA records you asked for on create, and the CNAME, A and AAAA records of the server's subdomain in `onbetterstack.com`."},
-			"connection_tracking":      schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"budget": schema.Int64Attribute{Computed: true, Description: "The most connections the server can have at once, 60,000 per vCPU of its type."}, "entries": schema.Int64Attribute{Computed: true, Description: "How many connections the server had at the last count. null before the first count.", MarkdownDescription: "How many connections the server had at the last count. `null` before the first count."}, "measured_at": schema.StringAttribute{Computed: true, Description: "When we last counted the connections. We count once a minute."}, "over_budget": schema.BoolAttribute{Computed: true, Description: "Whether the server has more connections than its budget. New connections are dropped until it's back under the budget.", MarkdownDescription: "Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget."}}, Description: "How many connections the server has, and the most it can have. When the server goes over its budget, new connections are dropped.", MarkdownDescription: "How many connections the server has, and the most it can have. When the server goes over its `budget`, new connections are dropped."},
-			"created_at":               schema.StringAttribute{Computed: true, Description: "When the server was created. For a server moved to your team from another team's server pool, when it was moved.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
+			"connection_tracking":      schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"budget": schema.Int64Attribute{Computed: true, Description: "The most connections the server can have at once."}, "entries": schema.Int64Attribute{Computed: true, Description: "How many connections the server had at the last count. null before the first count.", MarkdownDescription: "How many connections the server had at the last count. `null` before the first count."}, "measured_at": schema.StringAttribute{Computed: true, Description: "When we last counted the connections."}, "over_budget": schema.BoolAttribute{Computed: true, Description: "Whether the server has more connections than its budget. New connections are dropped until it's back under the budget.", MarkdownDescription: "Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget."}}, Description: "How many connections the server has, and the most it can have. When the server goes over its budget, new connections are dropped.", MarkdownDescription: "How many connections the server has, and the most it can have. When the server goes over its `budget`, new connections are dropped."},
+			"created_at":               schema.StringAttribute{Computed: true, Description: "When the server was created.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"ddos_protection":          schema.BoolAttribute{Optional: true, Computed: true, Description: "Whether DDoS protection is on. Can't be changed after the server is created.", PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown(), replaceWarningBool{boolplanmodifier.RequiresReplaceIfConfigured(), "betterstack_server"}}},
 			"deletion_protection":      schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true), Description: "Whether destroying or replacing this server is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.", MarkdownDescription: "Whether destroying or replacing this server is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack."},
 			"disk_size_gb":             schema.Int64Attribute{Computed: true, Description: "The size of the root disk, in GiB. Can differ from the type's storage_gb after a rescale that kept the disk size. A later rescale needs a type with at least this much storage, because disks never shrink.", MarkdownDescription: "The size of the root disk, in GiB. Can differ from the type's `storage_gb` after a rescale that kept the disk size. A later rescale needs a type with at least this much storage, because disks never shrink."},
@@ -449,7 +457,7 @@ func (r *ServerResource) Schema(ctx context.Context, req resource.SchemaRequest,
 			"image":                    schema.StringAttribute{Required: true, Description: "The slug of the server's image, such as ubuntu-26-04. null when the image was removed after the server was created. Get the images via List images (https://betterstack.com/docs/cloud/api/images/list-images/).", MarkdownDescription: "The `slug` of the server's image, such as `ubuntu-26-04`. `null` when the image was removed after the server was created. Get the images via [List images](https://betterstack.com/docs/cloud/api/images/list-images/).", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_server"}}},
 			"ip_addresses":             schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true, Description: "The ID of the address on the server."}, "ip": schema.StringAttribute{Computed: true, Description: "The address."}, "type": schema.StringAttribute{Computed: true, Description: "Whether it's an ipv4 or ipv6 address.", MarkdownDescription: "Whether it's an `ipv4` or `ipv6` address."}, "reserved_ip": schema.BoolAttribute{Computed: true, Description: "Whether it's a reserved IP."}, "ptr_record": schema.StringAttribute{Computed: true, Description: "The reverse DNS name. null when none is set.", MarkdownDescription: "The reverse DNS name. `null` when none is set."}}}, Description: "The server's public addresses. Get the network interface of each via List server public IPs (https://betterstack.com/docs/cloud/api/server-public-ips/list-server-public-ips/).", MarkdownDescription: "The server's public addresses. Get the network interface of each via [List server public IPs](https://betterstack.com/docs/cloud/api/server-public-ips/list-server-public-ips/)."},
 			"lock":                     schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"reason": schema.StringAttribute{Computed: true, Description: "Why we locked the server."}, "details": schema.StringAttribute{Computed: true, Description: "More about the lock, or null.", MarkdownDescription: "More about the lock, or `null`."}, "locked_at": schema.StringAttribute{Computed: true, Description: "When we locked the server."}}, Description: "Why and when we locked the server. null when the server isn't locked. A locked server keeps running, but its network is cut and you can't change it.", MarkdownDescription: "Why and when we locked the server. `null` when the server isn't locked. A locked server keeps running, but its network is cut and you can't change it."},
-			"metadata":                 schema.DynamicAttribute{Optional: true, Computed: true, Description: "Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.", PlanModifiers: []planmodifier.Dynamic{dynamicplanmodifier.UseStateForUnknown()}},
+			"metadata":                 schema.MapAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.", PlanModifiers: []planmodifier.Map{mapplanmodifier.UseStateForUnknown()}},
 			"name":                     schema.StringAttribute{Required: true, Description: "The server's name. Must be unique among your organization's servers that aren't destroyed or terminated.", MarkdownDescription: "The server's name. Must be unique among your organization's servers that aren't `destroyed` or `terminated`."},
 			"nested_virtualization":    schema.BoolAttribute{Optional: true, Computed: true, Description: "Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created.", PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown(), replaceWarningBool{boolplanmodifier.RequiresReplaceIfConfigured(), "betterstack_server"}}},
 			"network_ids":              schema.SetAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "The IDs of the private networks attached to the server.", PlanModifiers: []planmodifier.Set{setplanmodifier.UseStateForUnknown()}},
@@ -464,7 +472,7 @@ func (r *ServerResource) Schema(ctx context.Context, req resource.SchemaRequest,
 			"ssh_keys":                 schema.SetAttribute{Required: true, ElementType: types.StringType, Description: "The slug of each of the server's SSH keys. We add them to the server at its first boot.", MarkdownDescription: "The `slug` of each of the server's SSH keys. We add them to the server at its first boot."},
 			"status":                   schema.StringAttribute{Computed: true, Description: "The server's current status. After you start, stop or change the server, get it again until the change has finished.\n\n- starting: The server is booting.\n- running: The server is running.\n- stopping: The server is shutting down.\n- stopped: The server is stopped.\n- pooled: The server is waiting in a server pool. The server is running and billed, and nobody has claimed it yet.\n- snapshotting: We're creating a snapshot of the server.\n- migrating: We're moving the server to another host.\n- rescuing: The server is in rescue mode.\n- restoring: We're restoring the server from a snapshot.\n- rescaling: We're changing the server's type.\n- destroyed: The server is destroyed.\n- terminating: We're ending a spot server.\n- terminated: We've ended a spot server.", MarkdownDescription: "The server's current status. After you start, stop or change the server, get it again until the change has finished.\n\n- `starting`: The server is booting.\n- `running`: The server is running.\n- `stopping`: The server is shutting down.\n- `stopped`: The server is stopped.\n- `pooled`: The server is waiting in a server pool. The server is running and billed, and nobody has claimed it yet.\n- `snapshotting`: We're creating a snapshot of the server.\n- `migrating`: We're moving the server to another host.\n- `rescuing`: The server is in rescue mode.\n- `restoring`: We're restoring the server from a snapshot.\n- `rescaling`: We're changing the server's type.\n- `destroyed`: The server is destroyed.\n- `terminating`: We're ending a spot server.\n- `terminated`: We've ended a spot server."},
 			"subdomain":                schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true), Description: "Whether the server has a free subdomain in onbetterstack.com, made from its name. The subdomain's records are in cloudflare_records. An update adds or removes the subdomain.", MarkdownDescription: "Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflare_records`. An update adds or removes the subdomain."},
-			"team_id":                  schema.StringAttribute{Required: true, Description: "The ID of the team that owns the server. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/).", MarkdownDescription: "The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_server"}}},
+			"team_id":                  schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the team that owns the server. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's team_id. Required when the provider has none.", MarkdownDescription: "The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_server"}}},
 			"term":                     schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString("monthly"), Description: "The billing term. The server's public IPs and add-ons are billed on the same term. A change applies at once, from monthly to annual or back.\n\n- monthly: Billed each month.\n- annual: Paid for a year at a time.", MarkdownDescription: "The billing term. The server's public IPs and add-ons are billed on the same term. A change applies at once, from `monthly` to `annual` or back.\n\n- `monthly`: Billed each month.\n- `annual`: Paid for a year at a time.", Validators: []validator.String{stringvalidator.OneOf("monthly", "annual")}},
 			"updated_at":               schema.StringAttribute{Computed: true, Description: "When the server was last updated."},
 			"user_data":                schema.StringAttribute{Optional: true, Computed: true, Description: "A cloud-init #cloud-config document or a script that runs at the first boot, at most 32 KiB. A script starts with #!. We don't store it, and no response returns it.", MarkdownDescription: "A cloud-init `#cloud-config` document or a script that runs at the first boot, at most 32 KiB. A script starts with `#!`. We don't store it, and no response returns it.", Sensitive: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_server"}}},
@@ -546,13 +554,13 @@ func (r *ServerResource) body(ctx context.Context, m ServerModel) map[string]int
 	}
 	if !m.TeamId.IsNull() && !m.TeamId.IsUnknown() {
 		body["team_id"] = m.TeamId.ValueString()
+	} else if team := r.client.tenants["team_id"]; team != "" {
+		body["team_id"] = team
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -575,12 +583,10 @@ func (r *ServerResource) bodyForUpdate(ctx context.Context, m ServerModel) map[s
 	if !m.VulnerabilityMonitoring.IsNull() && !m.VulnerabilityMonitoring.IsUnknown() {
 		body["vulnerability_monitoring"] = m.VulnerabilityMonitoring.ValueBool()
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -872,17 +878,15 @@ func populateServer(ctx context.Context, m *ServerModel, attrs map[string]interf
 	if v, ok := stringFromAPI(attrs["team_id"]); ok {
 		m.TeamId = types.StringValue(v)
 	}
-	if raw, ok := attrs["metadata"]; ok && raw != nil {
-		var prior interface{}
-		if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-			if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-				prior, _ = tftypesToAPI(tv)
+	if raw, ok := attrs["metadata"].(map[string]interface{}); ok {
+		vals := make(map[string]string, len(raw))
+		for k, e := range raw {
+			if ev, ok := stringFromAPI(e); ok {
+				vals[k] = ev
 			}
 		}
-		raw = mergeAPIRead(raw, prior, apiValueShape{})
-		if dv, err := types.DynamicType.ValueFromTerraform(ctx, dynamicFromAPI(raw)); err == nil {
-			m.Metadata = dv.(types.Dynamic)
-		}
+		mv, _ := types.MapValueFrom(ctx, types.StringType, vals)
+		m.Metadata = mv
 	}
 }
 
@@ -996,6 +1000,8 @@ func (r *ServerResource) Delete(ctx context.Context, req resource.DeleteRequest,
 var serverKeptOnRemoval = []string{"firewall_ids", "metadata", "network_ids", "reserved_ip_ids"}
 
 func (r *ServerResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	refuseUnnamedTeam(ctx, req, resp, r.client, "server")
+	refuseMissingTeam(ctx, req, resp, r.client, "server")
 	refuseProtectedDestroy(ctx, req, resp, "server")
 	warnKeptOnRemoval(ctx, "betterstack_server", req, resp, serverKeptOnRemoval)
 }

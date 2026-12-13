@@ -25,7 +25,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// Display order, set by the order of the list. Primary attributes count from 0 and added attributes from 1000.
+        /// Display order, set by the order of the list.
         /// </summary>
         [Input("position")]
         public Input<int>? Position { get; set; }

@@ -11,11 +11,12 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/dynamicplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/listdefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/setplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
 )
@@ -23,6 +24,7 @@ import (
 var _ resource.Resource = &KubernetesClusterResource{}
 var _ resource.ResourceWithConfigure = &KubernetesClusterResource{}
 var _ resource.ResourceWithImportState = &KubernetesClusterResource{}
+var _ resource.ResourceWithUpgradeState = &KubernetesClusterResource{}
 var _ resource.ResourceWithModifyPlan = &KubernetesClusterResource{}
 
 type KubernetesClusterResource struct {
@@ -34,29 +36,29 @@ func NewKubernetesClusterResource() resource.Resource {
 }
 
 type KubernetesClusterModel struct {
-	Id                  types.String  `tfsdk:"id"`
-	ApiAllowedCidrs     types.List    `tfsdk:"api_allowed_cidrs"`
-	AvailableVersions   types.List    `tfsdk:"available_versions"`
-	CreatedAt           types.String  `tfsdk:"created_at"`
-	DeletionProtection  types.Bool    `tfsdk:"deletion_protection"`
-	Endpoint            types.Object  `tfsdk:"endpoint"`
-	FirewallIds         types.Set     `tfsdk:"firewall_ids"`
-	KubeconfigRotatedAt types.String  `tfsdk:"kubeconfig_rotated_at"`
-	LatestSnapshotAt    types.String  `tfsdk:"latest_snapshot_at"`
-	Metadata            types.Dynamic `tfsdk:"metadata"`
-	Name                types.String  `tfsdk:"name"`
-	NetworkIds          types.Set     `tfsdk:"network_ids"`
-	NodePools           types.List    `tfsdk:"node_pools"`
-	NodesReady          types.Int64   `tfsdk:"nodes_ready"`
-	NodesTotal          types.Int64   `tfsdk:"nodes_total"`
-	PatchVersion        types.String  `tfsdk:"patch_version"`
-	PodCidr             types.String  `tfsdk:"pod_cidr"`
-	ServiceCidr         types.String  `tfsdk:"service_cidr"`
-	Status              types.String  `tfsdk:"status"`
-	StatusMessage       types.String  `tfsdk:"status_message"`
-	TeamId              types.String  `tfsdk:"team_id"`
-	UpdatedAt           types.String  `tfsdk:"updated_at"`
-	Version             types.String  `tfsdk:"version"`
+	Id                  types.String `tfsdk:"id"`
+	ApiAllowedCidrs     types.List   `tfsdk:"api_allowed_cidrs"`
+	AvailableVersions   types.List   `tfsdk:"available_versions"`
+	CreatedAt           types.String `tfsdk:"created_at"`
+	DeletionProtection  types.Bool   `tfsdk:"deletion_protection"`
+	Endpoint            types.Object `tfsdk:"endpoint"`
+	FirewallIds         types.Set    `tfsdk:"firewall_ids"`
+	KubeconfigRotatedAt types.String `tfsdk:"kubeconfig_rotated_at"`
+	LatestSnapshotAt    types.String `tfsdk:"latest_snapshot_at"`
+	Metadata            types.Map    `tfsdk:"metadata"`
+	Name                types.String `tfsdk:"name"`
+	NetworkIds          types.Set    `tfsdk:"network_ids"`
+	NodePools           types.List   `tfsdk:"node_pools"`
+	NodesReady          types.Int64  `tfsdk:"nodes_ready"`
+	NodesTotal          types.Int64  `tfsdk:"nodes_total"`
+	PatchVersion        types.String `tfsdk:"patch_version"`
+	PodCidr             types.String `tfsdk:"pod_cidr"`
+	ServiceCidr         types.String `tfsdk:"service_cidr"`
+	Status              types.String `tfsdk:"status"`
+	StatusMessage       types.String `tfsdk:"status_message"`
+	TeamId              types.String `tfsdk:"team_id"`
+	UpdatedAt           types.String `tfsdk:"updated_at"`
+	Version             types.String `tfsdk:"version"`
 }
 
 type KubernetesClusterEndpointModel struct {
@@ -547,10 +549,17 @@ func (r *KubernetesClusterResource) Metadata(ctx context.Context, req resource.M
 	resp.TypeName = req.ProviderTypeName + "_kubernetes_cluster"
 }
 
+func (r *KubernetesClusterResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
+	var resp resource.SchemaResponse
+	r.Schema(ctx, resource.SchemaRequest{}, &resp)
+	return typedStateUpgraders(ctx, resp.Schema, nil)
+}
+
 func (r *KubernetesClusterResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description:         "A managed Kubernetes cluster, with a control plane and groups of workers in node_pools. The control plane runs on a single server.",
 		MarkdownDescription: "A managed Kubernetes cluster, with a control plane and groups of workers in `node_pools`. The control plane runs on a single server.",
+		Version:             1,
 		Attributes: map[string]schema.Attribute{
 			"id":                    schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"api_allowed_cidrs":     schema.ListAttribute{Optional: true, Computed: true, Default: listdefault.StaticValue(types.ListValueMust(types.StringType, []attr.Value{types.StringValue("0.0.0.0/0"), types.StringValue("::/0")})), ElementType: types.StringType, Description: "The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs. Responses show the current ranges under endpoint.", MarkdownDescription: "The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs. Responses show the current ranges under `endpoint`."},
@@ -561,7 +570,7 @@ func (r *KubernetesClusterResource) Schema(ctx context.Context, req resource.Sch
 			"firewall_ids":          schema.SetAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.", PlanModifiers: []planmodifier.Set{setplanmodifier.UseStateForUnknown()}},
 			"kubeconfig_rotated_at": schema.StringAttribute{Computed: true, Description: "When the admin credentials of the kubeconfig were first issued or last rotated, or null before they're issued.", MarkdownDescription: "When the admin credentials of the kubeconfig were first issued or last rotated, or `null` before they're issued."},
 			"latest_snapshot_at":    schema.StringAttribute{Computed: true, Description: "When the newest available snapshot of the control plane was created, or null when there is none.", MarkdownDescription: "When the newest `available` snapshot of the control plane was created, or `null` when there is none."},
-			"metadata":              schema.DynamicAttribute{Optional: true, Computed: true, Description: "Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys kubernetes-cluster, kubernetes-node-pool and kubernetes-service-uid are reserved for Better Stack and can't be set.", MarkdownDescription: "Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.", PlanModifiers: []planmodifier.Dynamic{dynamicplanmodifier.UseStateForUnknown()}},
+			"metadata":              schema.MapAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys kubernetes-cluster, kubernetes-node-pool and kubernetes-service-uid are reserved for Better Stack and can't be set.", MarkdownDescription: "Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.", PlanModifiers: []planmodifier.Map{mapplanmodifier.UseStateForUnknown()}},
 			"name":                  schema.StringAttribute{Required: true, Description: "The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't failed or destroyed.", MarkdownDescription: "The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't `failed` or `destroyed`."},
 			"network_ids":           schema.SetAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.", PlanModifiers: []planmodifier.Set{setplanmodifier.UseStateForUnknown()}},
 			"node_pools":            schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true, Description: "The node pool's ID, a UUID."}, "name": schema.StringAttribute{Computed: true, Description: "The node pool's name."}, "server_type": schema.StringAttribute{Computed: true, Description: "The server type of the workers."}, "node_count": schema.Int64Attribute{Computed: true, Description: "How many workers the node pool should have."}, "labels": schema.StringAttribute{Computed: true, Description: "The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode()."}, "taints": schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"key": schema.StringAttribute{Computed: true, Description: "The taint's key."}, "value": schema.StringAttribute{Computed: true, Description: "The taint's value, or null when the taint has none.", MarkdownDescription: "The taint's value, or `null` when the taint has none."}, "effect": schema.StringAttribute{Computed: true, Description: "What the taint does to pods that don't tolerate it, as in Kubernetes."}}}, Description: "The Kubernetes taints of the workers."}, "status": schema.StringAttribute{Computed: true, Description: "The node pool's state. A node pool that's active can still have workers that aren't ready.", MarkdownDescription: "The node pool's state. A node pool that's `active` can still have workers that aren't ready."}, "status_message": schema.StringAttribute{Computed: true, Description: "Why the node pool has fewer workers than node_count, or null.", MarkdownDescription: "Why the node pool has fewer workers than `node_count`, or `null`."}, "nodes_ready": schema.Int64Attribute{Computed: true, Description: "How many workers of the node pool are ready.", MarkdownDescription: "How many workers of the node pool are `ready`."}, "scaling": schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"from": schema.Int64Attribute{Computed: true, Description: "The number of workers before the change."}, "to": schema.Int64Attribute{Computed: true, Description: "The node_count to reach.", MarkdownDescription: "The `node_count` to reach."}, "started_at": schema.StringAttribute{Computed: true, Description: "When the change started."}, "estimated_ready_at": schema.StringAttribute{Computed: true, Description: "When we expect the change to be done."}}, Description: "How a change of size is going while the node pool is scaling, or null otherwise.", MarkdownDescription: "How a change of size is going while the node pool is `scaling`, or `null` otherwise."}, "nodes": schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true, Description: "The worker's ID."}, "name": schema.StringAttribute{Computed: true, Description: "The worker's name in Kubernetes."}, "server_id": schema.StringAttribute{Computed: true, Description: "The ID of the server that runs the worker, or null while the worker is queued.", MarkdownDescription: "The ID of the server that runs the worker, or `null` while the worker is `queued`."}, "status": schema.StringAttribute{Computed: true, Description: "The worker's state."}, "version": schema.StringAttribute{Computed: true, Description: "The Kubernetes version the worker reports."}, "last_seen_at": schema.StringAttribute{Computed: true, Description: "When we last saw the worker ready."}}}, Description: "The node pool's workers."}}}, Description: "The cluster's node pools, each with its workers. Deleted node pools aren't listed."},
@@ -572,7 +581,7 @@ func (r *KubernetesClusterResource) Schema(ctx context.Context, req resource.Sch
 			"service_cidr":          schema.StringAttribute{Optional: true, Computed: true, Description: "The IPv4 range for Kubernetes services. Can't overlap pod_cidr, a network you attach, or 100.89.94.0/24, which we use for the cluster.", MarkdownDescription: "The IPv4 range for Kubernetes services. Can't overlap `pod_cidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_kubernetes_cluster"}}},
 			"status":                schema.StringAttribute{Computed: true, Description: "The state of the cluster's control plane. The cluster is ready when it's running and every node pool has node_count workers that are all ready.\n\n- provisioning: We're creating the control plane and the workers.\n- running: The control plane works. Check node_pools to see whether the workers are ready.\n- degraded: The control plane or some workers aren't healthy. status_message says which.\n- upgrading: We're upgrading the control plane and then the workers.\n- restoring: We're restoring the control plane from a snapshot.\n- failed: We couldn't create the cluster. status_message says why.\n- destroyed: The cluster is deleted.", MarkdownDescription: "The state of the cluster's control plane. The cluster is ready when it's `running` and every node pool has `node_count` workers that are all `ready`.\n\n- `provisioning`: We're creating the control plane and the workers.\n- `running`: The control plane works. Check `node_pools` to see whether the workers are ready.\n- `degraded`: The control plane or some workers aren't healthy. `status_message` says which.\n- `upgrading`: We're upgrading the control plane and then the workers.\n- `restoring`: We're restoring the control plane from a snapshot.\n- `failed`: We couldn't create the cluster. `status_message` says why.\n- `destroyed`: The cluster is deleted."},
 			"status_message":        schema.StringAttribute{Computed: true, Description: "What went wrong while creating, scaling or running the cluster, or null.", MarkdownDescription: "What went wrong while creating, scaling or running the cluster, or `null`."},
-			"team_id":               schema.StringAttribute{Required: true, Description: "The ID of the team that owns the cluster. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/).", MarkdownDescription: "The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_kubernetes_cluster"}}},
+			"team_id":               schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the team that owns the cluster. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's team_id. Required when the provider has none.", MarkdownDescription: "The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_kubernetes_cluster"}}},
 			"updated_at":            schema.StringAttribute{Computed: true, Description: "When the cluster was last updated."},
 			"version":               schema.StringAttribute{Optional: true, Computed: true, Description: "The Kubernetes version as major and minor number, such as 1.36. Defaults to the newest version. Get the versions via List Kubernetes versions (https://betterstack.com/docs/cloud/api/kubernetes-versions/list-kubernetes-versions/).", MarkdownDescription: "The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. Get the versions via [List Kubernetes versions](https://betterstack.com/docs/cloud/api/kubernetes-versions/list-kubernetes-versions/).", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 		},
@@ -620,13 +629,13 @@ func (r *KubernetesClusterResource) body(ctx context.Context, m KubernetesCluste
 	}
 	if !m.TeamId.IsNull() && !m.TeamId.IsUnknown() {
 		body["team_id"] = m.TeamId.ValueString()
+	} else if team := r.client.tenants["team_id"]; team != "" {
+		body["team_id"] = team
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -642,12 +651,10 @@ func (r *KubernetesClusterResource) bodyForUpdate(ctx context.Context, m Kuberne
 		m.ApiAllowedCidrs.ElementsAs(ctx, &vals, false)
 		body["api_allowed_cidrs"] = vals
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -850,17 +857,15 @@ func populateKubernetesCluster(ctx context.Context, m *KubernetesClusterModel, a
 	if v, ok := stringFromAPI(attrs["team_id"]); ok {
 		m.TeamId = types.StringValue(v)
 	}
-	if raw, ok := attrs["metadata"]; ok && raw != nil {
-		var prior interface{}
-		if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-			if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-				prior, _ = tftypesToAPI(tv)
+	if raw, ok := attrs["metadata"].(map[string]interface{}); ok {
+		vals := make(map[string]string, len(raw))
+		for k, e := range raw {
+			if ev, ok := stringFromAPI(e); ok {
+				vals[k] = ev
 			}
 		}
-		raw = mergeAPIRead(raw, prior, apiValueShape{})
-		if dv, err := types.DynamicType.ValueFromTerraform(ctx, dynamicFromAPI(raw)); err == nil {
-			m.Metadata = dv.(types.Dynamic)
-		}
+		mv, _ := types.MapValueFrom(ctx, types.StringType, vals)
+		m.Metadata = mv
 	}
 }
 
@@ -941,6 +946,8 @@ func (r *KubernetesClusterResource) Delete(ctx context.Context, req resource.Del
 var kubernetesClusterKeptOnRemoval = []string{"firewall_ids", "metadata", "network_ids", "version"}
 
 func (r *KubernetesClusterResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	refuseUnnamedTeam(ctx, req, resp, r.client, "kubernetes cluster")
+	refuseMissingTeam(ctx, req, resp, r.client, "kubernetes cluster")
 	refuseProtectedDestroy(ctx, req, resp, "kubernetes cluster")
 	warnKeptOnRemoval(ctx, "betterstack_kubernetes_cluster", req, resp, kubernetesClusterKeptOnRemoval)
 }

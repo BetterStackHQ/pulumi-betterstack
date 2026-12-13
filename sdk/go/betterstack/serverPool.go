@@ -83,7 +83,7 @@ type ServerPool struct {
 	MaxSize pulumi.IntOutput `pulumi:"maxSize"`
 	// The fewest spare servers the pool keeps, from 0 up to `maxSize`. Defaults to '0'.
 	MinSize pulumi.IntOutput `pulumi:"minSize"`
-	// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+	// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
 	PublicIpv4 pulumi.BoolOutput `pulumi:"publicIpv4"`
@@ -95,7 +95,7 @@ type ServerPool struct {
 	SnapshotId pulumi.StringPtrOutput `pulumi:"snapshotId"`
 	// The number of spare servers the pool currently aims for, from `minSize` to `maxSize`. The target grows and shrinks as servers are claimed, and is 0 while the pool is disabled.
 	TargetSize pulumi.IntOutput `pulumi:"targetSize"`
-	// The ID of the team that owns the pool and its servers.
+	// The ID of the team that owns the pool and its servers. Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// When the pool was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -112,9 +112,6 @@ func NewServerPool(ctx *pulumi.Context,
 
 	if args.Name == nil {
 		return nil, errors.New("invalid value for required argument 'Name'")
-	}
-	if args.TeamId == nil {
-		return nil, errors.New("invalid value for required argument 'TeamId'")
 	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource ServerPool
@@ -159,7 +156,7 @@ type serverPoolState struct {
 	MaxSize *int `pulumi:"maxSize"`
 	// The fewest spare servers the pool keeps, from 0 up to `maxSize`. Defaults to '0'.
 	MinSize *int `pulumi:"minSize"`
-	// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+	// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
 	Name *string `pulumi:"name"`
 	// Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
 	PublicIpv4 *bool `pulumi:"publicIpv4"`
@@ -171,7 +168,7 @@ type serverPoolState struct {
 	SnapshotId *string `pulumi:"snapshotId"`
 	// The number of spare servers the pool currently aims for, from `minSize` to `maxSize`. The target grows and shrinks as servers are claimed, and is 0 while the pool is disabled.
 	TargetSize *int `pulumi:"targetSize"`
-	// The ID of the team that owns the pool and its servers.
+	// The ID of the team that owns the pool and its servers. Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId *string `pulumi:"teamId"`
 	// When the pool was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -200,7 +197,7 @@ type ServerPoolState struct {
 	MaxSize pulumi.IntPtrInput
 	// The fewest spare servers the pool keeps, from 0 up to `maxSize`. Defaults to '0'.
 	MinSize pulumi.IntPtrInput
-	// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+	// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
 	Name pulumi.StringPtrInput
 	// Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
 	PublicIpv4 pulumi.BoolPtrInput
@@ -212,7 +209,7 @@ type ServerPoolState struct {
 	SnapshotId pulumi.StringPtrInput
 	// The number of spare servers the pool currently aims for, from `minSize` to `maxSize`. The target grows and shrinks as servers are claimed, and is 0 while the pool is disabled.
 	TargetSize pulumi.IntPtrInput
-	// The ID of the team that owns the pool and its servers.
+	// The ID of the team that owns the pool and its servers. Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId pulumi.StringPtrInput
 	// When the pool was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -239,7 +236,7 @@ type serverPoolArgs struct {
 	MaxSize *int `pulumi:"maxSize"`
 	// The fewest spare servers the pool keeps, from 0 up to `maxSize`. Defaults to '0'.
 	MinSize *int `pulumi:"minSize"`
-	// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+	// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
 	Name string `pulumi:"name"`
 	// Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
 	PublicIpv4 *bool `pulumi:"publicIpv4"`
@@ -249,8 +246,8 @@ type serverPoolArgs struct {
 	ShrinkMultiplier *float64 `pulumi:"shrinkMultiplier"`
 	// The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
 	SnapshotId *string `pulumi:"snapshotId"`
-	// The ID of the team that owns the pool and its servers.
-	TeamId string `pulumi:"teamId"`
+	// The ID of the team that owns the pool and its servers. Defaults to the provider's `teamId`. Required when the provider has none.
+	TeamId *string `pulumi:"teamId"`
 }
 
 // The set of arguments for constructing a ServerPool resource.
@@ -269,7 +266,7 @@ type ServerPoolArgs struct {
 	MaxSize pulumi.IntPtrInput
 	// The fewest spare servers the pool keeps, from 0 up to `maxSize`. Defaults to '0'.
 	MinSize pulumi.IntPtrInput
-	// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+	// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
 	Name pulumi.StringInput
 	// Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
 	PublicIpv4 pulumi.BoolPtrInput
@@ -279,8 +276,8 @@ type ServerPoolArgs struct {
 	ShrinkMultiplier pulumi.Float64PtrInput
 	// The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshotId` must be configured.
 	SnapshotId pulumi.StringPtrInput
-	// The ID of the team that owns the pool and its servers.
-	TeamId pulumi.StringInput
+	// The ID of the team that owns the pool and its servers. Defaults to the provider's `teamId`. Required when the provider has none.
+	TeamId pulumi.StringPtrInput
 }
 
 func (ServerPoolArgs) ElementType() reflect.Type {
@@ -420,7 +417,7 @@ func (o ServerPoolOutput) MinSize() pulumi.IntOutput {
 	return o.ApplyT(func(v *ServerPool) pulumi.IntOutput { return v.MinSize }).(pulumi.IntOutput)
 }
 
-// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+// The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
 func (o ServerPoolOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerPool) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
@@ -450,7 +447,7 @@ func (o ServerPoolOutput) TargetSize() pulumi.IntOutput {
 	return o.ApplyT(func(v *ServerPool) pulumi.IntOutput { return v.TargetSize }).(pulumi.IntOutput)
 }
 
-// The ID of the team that owns the pool and its servers.
+// The ID of the team that owns the pool and its servers. Defaults to the provider's `teamId`. Required when the provider has none.
 func (o ServerPoolOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerPool) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }

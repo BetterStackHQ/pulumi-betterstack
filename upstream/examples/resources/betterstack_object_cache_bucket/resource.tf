@@ -10,9 +10,9 @@ resource "betterstack_object_cache" "example" {
 }
 
 resource "betterstack_object_cache_bucket" "example" {
-  object_proxy_id          = betterstack_object_cache.example.id
+  object_cache_id          = betterstack_object_cache.example.id
   origin_endpoint          = "https://s3.us-west-2.amazonaws.com"
   origin_bucket            = "my-bucket"
-  origin_access_key_id     = "12345"
-  origin_secret_access_key = "example"
+  origin_access_key_id     = "fixture-r2-key-id"
+  origin_secret_access_key = "fixture-r2-secret"
 }

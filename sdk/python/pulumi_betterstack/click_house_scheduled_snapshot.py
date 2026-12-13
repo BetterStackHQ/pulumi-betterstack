@@ -72,7 +72,7 @@ class _ClickHouseScheduledSnapshotState:
         :param pulumi.Input[_builtins.str] created_at: When the schedule was created.
         :param pulumi.Input[Union[_builtins.str, 'ClickHouseScheduledSnapshotFrequency']] frequency: How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         :param pulumi.Input[_builtins.str] last_run_at: When the schedule last created a snapshot, or null until the first one.
-        :param pulumi.Input[_builtins.str] server_id: The ID of the server that runs the instance.
+        :param pulumi.Input[_builtins.str] server_id: The ID of the server the schedule's snapshots are taken from.
         :param pulumi.Input[_builtins.str] updated_at: When the schedule was last updated.
         """
         if clickhouse_id is not None:
@@ -140,7 +140,7 @@ class _ClickHouseScheduledSnapshotState:
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the server that runs the instance.
+        The ID of the server the schedule's snapshots are taken from.
         """
         return pulumi.get(self, "server_id")
 
@@ -180,7 +180,7 @@ class ClickHouseScheduledSnapshot(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.ClickHouse("example",
-            name="example",
+            name="web-analytics",
             type="CH1",
             team_id="t123")
         example_click_house_scheduled_snapshot = betterstack.ClickHouseScheduledSnapshot("example",
@@ -220,7 +220,7 @@ class ClickHouseScheduledSnapshot(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.ClickHouse("example",
-            name="example",
+            name="web-analytics",
             type="CH1",
             team_id="t123")
         example_click_house_scheduled_snapshot = betterstack.ClickHouseScheduledSnapshot("example",
@@ -302,7 +302,7 @@ class ClickHouseScheduledSnapshot(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: When the schedule was created.
         :param pulumi.Input[Union[_builtins.str, 'ClickHouseScheduledSnapshotFrequency']] frequency: How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         :param pulumi.Input[_builtins.str] last_run_at: When the schedule last created a snapshot, or null until the first one.
-        :param pulumi.Input[_builtins.str] server_id: The ID of the server that runs the instance.
+        :param pulumi.Input[_builtins.str] server_id: The ID of the server the schedule's snapshots are taken from.
         :param pulumi.Input[_builtins.str] updated_at: When the schedule was last updated.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -353,7 +353,7 @@ class ClickHouseScheduledSnapshot(pulumi.CustomResource):
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the server that runs the instance.
+        The ID of the server the schedule's snapshots are taken from.
         """
         return pulumi.get(self, "server_id")
 

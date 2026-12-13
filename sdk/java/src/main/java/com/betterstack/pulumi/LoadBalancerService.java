@@ -48,7 +48,7 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var example = new LoadBalancer("example", LoadBalancerArgs.builder()
- *             .name("example")
+ *             .name("web-balancer")
  *             .type("LB1")
  *             .teamId("t123")
  *             .build());
@@ -261,14 +261,14 @@ public class LoadBalancerService extends com.pulumi.resources.CustomResource {
         return this.stickySessions;
     }
     /**
-     * The latest health of each target, updated about every 30 seconds.
+     * The latest health of each target.
      * 
      */
     @Export(name="targetHealths", refs={List.class,LoadBalancerServiceTargetHealth.class}, tree="[0,1]")
     private Output<List<LoadBalancerServiceTargetHealth>> targetHealths;
 
     /**
-     * @return The latest health of each target, updated about every 30 seconds.
+     * @return The latest health of each target.
      * 
      */
     public Output<List<LoadBalancerServiceTargetHealth>> targetHealths() {

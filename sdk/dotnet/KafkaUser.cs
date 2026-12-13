@@ -24,7 +24,7 @@ namespace Pulumi.BetterStack
     /// {
     ///     var example = new BetterStack.Kafka("example", new()
     ///     {
-    ///         Name = "example",
+    ///         Name = "events-stream",
     ///         Type = "KA1",
     ///         TeamId = "t123",
     ///     });
@@ -32,7 +32,7 @@ namespace Pulumi.BetterStack
     ///     var exampleKafkaUser = new BetterStack.KafkaUser("example", new()
     ///     {
     ///         KafkaId = example.Id,
-    ///         Username = "example",
+    ///         Username = "app-writer",
     ///     });
     /// 
     /// });

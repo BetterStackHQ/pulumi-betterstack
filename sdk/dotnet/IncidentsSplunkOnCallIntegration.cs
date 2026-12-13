@@ -53,8 +53,6 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// &gt; Updating or deleting a Splunk On-Call integration with the ID of an outgoing webhook integration acts on that webhook. Use only IDs from [List Splunk On-Call integrations](https://betterstack.com/docs/uptime/api/list-all-splunk-on-call-integrations/).
-    /// 
     /// ## Import
     /// 
     /// Import an existing Splunk On-Call integration by its ID. Get the ID via [List Splunk On-Call integrations](https://betterstack.com/docs/uptime/api/list-all-splunk-on-call-integrations/).

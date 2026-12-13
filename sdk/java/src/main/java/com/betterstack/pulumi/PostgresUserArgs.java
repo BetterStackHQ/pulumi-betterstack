@@ -6,8 +6,8 @@ package com.betterstack.pulumi;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
-import java.lang.Object;
 import java.lang.String;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -37,13 +37,13 @@ public final class PostgresUserArgs extends com.pulumi.resources.ResourceArgs {
      * 
      */
     @Import(name="privileges")
-    private @Nullable Output<Object> privileges;
+    private @Nullable Output<Map<String,String>> privileges;
 
     /**
      * @return The user&#39;s access to each database, as an object that maps a database name to an access level, such as `{&#34;appdb&#34;: &#39;read_write&#39;}`. A database that isn&#39;t in the object gets no access. &#39;read&#39; can read the tables in the &#39;public&#39; schema. &#39;read_write&#39; can also add, change and delete rows and run functions, but can&#39;t create tables. &#39;all&#39; can also create tables and schemas and maintain them, such as with `VACUUM`. &#39;none&#39; gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user&#39;s access to every database.
      * 
      */
-    public Optional<Output<Object>> privileges() {
+    public Optional<Output<Map<String,String>>> privileges() {
         return Optional.ofNullable(this.privileges);
     }
 
@@ -115,7 +115,7 @@ public final class PostgresUserArgs extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder privileges(@Nullable Output<Object> privileges) {
+        public Builder privileges(@Nullable Output<Map<String,String>> privileges) {
             $.privileges = privileges;
             return this;
         }
@@ -126,7 +126,7 @@ public final class PostgresUserArgs extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder privileges(Object privileges) {
+        public Builder privileges(Map<String,String> privileges) {
             return privileges(Output.of(privileges));
         }
 

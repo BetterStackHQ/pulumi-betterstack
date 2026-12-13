@@ -29,7 +29,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			example, err := betterstack.NewMySQL(ctx, "example", &betterstack.MySQLArgs{
-//				Name:   pulumi.String("example"),
+//				Name:   pulumi.String("web-db"),
 //				Type:   pulumi.String("MY1"),
 //				TeamId: pulumi.String("t123"),
 //			})
@@ -38,7 +38,7 @@ import (
 //			}
 //			_, err = betterstack.NewMySQLScheduledSnapshot(ctx, "example", &betterstack.MySQLScheduledSnapshotArgs{
 //				MysqlId:   example.ID(),
-//				Frequency: pulumi.String(betterstack.MySQLScheduledSnapshotFrequencyHourly),
+//				Frequency: pulumi.String(betterstack.MySQLScheduledSnapshotFrequencyDaily),
 //			})
 //			if err != nil {
 //				return err
@@ -69,7 +69,7 @@ type MySQLScheduledSnapshot struct {
 	LastRunAt pulumi.StringOutput `pulumi:"lastRunAt"`
 	// The ID of the MySQL instance the schedule belongs to. Changing it replaces the resource.
 	MysqlId pulumi.StringOutput `pulumi:"mysqlId"`
-	// The ID of the server that runs the instance's primary. Changes when the instance fails over.
+	// The ID of the server the schedule's snapshots are taken from.
 	ServerId pulumi.StringOutput `pulumi:"serverId"`
 	// When the schedule was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -119,7 +119,7 @@ type mySQLScheduledSnapshotState struct {
 	LastRunAt *string `pulumi:"lastRunAt"`
 	// The ID of the MySQL instance the schedule belongs to. Changing it replaces the resource.
 	MysqlId *string `pulumi:"mysqlId"`
-	// The ID of the server that runs the instance's primary. Changes when the instance fails over.
+	// The ID of the server the schedule's snapshots are taken from.
 	ServerId *string `pulumi:"serverId"`
 	// When the schedule was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -134,7 +134,7 @@ type MySQLScheduledSnapshotState struct {
 	LastRunAt pulumi.StringPtrInput
 	// The ID of the MySQL instance the schedule belongs to. Changing it replaces the resource.
 	MysqlId pulumi.StringPtrInput
-	// The ID of the server that runs the instance's primary. Changes when the instance fails over.
+	// The ID of the server the schedule's snapshots are taken from.
 	ServerId pulumi.StringPtrInput
 	// When the schedule was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -266,7 +266,7 @@ func (o MySQLScheduledSnapshotOutput) MysqlId() pulumi.StringOutput {
 	return o.ApplyT(func(v *MySQLScheduledSnapshot) pulumi.StringOutput { return v.MysqlId }).(pulumi.StringOutput)
 }
 
-// The ID of the server that runs the instance's primary. Changes when the instance fails over.
+// The ID of the server the schedule's snapshots are taken from.
 func (o MySQLScheduledSnapshotOutput) ServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *MySQLScheduledSnapshot) pulumi.StringOutput { return v.ServerId }).(pulumi.StringOutput)
 }

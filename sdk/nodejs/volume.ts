@@ -24,7 +24,7 @@ import * as utilities from "./utilities";
  *     teamId: "t123",
  * });
  * const exampleNetwork = new betterstack.Network("example", {
- *     name: "example",
+ *     name: "internal",
  *     ipPrefix: "10.0.0.0",
  *     ipPrefixLength: 16,
  *     teamId: "t123",
@@ -38,7 +38,7 @@ import * as utilities from "./utilities";
  *     networkIds: [exampleNetwork.id],
  * });
  * const exampleVolume = new betterstack.Volume("example", {
- *     name: "example",
+ *     name: "pvc-1769fb8d-6be3-4b70-810e-21004154a69b",
  *     sizeGb: 10,
  *     serverId: exampleServer.id,
  * });
@@ -113,7 +113,7 @@ export class Volume extends pulumi.CustomResource {
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
-    declare public readonly metadata: pulumi.Output<any>;
+    declare public readonly metadata: pulumi.Output<{[key: string]: string}>;
     /**
      * Where the server mounts the volume, under `/mnt`, or null when the volume isn't mounted.
      */
@@ -135,9 +135,9 @@ export class Volume extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * The ID of the team that owns the volume. A volume belongs to the team of the server you created it on.
+     * The ID of the team that owns the volume. A volume belongs to the team of the server you created it on, even after you attach it to another server. Defaults to that team. Must be the team of the server you create the volume on. Keep it unchanged when you attach the volume to a server in another team.
      */
-    declare public /*out*/ readonly teamId: pulumi.Output<string>;
+    declare public readonly teamId: pulumi.Output<string>;
     /**
      * When the volume was last updated.
      */
@@ -194,6 +194,7 @@ export class Volume extends pulumi.CustomResource {
             resourceInputs["name"] = args?.name;
             resourceInputs["serverId"] = args?.serverId;
             resourceInputs["sizeGb"] = args?.sizeGb;
+            resourceInputs["teamId"] = args?.teamId;
             resourceInputs["volumeType"] = args?.volumeType;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["devicePath"] = undefined /*out*/;
@@ -201,7 +202,6 @@ export class Volume extends pulumi.CustomResource {
             resourceInputs["lock"] = undefined /*out*/;
             resourceInputs["mountPath"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
-            resourceInputs["teamId"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -244,7 +244,7 @@ export interface VolumeState {
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
-    metadata?: any | undefined;
+    metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * Where the server mounts the volume, under `/mnt`, or null when the volume isn't mounted.
      */
@@ -266,7 +266,7 @@ export interface VolumeState {
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the team that owns the volume. A volume belongs to the team of the server you created it on.
+     * The ID of the team that owns the volume. A volume belongs to the team of the server you created it on, even after you attach it to another server. Defaults to that team. Must be the team of the server you create the volume on. Keep it unchanged when you attach the volume to a server in another team.
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
@@ -298,7 +298,7 @@ export interface VolumeArgs {
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
-    metadata?: any | undefined;
+    metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The volume's name. Must be unique among the organization's volumes. A deleted volume's name can be used again.
      */
@@ -311,6 +311,10 @@ export interface VolumeArgs {
      * The volume's size in GiB, from 1 to 3072. Can't be made smaller.
      */
     sizeGb: pulumi.Input<number>;
+    /**
+     * The ID of the team that owns the volume. A volume belongs to the team of the server you created it on, even after you attach it to another server. Defaults to that team. Must be the team of the server you create the volume on. Keep it unchanged when you attach the volume to a server in another team.
+     */
+    teamId?: pulumi.Input<string | undefined>;
     /**
      * The kind of storage, always 'nvme'. Valid values: 'nvme'. Defaults to 'nvme'.
      */

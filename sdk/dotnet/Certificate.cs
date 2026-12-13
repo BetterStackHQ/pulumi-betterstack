@@ -87,7 +87,7 @@ namespace Pulumi.BetterStack
         /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
         [Output("metadata")]
-        public Output<object> Metadata { get; private set; } = null!;
+        public Output<ImmutableDictionary<string, string>> Metadata { get; private set; } = null!;
 
         /// <summary>
         /// The certificate's name.
@@ -126,7 +126,7 @@ namespace Pulumi.BetterStack
         public Output<string> StatusMessage { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        /// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `TeamId`. Required when the provider has none.
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
@@ -212,11 +212,17 @@ namespace Pulumi.BetterStack
             set => _domainNames = value;
         }
 
+        [Input("metadata")]
+        private InputMap<string>? _metadata;
+
         /// <summary>
         /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
-        [Input("metadata")]
-        public Input<object>? Metadata { get; set; }
+        public InputMap<string> Metadata
+        {
+            get => _metadata ?? (_metadata = new InputMap<string>());
+            set => _metadata = value;
+        }
 
         /// <summary>
         /// The certificate's name.
@@ -241,10 +247,10 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        /// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `TeamId`. Required when the provider has none.
         /// </summary>
-        [Input("teamId", required: true)]
-        public Input<string> TeamId { get; set; } = null!;
+        [Input("teamId")]
+        public Input<string>? TeamId { get; set; }
 
         public CertificateArgs()
         {
@@ -296,11 +302,17 @@ namespace Pulumi.BetterStack
         [Input("lastIssuedAt")]
         public Input<string>? LastIssuedAt { get; set; }
 
+        [Input("metadata")]
+        private InputMap<string>? _metadata;
+
         /// <summary>
         /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
-        [Input("metadata")]
-        public Input<object>? Metadata { get; set; }
+        public InputMap<string> Metadata
+        {
+            get => _metadata ?? (_metadata = new InputMap<string>());
+            set => _metadata = value;
+        }
 
         /// <summary>
         /// The certificate's name.
@@ -349,7 +361,7 @@ namespace Pulumi.BetterStack
         public Input<string>? StatusMessage { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        /// The ID of the team that owns the certificate. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `TeamId`. Required when the provider has none.
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }

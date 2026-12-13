@@ -19,53 +19,49 @@ __all__ = ['ObjectCacheBucketArgs', 'ObjectCacheBucket']
 @pulumi.input_type
 class ObjectCacheBucketArgs:
     def __init__(__self__, *,
-                 object_proxy_id: pulumi.Input[_builtins.str],
                  origin_access_key_id: pulumi.Input[_builtins.str],
                  origin_bucket: pulumi.Input[_builtins.str],
                  origin_endpoint: pulumi.Input[_builtins.str],
                  origin_secret_access_key: pulumi.Input[_builtins.str],
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_cache_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_proxy_id: pulumi.Input[Optional[_builtins.str]] = None,
                  origin_force_path_style: pulumi.Input[Optional[_builtins.bool]] = None,
                  origin_prefix: pulumi.Input[Optional[_builtins.str]] = None,
                  origin_region: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a ObjectCacheBucket resource.
 
-        :param pulumi.Input[_builtins.str] object_proxy_id: The ID of the object cache. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] origin_access_key_id: The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] origin_bucket: The name of the bucket at your storage provider, at most 255 characters. Can't be changed after the bucket is added.
         :param pulumi.Input[_builtins.str] origin_endpoint: The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment. Can't be changed after the bucket is added.
         :param pulumi.Input[_builtins.str] origin_secret_access_key: The secret key for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] name: The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'. Can't be changed after the bucket is added.
+        :param pulumi.Input[_builtins.str] object_cache_id: The ID of the object cache. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] object_proxy_id: The old name of `object_cache_id`, still accepted. Use `object_cache_id` instead.
         :param pulumi.Input[_builtins.bool] origin_force_path_style: Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.
         :param pulumi.Input[_builtins.str] origin_prefix: A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket. Can't be changed after the bucket is added.
         :param pulumi.Input[_builtins.str] origin_region: The region of your storage provider, such as `us-east-1` or 'auto'. Defaults to `us-east-1`.
         """
-        pulumi.set(__self__, "object_proxy_id", object_proxy_id)
         pulumi.set(__self__, "origin_access_key_id", origin_access_key_id)
         pulumi.set(__self__, "origin_bucket", origin_bucket)
         pulumi.set(__self__, "origin_endpoint", origin_endpoint)
         pulumi.set(__self__, "origin_secret_access_key", origin_secret_access_key)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if object_cache_id is not None:
+            pulumi.set(__self__, "object_cache_id", object_cache_id)
+        if object_proxy_id is not None:
+            warnings.warn("""Use `object_cache_id` instead.""", DeprecationWarning)
+            pulumi.log.warn("""object_proxy_id is deprecated: Use `object_cache_id` instead.""")
+        if object_proxy_id is not None:
+            pulumi.set(__self__, "object_proxy_id", object_proxy_id)
         if origin_force_path_style is not None:
             pulumi.set(__self__, "origin_force_path_style", origin_force_path_style)
         if origin_prefix is not None:
             pulumi.set(__self__, "origin_prefix", origin_prefix)
         if origin_region is not None:
             pulumi.set(__self__, "origin_region", origin_region)
-
-    @_builtins.property
-    @pulumi.getter(name="objectProxyId")
-    def object_proxy_id(self) -> pulumi.Input[_builtins.str]:
-        """
-        The ID of the object cache. Changing it replaces the resource.
-        """
-        return pulumi.get(self, "object_proxy_id")
-
-    @object_proxy_id.setter
-    def object_proxy_id(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "object_proxy_id", value)
 
     @_builtins.property
     @pulumi.getter(name="originAccessKeyId")
@@ -128,6 +124,31 @@ class ObjectCacheBucketArgs:
         pulumi.set(self, "name", value)
 
     @_builtins.property
+    @pulumi.getter(name="objectCacheId")
+    def object_cache_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the object cache. Changing it replaces the resource.
+        """
+        return pulumi.get(self, "object_cache_id")
+
+    @object_cache_id.setter
+    def object_cache_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "object_cache_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="objectProxyId")
+    @_utilities.deprecated("""Use `object_cache_id` instead.""")
+    def object_proxy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The old name of `object_cache_id`, still accepted. Use `object_cache_id` instead.
+        """
+        return pulumi.get(self, "object_proxy_id")
+
+    @object_proxy_id.setter
+    def object_proxy_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "object_proxy_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="originForcePathStyle")
     def origin_force_path_style(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -169,6 +190,7 @@ class _ObjectCacheBucketState:
     def __init__(__self__, *,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_cache_id: pulumi.Input[Optional[_builtins.str]] = None,
                  object_proxy_id: pulumi.Input[Optional[_builtins.str]] = None,
                  origin_access_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  origin_bucket: pulumi.Input[Optional[_builtins.str]] = None,
@@ -184,7 +206,8 @@ class _ObjectCacheBucketState:
 
         :param pulumi.Input[_builtins.str] created_at: When the bucket was added.
         :param pulumi.Input[_builtins.str] name: The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'. Can't be changed after the bucket is added.
-        :param pulumi.Input[_builtins.str] object_proxy_id: The ID of the object cache. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] object_cache_id: The ID of the object cache. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] object_proxy_id: The old name of `object_cache_id`, still accepted. Use `object_cache_id` instead.
         :param pulumi.Input[_builtins.str] origin_access_key_id: The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] origin_bucket: The name of the bucket at your storage provider, at most 255 characters. Can't be changed after the bucket is added.
         :param pulumi.Input[_builtins.str] origin_creation_date: When the bucket at your storage provider was created, as your storage provider reports it.
@@ -199,6 +222,11 @@ class _ObjectCacheBucketState:
             pulumi.set(__self__, "created_at", created_at)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if object_cache_id is not None:
+            pulumi.set(__self__, "object_cache_id", object_cache_id)
+        if object_proxy_id is not None:
+            warnings.warn("""Use `object_cache_id` instead.""", DeprecationWarning)
+            pulumi.log.warn("""object_proxy_id is deprecated: Use `object_cache_id` instead.""")
         if object_proxy_id is not None:
             pulumi.set(__self__, "object_proxy_id", object_proxy_id)
         if origin_access_key_id is not None:
@@ -245,10 +273,23 @@ class _ObjectCacheBucketState:
         pulumi.set(self, "name", value)
 
     @_builtins.property
-    @pulumi.getter(name="objectProxyId")
-    def object_proxy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+    @pulumi.getter(name="objectCacheId")
+    def object_cache_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the object cache. Changing it replaces the resource.
+        """
+        return pulumi.get(self, "object_cache_id")
+
+    @object_cache_id.setter
+    def object_cache_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "object_cache_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="objectProxyId")
+    @_utilities.deprecated("""Use `object_cache_id` instead.""")
+    def object_proxy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The old name of `object_cache_id`, still accepted. Use `object_cache_id` instead.
         """
         return pulumi.get(self, "object_proxy_id")
 
@@ -372,6 +413,7 @@ class ObjectCacheBucket(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_cache_id: pulumi.Input[Optional[_builtins.str]] = None,
                  object_proxy_id: pulumi.Input[Optional[_builtins.str]] = None,
                  origin_access_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  origin_bucket: pulumi.Input[Optional[_builtins.str]] = None,
@@ -401,28 +443,29 @@ class ObjectCacheBucket(pulumi.CustomResource):
                 "origin_secret_access_key": "your-secret-access-key",
             }])
         example_object_cache_bucket = betterstack.ObjectCacheBucket("example",
-            object_proxy_id=example.id,
+            object_cache_id=example.id,
             origin_endpoint="https://s3.us-west-2.amazonaws.com",
             origin_bucket="my-bucket",
-            origin_access_key_id="12345",
-            origin_secret_access_key="example")
+            origin_access_key_id="fixture-r2-key-id",
+            origin_secret_access_key="fixture-r2-secret")
         ```
 
         This object lives under a parent collection, so its parent is part of its address.
 
         ## Import
 
-        Import an existing object cache bucket by its ID as `object_proxy_id/id`.
+        Import an existing object cache bucket by its ID as `object_cache_id/id`.
 
         ```sh
-        $ pulumi import betterstack:index/objectCacheBucket:ObjectCacheBucket example <object_proxy_id>/12345
+        $ pulumi import betterstack:index/objectCacheBucket:ObjectCacheBucket example <object_cache_id>/12345
         ```
 
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'. Can't be changed after the bucket is added.
-        :param pulumi.Input[_builtins.str] object_proxy_id: The ID of the object cache. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] object_cache_id: The ID of the object cache. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] object_proxy_id: The old name of `object_cache_id`, still accepted. Use `object_cache_id` instead.
         :param pulumi.Input[_builtins.str] origin_access_key_id: The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] origin_bucket: The name of the bucket at your storage provider, at most 255 characters. Can't be changed after the bucket is added.
         :param pulumi.Input[_builtins.str] origin_endpoint: The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.us-east-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment. Can't be changed after the bucket is added.
@@ -457,21 +500,21 @@ class ObjectCacheBucket(pulumi.CustomResource):
                 "origin_secret_access_key": "your-secret-access-key",
             }])
         example_object_cache_bucket = betterstack.ObjectCacheBucket("example",
-            object_proxy_id=example.id,
+            object_cache_id=example.id,
             origin_endpoint="https://s3.us-west-2.amazonaws.com",
             origin_bucket="my-bucket",
-            origin_access_key_id="12345",
-            origin_secret_access_key="example")
+            origin_access_key_id="fixture-r2-key-id",
+            origin_secret_access_key="fixture-r2-secret")
         ```
 
         This object lives under a parent collection, so its parent is part of its address.
 
         ## Import
 
-        Import an existing object cache bucket by its ID as `object_proxy_id/id`.
+        Import an existing object cache bucket by its ID as `object_cache_id/id`.
 
         ```sh
-        $ pulumi import betterstack:index/objectCacheBucket:ObjectCacheBucket example <object_proxy_id>/12345
+        $ pulumi import betterstack:index/objectCacheBucket:ObjectCacheBucket example <object_cache_id>/12345
         ```
 
 
@@ -491,6 +534,7 @@ class ObjectCacheBucket(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_cache_id: pulumi.Input[Optional[_builtins.str]] = None,
                  object_proxy_id: pulumi.Input[Optional[_builtins.str]] = None,
                  origin_access_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  origin_bucket: pulumi.Input[Optional[_builtins.str]] = None,
@@ -509,8 +553,7 @@ class ObjectCacheBucket(pulumi.CustomResource):
             __props__ = ObjectCacheBucketArgs.__new__(ObjectCacheBucketArgs)
 
             __props__.__dict__["name"] = name
-            if object_proxy_id is None and not opts.urn:
-                raise TypeError("Missing required property 'object_proxy_id'")
+            __props__.__dict__["object_cache_id"] = object_cache_id
             __props__.__dict__["object_proxy_id"] = object_proxy_id
             if origin_access_key_id is None and not opts.urn:
                 raise TypeError("Missing required property 'origin_access_key_id'")
@@ -544,6 +587,7 @@ class ObjectCacheBucket(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            object_cache_id: pulumi.Input[Optional[_builtins.str]] = None,
             object_proxy_id: pulumi.Input[Optional[_builtins.str]] = None,
             origin_access_key_id: pulumi.Input[Optional[_builtins.str]] = None,
             origin_bucket: pulumi.Input[Optional[_builtins.str]] = None,
@@ -563,7 +607,8 @@ class ObjectCacheBucket(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: When the bucket was added.
         :param pulumi.Input[_builtins.str] name: The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'. Can't be changed after the bucket is added.
-        :param pulumi.Input[_builtins.str] object_proxy_id: The ID of the object cache. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] object_cache_id: The ID of the object cache. Changing it replaces the resource.
+        :param pulumi.Input[_builtins.str] object_proxy_id: The old name of `object_cache_id`, still accepted. Use `object_cache_id` instead.
         :param pulumi.Input[_builtins.str] origin_access_key_id: The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] origin_bucket: The name of the bucket at your storage provider, at most 255 characters. Can't be changed after the bucket is added.
         :param pulumi.Input[_builtins.str] origin_creation_date: When the bucket at your storage provider was created, as your storage provider reports it.
@@ -580,6 +625,7 @@ class ObjectCacheBucket(pulumi.CustomResource):
 
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["name"] = name
+        __props__.__dict__["object_cache_id"] = object_cache_id
         __props__.__dict__["object_proxy_id"] = object_proxy_id
         __props__.__dict__["origin_access_key_id"] = origin_access_key_id
         __props__.__dict__["origin_bucket"] = origin_bucket
@@ -609,10 +655,19 @@ class ObjectCacheBucket(pulumi.CustomResource):
         return pulumi.get(self, "name")
 
     @_builtins.property
-    @pulumi.getter(name="objectProxyId")
-    def object_proxy_id(self) -> pulumi.Output[_builtins.str]:
+    @pulumi.getter(name="objectCacheId")
+    def object_cache_id(self) -> pulumi.Output[_builtins.str]:
         """
         The ID of the object cache. Changing it replaces the resource.
+        """
+        return pulumi.get(self, "object_cache_id")
+
+    @_builtins.property
+    @pulumi.getter(name="objectProxyId")
+    @_utilities.deprecated("""Use `object_cache_id` instead.""")
+    def object_proxy_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        The old name of `object_cache_id`, still accepted. Use `object_cache_id` instead.
         """
         return pulumi.get(self, "object_proxy_id")
 

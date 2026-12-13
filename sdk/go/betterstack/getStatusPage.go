@@ -120,7 +120,7 @@ type LookupStatusPageResult struct {
 	Password string `pulumi:"password"`
 	// Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
 	PasswordEnabled bool `pulumi:"passwordEnabled"`
-	// The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+	// The address visitors open the page at.
 	PublicUrl string `pulumi:"publicUrl"`
 	// Whether the page is published and publicly visible. An unpublished page is a draft. Publishing a draft fails when the organization already has as many published status pages as its plan allows.
 	Published bool `pulumi:"published"`
@@ -136,7 +136,7 @@ type LookupStatusPageResult struct {
 	Subscribable bool `pulumi:"subscribable"`
 	// Color theme. Only the 'v2' design uses it. Valid values: 'light', 'dark', 'system'.
 	Theme string `pulumi:"theme"`
-	// Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+	// Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
 	Timezone string `pulumi:"timezone"`
 	// Whether the days a resource wasn't monitored show as operational in its history and count toward its uptime, instead of showing as not monitored.
 	TreatNotMonitoredAsOperational bool `pulumi:"treatNotMonitoredAsOperational"`
@@ -336,7 +336,7 @@ func (o LookupStatusPageResultOutput) PasswordEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupStatusPageResult) bool { return v.PasswordEnabled }).(pulumi.BoolOutput)
 }
 
-// The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+// The address visitors open the page at.
 func (o LookupStatusPageResultOutput) PublicUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStatusPageResult) string { return v.PublicUrl }).(pulumi.StringOutput)
 }
@@ -376,7 +376,7 @@ func (o LookupStatusPageResultOutput) Theme() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStatusPageResult) string { return v.Theme }).(pulumi.StringOutput)
 }
 
-// Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+// Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
 func (o LookupStatusPageResultOutput) Timezone() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStatusPageResult) string { return v.Timezone }).(pulumi.StringOutput)
 }

@@ -17,14 +17,14 @@ provider "betterstack" {
 }
 
 resource "betterstack_mysql" "example" {
-  name    = "example"
+  name    = "web-db"
   type    = "MY1"
   team_id = "t123"
 }
 
 resource "betterstack_mysql_scheduled_snapshot" "example" {
   mysql_id  = betterstack_mysql.example.id
-  frequency = "hourly"
+  frequency = "daily"
 }
 ```
 
@@ -44,7 +44,7 @@ This object lives under a parent collection, so its parent is part of its addres
 
 - `id` (String) The ID of this MySQL scheduled snapshot.
 - `id` (String) The schedule's ID, a UUID.
-- `server_id` (String) The ID of the server that runs the instance's primary. Changes when the instance fails over.
+- `server_id` (String) The ID of the server the schedule's snapshots are taken from.
 - `last_run_at` (String (RFC 3339)) When the schedule last created a snapshot, or `null` before the first one.
 - `created_at` (String (RFC 3339)) When the schedule was created.
 - `updated_at` (String (RFC 3339)) When the schedule was last updated.

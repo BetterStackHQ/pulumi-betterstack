@@ -38,7 +38,7 @@ resource "betterstack_status_page_group" "in_a_chosen_organization" {
 ### Optional
 
 - `organization_id` (String, Forces replacement) Organization the group belongs to, such as `123`. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses. Better Stack never returns it, so Terraform keeps the value you set.
-- `sort_index` (Number) Display order among the organization's status page groups. Lower values come first. Writes also accept it as `position`.
+- `sort_index` (Number) Display order among the organization's status page groups. Lower values come first.
 
 ### Read-Only
 

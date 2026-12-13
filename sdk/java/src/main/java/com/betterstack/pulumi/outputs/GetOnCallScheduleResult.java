@@ -25,6 +25,7 @@ public final class GetOnCallScheduleResult {
     private String teamId;
     private String teamName;
     private Boolean useExistingSlackGroup;
+    private String webUrl;
 
     private GetOnCallScheduleResult() {}
     public Boolean defaultSchedule() {
@@ -57,6 +58,9 @@ public final class GetOnCallScheduleResult {
     public Boolean useExistingSlackGroup() {
         return this.useExistingSlackGroup;
     }
+    public String webUrl() {
+        return this.webUrl;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -77,6 +81,7 @@ public final class GetOnCallScheduleResult {
         private String teamId;
         private String teamName;
         private Boolean useExistingSlackGroup;
+        private String webUrl;
         public Builder() {}
         public Builder(GetOnCallScheduleResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -90,6 +95,7 @@ public final class GetOnCallScheduleResult {
     	      this.teamId = defaults.teamId;
     	      this.teamName = defaults.teamName;
     	      this.useExistingSlackGroup = defaults.useExistingSlackGroup;
+    	      this.webUrl = defaults.webUrl;
         }
 
         @CustomType.Setter
@@ -181,6 +187,14 @@ public final class GetOnCallScheduleResult {
             this.useExistingSlackGroup = useExistingSlackGroup;
             return this;
         }
+        @CustomType.Setter
+        public Builder webUrl(String webUrl) {
+            if (webUrl == null) {
+              throw new MissingRequiredPropertyException("GetOnCallScheduleResult", "webUrl");
+            }
+            this.webUrl = webUrl;
+            return this;
+        }
         public GetOnCallScheduleResult build() {
             final var _resultValue = new GetOnCallScheduleResult();
             _resultValue.defaultSchedule = defaultSchedule;
@@ -193,6 +207,7 @@ public final class GetOnCallScheduleResult {
             _resultValue.teamId = teamId;
             _resultValue.teamName = teamName;
             _resultValue.useExistingSlackGroup = useExistingSlackGroup;
+            _resultValue.webUrl = webUrl;
             return _resultValue;
         }
     }

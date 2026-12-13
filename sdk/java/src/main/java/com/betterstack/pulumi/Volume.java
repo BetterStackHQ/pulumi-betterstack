@@ -13,8 +13,8 @@ import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import java.lang.Boolean;
 import java.lang.Integer;
-import java.lang.Object;
 import java.lang.String;
+import java.util.Map;
 import java.util.Optional;
 import javax.annotation.Nullable;
 
@@ -60,7 +60,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
- *             .name("example")
+ *             .name("internal")
  *             .ipPrefix("10.0.0.0")
  *             .ipPrefixLength(16)
  *             .teamId("t123")
@@ -76,7 +76,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var exampleVolume = new Volume("exampleVolume", VolumeArgs.builder()
- *             .name("example")
+ *             .name("pvc-1769fb8d-6be3-4b70-810e-21004154a69b")
  *             .sizeGb(10)
  *             .serverId(exampleServer.id())
  *             .build());
@@ -201,14 +201,14 @@ public class Volume extends com.pulumi.resources.CustomResource {
      * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
-    @Export(name="metadata", refs={Object.class}, tree="[0]")
-    private Output<Object> metadata;
+    @Export(name="metadata", refs={Map.class,String.class}, tree="[0,1,1]")
+    private Output<Map<String,String>> metadata;
 
     /**
      * @return Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
-    public Output<Object> metadata() {
+    public Output<Map<String,String>> metadata() {
         return this.metadata;
     }
     /**
@@ -282,14 +282,14 @@ public class Volume extends com.pulumi.resources.CustomResource {
         return this.status;
     }
     /**
-     * The ID of the team that owns the volume. A volume belongs to the team of the server you created it on.
+     * The ID of the team that owns the volume. A volume belongs to the team of the server you created it on, even after you attach it to another server. Defaults to that team. Must be the team of the server you create the volume on. Keep it unchanged when you attach the volume to a server in another team.
      * 
      */
     @Export(name="teamId", refs={String.class}, tree="[0]")
     private Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the volume. A volume belongs to the team of the server you created it on.
+     * @return The ID of the team that owns the volume. A volume belongs to the team of the server you created it on, even after you attach it to another server. Defaults to that team. Must be the team of the server you create the volume on. Keep it unchanged when you attach the volume to a server in another team.
      * 
      */
     public Output<String> teamId() {

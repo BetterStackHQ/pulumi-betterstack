@@ -56,7 +56,7 @@ export interface GetStatusPageGroupResult {
      */
     readonly organizationId: string;
     /**
-     * Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
+     * Display order among the organization's status page groups. Lower values come first.
      */
     readonly sortIndex: number;
     /**

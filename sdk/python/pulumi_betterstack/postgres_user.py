@@ -21,13 +21,13 @@ class PostgresUserArgs:
     def __init__(__self__, *,
                  postgres_id: pulumi.Input[_builtins.str],
                  username: pulumi.Input[_builtins.str],
-                 privileges: Optional[Any] = None):
+                 privileges: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a PostgresUser resource.
 
         :param pulumi.Input[_builtins.str] postgres_id: The ID of the PostgreSQL instance. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] username: The user's name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres' or 'pgbouncer', or start with `pg_`. Can't be changed after the user is created.
-        :param Any privileges: The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] privileges: The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
         """
         pulumi.set(__self__, "postgres_id", postgres_id)
         pulumi.set(__self__, "username", username)
@@ -60,14 +60,14 @@ class PostgresUserArgs:
 
     @_builtins.property
     @pulumi.getter
-    def privileges(self) -> Optional[Any]:
+    def privileges(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
         """
         return pulumi.get(self, "privileges")
 
     @privileges.setter
-    def privileges(self, value: Optional[Any]):
+    def privileges(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "privileges", value)
 
 
@@ -77,7 +77,7 @@ class _PostgresUserState:
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  default_user: pulumi.Input[Optional[_builtins.bool]] = None,
                  postgres_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 privileges: Optional[Any] = None,
+                 privileges: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  username: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering PostgresUser resources.
@@ -85,7 +85,7 @@ class _PostgresUserState:
         :param pulumi.Input[_builtins.str] created_at: When the user was created.
         :param pulumi.Input[_builtins.bool] default_user: Whether this is the instance's default 'admin' user. The default user's access can't be changed. The default user can't be deleted.
         :param pulumi.Input[_builtins.str] postgres_id: The ID of the PostgreSQL instance. Changing it replaces the resource.
-        :param Any privileges: The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] privileges: The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
         :param pulumi.Input[_builtins.str] username: The user's name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres' or 'pgbouncer', or start with `pg_`. Can't be changed after the user is created.
         """
         if created_at is not None:
@@ -137,14 +137,14 @@ class _PostgresUserState:
 
     @_builtins.property
     @pulumi.getter
-    def privileges(self) -> Optional[Any]:
+    def privileges(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
         """
         return pulumi.get(self, "privileges")
 
     @privileges.setter
-    def privileges(self, value: Optional[Any]):
+    def privileges(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "privileges", value)
 
     @_builtins.property
@@ -167,7 +167,7 @@ class PostgresUser(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  postgres_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 privileges: Optional[Any] = None,
+                 privileges: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  username: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
@@ -180,12 +180,12 @@ class PostgresUser(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.Postgres("example",
-            name="example",
+            name="web-pgdb",
             type="PG1",
             team_id="t123")
         example_postgres_user = betterstack.PostgresUser("example",
             postgres_id=example.id,
-            username="example")
+            username="reporting")
         ```
 
         This object lives under a parent collection, so its parent is part of its address.
@@ -202,7 +202,7 @@ class PostgresUser(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] postgres_id: The ID of the PostgreSQL instance. Changing it replaces the resource.
-        :param Any privileges: The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] privileges: The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
         :param pulumi.Input[_builtins.str] username: The user's name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres' or 'pgbouncer', or start with `pg_`. Can't be changed after the user is created.
         """
         ...
@@ -221,12 +221,12 @@ class PostgresUser(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.Postgres("example",
-            name="example",
+            name="web-pgdb",
             type="PG1",
             team_id="t123")
         example_postgres_user = betterstack.PostgresUser("example",
             postgres_id=example.id,
-            username="example")
+            username="reporting")
         ```
 
         This object lives under a parent collection, so its parent is part of its address.
@@ -256,7 +256,7 @@ class PostgresUser(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  postgres_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 privileges: Optional[Any] = None,
+                 privileges: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  username: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -289,7 +289,7 @@ class PostgresUser(pulumi.CustomResource):
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             default_user: pulumi.Input[Optional[_builtins.bool]] = None,
             postgres_id: pulumi.Input[Optional[_builtins.str]] = None,
-            privileges: Optional[Any] = None,
+            privileges: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             username: pulumi.Input[Optional[_builtins.str]] = None) -> 'PostgresUser':
         """
         Get an existing PostgresUser resource's state with the given name, id, and optional extra
@@ -301,7 +301,7 @@ class PostgresUser(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: When the user was created.
         :param pulumi.Input[_builtins.bool] default_user: Whether this is the instance's default 'admin' user. The default user's access can't be changed. The default user can't be deleted.
         :param pulumi.Input[_builtins.str] postgres_id: The ID of the PostgreSQL instance. Changing it replaces the resource.
-        :param Any privileges: The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] privileges: The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
         :param pulumi.Input[_builtins.str] username: The user's name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres' or 'pgbouncer', or start with `pg_`. Can't be changed after the user is created.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -341,7 +341,7 @@ class PostgresUser(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def privileges(self) -> pulumi.Output[Any]:
+    def privileges(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
         The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
         """

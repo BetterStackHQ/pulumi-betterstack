@@ -13,7 +13,7 @@ namespace Pulumi.BetterStack.Inputs
     public sealed class ServerConnectionTrackingArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The most connections the server can have at once, 60,000 per vCPU of its type.
+        /// The most connections the server can have at once.
         /// </summary>
         [Input("budget")]
         public Input<int>? Budget { get; set; }
@@ -25,7 +25,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<int>? Entries { get; set; }
 
         /// <summary>
-        /// When we last counted the connections. We count once a minute.
+        /// When we last counted the connections.
         /// </summary>
         [Input("measuredAt")]
         public Input<string>? MeasuredAt { get; set; }

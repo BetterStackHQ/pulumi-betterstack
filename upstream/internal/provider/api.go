@@ -586,6 +586,9 @@ func tokenHint(teamToken string) string {
 	if teamToken == "" {
 		return "This resource needs a global API token." + tail
 	}
+	if teamToken == "any" {
+		return "This resource needs a team API token of any product, or a global API token." + tail
+	}
 	return "This resource needs a team API token created for " + teamToken + ", or a global API token. A team API token works only with the product it was created for." + tail
 }
 
@@ -697,6 +700,8 @@ type Client struct {
 	token    string
 	endpoint string
 	tenants  map[string]string
+	// unknownTeam: the provider's team is another resource's output, known only during the apply.
+	unknownTeam bool
 	// baseURLVars fill a templated base URL's {variables}, from the provider settings.
 	baseURLVars map[string]string
 	http        *http.Client

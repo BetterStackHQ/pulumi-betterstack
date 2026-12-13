@@ -24,14 +24,14 @@ namespace Pulumi.BetterStack
     /// {
     ///     var example = new BetterStack.KubernetesCluster("example", new()
     ///     {
-    ///         Name = "example",
+    ///         Name = "bookstore-k8s",
     ///         TeamId = "t123",
     ///     });
     /// 
     ///     var exampleKubernetesScheduledSnapshot = new BetterStack.KubernetesScheduledSnapshot("example", new()
     ///     {
     ///         KubernetesClusterId = example.Id,
-    ///         Frequency = BetterStack.KubernetesScheduledSnapshotFrequency.Hourly,
+    ///         Frequency = BetterStack.KubernetesScheduledSnapshotFrequency.Daily,
     ///     });
     /// 
     /// });
@@ -77,7 +77,7 @@ namespace Pulumi.BetterStack
         public Output<string> LastRunAt { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the server that runs the cluster's control plane.
+        /// The ID of the server the schedule's snapshots are taken from.
         /// </summary>
         [Output("serverId")]
         public Output<string> ServerId { get; private set; } = null!;
@@ -180,7 +180,7 @@ namespace Pulumi.BetterStack
         public Input<string>? LastRunAt { get; set; }
 
         /// <summary>
-        /// The ID of the server that runs the cluster's control plane.
+        /// The ID of the server the schedule's snapshots are taken from.
         /// </summary>
         [Input("serverId")]
         public Input<string>? ServerId { get; set; }

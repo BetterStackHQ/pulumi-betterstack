@@ -23,33 +23,32 @@ __all__ = ['ClickHouseArgs', 'ClickHouse']
 class ClickHouseArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
-                 team_id: pulumi.Input[_builtins.str],
                  type: pulumi.Input[_builtins.str],
                  deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  engine_version: pulumi.Input[Optional[_builtins.str]] = None,
                  firewall_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  public_access: pulumi.Input[Optional[_builtins.bool]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  term: pulumi.Input[Optional[Union[_builtins.str, 'ClickHouseTerm']]] = None,
                  timezone: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a ClickHouse resource.
 
         :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among your organization's ClickHouse instances that aren't 'destroyed' or 'failed'.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
         :param pulumi.Input[_builtins.str] type: The instance's type, such as `CH2`. Get the types via [List ClickHouse types](https://betterstack.com/docs/cloud/api/clickhouse-types/list-clickhouse-types/).
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this clickhouse is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.str] engine_version: The ClickHouse LTS version, such as `26.8`. Get the versions via [List ClickHouse versions](https://betterstack.com/docs/cloud/api/clickhouse-versions/list-clickhouse-versions/). Defaults to the latest version.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to the instance. An instance can have at most one firewall.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to the instance. Each network must be in the instance's team.
         :param pulumi.Input[_builtins.bool] public_access: Whether the instance accepts connections on a public IP. The TLS ports '9440' and '8443' are public. The ports without TLS stay on private networks. Defaults to false.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the instance is created.
         :param pulumi.Input[Union[_builtins.str, 'ClickHouseTerm']] term: The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[_builtins.str] timezone: The default time zone for date and time functions, `UTC` or an IANA name such as `Europe/Prague`. A change applies to connections opened after it. Defaults to `UTC`.
         """
         pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "team_id", team_id)
         pulumi.set(__self__, "type", type)
         if deletion_protection is not None:
             pulumi.set(__self__, "deletion_protection", deletion_protection)
@@ -63,6 +62,8 @@ class ClickHouseArgs:
             pulumi.set(__self__, "network_ids", network_ids)
         if public_access is not None:
             pulumi.set(__self__, "public_access", public_access)
+        if team_id is not None:
+            pulumi.set(__self__, "team_id", team_id)
         if term is not None:
             pulumi.set(__self__, "term", term)
         if timezone is not None:
@@ -79,18 +80,6 @@ class ClickHouseArgs:
     @name.setter
     def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
-
-    @_builtins.property
-    @pulumi.getter(name="teamId")
-    def team_id(self) -> pulumi.Input[_builtins.str]:
-        """
-        The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
-        """
-        return pulumi.get(self, "team_id")
-
-    @team_id.setter
-    def team_id(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "team_id", value)
 
     @_builtins.property
     @pulumi.getter
@@ -142,14 +131,14 @@ class ClickHouseArgs:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[Any]:
+    def metadata(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[Any]):
+    def metadata(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
@@ -175,6 +164,18 @@ class ClickHouseArgs:
     @public_access.setter
     def public_access(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "public_access", value)
+
+    @_builtins.property
+    @pulumi.getter(name="teamId")
+    def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the instance is created.
+        """
+        return pulumi.get(self, "team_id")
+
+    @team_id.setter
+    def team_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "team_id", value)
 
     @_builtins.property
     @pulumi.getter
@@ -214,7 +215,7 @@ class _ClickHouseState:
                  latest_snapshot_at: pulumi.Input[Optional[_builtins.str]] = None,
                  max_concurrent_queries: pulumi.Input[Optional[_builtins.int]] = None,
                  members: pulumi.Input[Optional[Sequence[pulumi.Input['ClickHouseMemberArgs']]]] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  public_access: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -239,13 +240,13 @@ class _ClickHouseState:
         :param pulumi.Input[_builtins.str] latest_snapshot_at: When the newest available snapshot was created, or null when the instance has no snapshot.
         :param pulumi.Input[_builtins.int] max_concurrent_queries: The most queries the type runs at the same time. A query over this limit fails at once.
         :param pulumi.Input[Sequence[pulumi.Input['ClickHouseMemberArgs']]] members: The node that runs the instance. An instance has one.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among your organization's ClickHouse instances that aren't 'destroyed' or 'failed'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to the instance. Each network must be in the instance's team.
         :param pulumi.Input[_builtins.bool] public_access: Whether the instance accepts connections on a public IP. The TLS ports '9440' and '8443' are public. The ports without TLS stay on private networks. Defaults to false.
-        :param pulumi.Input[_builtins.str] status: The instance's state. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': The instance works, but needs attention. `status_message` says why. 'rescaling': We're changing the type. When the change doesn't complete, the instance returns to 'running' with a `status_message`. 'upgrading': We're upgrading the ClickHouse version. The upgrade is done when the instance is 'running' on the new `engine_version`. When the instance is 'running' on the old version with a `status_message`, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. The instance is 'running' again once ClickHouse responds to queries. 'failed': The instance couldn't be created or recovered. A failed instance stays in this state. 'destroyed': The instance is deleted.
+        :param pulumi.Input[_builtins.str] status: The instance's state. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': The instance works, but needs attention. `status_message` says why. 'rescaling': We're changing the type. When the change doesn't complete, the instance returns to 'running' with a `status_message`. 'upgrading': We're upgrading the ClickHouse version. The upgrade is done when the instance is 'running' on the new `engine_version`. When the instance is 'running' on the old version with a `status_message`, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. 'failed': The instance couldn't be created or recovered. A failed instance stays in this state. 'destroyed': The instance is deleted.
         :param pulumi.Input[_builtins.str] status_message: Why the instance failed or is degraded, or why an operation didn't complete.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the instance is created.
         :param pulumi.Input[Union[_builtins.str, 'ClickHouseTerm']] term: The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[_builtins.str] timezone: The default time zone for date and time functions, `UTC` or an IANA name such as `Europe/Prague`. A change applies to connections opened after it. Defaults to `UTC`.
         :param pulumi.Input[_builtins.str] type: The instance's type, such as `CH2`. Get the types via [List ClickHouse types](https://betterstack.com/docs/cloud/api/clickhouse-types/list-clickhouse-types/).
@@ -419,14 +420,14 @@ class _ClickHouseState:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[Any]:
+    def metadata(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[Any]):
+    def metadata(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
@@ -469,7 +470,7 @@ class _ClickHouseState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance's state. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': The instance works, but needs attention. `status_message` says why. 'rescaling': We're changing the type. When the change doesn't complete, the instance returns to 'running' with a `status_message`. 'upgrading': We're upgrading the ClickHouse version. The upgrade is done when the instance is 'running' on the new `engine_version`. When the instance is 'running' on the old version with a `status_message`, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. The instance is 'running' again once ClickHouse responds to queries. 'failed': The instance couldn't be created or recovered. A failed instance stays in this state. 'destroyed': The instance is deleted.
+        The instance's state. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': The instance works, but needs attention. `status_message` says why. 'rescaling': We're changing the type. When the change doesn't complete, the instance returns to 'running' with a `status_message`. 'upgrading': We're upgrading the ClickHouse version. The upgrade is done when the instance is 'running' on the new `engine_version`. When the instance is 'running' on the old version with a `status_message`, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. 'failed': The instance couldn't be created or recovered. A failed instance stays in this state. 'destroyed': The instance is deleted.
         """
         return pulumi.get(self, "status")
 
@@ -493,7 +494,7 @@ class _ClickHouseState:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+        The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the instance is created.
         """
         return pulumi.get(self, "team_id")
 
@@ -571,7 +572,7 @@ class ClickHouse(pulumi.CustomResource):
                  deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  engine_version: pulumi.Input[Optional[_builtins.str]] = None,
                  firewall_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  public_access: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -592,7 +593,7 @@ class ClickHouse(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.ClickHouse("example",
-            name="example",
+            name="web-analytics",
             type="CH1",
             team_id="t123")
         ```
@@ -613,11 +614,11 @@ class ClickHouse(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this clickhouse is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.str] engine_version: The ClickHouse LTS version, such as `26.8`. Get the versions via [List ClickHouse versions](https://betterstack.com/docs/cloud/api/clickhouse-versions/list-clickhouse-versions/). Defaults to the latest version.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The ID of the firewall attached to the instance. An instance can have at most one firewall.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among your organization's ClickHouse instances that aren't 'destroyed' or 'failed'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to the instance. Each network must be in the instance's team.
         :param pulumi.Input[_builtins.bool] public_access: Whether the instance accepts connections on a public IP. The TLS ports '9440' and '8443' are public. The ports without TLS stay on private networks. Defaults to false.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the instance is created.
         :param pulumi.Input[Union[_builtins.str, 'ClickHouseTerm']] term: The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[_builtins.str] timezone: The default time zone for date and time functions, `UTC` or an IANA name such as `Europe/Prague`. A change applies to connections opened after it. Defaults to `UTC`.
         :param pulumi.Input[_builtins.str] type: The instance's type, such as `CH2`. Get the types via [List ClickHouse types](https://betterstack.com/docs/cloud/api/clickhouse-types/list-clickhouse-types/).
@@ -640,7 +641,7 @@ class ClickHouse(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.ClickHouse("example",
-            name="example",
+            name="web-analytics",
             type="CH1",
             team_id="t123")
         ```
@@ -674,7 +675,7 @@ class ClickHouse(pulumi.CustomResource):
                  deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  engine_version: pulumi.Input[Optional[_builtins.str]] = None,
                  firewall_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  public_access: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -700,8 +701,6 @@ class ClickHouse(pulumi.CustomResource):
             __props__.__dict__["name"] = name
             __props__.__dict__["network_ids"] = network_ids
             __props__.__dict__["public_access"] = public_access
-            if team_id is None and not opts.urn:
-                raise TypeError("Missing required property 'team_id'")
             __props__.__dict__["team_id"] = team_id
             __props__.__dict__["term"] = term
             __props__.__dict__["timezone"] = timezone
@@ -739,7 +738,7 @@ class ClickHouse(pulumi.CustomResource):
             latest_snapshot_at: pulumi.Input[Optional[_builtins.str]] = None,
             max_concurrent_queries: pulumi.Input[Optional[_builtins.int]] = None,
             members: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ClickHouseMemberArgs', 'ClickHouseMemberArgsDict', 'outputs.ClickHouseMember']]]]] = None,
-            metadata: Optional[Any] = None,
+            metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             public_access: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -768,13 +767,13 @@ class ClickHouse(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] latest_snapshot_at: When the newest available snapshot was created, or null when the instance has no snapshot.
         :param pulumi.Input[_builtins.int] max_concurrent_queries: The most queries the type runs at the same time. A query over this limit fails at once.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ClickHouseMemberArgs', 'ClickHouseMemberArgsDict', 'outputs.ClickHouseMember']]]] members: The node that runs the instance. An instance has one.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         :param pulumi.Input[_builtins.str] name: The instance's name, at most 255 characters. Must be unique among your organization's ClickHouse instances that aren't 'destroyed' or 'failed'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to the instance. Each network must be in the instance's team.
         :param pulumi.Input[_builtins.bool] public_access: Whether the instance accepts connections on a public IP. The TLS ports '9440' and '8443' are public. The ports without TLS stay on private networks. Defaults to false.
-        :param pulumi.Input[_builtins.str] status: The instance's state. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': The instance works, but needs attention. `status_message` says why. 'rescaling': We're changing the type. When the change doesn't complete, the instance returns to 'running' with a `status_message`. 'upgrading': We're upgrading the ClickHouse version. The upgrade is done when the instance is 'running' on the new `engine_version`. When the instance is 'running' on the old version with a `status_message`, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. The instance is 'running' again once ClickHouse responds to queries. 'failed': The instance couldn't be created or recovered. A failed instance stays in this state. 'destroyed': The instance is deleted.
+        :param pulumi.Input[_builtins.str] status: The instance's state. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': The instance works, but needs attention. `status_message` says why. 'rescaling': We're changing the type. When the change doesn't complete, the instance returns to 'running' with a `status_message`. 'upgrading': We're upgrading the ClickHouse version. The upgrade is done when the instance is 'running' on the new `engine_version`. When the instance is 'running' on the old version with a `status_message`, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. 'failed': The instance couldn't be created or recovered. A failed instance stays in this state. 'destroyed': The instance is deleted.
         :param pulumi.Input[_builtins.str] status_message: Why the instance failed or is degraded, or why an operation didn't complete.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the instance is created.
         :param pulumi.Input[Union[_builtins.str, 'ClickHouseTerm']] term: The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[_builtins.str] timezone: The default time zone for date and time functions, `UTC` or an IANA name such as `Europe/Prague`. A change applies to connections opened after it. Defaults to `UTC`.
         :param pulumi.Input[_builtins.str] type: The instance's type, such as `CH2`. Get the types via [List ClickHouse types](https://betterstack.com/docs/cloud/api/clickhouse-types/list-clickhouse-types/).
@@ -891,7 +890,7 @@ class ClickHouse(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> pulumi.Output[Any]:
+    def metadata(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
         Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         """
@@ -925,7 +924,7 @@ class ClickHouse(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The instance's state. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': The instance works, but needs attention. `status_message` says why. 'rescaling': We're changing the type. When the change doesn't complete, the instance returns to 'running' with a `status_message`. 'upgrading': We're upgrading the ClickHouse version. The upgrade is done when the instance is 'running' on the new `engine_version`. When the instance is 'running' on the old version with a `status_message`, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. The instance is 'running' again once ClickHouse responds to queries. 'failed': The instance couldn't be created or recovered. A failed instance stays in this state. 'destroyed': The instance is deleted.
+        The instance's state. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': The instance works, but needs attention. `status_message` says why. 'rescaling': We're changing the type. When the change doesn't complete, the instance returns to 'running' with a `status_message`. 'upgrading': We're upgrading the ClickHouse version. The upgrade is done when the instance is 'running' on the new `engine_version`. When the instance is 'running' on the old version with a `status_message`, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. 'failed': The instance couldn't be created or recovered. A failed instance stays in this state. 'destroyed': The instance is deleted.
         """
         return pulumi.get(self, "status")
 
@@ -941,7 +940,7 @@ class ClickHouse(pulumi.CustomResource):
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+        The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the instance is created.
         """
         return pulumi.get(self, "team_id")
 

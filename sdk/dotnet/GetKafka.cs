@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetKafka
     {
         /// <summary>
-        /// A managed Kafka cluster with one or three brokers, running in KRaft mode.
+        /// A managed Kafka cluster with one or three brokers.
         /// 
         /// ## Example Usage
         /// 
@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetKafka.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "events-stream",
         ///     });
         /// 
         /// });
@@ -38,7 +38,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetKafkaResult>("betterstack:index/getKafka:getKafka", args ?? new GetKafkaArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A managed Kafka cluster with one or three brokers, running in KRaft mode.
+        /// A managed Kafka cluster with one or three brokers.
         /// 
         /// ## Example Usage
         /// 
@@ -52,7 +52,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetKafka.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "events-stream",
         ///     });
         /// 
         /// });
@@ -64,7 +64,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetKafkaResult>("betterstack:index/getKafka:getKafka", args ?? new GetKafkaInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A managed Kafka cluster with one or three brokers, running in KRaft mode.
+        /// A managed Kafka cluster with one or three brokers.
         /// 
         /// ## Example Usage
         /// 
@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetKafka.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "events-stream",
         ///     });
         /// 
         /// });
@@ -140,7 +140,7 @@ namespace Pulumi.BetterStack
         public readonly ImmutableArray<string> FirewallIds;
         public readonly string Id;
         public readonly int MaxPartitions;
-        public readonly object Metadata;
+        public readonly ImmutableDictionary<string, string> Metadata;
         public readonly int MinInsyncReplicas;
         public readonly string Name;
         public readonly ImmutableArray<string> NetworkIds;
@@ -183,7 +183,7 @@ namespace Pulumi.BetterStack
 
             int maxPartitions,
 
-            object metadata,
+            ImmutableDictionary<string, string> metadata,
 
             int minInsyncReplicas,
 

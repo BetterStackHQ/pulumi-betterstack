@@ -17,14 +17,14 @@ provider "betterstack" {
 }
 
 resource "betterstack_valkey" "example" {
-  name    = "example"
+  name    = "web-cache"
   type    = "VK1"
   team_id = "t123"
 }
 
 resource "betterstack_valkey_scheduled_snapshot" "example" {
   valkey_id = betterstack_valkey.example.id
-  frequency = "hourly"
+  frequency = "daily"
 }
 ```
 
@@ -44,7 +44,7 @@ This object lives under a parent collection, so its parent is part of its addres
 
 - `id` (String) The ID of this Valkey scheduled snapshot.
 - `id` (String) The schedule ID, a UUID.
-- `server_id` (String) The ID of the server that runs the instance's current primary. Changes after a failover.
+- `server_id` (String) The ID of the server the schedule's snapshots are taken from.
 - `last_run_at` (String (RFC 3339)) When the schedule last ran, or `null` before the first run.
 - `created_at` (String (RFC 3339)) When the schedule was created.
 - `updated_at` (String (RFC 3339)) When the schedule was last updated.

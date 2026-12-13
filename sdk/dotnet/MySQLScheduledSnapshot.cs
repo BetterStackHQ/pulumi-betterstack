@@ -24,7 +24,7 @@ namespace Pulumi.BetterStack
     /// {
     ///     var example = new BetterStack.MySQL("example", new()
     ///     {
-    ///         Name = "example",
+    ///         Name = "web-db",
     ///         Type = "MY1",
     ///         TeamId = "t123",
     ///     });
@@ -32,7 +32,7 @@ namespace Pulumi.BetterStack
     ///     var exampleMySQLScheduledSnapshot = new BetterStack.MySQLScheduledSnapshot("example", new()
     ///     {
     ///         MysqlId = example.Id,
-    ///         Frequency = BetterStack.MySQLScheduledSnapshotFrequency.Hourly,
+    ///         Frequency = BetterStack.MySQLScheduledSnapshotFrequency.Daily,
     ///     });
     /// 
     /// });
@@ -76,7 +76,7 @@ namespace Pulumi.BetterStack
         public Output<string> MysqlId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the server that runs the instance's primary. Changes when the instance fails over.
+        /// The ID of the server the schedule's snapshots are taken from.
         /// </summary>
         [Output("serverId")]
         public Output<string> ServerId { get; private set; } = null!;
@@ -179,7 +179,7 @@ namespace Pulumi.BetterStack
         public Input<string>? MysqlId { get; set; }
 
         /// <summary>
-        /// The ID of the server that runs the instance's primary. Changes when the instance fails over.
+        /// The ID of the server the schedule's snapshots are taken from.
         /// </summary>
         [Input("serverId")]
         public Input<string>? ServerId { get; set; }

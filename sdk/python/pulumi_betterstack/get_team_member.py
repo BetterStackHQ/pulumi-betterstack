@@ -26,7 +26,7 @@ class GetTeamMemberResult:
     """
     A collection of values returned by getTeamMember.
     """
-    def __init__(__self__, created_at=None, deletion_protection=None, email=None, first_name=None, id=None, invited_at=None, last_name=None, mobile_app_platforms=None, role=None, role_id=None, team_id=None):
+    def __init__(__self__, created_at=None, deletion_protection=None, email=None, first_name=None, id=None, invited_at=None, last_name=None, mobile_app_platforms=None, role=None, role_id=None, team_id=None, time_zone=None):
         if created_at and not isinstance(created_at, str):
             raise TypeError("Expected argument 'created_at' to be a str")
         pulumi.set(__self__, "created_at", created_at)
@@ -60,6 +60,9 @@ class GetTeamMemberResult:
         if team_id and not isinstance(team_id, str):
             raise TypeError("Expected argument 'team_id' to be a str")
         pulumi.set(__self__, "team_id", team_id)
+        if time_zone and not isinstance(time_zone, str):
+            raise TypeError("Expected argument 'time_zone' to be a str")
+        pulumi.set(__self__, "time_zone", time_zone)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -149,6 +152,14 @@ class GetTeamMemberResult:
         """
         return pulumi.get(self, "team_id")
 
+    @_builtins.property
+    @pulumi.getter(name="timeZone")
+    def time_zone(self) -> _builtins.str:
+        """
+        The member's time zone as an IANA name, such as `Europe/Prague`, or null when it isn't known. Absent on a pending invitation.
+        """
+        return pulumi.get(self, "time_zone")
+
 
 class AwaitableGetTeamMemberResult(GetTeamMemberResult):
     # pylint: disable=using-constant-test
@@ -166,7 +177,8 @@ class AwaitableGetTeamMemberResult(GetTeamMemberResult):
             mobile_app_platforms=self.mobile_app_platforms,
             role=self.role,
             role_id=self.role_id,
-            team_id=self.team_id)
+            team_id=self.team_id,
+            time_zone=self.time_zone)
 
 
 def get_team_member(email: Optional[_builtins.str] = None,
@@ -208,7 +220,8 @@ def get_team_member(email: Optional[_builtins.str] = None,
         mobile_app_platforms=pulumi.get(__ret__, 'mobile_app_platforms'),
         role=pulumi.get(__ret__, 'role'),
         role_id=pulumi.get(__ret__, 'role_id'),
-        team_id=pulumi.get(__ret__, 'team_id'))
+        team_id=pulumi.get(__ret__, 'team_id'),
+        time_zone=pulumi.get(__ret__, 'time_zone'))
 def get_team_member_output(email: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                            id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                            team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
@@ -247,4 +260,5 @@ def get_team_member_output(email: pulumi.Input[Optional[Optional[_builtins.str]]
         mobile_app_platforms=pulumi.get(__response__, 'mobile_app_platforms'),
         role=pulumi.get(__response__, 'role'),
         role_id=pulumi.get(__response__, 'role_id'),
-        team_id=pulumi.get(__response__, 'team_id')))
+        team_id=pulumi.get(__response__, 'team_id'),
+        time_zone=pulumi.get(__response__, 'time_zone')))

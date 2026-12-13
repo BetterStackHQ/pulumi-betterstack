@@ -77,6 +77,7 @@ resource "betterstack_source" "otel" {
 - `id` (String) The ID of this source.
 - `cluster` (String) The cluster the source's data is stored on, by its name. To connect Grafana to this data, send it as the `cluster` of [Create a connection](https://betterstack.com/docs/logs/api/connections/create/).
 - `source_types` (List of String) Kinds of data the source holds, such as `logs`, `spans`, `metrics`, `exceptions` or `web_events`, sorted by name.
+- `collector_id` (String) The ID of the collector this source belongs to, or `null`. Get and change a collector's settings with [Get a collector](https://betterstack.com/docs/logs/api/get-a-single-collector/) and [Update a collector](https://betterstack.com/docs/logs/api/update-a-collector/).
 - `parent_source_id` (String) The source whose table this source shares, when it's connected to one. `query_collections` then names that source's collections. `null` otherwise.
 - `query_collections` (Attributes) ClickHouse names to query the source's data by. A connected source's data is in its parent's collections, and `app_filter` and `metrics_app_filter` keep only its own rows. (see [below for nested schema](#nestedatt--query_collections))
 - `token` (String, Sensitive) Ingestion token. Returned in every response. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
@@ -137,7 +138,7 @@ Optional:
 
 - `database` (String) The ClickHouse database that holds the source's data.
 - `table` (String) The physical table, as `database.table`.
-- `recent` (Map of String) The collection with the last 30 minutes of data, keyed by the kind of data, such as `logs` or `metrics`.
+- `recent` (Map of String) The collection with the most recent data, keyed by the kind of data, such as `logs` or `metrics`.
 - `s3` (String) The collection that holds older rows of every type.
 - `app_filter` (String) The condition that keeps only the source's rows in its parent's raw collections. `null` unless the source is connected to a source.
 - `metrics_app_filter` (String) The condition that keeps only the source's rows in its parent's metrics collection. `null` unless the source is connected to a source.

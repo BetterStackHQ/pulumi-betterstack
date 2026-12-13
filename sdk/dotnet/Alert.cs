@@ -56,7 +56,7 @@ namespace Pulumi.BetterStack
     ///         AlertType = BetterStack.AlertType.Threshold,
     ///         Operator = BetterStack.AlertOperator.HigherThan,
     ///         Value = 100.0,
-    ///         SourceVariable = app.TableName.Apply(tableName =&gt; $"source:{tableName}"),
+    ///         SourceVariable = app.Id.Apply(id =&gt; $"source:{id}:logs"),
     ///         AggregationInterval = 300,
     ///         CheckPeriod = 60,
     ///         ConfirmationPeriod = 300,
@@ -71,8 +71,6 @@ namespace Pulumi.BetterStack
     /// Configure exactly one of these: `DashboardId` with `ChartId`, or `ExplorationId`. The provider checks this when it plans the resource, before it creates or replaces anything.
     /// 
     /// &gt; To pause an alert, update it with `paused: true`.
-    /// 
-    /// &gt; The `EscalationTarget` attribute holds the ID of an escalation policy in Incidents.
     /// 
     /// ## Import
     /// 
@@ -134,7 +132,7 @@ namespace Pulumi.BetterStack
         public Output<string?> ChartId { get; private set; } = null!;
 
         /// <summary>
-        /// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `CheckPeriod` without `QueryPeriod` or `AggregationInterval` sets both of them to the same value. A create that leaves it out checks every `AggregationInterval`, or on a tail chart every 60 to 900 seconds, longer for a longer `QueryPeriod`.
+        /// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `CheckPeriod` without `QueryPeriod` or `AggregationInterval` sets both of them to the same value. A create that leaves it out checks every `AggregationInterval`, or on a tail chart at an interval that grows with `QueryPeriod`.
         /// </summary>
         [Output("checkPeriod")]
         public Output<int> CheckPeriod { get; private set; } = null!;
@@ -200,7 +198,7 @@ namespace Pulumi.BetterStack
         public Output<bool> IncidentPerSeries { get; private set; } = null!;
 
         /// <summary>
-        /// Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
+        /// Custom incident metadata, where each key you choose holds a list of strings. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
         /// </summary>
         [Output("metadata")]
         public Output<ImmutableDictionary<string, ImmutableArray<string>>?> Metadata { get; private set; } = null!;
@@ -290,7 +288,7 @@ namespace Pulumi.BetterStack
         public Output<ImmutableArray<string>> SourcePlatforms { get; private set; } = null!;
 
         /// <summary>
-        /// The sources the alert runs on, as `source:` followed by comma-separated source table names or `&lt;source_id&gt;:&lt;type&gt;` entries, such as `source:1729445:exceptions`, or null when none is set. With the `SourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
+        /// The sources the alert runs on, as `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`, or null when none is set. The answer always names the type. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. With the `SourceVariable` and 'platforms_single_source' modes, the value must start with `source:`. On a dashboard chart: An ID sent without a type reads the source's metrics when it has any, otherwise its events. On an exploration: An ID sent without a type reads the source's events.
         /// </summary>
         [Output("sourceVariable")]
         public Output<string> SourceVariable { get; private set; } = null!;
@@ -427,7 +425,7 @@ namespace Pulumi.BetterStack
         public Input<string>? ChartId { get; set; }
 
         /// <summary>
-        /// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `CheckPeriod` without `QueryPeriod` or `AggregationInterval` sets both of them to the same value. A create that leaves it out checks every `AggregationInterval`, or on a tail chart every 60 to 900 seconds, longer for a longer `QueryPeriod`.
+        /// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `CheckPeriod` without `QueryPeriod` or `AggregationInterval` sets both of them to the same value. A create that leaves it out checks every `AggregationInterval`, or on a tail chart at an interval that grows with `QueryPeriod`.
         /// </summary>
         [Input("checkPeriod")]
         public Input<int>? CheckPeriod { get; set; }
@@ -490,7 +488,7 @@ namespace Pulumi.BetterStack
         private InputMap<ImmutableArray<string>>? _metadata;
 
         /// <summary>
-        /// Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
+        /// Custom incident metadata, where each key you choose holds a list of strings. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
         /// </summary>
         public InputMap<ImmutableArray<string>> Metadata
         {
@@ -595,7 +593,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The sources the alert runs on, as `source:` followed by comma-separated source table names or `&lt;source_id&gt;:&lt;type&gt;` entries, such as `source:1729445:exceptions`, or null when none is set. With the `SourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
+        /// The sources the alert runs on, as `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`, or null when none is set. The answer always names the type. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. With the `SourceVariable` and 'platforms_single_source' modes, the value must start with `source:`. On a dashboard chart: An ID sent without a type reads the source's metrics when it has any, otherwise its events. On an exploration: An ID sent without a type reads the source's events.
         /// </summary>
         [Input("sourceVariable")]
         public Input<string>? SourceVariable { get; set; }
@@ -693,7 +691,7 @@ namespace Pulumi.BetterStack
         public Input<string>? ChartId { get; set; }
 
         /// <summary>
-        /// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `CheckPeriod` without `QueryPeriod` or `AggregationInterval` sets both of them to the same value. A create that leaves it out checks every `AggregationInterval`, or on a tail chart every 60 to 900 seconds, longer for a longer `QueryPeriod`.
+        /// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `CheckPeriod` without `QueryPeriod` or `AggregationInterval` sets both of them to the same value. A create that leaves it out checks every `AggregationInterval`, or on a tail chart at an interval that grows with `QueryPeriod`.
         /// </summary>
         [Input("checkPeriod")]
         public Input<int>? CheckPeriod { get; set; }
@@ -762,7 +760,7 @@ namespace Pulumi.BetterStack
         private InputMap<ImmutableArray<string>>? _metadata;
 
         /// <summary>
-        /// Custom incident metadata, where each key you choose holds a list of strings. A single string is accepted too and saved as a one-item list. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
+        /// Custom incident metadata, where each key you choose holds a list of strings. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
         /// </summary>
         public InputMap<ImmutableArray<string>> Metadata
         {
@@ -873,7 +871,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The sources the alert runs on, as `source:` followed by comma-separated source table names or `&lt;source_id&gt;:&lt;type&gt;` entries, such as `source:1729445:exceptions`, or null when none is set. With the `SourceVariable` and 'platforms_single_source' modes, the value must start with `source:`.
+        /// The sources the alert runs on, as `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`, or null when none is set. The answer always names the type. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. With the `SourceVariable` and 'platforms_single_source' modes, the value must start with `source:`. On a dashboard chart: An ID sent without a type reads the source's metrics when it has any, otherwise its events. On an exploration: An ID sent without a type reads the source's events.
         /// </summary>
         [Input("sourceVariable")]
         public Input<string>? SourceVariable { get; set; }

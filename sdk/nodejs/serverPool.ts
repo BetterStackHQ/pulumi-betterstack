@@ -111,7 +111,7 @@ export class ServerPool extends pulumi.CustomResource {
      */
     declare public readonly minSize: pulumi.Output<number>;
     /**
-     * The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+     * The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -135,7 +135,7 @@ export class ServerPool extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly targetSize: pulumi.Output<number>;
     /**
-     * The ID of the team that owns the pool and its servers.
+     * The ID of the team that owns the pool and its servers. Defaults to the provider's `teamId`. Required when the provider has none.
      */
     declare public readonly teamId: pulumi.Output<string>;
     /**
@@ -183,9 +183,6 @@ export class ServerPool extends pulumi.CustomResource {
             const args = argsOrState as ServerPoolArgs | undefined;
             if (args?.name === undefined && !opts.urn) {
                 throw new Error("Missing required property 'name'");
-            }
-            if (args?.teamId === undefined && !opts.urn) {
-                throw new Error("Missing required property 'teamId'");
             }
             resourceInputs["defaults"] = args?.defaults;
             resourceInputs["enabled"] = args?.enabled;
@@ -257,7 +254,7 @@ export interface ServerPoolState {
      */
     minSize?: pulumi.Input<number | undefined>;
     /**
-     * The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+     * The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -281,7 +278,7 @@ export interface ServerPoolState {
      */
     targetSize?: pulumi.Input<number | undefined>;
     /**
-     * The ID of the team that owns the pool and its servers.
+     * The ID of the team that owns the pool and its servers. Defaults to the provider's `teamId`. Required when the provider has none.
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
@@ -327,7 +324,7 @@ export interface ServerPoolArgs {
      */
     minSize?: pulumi.Input<number | undefined>;
     /**
-     * The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+     * The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
      */
     name: pulumi.Input<string>;
     /**
@@ -347,7 +344,7 @@ export interface ServerPoolArgs {
      */
     snapshotId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the team that owns the pool and its servers.
+     * The ID of the team that owns the pool and its servers. Defaults to the provider's `teamId`. Required when the provider has none.
      */
-    teamId: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
 }

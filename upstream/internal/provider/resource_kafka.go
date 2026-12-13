@@ -10,8 +10,8 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/boolplanmodifier"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/dynamicplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/setplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
@@ -26,6 +26,7 @@ import (
 var _ resource.Resource = &KafkaResource{}
 var _ resource.ResourceWithConfigure = &KafkaResource{}
 var _ resource.ResourceWithImportState = &KafkaResource{}
+var _ resource.ResourceWithUpgradeState = &KafkaResource{}
 var _ resource.ResourceWithModifyPlan = &KafkaResource{}
 
 type KafkaResource struct {
@@ -37,35 +38,35 @@ func NewKafkaResource() resource.Resource {
 }
 
 type KafkaModel struct {
-	Id                      types.String  `tfsdk:"id"`
-	AvailableEngineVersions types.List    `tfsdk:"available_engine_versions"`
-	BrokerCount             types.Int64   `tfsdk:"broker_count"`
-	Brokers                 types.List    `tfsdk:"brokers"`
-	CreatedAt               types.String  `tfsdk:"created_at"`
-	DeletionProtection      types.Bool    `tfsdk:"deletion_protection"`
-	Endpoint                types.Object  `tfsdk:"endpoint"`
-	EnginePatchVersion      types.String  `tfsdk:"engine_patch_version"`
-	EngineVersion           types.String  `tfsdk:"engine_version"`
-	FirewallIds             types.Set     `tfsdk:"firewall_ids"`
-	MaxPartitions           types.Int64   `tfsdk:"max_partitions"`
-	Metadata                types.Dynamic `tfsdk:"metadata"`
-	MinInsyncReplicas       types.Int64   `tfsdk:"min_insync_replicas"`
-	Name                    types.String  `tfsdk:"name"`
-	NetworkIds              types.Set     `tfsdk:"network_ids"`
-	PartitionCount          types.Int64   `tfsdk:"partition_count"`
-	PublicAccess            types.Bool    `tfsdk:"public_access"`
-	ReplicationFactor       types.Int64   `tfsdk:"replication_factor"`
-	Status                  types.String  `tfsdk:"status"`
-	StatusMessage           types.String  `tfsdk:"status_message"`
-	StorageBudgetBytes      types.Int64   `tfsdk:"storage_budget_bytes"`
-	StorageBudgetUsedBytes  types.Int64   `tfsdk:"storage_budget_used_bytes"`
-	TeamId                  types.String  `tfsdk:"team_id"`
-	Term                    types.String  `tfsdk:"term"`
-	Topics                  types.List    `tfsdk:"topics"`
-	Type                    types.String  `tfsdk:"type"`
-	UpdatedAt               types.String  `tfsdk:"updated_at"`
-	UsableStorageGb         types.Int64   `tfsdk:"usable_storage_gb"`
-	Users                   types.List    `tfsdk:"users"`
+	Id                      types.String `tfsdk:"id"`
+	AvailableEngineVersions types.List   `tfsdk:"available_engine_versions"`
+	BrokerCount             types.Int64  `tfsdk:"broker_count"`
+	Brokers                 types.List   `tfsdk:"brokers"`
+	CreatedAt               types.String `tfsdk:"created_at"`
+	DeletionProtection      types.Bool   `tfsdk:"deletion_protection"`
+	Endpoint                types.Object `tfsdk:"endpoint"`
+	EnginePatchVersion      types.String `tfsdk:"engine_patch_version"`
+	EngineVersion           types.String `tfsdk:"engine_version"`
+	FirewallIds             types.Set    `tfsdk:"firewall_ids"`
+	MaxPartitions           types.Int64  `tfsdk:"max_partitions"`
+	Metadata                types.Map    `tfsdk:"metadata"`
+	MinInsyncReplicas       types.Int64  `tfsdk:"min_insync_replicas"`
+	Name                    types.String `tfsdk:"name"`
+	NetworkIds              types.Set    `tfsdk:"network_ids"`
+	PartitionCount          types.Int64  `tfsdk:"partition_count"`
+	PublicAccess            types.Bool   `tfsdk:"public_access"`
+	ReplicationFactor       types.Int64  `tfsdk:"replication_factor"`
+	Status                  types.String `tfsdk:"status"`
+	StatusMessage           types.String `tfsdk:"status_message"`
+	StorageBudgetBytes      types.Int64  `tfsdk:"storage_budget_bytes"`
+	StorageBudgetUsedBytes  types.Int64  `tfsdk:"storage_budget_used_bytes"`
+	TeamId                  types.String `tfsdk:"team_id"`
+	Term                    types.String `tfsdk:"term"`
+	Topics                  types.List   `tfsdk:"topics"`
+	Type                    types.String `tfsdk:"type"`
+	UpdatedAt               types.String `tfsdk:"updated_at"`
+	UsableStorageGb         types.Int64  `tfsdk:"usable_storage_gb"`
+	Users                   types.List   `tfsdk:"users"`
 }
 
 type KafkaEndpointModel struct {
@@ -782,10 +783,17 @@ func (r *KafkaResource) Metadata(ctx context.Context, req resource.MetadataReque
 	resp.TypeName = req.ProviderTypeName + "_kafka"
 }
 
+func (r *KafkaResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
+	var resp resource.SchemaResponse
+	r.Schema(ctx, resource.SchemaRequest{}, &resp)
+	return typedStateUpgraders(ctx, resp.Schema, nil)
+}
+
 func (r *KafkaResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description:         "A managed Kafka cluster with one or three brokers, running in KRaft mode.",
-		MarkdownDescription: "A managed Kafka cluster with one or three brokers, running in KRaft mode.",
+		Description:         "A managed Kafka cluster with one or three brokers.",
+		MarkdownDescription: "A managed Kafka cluster with one or three brokers.",
+		Version:             1,
 		Attributes: map[string]schema.Attribute{
 			"id":                        schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"available_engine_versions": schema.ListAttribute{Computed: true, ElementType: types.StringType, Description: "The versions you can upgrade the cluster to, which is only the next version we offer. Empty when the cluster runs the newest version."},
@@ -798,7 +806,7 @@ func (r *KafkaResource) Schema(ctx context.Context, req resource.SchemaRequest, 
 			"engine_version":            schema.StringAttribute{Optional: true, Computed: true, Description: "The Kafka version as major and minor, such as 4.4.", MarkdownDescription: "The Kafka version as major and minor, such as `4.4`.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"firewall_ids":              schema.SetAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "The IDs of the firewalls attached to every broker. A cluster can have one firewall.", PlanModifiers: []planmodifier.Set{setplanmodifier.UseStateForUnknown()}},
 			"max_partitions":            schema.Int64Attribute{Computed: true, Description: "The most partitions the cluster's type allows across all topics."},
-			"metadata":                  schema.DynamicAttribute{Optional: true, Computed: true, Description: "Your own tags, as string keys and values. At most 10. An update replaces every tag.", PlanModifiers: []planmodifier.Dynamic{dynamicplanmodifier.UseStateForUnknown()}},
+			"metadata":                  schema.MapAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "Your own tags, as string keys and values. At most 10. An update replaces every tag.", PlanModifiers: []planmodifier.Map{mapplanmodifier.UseStateForUnknown()}},
 			"min_insync_replicas":       schema.Int64Attribute{Computed: true, Description: "The number of copies that must confirm a write, 1 with one broker and 2 with three.", MarkdownDescription: "The number of copies that must confirm a write, `1` with one broker and `2` with three."},
 			"name":                      schema.StringAttribute{Required: true, Description: "The cluster's name, at most 255 characters. Must be unique among your organization's clusters that aren't failed or destroyed.", MarkdownDescription: "The cluster's name, at most 255 characters. Must be unique among your organization's clusters that aren't `failed` or `destroyed`."},
 			"network_ids":               schema.SetAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "The IDs of your networks attached to every broker.", PlanModifiers: []planmodifier.Set{setplanmodifier.UseStateForUnknown()}},
@@ -808,8 +816,8 @@ func (r *KafkaResource) Schema(ctx context.Context, req resource.SchemaRequest, 
 			"status":                    schema.StringAttribute{Computed: true, Description: "The cluster's state.\n\n- provisioning: We're starting the brokers and installing Kafka.\n- running: The cluster is ready. Right after it's created, brokers can still be starting.\n- degraded: A broker is down, partitions are missing copies or a disk is almost full. status_message says which.\n- rescaling: We're changing the cluster's type.\n- upgrading: We're upgrading the cluster to a newer Kafka version.\n- failed: We couldn't create the cluster. status_message says why.\n- destroyed: The cluster is destroyed.", MarkdownDescription: "The cluster's state.\n\n- `provisioning`: We're starting the brokers and installing Kafka.\n- `running`: The cluster is ready. Right after it's created, brokers can still be starting.\n- `degraded`: A broker is down, partitions are missing copies or a disk is almost full. `status_message` says which.\n- `rescaling`: We're changing the cluster's type.\n- `upgrading`: We're upgrading the cluster to a newer Kafka version.\n- `failed`: We couldn't create the cluster. `status_message` says why.\n- `destroyed`: The cluster is destroyed."},
 			"status_message":            schema.StringAttribute{Computed: true, Description: "Why the cluster is in its current state, such as which broker is down, or null when there's nothing to report.", MarkdownDescription: "Why the cluster is in its current state, such as which broker is down, or `null` when there's nothing to report."},
 			"storage_budget_bytes":      schema.Int64Attribute{Computed: true, Description: "The storage budget of each broker, in bytes. All topics together must fit in it."},
-			"storage_budget_used_bytes": schema.Int64Attribute{Computed: true, Description: "The storage your topics reserve, in bytes. Each topic reserves its retention_bytes times its number of partitions, plus one segment for each partition.", MarkdownDescription: "The storage your topics reserve, in bytes. Each topic reserves its `retention_bytes` times its number of partitions, plus one segment for each partition."},
-			"team_id":                   schema.StringAttribute{Required: true, Description: "The ID of the team that owns the cluster. Can't be changed after the cluster is created.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_kafka"}}},
+			"storage_budget_used_bytes": schema.Int64Attribute{Computed: true, Description: "The storage your topics reserve, in bytes."},
+			"team_id":                   schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the team that owns the cluster. Defaults to the provider's team_id. Required when the provider has none. Can't be changed after the cluster is created.", MarkdownDescription: "The ID of the team that owns the cluster. Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the cluster is created.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_kafka"}}},
 			"term":                      schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString("monthly"), Description: "The billing term. A change applies at once, from monthly to annual or back. Billing ends the current term and starts the new one.\n\n- monthly: Billed each month.\n- annual: Paid for a year at a time.", MarkdownDescription: "The billing term. A change applies at once, from `monthly` to `annual` or back. Billing ends the current term and starts the new one.\n\n- `monthly`: Billed each month.\n- `annual`: Paid for a year at a time.", Validators: []validator.String{stringvalidator.OneOf("monthly", "annual")}},
 			"topics":                    schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true}, "name": schema.StringAttribute{Computed: true}, "partitions": schema.Int64Attribute{Computed: true}, "replication_factor": schema.Int64Attribute{Computed: true}, "retention_bytes": schema.Int64Attribute{Computed: true}, "retention_ms": schema.Int64Attribute{Computed: true}, "cleanup_policy": schema.StringAttribute{Computed: true}, "max_message_bytes": schema.Int64Attribute{Computed: true}, "budget_bytes": schema.Int64Attribute{Computed: true}, "created_at": schema.StringAttribute{Computed: true}, "updated_at": schema.StringAttribute{Computed: true}}}, Description: "The cluster's topics. Add a topic via Create a Kafka topic (https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).", MarkdownDescription: "The cluster's topics. Add a topic via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/)."},
 			"type":                      schema.StringAttribute{Required: true, Description: "The cluster's type, such as KA1.", MarkdownDescription: "The cluster's type, such as `KA1`."},
@@ -862,13 +870,13 @@ func (r *KafkaResource) body(ctx context.Context, m KafkaModel) map[string]inter
 	}
 	if !m.TeamId.IsNull() && !m.TeamId.IsUnknown() {
 		body["team_id"] = m.TeamId.ValueString()
+	} else if team := r.client.tenants["team_id"]; team != "" {
+		body["team_id"] = team
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -885,12 +893,10 @@ func (r *KafkaResource) bodyForUpdate(ctx context.Context, m KafkaModel) map[str
 	if !m.Term.IsNull() && !m.Term.IsUnknown() {
 		body["term"] = m.Term.ValueString()
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -1152,17 +1158,15 @@ func populateKafka(ctx context.Context, m *KafkaModel, attrs map[string]interfac
 	if v, ok := stringFromAPI(attrs["team_id"]); ok {
 		m.TeamId = types.StringValue(v)
 	}
-	if raw, ok := attrs["metadata"]; ok && raw != nil {
-		var prior interface{}
-		if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-			if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-				prior, _ = tftypesToAPI(tv)
+	if raw, ok := attrs["metadata"].(map[string]interface{}); ok {
+		vals := make(map[string]string, len(raw))
+		for k, e := range raw {
+			if ev, ok := stringFromAPI(e); ok {
+				vals[k] = ev
 			}
 		}
-		raw = mergeAPIRead(raw, prior, apiValueShape{})
-		if dv, err := types.DynamicType.ValueFromTerraform(ctx, dynamicFromAPI(raw)); err == nil {
-			m.Metadata = dv.(types.Dynamic)
-		}
+		mv, _ := types.MapValueFrom(ctx, types.StringType, vals)
+		m.Metadata = mv
 	}
 }
 
@@ -1232,6 +1236,8 @@ func (r *KafkaResource) Delete(ctx context.Context, req resource.DeleteRequest, 
 var kafkaKeptOnRemoval = []string{"engine_version", "firewall_ids", "metadata", "network_ids", "public_access"}
 
 func (r *KafkaResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	refuseUnnamedTeam(ctx, req, resp, r.client, "kafka")
+	refuseMissingTeam(ctx, req, resp, r.client, "kafka")
 	refuseProtectedDestroy(ctx, req, resp, "kafka")
 	warnKeptOnRemoval(ctx, "betterstack_kafka", req, resp, kafkaKeptOnRemoval)
 }

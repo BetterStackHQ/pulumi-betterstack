@@ -133,7 +133,7 @@ namespace Pulumi.BetterStack
     public sealed class GetKafkaTopicResult
     {
         /// <summary>
-        /// The most disk space the topic can use on each broker, in bytes. The budget is `Partitions` times `RetentionBytes`, plus one segment for each partition.
+        /// The most disk space the topic can use on each broker, in bytes.
         /// </summary>
         public readonly int BudgetBytes;
         /// <summary>

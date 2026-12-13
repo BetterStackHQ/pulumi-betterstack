@@ -35,7 +35,7 @@ data "betterstack_kubernetes_scheduled_snapshot" "example" {
 ### Read-Only
 
 - `id` (String) The schedule's ID, a UUID.
-- `server_id` (String) The ID of the server that runs the cluster's control plane.
+- `server_id` (String) The ID of the server the schedule's snapshots are taken from.
 - `frequency` (String) How often to create a snapshot. A monthly schedule runs on the same day each month. Valid values: `hourly`, `daily`, `weekly`, `monthly`.
 - `last_run_at` (String (RFC 3339)) When the schedule last created a snapshot, or `null` until the schedule first runs.
 - `created_at` (String (RFC 3339)) When the schedule was created.

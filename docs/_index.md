@@ -30,7 +30,7 @@ The provider creates Cloud resources in the zone set in `betterstack:availabilit
 pulumi config set betterstack:availabilityZone us-west-2a
 ```
 
-A Cloud resource needs its own `teamId`, even when `betterstack:teamId` is set. This firewall allows SSH and HTTPS from anywhere. Pass `web.id` in a server's `firewallIds` to attach it:
+A Cloud resource is created in the team set in `betterstack:teamId`, unless you set `teamId` on the resource. One of the two is required. This firewall allows SSH and HTTPS from anywhere. Pass `web.id` in a server's `firewallIds` to attach it:
 
 {{< chooser language "typescript,python,yaml" >}}
 

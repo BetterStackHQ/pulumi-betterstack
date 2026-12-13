@@ -1,1 +1,1 @@
-terraform import betterstack_object_cache_bucket.example <object_proxy_id>/12345
+terraform import betterstack_object_cache_bucket.example <object_cache_id>/12345

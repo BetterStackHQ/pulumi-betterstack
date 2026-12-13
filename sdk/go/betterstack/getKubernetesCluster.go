@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetKubernetesCluster(ctx, &betterstack.LookupKubernetesClusterArgs{
-//				Name: pulumi.StringRef("example"),
+//				Name: pulumi.StringRef("bookstore-k8s"),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -68,7 +68,7 @@ type LookupKubernetesClusterResult struct {
 	Id                  string                         `pulumi:"id"`
 	KubeconfigRotatedAt string                         `pulumi:"kubeconfigRotatedAt"`
 	LatestSnapshotAt    string                         `pulumi:"latestSnapshotAt"`
-	Metadata            interface{}                    `pulumi:"metadata"`
+	Metadata            map[string]string              `pulumi:"metadata"`
 	Name                string                         `pulumi:"name"`
 	NetworkIds          []string                       `pulumi:"networkIds"`
 	NodePools           []GetKubernetesClusterNodePool `pulumi:"nodePools"`
@@ -151,8 +151,8 @@ func (o LookupKubernetesClusterResultOutput) LatestSnapshotAt() pulumi.StringOut
 	return o.ApplyT(func(v LookupKubernetesClusterResult) string { return v.LatestSnapshotAt }).(pulumi.StringOutput)
 }
 
-func (o LookupKubernetesClusterResultOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v LookupKubernetesClusterResult) interface{} { return v.Metadata }).(pulumi.AnyOutput)
+func (o LookupKubernetesClusterResultOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupKubernetesClusterResult) map[string]string { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 func (o LookupKubernetesClusterResultOutput) Name() pulumi.StringOutput {

@@ -28,5 +28,5 @@ resource "betterstack_heartbeat" "queue_worker" {
   maintenance_days     = ["sat", "sun"]
   maintenance_from     = "00:00:00"
   maintenance_to       = "06:00:00"
-  maintenance_timezone = "London"
+  maintenance_timezone = "Europe/London"
 }

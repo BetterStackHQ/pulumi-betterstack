@@ -9,9 +9,9 @@ import com.betterstack.pulumi.inputs.KubernetesNodePoolTaintArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Integer;
-import java.lang.Object;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -41,13 +41,13 @@ public final class KubernetesNodePoolState extends com.pulumi.resources.Resource
      * 
      */
     @Import(name="labels")
-    private @Nullable Output<Object> labels;
+    private @Nullable Output<Map<String,String>> labels;
 
     /**
      * @return The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
      * 
      */
-    public Optional<Output<Object>> labels() {
+    public Optional<Output<Map<String,String>>> labels() {
         return Optional.ofNullable(this.labels);
     }
 
@@ -142,14 +142,14 @@ public final class KubernetesNodePoolState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The node pool&#39;s state. The node pool is ready when the cluster is &#39;running&#39; and every worker of the node pool is &#39;ready&#39;. &#39;active&#39;: The node pool isn&#39;t changing size. The node pool&#39;s workers can still be joining or being replaced. `scaling`: We&#39;re adding or removing workers to reach `nodeCount`. Scaling happens after you change `nodeCount`, or when the node pool has more or fewer workers than `nodeCount`. &#39;deleting&#39;: We&#39;re removing the node pool. &#39;destroyed&#39;: The node pool is deleted.
+     * The node pool&#39;s state. The node pool is ready when the cluster is &#39;running&#39; and every worker of the node pool is &#39;ready&#39;. &#39;active&#39;: The node pool isn&#39;t changing size. The node pool&#39;s workers can still be joining or being replaced. `scaling`: We&#39;re adding or removing workers to reach `nodeCount`. &#39;deleting&#39;: We&#39;re removing the node pool. &#39;destroyed&#39;: The node pool is deleted.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The node pool&#39;s state. The node pool is ready when the cluster is &#39;running&#39; and every worker of the node pool is &#39;ready&#39;. &#39;active&#39;: The node pool isn&#39;t changing size. The node pool&#39;s workers can still be joining or being replaced. `scaling`: We&#39;re adding or removing workers to reach `nodeCount`. Scaling happens after you change `nodeCount`, or when the node pool has more or fewer workers than `nodeCount`. &#39;deleting&#39;: We&#39;re removing the node pool. &#39;destroyed&#39;: The node pool is deleted.
+     * @return The node pool&#39;s state. The node pool is ready when the cluster is &#39;running&#39; and every worker of the node pool is &#39;ready&#39;. &#39;active&#39;: The node pool isn&#39;t changing size. The node pool&#39;s workers can still be joining or being replaced. `scaling`: We&#39;re adding or removing workers to reach `nodeCount`. &#39;deleting&#39;: We&#39;re removing the node pool. &#39;destroyed&#39;: The node pool is deleted.
      * 
      */
     public Optional<Output<String>> status() {
@@ -247,7 +247,7 @@ public final class KubernetesNodePoolState extends com.pulumi.resources.Resource
          * @return builder
          * 
          */
-        public Builder labels(@Nullable Output<Object> labels) {
+        public Builder labels(@Nullable Output<Map<String,String>> labels) {
             $.labels = labels;
             return this;
         }
@@ -258,7 +258,7 @@ public final class KubernetesNodePoolState extends com.pulumi.resources.Resource
          * @return builder
          * 
          */
-        public Builder labels(Object labels) {
+        public Builder labels(Map<String,String> labels) {
             return labels(Output.of(labels));
         }
 
@@ -399,7 +399,7 @@ public final class KubernetesNodePoolState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status The node pool&#39;s state. The node pool is ready when the cluster is &#39;running&#39; and every worker of the node pool is &#39;ready&#39;. &#39;active&#39;: The node pool isn&#39;t changing size. The node pool&#39;s workers can still be joining or being replaced. `scaling`: We&#39;re adding or removing workers to reach `nodeCount`. Scaling happens after you change `nodeCount`, or when the node pool has more or fewer workers than `nodeCount`. &#39;deleting&#39;: We&#39;re removing the node pool. &#39;destroyed&#39;: The node pool is deleted.
+         * @param status The node pool&#39;s state. The node pool is ready when the cluster is &#39;running&#39; and every worker of the node pool is &#39;ready&#39;. &#39;active&#39;: The node pool isn&#39;t changing size. The node pool&#39;s workers can still be joining or being replaced. `scaling`: We&#39;re adding or removing workers to reach `nodeCount`. &#39;deleting&#39;: We&#39;re removing the node pool. &#39;destroyed&#39;: The node pool is deleted.
          * 
          * @return builder
          * 
@@ -410,7 +410,7 @@ public final class KubernetesNodePoolState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status The node pool&#39;s state. The node pool is ready when the cluster is &#39;running&#39; and every worker of the node pool is &#39;ready&#39;. &#39;active&#39;: The node pool isn&#39;t changing size. The node pool&#39;s workers can still be joining or being replaced. `scaling`: We&#39;re adding or removing workers to reach `nodeCount`. Scaling happens after you change `nodeCount`, or when the node pool has more or fewer workers than `nodeCount`. &#39;deleting&#39;: We&#39;re removing the node pool. &#39;destroyed&#39;: The node pool is deleted.
+         * @param status The node pool&#39;s state. The node pool is ready when the cluster is &#39;running&#39; and every worker of the node pool is &#39;ready&#39;. &#39;active&#39;: The node pool isn&#39;t changing size. The node pool&#39;s workers can still be joining or being replaced. `scaling`: We&#39;re adding or removing workers to reach `nodeCount`. &#39;deleting&#39;: We&#39;re removing the node pool. &#39;destroyed&#39;: The node pool is deleted.
          * 
          * @return builder
          * 

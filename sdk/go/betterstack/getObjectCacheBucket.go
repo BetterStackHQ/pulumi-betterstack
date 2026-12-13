@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetObjectCacheBucket(ctx, &betterstack.LookupObjectCacheBucketArgs{
-//				ObjectProxyId: "12345",
+//				ObjectCacheId: pulumi.StringRef("12345"),
 //				Id:            "12345",
 //			}, nil)
 //			if err != nil {
@@ -54,7 +54,9 @@ type LookupObjectCacheBucketArgs struct {
 	// The bucket's ID, a UUID.
 	Id string `pulumi:"id"`
 	// The ID of the object cache. Changing it replaces the resource.
-	ObjectProxyId string `pulumi:"objectProxyId"`
+	ObjectCacheId *string `pulumi:"objectCacheId"`
+	// Deprecated: Use `objectCacheId` instead.
+	ObjectProxyId *string `pulumi:"objectProxyId"`
 }
 
 // A collection of values returned by getObjectCacheBucket.
@@ -66,7 +68,9 @@ type LookupObjectCacheBucketResult struct {
 	// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit.
 	Name string `pulumi:"name"`
 	// The ID of the object cache. Changing it replaces the resource.
-	ObjectProxyId string `pulumi:"objectProxyId"`
+	ObjectCacheId string `pulumi:"objectCacheId"`
+	// Deprecated: Use `objectCacheId` instead.
+	ObjectProxyId *string `pulumi:"objectProxyId"`
 	// The access key ID for your storage provider. Not returned after it's saved.
 	OriginAccessKeyId string `pulumi:"originAccessKeyId"`
 	// The name of the bucket at your storage provider, at most 255 characters.
@@ -97,7 +101,9 @@ type LookupObjectCacheBucketOutputArgs struct {
 	// The bucket's ID, a UUID.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the object cache. Changing it replaces the resource.
-	ObjectProxyId pulumi.StringInput `pulumi:"objectProxyId"`
+	ObjectCacheId pulumi.StringPtrInput `pulumi:"objectCacheId"`
+	// Deprecated: Use `objectCacheId` instead.
+	ObjectProxyId pulumi.StringPtrInput `pulumi:"objectProxyId"`
 }
 
 func (LookupObjectCacheBucketOutputArgs) ElementType() reflect.Type {
@@ -135,8 +141,13 @@ func (o LookupObjectCacheBucketResultOutput) Name() pulumi.StringOutput {
 }
 
 // The ID of the object cache. Changing it replaces the resource.
-func (o LookupObjectCacheBucketResultOutput) ObjectProxyId() pulumi.StringOutput {
-	return o.ApplyT(func(v LookupObjectCacheBucketResult) string { return v.ObjectProxyId }).(pulumi.StringOutput)
+func (o LookupObjectCacheBucketResultOutput) ObjectCacheId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupObjectCacheBucketResult) string { return v.ObjectCacheId }).(pulumi.StringOutput)
+}
+
+// Deprecated: Use `objectCacheId` instead.
+func (o LookupObjectCacheBucketResultOutput) ObjectProxyId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LookupObjectCacheBucketResult) *string { return v.ObjectProxyId }).(pulumi.StringPtrOutput)
 }
 
 // The access key ID for your storage provider. Not returned after it's saved.

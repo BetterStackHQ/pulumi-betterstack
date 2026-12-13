@@ -122,7 +122,7 @@ class GetVolumeResult:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Any:
+    def metadata(self) -> Mapping[str, _builtins.str]:
         return pulumi.get(self, "metadata")
 
     @_builtins.property
@@ -205,7 +205,7 @@ def get_volume(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_volume(name="example")
+    example = betterstack.get_volume(name="pvc-1769fb8d-6be3-4b70-810e-21004154a69b")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -250,7 +250,7 @@ def get_volume_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_volume(name="example")
+    example = betterstack.get_volume(name="pvc-1769fb8d-6be3-4b70-810e-21004154a69b")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

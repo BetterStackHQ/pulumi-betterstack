@@ -8,6 +8,7 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
 var _ datasource.DataSource = &PostgresUserDataSource{}
@@ -34,7 +35,7 @@ func (d *PostgresUserDataSource) Schema(ctx context.Context, req datasource.Sche
 			"created_at":   schema.StringAttribute{Computed: true, Description: "When the user was created."},
 			"default_user": schema.BoolAttribute{Computed: true, Description: "Whether this is the instance's default admin user. The default user's access can't be changed. The default user can't be deleted.", MarkdownDescription: "Whether this is the instance's default `admin` user. The default user's access can't be changed. The default user can't be deleted."},
 			"postgres_id":  schema.StringAttribute{Required: true, Description: "The ID of the PostgreSQL instance."},
-			"privileges":   schema.DynamicAttribute{Computed: true, Description: "The user's access to each database, as an object that maps a database name to an access level, such as {\"appdb\": \"read_write\"}. A database that isn't in the object gets no access. read can read the tables in the public schema. read_write can also add, change and delete rows and run functions, but can't create tables. all can also create tables and schemas and maintain them, such as with VACUUM. none gives no access.", MarkdownDescription: "The user's access to each database, as an object that maps a database name to an access level, such as `{\"appdb\": \"read_write\"}`. A database that isn't in the object gets no access. `read` can read the tables in the `public` schema. `read_write` can also add, change and delete rows and run functions, but can't create tables. `all` can also create tables and schemas and maintain them, such as with `VACUUM`. `none` gives no access."},
+			"privileges":   schema.MapAttribute{Computed: true, ElementType: types.StringType, Description: "The user's access to each database, as an object that maps a database name to an access level, such as {\"appdb\": \"read_write\"}. A database that isn't in the object gets no access. read can read the tables in the public schema. read_write can also add, change and delete rows and run functions, but can't create tables. all can also create tables and schemas and maintain them, such as with VACUUM. none gives no access.", MarkdownDescription: "The user's access to each database, as an object that maps a database name to an access level, such as `{\"appdb\": \"read_write\"}`. A database that isn't in the object gets no access. `read` can read the tables in the `public` schema. `read_write` can also add, change and delete rows and run functions, but can't create tables. `all` can also create tables and schemas and maintain them, such as with `VACUUM`. `none` gives no access."},
 			"username":     schema.StringAttribute{Computed: true, Description: "The user's name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore."},
 		},
 	}

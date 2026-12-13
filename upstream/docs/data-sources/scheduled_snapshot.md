@@ -17,7 +17,7 @@ provider "betterstack" {
 }
 
 data "betterstack_scheduled_snapshot" "example" {
-  server_id = "12345"
+  server_id = "7e297181-f678-4b87-a2cf-704540457066"
 }
 ```
 

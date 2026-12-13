@@ -273,7 +273,7 @@ export interface CatalogRelationAttribute {
      */
     name: string;
     /**
-     * Display order, set by the order of the list. Primary attributes count from 0 and added attributes from 1000.
+     * Display order, set by the order of the list.
      */
     position: number;
     /**
@@ -781,7 +781,7 @@ export interface DashboardChartQuery {
      */
     queryType: string;
     /**
-     * The sources the query reads, as a 'source' variable's name such as 'source', or `source:` with specific sources such as `source:1729445:exceptions`. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to 'source'.
+     * The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to 'source'.
      */
     sourceVariable: string;
     /**
@@ -2131,7 +2131,7 @@ export interface EscalationPolicyStep {
      */
     timeTo: string;
     /**
-     * The time zone of the time window. Required on 'time_branching' steps.
+     * The time zone of the time window, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. Required on 'time_branching' steps.
      */
     timezone: string;
     /**
@@ -2151,7 +2151,7 @@ export interface EscalationPolicyStep {
      */
     waitUntilTime: string;
     /**
-     * The time zone of `waitUntilTime`, as a time zone name such as `London` or `Eastern Time (US & Canada)`.
+     * The time zone of `waitUntilTime`, as an IANA name such as `Europe/London` or `America/New_York`. A short name such as `London` is also accepted.
      */
     waitUntilTimezone: string;
 }
@@ -2558,7 +2558,7 @@ export interface ExplorationQuery {
      */
     queryType: string;
     /**
-     * The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `<source_id>:<type>`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
+     * The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to 'source' on create.
      */
     sourceVariable: string;
     /**
@@ -3573,7 +3573,7 @@ export interface GetCatalogRelationAttribute {
      */
     name: string;
     /**
-     * Display order, set by the order of the list. Primary attributes count from 0 and added attributes from 1000.
+     * Display order, set by the order of the list.
      */
     position: number;
     /**
@@ -4081,7 +4081,7 @@ export interface GetDashboardChartQuery {
      */
     queryType: string;
     /**
-     * The sources the query reads, as a 'source' variable's name such as 'source', or `source:` with specific sources such as `source:1729445:exceptions`. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to 'source'.
+     * The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to 'source'.
      */
     sourceVariable: string;
     /**
@@ -5446,7 +5446,7 @@ export interface GetEscalationPolicyStep {
      */
     timeTo: string;
     /**
-     * The time zone of the time window. Required on 'time_branching' steps.
+     * The time zone of the time window, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. Required on 'time_branching' steps.
      */
     timezone: string;
     /**
@@ -5466,7 +5466,7 @@ export interface GetEscalationPolicyStep {
      */
     waitUntilTime: string;
     /**
-     * The time zone of `waitUntilTime`, as a time zone name such as `London` or `Eastern Time (US & Canada)`.
+     * The time zone of `waitUntilTime`, as an IANA name such as `Europe/London` or `America/New_York`. A short name such as `London` is also accepted.
      */
     waitUntilTimezone: string;
 }
@@ -5873,7 +5873,7 @@ export interface GetExplorationQuery {
      */
     queryType: string;
     /**
-     * The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `<source_id>:<type>`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
+     * The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to 'source' on create.
      */
     sourceVariable: string;
     /**
@@ -7911,7 +7911,7 @@ export interface GetIncidentsSlackIntegrationAlertOption {
      */
     teamName: string;
     /**
-     * Type of routing target. 'team': A team, notified through the channels turned on in this entry. 'policy': An escalation policy. 'escalation_policy': An escalation policy, the same as 'policy'.
+     * Type of routing target. 'team': A team, notified through the channels turned on in this entry. 'policy': An escalation policy, which alerts through its own steps. 'escalation_policy': An escalation policy, the same as 'policy'.
      */
     type: string;
 }
@@ -8316,7 +8316,7 @@ export interface GetLoadBalancerServiceSummary {
      */
     stickySessions: boolean;
     /**
-     * The latest health of each target, updated about every 30 seconds.
+     * The latest health of each target.
      */
     targetHealths: outputs.GetLoadBalancerServiceSummaryTargetHealth[];
     /**
@@ -8881,6 +8881,9 @@ export interface GetPostgresUserSummary {
     createdAt: string;
     defaultUser: boolean;
     id: string;
+    /**
+     * The user's access to each database, as a database name mapped to 'none', 'read', 'read_write' or 'all'.
+     */
     privileges: {[key: string]: string};
     username: string;
 }
@@ -9623,7 +9626,7 @@ export interface GetServerCloudflareRecord {
 
 export interface GetServerConnectionTracking {
     /**
-     * The most connections the server can have at once, 60,000 per vCPU of its type.
+     * The most connections the server can have at once.
      */
     budget: number;
     /**
@@ -9631,7 +9634,7 @@ export interface GetServerConnectionTracking {
      */
     entries: number;
     /**
-     * When we last counted the connections. We count once a minute.
+     * When we last counted the connections.
      */
     measuredAt: string;
     /**
@@ -9760,7 +9763,7 @@ export interface GetSourceQueryCollections {
      */
     metricsAppFilter: string;
     /**
-     * The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
+     * The collection with the most recent data, keyed by the kind of data, such as 'logs' or 'metrics'.
      */
     recent: {[key: string]: string};
     /**
@@ -9823,11 +9826,11 @@ export interface GetStatusPageSection {
 
 export interface GetStatusPageSectionResource {
     /**
-     * For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `resourceId`. A `resourceId` sent along with it is ignored. null for every other type.
+     * For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. Send it in place of `resourceId`, and the value is found, or created if it doesn't exist yet. null for every other type.
      */
     catalogReference: outputs.GetStatusPageSectionResourceCatalogReference;
     /**
-     * For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `resourceId`, so a `resourceId` sent with `chartId` is ignored. null for every other type.
+     * For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. null for every other type.
      */
     chartId: string;
     /**
@@ -9859,7 +9862,7 @@ export interface GetStatusPageSectionResource {
      */
     publicName: string;
     /**
-     * ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
+     * ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. A `LogsChart` resource shows the chart in `chartId` instead, and a `CatalogReference` resource the value in `catalogReference`. `resourceId` is null for both. A `resourceId` sent for either is refused.
      */
     resourceId: string;
     /**
@@ -11706,7 +11709,7 @@ export interface LoadBalancerServiceSummary {
      */
     stickySessions: boolean;
     /**
-     * The latest health of each target, updated about every 30 seconds.
+     * The latest health of each target.
      */
     targetHealths: outputs.LoadBalancerServiceSummaryTargetHealth[];
     /**
@@ -12271,6 +12274,9 @@ export interface PostgresUserSummary {
     createdAt: string;
     defaultUser: boolean;
     id: string;
+    /**
+     * The user's access to each database, as a database name mapped to 'none', 'read', 'read_write' or 'all'.
+     */
     privileges: {[key: string]: string};
     username: string;
 }
@@ -12323,7 +12329,7 @@ export interface ServerCloudflareRecord {
 
 export interface ServerConnectionTracking {
     /**
-     * The most connections the server can have at once, 60,000 per vCPU of its type.
+     * The most connections the server can have at once.
      */
     budget: number;
     /**
@@ -12331,7 +12337,7 @@ export interface ServerConnectionTracking {
      */
     entries: number;
     /**
-     * When we last counted the connections. We count once a minute.
+     * When we last counted the connections.
      */
     measuredAt: string;
     /**
@@ -12460,7 +12466,7 @@ export interface SourceQueryCollections {
      */
     metricsAppFilter: string;
     /**
-     * The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
+     * The collection with the most recent data, keyed by the kind of data, such as 'logs' or 'metrics'.
      */
     recent: {[key: string]: string};
     /**
@@ -12523,11 +12529,11 @@ export interface StatusPageSection {
 
 export interface StatusPageSectionResource {
     /**
-     * For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `resourceId`. A `resourceId` sent along with it is ignored. null for every other type.
+     * For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. Send it in place of `resourceId`, and the value is found, or created if it doesn't exist yet. null for every other type.
      */
     catalogReference: outputs.StatusPageSectionResourceCatalogReference;
     /**
-     * For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `resourceId`, so a `resourceId` sent with `chartId` is ignored. null for every other type.
+     * For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. null for every other type.
      */
     chartId: string;
     /**
@@ -12559,7 +12565,7 @@ export interface StatusPageSectionResource {
      */
     publicName: string;
     /**
-     * ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
+     * ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. A `LogsChart` resource shows the chart in `chartId` instead, and a `CatalogReference` resource the value in `catalogReference`. `resourceId` is null for both. A `resourceId` sent for either is refused.
      */
     resourceId: string;
     /**

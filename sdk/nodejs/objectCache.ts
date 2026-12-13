@@ -112,7 +112,7 @@ export class ObjectCache extends pulumi.CustomResource {
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag.
      */
-    declare public readonly metadata: pulumi.Output<any>;
+    declare public readonly metadata: pulumi.Output<{[key: string]: string}>;
     /**
      * The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
      */
@@ -142,7 +142,7 @@ export class ObjectCache extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly statusMessage: pulumi.Output<string>;
     /**
-     * The ID of the team that owns the object cache. Can't be changed after the object cache is created.
+     * The ID of the team that owns the object cache. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the object cache is created.
      */
     declare public readonly teamId: pulumi.Output<string>;
     /**
@@ -206,9 +206,6 @@ export class ObjectCache extends pulumi.CustomResource {
             }
             if (args?.name === undefined && !opts.urn) {
                 throw new Error("Missing required property 'name'");
-            }
-            if (args?.teamId === undefined && !opts.urn) {
-                throw new Error("Missing required property 'teamId'");
             }
             if (args?.type === undefined && !opts.urn) {
                 throw new Error("Missing required property 'type'");
@@ -294,7 +291,7 @@ export interface ObjectCacheState {
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag.
      */
-    metadata?: any | undefined;
+    metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
      */
@@ -324,7 +321,7 @@ export interface ObjectCacheState {
      */
     statusMessage?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the team that owns the object cache. Can't be changed after the object cache is created.
+     * The ID of the team that owns the object cache. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the object cache is created.
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
@@ -380,7 +377,7 @@ export interface ObjectCacheArgs {
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag.
      */
-    metadata?: any | undefined;
+    metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
      */
@@ -402,9 +399,9 @@ export interface ObjectCacheArgs {
      */
     publicIpv4?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of the team that owns the object cache. Can't be changed after the object cache is created.
+     * The ID of the team that owns the object cache. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the object cache is created.
      */
-    teamId: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
     /**
      * The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
      */

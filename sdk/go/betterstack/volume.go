@@ -39,7 +39,7 @@ import (
 //				return err
 //			}
 //			exampleNetwork, err := betterstack.NewNetwork(ctx, "example", &betterstack.NetworkArgs{
-//				Name:           pulumi.String("example"),
+//				Name:           pulumi.String("internal"),
 //				IpPrefix:       pulumi.String("10.0.0.0"),
 //				IpPrefixLength: pulumi.Int(16),
 //				TeamId:         pulumi.String("t123"),
@@ -63,7 +63,7 @@ import (
 //				return err
 //			}
 //			_, err = betterstack.NewVolume(ctx, "example", &betterstack.VolumeArgs{
-//				Name:     pulumi.String("example"),
+//				Name:     pulumi.String("pvc-1769fb8d-6be3-4b70-810e-21004154a69b"),
 //				SizeGb:   pulumi.Int(10),
 //				ServerId: exampleServer.ID(),
 //			})
@@ -103,7 +103,7 @@ type Volume struct {
 	// Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the code 'locked'.
 	Lock VolumeLockOutput `pulumi:"lock"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-	Metadata pulumi.AnyOutput `pulumi:"metadata"`
+	Metadata pulumi.StringMapOutput `pulumi:"metadata"`
 	// Where the server mounts the volume, under `/mnt`, or null when the volume isn't mounted.
 	MountPath pulumi.StringOutput `pulumi:"mountPath"`
 	// The volume's name. Must be unique among the organization's volumes. A deleted volume's name can be used again.
@@ -114,7 +114,7 @@ type Volume struct {
 	SizeGb pulumi.IntOutput `pulumi:"sizeGb"`
 	// The volume's state. While a change to the volume is in progress, other changes to it are refused. 'creating': We're creating the volume. 'attaching': We're attaching the volume to a server. 'attached': The volume is attached to a server. 'detaching': We're detaching the volume. 'available': The volume isn't attached to a server. A new volume that ends up 'available' couldn't be attached, and `failureReason` says why. 'moving': We're copying the volume to the host of the server you're attaching it to. 'resizing': We're growing the volume. 'snapshotting': We're creating a snapshot of the volume. 'deleting': We're deleting the volume. 'failed': We couldn't create the volume. A failed volume stays in this state. 'destroyed': The volume is deleted.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The ID of the team that owns the volume. A volume belongs to the team of the server you created it on.
+	// The ID of the team that owns the volume. A volume belongs to the team of the server you created it on, even after you attach it to another server. Defaults to that team. Must be the team of the server you create the volume on. Keep it unchanged when you attach the volume to a server in another team.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// When the volume was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -176,7 +176,7 @@ type volumeState struct {
 	// Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the code 'locked'.
 	Lock *VolumeLock `pulumi:"lock"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// Where the server mounts the volume, under `/mnt`, or null when the volume isn't mounted.
 	MountPath *string `pulumi:"mountPath"`
 	// The volume's name. Must be unique among the organization's volumes. A deleted volume's name can be used again.
@@ -187,7 +187,7 @@ type volumeState struct {
 	SizeGb *int `pulumi:"sizeGb"`
 	// The volume's state. While a change to the volume is in progress, other changes to it are refused. 'creating': We're creating the volume. 'attaching': We're attaching the volume to a server. 'attached': The volume is attached to a server. 'detaching': We're detaching the volume. 'available': The volume isn't attached to a server. A new volume that ends up 'available' couldn't be attached, and `failureReason` says why. 'moving': We're copying the volume to the host of the server you're attaching it to. 'resizing': We're growing the volume. 'snapshotting': We're creating a snapshot of the volume. 'deleting': We're deleting the volume. 'failed': We couldn't create the volume. A failed volume stays in this state. 'destroyed': The volume is deleted.
 	Status *string `pulumi:"status"`
-	// The ID of the team that owns the volume. A volume belongs to the team of the server you created it on.
+	// The ID of the team that owns the volume. A volume belongs to the team of the server you created it on, even after you attach it to another server. Defaults to that team. Must be the team of the server you create the volume on. Keep it unchanged when you attach the volume to a server in another team.
 	TeamId *string `pulumi:"teamId"`
 	// When the volume was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -211,7 +211,7 @@ type VolumeState struct {
 	// Our lock on the volume, or null. A locked volume can't be changed. Every change is refused with the code 'locked'.
 	Lock VolumeLockPtrInput
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// Where the server mounts the volume, under `/mnt`, or null when the volume isn't mounted.
 	MountPath pulumi.StringPtrInput
 	// The volume's name. Must be unique among the organization's volumes. A deleted volume's name can be used again.
@@ -222,7 +222,7 @@ type VolumeState struct {
 	SizeGb pulumi.IntPtrInput
 	// The volume's state. While a change to the volume is in progress, other changes to it are refused. 'creating': We're creating the volume. 'attaching': We're attaching the volume to a server. 'attached': The volume is attached to a server. 'detaching': We're detaching the volume. 'available': The volume isn't attached to a server. A new volume that ends up 'available' couldn't be attached, and `failureReason` says why. 'moving': We're copying the volume to the host of the server you're attaching it to. 'resizing': We're growing the volume. 'snapshotting': We're creating a snapshot of the volume. 'deleting': We're deleting the volume. 'failed': We couldn't create the volume. A failed volume stays in this state. 'destroyed': The volume is deleted.
 	Status pulumi.StringPtrInput
-	// The ID of the team that owns the volume. A volume belongs to the team of the server you created it on.
+	// The ID of the team that owns the volume. A volume belongs to the team of the server you created it on, even after you attach it to another server. Defaults to that team. Must be the team of the server you create the volume on. Keep it unchanged when you attach the volume to a server in another team.
 	TeamId pulumi.StringPtrInput
 	// When the volume was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -242,13 +242,15 @@ type volumeArgs struct {
 	// The filesystem we created on the volume, or null for a volume without a filesystem. Valid values: 'ext4', 'xfs'.
 	Format *string `pulumi:"format"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// The volume's name. Must be unique among the organization's volumes. A deleted volume's name can be used again.
 	Name string `pulumi:"name"`
 	// The ID of the server the volume is attached to, or null when the volume isn't attached. The server must be running or stopped.
 	ServerId string `pulumi:"serverId"`
 	// The volume's size in GiB, from 1 to 3072. Can't be made smaller.
 	SizeGb int `pulumi:"sizeGb"`
+	// The ID of the team that owns the volume. A volume belongs to the team of the server you created it on, even after you attach it to another server. Defaults to that team. Must be the team of the server you create the volume on. Keep it unchanged when you attach the volume to a server in another team.
+	TeamId *string `pulumi:"teamId"`
 	// The kind of storage, always 'nvme'. Valid values: 'nvme'. Defaults to 'nvme'.
 	VolumeType *string `pulumi:"volumeType"`
 }
@@ -262,13 +264,15 @@ type VolumeArgs struct {
 	// The filesystem we created on the volume, or null for a volume without a filesystem. Valid values: 'ext4', 'xfs'.
 	Format pulumi.StringPtrInput
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// The volume's name. Must be unique among the organization's volumes. A deleted volume's name can be used again.
 	Name pulumi.StringInput
 	// The ID of the server the volume is attached to, or null when the volume isn't attached. The server must be running or stopped.
 	ServerId pulumi.StringInput
 	// The volume's size in GiB, from 1 to 3072. Can't be made smaller.
 	SizeGb pulumi.IntInput
+	// The ID of the team that owns the volume. A volume belongs to the team of the server you created it on, even after you attach it to another server. Defaults to that team. Must be the team of the server you create the volume on. Keep it unchanged when you attach the volume to a server in another team.
+	TeamId pulumi.StringPtrInput
 	// The kind of storage, always 'nvme'. Valid values: 'nvme'. Defaults to 'nvme'.
 	VolumeType pulumi.StringPtrInput
 }
@@ -396,8 +400,8 @@ func (o VolumeOutput) Lock() VolumeLockOutput {
 }
 
 // Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-func (o VolumeOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v *Volume) pulumi.AnyOutput { return v.Metadata }).(pulumi.AnyOutput)
+func (o VolumeOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *Volume) pulumi.StringMapOutput { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 // Where the server mounts the volume, under `/mnt`, or null when the volume isn't mounted.
@@ -425,7 +429,7 @@ func (o VolumeOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Volume) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the team that owns the volume. A volume belongs to the team of the server you created it on.
+// The ID of the team that owns the volume. A volume belongs to the team of the server you created it on, even after you attach it to another server. Defaults to that team. Must be the team of the server you create the volume on. Keep it unchanged when you attach the volume to a server in another team.
 func (o VolumeOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Volume) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }

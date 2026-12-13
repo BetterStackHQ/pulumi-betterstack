@@ -27,7 +27,7 @@ class GetMonitorResult:
     """
     A collection of values returned by getMonitor.
     """
-    def __init__(__self__, auth_password=None, auth_username=None, call=None, check_frequency=None, checks_version=None, confirmation_period=None, created_at=None, critical_alert=None, deletion_protection=None, domain_expiration=None, effective_check_frequency=None, effective_check_frequency_reason=None, email=None, environment_variables=None, escalation_policy_id=None, expected_status_codes=None, expiration_escalation_policy_id=None, follow_redirects=None, http_method=None, id=None, ip_version=None, last_checked_at=None, maintenance_days=None, maintenance_from=None, maintenance_timezone=None, maintenance_to=None, metadata=None, monitor_group_id=None, monitor_type=None, paused=None, paused_at=None, playwright_script=None, port=None, pronounceable_name=None, proxy_host=None, proxy_port=None, push=None, recovery_period=None, regions=None, remember_cookies=None, request_body=None, request_headers=None, request_timeout=None, required_keyword=None, scenario_name=None, sms=None, ssl_expiration=None, status=None, team_id=None, team_name=None, team_wait=None, updated_at=None, url=None, verify_ssl=None):
+    def __init__(__self__, auth_password=None, auth_username=None, call=None, check_frequency=None, checks_version=None, confirmation_period=None, created_at=None, critical_alert=None, deletion_protection=None, domain_expiration=None, effective_check_frequency=None, effective_check_frequency_reason=None, email=None, environment_variables=None, escalation_policy_id=None, expected_status_codes=None, expiration_escalation_policy_id=None, follow_redirects=None, http_method=None, id=None, ip_version=None, last_checked_at=None, maintenance_days=None, maintenance_from=None, maintenance_timezone=None, maintenance_to=None, metadata=None, monitor_group_id=None, monitor_type=None, paused=None, paused_at=None, playwright_script=None, port=None, pronounceable_name=None, proxy_host=None, proxy_port=None, push=None, recovery_period=None, regions=None, remember_cookies=None, request_body=None, request_headers=None, request_timeout=None, required_keyword=None, scenario_name=None, sms=None, ssl_expiration=None, status=None, team_id=None, team_name=None, team_wait=None, updated_at=None, url=None, verify_ssl=None, web_url=None):
         if auth_password and not isinstance(auth_password, str):
             raise TypeError("Expected argument 'auth_password' to be a str")
         pulumi.set(__self__, "auth_password", auth_password)
@@ -190,6 +190,9 @@ class GetMonitorResult:
         if verify_ssl and not isinstance(verify_ssl, bool):
             raise TypeError("Expected argument 'verify_ssl' to be a bool")
         pulumi.set(__self__, "verify_ssl", verify_ssl)
+        if web_url and not isinstance(web_url, str):
+            raise TypeError("Expected argument 'web_url' to be a str")
+        pulumi.set(__self__, "web_url", web_url)
 
     @_builtins.property
     @pulumi.getter(name="authPassword")
@@ -461,6 +464,11 @@ class GetMonitorResult:
     def verify_ssl(self) -> _builtins.bool:
         return pulumi.get(self, "verify_ssl")
 
+    @_builtins.property
+    @pulumi.getter(name="webUrl")
+    def web_url(self) -> _builtins.str:
+        return pulumi.get(self, "web_url")
+
 
 class AwaitableGetMonitorResult(GetMonitorResult):
     # pylint: disable=using-constant-test
@@ -521,7 +529,8 @@ class AwaitableGetMonitorResult(GetMonitorResult):
             team_wait=self.team_wait,
             updated_at=self.updated_at,
             url=self.url,
-            verify_ssl=self.verify_ssl)
+            verify_ssl=self.verify_ssl,
+            web_url=self.web_url)
 
 
 def get_monitor(id: Optional[_builtins.str] = None,
@@ -609,7 +618,8 @@ def get_monitor(id: Optional[_builtins.str] = None,
         team_wait=pulumi.get(__ret__, 'team_wait'),
         updated_at=pulumi.get(__ret__, 'updated_at'),
         url=pulumi.get(__ret__, 'url'),
-        verify_ssl=pulumi.get(__ret__, 'verify_ssl'))
+        verify_ssl=pulumi.get(__ret__, 'verify_ssl'),
+        web_url=pulumi.get(__ret__, 'web_url'))
 def get_monitor_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                        paused: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
                        pronounceable_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
@@ -694,4 +704,5 @@ def get_monitor_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = Non
         team_wait=pulumi.get(__response__, 'team_wait'),
         updated_at=pulumi.get(__response__, 'updated_at'),
         url=pulumi.get(__response__, 'url'),
-        verify_ssl=pulumi.get(__response__, 'verify_ssl')))
+        verify_ssl=pulumi.get(__response__, 'verify_ssl'),
+        web_url=pulumi.get(__response__, 'web_url')))

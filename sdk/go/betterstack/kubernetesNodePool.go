@@ -29,7 +29,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			example, err := betterstack.NewKubernetesCluster(ctx, "example", &betterstack.KubernetesClusterArgs{
-//				Name:   pulumi.String("example"),
+//				Name:   pulumi.String("bookstore-k8s"),
 //				TeamId: pulumi.String("t123"),
 //			})
 //			if err != nil {
@@ -37,7 +37,7 @@ import (
 //			}
 //			_, err = betterstack.NewKubernetesNodePool(ctx, "example", &betterstack.KubernetesNodePoolArgs{
 //				KubernetesClusterId: example.ID(),
-//				Name:                pulumi.String("example"),
+//				Name:                pulumi.String("workers"),
 //				ServerType:          pulumi.String("AM2"),
 //			})
 //			if err != nil {
@@ -66,7 +66,7 @@ type KubernetesNodePool struct {
 	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId pulumi.StringOutput `pulumi:"kubernetesClusterId"`
 	// The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
-	Labels pulumi.AnyOutput `pulumi:"labels"`
+	Labels pulumi.StringMapOutput `pulumi:"labels"`
 	// The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
@@ -79,7 +79,7 @@ type KubernetesNodePool struct {
 	Scaling KubernetesNodePoolScalingOutput `pulumi:"scaling"`
 	// The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
 	ServerType pulumi.StringOutput `pulumi:"serverType"`
-	// The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `nodeCount`. Scaling happens after you change `nodeCount`, or when the node pool has more or fewer workers than `nodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
+	// The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `nodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. null again once the node pool reaches `nodeCount`.
 	StatusMessage pulumi.StringOutput `pulumi:"statusMessage"`
@@ -129,7 +129,7 @@ type kubernetesNodePoolState struct {
 	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId *string `pulumi:"kubernetesClusterId"`
 	// The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
-	Labels interface{} `pulumi:"labels"`
+	Labels map[string]string `pulumi:"labels"`
 	// The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
 	Name *string `pulumi:"name"`
 	// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
@@ -142,7 +142,7 @@ type kubernetesNodePoolState struct {
 	Scaling *KubernetesNodePoolScaling `pulumi:"scaling"`
 	// The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
 	ServerType *string `pulumi:"serverType"`
-	// The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `nodeCount`. Scaling happens after you change `nodeCount`, or when the node pool has more or fewer workers than `nodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
+	// The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `nodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
 	Status *string `pulumi:"status"`
 	// Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. null again once the node pool reaches `nodeCount`.
 	StatusMessage *string `pulumi:"statusMessage"`
@@ -154,7 +154,7 @@ type KubernetesNodePoolState struct {
 	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId pulumi.StringPtrInput
 	// The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
-	Labels pulumi.Input
+	Labels pulumi.StringMapInput
 	// The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
 	Name pulumi.StringPtrInput
 	// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
@@ -167,7 +167,7 @@ type KubernetesNodePoolState struct {
 	Scaling KubernetesNodePoolScalingPtrInput
 	// The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
 	ServerType pulumi.StringPtrInput
-	// The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `nodeCount`. Scaling happens after you change `nodeCount`, or when the node pool has more or fewer workers than `nodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
+	// The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `nodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
 	Status pulumi.StringPtrInput
 	// Why the node pool has fewer workers than `nodeCount`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. null again once the node pool reaches `nodeCount`.
 	StatusMessage pulumi.StringPtrInput
@@ -183,7 +183,7 @@ type kubernetesNodePoolArgs struct {
 	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId string `pulumi:"kubernetesClusterId"`
 	// The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
-	Labels interface{} `pulumi:"labels"`
+	Labels map[string]string `pulumi:"labels"`
 	// The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
 	Name string `pulumi:"name"`
 	// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
@@ -199,7 +199,7 @@ type KubernetesNodePoolArgs struct {
 	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId pulumi.StringInput
 	// The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
-	Labels pulumi.Input
+	Labels pulumi.StringMapInput
 	// The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
 	Name pulumi.StringInput
 	// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
@@ -303,8 +303,8 @@ func (o KubernetesNodePoolOutput) KubernetesClusterId() pulumi.StringOutput {
 }
 
 // The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
-func (o KubernetesNodePoolOutput) Labels() pulumi.AnyOutput {
-	return o.ApplyT(func(v *KubernetesNodePool) pulumi.AnyOutput { return v.Labels }).(pulumi.AnyOutput)
+func (o KubernetesNodePoolOutput) Labels() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *KubernetesNodePool) pulumi.StringMapOutput { return v.Labels }).(pulumi.StringMapOutput)
 }
 
 // The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
@@ -337,7 +337,7 @@ func (o KubernetesNodePoolOutput) ServerType() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesNodePool) pulumi.StringOutput { return v.ServerType }).(pulumi.StringOutput)
 }
 
-// The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `nodeCount`. Scaling happens after you change `nodeCount`, or when the node pool has more or fewer workers than `nodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
+// The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `scaling`: We're adding or removing workers to reach `nodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
 func (o KubernetesNodePoolOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesNodePool) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

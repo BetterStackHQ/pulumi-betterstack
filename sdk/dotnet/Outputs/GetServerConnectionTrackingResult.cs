@@ -14,7 +14,7 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class GetServerConnectionTrackingResult
     {
         /// <summary>
-        /// The most connections the server can have at once, 60,000 per vCPU of its type.
+        /// The most connections the server can have at once.
         /// </summary>
         public readonly int Budget;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly int Entries;
         /// <summary>
-        /// When we last counted the connections. We count once a minute.
+        /// When we last counted the connections.
         /// </summary>
         public readonly string MeasuredAt;
         /// <summary>

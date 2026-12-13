@@ -107,7 +107,7 @@ import (
 //				},
 //				MaintenanceFrom:     pulumi.String("00:00:00"),
 //				MaintenanceTo:       pulumi.String("06:00:00"),
-//				MaintenanceTimezone: pulumi.String("London"),
+//				MaintenanceTimezone: pulumi.String("Europe/London"),
 //			})
 //			if err != nil {
 //				return err
@@ -150,7 +150,7 @@ type Heartbeat struct {
 	MaintenanceDays pulumi.StringArrayOutput `pulumi:"maintenanceDays"`
 	// Start time of the daily maintenance window, like `01:00`. We don't check the heartbeat during the window. Returned as `HH:MM:SS`, or null when no window is set.
 	MaintenanceFrom pulumi.StringPtrOutput `pulumi:"maintenanceFrom"`
-	// Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+	// Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
 	MaintenanceTimezone pulumi.StringPtrOutput `pulumi:"maintenanceTimezone"`
 	// End time of the daily maintenance window, like `03:00`. Required with `maintenanceFrom`. A window that ends before it starts runs overnight. Returned as `HH:MM:SS`, or null when no window is set.
 	MaintenanceTo pulumi.StringPtrOutput `pulumi:"maintenanceTo"`
@@ -170,7 +170,7 @@ type Heartbeat struct {
 	ServerTimezone pulumi.StringPtrOutput `pulumi:"serverTimezone"`
 	// Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Sms pulumi.BoolOutput `pulumi:"sms"`
-	// A sort value you can set through the API. The dashboard doesn't use it to order heartbeats.
+	// A sort value you can set through the API.
 	SortIndex pulumi.IntPtrOutput `pulumi:"sortIndex"`
 	// The heartbeat's current status. `paused`: The heartbeat is paused. 'pending': The first request hasn't arrived yet. 'maintenance': The heartbeat is in its maintenance window. 'up': There's no open incident. 'validating': Requests arrive again, and the open incident resolves once the recovery period passes. 'down': A request didn't arrive in time or reported a failure.
 	Status pulumi.StringOutput `pulumi:"status"`
@@ -184,6 +184,8 @@ type Heartbeat struct {
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
 	// The unique URL your service requests to report a heartbeat. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Url pulumi.StringOutput `pulumi:"url"`
+	// Link to this heartbeat's page in the Better Stack web app.
+	WebUrl pulumi.StringOutput `pulumi:"webUrl"`
 }
 
 // NewHeartbeat registers a new resource with the given unique name, arguments, and options.
@@ -249,7 +251,7 @@ type heartbeatState struct {
 	MaintenanceDays []string `pulumi:"maintenanceDays"`
 	// Start time of the daily maintenance window, like `01:00`. We don't check the heartbeat during the window. Returned as `HH:MM:SS`, or null when no window is set.
 	MaintenanceFrom *string `pulumi:"maintenanceFrom"`
-	// Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+	// Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
 	MaintenanceTimezone *string `pulumi:"maintenanceTimezone"`
 	// End time of the daily maintenance window, like `03:00`. Required with `maintenanceFrom`. A window that ends before it starts runs overnight. Returned as `HH:MM:SS`, or null when no window is set.
 	MaintenanceTo *string `pulumi:"maintenanceTo"`
@@ -269,7 +271,7 @@ type heartbeatState struct {
 	ServerTimezone *string `pulumi:"serverTimezone"`
 	// Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Sms *bool `pulumi:"sms"`
-	// A sort value you can set through the API. The dashboard doesn't use it to order heartbeats.
+	// A sort value you can set through the API.
 	SortIndex *int `pulumi:"sortIndex"`
 	// The heartbeat's current status. `paused`: The heartbeat is paused. 'pending': The first request hasn't arrived yet. 'maintenance': The heartbeat is in its maintenance window. 'up': There's no open incident. 'validating': Requests arrive again, and the open incident resolves once the recovery period passes. 'down': A request didn't arrive in time or reported a failure.
 	Status *string `pulumi:"status"`
@@ -283,6 +285,8 @@ type heartbeatState struct {
 	UpdatedAt *string `pulumi:"updatedAt"`
 	// The unique URL your service requests to report a heartbeat. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Url *string `pulumi:"url"`
+	// Link to this heartbeat's page in the Better Stack web app.
+	WebUrl *string `pulumi:"webUrl"`
 }
 
 type HeartbeatState struct {
@@ -306,7 +310,7 @@ type HeartbeatState struct {
 	MaintenanceDays pulumi.StringArrayInput
 	// Start time of the daily maintenance window, like `01:00`. We don't check the heartbeat during the window. Returned as `HH:MM:SS`, or null when no window is set.
 	MaintenanceFrom pulumi.StringPtrInput
-	// Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+	// Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
 	MaintenanceTimezone pulumi.StringPtrInput
 	// End time of the daily maintenance window, like `03:00`. Required with `maintenanceFrom`. A window that ends before it starts runs overnight. Returned as `HH:MM:SS`, or null when no window is set.
 	MaintenanceTo pulumi.StringPtrInput
@@ -326,7 +330,7 @@ type HeartbeatState struct {
 	ServerTimezone pulumi.StringPtrInput
 	// Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Sms pulumi.BoolPtrInput
-	// A sort value you can set through the API. The dashboard doesn't use it to order heartbeats.
+	// A sort value you can set through the API.
 	SortIndex pulumi.IntPtrInput
 	// The heartbeat's current status. `paused`: The heartbeat is paused. 'pending': The first request hasn't arrived yet. 'maintenance': The heartbeat is in its maintenance window. 'up': There's no open incident. 'validating': Requests arrive again, and the open incident resolves once the recovery period passes. 'down': A request didn't arrive in time or reported a failure.
 	Status pulumi.StringPtrInput
@@ -340,6 +344,8 @@ type HeartbeatState struct {
 	UpdatedAt pulumi.StringPtrInput
 	// The unique URL your service requests to report a heartbeat. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Url pulumi.StringPtrInput
+	// Link to this heartbeat's page in the Better Stack web app.
+	WebUrl pulumi.StringPtrInput
 }
 
 func (HeartbeatState) ElementType() reflect.Type {
@@ -365,7 +371,7 @@ type heartbeatArgs struct {
 	MaintenanceDays []string `pulumi:"maintenanceDays"`
 	// Start time of the daily maintenance window, like `01:00`. We don't check the heartbeat during the window. Returned as `HH:MM:SS`, or null when no window is set.
 	MaintenanceFrom *string `pulumi:"maintenanceFrom"`
-	// Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+	// Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
 	MaintenanceTimezone *string `pulumi:"maintenanceTimezone"`
 	// End time of the daily maintenance window, like `03:00`. Required with `maintenanceFrom`. A window that ends before it starts runs overnight. Returned as `HH:MM:SS`, or null when no window is set.
 	MaintenanceTo *string `pulumi:"maintenanceTo"`
@@ -383,7 +389,7 @@ type heartbeatArgs struct {
 	ServerTimezone *string `pulumi:"serverTimezone"`
 	// Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Sms *bool `pulumi:"sms"`
-	// A sort value you can set through the API. The dashboard doesn't use it to order heartbeats.
+	// A sort value you can set through the API.
 	SortIndex *int `pulumi:"sortIndex"`
 	// Team that owns this heartbeat, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
@@ -411,7 +417,7 @@ type HeartbeatArgs struct {
 	MaintenanceDays pulumi.StringArrayInput
 	// Start time of the daily maintenance window, like `01:00`. We don't check the heartbeat during the window. Returned as `HH:MM:SS`, or null when no window is set.
 	MaintenanceFrom pulumi.StringPtrInput
-	// Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+	// Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
 	MaintenanceTimezone pulumi.StringPtrInput
 	// End time of the daily maintenance window, like `03:00`. Required with `maintenanceFrom`. A window that ends before it starts runs overnight. Returned as `HH:MM:SS`, or null when no window is set.
 	MaintenanceTo pulumi.StringPtrInput
@@ -429,7 +435,7 @@ type HeartbeatArgs struct {
 	ServerTimezone pulumi.StringPtrInput
 	// Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Sms pulumi.BoolPtrInput
-	// A sort value you can set through the API. The dashboard doesn't use it to order heartbeats.
+	// A sort value you can set through the API.
 	SortIndex pulumi.IntPtrInput
 	// Team that owns this heartbeat, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
@@ -574,7 +580,7 @@ func (o HeartbeatOutput) MaintenanceFrom() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Heartbeat) pulumi.StringPtrOutput { return v.MaintenanceFrom }).(pulumi.StringPtrOutput)
 }
 
-// Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+// Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
 func (o HeartbeatOutput) MaintenanceTimezone() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Heartbeat) pulumi.StringPtrOutput { return v.MaintenanceTimezone }).(pulumi.StringPtrOutput)
 }
@@ -624,7 +630,7 @@ func (o HeartbeatOutput) Sms() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Heartbeat) pulumi.BoolOutput { return v.Sms }).(pulumi.BoolOutput)
 }
 
-// A sort value you can set through the API. The dashboard doesn't use it to order heartbeats.
+// A sort value you can set through the API.
 func (o HeartbeatOutput) SortIndex() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Heartbeat) pulumi.IntPtrOutput { return v.SortIndex }).(pulumi.IntPtrOutput)
 }
@@ -657,6 +663,11 @@ func (o HeartbeatOutput) UpdatedAt() pulumi.StringOutput {
 // The unique URL your service requests to report a heartbeat. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 func (o HeartbeatOutput) Url() pulumi.StringOutput {
 	return o.ApplyT(func(v *Heartbeat) pulumi.StringOutput { return v.Url }).(pulumi.StringOutput)
+}
+
+// Link to this heartbeat's page in the Better Stack web app.
+func (o HeartbeatOutput) WebUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v *Heartbeat) pulumi.StringOutput { return v.WebUrl }).(pulumi.StringOutput)
 }
 
 type HeartbeatArrayOutput struct{ *pulumi.OutputState }

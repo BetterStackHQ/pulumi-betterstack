@@ -17,7 +17,7 @@ provider "betterstack" {
 }
 
 resource "betterstack_firewall" "example" {
-  name    = "example"
+  name    = "web"
   team_id = "t123"
 }
 ```
@@ -27,7 +27,10 @@ resource "betterstack_firewall" "example" {
 ### Required
 
 - `name` (String) The firewall's name, unique in your organization.
-- `team_id` (String, Forces replacement) The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+
+### Optional
+
+- `team_id` (String, Forces replacement) The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
 
 ### Read-Only
 

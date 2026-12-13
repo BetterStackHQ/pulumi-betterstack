@@ -554,14 +554,14 @@ public class Collector extends com.pulumi.resources.CustomResource {
         return this.sourceId;
     }
     /**
-     * The collector&#39;s status, worked out from its hosts, one of &#39;pending&#39;, &#39;up&#39;, &#39;degraded&#39;, &#39;unknown&#39;, &#39;partially_up&#39;, &#39;unsupported_version&#39; or &#39;down&#39;.
+     * The collector&#39;s status, one of &#39;pending&#39;, &#39;up&#39;, &#39;degraded&#39;, &#39;unknown&#39;, &#39;partially_up&#39;, &#39;unsupported_version&#39; or &#39;down&#39;.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The collector&#39;s status, worked out from its hosts, one of &#39;pending&#39;, &#39;up&#39;, &#39;degraded&#39;, &#39;unknown&#39;, &#39;partially_up&#39;, &#39;unsupported_version&#39; or &#39;down&#39;.
+     * @return The collector&#39;s status, one of &#39;pending&#39;, &#39;up&#39;, &#39;degraded&#39;, &#39;unknown&#39;, &#39;partially_up&#39;, &#39;unsupported_version&#39; or &#39;down&#39;.
      * 
      */
     public Output<String> status() {

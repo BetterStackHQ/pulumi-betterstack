@@ -192,14 +192,14 @@ public final class ExplorationQueryArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The sources the query reads, either the name of a &#39;source&#39; variable, such as &#39;source&#39;, or `source:` followed by specific sources, each a table name or `&lt;source_id&gt;:&lt;type&gt;`, such as `source:1729445:exceptions` for one source&#39;s errors. Defaults to &#39;source&#39; on create.
+     * The sources the query reads, as a &#39;source&#39; variable&#39;s name such as &#39;source&#39;, or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source&#39;s events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to &#39;source&#39; on create.
      * 
      */
     @Import(name="sourceVariable")
     private @Nullable Output<String> sourceVariable;
 
     /**
-     * @return The sources the query reads, either the name of a &#39;source&#39; variable, such as &#39;source&#39;, or `source:` followed by specific sources, each a table name or `&lt;source_id&gt;:&lt;type&gt;`, such as `source:1729445:exceptions` for one source&#39;s errors. Defaults to &#39;source&#39; on create.
+     * @return The sources the query reads, as a &#39;source&#39; variable&#39;s name such as &#39;source&#39;, or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source&#39;s events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to &#39;source&#39; on create.
      * 
      */
     public Optional<Output<String>> sourceVariable() {
@@ -629,7 +629,7 @@ public final class ExplorationQueryArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param sourceVariable The sources the query reads, either the name of a &#39;source&#39; variable, such as &#39;source&#39;, or `source:` followed by specific sources, each a table name or `&lt;source_id&gt;:&lt;type&gt;`, such as `source:1729445:exceptions` for one source&#39;s errors. Defaults to &#39;source&#39; on create.
+         * @param sourceVariable The sources the query reads, as a &#39;source&#39; variable&#39;s name such as &#39;source&#39;, or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source&#39;s events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to &#39;source&#39; on create.
          * 
          * @return builder
          * 
@@ -640,7 +640,7 @@ public final class ExplorationQueryArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param sourceVariable The sources the query reads, either the name of a &#39;source&#39; variable, such as &#39;source&#39;, or `source:` followed by specific sources, each a table name or `&lt;source_id&gt;:&lt;type&gt;`, such as `source:1729445:exceptions` for one source&#39;s errors. Defaults to &#39;source&#39; on create.
+         * @param sourceVariable The sources the query reads, as a &#39;source&#39; variable&#39;s name such as &#39;source&#39;, or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source&#39;s events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to &#39;source&#39; on create.
          * 
          * @return builder
          * 

@@ -113,7 +113,7 @@ class GetCertificateResult:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Any:
+    def metadata(self) -> Mapping[str, _builtins.str]:
         return pulumi.get(self, "metadata")
 
     @_builtins.property

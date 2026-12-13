@@ -19,7 +19,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = new betterstack.MySQL("example", {
- *     name: "example",
+ *     name: "web-db",
  *     type: "MY1",
  *     teamId: "t123",
  * });
@@ -112,7 +112,7 @@ export class MySQL extends pulumi.CustomResource {
     /**
      * Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      */
-    declare public readonly metadata: pulumi.Output<any>;
+    declare public readonly metadata: pulumi.Output<{[key: string]: string}>;
     /**
      * The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't 'destroyed' or 'failed'.
      */
@@ -150,7 +150,7 @@ export class MySQL extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly statusMessage: pulumi.Output<string>;
     /**
-     * The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+     * The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
      */
     declare public readonly teamId: pulumi.Output<string>;
     /**
@@ -214,9 +214,6 @@ export class MySQL extends pulumi.CustomResource {
             const args = argsOrState as MySQLArgs | undefined;
             if (args?.name === undefined && !opts.urn) {
                 throw new Error("Missing required property 'name'");
-            }
-            if (args?.teamId === undefined && !opts.urn) {
-                throw new Error("Missing required property 'teamId'");
             }
             if (args?.type === undefined && !opts.urn) {
                 throw new Error("Missing required property 'type'");
@@ -309,7 +306,7 @@ export interface MySQLState {
     /**
      * Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      */
-    metadata?: any | undefined;
+    metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't 'destroyed' or 'failed'.
      */
@@ -347,7 +344,7 @@ export interface MySQLState {
      */
     statusMessage?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+     * The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
@@ -395,7 +392,7 @@ export interface MySQLArgs {
     /**
      * Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      */
-    metadata?: any | undefined;
+    metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't 'destroyed' or 'failed'.
      */
@@ -421,9 +418,9 @@ export interface MySQLArgs {
      */
     sqlRequirePrimaryKey?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+     * The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
      */
-    teamId: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
     /**
      * The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
      */

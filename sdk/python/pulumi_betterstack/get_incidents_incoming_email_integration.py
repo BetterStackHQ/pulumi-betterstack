@@ -198,7 +198,7 @@ class GetIncidentsIncomingEmailIntegrationResult:
     @pulumi.getter(name="escalationPolicyId")
     def escalation_policy_id(self) -> _builtins.str:
         """
-        ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         """
         return pulumi.get(self, "escalation_policy_id")
 

@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = new betterstack.ClickHouse("example", {
- *     name: "example",
+ *     name: "web-analytics",
  *     type: "CH1",
  *     teamId: "t123",
  * });
@@ -82,7 +82,7 @@ export class ClickHouseScheduledSnapshot extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly lastRunAt: pulumi.Output<string>;
     /**
-     * The ID of the server that runs the instance.
+     * The ID of the server the schedule's snapshots are taken from.
      */
     declare public /*out*/ readonly serverId: pulumi.Output<string>;
     /**
@@ -150,7 +150,7 @@ export interface ClickHouseScheduledSnapshotState {
      */
     lastRunAt?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the server that runs the instance.
+     * The ID of the server the schedule's snapshots are taken from.
      */
     serverId?: pulumi.Input<string | undefined>;
     /**

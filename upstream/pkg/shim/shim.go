@@ -156,7 +156,7 @@ func Enums() []Enum {
 		{"betterstack_incidents_linear_integration", "linear_priority", []string{"no_priority", "urgent", "high", "medium", "low"}},
 		{"betterstack_incidents_new_relic_integration", "alerting_rule", []string{"alert", "alert_and_warn"}},
 		{"betterstack_incidents_outgoing_pagerduty_integration", "severity", []string{"info", "warning", "error", "critical"}},
-		{"betterstack_incidents_outgoing_webhook_integration", "metadata_api_version", []string{"v2", "v3"}},
+		{"betterstack_incidents_outgoing_webhook_integration", "metadata_api_version", []string{"v2", "v3", "v4"}},
 		{"betterstack_incidents_outgoing_webhook_integration", "trigger_type", []string{"incident_change", "on_call_change", "monitor_change"}},
 		{"betterstack_kafka", "term", []string{"monthly", "annual"}},
 		{"betterstack_kafka_topic", "cleanup_policy", []string{"delete", "compact", "compact_delete"}},

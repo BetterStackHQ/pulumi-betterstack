@@ -20,6 +20,7 @@ import java.util.Objects;
 public final class GetSourceResult {
     private List<String> blockedMetrics;
     private String cluster;
+    private String collectorId;
     private List<String> connectedSourceIds;
     private String createdAt;
     private GetSourceCustomBucket customBucket;
@@ -61,6 +62,9 @@ public final class GetSourceResult {
     }
     public String cluster() {
         return this.cluster;
+    }
+    public String collectorId() {
+        return this.collectorId;
     }
     public List<String> connectedSourceIds() {
         return this.connectedSourceIds;
@@ -176,6 +180,7 @@ public final class GetSourceResult {
     public static final class Builder {
         private List<String> blockedMetrics;
         private String cluster;
+        private String collectorId;
         private List<String> connectedSourceIds;
         private String createdAt;
         private GetSourceCustomBucket customBucket;
@@ -215,6 +220,7 @@ public final class GetSourceResult {
     	      Objects.requireNonNull(defaults);
     	      this.blockedMetrics = defaults.blockedMetrics;
     	      this.cluster = defaults.cluster;
+    	      this.collectorId = defaults.collectorId;
     	      this.connectedSourceIds = defaults.connectedSourceIds;
     	      this.createdAt = defaults.createdAt;
     	      this.customBucket = defaults.customBucket;
@@ -268,6 +274,14 @@ public final class GetSourceResult {
               throw new MissingRequiredPropertyException("GetSourceResult", "cluster");
             }
             this.cluster = cluster;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder collectorId(String collectorId) {
+            if (collectorId == null) {
+              throw new MissingRequiredPropertyException("GetSourceResult", "collectorId");
+            }
+            this.collectorId = collectorId;
             return this;
         }
         @CustomType.Setter
@@ -564,6 +578,7 @@ public final class GetSourceResult {
             final var _resultValue = new GetSourceResult();
             _resultValue.blockedMetrics = blockedMetrics;
             _resultValue.cluster = cluster;
+            _resultValue.collectorId = collectorId;
             _resultValue.connectedSourceIds = connectedSourceIds;
             _resultValue.createdAt = createdAt;
             _resultValue.customBucket = customBucket;

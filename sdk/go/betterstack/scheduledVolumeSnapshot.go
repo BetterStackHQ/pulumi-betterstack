@@ -37,7 +37,7 @@ import (
 //				return err
 //			}
 //			exampleNetwork, err := betterstack.NewNetwork(ctx, "example", &betterstack.NetworkArgs{
-//				Name:           pulumi.String("example"),
+//				Name:           pulumi.String("internal"),
 //				IpPrefix:       pulumi.String("10.0.0.0"),
 //				IpPrefixLength: pulumi.Int(16),
 //				TeamId:         pulumi.String("t123"),
@@ -61,7 +61,7 @@ import (
 //				return err
 //			}
 //			exampleVolume, err := betterstack.NewVolume(ctx, "example", &betterstack.VolumeArgs{
-//				Name:     pulumi.String("example"),
+//				Name:     pulumi.String("pvc-1769fb8d-6be3-4b70-810e-21004154a69b"),
 //				SizeGb:   pulumi.Int(10),
 //				ServerId: exampleServer.ID(),
 //			})
@@ -70,7 +70,7 @@ import (
 //			}
 //			_, err = betterstack.NewScheduledVolumeSnapshot(ctx, "example", &betterstack.ScheduledVolumeSnapshotArgs{
 //				VolumeId:  exampleVolume.ID(),
-//				Frequency: pulumi.String(betterstack.ScheduledVolumeSnapshotFrequencyHourly),
+//				Frequency: pulumi.String(betterstack.ScheduledVolumeSnapshotFrequencyDaily),
 //			})
 //			if err != nil {
 //				return err

@@ -9,9 +9,9 @@ import com.betterstack.pulumi.outputs.GetKubernetesNodePoolTaint;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
-import java.lang.Object;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 @CustomType
@@ -30,7 +30,7 @@ public final class GetKubernetesNodePoolResult {
      * @return The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
      * 
      */
-    private Object labels;
+    private Map<String,String> labels;
     /**
      * @return The node pool&#39;s name, unique among the cluster&#39;s node pools.
      * 
@@ -62,7 +62,7 @@ public final class GetKubernetesNodePoolResult {
      */
     private String serverType;
     /**
-     * @return The node pool&#39;s state. The node pool is ready when the cluster is &#39;running&#39; and every worker of the node pool is &#39;ready&#39;. &#39;active&#39;: The node pool isn&#39;t changing size. The node pool&#39;s workers can still be joining or being replaced. `scaling`: We&#39;re adding or removing workers to reach `nodeCount`. Scaling happens after you change `nodeCount`, or when the node pool has more or fewer workers than `nodeCount`. &#39;deleting&#39;: We&#39;re removing the node pool. &#39;destroyed&#39;: The node pool is deleted.
+     * @return The node pool&#39;s state. The node pool is ready when the cluster is &#39;running&#39; and every worker of the node pool is &#39;ready&#39;. &#39;active&#39;: The node pool isn&#39;t changing size. The node pool&#39;s workers can still be joining or being replaced. `scaling`: We&#39;re adding or removing workers to reach `nodeCount`. &#39;deleting&#39;: We&#39;re removing the node pool. &#39;destroyed&#39;: The node pool is deleted.
      * 
      */
     private String status;
@@ -96,7 +96,7 @@ public final class GetKubernetesNodePoolResult {
      * @return The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
      * 
      */
-    public Object labels() {
+    public Map<String,String> labels() {
         return this.labels;
     }
     /**
@@ -142,7 +142,7 @@ public final class GetKubernetesNodePoolResult {
         return this.serverType;
     }
     /**
-     * @return The node pool&#39;s state. The node pool is ready when the cluster is &#39;running&#39; and every worker of the node pool is &#39;ready&#39;. &#39;active&#39;: The node pool isn&#39;t changing size. The node pool&#39;s workers can still be joining or being replaced. `scaling`: We&#39;re adding or removing workers to reach `nodeCount`. Scaling happens after you change `nodeCount`, or when the node pool has more or fewer workers than `nodeCount`. &#39;deleting&#39;: We&#39;re removing the node pool. &#39;destroyed&#39;: The node pool is deleted.
+     * @return The node pool&#39;s state. The node pool is ready when the cluster is &#39;running&#39; and every worker of the node pool is &#39;ready&#39;. &#39;active&#39;: The node pool isn&#39;t changing size. The node pool&#39;s workers can still be joining or being replaced. `scaling`: We&#39;re adding or removing workers to reach `nodeCount`. &#39;deleting&#39;: We&#39;re removing the node pool. &#39;destroyed&#39;: The node pool is deleted.
      * 
      */
     public String status() {
@@ -174,7 +174,7 @@ public final class GetKubernetesNodePoolResult {
     public static final class Builder {
         private String id;
         private String kubernetesClusterId;
-        private Object labels;
+        private Map<String,String> labels;
         private String name;
         private Integer nodeCount;
         private List<GetKubernetesNodePoolNode> nodes;
@@ -218,7 +218,7 @@ public final class GetKubernetesNodePoolResult {
             return this;
         }
         @CustomType.Setter
-        public Builder labels(Object labels) {
+        public Builder labels(Map<String,String> labels) {
             if (labels == null) {
               throw new MissingRequiredPropertyException("GetKubernetesNodePoolResult", "labels");
             }

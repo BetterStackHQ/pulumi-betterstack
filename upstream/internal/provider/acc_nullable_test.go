@@ -50,7 +50,7 @@ func TestAccExplorationGroupCanBeClearedByRemovingTheAttribute(t *testing.T) {
 			return
 		}
 		switch {
-		case r.Method == http.MethodPost && r.URL.Path == "/api/v4/explorations":
+		case r.Method == http.MethodPost && r.URL.Path == "/api/v5/explorations":
 			var body map[string]interface{}
 			if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 				http.Error(w, "invalid create body", http.StatusBadRequest)
@@ -61,7 +61,7 @@ func TestAccExplorationGroupCanBeClearedByRemovingTheAttribute(t *testing.T) {
 				return
 			}
 			attrs = body
-		case r.Method == http.MethodPatch && r.URL.Path == "/api/v4/explorations/41":
+		case r.Method == http.MethodPatch && r.URL.Path == "/api/v5/explorations/41":
 			var body map[string]interface{}
 			if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 				http.Error(w, "invalid update body", http.StatusBadRequest)
@@ -77,8 +77,8 @@ func TestAccExplorationGroupCanBeClearedByRemovingTheAttribute(t *testing.T) {
 			for key, value := range update {
 				attrs[key] = value
 			}
-		case r.Method == http.MethodGet && r.URL.Path == "/api/v4/explorations/41":
-		case r.Method == http.MethodDelete && r.URL.Path == "/api/v4/explorations/41":
+		case r.Method == http.MethodGet && r.URL.Path == "/api/v5/explorations/41":
+		case r.Method == http.MethodDelete && r.URL.Path == "/api/v5/explorations/41":
 			w.WriteHeader(http.StatusNoContent)
 			return
 		default:
@@ -170,7 +170,7 @@ func TestAccAdoptionAndRegistrationRetainRemoteObjects(t *testing.T) {
 			_ = json.NewEncoder(w).Encode(map[string]interface{}{"data": map[string]interface{}{
 				"id": "77", "type": "jira_integration", "attributes": map[string]interface{}{"name": jiraName},
 			}})
-		case "/api/v2/releases":
+		case "/api/v4/releases":
 			if r.Method != http.MethodPost {
 				t.Errorf("unexpected release request: %s", r.Method)
 				w.WriteHeader(500)
@@ -187,14 +187,14 @@ func TestAccAdoptionAndRegistrationRetainRemoteObjects(t *testing.T) {
 			}
 			registrations++
 			// A bare object: one entry per registered release, with only its id and application_id.
-			w.Write([]byte(`{"version":"v1","applications":[7],"environment":["production"],"releases":[{"id":5,"application_id":7}]}`))
-		case "/api/v2/releases/5":
+			w.Write([]byte(`{"version":"v1","applications":["7"],"environment":["production"],"releases":[{"id":"5","application_id":"7"}]}`))
+		case "/api/v4/releases/5":
 			if r.Method != http.MethodGet {
 				t.Errorf("release history mutated by %s", r.Method)
 				w.WriteHeader(500)
 				return
 			}
-			w.Write([]byte(`{"data":{"id":"5","type":"release","attributes":{"version":"v1","application_id":7,"environments":["production","historic"]}}}`))
+			w.Write([]byte(`{"data":{"id":"5","type":"release","attributes":{"version":"v1","application_id":"7","environments":["production","historic"]}}}`))
 		default:
 			t.Errorf("unexpected lifecycle route %s %s", r.Method, r.URL.Path)
 			w.WriteHeader(404)
@@ -246,10 +246,10 @@ func TestAccServerFilledFieldReadsBackAfterUpdate(t *testing.T) {
 		mu.Lock()
 		defer mu.Unlock()
 		switch {
-		case r.Method == http.MethodPost && r.URL.Path == "/api/v3/alerts":
+		case r.Method == http.MethodPost && r.URL.Path == "/api/v5/alerts":
 			attrs = map[string]interface{}{}
 			fallthrough
-		case r.Method == http.MethodPatch && r.URL.Path == "/api/v3/alerts/51":
+		case r.Method == http.MethodPatch && r.URL.Path == "/api/v5/alerts/51":
 			var body map[string]interface{}
 			if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 				http.Error(w, "invalid body", http.StatusBadRequest)
@@ -264,8 +264,8 @@ func TestAccServerFilledFieldReadsBackAfterUpdate(t *testing.T) {
 					attrs["shown_interval"] = 10800
 				}
 			}
-		case r.Method == http.MethodGet && r.URL.Path == "/api/v3/alerts/51":
-		case r.Method == http.MethodDelete && r.URL.Path == "/api/v3/alerts/51":
+		case r.Method == http.MethodGet && r.URL.Path == "/api/v5/alerts/51":
+		case r.Method == http.MethodDelete && r.URL.Path == "/api/v5/alerts/51":
 			w.WriteHeader(http.StatusNoContent)
 			return
 		default:

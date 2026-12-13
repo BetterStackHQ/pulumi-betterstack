@@ -106,8 +106,6 @@ import (
 //
 // ```
 //
-// > You can send 'alerting_rule' on create and update, but responses don't return it.
-//
 // ## Import
 //
 // Import an existing Grafana integration by its ID. Get the ID via [List Grafana integrations](https://betterstack.com/docs/uptime/api/list-all-grafana-integrations/).

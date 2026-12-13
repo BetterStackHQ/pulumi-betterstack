@@ -370,14 +370,14 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn&#39;t set, which works as UTC. Defaults to `UTC`.
+     * The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn&#39;t set, which works as UTC. Defaults to `UTC`.
      * 
      */
     @Import(name="maintenanceTimezone")
     private @Nullable Output<String> maintenanceTimezone;
 
     /**
-     * @return The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn&#39;t set, which works as UTC. Defaults to `UTC`.
+     * @return The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn&#39;t set, which works as UTC. Defaults to `UTC`.
      * 
      */
     public Optional<Output<String>> maintenanceTimezone() {
@@ -819,6 +819,21 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.verifySsl);
     }
 
+    /**
+     * Link to this monitor&#39;s page in the Better Stack web app.
+     * 
+     */
+    @Import(name="webUrl")
+    private @Nullable Output<String> webUrl;
+
+    /**
+     * @return Link to this monitor&#39;s page in the Better Stack web app.
+     * 
+     */
+    public Optional<Output<String>> webUrl() {
+        return Optional.ofNullable(this.webUrl);
+    }
+
     private MonitorState() {}
 
     private MonitorState(MonitorState $) {
@@ -875,6 +890,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         this.updatedAt = $.updatedAt;
         this.url = $.url;
         this.verifySsl = $.verifySsl;
+        this.webUrl = $.webUrl;
     }
 
     public static Builder builder() {
@@ -1419,7 +1435,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maintenanceTimezone The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn&#39;t set, which works as UTC. Defaults to `UTC`.
+         * @param maintenanceTimezone The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn&#39;t set, which works as UTC. Defaults to `UTC`.
          * 
          * @return builder
          * 
@@ -1430,7 +1446,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maintenanceTimezone The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn&#39;t set, which works as UTC. Defaults to `UTC`.
+         * @param maintenanceTimezone The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn&#39;t set, which works as UTC. Defaults to `UTC`.
          * 
          * @return builder
          * 
@@ -2086,6 +2102,27 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder verifySsl(Boolean verifySsl) {
             return verifySsl(Output.of(verifySsl));
+        }
+
+        /**
+         * @param webUrl Link to this monitor&#39;s page in the Better Stack web app.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder webUrl(@Nullable Output<String> webUrl) {
+            $.webUrl = webUrl;
+            return this;
+        }
+
+        /**
+         * @param webUrl Link to this monitor&#39;s page in the Better Stack web app.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder webUrl(String webUrl) {
+            return webUrl(Output.of(webUrl));
         }
 
         public MonitorState build() {

@@ -153,7 +153,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string MysqlId;
         /// <summary>
-        /// The ID of the server that runs the instance's primary. Changes when the instance fails over.
+        /// The ID of the server the schedule's snapshots are taken from.
         /// </summary>
         public readonly string ServerId;
         /// <summary>

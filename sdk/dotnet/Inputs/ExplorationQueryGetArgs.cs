@@ -115,7 +115,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<string>? QueryType { get; set; }
 
         /// <summary>
-        /// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `&lt;source_id&gt;:&lt;type&gt;`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
+        /// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to 'source' on create.
         /// </summary>
         [Input("sourceVariable")]
         public Input<string>? SourceVariable { get; set; }

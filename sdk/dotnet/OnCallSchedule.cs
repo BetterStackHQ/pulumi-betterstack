@@ -118,6 +118,12 @@ namespace Pulumi.BetterStack
         [Output("useExistingSlackGroup")]
         public Output<bool> UseExistingSlackGroup { get; private set; } = null!;
 
+        /// <summary>
+        /// Link to this schedule's page in the Better Stack web app.
+        /// </summary>
+        [Output("webUrl")]
+        public Output<string> WebUrl { get; private set; } = null!;
+
 
         /// <summary>
         /// Create a OnCallSchedule resource with the given unique name, arguments, and options.
@@ -268,6 +274,12 @@ namespace Pulumi.BetterStack
         /// </summary>
         [Input("useExistingSlackGroup")]
         public Input<bool>? UseExistingSlackGroup { get; set; }
+
+        /// <summary>
+        /// Link to this schedule's page in the Better Stack web app.
+        /// </summary>
+        [Input("webUrl")]
+        public Input<string>? WebUrl { get; set; }
 
         public OnCallScheduleState()
         {

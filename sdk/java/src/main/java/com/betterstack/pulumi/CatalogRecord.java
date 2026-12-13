@@ -184,8 +184,6 @@ import javax.annotation.Nullable;
  * 
  * This object lives under a parent collection, so its parent is part of its address.
  * 
- * &gt; A value is `{type: &#34;String&#34;, value: &#34;...&#34;}` or a reference to an item in the organization. Write a reference as `{type: &lt;ItemType&gt;, item_id: &lt;id&gt;}`, or look the item up with `{type:, name:}` or `{type: &#34;User&#34;, email:}`. Responses always return `{type:, item_id:, name:}`, plus `email` for a User. A reference&#39;s type is one of `User`, `Team`, `EscalationPolicy`, `OnCallSchedule`, `Monitor`, `SlackIntegration`, `LinearIntegration`, `JiraIntegration`, `MicrosoftTeamsIntegration`, `ZapierZap`, `OutgoingWebhook`, `PagerDutyIntegration` or `Source`. In requests and responses, a user&#39;s `itemId` is &#39;u123&#39; or their e-mail, and a team&#39;s is &#39;t123&#39;. Get a user&#39;s ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team&#39;s ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
- * 
  * ## Import
  * 
  * Import an existing catalog record by its ID as `catalog_relation_id/id`. Get the ID via [List catalog records](https://betterstack.com/docs/uptime/api/list-all-catalog-records/).

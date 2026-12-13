@@ -61,7 +61,7 @@ export interface GetReservedIpResult {
     /**
      * Your own tags, as string keys and values. At most 10.
      */
-    readonly metadata: any;
+    readonly metadata: {[key: string]: string};
     /**
      * The reserved IP's name, unique in the organization.
      */

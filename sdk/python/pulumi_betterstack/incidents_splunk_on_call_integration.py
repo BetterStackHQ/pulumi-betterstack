@@ -232,8 +232,6 @@ class IncidentsSplunkOnCallIntegration(pulumi.CustomResource):
             notify_alongside_primary_responder=False)
         ```
 
-        > Updating or deleting a Splunk On-Call integration with the ID of an outgoing webhook integration acts on that webhook. Use only IDs from [List Splunk On-Call integrations](https://betterstack.com/docs/uptime/api/list-all-splunk-on-call-integrations/).
-
         ## Import
 
         Import an existing Splunk On-Call integration by its ID. Get the ID via [List Splunk On-Call integrations](https://betterstack.com/docs/uptime/api/list-all-splunk-on-call-integrations/).
@@ -283,8 +281,6 @@ class IncidentsSplunkOnCallIntegration(pulumi.CustomResource):
             url="https://alert.victorops.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/database",
             notify_alongside_primary_responder=False)
         ```
-
-        > Updating or deleting a Splunk On-Call integration with the ID of an outgoing webhook integration acts on that webhook. Use only IDs from [List Splunk On-Call integrations](https://betterstack.com/docs/uptime/api/list-all-splunk-on-call-integrations/).
 
         ## Import
 

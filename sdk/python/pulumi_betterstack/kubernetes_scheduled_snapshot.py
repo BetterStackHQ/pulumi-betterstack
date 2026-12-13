@@ -72,7 +72,7 @@ class _KubernetesScheduledSnapshotState:
         :param pulumi.Input[Union[_builtins.str, 'KubernetesScheduledSnapshotFrequency']] frequency: How often to create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the Kubernetes cluster. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] last_run_at: When the schedule last created a snapshot, or null until the schedule first runs.
-        :param pulumi.Input[_builtins.str] server_id: The ID of the server that runs the cluster's control plane.
+        :param pulumi.Input[_builtins.str] server_id: The ID of the server the schedule's snapshots are taken from.
         :param pulumi.Input[_builtins.str] updated_at: When the schedule was last updated.
         """
         if created_at is not None:
@@ -140,7 +140,7 @@ class _KubernetesScheduledSnapshotState:
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the server that runs the cluster's control plane.
+        The ID of the server the schedule's snapshots are taken from.
         """
         return pulumi.get(self, "server_id")
 
@@ -180,11 +180,11 @@ class KubernetesScheduledSnapshot(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.KubernetesCluster("example",
-            name="example",
+            name="bookstore-k8s",
             team_id="t123")
         example_kubernetes_scheduled_snapshot = betterstack.KubernetesScheduledSnapshot("example",
             kubernetes_cluster_id=example.id,
-            frequency=betterstack.KubernetesScheduledSnapshotFrequency.HOURLY)
+            frequency=betterstack.KubernetesScheduledSnapshotFrequency.DAILY)
         ```
 
         This object lives under a parent collection, so its parent is part of its address.
@@ -221,11 +221,11 @@ class KubernetesScheduledSnapshot(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.KubernetesCluster("example",
-            name="example",
+            name="bookstore-k8s",
             team_id="t123")
         example_kubernetes_scheduled_snapshot = betterstack.KubernetesScheduledSnapshot("example",
             kubernetes_cluster_id=example.id,
-            frequency=betterstack.KubernetesScheduledSnapshotFrequency.HOURLY)
+            frequency=betterstack.KubernetesScheduledSnapshotFrequency.DAILY)
         ```
 
         This object lives under a parent collection, so its parent is part of its address.
@@ -304,7 +304,7 @@ class KubernetesScheduledSnapshot(pulumi.CustomResource):
         :param pulumi.Input[Union[_builtins.str, 'KubernetesScheduledSnapshotFrequency']] frequency: How often to create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
         :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the Kubernetes cluster. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] last_run_at: When the schedule last created a snapshot, or null until the schedule first runs.
-        :param pulumi.Input[_builtins.str] server_id: The ID of the server that runs the cluster's control plane.
+        :param pulumi.Input[_builtins.str] server_id: The ID of the server the schedule's snapshots are taken from.
         :param pulumi.Input[_builtins.str] updated_at: When the schedule was last updated.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -355,7 +355,7 @@ class KubernetesScheduledSnapshot(pulumi.CustomResource):
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the server that runs the cluster's control plane.
+        The ID of the server the schedule's snapshots are taken from.
         """
         return pulumi.get(self, "server_id")
 

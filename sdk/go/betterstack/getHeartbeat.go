@@ -88,6 +88,7 @@ type LookupHeartbeatResult struct {
 	TeamWait            int                             `pulumi:"teamWait"`
 	UpdatedAt           string                          `pulumi:"updatedAt"`
 	Url                 string                          `pulumi:"url"`
+	WebUrl              string                          `pulumi:"webUrl"`
 }
 
 func LookupHeartbeatOutput(ctx *pulumi.Context, args LookupHeartbeatOutputArgs, opts ...pulumi.InvokeOption) LookupHeartbeatResultOutput {
@@ -232,6 +233,10 @@ func (o LookupHeartbeatResultOutput) UpdatedAt() pulumi.StringOutput {
 
 func (o LookupHeartbeatResultOutput) Url() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupHeartbeatResult) string { return v.Url }).(pulumi.StringOutput)
+}
+
+func (o LookupHeartbeatResultOutput) WebUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupHeartbeatResult) string { return v.WebUrl }).(pulumi.StringOutput)
 }
 
 func init() {

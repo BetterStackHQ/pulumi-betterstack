@@ -52,7 +52,7 @@ export interface GetCertificateResult {
     readonly fingerprint: string;
     readonly id: string;
     readonly lastIssuedAt: string;
-    readonly metadata: any;
+    readonly metadata: {[key: string]: string};
     readonly name: string;
     readonly notValidAfter: string;
     readonly notValidBefore: string;

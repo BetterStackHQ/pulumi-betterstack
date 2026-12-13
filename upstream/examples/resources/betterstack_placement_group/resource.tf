@@ -3,7 +3,7 @@ provider "betterstack" {
 }
 
 resource "betterstack_placement_group" "example" {
-  name           = "example"
+  name           = "db-spread"
   placement_type = "spread"
   team_id        = "t123"
 }

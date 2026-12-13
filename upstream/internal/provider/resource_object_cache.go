@@ -10,9 +10,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/boolplanmodifier"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/dynamicplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64default"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/setplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
@@ -27,6 +27,7 @@ import (
 var _ resource.Resource = &ObjectCacheResource{}
 var _ resource.ResourceWithConfigure = &ObjectCacheResource{}
 var _ resource.ResourceWithImportState = &ObjectCacheResource{}
+var _ resource.ResourceWithUpgradeState = &ObjectCacheResource{}
 var _ resource.ResourceWithModifyPlan = &ObjectCacheResource{}
 
 type ObjectCacheResource struct {
@@ -50,7 +51,7 @@ type ObjectCacheModel struct {
 	Fsync                  types.Bool    `tfsdk:"fsync"`
 	ListingCacheTtlSeconds types.Int64   `tfsdk:"listing_cache_ttl_seconds"`
 	MaxCapacityGb          types.Int64   `tfsdk:"max_capacity_gb"`
-	Metadata               types.Dynamic `tfsdk:"metadata"`
+	Metadata               types.Map     `tfsdk:"metadata"`
 	Name                   types.String  `tfsdk:"name"`
 	NetworkIds             types.Set     `tfsdk:"network_ids"`
 	PlacementGroupId       types.String  `tfsdk:"placement_group_id"`
@@ -347,10 +348,17 @@ func (r *ObjectCacheResource) Metadata(ctx context.Context, req resource.Metadat
 	resp.TypeName = req.ProviderTypeName + "_object_cache"
 }
 
+func (r *ObjectCacheResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
+	var resp resource.SchemaResponse
+	r.Schema(ctx, resource.SchemaRequest{}, &resp)
+	return typedStateUpgraders(ctx, resp.Schema, nil)
+}
+
 func (r *ObjectCacheResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description:         "An S3-compatible cache in front of your buckets at another storage provider. The object cache serves reads from fast local disks and passes writes on to the original buckets.",
 		MarkdownDescription: "An S3-compatible cache in front of your buckets at another storage provider. The object cache serves reads from fast local disks and passes writes on to the original buckets.",
+		Version:             1,
 		Attributes: map[string]schema.Attribute{
 			"id":                        schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"buckets":                   schema.ListNestedAttribute{Required: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"name": schema.StringAttribute{Optional: true, Computed: true, Description: "The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to origin_bucket.", MarkdownDescription: "The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to `origin_bucket`."}, "origin_endpoint": schema.StringAttribute{Required: true, Description: "The HTTPS URL of your storage provider's S3 endpoint, such as https://s3.eu-central-1.amazonaws.com. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment.", MarkdownDescription: "The HTTPS URL of your storage provider's S3 endpoint, such as `https://s3.eu-central-1.amazonaws.com`. Must use a hostname, not an IP address. Can't have credentials, a path, a query or a fragment."}, "origin_bucket": schema.StringAttribute{Required: true, Description: "The name of the bucket at your storage provider, at most 255 characters."}, "origin_prefix": schema.StringAttribute{Optional: true, Computed: true, Description: "A folder in the bucket at your storage provider to serve as the whole bucket, such as tenant-a/. Clients see only the objects under it. Leave it out to serve the whole bucket.", MarkdownDescription: "A folder in the bucket at your storage provider to serve as the whole bucket, such as `tenant-a/`. Clients see only the objects under it. Leave it out to serve the whole bucket."}, "origin_region": schema.StringAttribute{Optional: true, Computed: true, Description: "The region of your storage provider, such as us-east-1 or auto. Defaults to us-east-1.", MarkdownDescription: "The region of your storage provider, such as `us-east-1` or `auto`. Defaults to `us-east-1`."}, "origin_force_path_style": schema.BoolAttribute{Optional: true, Computed: true, Description: "Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to true.", MarkdownDescription: "Whether we send the bucket name in the URL path to your storage provider, instead of in the hostname. Defaults to `true`."}, "origin_access_key_id": schema.StringAttribute{Required: true, Description: "The access key ID for your storage provider.", Sensitive: true}, "origin_secret_access_key": schema.StringAttribute{Required: true, Description: "The secret key for your storage provider.", Sensitive: true}}}, Description: "The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys."},
@@ -364,7 +372,7 @@ func (r *ObjectCacheResource) Schema(ctx context.Context, req resource.SchemaReq
 			"fsync":                     schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true), Description: "Whether a write waits until your storage provider has stored the object. With false, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later.", MarkdownDescription: "Whether a write waits until your storage provider has stored the object. With `false`, a write is confirmed once the object cache has saved it to its own disk, and the object is uploaded to your storage provider later."},
 			"listing_cache_ttl_seconds": schema.Int64Attribute{Optional: true, Computed: true, Default: int64default.StaticInt64(0), Description: "How long we keep a bucket listing in the cache, in seconds, from 0 to 86400. 0 turns listing caching off.", MarkdownDescription: "How long we keep a bucket listing in the cache, in seconds, from 0 to 86400. `0` turns listing caching off."},
 			"max_capacity_gb":           schema.Int64Attribute{Optional: true, Computed: true, Description: "The cache space to use, in GB, from 10 to usable_cache_gb.", MarkdownDescription: "The cache space to use, in GB, from 10 to `usable_cache_gb`.", PlanModifiers: []planmodifier.Int64{int64planmodifier.UseStateForUnknown()}},
-			"metadata":                  schema.DynamicAttribute{Optional: true, Computed: true, Description: "Your own tags, as string keys and values. At most 10. An update replaces every tag.", PlanModifiers: []planmodifier.Dynamic{dynamicplanmodifier.UseStateForUnknown()}},
+			"metadata":                  schema.MapAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "Your own tags, as string keys and values. At most 10. An update replaces every tag.", PlanModifiers: []planmodifier.Map{mapplanmodifier.UseStateForUnknown()}},
 			"name":                      schema.StringAttribute{Required: true, Description: "The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't failed or destroyed.", MarkdownDescription: "The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't `failed` or `destroyed`."},
 			"network_ids":               schema.SetAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "The IDs of the networks attached to the object cache.", PlanModifiers: []planmodifier.Set{setplanmodifier.UseStateForUnknown()}},
 			"placement_group_id":        schema.StringAttribute{Optional: true, Description: "The ID of your placement group the object cache was created in, or null when the object cache is in none. Can't be changed after the object cache is created.", MarkdownDescription: "The ID of your placement group the object cache was created in, or `null` when the object cache is in none. Can't be changed after the object cache is created.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_object_cache"}}},
@@ -372,7 +380,7 @@ func (r *ObjectCacheResource) Schema(ctx context.Context, req resource.SchemaReq
 			"public_ipv4":               schema.BoolAttribute{Optional: true, Computed: true, Description: "Whether the object cache has a public IPv4 address. Can't be changed after the object cache is created.", PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown(), replaceWarningBool{boolplanmodifier.RequiresReplaceIfConfigured(), "betterstack_object_cache"}}},
 			"status":                    schema.StringAttribute{Computed: true, Description: "The object cache's state.\n\n- provisioning: We're starting the object cache.\n- running: The object cache is ready.\n- degraded: Part of the object cache isn't working. status_message says why. An original bucket that is down leaves the object cache running.\n- rescaling: We're changing the object cache's type. The rescale is done when the object cache is running with the new type. When the object cache turns degraded, the rescale didn't finish.\n- failed: We couldn't create the object cache. status_message says why. Create a new one instead.\n- destroyed: The object cache is deleted.", MarkdownDescription: "The object cache's state.\n\n- `provisioning`: We're starting the object cache.\n- `running`: The object cache is ready.\n- `degraded`: Part of the object cache isn't working. `status_message` says why. An original bucket that is down leaves the object cache `running`.\n- `rescaling`: We're changing the object cache's type. The rescale is done when the object cache is `running` with the new `type`. When the object cache turns `degraded`, the rescale didn't finish.\n- `failed`: We couldn't create the object cache. `status_message` says why. Create a new one instead.\n- `destroyed`: The object cache is deleted."},
 			"status_message":            schema.StringAttribute{Computed: true, Description: "Why the object cache failed or is degraded, or null when there's nothing to report.", MarkdownDescription: "Why the object cache failed or is `degraded`, or `null` when there's nothing to report."},
-			"team_id":                   schema.StringAttribute{Required: true, Description: "The ID of the team that owns the object cache. Can't be changed after the object cache is created.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_object_cache"}}},
+			"team_id":                   schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the team that owns the object cache. Defaults to the provider's team_id. Required when the provider has none. Can't be changed after the object cache is created.", MarkdownDescription: "The ID of the team that owns the object cache. Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the object cache is created.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_object_cache"}}},
 			"term":                      schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString("monthly"), Description: "The billing term. A change applies at once, from monthly to annual or back. Billing ends the current term and starts the new one.\n\n- monthly: Billed each month.\n- annual: Paid for a year at a time.", MarkdownDescription: "The billing term. A change applies at once, from `monthly` to `annual` or back. Billing ends the current term and starts the new one.\n\n- `monthly`: Billed each month.\n- `annual`: Paid for a year at a time.", Validators: []validator.String{stringvalidator.OneOf("monthly", "annual")}},
 			"type":                      schema.StringAttribute{Required: true, Description: "The object cache's type, such as OP100.", MarkdownDescription: "The object cache's type, such as `OP100`."},
 			"updated_at":                schema.StringAttribute{Computed: true, Description: "When the object cache was last updated."},
@@ -447,13 +455,13 @@ func (r *ObjectCacheResource) body(ctx context.Context, m ObjectCacheModel) map[
 	}
 	if !m.TeamId.IsNull() && !m.TeamId.IsUnknown() {
 		body["team_id"] = m.TeamId.ValueString()
+	} else if team := r.client.tenants["team_id"]; team != "" {
+		body["team_id"] = team
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -485,12 +493,10 @@ func (r *ObjectCacheResource) bodyForUpdate(ctx context.Context, m ObjectCacheMo
 	if !m.Term.IsNull() && !m.Term.IsUnknown() {
 		body["term"] = m.Term.ValueString()
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -668,17 +674,15 @@ func populateObjectCache(ctx context.Context, m *ObjectCacheModel, attrs map[str
 	if v, ok := stringFromAPI(attrs["team_id"]); ok {
 		m.TeamId = types.StringValue(v)
 	}
-	if raw, ok := attrs["metadata"]; ok && raw != nil {
-		var prior interface{}
-		if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-			if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-				prior, _ = tftypesToAPI(tv)
+	if raw, ok := attrs["metadata"].(map[string]interface{}); ok {
+		vals := make(map[string]string, len(raw))
+		for k, e := range raw {
+			if ev, ok := stringFromAPI(e); ok {
+				vals[k] = ev
 			}
 		}
-		raw = mergeAPIRead(raw, prior, apiValueShape{})
-		if dv, err := types.DynamicType.ValueFromTerraform(ctx, dynamicFromAPI(raw)); err == nil {
-			m.Metadata = dv.(types.Dynamic)
-		}
+		mv, _ := types.MapValueFrom(ctx, types.StringType, vals)
+		m.Metadata = mv
 	}
 }
 
@@ -772,6 +776,8 @@ func (r *ObjectCacheResource) Delete(ctx context.Context, req resource.DeleteReq
 var objectCacheKeptOnRemoval = []string{"firewall_ids", "max_capacity_gb", "metadata", "network_ids"}
 
 func (r *ObjectCacheResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	refuseUnnamedTeam(ctx, req, resp, r.client, "object cache")
+	refuseMissingTeam(ctx, req, resp, r.client, "object cache")
 	refuseSeedChange(ctx, req, resp, "buckets", "betterstack_object_cache_bucket")
 	warnKeptOnRemoval(ctx, "betterstack_object_cache", req, resp, objectCacheKeptOnRemoval)
 }

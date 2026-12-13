@@ -72,8 +72,6 @@ import * as utilities from "./utilities";
  *
  * > Sending 'metadata' when you create or update a monitor, heartbeat or integration replaces all of its metadata keys, including keys set here. Edit an object's metadata either here or through its 'metadata' field, not both.
  *
- * > A value is `{type: "String", value: "..."}` or a reference to an item in the organization. An item is looked up by `{type: <ItemType>, item_id: <id>}`, `{type:, name:}` or `{type: "User", email:}`. Every response returns a reference as `{type:, item_id:, name:}`, plus `email` for a User. A reference's type is one of `User`, `Team`, `EscalationPolicy`, `OnCallSchedule`, `Monitor`, `SlackIntegration`, `LinearIntegration`, `JiraIntegration`, `MicrosoftTeamsIntegration`, `ZapierZap`, `OutgoingWebhook`, `PagerDutyIntegration` or `Source`. A team's `itemId` is its ID starting with 't', such as 't123', and is accepted the same way.
- *
  * ## Import
  *
  * Import an existing metadata by its ID. Get the ID from the matching get function, which finds it by `ownerType`, `ownerId` or `key`.

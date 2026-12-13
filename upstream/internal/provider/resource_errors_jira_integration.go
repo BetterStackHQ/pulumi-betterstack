@@ -75,7 +75,7 @@ func expandErrorsJiraIntegrationApplications(ctx context.Context, o types.Object
 	o.As(ctx, &m, basetypes.ObjectAsOptions{})
 	out := map[string]interface{}{}
 	if !m.ApplicationId.IsNull() && !m.ApplicationId.IsUnknown() {
-		out["application_id"] = idToAPI(m.ApplicationId.ValueString())
+		out["application_id"] = m.ApplicationId.ValueString()
 	}
 	if !m.Environments.IsNull() && !m.Environments.IsUnknown() {
 		var vals []string

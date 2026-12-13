@@ -54,7 +54,7 @@ namespace Pulumi.BetterStack
         public Output<string> CreatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the key, such as `ssh-ed25519`, which is the first word of `PublicKey`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+        /// The type of the key, such as `ssh-ed25519`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
         /// </summary>
         [Output("keyType")]
         public Output<string> KeyType { get; private set; } = null!;
@@ -63,7 +63,7 @@ namespace Pulumi.BetterStack
         /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
         [Output("metadata")]
-        public Output<object> Metadata { get; private set; } = null!;
+        public Output<ImmutableDictionary<string, string>> Metadata { get; private set; } = null!;
 
         /// <summary>
         /// One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
@@ -84,7 +84,7 @@ namespace Pulumi.BetterStack
         public Output<string> Slug { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        /// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `TeamId`. Required when the provider has none.
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
@@ -142,11 +142,17 @@ namespace Pulumi.BetterStack
 
     public sealed class SshKeyArgs : global::Pulumi.ResourceArgs
     {
+        [Input("metadata")]
+        private InputMap<string>? _metadata;
+
         /// <summary>
         /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
-        [Input("metadata")]
-        public Input<object>? Metadata { get; set; }
+        public InputMap<string> Metadata
+        {
+            get => _metadata ?? (_metadata = new InputMap<string>());
+            set => _metadata = value;
+        }
 
         /// <summary>
         /// One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
@@ -173,10 +179,10 @@ namespace Pulumi.BetterStack
         public Input<string> Slug { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        /// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `TeamId`. Required when the provider has none.
         /// </summary>
-        [Input("teamId", required: true)]
-        public Input<string> TeamId { get; set; } = null!;
+        [Input("teamId")]
+        public Input<string>? TeamId { get; set; }
 
         public SshKeyArgs()
         {
@@ -193,16 +199,22 @@ namespace Pulumi.BetterStack
         public Input<string>? CreatedAt { get; set; }
 
         /// <summary>
-        /// The type of the key, such as `ssh-ed25519`, which is the first word of `PublicKey`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+        /// The type of the key, such as `ssh-ed25519`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
         /// </summary>
         [Input("keyType")]
         public Input<string>? KeyType { get; set; }
 
+        [Input("metadata")]
+        private InputMap<string>? _metadata;
+
         /// <summary>
         /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
-        [Input("metadata")]
-        public Input<object>? Metadata { get; set; }
+        public InputMap<string> Metadata
+        {
+            get => _metadata ?? (_metadata = new InputMap<string>());
+            set => _metadata = value;
+        }
 
         /// <summary>
         /// One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
@@ -229,7 +241,7 @@ namespace Pulumi.BetterStack
         public Input<string>? Slug { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        /// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `TeamId`. Required when the provider has none.
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }

@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetMySQL(ctx, &betterstack.LookupMySQLArgs{
-//				Name: pulumi.StringRef("example"),
+//				Name: pulumi.StringRef("web-db"),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -59,34 +59,34 @@ type LookupMySQLArgs struct {
 
 // A collection of values returned by getMySQL.
 type LookupMySQLResult struct {
-	AvailableEngineVersions []string         `pulumi:"availableEngineVersions"`
-	CreatedAt               string           `pulumi:"createdAt"`
-	DefaultTimeZone         string           `pulumi:"defaultTimeZone"`
-	DeletionProtection      bool             `pulumi:"deletionProtection"`
-	Endpoint                GetMySQLEndpoint `pulumi:"endpoint"`
-	EnginePatchVersion      string           `pulumi:"enginePatchVersion"`
-	EngineVersion           string           `pulumi:"engineVersion"`
-	FirewallIds             []string         `pulumi:"firewallIds"`
-	Id                      string           `pulumi:"id"`
-	LatestSnapshotAt        string           `pulumi:"latestSnapshotAt"`
-	MaxAllowedPacket        int              `pulumi:"maxAllowedPacket"`
-	MaxConnections          int              `pulumi:"maxConnections"`
-	Members                 []GetMySQLMember `pulumi:"members"`
-	Metadata                interface{}      `pulumi:"metadata"`
-	Name                    string           `pulumi:"name"`
-	NetworkIds              []string         `pulumi:"networkIds"`
-	PublicAccess            bool             `pulumi:"publicAccess"`
-	ReadOnly                bool             `pulumi:"readOnly"`
-	ReplicaCount            int              `pulumi:"replicaCount"`
-	SqlMode                 string           `pulumi:"sqlMode"`
-	SqlRequirePrimaryKey    bool             `pulumi:"sqlRequirePrimaryKey"`
-	Status                  string           `pulumi:"status"`
-	StatusMessage           string           `pulumi:"statusMessage"`
-	TeamId                  string           `pulumi:"teamId"`
-	Term                    string           `pulumi:"term"`
-	Type                    string           `pulumi:"type"`
-	UpdatedAt               string           `pulumi:"updatedAt"`
-	UsableDiskGb            int              `pulumi:"usableDiskGb"`
+	AvailableEngineVersions []string          `pulumi:"availableEngineVersions"`
+	CreatedAt               string            `pulumi:"createdAt"`
+	DefaultTimeZone         string            `pulumi:"defaultTimeZone"`
+	DeletionProtection      bool              `pulumi:"deletionProtection"`
+	Endpoint                GetMySQLEndpoint  `pulumi:"endpoint"`
+	EnginePatchVersion      string            `pulumi:"enginePatchVersion"`
+	EngineVersion           string            `pulumi:"engineVersion"`
+	FirewallIds             []string          `pulumi:"firewallIds"`
+	Id                      string            `pulumi:"id"`
+	LatestSnapshotAt        string            `pulumi:"latestSnapshotAt"`
+	MaxAllowedPacket        int               `pulumi:"maxAllowedPacket"`
+	MaxConnections          int               `pulumi:"maxConnections"`
+	Members                 []GetMySQLMember  `pulumi:"members"`
+	Metadata                map[string]string `pulumi:"metadata"`
+	Name                    string            `pulumi:"name"`
+	NetworkIds              []string          `pulumi:"networkIds"`
+	PublicAccess            bool              `pulumi:"publicAccess"`
+	ReadOnly                bool              `pulumi:"readOnly"`
+	ReplicaCount            int               `pulumi:"replicaCount"`
+	SqlMode                 string            `pulumi:"sqlMode"`
+	SqlRequirePrimaryKey    bool              `pulumi:"sqlRequirePrimaryKey"`
+	Status                  string            `pulumi:"status"`
+	StatusMessage           string            `pulumi:"statusMessage"`
+	TeamId                  string            `pulumi:"teamId"`
+	Term                    string            `pulumi:"term"`
+	Type                    string            `pulumi:"type"`
+	UpdatedAt               string            `pulumi:"updatedAt"`
+	UsableDiskGb            int               `pulumi:"usableDiskGb"`
 }
 
 func LookupMySQLOutput(ctx *pulumi.Context, args LookupMySQLOutputArgs, opts ...pulumi.InvokeOption) LookupMySQLResultOutput {
@@ -172,8 +172,8 @@ func (o LookupMySQLResultOutput) Members() GetMySQLMemberArrayOutput {
 	return o.ApplyT(func(v LookupMySQLResult) []GetMySQLMember { return v.Members }).(GetMySQLMemberArrayOutput)
 }
 
-func (o LookupMySQLResultOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v LookupMySQLResult) interface{} { return v.Metadata }).(pulumi.AnyOutput)
+func (o LookupMySQLResultOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupMySQLResult) map[string]string { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 func (o LookupMySQLResultOutput) Name() pulumi.StringOutput {

@@ -490,14 +490,14 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+     * The address visitors open the page at.
      * 
      */
     @Import(name="publicUrl")
     private @Nullable Output<String> publicUrl;
 
     /**
-     * @return The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+     * @return The address visitors open the page at.
      * 
      */
     public Optional<Output<String>> publicUrl() {
@@ -610,14 +610,14 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+     * Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
      * 
      */
     @Import(name="timezone")
     private @Nullable Output<String> timezone;
 
     /**
-     * @return Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+     * @return Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
      * 
      */
     public Optional<Output<String>> timezone() {
@@ -1447,7 +1447,7 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicUrl The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+         * @param publicUrl The address visitors open the page at.
          * 
          * @return builder
          * 
@@ -1458,7 +1458,7 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicUrl The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+         * @param publicUrl The address visitors open the page at.
          * 
          * @return builder
          * 
@@ -1645,7 +1645,7 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param timezone Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+         * @param timezone Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
          * 
          * @return builder
          * 
@@ -1656,7 +1656,7 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param timezone Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+         * @param timezone Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
          * 
          * @return builder
          * 

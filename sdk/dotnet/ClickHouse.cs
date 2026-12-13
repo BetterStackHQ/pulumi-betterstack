@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
     /// {
     ///     var example = new BetterStack.ClickHouse("example", new()
     ///     {
-    ///         Name = "example",
+    ///         Name = "web-analytics",
     ///         Type = "CH1",
     ///         TeamId = "t123",
     ///     });
@@ -111,7 +111,7 @@ namespace Pulumi.BetterStack
         /// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         /// </summary>
         [Output("metadata")]
-        public Output<object> Metadata { get; private set; } = null!;
+        public Output<ImmutableDictionary<string, string>> Metadata { get; private set; } = null!;
 
         /// <summary>
         /// The instance's name, at most 255 characters. Must be unique among your organization's ClickHouse instances that aren't 'destroyed' or 'failed'.
@@ -132,7 +132,7 @@ namespace Pulumi.BetterStack
         public Output<bool> PublicAccess { get; private set; } = null!;
 
         /// <summary>
-        /// The instance's state. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': The instance works, but needs attention. `StatusMessage` says why. 'rescaling': We're changing the type. When the change doesn't complete, the instance returns to 'running' with a `StatusMessage`. 'upgrading': We're upgrading the ClickHouse version. The upgrade is done when the instance is 'running' on the new `EngineVersion`. When the instance is 'running' on the old version with a `StatusMessage`, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. The instance is 'running' again once ClickHouse responds to queries. 'failed': The instance couldn't be created or recovered. A failed instance stays in this state. 'destroyed': The instance is deleted.
+        /// The instance's state. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': The instance works, but needs attention. `StatusMessage` says why. 'rescaling': We're changing the type. When the change doesn't complete, the instance returns to 'running' with a `StatusMessage`. 'upgrading': We're upgrading the ClickHouse version. The upgrade is done when the instance is 'running' on the new `EngineVersion`. When the instance is 'running' on the old version with a `StatusMessage`, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. 'failed': The instance couldn't be created or recovered. A failed instance stays in this state. 'destroyed': The instance is deleted.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -144,7 +144,7 @@ namespace Pulumi.BetterStack
         public Output<string> StatusMessage { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+        /// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `TeamId`. Required when the provider has none. Can't be changed after the instance is created.
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
@@ -250,11 +250,17 @@ namespace Pulumi.BetterStack
             set => _firewallIds = value;
         }
 
+        [Input("metadata")]
+        private InputMap<string>? _metadata;
+
         /// <summary>
         /// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         /// </summary>
-        [Input("metadata")]
-        public Input<object>? Metadata { get; set; }
+        public InputMap<string> Metadata
+        {
+            get => _metadata ?? (_metadata = new InputMap<string>());
+            set => _metadata = value;
+        }
 
         /// <summary>
         /// The instance's name, at most 255 characters. Must be unique among your organization's ClickHouse instances that aren't 'destroyed' or 'failed'.
@@ -281,10 +287,10 @@ namespace Pulumi.BetterStack
         public Input<bool>? PublicAccess { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+        /// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `TeamId`. Required when the provider has none. Can't be changed after the instance is created.
         /// </summary>
-        [Input("teamId", required: true)]
-        public Input<string> TeamId { get; set; } = null!;
+        [Input("teamId")]
+        public Input<string>? TeamId { get; set; }
 
         /// <summary>
         /// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
@@ -390,11 +396,17 @@ namespace Pulumi.BetterStack
             set => _members = value;
         }
 
+        [Input("metadata")]
+        private InputMap<string>? _metadata;
+
         /// <summary>
         /// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
         /// </summary>
-        [Input("metadata")]
-        public Input<object>? Metadata { get; set; }
+        public InputMap<string> Metadata
+        {
+            get => _metadata ?? (_metadata = new InputMap<string>());
+            set => _metadata = value;
+        }
 
         /// <summary>
         /// The instance's name, at most 255 characters. Must be unique among your organization's ClickHouse instances that aren't 'destroyed' or 'failed'.
@@ -421,7 +433,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? PublicAccess { get; set; }
 
         /// <summary>
-        /// The instance's state. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': The instance works, but needs attention. `StatusMessage` says why. 'rescaling': We're changing the type. When the change doesn't complete, the instance returns to 'running' with a `StatusMessage`. 'upgrading': We're upgrading the ClickHouse version. The upgrade is done when the instance is 'running' on the new `EngineVersion`. When the instance is 'running' on the old version with a `StatusMessage`, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. The instance is 'running' again once ClickHouse responds to queries. 'failed': The instance couldn't be created or recovered. A failed instance stays in this state. 'destroyed': The instance is deleted.
+        /// The instance's state. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': The instance works, but needs attention. `StatusMessage` says why. 'rescaling': We're changing the type. When the change doesn't complete, the instance returns to 'running' with a `StatusMessage`. 'upgrading': We're upgrading the ClickHouse version. The upgrade is done when the instance is 'running' on the new `EngineVersion`. When the instance is 'running' on the old version with a `StatusMessage`, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. 'failed': The instance couldn't be created or recovered. A failed instance stays in this state. 'destroyed': The instance is deleted.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -433,7 +445,7 @@ namespace Pulumi.BetterStack
         public Input<string>? StatusMessage { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+        /// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `TeamId`. Required when the provider has none. Can't be changed after the instance is created.
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }

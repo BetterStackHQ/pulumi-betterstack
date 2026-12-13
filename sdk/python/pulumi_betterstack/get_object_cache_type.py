@@ -79,7 +79,7 @@ class GetObjectCacheTypeResult:
     @pulumi.getter(name="usableCacheGb")
     def usable_cache_gb(self) -> _builtins.int:
         """
-        The cache space on NVMe disks, in GB.
+        The cache space, in GB.
         """
         return pulumi.get(self, "usable_cache_gb")
 

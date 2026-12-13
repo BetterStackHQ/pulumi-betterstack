@@ -193,7 +193,7 @@ type Collector struct {
 	SourceGroupId pulumi.StringPtrOutput `pulumi:"sourceGroupId"`
 	// ID of the source the collector sends data to.
 	SourceId pulumi.StringOutput `pulumi:"sourceId"`
-	// The collector's status, worked out from its hosts, one of 'pending', 'up', 'degraded', 'unknown', 'partially_up', 'unsupported_version' or 'down'.
+	// The collector's status, one of 'pending', 'up', 'degraded', 'unknown', 'partially_up', 'unsupported_version' or 'down'.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Team that owns the collector, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
@@ -299,7 +299,7 @@ type collectorState struct {
 	SourceGroupId *string `pulumi:"sourceGroupId"`
 	// ID of the source the collector sends data to.
 	SourceId *string `pulumi:"sourceId"`
-	// The collector's status, worked out from its hosts, one of 'pending', 'up', 'degraded', 'unknown', 'partially_up', 'unsupported_version' or 'down'.
+	// The collector's status, one of 'pending', 'up', 'degraded', 'unknown', 'partially_up', 'unsupported_version' or 'down'.
 	Status *string `pulumi:"status"`
 	// Team that owns the collector, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
@@ -366,7 +366,7 @@ type CollectorState struct {
 	SourceGroupId pulumi.StringPtrInput
 	// ID of the source the collector sends data to.
 	SourceId pulumi.StringPtrInput
-	// The collector's status, worked out from its hosts, one of 'pending', 'up', 'degraded', 'unknown', 'partially_up', 'unsupported_version' or 'down'.
+	// The collector's status, one of 'pending', 'up', 'degraded', 'unknown', 'partially_up', 'unsupported_version' or 'down'.
 	Status pulumi.StringPtrInput
 	// Team that owns the collector, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
@@ -703,7 +703,7 @@ func (o CollectorOutput) SourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Collector) pulumi.StringOutput { return v.SourceId }).(pulumi.StringOutput)
 }
 
-// The collector's status, worked out from its hosts, one of 'pending', 'up', 'degraded', 'unknown', 'partially_up', 'unsupported_version' or 'down'.
+// The collector's status, one of 'pending', 'up', 'degraded', 'unknown', 'partially_up', 'unsupported_version' or 'down'.
 func (o CollectorOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Collector) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

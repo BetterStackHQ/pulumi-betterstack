@@ -27,13 +27,16 @@ class GetSourceResult:
     """
     A collection of values returned by getSource.
     """
-    def __init__(__self__, blocked_metrics=None, cluster=None, connected_source_ids=None, created_at=None, custom_bucket=None, data_region=None, deletion_protection=None, gcp_metrics_filters=None, id=None, ingesting_host=None, ingesting_paused=None, installation_guide_url=None, live_tail_pattern=None, live_tail_pattern_spans=None, logs_retention=None, metrics_retention=None, name=None, parent_source_id=None, platform=None, query_collections=None, scrape_frequency_secs=None, scrape_request_basic_auth_password=None, scrape_request_basic_auth_user=None, scrape_request_headers=None, scrape_urls=None, service_fields=None, skip_ssl_verify=None, source_group_id=None, source_types=None, table_name=None, team_id=None, team_name=None, token=None, updated_at=None, vrl_transformation_logs=None, vrl_transformation_spans=None):
+    def __init__(__self__, blocked_metrics=None, cluster=None, collector_id=None, connected_source_ids=None, created_at=None, custom_bucket=None, data_region=None, deletion_protection=None, gcp_metrics_filters=None, id=None, ingesting_host=None, ingesting_paused=None, installation_guide_url=None, live_tail_pattern=None, live_tail_pattern_spans=None, logs_retention=None, metrics_retention=None, name=None, parent_source_id=None, platform=None, query_collections=None, scrape_frequency_secs=None, scrape_request_basic_auth_password=None, scrape_request_basic_auth_user=None, scrape_request_headers=None, scrape_urls=None, service_fields=None, skip_ssl_verify=None, source_group_id=None, source_types=None, table_name=None, team_id=None, team_name=None, token=None, updated_at=None, vrl_transformation_logs=None, vrl_transformation_spans=None):
         if blocked_metrics and not isinstance(blocked_metrics, list):
             raise TypeError("Expected argument 'blocked_metrics' to be a list")
         pulumi.set(__self__, "blocked_metrics", blocked_metrics)
         if cluster and not isinstance(cluster, str):
             raise TypeError("Expected argument 'cluster' to be a str")
         pulumi.set(__self__, "cluster", cluster)
+        if collector_id and not isinstance(collector_id, str):
+            raise TypeError("Expected argument 'collector_id' to be a str")
+        pulumi.set(__self__, "collector_id", collector_id)
         if connected_source_ids and not isinstance(connected_source_ids, list):
             raise TypeError("Expected argument 'connected_source_ids' to be a list")
         pulumi.set(__self__, "connected_source_ids", connected_source_ids)
@@ -146,6 +149,11 @@ class GetSourceResult:
     @pulumi.getter
     def cluster(self) -> _builtins.str:
         return pulumi.get(self, "cluster")
+
+    @_builtins.property
+    @pulumi.getter(name="collectorId")
+    def collector_id(self) -> _builtins.str:
+        return pulumi.get(self, "collector_id")
 
     @_builtins.property
     @pulumi.getter(name="connectedSourceIds")
@@ -326,6 +334,7 @@ class AwaitableGetSourceResult(GetSourceResult):
         return GetSourceResult(
             blocked_metrics=self.blocked_metrics,
             cluster=self.cluster,
+            collector_id=self.collector_id,
             connected_source_ids=self.connected_source_ids,
             created_at=self.created_at,
             custom_bucket=self.custom_bucket,
@@ -396,6 +405,7 @@ def get_source(id: Optional[_builtins.str] = None,
     return AwaitableGetSourceResult(
         blocked_metrics=pulumi.get(__ret__, 'blocked_metrics'),
         cluster=pulumi.get(__ret__, 'cluster'),
+        collector_id=pulumi.get(__ret__, 'collector_id'),
         connected_source_ids=pulumi.get(__ret__, 'connected_source_ids'),
         created_at=pulumi.get(__ret__, 'created_at'),
         custom_bucket=pulumi.get(__ret__, 'custom_bucket'),
@@ -463,6 +473,7 @@ def get_source_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None
     return __ret__.apply(lambda __response__: GetSourceResult(
         blocked_metrics=pulumi.get(__response__, 'blocked_metrics'),
         cluster=pulumi.get(__response__, 'cluster'),
+        collector_id=pulumi.get(__response__, 'collector_id'),
         connected_source_ids=pulumi.get(__response__, 'connected_source_ids'),
         created_at=pulumi.get(__response__, 'created_at'),
         custom_bucket=pulumi.get(__response__, 'custom_bucket'),

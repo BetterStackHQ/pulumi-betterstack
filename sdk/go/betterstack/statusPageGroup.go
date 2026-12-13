@@ -86,7 +86,7 @@ type StatusPageGroup struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
 	OrganizationId pulumi.StringOutput `pulumi:"organizationId"`
-	// Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
+	// Display order among the organization's status page groups. Lower values come first.
 	SortIndex pulumi.IntPtrOutput `pulumi:"sortIndex"`
 	// When the status page group was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -131,7 +131,7 @@ type statusPageGroupState struct {
 	Name *string `pulumi:"name"`
 	// Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
 	OrganizationId *string `pulumi:"organizationId"`
-	// Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
+	// Display order among the organization's status page groups. Lower values come first.
 	SortIndex *int `pulumi:"sortIndex"`
 	// When the status page group was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -144,7 +144,7 @@ type StatusPageGroupState struct {
 	Name pulumi.StringPtrInput
 	// Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
 	OrganizationId pulumi.StringPtrInput
-	// Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
+	// Display order among the organization's status page groups. Lower values come first.
 	SortIndex pulumi.IntPtrInput
 	// When the status page group was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -159,7 +159,7 @@ type statusPageGroupArgs struct {
 	Name string `pulumi:"name"`
 	// Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
 	OrganizationId *string `pulumi:"organizationId"`
-	// Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
+	// Display order among the organization's status page groups. Lower values come first.
 	SortIndex *int `pulumi:"sortIndex"`
 }
 
@@ -169,7 +169,7 @@ type StatusPageGroupArgs struct {
 	Name pulumi.StringInput
 	// Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
 	OrganizationId pulumi.StringPtrInput
-	// Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
+	// Display order among the organization's status page groups. Lower values come first.
 	SortIndex pulumi.IntPtrInput
 }
 
@@ -275,7 +275,7 @@ func (o StatusPageGroupOutput) OrganizationId() pulumi.StringOutput {
 	return o.ApplyT(func(v *StatusPageGroup) pulumi.StringOutput { return v.OrganizationId }).(pulumi.StringOutput)
 }
 
-// Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
+// Display order among the organization's status page groups. Lower values come first.
 func (o StatusPageGroupOutput) SortIndex() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *StatusPageGroup) pulumi.IntPtrOutput { return v.SortIndex }).(pulumi.IntPtrOutput)
 }

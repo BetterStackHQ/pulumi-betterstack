@@ -10,9 +10,9 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
-import java.lang.Object;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import javax.annotation.Nullable;
 
 /**
@@ -43,7 +43,7 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var example = new Otlp("example", OtlpArgs.builder()
- *             .name("example")
+ *             .name("metrics-to-telemetry")
  *             .endpoint("https://otlp.example.com")
  *             .resourceTypes("server")
  *             .teamId("t123")
@@ -113,14 +113,14 @@ public class Otlp extends com.pulumi.resources.CustomResource {
      * The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren&#39;t allowed. An update replaces all headers. Responses show only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
-    @Export(name="headers", refs={Object.class}, tree="[0]")
-    private Output<Object> headers;
+    @Export(name="headers", refs={Map.class,String.class}, tree="[0,1,1]")
+    private Output<Map<String,String>> headers;
 
     /**
      * @return The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren&#39;t allowed. An update replaces all headers. Responses show only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
-    public Output<Object> headers() {
+    public Output<Map<String,String>> headers() {
         return this.headers;
     }
     /**
@@ -222,14 +222,14 @@ public class Otlp extends com.pulumi.resources.CustomResource {
         return this.status;
     }
     /**
-     * The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
      * 
      */
     @Export(name="teamId", refs={String.class}, tree="[0]")
     private Output<String> teamId;
 
     /**
-     * @return The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * @return The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
      * 
      */
     public Output<String> teamId() {

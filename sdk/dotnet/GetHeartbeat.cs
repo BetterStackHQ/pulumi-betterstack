@@ -163,6 +163,7 @@ namespace Pulumi.BetterStack
         public readonly int TeamWait;
         public readonly string UpdatedAt;
         public readonly string Url;
+        public readonly string WebUrl;
 
         [OutputConstructor]
         private GetHeartbeatResult(
@@ -220,7 +221,9 @@ namespace Pulumi.BetterStack
 
             string updatedAt,
 
-            string url)
+            string url,
+
+            string webUrl)
         {
             Call = call;
             CreatedAt = createdAt;
@@ -250,6 +253,7 @@ namespace Pulumi.BetterStack
             TeamWait = teamWait;
             UpdatedAt = updatedAt;
             Url = url;
+            WebUrl = webUrl;
         }
     }
 }

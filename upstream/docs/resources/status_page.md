@@ -63,7 +63,7 @@ resource "betterstack_status_page" "services" {
 
 - `company_name` (String) Company name shown on the page.
 - `subdomain` (String) Subdomain of the page's default address. Must be unique across Better Stack, up to 63 characters of letters, digits, dashes and underscores.
-- `timezone` (String) Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+- `timezone` (String) Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
 
 ### Optional
 
@@ -114,7 +114,7 @@ resource "betterstack_status_page" "services" {
   - `degraded`: A resource is degraded and none is down.
   - `downtime`: A resource is down.
   - `maintenance`: A resource is in maintenance and none is down or degraded.
-- `public_url` (String) The address visitors open the page at. The `custom_domain` when the page has one, otherwise the betterstack.com `subdomain`.
+- `public_url` (String) The address visitors open the page at.
 - `created_at` (String (RFC 3339)) When the status page was created.
 - `updated_at` (String (RFC 3339)) When the status page was last updated.
 
@@ -154,9 +154,9 @@ Optional:
   - `LogsChart`: Shows a dashboard chart, given in `chart_id`.
   - `CatalogReference`: Shows a catalog value, given in `catalog_reference`.
   - `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
-- `resource_id` (String) ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalog_reference` names a catalog value or whose `chart_id` names a dashboard chart.
-- `catalog_reference` (Attributes) For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `resource_id`. A `resource_id` sent along with it is ignored. `null` for every other type. (see [below for nested schema](#nestedatt--sections--resources--catalog_reference))
-- `chart_id` (String) For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `resource_id`, so a `resource_id` sent with `chart_id` is ignored. `null` for every other type.
+- `resource_id` (String) ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. A `LogsChart` resource shows the chart in `chart_id` instead, and a `CatalogReference` resource the value in `catalog_reference`. `resource_id` is `null` for both. A `resource_id` sent for either is refused.
+- `catalog_reference` (Attributes) For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. Send it in place of `resource_id`, and the value is found, or created if it doesn't exist yet. `null` for every other type. (see [below for nested schema](#nestedatt--sections--resources--catalog_reference))
+- `chart_id` (String) For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. `null` for every other type.
 - `public_name` (String) Name shown publicly. Required for a new resource.
 - `explanation` (String) Text shown to visitors in a tooltip next to the resource.
 - `widget_type` (String) How the resource is shown on the page.

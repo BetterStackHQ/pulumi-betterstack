@@ -201,6 +201,7 @@ namespace Pulumi.BetterStack
         public readonly string UpdatedAt;
         public readonly string Url;
         public readonly bool VerifySsl;
+        public readonly string WebUrl;
 
         [OutputConstructor]
         private GetMonitorResult(
@@ -310,7 +311,9 @@ namespace Pulumi.BetterStack
 
             string url,
 
-            bool verifySsl)
+            bool verifySsl,
+
+            string webUrl)
         {
             AuthPassword = authPassword;
             AuthUsername = authUsername;
@@ -366,6 +369,7 @@ namespace Pulumi.BetterStack
             UpdatedAt = updatedAt;
             Url = url;
             VerifySsl = verifySsl;
+            WebUrl = webUrl;
         }
     }
 }

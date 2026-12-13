@@ -124,8 +124,6 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * &gt; You can send &#39;alerting_rule&#39; on create and update, but responses don&#39;t return it.
- * 
  * ## Import
  * 
  * Import an existing Azure integration by its ID. Get the ID via [List Azure integrations](https://betterstack.com/docs/uptime/api/list-all-azure-integrations/).

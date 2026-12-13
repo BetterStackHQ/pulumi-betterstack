@@ -3,7 +3,7 @@ provider "betterstack" {
 }
 
 resource "betterstack_postgres" "example" {
-  name    = "example"
+  name    = "web-pgdb"
   type    = "PG1"
   team_id = "t123"
 }

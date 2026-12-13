@@ -46,14 +46,14 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var example = new Kafka("example", KafkaArgs.builder()
- *             .name("example")
+ *             .name("events-stream")
  *             .type("KA1")
  *             .teamId("t123")
  *             .build());
  * 
  *         var exampleKafkaUser = new KafkaUser("exampleKafkaUser", KafkaUserArgs.builder()
  *             .kafkaId(example.id())
- *             .username("example")
+ *             .username("app-writer")
  *             .build());
  * 
  *     }

@@ -3,12 +3,12 @@ provider "betterstack" {
 }
 
 resource "betterstack_mysql" "example" {
-  name    = "example"
+  name    = "web-db"
   type    = "MY1"
   team_id = "t123"
 }
 
 resource "betterstack_mysql_scheduled_snapshot" "example" {
   mysql_id  = betterstack_mysql.example.id
-  frequency = "hourly"
+  frequency = "daily"
 }

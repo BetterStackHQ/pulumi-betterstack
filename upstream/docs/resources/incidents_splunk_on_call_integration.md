@@ -50,8 +50,6 @@ resource "betterstack_incidents_splunk_on_call_integration" "only_when_a_policy_
 - `paused` (Boolean) Whether the integration is paused. A paused integration sends nothing to Splunk On-Call.
 - `team_name` (String) Name of the team that owns this integration.
 
--> Updating or deleting a Splunk On-Call integration with the ID of an outgoing webhook integration acts on that webhook. Use only IDs from [List Splunk On-Call integrations](https://betterstack.com/docs/uptime/api/list-all-splunk-on-call-integrations/).
-
 ## Import
 
 Import an existing Splunk On-Call integration by its ID. Get the ID via [List Splunk On-Call integrations](https://betterstack.com/docs/uptime/api/list-all-splunk-on-call-integrations/).

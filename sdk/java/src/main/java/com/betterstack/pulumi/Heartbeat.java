@@ -128,7 +128,7 @@ import javax.annotation.Nullable;
  *                 "sun")
  *             .maintenanceFrom("00:00:00")
  *             .maintenanceTo("06:00:00")
- *             .maintenanceTimezone("London")
+ *             .maintenanceTimezone("Europe/London")
  *             .build());
  * 
  *     }
@@ -290,14 +290,14 @@ public class Heartbeat extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.maintenanceFrom);
     }
     /**
-     * Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+     * Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
      * 
      */
     @Export(name="maintenanceTimezone", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> maintenanceTimezone;
 
     /**
-     * @return Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+     * @return Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
      * 
      */
     public Output<Optional<String>> maintenanceTimezone() {
@@ -430,14 +430,14 @@ public class Heartbeat extends com.pulumi.resources.CustomResource {
         return this.sms;
     }
     /**
-     * A sort value you can set through the API. The dashboard doesn&#39;t use it to order heartbeats.
+     * A sort value you can set through the API.
      * 
      */
     @Export(name="sortIndex", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> sortIndex;
 
     /**
-     * @return A sort value you can set through the API. The dashboard doesn&#39;t use it to order heartbeats.
+     * @return A sort value you can set through the API.
      * 
      */
     public Output<Optional<Integer>> sortIndex() {
@@ -526,6 +526,20 @@ public class Heartbeat extends com.pulumi.resources.CustomResource {
      */
     public Output<String> url() {
         return this.url;
+    }
+    /**
+     * Link to this heartbeat&#39;s page in the Better Stack web app.
+     * 
+     */
+    @Export(name="webUrl", refs={String.class}, tree="[0]")
+    private Output<String> webUrl;
+
+    /**
+     * @return Link to this heartbeat&#39;s page in the Better Stack web app.
+     * 
+     */
+    public Output<String> webUrl() {
+        return this.webUrl;
     }
 
     /**

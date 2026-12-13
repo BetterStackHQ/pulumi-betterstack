@@ -27,16 +27,16 @@ resource "betterstack_reserved_ip" "example" {
 ### Required
 
 - `type` (String, Forces replacement) Whether it's an IPv4 or an IPv6 address. Can't be changed after the reserved IP is created. Valid values: `ipv4`, `ipv6`.
-- `team_id` (String, Forces replacement) The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 
 ### Optional
 
-- `metadata` (Dynamic, Computed) Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+- `metadata` (Map of String, Computed) Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 - `name` (String) The reserved IP's name, unique in the organization.
 - `term` (String) The billing term. A change applies at once, from `monthly` to `annual` or back. Defaults to `monthly`.
   - `monthly`: Billed each month.
   - `annual`: Paid for a year at a time.
 - `ptr_record` (String) The reverse DNS name for the address. A `ptr_record` you send when you assign the address replaces this one while the address stays assigned.
+- `team_id` (String, Forces replacement) The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
 
 ### Read-Only
 

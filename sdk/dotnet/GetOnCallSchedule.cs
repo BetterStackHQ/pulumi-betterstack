@@ -145,6 +145,7 @@ namespace Pulumi.BetterStack
         public readonly string TeamId;
         public readonly string TeamName;
         public readonly bool UseExistingSlackGroup;
+        public readonly string WebUrl;
 
         [OutputConstructor]
         private GetOnCallScheduleResult(
@@ -166,7 +167,9 @@ namespace Pulumi.BetterStack
 
             string teamName,
 
-            bool useExistingSlackGroup)
+            bool useExistingSlackGroup,
+
+            string webUrl)
         {
             DefaultSchedule = defaultSchedule;
             Id = id;
@@ -178,6 +181,7 @@ namespace Pulumi.BetterStack
             TeamId = teamId;
             TeamName = teamName;
             UseExistingSlackGroup = useExistingSlackGroup;
+            WebUrl = webUrl;
         }
     }
 }

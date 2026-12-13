@@ -24,7 +24,7 @@ namespace Pulumi.BetterStack
     /// {
     ///     var example = new BetterStack.Postgres("example", new()
     ///     {
-    ///         Name = "example",
+    ///         Name = "web-pgdb",
     ///         Type = "PG1",
     ///         TeamId = "t123",
     ///     });
@@ -32,7 +32,7 @@ namespace Pulumi.BetterStack
     ///     var examplePostgresScheduledSnapshot = new BetterStack.PostgresScheduledSnapshot("example", new()
     ///     {
     ///         PostgresId = example.Id,
-    ///         Frequency = BetterStack.PostgresScheduledSnapshotFrequency.Hourly,
+    ///         Frequency = BetterStack.PostgresScheduledSnapshotFrequency.Daily,
     ///     });
     /// 
     /// });
@@ -76,7 +76,7 @@ namespace Pulumi.BetterStack
         public Output<string> PostgresId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the server that runs the instance's primary. Changes when the instance fails over.
+        /// The ID of the server the schedule's snapshots are taken from.
         /// </summary>
         [Output("serverId")]
         public Output<string> ServerId { get; private set; } = null!;
@@ -179,7 +179,7 @@ namespace Pulumi.BetterStack
         public Input<string>? PostgresId { get; set; }
 
         /// <summary>
-        /// The ID of the server that runs the instance's primary. Changes when the instance fails over.
+        /// The ID of the server the schedule's snapshots are taken from.
         /// </summary>
         [Input("serverId")]
         public Input<string>? ServerId { get; set; }

@@ -32,7 +32,7 @@ public final class GetStatusPageGroupResult {
      */
     private String organizationId;
     /**
-     * @return Display order among the organization&#39;s status page groups. Lower values come first. Writes also accept it as &#39;position&#39;.
+     * @return Display order among the organization&#39;s status page groups. Lower values come first.
      * 
      */
     private Integer sortIndex;
@@ -72,7 +72,7 @@ public final class GetStatusPageGroupResult {
         return this.organizationId;
     }
     /**
-     * @return Display order among the organization&#39;s status page groups. Lower values come first. Writes also accept it as &#39;position&#39;.
+     * @return Display order among the organization&#39;s status page groups. Lower values come first.
      * 
      */
     public Integer sortIndex() {

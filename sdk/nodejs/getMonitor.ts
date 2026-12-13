@@ -106,6 +106,7 @@ export interface GetMonitorResult {
     readonly updatedAt: string;
     readonly url: string;
     readonly verifySsl: boolean;
+    readonly webUrl: string;
 }
 /**
  * An uptime monitor that periodically checks a URL, host, or service and alerts on failures.

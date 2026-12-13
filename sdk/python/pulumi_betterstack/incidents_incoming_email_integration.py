@@ -58,7 +58,7 @@ class IncidentsIncomingEmailIntegrationArgs:
         :param pulumi.Input['IncidentsIncomingEmailIntegrationCauseFieldArgs'] cause_field: How to extract the incident cause from the e-mail that starts an incident. Defaults to the whole subject.
         :param pulumi.Input[_builtins.bool] critical_alert: Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input[_builtins.bool] email: Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
-        :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         :param pulumi.Input[Mapping[str, pulumi.Input['IncidentsIncomingEmailIntegrationMetadataArgs']]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] name: The name of the e-mail integration shown in the dashboard.
         :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgs']]] other_acknowledged_fields: Custom fields extracted from an e-mail that acknowledges an incident.
@@ -219,7 +219,7 @@ class IncidentsIncomingEmailIntegrationArgs:
     @pulumi.getter(name="escalationPolicyId")
     def escalation_policy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         """
         return pulumi.get(self, "escalation_policy_id")
 
@@ -489,7 +489,7 @@ class _IncidentsIncomingEmailIntegrationState:
         :param pulumi.Input[_builtins.bool] critical_alert: Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input[_builtins.bool] email: Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
         :param pulumi.Input[_builtins.str] email_address: The address to forward your e-mails to. E-mails sent to it open incidents.
-        :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         :param pulumi.Input[Mapping[str, pulumi.Input['IncidentsIncomingEmailIntegrationMetadataArgs']]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] name: The name of the e-mail integration shown in the dashboard.
         :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgs']]] other_acknowledged_fields: Custom fields extracted from an e-mail that acknowledges an incident.
@@ -684,7 +684,7 @@ class _IncidentsIncomingEmailIntegrationState:
     @pulumi.getter(name="escalationPolicyId")
     def escalation_policy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         """
         return pulumi.get(self, "escalation_policy_id")
 
@@ -1034,7 +1034,7 @@ class IncidentsIncomingEmailIntegration(pulumi.CustomResource):
         :param pulumi.Input[Union['IncidentsIncomingEmailIntegrationCauseFieldArgs', 'IncidentsIncomingEmailIntegrationCauseFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationCauseField']] cause_field: How to extract the incident cause from the e-mail that starts an incident. Defaults to the whole subject.
         :param pulumi.Input[_builtins.bool] critical_alert: Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input[_builtins.bool] email: Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
-        :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['IncidentsIncomingEmailIntegrationMetadataArgs', 'IncidentsIncomingEmailIntegrationMetadataArgsDict', 'outputs.IncidentsIncomingEmailIntegrationMetadata']]]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] name: The name of the e-mail integration shown in the dashboard.
         :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgs', 'IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationOtherAcknowledgedField']]]] other_acknowledged_fields: Custom fields extracted from an e-mail that acknowledges an incident.
@@ -1255,7 +1255,7 @@ class IncidentsIncomingEmailIntegration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] critical_alert: Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input[_builtins.bool] email: Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
         :param pulumi.Input[_builtins.str] email_address: The address to forward your e-mails to. E-mails sent to it open incidents.
-        :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['IncidentsIncomingEmailIntegrationMetadataArgs', 'IncidentsIncomingEmailIntegrationMetadataArgsDict', 'outputs.IncidentsIncomingEmailIntegrationMetadata']]]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] name: The name of the e-mail integration shown in the dashboard.
         :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgs', 'IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationOtherAcknowledgedField']]]] other_acknowledged_fields: Custom fields extracted from an e-mail that acknowledges an incident.
@@ -1389,7 +1389,7 @@ class IncidentsIncomingEmailIntegration(pulumi.CustomResource):
     @pulumi.getter(name="escalationPolicyId")
     def escalation_policy_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         """
         return pulumi.get(self, "escalation_policy_id")
 

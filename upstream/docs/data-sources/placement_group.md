@@ -38,4 +38,4 @@ data "betterstack_placement_group" "example" {
 - `created_at` (String (RFC 3339)) When the group was created.
 - `updated_at` (String (RFC 3339)) When the group was last updated.
 - `team_id` (String) The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-- `metadata` (Dynamic) Your own tags, as string keys and values. At most 10.
+- `metadata` (Map of String) Your own tags, as string keys and values. At most 10.

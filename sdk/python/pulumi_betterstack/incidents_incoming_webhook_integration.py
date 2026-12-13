@@ -58,7 +58,7 @@ class IncidentsIncomingWebhookIntegrationArgs:
         :param pulumi.Input['IncidentsIncomingWebhookIntegrationCauseFieldArgs'] cause_field: How to extract the incident cause from the request that starts an incident. When it's missing or extracts nothing, the cause is `Unknown cause`.
         :param pulumi.Input[_builtins.bool] critical_alert: Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input[_builtins.bool] email: Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
-        :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         :param pulumi.Input[Mapping[str, pulumi.Input['IncidentsIncomingWebhookIntegrationMetadataArgs']]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] name: The name of the incoming webhook shown in the dashboard.
         :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs']]] other_acknowledged_fields: Custom fields extracted from a request that acknowledges an incident.
@@ -219,7 +219,7 @@ class IncidentsIncomingWebhookIntegrationArgs:
     @pulumi.getter(name="escalationPolicyId")
     def escalation_policy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         """
         return pulumi.get(self, "escalation_policy_id")
 
@@ -491,7 +491,7 @@ class _IncidentsIncomingWebhookIntegrationState:
         :param pulumi.Input[_builtins.str] created_at: When the integration was created.
         :param pulumi.Input[_builtins.bool] critical_alert: Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input[_builtins.bool] email: Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
-        :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         :param pulumi.Input[Mapping[str, pulumi.Input['IncidentsIncomingWebhookIntegrationMetadataArgs']]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] name: The name of the incoming webhook shown in the dashboard.
         :param pulumi.Input[Sequence[pulumi.Input['IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs']]] other_acknowledged_fields: Custom fields extracted from a request that acknowledges an incident.
@@ -684,7 +684,7 @@ class _IncidentsIncomingWebhookIntegrationState:
     @pulumi.getter(name="escalationPolicyId")
     def escalation_policy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         """
         return pulumi.get(self, "escalation_policy_id")
 
@@ -1082,7 +1082,7 @@ class IncidentsIncomingWebhookIntegration(pulumi.CustomResource):
         :param pulumi.Input[Union['IncidentsIncomingWebhookIntegrationCauseFieldArgs', 'IncidentsIncomingWebhookIntegrationCauseFieldArgsDict', 'outputs.IncidentsIncomingWebhookIntegrationCauseField']] cause_field: How to extract the incident cause from the request that starts an incident. When it's missing or extracts nothing, the cause is `Unknown cause`.
         :param pulumi.Input[_builtins.bool] critical_alert: Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input[_builtins.bool] email: Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
-        :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['IncidentsIncomingWebhookIntegrationMetadataArgs', 'IncidentsIncomingWebhookIntegrationMetadataArgsDict', 'outputs.IncidentsIncomingWebhookIntegrationMetadata']]]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] name: The name of the incoming webhook shown in the dashboard.
         :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs', 'IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgsDict', 'outputs.IncidentsIncomingWebhookIntegrationOtherAcknowledgedField']]]] other_acknowledged_fields: Custom fields extracted from a request that acknowledges an incident.
@@ -1310,7 +1310,7 @@ class IncidentsIncomingWebhookIntegration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: When the integration was created.
         :param pulumi.Input[_builtins.bool] critical_alert: Whether to send a critical push notification that ignores the mute switch and Do Not Disturb mode. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input[_builtins.bool] email: Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
-        :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        :param pulumi.Input[_builtins.str] escalation_policy_id: ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['IncidentsIncomingWebhookIntegrationMetadataArgs', 'IncidentsIncomingWebhookIntegrationMetadataArgsDict', 'outputs.IncidentsIncomingWebhookIntegrationMetadata']]]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] name: The name of the incoming webhook shown in the dashboard.
         :param pulumi.Input[Sequence[pulumi.Input[Union['IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgs', 'IncidentsIncomingWebhookIntegrationOtherAcknowledgedFieldArgsDict', 'outputs.IncidentsIncomingWebhookIntegrationOtherAcknowledgedField']]]] other_acknowledged_fields: Custom fields extracted from a request that acknowledges an incident.
@@ -1443,7 +1443,7 @@ class IncidentsIncomingWebhookIntegration(pulumi.CustomResource):
     @pulumi.getter(name="escalationPolicyId")
     def escalation_policy_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         """
         return pulumi.get(self, "escalation_policy_id")
 

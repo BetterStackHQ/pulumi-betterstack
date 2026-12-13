@@ -41,11 +41,11 @@ namespace Pulumi.BetterStack
     /// 
     ///     var exampleObjectCacheBucket = new BetterStack.ObjectCacheBucket("example", new()
     ///     {
-    ///         ObjectProxyId = example.Id,
+    ///         ObjectCacheId = example.Id,
     ///         OriginEndpoint = "https://s3.us-west-2.amazonaws.com",
     ///         OriginBucket = "my-bucket",
-    ///         OriginAccessKeyId = "12345",
-    ///         OriginSecretAccessKey = "example",
+    ///         OriginAccessKeyId = "fixture-r2-key-id",
+    ///         OriginSecretAccessKey = "fixture-r2-secret",
     ///     });
     /// 
     /// });
@@ -55,10 +55,10 @@ namespace Pulumi.BetterStack
     /// 
     /// ## Import
     /// 
-    /// Import an existing object cache bucket by its ID as `object_proxy_id/id`.
+    /// Import an existing object cache bucket by its ID as `object_cache_id/id`.
     /// 
     /// ```sh
-    /// $ pulumi import betterstack:index/objectCacheBucket:ObjectCacheBucket example &lt;object_proxy_id&gt;/12345
+    /// $ pulumi import betterstack:index/objectCacheBucket:ObjectCacheBucket example &lt;object_cache_id&gt;/12345
     /// ```
     /// </summary>
     [BetterStackResourceType("betterstack:index/objectCacheBucket:ObjectCacheBucket")]
@@ -78,6 +78,12 @@ namespace Pulumi.BetterStack
 
         /// <summary>
         /// The ID of the object cache. Changing it replaces the resource.
+        /// </summary>
+        [Output("objectCacheId")]
+        public Output<string> ObjectCacheId { get; private set; } = null!;
+
+        /// <summary>
+        /// The old name of `ObjectCacheId`, still accepted. Use `ObjectCacheId` instead.
         /// </summary>
         [Output("objectProxyId")]
         public Output<string> ObjectProxyId { get; private set; } = null!;
@@ -197,8 +203,14 @@ namespace Pulumi.BetterStack
         /// <summary>
         /// The ID of the object cache. Changing it replaces the resource.
         /// </summary>
-        [Input("objectProxyId", required: true)]
-        public Input<string> ObjectProxyId { get; set; } = null!;
+        [Input("objectCacheId")]
+        public Input<string>? ObjectCacheId { get; set; }
+
+        /// <summary>
+        /// The old name of `ObjectCacheId`, still accepted. Use `ObjectCacheId` instead.
+        /// </summary>
+        [Input("objectProxyId")]
+        public Input<string>? ObjectProxyId { get; set; }
 
         [Input("originAccessKeyId", required: true)]
         private Input<string>? _originAccessKeyId;
@@ -284,6 +296,12 @@ namespace Pulumi.BetterStack
 
         /// <summary>
         /// The ID of the object cache. Changing it replaces the resource.
+        /// </summary>
+        [Input("objectCacheId")]
+        public Input<string>? ObjectCacheId { get; set; }
+
+        /// <summary>
+        /// The old name of `ObjectCacheId`, still accepted. Use `ObjectCacheId` instead.
         /// </summary>
         [Input("objectProxyId")]
         public Input<string>? ObjectProxyId { get; set; }

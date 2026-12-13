@@ -67,8 +67,6 @@ resource "betterstack_incidents_azure_integration" "alert_through_an_escalation_
 - `webhook_url` (String, Sensitive) The URL to paste into Azure. Alerts Azure sends to it open incidents. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
 - `team_name` (String) Name of the team that owns this integration.
 
--> You can send `alerting_rule` on create and update, but responses don't return it.
-
 ## Import
 
 Import an existing Azure integration by its ID. Get the ID via [List Azure integrations](https://betterstack.com/docs/uptime/api/list-all-azure-integrations/).

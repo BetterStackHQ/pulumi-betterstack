@@ -19,7 +19,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = new betterstack.LoadBalancer("example", {
- *     name: "example",
+ *     name: "web-balancer",
  *     type: "LB1",
  *     teamId: "t123",
  * });
@@ -81,7 +81,7 @@ export class LoadBalancerTarget extends pulumi.CustomResource {
     /**
      * The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can't be empty.
      */
-    declare public readonly selector: pulumi.Output<any | undefined>;
+    declare public readonly selector: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * The ID of the server to send traffic to. The server must be in the load balancer's team. A load balancer can have each server as a target once.
      */
@@ -155,7 +155,7 @@ export interface LoadBalancerTargetState {
     /**
      * The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can't be empty.
      */
-    selector?: any | undefined;
+    selector?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The ID of the server to send traffic to. The server must be in the load balancer's team. A load balancer can have each server as a target once.
      */
@@ -185,7 +185,7 @@ export interface LoadBalancerTargetArgs {
     /**
      * The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can't be empty.
      */
-    selector?: any | undefined;
+    selector?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The ID of the server to send traffic to. The server must be in the load balancer's team. A load balancer can have each server as a target once.
      */

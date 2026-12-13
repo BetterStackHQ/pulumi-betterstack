@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetObjectCache.Invoke(new()
         ///     {
-        ///         Status = "provisioning",
+        ///         Status = "running",
         ///     });
         /// 
         /// });
@@ -52,7 +52,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetObjectCache.Invoke(new()
         ///     {
-        ///         Status = "provisioning",
+        ///         Status = "running",
         ///     });
         /// 
         /// });
@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetObjectCache.Invoke(new()
         ///     {
-        ///         Status = "provisioning",
+        ///         Status = "running",
         ///     });
         /// 
         /// });
@@ -141,7 +141,7 @@ namespace Pulumi.BetterStack
         public readonly string Id;
         public readonly int ListingCacheTtlSeconds;
         public readonly int MaxCapacityGb;
-        public readonly object Metadata;
+        public readonly ImmutableDictionary<string, string> Metadata;
         public readonly string Name;
         public readonly ImmutableArray<string> NetworkIds;
         public readonly string PlacementGroupId;
@@ -181,7 +181,7 @@ namespace Pulumi.BetterStack
 
             int maxCapacityGb,
 
-            object metadata,
+            ImmutableDictionary<string, string> metadata,
 
             string name,
 

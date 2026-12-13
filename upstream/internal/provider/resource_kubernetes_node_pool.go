@@ -10,9 +10,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/dynamicplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64default"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/listplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
@@ -25,6 +25,7 @@ import (
 var _ resource.Resource = &KubernetesNodePoolResource{}
 var _ resource.ResourceWithConfigure = &KubernetesNodePoolResource{}
 var _ resource.ResourceWithImportState = &KubernetesNodePoolResource{}
+var _ resource.ResourceWithUpgradeState = &KubernetesNodePoolResource{}
 var _ resource.ResourceWithModifyPlan = &KubernetesNodePoolResource{}
 
 type KubernetesNodePoolResource struct {
@@ -36,18 +37,18 @@ func NewKubernetesNodePoolResource() resource.Resource {
 }
 
 type KubernetesNodePoolModel struct {
-	Id                  types.String  `tfsdk:"id"`
-	KubernetesClusterId types.String  `tfsdk:"kubernetes_cluster_id"`
-	Labels              types.Dynamic `tfsdk:"labels"`
-	Name                types.String  `tfsdk:"name"`
-	NodeCount           types.Int64   `tfsdk:"node_count"`
-	Nodes               types.List    `tfsdk:"nodes"`
-	NodesReady          types.Int64   `tfsdk:"nodes_ready"`
-	Scaling             types.Object  `tfsdk:"scaling"`
-	ServerType          types.String  `tfsdk:"server_type"`
-	Status              types.String  `tfsdk:"status"`
-	StatusMessage       types.String  `tfsdk:"status_message"`
-	Taints              types.List    `tfsdk:"taints"`
+	Id                  types.String `tfsdk:"id"`
+	KubernetesClusterId types.String `tfsdk:"kubernetes_cluster_id"`
+	Labels              types.Map    `tfsdk:"labels"`
+	Name                types.String `tfsdk:"name"`
+	NodeCount           types.Int64  `tfsdk:"node_count"`
+	Nodes               types.List   `tfsdk:"nodes"`
+	NodesReady          types.Int64  `tfsdk:"nodes_ready"`
+	Scaling             types.Object `tfsdk:"scaling"`
+	ServerType          types.String `tfsdk:"server_type"`
+	Status              types.String `tfsdk:"status"`
+	StatusMessage       types.String `tfsdk:"status_message"`
+	Taints              types.List   `tfsdk:"taints"`
 }
 
 type KubernetesNodePoolTaintsModel struct {
@@ -278,21 +279,28 @@ func (r *KubernetesNodePoolResource) Metadata(ctx context.Context, req resource.
 	resp.TypeName = req.ProviderTypeName + "_kubernetes_node_pool"
 }
 
+func (r *KubernetesNodePoolResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
+	var resp resource.SchemaResponse
+	r.Schema(ctx, resource.SchemaRequest{}, &resp)
+	return typedStateUpgraders(ctx, resp.Schema, nil)
+}
+
 func (r *KubernetesNodePoolResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description:         "A group of workers in a Kubernetes cluster, all of one server type. You add, scale and remove workers through the cluster's node pools.",
 		MarkdownDescription: "A group of workers in a Kubernetes cluster, all of one server type. You add, scale and remove workers through the cluster's node pools.",
+		Version:             1,
 		Attributes: map[string]schema.Attribute{
 			"id":                    schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"kubernetes_cluster_id": schema.StringAttribute{Required: true, Description: "The ID of the Kubernetes cluster.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_kubernetes_node_pool"}}},
-			"labels":                schema.DynamicAttribute{Optional: true, Computed: true, Description: "The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.", PlanModifiers: []planmodifier.Dynamic{dynamicplanmodifier.UseStateForUnknown()}},
+			"labels":                schema.MapAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.", PlanModifiers: []planmodifier.Map{mapplanmodifier.UseStateForUnknown()}},
 			"name":                  schema.StringAttribute{Required: true, Description: "The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_kubernetes_node_pool"}}},
 			"node_count":            schema.Int64Attribute{Optional: true, Computed: true, Default: int64default.StaticInt64(1), Description: "How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. nodes lists the workers the node pool has now.", MarkdownDescription: "How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now."},
 			"nodes":                 schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true, Description: "The worker's ID. Use it to recycle the worker."}, "name": schema.StringAttribute{Computed: true, Description: "The worker's name in Kubernetes."}, "server_id": schema.StringAttribute{Computed: true, Description: "The ID of the server that runs the worker, or null while the worker is queued.", MarkdownDescription: "The ID of the server that runs the worker, or `null` while the worker is `queued`."}, "status": schema.StringAttribute{Computed: true, Description: "The worker's state.\n\n- queued: We'll create the worker.\n- provisioning: We're creating the worker's server.\n- joining: The worker is joining the cluster.\n- ready: The worker is ready in Kubernetes.\n- not_ready: The worker joined, but Kubernetes reports it as not ready.\n- draining: We're moving pods off the worker before we remove it.\n- replacing: We're creating a new worker to replace this one.\n- destroyed: The worker is removed.", MarkdownDescription: "The worker's state.\n\n- `queued`: We'll create the worker.\n- `provisioning`: We're creating the worker's server.\n- `joining`: The worker is joining the cluster.\n- `ready`: The worker is ready in Kubernetes.\n- `not_ready`: The worker joined, but Kubernetes reports it as not ready.\n- `draining`: We're moving pods off the worker before we remove it.\n- `replacing`: We're creating a new worker to replace this one.\n- `destroyed`: The worker is removed."}, "version": schema.StringAttribute{Computed: true, Description: "The Kubernetes version the worker reports."}, "last_seen_at": schema.StringAttribute{Computed: true, Description: "When we last saw the worker ready."}}}, Description: "The node pool's workers. New workers show up at once as queued, then go through provisioning and joining to ready.", MarkdownDescription: "The node pool's workers. New workers show up at once as `queued`, then go through `provisioning` and `joining` to `ready`."},
 			"nodes_ready":           schema.Int64Attribute{Computed: true, Description: "How many workers of the node pool are ready.", MarkdownDescription: "How many workers of the node pool are `ready`."},
 			"scaling":               schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"from": schema.Int64Attribute{Computed: true, Description: "The number of workers before the change."}, "to": schema.Int64Attribute{Computed: true, Description: "The node_count to reach.", MarkdownDescription: "The `node_count` to reach."}, "started_at": schema.StringAttribute{Computed: true, Description: "When the change started."}, "estimated_ready_at": schema.StringAttribute{Computed: true, Description: "When we expect the change to be done."}}, Description: "How a change of size is going while status is scaling, or null otherwise.", MarkdownDescription: "How a change of size is going while `status` is `scaling`, or `null` otherwise."},
 			"server_type":           schema.StringAttribute{Required: true, Description: "The server type of the workers. Get the types via List server types (https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.", MarkdownDescription: "The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_kubernetes_node_pool"}}},
-			"status":                schema.StringAttribute{Computed: true, Description: "The node pool's state. The node pool is ready when the cluster is running and every worker of the node pool is ready.\n\n- active: The node pool isn't changing size. The node pool's workers can still be joining or being replaced.\n- scaling: We're adding or removing workers to reach node_count. Scaling happens after you change node_count, or when the node pool has more or fewer workers than node_count.\n- deleting: We're removing the node pool.\n- destroyed: The node pool is deleted.", MarkdownDescription: "The node pool's state. The node pool is ready when the cluster is `running` and every worker of the node pool is `ready`.\n\n- `active`: The node pool isn't changing size. The node pool's workers can still be joining or being replaced.\n- `scaling`: We're adding or removing workers to reach `node_count`. Scaling happens after you change `node_count`, or when the node pool has more or fewer workers than `node_count`.\n- `deleting`: We're removing the node pool.\n- `destroyed`: The node pool is deleted."},
+			"status":                schema.StringAttribute{Computed: true, Description: "The node pool's state. The node pool is ready when the cluster is running and every worker of the node pool is ready.\n\n- active: The node pool isn't changing size. The node pool's workers can still be joining or being replaced.\n- scaling: We're adding or removing workers to reach node_count.\n- deleting: We're removing the node pool.\n- destroyed: The node pool is deleted.", MarkdownDescription: "The node pool's state. The node pool is ready when the cluster is `running` and every worker of the node pool is `ready`.\n\n- `active`: The node pool isn't changing size. The node pool's workers can still be joining or being replaced.\n- `scaling`: We're adding or removing workers to reach `node_count`.\n- `deleting`: We're removing the node pool.\n- `destroyed`: The node pool is deleted."},
 			"status_message":        schema.StringAttribute{Computed: true, Description: "Why the node pool has fewer workers than node_count, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. null again once the node pool reaches node_count.", MarkdownDescription: "Why the node pool has fewer workers than `node_count`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. `null` again once the node pool reaches `node_count`."},
 			"taints":                schema.ListNestedAttribute{Optional: true, Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"key": schema.StringAttribute{Required: true, Description: "The taint's key."}, "value": schema.StringAttribute{Optional: true, Computed: true, Description: "The taint's value, or null when the taint has none.", MarkdownDescription: "The taint's value, or `null` when the taint has none."}, "effect": schema.StringAttribute{Required: true, Description: "What the taint does to pods that don't tolerate it, as in Kubernetes.", Validators: []validator.String{stringvalidator.OneOf("NoSchedule", "PreferNoSchedule", "NoExecute")}}}}, Description: "The Kubernetes taints of the workers, or an empty list when there are none.", PlanModifiers: []planmodifier.List{listplanmodifier.UseStateForUnknown()}},
 		},
@@ -320,12 +328,10 @@ func (r *KubernetesNodePoolResource) body(ctx context.Context, m KubernetesNodeP
 	if !m.NodeCount.IsNull() && !m.NodeCount.IsUnknown() {
 		body["node_count"] = m.NodeCount.ValueInt64()
 	}
-	if !m.Labels.IsNull() && !m.Labels.IsUnknown() && !m.Labels.IsUnderlyingValueNull() && !m.Labels.IsUnderlyingValueUnknown() {
-		if tv, err := m.Labels.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["labels"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Labels.IsNull() && !m.Labels.IsUnknown() {
+		vals := map[string]string{}
+		m.Labels.ElementsAs(ctx, &vals, false)
+		body["labels"] = vals
 	}
 	if !m.Taints.IsNull() && !m.Taints.IsUnknown() {
 		items := make([]map[string]interface{}, 0, len(m.Taints.Elements()))
@@ -345,12 +351,10 @@ func (r *KubernetesNodePoolResource) bodyForUpdate(ctx context.Context, m Kubern
 	if !m.NodeCount.IsNull() && !m.NodeCount.IsUnknown() {
 		body["node_count"] = m.NodeCount.ValueInt64()
 	}
-	if !m.Labels.IsNull() && !m.Labels.IsUnknown() && !m.Labels.IsUnderlyingValueNull() && !m.Labels.IsUnderlyingValueUnknown() {
-		if tv, err := m.Labels.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["labels"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Labels.IsNull() && !m.Labels.IsUnknown() {
+		vals := map[string]string{}
+		m.Labels.ElementsAs(ctx, &vals, false)
+		body["labels"] = vals
 	}
 	if !m.Taints.IsNull() && !m.Taints.IsUnknown() {
 		items := make([]map[string]interface{}, 0, len(m.Taints.Elements()))
@@ -442,17 +446,15 @@ func populateKubernetesNodePool(ctx context.Context, m *KubernetesNodePoolModel,
 	if v, ok := int64FromAPI(attrs["node_count"]); ok {
 		m.NodeCount = types.Int64Value(v)
 	}
-	if raw, ok := attrs["labels"]; ok && raw != nil {
-		var prior interface{}
-		if !m.Labels.IsNull() && !m.Labels.IsUnknown() && !m.Labels.IsUnderlyingValueNull() && !m.Labels.IsUnderlyingValueUnknown() {
-			if tv, err := m.Labels.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-				prior, _ = tftypesToAPI(tv)
+	if raw, ok := attrs["labels"].(map[string]interface{}); ok {
+		vals := make(map[string]string, len(raw))
+		for k, e := range raw {
+			if ev, ok := stringFromAPI(e); ok {
+				vals[k] = ev
 			}
 		}
-		raw = mergeAPIRead(raw, prior, apiValueShape{})
-		if dv, err := types.DynamicType.ValueFromTerraform(ctx, dynamicFromAPI(raw)); err == nil {
-			m.Labels = dv.(types.Dynamic)
-		}
+		mv, _ := types.MapValueFrom(ctx, types.StringType, vals)
+		m.Labels = mv
 	}
 	if raw, ok := attrs["taints"].([]interface{}); ok {
 		items := make([]types.Object, 0, len(raw))

@@ -143,7 +143,7 @@ namespace Pulumi.BetterStack
         /// <summary>
         /// The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
         /// </summary>
-        public readonly object Labels;
+        public readonly ImmutableDictionary<string, string> Labels;
         /// <summary>
         /// The node pool's name, unique among the cluster's node pools.
         /// </summary>
@@ -169,7 +169,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string ServerType;
         /// <summary>
-        /// The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `Scaling`: We're adding or removing workers to reach `NodeCount`. Scaling happens after you change `NodeCount`, or when the node pool has more or fewer workers than `NodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
+        /// The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `Scaling`: We're adding or removing workers to reach `NodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
         /// </summary>
         public readonly string Status;
         /// <summary>
@@ -187,7 +187,7 @@ namespace Pulumi.BetterStack
 
             string kubernetesClusterId,
 
-            object labels,
+            ImmutableDictionary<string, string> labels,
 
             string name,
 

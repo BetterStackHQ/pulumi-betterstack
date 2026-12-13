@@ -125,7 +125,7 @@ At least one of `url` or `scenario_name` must be configured. The provider valida
 - `domain_expiration` (Number) How many days before the domain expires we alert you. `null` turns the check off and is the default. Monitors of the same domain share this setting, subdomains included. For example, monitors of `example.com` and `www.example.com` share it. A value set on one monitor is copied to all of them, so set the same value on each. Valid values: `1`, `2`, `3`, `7`, `14`, `30`, `60`.
 - `maintenance_from` (String) Start of the daily maintenance window, when we don't check, as `HH:MM:SS`, like `01:00:00`. `null` when no window is set.
 - `maintenance_to` (String) End of the daily maintenance window, as `HH:MM:SS`, like `03:00:00`. Required with `maintenance_from`. `null` when no window is set.
-- `maintenance_timezone` (String) The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. `null` when it isn't set, which works as UTC. Defaults to `UTC`.
+- `maintenance_timezone` (String) The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. `null` when it isn't set, which works as UTC. Defaults to `UTC`.
 - `maintenance_days` (Set of String) Days of the week the maintenance window applies to, any of `mon`, `tue`, `wed`, `thu`, `fri`, `sat` and `sun`. An overnight window belongs to the day it starts. Defaults to `["mon", "tue", "wed", "thu", "fri", "sat", "sun"]`.
 - `playwright_script` (String) The JavaScript source of the scenario, for `playwright` monitors.
 - `scenario_name` (String) The name of a `playwright` monitor's scenario. Required for `playwright` monitors, and returned only for them. At least one of `url` or `scenario_name` must be configured.
@@ -153,6 +153,7 @@ At least one of `url` or `scenario_name` must be configured. The provider valida
 - `checks_version` (String) Version of the checks engine. Always `v2`.
 - `created_at` (String (RFC 3339)) When the monitor was created.
 - `updated_at` (String (RFC 3339)) When the monitor was last updated.
+- `web_url` (String) Link to this monitor's page in the Better Stack web app.
 - `team_name` (String) Name of the team that owns this monitor.
 
 <a id="nestedatt--request_headers"></a>

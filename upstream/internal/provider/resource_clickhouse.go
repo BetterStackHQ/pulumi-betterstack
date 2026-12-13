@@ -9,7 +9,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/dynamicplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/setplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
@@ -24,6 +24,7 @@ import (
 var _ resource.Resource = &ClickhouseResource{}
 var _ resource.ResourceWithConfigure = &ClickhouseResource{}
 var _ resource.ResourceWithImportState = &ClickhouseResource{}
+var _ resource.ResourceWithUpgradeState = &ClickhouseResource{}
 var _ resource.ResourceWithModifyPlan = &ClickhouseResource{}
 
 type ClickhouseResource struct {
@@ -35,29 +36,29 @@ func NewClickhouseResource() resource.Resource {
 }
 
 type ClickhouseModel struct {
-	Id                      types.String  `tfsdk:"id"`
-	AvailableEngineVersions types.List    `tfsdk:"available_engine_versions"`
-	CreatedAt               types.String  `tfsdk:"created_at"`
-	DeletionProtection      types.Bool    `tfsdk:"deletion_protection"`
-	Endpoint                types.Object  `tfsdk:"endpoint"`
-	EnginePatchVersion      types.String  `tfsdk:"engine_patch_version"`
-	EngineVersion           types.String  `tfsdk:"engine_version"`
-	FirewallIds             types.Set     `tfsdk:"firewall_ids"`
-	LatestSnapshotAt        types.String  `tfsdk:"latest_snapshot_at"`
-	MaxConcurrentQueries    types.Int64   `tfsdk:"max_concurrent_queries"`
-	Members                 types.List    `tfsdk:"members"`
-	Metadata                types.Dynamic `tfsdk:"metadata"`
-	Name                    types.String  `tfsdk:"name"`
-	NetworkIds              types.Set     `tfsdk:"network_ids"`
-	PublicAccess            types.Bool    `tfsdk:"public_access"`
-	Status                  types.String  `tfsdk:"status"`
-	StatusMessage           types.String  `tfsdk:"status_message"`
-	TeamId                  types.String  `tfsdk:"team_id"`
-	Term                    types.String  `tfsdk:"term"`
-	Timezone                types.String  `tfsdk:"timezone"`
-	Type                    types.String  `tfsdk:"type"`
-	UpdatedAt               types.String  `tfsdk:"updated_at"`
-	UsableDiskGb            types.Int64   `tfsdk:"usable_disk_gb"`
+	Id                      types.String `tfsdk:"id"`
+	AvailableEngineVersions types.List   `tfsdk:"available_engine_versions"`
+	CreatedAt               types.String `tfsdk:"created_at"`
+	DeletionProtection      types.Bool   `tfsdk:"deletion_protection"`
+	Endpoint                types.Object `tfsdk:"endpoint"`
+	EnginePatchVersion      types.String `tfsdk:"engine_patch_version"`
+	EngineVersion           types.String `tfsdk:"engine_version"`
+	FirewallIds             types.Set    `tfsdk:"firewall_ids"`
+	LatestSnapshotAt        types.String `tfsdk:"latest_snapshot_at"`
+	MaxConcurrentQueries    types.Int64  `tfsdk:"max_concurrent_queries"`
+	Members                 types.List   `tfsdk:"members"`
+	Metadata                types.Map    `tfsdk:"metadata"`
+	Name                    types.String `tfsdk:"name"`
+	NetworkIds              types.Set    `tfsdk:"network_ids"`
+	PublicAccess            types.Bool   `tfsdk:"public_access"`
+	Status                  types.String `tfsdk:"status"`
+	StatusMessage           types.String `tfsdk:"status_message"`
+	TeamId                  types.String `tfsdk:"team_id"`
+	Term                    types.String `tfsdk:"term"`
+	Timezone                types.String `tfsdk:"timezone"`
+	Type                    types.String `tfsdk:"type"`
+	UpdatedAt               types.String `tfsdk:"updated_at"`
+	UsableDiskGb            types.Int64  `tfsdk:"usable_disk_gb"`
 }
 
 type ClickhouseEndpointModel struct {
@@ -468,10 +469,17 @@ func (r *ClickhouseResource) Metadata(ctx context.Context, req resource.Metadata
 	resp.TypeName = req.ProviderTypeName + "_clickhouse"
 }
 
+func (r *ClickhouseResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
+	var resp resource.SchemaResponse
+	r.Schema(ctx, resource.SchemaRequest{}, &resp)
+	return typedStateUpgraders(ctx, resp.Schema, nil)
+}
+
 func (r *ClickhouseResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description:         "A managed ClickHouse instance, an analytical database for large amounts of data.",
 		MarkdownDescription: "A managed ClickHouse instance, an analytical database for large amounts of data.",
+		Version:             1,
 		Attributes: map[string]schema.Attribute{
 			"id":                        schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"available_engine_versions": schema.ListAttribute{Computed: true, ElementType: types.StringType, Description: "The versions you can upgrade the instance to now. The next LTS version shows up here once we offer it."},
@@ -484,13 +492,13 @@ func (r *ClickhouseResource) Schema(ctx context.Context, req resource.SchemaRequ
 			"latest_snapshot_at":        schema.StringAttribute{Computed: true, Description: "When the newest available snapshot was created, or null when the instance has no snapshot.", MarkdownDescription: "When the newest available snapshot was created, or `null` when the instance has no snapshot."},
 			"max_concurrent_queries":    schema.Int64Attribute{Computed: true, Description: "The most queries the type runs at the same time. A query over this limit fails at once."},
 			"members":                   schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true, Description: "The node's ID."}, "role": schema.StringAttribute{Computed: true, Description: "The node's role, always primary.", MarkdownDescription: "The node's role, always `primary`."}, "status": schema.StringAttribute{Computed: true, Description: "The node's state.\n\n- provisioning: We're creating the node.\n- running: The node is up.\n- down: The node doesn't respond.", MarkdownDescription: "The node's state.\n\n- `provisioning`: We're creating the node.\n- `running`: The node is up.\n- `down`: The node doesn't respond."}, "disk_used_bytes": schema.Int64Attribute{Computed: true, Description: "The disk space the node uses, in bytes."}, "private_ips": schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"network_id": schema.StringAttribute{Computed: true, Description: "The ID of the private network."}, "ip_address": schema.StringAttribute{Computed: true, Description: "The node's IP address in that network."}}}, Description: "The node's addresses in the attached private networks."}, "created_at": schema.StringAttribute{Computed: true, Description: "When the node was created."}}}, Description: "The node that runs the instance. An instance has one."},
-			"metadata":                  schema.DynamicAttribute{Optional: true, Computed: true, Description: "Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.", PlanModifiers: []planmodifier.Dynamic{dynamicplanmodifier.UseStateForUnknown()}},
+			"metadata":                  schema.MapAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.", PlanModifiers: []planmodifier.Map{mapplanmodifier.UseStateForUnknown()}},
 			"name":                      schema.StringAttribute{Required: true, Description: "The instance's name, at most 255 characters. Must be unique among your organization's ClickHouse instances that aren't destroyed or failed.", MarkdownDescription: "The instance's name, at most 255 characters. Must be unique among your organization's ClickHouse instances that aren't `destroyed` or `failed`."},
 			"network_ids":               schema.SetAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "The IDs of the private networks attached to the instance. Each network must be in the instance's team.", PlanModifiers: []planmodifier.Set{setplanmodifier.UseStateForUnknown()}},
 			"public_access":             schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(false), Description: "Whether the instance accepts connections on a public IP. The TLS ports 9440 and 8443 are public. The ports without TLS stay on private networks.", MarkdownDescription: "Whether the instance accepts connections on a public IP. The TLS ports `9440` and `8443` are public. The ports without TLS stay on private networks."},
-			"status":                    schema.StringAttribute{Computed: true, Description: "The instance's state.\n\n- provisioning: We're creating the instance.\n- running: The instance is ready.\n- degraded: The instance works, but needs attention. status_message says why.\n- rescaling: We're changing the type. When the change doesn't complete, the instance returns to running with a status_message.\n- upgrading: We're upgrading the ClickHouse version. The upgrade is done when the instance is running on the new engine_version. When the instance is running on the old version with a status_message, the upgrade failed.\n- restoring: We're restoring a snapshot onto the instance. The instance is running again once ClickHouse responds to queries.\n- failed: The instance couldn't be created or recovered. A failed instance stays in this state.\n- destroyed: The instance is deleted.", MarkdownDescription: "The instance's state.\n\n- `provisioning`: We're creating the instance.\n- `running`: The instance is ready.\n- `degraded`: The instance works, but needs attention. `status_message` says why.\n- `rescaling`: We're changing the type. When the change doesn't complete, the instance returns to `running` with a `status_message`.\n- `upgrading`: We're upgrading the ClickHouse version. The upgrade is done when the instance is `running` on the new `engine_version`. When the instance is `running` on the old version with a `status_message`, the upgrade failed.\n- `restoring`: We're restoring a snapshot onto the instance. The instance is `running` again once ClickHouse responds to queries.\n- `failed`: The instance couldn't be created or recovered. A failed instance stays in this state.\n- `destroyed`: The instance is deleted."},
+			"status":                    schema.StringAttribute{Computed: true, Description: "The instance's state.\n\n- provisioning: We're creating the instance.\n- running: The instance is ready.\n- degraded: The instance works, but needs attention. status_message says why.\n- rescaling: We're changing the type. When the change doesn't complete, the instance returns to running with a status_message.\n- upgrading: We're upgrading the ClickHouse version. The upgrade is done when the instance is running on the new engine_version. When the instance is running on the old version with a status_message, the upgrade failed.\n- restoring: We're restoring a snapshot onto the instance.\n- failed: The instance couldn't be created or recovered. A failed instance stays in this state.\n- destroyed: The instance is deleted.", MarkdownDescription: "The instance's state.\n\n- `provisioning`: We're creating the instance.\n- `running`: The instance is ready.\n- `degraded`: The instance works, but needs attention. `status_message` says why.\n- `rescaling`: We're changing the type. When the change doesn't complete, the instance returns to `running` with a `status_message`.\n- `upgrading`: We're upgrading the ClickHouse version. The upgrade is done when the instance is `running` on the new `engine_version`. When the instance is `running` on the old version with a `status_message`, the upgrade failed.\n- `restoring`: We're restoring a snapshot onto the instance.\n- `failed`: The instance couldn't be created or recovered. A failed instance stays in this state.\n- `destroyed`: The instance is deleted."},
 			"status_message":            schema.StringAttribute{Computed: true, Description: "Why the instance failed or is degraded, or why an operation didn't complete."},
-			"team_id":                   schema.StringAttribute{Required: true, Description: "The ID of the team that owns the instance. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.", MarkdownDescription: "The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_clickhouse"}}},
+			"team_id":                   schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the team that owns the instance. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's team_id. Required when the provider has none. Can't be changed after the instance is created.", MarkdownDescription: "The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the instance is created.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_clickhouse"}}},
 			"term":                      schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString("monthly"), Description: "The billing term. On update, a new term starts at once, and billing ends the current one.\n\n- monthly: Billed each month.\n- annual: Paid for a year at a time.", MarkdownDescription: "The billing term. On update, a new term starts at once, and billing ends the current one.\n\n- `monthly`: Billed each month.\n- `annual`: Paid for a year at a time.", Validators: []validator.String{stringvalidator.OneOf("monthly", "annual")}},
 			"timezone":                  schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString("UTC"), Description: "The default time zone for date and time functions, UTC or an IANA name such as Europe/Prague. A change applies to connections opened after it.", MarkdownDescription: "The default time zone for date and time functions, `UTC` or an IANA name such as `Europe/Prague`. A change applies to connections opened after it."},
 			"type":                      schema.StringAttribute{Required: true, Description: "The instance's type, such as CH2. Get the types via List ClickHouse types (https://betterstack.com/docs/cloud/api/clickhouse-types/list-clickhouse-types/).", MarkdownDescription: "The instance's type, such as `CH2`. Get the types via [List ClickHouse types](https://betterstack.com/docs/cloud/api/clickhouse-types/list-clickhouse-types/)."},
@@ -542,13 +550,13 @@ func (r *ClickhouseResource) body(ctx context.Context, m ClickhouseModel) map[st
 	}
 	if !m.TeamId.IsNull() && !m.TeamId.IsUnknown() {
 		body["team_id"] = m.TeamId.ValueString()
+	} else if team := r.client.tenants["team_id"]; team != "" {
+		body["team_id"] = team
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -568,12 +576,10 @@ func (r *ClickhouseResource) bodyForUpdate(ctx context.Context, m ClickhouseMode
 	if !m.Term.IsNull() && !m.Term.IsUnknown() {
 		body["term"] = m.Term.ValueString()
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -775,17 +781,15 @@ func populateClickhouse(ctx context.Context, m *ClickhouseModel, attrs map[strin
 	if v, ok := stringFromAPI(attrs["team_id"]); ok {
 		m.TeamId = types.StringValue(v)
 	}
-	if raw, ok := attrs["metadata"]; ok && raw != nil {
-		var prior interface{}
-		if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-			if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-				prior, _ = tftypesToAPI(tv)
+	if raw, ok := attrs["metadata"].(map[string]interface{}); ok {
+		vals := make(map[string]string, len(raw))
+		for k, e := range raw {
+			if ev, ok := stringFromAPI(e); ok {
+				vals[k] = ev
 			}
 		}
-		raw = mergeAPIRead(raw, prior, apiValueShape{})
-		if dv, err := types.DynamicType.ValueFromTerraform(ctx, dynamicFromAPI(raw)); err == nil {
-			m.Metadata = dv.(types.Dynamic)
-		}
+		mv, _ := types.MapValueFrom(ctx, types.StringType, vals)
+		m.Metadata = mv
 	}
 }
 
@@ -861,6 +865,8 @@ func (r *ClickhouseResource) Delete(ctx context.Context, req resource.DeleteRequ
 var clickhouseKeptOnRemoval = []string{"engine_version", "firewall_ids", "metadata", "network_ids"}
 
 func (r *ClickhouseResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	refuseUnnamedTeam(ctx, req, resp, r.client, "clickhouse")
+	refuseMissingTeam(ctx, req, resp, r.client, "clickhouse")
 	refuseProtectedDestroy(ctx, req, resp, "clickhouse")
 	warnKeptOnRemoval(ctx, "betterstack_clickhouse", req, resp, clickhouseKeptOnRemoval)
 }

@@ -6,8 +6,8 @@ package com.betterstack.pulumi.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
-import java.lang.Object;
 import java.lang.String;
+import java.util.Map;
 import java.util.Objects;
 
 @CustomType
@@ -36,7 +36,7 @@ public final class GetPostgresUserResult {
      * @return The user&#39;s access to each database, as an object that maps a database name to an access level, such as `{&#34;appdb&#34;: &#39;read_write&#39;}`. A database that isn&#39;t in the object gets no access. &#39;read&#39; can read the tables in the &#39;public&#39; schema. &#39;read_write&#39; can also add, change and delete rows and run functions, but can&#39;t create tables. &#39;all&#39; can also create tables and schemas and maintain them, such as with `VACUUM`. &#39;none&#39; gives no access.
      * 
      */
-    private Object privileges;
+    private Map<String,String> privileges;
     /**
      * @return The user&#39;s name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore.
      * 
@@ -76,7 +76,7 @@ public final class GetPostgresUserResult {
      * @return The user&#39;s access to each database, as an object that maps a database name to an access level, such as `{&#34;appdb&#34;: &#39;read_write&#39;}`. A database that isn&#39;t in the object gets no access. &#39;read&#39; can read the tables in the &#39;public&#39; schema. &#39;read_write&#39; can also add, change and delete rows and run functions, but can&#39;t create tables. &#39;all&#39; can also create tables and schemas and maintain them, such as with `VACUUM`. &#39;none&#39; gives no access.
      * 
      */
-    public Object privileges() {
+    public Map<String,String> privileges() {
         return this.privileges;
     }
     /**
@@ -100,7 +100,7 @@ public final class GetPostgresUserResult {
         private Boolean defaultUser;
         private String id;
         private String postgresId;
-        private Object privileges;
+        private Map<String,String> privileges;
         private String username;
         public Builder() {}
         public Builder(GetPostgresUserResult defaults) {
@@ -146,7 +146,7 @@ public final class GetPostgresUserResult {
             return this;
         }
         @CustomType.Setter
-        public Builder privileges(Object privileges) {
+        public Builder privileges(Map<String,String> privileges) {
             if (privileges == null) {
               throw new MissingRequiredPropertyException("GetPostgresUserResult", "privileges");
             }

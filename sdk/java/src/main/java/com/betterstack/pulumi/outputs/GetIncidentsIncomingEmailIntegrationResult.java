@@ -72,7 +72,7 @@ public final class GetIncidentsIncomingEmailIntegrationResult {
      */
     private String emailAddress;
     /**
-     * @return ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+     * @return ID of the escalation policy for alerts, or null to alert the current on-call person directly.
      * 
      */
     private String escalationPolicyId;
@@ -247,7 +247,7 @@ public final class GetIncidentsIncomingEmailIntegrationResult {
         return this.emailAddress;
     }
     /**
-     * @return ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+     * @return ID of the escalation policy for alerts, or null to alert the current on-call person directly.
      * 
      */
     public String escalationPolicyId() {

@@ -132,7 +132,7 @@ type IncidentsIncomingWebhookIntegration struct {
 	CriticalAlert pulumi.BoolOutput `pulumi:"criticalAlert"`
 	// Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
 	Email pulumi.BoolOutput `pulumi:"email"`
-	// ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+	// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
 	EscalationPolicyId pulumi.StringPtrOutput `pulumi:"escalationPolicyId"`
 	// Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
 	Metadata IncidentsIncomingWebhookIntegrationMetadataMapOutput `pulumi:"metadata"`
@@ -234,7 +234,7 @@ type incidentsIncomingWebhookIntegrationState struct {
 	CriticalAlert *bool `pulumi:"criticalAlert"`
 	// Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
 	Email *bool `pulumi:"email"`
-	// ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+	// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
 	EscalationPolicyId *string `pulumi:"escalationPolicyId"`
 	// Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
 	Metadata map[string]IncidentsIncomingWebhookIntegrationMetadata `pulumi:"metadata"`
@@ -303,7 +303,7 @@ type IncidentsIncomingWebhookIntegrationState struct {
 	CriticalAlert pulumi.BoolPtrInput
 	// Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
 	Email pulumi.BoolPtrInput
-	// ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+	// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
 	EscalationPolicyId pulumi.StringPtrInput
 	// Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
 	Metadata IncidentsIncomingWebhookIntegrationMetadataMapInput
@@ -374,7 +374,7 @@ type incidentsIncomingWebhookIntegrationArgs struct {
 	CriticalAlert *bool `pulumi:"criticalAlert"`
 	// Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
 	Email *bool `pulumi:"email"`
-	// ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+	// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
 	EscalationPolicyId *string `pulumi:"escalationPolicyId"`
 	// Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
 	Metadata map[string]IncidentsIncomingWebhookIntegrationMetadata `pulumi:"metadata"`
@@ -430,7 +430,7 @@ type IncidentsIncomingWebhookIntegrationArgs struct {
 	CriticalAlert pulumi.BoolPtrInput
 	// Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to true.
 	Email pulumi.BoolPtrInput
-	// ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+	// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
 	EscalationPolicyId pulumi.StringPtrInput
 	// Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A key accepts a single value or a list. Values under one key must all be the same type and can't repeat. An update replaces all of the integration's metadata with the object, `{}` removes it all, and leaving `metadata` out keeps it. Each key holds its list under `values`.
 	Metadata IncidentsIncomingWebhookIntegrationMetadataMapInput
@@ -603,7 +603,7 @@ func (o IncidentsIncomingWebhookIntegrationOutput) Email() pulumi.BoolOutput {
 	return o.ApplyT(func(v *IncidentsIncomingWebhookIntegration) pulumi.BoolOutput { return v.Email }).(pulumi.BoolOutput)
 }
 
-// ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
 func (o IncidentsIncomingWebhookIntegrationOutput) EscalationPolicyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsIncomingWebhookIntegration) pulumi.StringPtrOutput { return v.EscalationPolicyId }).(pulumi.StringPtrOutput)
 }

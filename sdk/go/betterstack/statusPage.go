@@ -196,7 +196,7 @@ type StatusPage struct {
 	Password pulumi.StringPtrOutput `pulumi:"password"`
 	// Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
 	PasswordEnabled pulumi.BoolOutput `pulumi:"passwordEnabled"`
-	// The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+	// The address visitors open the page at.
 	PublicUrl pulumi.StringOutput `pulumi:"publicUrl"`
 	// Whether the page is published and publicly visible. An unpublished page is a draft. Publishing a draft fails when the organization already has as many published status pages as its plan allows. Defaults to true.
 	Published pulumi.BoolOutput `pulumi:"published"`
@@ -212,7 +212,7 @@ type StatusPage struct {
 	Subscribable pulumi.BoolOutput `pulumi:"subscribable"`
 	// Color theme. Only the 'v2' design uses it. Valid values: 'light', 'dark', 'system'. Defaults to 'light'.
 	Theme pulumi.StringOutput `pulumi:"theme"`
-	// Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+	// Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
 	Timezone pulumi.StringOutput `pulumi:"timezone"`
 	// Whether the days a resource wasn't monitored show as operational in its history and count toward its uptime, instead of showing as not monitored. Defaults to false.
 	TreatNotMonitoredAsOperational pulumi.BoolOutput `pulumi:"treatNotMonitoredAsOperational"`
@@ -330,7 +330,7 @@ type statusPageState struct {
 	Password *string `pulumi:"password"`
 	// Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
 	PasswordEnabled *bool `pulumi:"passwordEnabled"`
-	// The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+	// The address visitors open the page at.
 	PublicUrl *string `pulumi:"publicUrl"`
 	// Whether the page is published and publicly visible. An unpublished page is a draft. Publishing a draft fails when the organization already has as many published status pages as its plan allows. Defaults to true.
 	Published *bool `pulumi:"published"`
@@ -346,7 +346,7 @@ type statusPageState struct {
 	Subscribable *bool `pulumi:"subscribable"`
 	// Color theme. Only the 'v2' design uses it. Valid values: 'light', 'dark', 'system'. Defaults to 'light'.
 	Theme *string `pulumi:"theme"`
-	// Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+	// Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
 	Timezone *string `pulumi:"timezone"`
 	// Whether the days a resource wasn't monitored show as operational in its history and count toward its uptime, instead of showing as not monitored. Defaults to false.
 	TreatNotMonitoredAsOperational *bool `pulumi:"treatNotMonitoredAsOperational"`
@@ -419,7 +419,7 @@ type StatusPageState struct {
 	Password pulumi.StringPtrInput
 	// Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
 	PasswordEnabled pulumi.BoolPtrInput
-	// The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+	// The address visitors open the page at.
 	PublicUrl pulumi.StringPtrInput
 	// Whether the page is published and publicly visible. An unpublished page is a draft. Publishing a draft fails when the organization already has as many published status pages as its plan allows. Defaults to true.
 	Published pulumi.BoolPtrInput
@@ -435,7 +435,7 @@ type StatusPageState struct {
 	Subscribable pulumi.BoolPtrInput
 	// Color theme. Only the 'v2' design uses it. Valid values: 'light', 'dark', 'system'. Defaults to 'light'.
 	Theme pulumi.StringPtrInput
-	// Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+	// Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
 	Timezone pulumi.StringPtrInput
 	// Whether the days a resource wasn't monitored show as operational in its history and count toward its uptime, instead of showing as not monitored. Defaults to false.
 	TreatNotMonitoredAsOperational pulumi.BoolPtrInput
@@ -520,7 +520,7 @@ type statusPageArgs struct {
 	Subscribable *bool `pulumi:"subscribable"`
 	// Color theme. Only the 'v2' design uses it. Valid values: 'light', 'dark', 'system'. Defaults to 'light'.
 	Theme *string `pulumi:"theme"`
-	// Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+	// Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
 	Timezone string `pulumi:"timezone"`
 	// Whether the days a resource wasn't monitored show as operational in its history and count toward its uptime, instead of showing as not monitored. Defaults to false.
 	TreatNotMonitoredAsOperational *bool `pulumi:"treatNotMonitoredAsOperational"`
@@ -600,7 +600,7 @@ type StatusPageArgs struct {
 	Subscribable pulumi.BoolPtrInput
 	// Color theme. Only the 'v2' design uses it. Valid values: 'light', 'dark', 'system'. Defaults to 'light'.
 	Theme pulumi.StringPtrInput
-	// Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+	// Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
 	Timezone pulumi.StringInput
 	// Whether the days a resource wasn't monitored show as operational in its history and count toward its uptime, instead of showing as not monitored. Defaults to false.
 	TreatNotMonitoredAsOperational pulumi.BoolPtrInput
@@ -850,7 +850,7 @@ func (o StatusPageOutput) PasswordEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.BoolOutput { return v.PasswordEnabled }).(pulumi.BoolOutput)
 }
 
-// The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+// The address visitors open the page at.
 func (o StatusPageOutput) PublicUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.StringOutput { return v.PublicUrl }).(pulumi.StringOutput)
 }
@@ -890,7 +890,7 @@ func (o StatusPageOutput) Theme() pulumi.StringOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.StringOutput { return v.Theme }).(pulumi.StringOutput)
 }
 
-// Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+// Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
 func (o StatusPageOutput) Timezone() pulumi.StringOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.StringOutput { return v.Timezone }).(pulumi.StringOutput)
 }

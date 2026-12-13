@@ -22,7 +22,6 @@ __all__ = ['ServerPoolArgs', 'ServerPool']
 class ServerPoolArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
-                 team_id: pulumi.Input[_builtins.str],
                  defaults: pulumi.Input[Optional['ServerPoolDefaultsArgs']] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  growth_multiplier: pulumi.Input[Optional[_builtins.float]] = None,
@@ -33,12 +32,12 @@ class ServerPoolArgs:
                  public_ipv4: pulumi.Input[Optional[_builtins.bool]] = None,
                  server_type: pulumi.Input[Optional[_builtins.str]] = None,
                  shrink_multiplier: pulumi.Input[Optional[_builtins.float]] = None,
-                 snapshot_id: pulumi.Input[Optional[_builtins.str]] = None):
+                 snapshot_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a ServerPool resource.
 
-        :param pulumi.Input[_builtins.str] name: The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the pool and its servers.
+        :param pulumi.Input[_builtins.str] name: The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
         :param pulumi.Input['ServerPoolDefaultsArgs'] defaults: What every spare server gets when it boots, such as `ssh_keys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
         :param pulumi.Input[_builtins.bool] enabled: Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused. Defaults to true.
         :param pulumi.Input[_builtins.float] growth_multiplier: How much the pool grows when you claim a server from an empty pool. `target_size` is multiplied by this factor, from 1 to 10. '1' turns growing off. Defaults to `2.0`.
@@ -50,9 +49,9 @@ class ServerPoolArgs:
         :param pulumi.Input[_builtins.str] server_type: The server type of the spare servers. For a pool that boots from a snapshot, the snapshot's server type. Can't be changed after the pool is created.
         :param pulumi.Input[_builtins.float] shrink_multiplier: How much the pool shrinks while it's full and nobody has claimed a server for `idle_minutes`. Each minute, `target_size` is multiplied by this factor, which is more than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
         :param pulumi.Input[_builtins.str] snapshot_id: The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the pool and its servers. Defaults to the provider's `team_id`. Required when the provider has none.
         """
         pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "team_id", team_id)
         if defaults is not None:
             pulumi.set(__self__, "defaults", defaults)
         if enabled is not None:
@@ -75,30 +74,20 @@ class ServerPoolArgs:
             pulumi.set(__self__, "shrink_multiplier", shrink_multiplier)
         if snapshot_id is not None:
             pulumi.set(__self__, "snapshot_id", snapshot_id)
+        if team_id is not None:
+            pulumi.set(__self__, "team_id", team_id)
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[_builtins.str]:
         """
-        The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+        The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
         """
         return pulumi.get(self, "name")
 
     @name.setter
     def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
-
-    @_builtins.property
-    @pulumi.getter(name="teamId")
-    def team_id(self) -> pulumi.Input[_builtins.str]:
-        """
-        The ID of the team that owns the pool and its servers.
-        """
-        return pulumi.get(self, "team_id")
-
-    @team_id.setter
-    def team_id(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "team_id", value)
 
     @_builtins.property
     @pulumi.getter
@@ -232,6 +221,18 @@ class ServerPoolArgs:
     def snapshot_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "snapshot_id", value)
 
+    @_builtins.property
+    @pulumi.getter(name="teamId")
+    def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the team that owns the pool and its servers. Defaults to the provider's `team_id`. Required when the provider has none.
+        """
+        return pulumi.get(self, "team_id")
+
+    @team_id.setter
+    def team_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "team_id", value)
+
 
 @pulumi.input_type
 class _ServerPoolState:
@@ -268,13 +269,13 @@ class _ServerPoolState:
         :param pulumi.Input[_builtins.str] image: The 'slug' of the image the spare servers boot from. null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
         :param pulumi.Input[_builtins.int] max_size: The most spare servers the pool keeps. The `max_size` of all your organization's pools together can't be more than its 'server_pool_size' quota. Defaults to '0'.
         :param pulumi.Input[_builtins.int] min_size: The fewest spare servers the pool keeps, from 0 up to `max_size`. Defaults to '0'.
-        :param pulumi.Input[_builtins.str] name: The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+        :param pulumi.Input[_builtins.str] name: The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
         :param pulumi.Input[_builtins.bool] public_ipv4: Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
         :param pulumi.Input[_builtins.str] server_type: The server type of the spare servers. For a pool that boots from a snapshot, the snapshot's server type. Can't be changed after the pool is created.
         :param pulumi.Input[_builtins.float] shrink_multiplier: How much the pool shrinks while it's full and nobody has claimed a server for `idle_minutes`. Each minute, `target_size` is multiplied by this factor, which is more than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
         :param pulumi.Input[_builtins.str] snapshot_id: The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
         :param pulumi.Input[_builtins.int] target_size: The number of spare servers the pool currently aims for, from `min_size` to `max_size`. The target grows and shrinks as servers are claimed, and is 0 while the pool is disabled.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the pool and its servers.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the pool and its servers. Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[_builtins.str] updated_at: When the pool was last updated.
         :param pulumi.Input[_builtins.int] warming: How many spare servers are still booting.
         """
@@ -441,7 +442,7 @@ class _ServerPoolState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+        The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
         """
         return pulumi.get(self, "name")
 
@@ -513,7 +514,7 @@ class _ServerPoolState:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the team that owns the pool and its servers.
+        The ID of the team that owns the pool and its servers. Defaults to the provider's `team_id`. Required when the provider has none.
         """
         return pulumi.get(self, "team_id")
 
@@ -610,12 +611,12 @@ class ServerPool(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] image: The 'slug' of the image the spare servers boot from. null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
         :param pulumi.Input[_builtins.int] max_size: The most spare servers the pool keeps. The `max_size` of all your organization's pools together can't be more than its 'server_pool_size' quota. Defaults to '0'.
         :param pulumi.Input[_builtins.int] min_size: The fewest spare servers the pool keeps, from 0 up to `max_size`. Defaults to '0'.
-        :param pulumi.Input[_builtins.str] name: The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+        :param pulumi.Input[_builtins.str] name: The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
         :param pulumi.Input[_builtins.bool] public_ipv4: Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
         :param pulumi.Input[_builtins.str] server_type: The server type of the spare servers. For a pool that boots from a snapshot, the snapshot's server type. Can't be changed after the pool is created.
         :param pulumi.Input[_builtins.float] shrink_multiplier: How much the pool shrinks while it's full and nobody has claimed a server for `idle_minutes`. Each minute, `target_size` is multiplied by this factor, which is more than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
         :param pulumi.Input[_builtins.str] snapshot_id: The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the pool and its servers.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the pool and its servers. Defaults to the provider's `team_id`. Required when the provider has none.
         """
         ...
     @overload
@@ -709,8 +710,6 @@ class ServerPool(pulumi.CustomResource):
             __props__.__dict__["server_type"] = server_type
             __props__.__dict__["shrink_multiplier"] = shrink_multiplier
             __props__.__dict__["snapshot_id"] = snapshot_id
-            if team_id is None and not opts.urn:
-                raise TypeError("Missing required property 'team_id'")
             __props__.__dict__["team_id"] = team_id
             __props__.__dict__["available"] = None
             __props__.__dict__["claims_total"] = None
@@ -764,13 +763,13 @@ class ServerPool(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] image: The 'slug' of the image the spare servers boot from. null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
         :param pulumi.Input[_builtins.int] max_size: The most spare servers the pool keeps. The `max_size` of all your organization's pools together can't be more than its 'server_pool_size' quota. Defaults to '0'.
         :param pulumi.Input[_builtins.int] min_size: The fewest spare servers the pool keeps, from 0 up to `max_size`. Defaults to '0'.
-        :param pulumi.Input[_builtins.str] name: The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+        :param pulumi.Input[_builtins.str] name: The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
         :param pulumi.Input[_builtins.bool] public_ipv4: Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can't be changed after the pool is created. Defaults to true.
         :param pulumi.Input[_builtins.str] server_type: The server type of the spare servers. For a pool that boots from a snapshot, the snapshot's server type. Can't be changed after the pool is created.
         :param pulumi.Input[_builtins.float] shrink_multiplier: How much the pool shrinks while it's full and nobody has claimed a server for `idle_minutes`. Each minute, `target_size` is multiplied by this factor, which is more than 0 and at most 1. '1' turns shrinking off. Defaults to `0.8`.
         :param pulumi.Input[_builtins.str] snapshot_id: The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
         :param pulumi.Input[_builtins.int] target_size: The number of spare servers the pool currently aims for, from `min_size` to `max_size`. The target grows and shrinks as servers are claimed, and is 0 while the pool is disabled.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the pool and its servers.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the pool and its servers. Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[_builtins.str] updated_at: When the pool was last updated.
         :param pulumi.Input[_builtins.int] warming: How many spare servers are still booting.
         """
@@ -883,7 +882,7 @@ class ServerPool(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+        The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
         """
         return pulumi.get(self, "name")
 
@@ -931,7 +930,7 @@ class ServerPool(pulumi.CustomResource):
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the team that owns the pool and its servers.
+        The ID of the team that owns the pool and its servers. Defaults to the provider's `team_id`. Required when the provider has none.
         """
         return pulumi.get(self, "team_id")
 

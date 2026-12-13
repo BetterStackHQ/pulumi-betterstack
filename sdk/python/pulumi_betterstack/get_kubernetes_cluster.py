@@ -145,7 +145,7 @@ class GetKubernetesClusterResult:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Any:
+    def metadata(self) -> Mapping[str, _builtins.str]:
         return pulumi.get(self, "metadata")
 
     @_builtins.property
@@ -258,7 +258,7 @@ def get_kubernetes_cluster(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_kubernetes_cluster(name="example")
+    example = betterstack.get_kubernetes_cluster(name="bookstore-k8s")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -307,7 +307,7 @@ def get_kubernetes_cluster_output(id: pulumi.Input[Optional[Optional[_builtins.s
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_kubernetes_cluster(name="example")
+    example = betterstack.get_kubernetes_cluster(name="bookstore-k8s")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

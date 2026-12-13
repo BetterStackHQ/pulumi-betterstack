@@ -3,7 +3,7 @@ provider "betterstack" {
 }
 
 resource "betterstack_valkey" "example" {
-  name    = "example"
+  name    = "web-cache"
   type    = "VK1"
   team_id = "t123"
 }

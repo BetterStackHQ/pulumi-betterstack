@@ -11,9 +11,9 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.Integer;
-import java.lang.Object;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 @CustomType
@@ -29,7 +29,7 @@ public final class GetKafkaResult {
     private List<String> firewallIds;
     private String id;
     private Integer maxPartitions;
-    private Object metadata;
+    private Map<String,String> metadata;
     private Integer minInsyncReplicas;
     private String name;
     private List<String> networkIds;
@@ -82,7 +82,7 @@ public final class GetKafkaResult {
     public Integer maxPartitions() {
         return this.maxPartitions;
     }
-    public Object metadata() {
+    public Map<String,String> metadata() {
         return this.metadata;
     }
     public Integer minInsyncReplicas() {
@@ -157,7 +157,7 @@ public final class GetKafkaResult {
         private List<String> firewallIds;
         private String id;
         private Integer maxPartitions;
-        private Object metadata;
+        private Map<String,String> metadata;
         private Integer minInsyncReplicas;
         private String name;
         private List<String> networkIds;
@@ -307,7 +307,7 @@ public final class GetKafkaResult {
             return this;
         }
         @CustomType.Setter
-        public Builder metadata(Object metadata) {
+        public Builder metadata(Map<String,String> metadata) {
             if (metadata == null) {
               throw new MissingRequiredPropertyException("GetKafkaResult", "metadata");
             }

@@ -33,7 +33,7 @@ namespace Pulumi.BetterStack
     /// 
     ///     var exampleNetwork = new BetterStack.Network("example", new()
     ///     {
-    ///         Name = "example",
+    ///         Name = "internal",
     ///         IpPrefix = "10.0.0.0",
     ///         IpPrefixLength = 16,
     ///         TeamId = "t123",
@@ -98,7 +98,7 @@ namespace Pulumi.BetterStack
         public Output<Outputs.ServerConnectionTracking> ConnectionTracking { get; private set; } = null!;
 
         /// <summary>
-        /// When the server was created. For a server moved to your team from another team's server pool, when it was moved.
+        /// When the server was created.
         /// </summary>
         [Output("createdAt")]
         public Output<string> CreatedAt { get; private set; } = null!;
@@ -149,7 +149,7 @@ namespace Pulumi.BetterStack
         /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
         [Output("metadata")]
-        public Output<object> Metadata { get; private set; } = null!;
+        public Output<ImmutableDictionary<string, string>> Metadata { get; private set; } = null!;
 
         /// <summary>
         /// The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
@@ -236,7 +236,7 @@ namespace Pulumi.BetterStack
         public Output<bool> Subdomain { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        /// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `TeamId`. Required when the provider has none.
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
@@ -352,11 +352,17 @@ namespace Pulumi.BetterStack
         [Input("image", required: true)]
         public Input<string> Image { get; set; } = null!;
 
+        [Input("metadata")]
+        private InputMap<string>? _metadata;
+
         /// <summary>
         /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
-        [Input("metadata")]
-        public Input<object>? Metadata { get; set; }
+        public InputMap<string> Metadata
+        {
+            get => _metadata ?? (_metadata = new InputMap<string>());
+            set => _metadata = value;
+        }
 
         /// <summary>
         /// The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
@@ -437,10 +443,10 @@ namespace Pulumi.BetterStack
         public Input<bool>? Subdomain { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        /// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `TeamId`. Required when the provider has none.
         /// </summary>
-        [Input("teamId", required: true)]
-        public Input<string> TeamId { get; set; } = null!;
+        [Input("teamId")]
+        public Input<string>? TeamId { get; set; }
 
         /// <summary>
         /// The billing term. The server's public IPs and add-ons are billed on the same term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
@@ -509,7 +515,7 @@ namespace Pulumi.BetterStack
         public Input<Inputs.ServerConnectionTrackingGetArgs>? ConnectionTracking { get; set; }
 
         /// <summary>
-        /// When the server was created. For a server moved to your team from another team's server pool, when it was moved.
+        /// When the server was created.
         /// </summary>
         [Input("createdAt")]
         public Input<string>? CreatedAt { get; set; }
@@ -568,11 +574,17 @@ namespace Pulumi.BetterStack
         [Input("lock")]
         public Input<Inputs.ServerLockGetArgs>? Lock { get; set; }
 
+        [Input("metadata")]
+        private InputMap<string>? _metadata;
+
         /// <summary>
         /// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         /// </summary>
-        [Input("metadata")]
-        public Input<object>? Metadata { get; set; }
+        public InputMap<string> Metadata
+        {
+            get => _metadata ?? (_metadata = new InputMap<string>());
+            set => _metadata = value;
+        }
 
         /// <summary>
         /// The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
@@ -683,7 +695,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? Subdomain { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        /// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `TeamId`. Required when the provider has none.
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }

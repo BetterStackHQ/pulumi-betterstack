@@ -15,14 +15,14 @@ public final class GetClickHouseVersionArgs extends com.pulumi.resources.InvokeA
     public static final GetClickHouseVersionArgs Empty = new GetClickHouseVersionArgs();
 
     /**
-     * The ClickHouse LTS version as major and minor, such as `26.8`. We install its latest patch release and keep it updated.
+     * The ClickHouse LTS version as major and minor, such as `26.8`.
      * 
      */
     @Import(name="engineVersion", required=true)
     private Output<String> engineVersion;
 
     /**
-     * @return The ClickHouse LTS version as major and minor, such as `26.8`. We install its latest patch release and keep it updated.
+     * @return The ClickHouse LTS version as major and minor, such as `26.8`.
      * 
      */
     public Output<String> engineVersion() {
@@ -54,7 +54,7 @@ public final class GetClickHouseVersionArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param engineVersion The ClickHouse LTS version as major and minor, such as `26.8`. We install its latest patch release and keep it updated.
+         * @param engineVersion The ClickHouse LTS version as major and minor, such as `26.8`.
          * 
          * @return builder
          * 
@@ -65,7 +65,7 @@ public final class GetClickHouseVersionArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param engineVersion The ClickHouse LTS version as major and minor, such as `26.8`. We install its latest patch release and keep it updated.
+         * @param engineVersion The ClickHouse LTS version as major and minor, such as `26.8`.
          * 
          * @return builder
          * 

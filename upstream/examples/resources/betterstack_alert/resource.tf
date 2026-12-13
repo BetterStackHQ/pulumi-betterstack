@@ -25,7 +25,7 @@ resource "betterstack_alert" "error_spike" {
   alert_type           = "threshold"
   operator             = "higher_than"
   value                = 100
-  source_variable      = "source:${betterstack_source.app.table_name}"
+  source_variable      = "source:${betterstack_source.app.id}:logs"
   aggregation_interval = 300
   check_period         = 60
   confirmation_period  = 300

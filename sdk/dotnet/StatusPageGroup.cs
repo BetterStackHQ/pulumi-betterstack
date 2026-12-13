@@ -82,7 +82,7 @@ namespace Pulumi.BetterStack
         public Output<string> OrganizationId { get; private set; } = null!;
 
         /// <summary>
-        /// Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
+        /// Display order among the organization's status page groups. Lower values come first.
         /// </summary>
         [Output("sortIndex")]
         public Output<int?> SortIndex { get; private set; } = null!;
@@ -153,7 +153,7 @@ namespace Pulumi.BetterStack
         public Input<string>? OrganizationId { get; set; }
 
         /// <summary>
-        /// Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
+        /// Display order among the organization's status page groups. Lower values come first.
         /// </summary>
         [Input("sortIndex")]
         public Input<int>? SortIndex { get; set; }
@@ -185,7 +185,7 @@ namespace Pulumi.BetterStack
         public Input<string>? OrganizationId { get; set; }
 
         /// <summary>
-        /// Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
+        /// Display order among the organization's status page groups. Lower values come first.
         /// </summary>
         [Input("sortIndex")]
         public Input<int>? SortIndex { get; set; }

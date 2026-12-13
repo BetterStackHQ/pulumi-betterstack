@@ -17,7 +17,7 @@ provider "betterstack" {
 }
 
 data "betterstack_load_balancer" "example" {
-  name = "example"
+  name = "web-balancer"
 }
 ```
 
@@ -58,7 +58,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `created_at` (String (RFC 3339)) When the load balancer was created.
 - `updated_at` (String (RFC 3339)) When the load balancer was last updated.
 - `team_id` (String) The ID of the team that owns the load balancer.
-- `metadata` (Dynamic) Your own tags, as string keys and values. At most 10.
+- `metadata` (Map of String) Your own tags, as string keys and values. At most 10.
 
 <a id="nestedatt--public_ips"></a>
 ### Nested Schema for `public_ips`
@@ -96,7 +96,7 @@ Read-Only:
 - `sticky_cookie_lifetime_seconds` (Number) How long the sticky session cookie lasts, in seconds.
 - `proxy_protocol` (String) The PROXY protocol version the targets accept, or `disabled`. Valid values: `disabled`, `v1`, `v2`.
 - `certificate_ids` (List of String) The IDs of the certificates the service presents.
-- `target_health` (Attributes List) The latest health of each target, updated about every 30 seconds. (see [below for nested schema](#nestedatt--services--target_health))
+- `target_health` (Attributes List) The latest health of each target. (see [below for nested schema](#nestedatt--services--target_health))
 - `health_check` (Attributes) How the service checks that its targets are healthy. (see [below for nested schema](#nestedatt--services--health_check))
 - `created_at` (String (RFC 3339)) When the service was created.
 - `updated_at` (String (RFC 3339)) When the service was last updated.

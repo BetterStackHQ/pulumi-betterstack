@@ -17,7 +17,7 @@ provider "betterstack" {
 }
 
 data "betterstack_object_cache" "example" {
-  status = "provisioning"
+  status = "running"
 }
 ```
 
@@ -65,7 +65,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `created_at` (String (RFC 3339)) When the object cache was created.
 - `updated_at` (String (RFC 3339)) When the object cache was last updated.
 - `team_id` (String) The ID of the team that owns the object cache.
-- `metadata` (Dynamic) Your own tags, as string keys and values. At most 10.
+- `metadata` (Map of String) Your own tags, as string keys and values. At most 10.
 
 <a id="nestedatt--buckets"></a>
 ### Nested Schema for `buckets`

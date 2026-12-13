@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServerConnectionTracking {
     /**
-     * @return The most connections the server can have at once, 60,000 per vCPU of its type.
+     * @return The most connections the server can have at once.
      * 
      */
     private @Nullable Integer budget;
@@ -24,7 +24,7 @@ public final class ServerConnectionTracking {
      */
     private @Nullable Integer entries;
     /**
-     * @return When we last counted the connections. We count once a minute.
+     * @return When we last counted the connections.
      * 
      */
     private @Nullable String measuredAt;
@@ -36,7 +36,7 @@ public final class ServerConnectionTracking {
 
     private ServerConnectionTracking() {}
     /**
-     * @return The most connections the server can have at once, 60,000 per vCPU of its type.
+     * @return The most connections the server can have at once.
      * 
      */
     public Optional<Integer> budget() {
@@ -50,7 +50,7 @@ public final class ServerConnectionTracking {
         return Optional.ofNullable(this.entries);
     }
     /**
-     * @return When we last counted the connections. We count once a minute.
+     * @return When we last counted the connections.
      * 
      */
     public Optional<String> measuredAt() {

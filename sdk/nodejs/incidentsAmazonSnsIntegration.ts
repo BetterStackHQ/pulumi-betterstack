@@ -59,8 +59,6 @@ import * as utilities from "./utilities";
  *
  * > The `causeField`, `titleField`, `startedAlertIdField`, `acknowledgedAlertIdField` and `resolvedAlertIdField` attributes each hold one extraction field, as an object or null. `otherStartedFields`, `otherAcknowledgedFields`, `otherResolvedFields`, `startedRules`, `acknowledgedRules` and `resolvedRules` are lists. Each list is the complete set for its event, and sending one replaces the current list.
  *
- * > The receiving URL has the form `/api/v1/incoming-webhook/:token`. A new integration extracts the cause and alert ID from the message body, and the title from the SNS Subject. `topicArn` and `subscriptionState` are read-only.
- *
  * > Sending `metadata` replaces all of the integration's metadata keys, including keys added through the metadata endpoints at `/api/v4/metadata`. Leave `metadata` out to keep it unchanged, or send `{}` to clear it. Set an integration's metadata either here or through the metadata endpoints, not both.
  *
  * ## Import
@@ -132,7 +130,7 @@ export class IncidentsAmazonSnsIntegration extends pulumi.CustomResource {
      */
     declare public readonly email: pulumi.Output<boolean>;
     /**
-     * ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+     * ID of the escalation policy for alerts, or null to alert the current on-call person directly.
      */
     declare public readonly escalationPolicyId: pulumi.Output<string | undefined>;
     /**
@@ -196,7 +194,7 @@ export class IncidentsAmazonSnsIntegration extends pulumi.CustomResource {
      */
     declare public readonly sms: pulumi.Output<boolean>;
     /**
-     * How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn't 'unused'.
+     * How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn't 'unused'.
      */
     declare public readonly startedAlertIdField: pulumi.Output<outputs.IncidentsAmazonSnsIntegrationStartedAlertIdField>;
     /**
@@ -370,7 +368,7 @@ export interface IncidentsAmazonSnsIntegrationState {
      */
     email?: pulumi.Input<boolean | undefined>;
     /**
-     * ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+     * ID of the escalation policy for alerts, or null to alert the current on-call person directly.
      */
     escalationPolicyId?: pulumi.Input<string | undefined>;
     /**
@@ -434,7 +432,7 @@ export interface IncidentsAmazonSnsIntegrationState {
      */
     sms?: pulumi.Input<boolean | undefined>;
     /**
-     * How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn't 'unused'.
+     * How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn't 'unused'.
      */
     startedAlertIdField?: pulumi.Input<inputs.IncidentsAmazonSnsIntegrationStartedAlertIdField | undefined>;
     /**
@@ -512,7 +510,7 @@ export interface IncidentsAmazonSnsIntegrationArgs {
      */
     email?: pulumi.Input<boolean | undefined>;
     /**
-     * ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+     * ID of the escalation policy for alerts, or null to alert the current on-call person directly.
      */
     escalationPolicyId?: pulumi.Input<string | undefined>;
     /**
@@ -564,7 +562,7 @@ export interface IncidentsAmazonSnsIntegrationArgs {
      */
     sms?: pulumi.Input<boolean | undefined>;
     /**
-     * How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn't 'unused'.
+     * How to extract the alert ID from the notification that starts an incident, with the same keys as `causeField`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledgedRuleType` or `resolvedRuleType` isn't 'unused'.
      */
     startedAlertIdField?: pulumi.Input<inputs.IncidentsAmazonSnsIntegrationStartedAlertIdField | undefined>;
     /**

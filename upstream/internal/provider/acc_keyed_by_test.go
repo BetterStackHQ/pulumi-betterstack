@@ -12,13 +12,14 @@ import (
 )
 
 // A team member is keyed by e-mail: the read and the delete send ?email=, the role change sends the
-// e-mail in its path, and no request ever addresses a member by its u123 id, since the e-mail is
-// the one key a member and a pending invitation to them share.
+// e-mail in its path and the role in its body, and no request ever addresses a member by its u123 id,
+// since the e-mail is the one key a member and a pending invitation to them share.
 
 const teamMemberAddr = "betterstack_team_member.test"
 
 // teamMemberMock serves two roles and, like the API, invites by default: a created team member is a
-// pending invitation until accepted. A role change sets role_id, and the role name follows from it.
+// pending invitation until accepted. A write sets role or role_id, and the other follows from the one
+// it changed, as the API resolves a role name.
 func teamMemberMock(t *testing.T) *MockAPI {
 	mock := newMockAPI(t)
 	for id, role := range map[string]string{"201": "responder", "202": "member"} {
@@ -27,13 +28,18 @@ func teamMemberMock(t *testing.T) *MockAPI {
 		}
 	}
 	mock.InjectOnCreate("team_member", map[string]interface{}{"invited_at": "2026-11-21T10:00:00.000Z"})
+	var lastRole, lastRoleID interface{}
 	mock.AfterWrite("team_member", func(attrs map[string]interface{}) {
-		switch {
-		case attrs["role"] == "member" || attrs["role_id"] == "202":
+		member := attrs["role"] == "member"
+		if attrs["role"] == lastRole && attrs["role_id"] != lastRoleID {
+			member = attrs["role_id"] == "202"
+		}
+		if member {
 			attrs["role"], attrs["role_id"] = "member", "202"
-		default:
+		} else {
 			attrs["role"], attrs["role_id"] = "responder", "201"
 		}
+		lastRole, lastRoleID = attrs["role"], attrs["role_id"]
 	})
 	return mock
 }
@@ -61,6 +67,15 @@ func requestsWith(mock *MockAPI, prefix string) []string {
 	return out
 }
 
+// roleChanges returns the role changes by e-mail so far, and fails unless the last one sent this body.
+func roleChanges(mock *MockAPI, body string) ([]string, error) {
+	got := requestsWith(mock, "POST /api/v3/team-members/alice@example.com/change-role")
+	if sent := strings.TrimSpace(string(mock.LastRequestBody("team_member"))); len(got) > 0 && sent != body {
+		return got, fmt.Errorf("expected the role change to send %s, sent %s", body, sent)
+	}
+	return got, nil
+}
+
 func noRequestByID(mock *MockAPI) error {
 	for _, request := range mock.Requests() {
 		if regexp.MustCompile(`/api/v3/team-members/u?[0-9]+`).MatchString(request) {
@@ -71,7 +86,7 @@ func noRequestByID(mock *MockAPI) error {
 }
 
 // An accepted invitation reads back as the member with no diff, a role change on the member happens
-// in place through the role change by e-mail, the import takes the e-mail, and the member is removed
+// in place through the role change by e-mail with the role in its body, the import takes the e-mail, and the member is removed
 // only once deletion_protection is off.
 func TestAccTeamMemberAcceptedMemberChangesRoleInPlace(t *testing.T) {
 	mock := teamMemberMock(t)
@@ -109,8 +124,8 @@ func TestAccTeamMemberAcceptedMemberChangesRoleInPlace(t *testing.T) {
 					resource.TestCheckResourceAttr(teamMemberAddr, "id", "alice@example.com"),
 					resource.TestCheckResourceAttr(teamMemberAddr, "role_id", "202"),
 					func(*terraform.State) error {
-						if got := requestsWith(mock, "POST /api/v3/team-members/alice@example.com/change-role/202"); len(got) != 1 {
-							return fmt.Errorf("expected one role change by e-mail, got %v", mock.Requests())
+						if got, err := roleChanges(mock, `{"role":"member"}`); err != nil || len(got) != 1 {
+							return fmt.Errorf("expected one role change by e-mail, got %v: %v", mock.Requests(), err)
 						}
 						if got := requestsWith(mock, "DELETE "); len(got) != 0 {
 							return fmt.Errorf("a role change removed someone: %v", got)
@@ -140,9 +155,10 @@ func TestAccTeamMemberAcceptedMemberChangesRoleInPlace(t *testing.T) {
 	})
 }
 
-// No API call changes an invitation's role, so the apply cancels the invitation and sends a new one
-// with the new role.
-func TestAccTeamMemberInvitationRoleChangeInvitesAgain(t *testing.T) {
+// A pending invitation's role changes in place through the same role change by e-mail, which gives the
+// invitation the new role and e-mails it again: nothing is cancelled or created, and the plan warns that
+// the invitation e-mail goes out again.
+func TestAccTeamMemberInvitationRoleChangesInPlace(t *testing.T) {
 	mock := teamMemberMock(t)
 	resource.Test(t, resource.TestCase{
 		ProtoV6ProviderFactories: testProviderFactories,
@@ -156,15 +172,16 @@ func TestAccTeamMemberInvitationRoleChangeInvitesAgain(t *testing.T) {
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(teamMemberAddr, "id", "alice@example.com"),
 					resource.TestCheckResourceAttr(teamMemberAddr, "role_id", "202"),
+					resource.TestCheckResourceAttr(teamMemberAddr, "invited_at", "2026-11-21T10:00:00.000Z"),
 					func(*terraform.State) error {
+						if got, err := roleChanges(mock, `{"role":"member"}`); err != nil || len(got) != 1 {
+							return fmt.Errorf("expected one role change by e-mail, got %v: %v", mock.Requests(), err)
+						}
 						if got := requestsWith(mock, "POST /api/v3/team-members"); len(got) != 2 {
-							return fmt.Errorf("expected the first and the new invitation, got %v", got)
+							return fmt.Errorf("expected the invitation and the role change only, got %v", got)
 						}
-						if got := requestsWith(mock, "DELETE /api/v3/team-members?email=alice%40example.com"); len(got) != 1 {
-							return fmt.Errorf("expected the invitation to be cancelled by e-mail, got %v", mock.Requests())
-						}
-						if got := requestsWith(mock, "POST /api/v3/team-members/alice@example.com/change-role/"); len(got) != 0 {
-							return fmt.Errorf("an invitation got a role change: %v", got)
+						if got := requestsWith(mock, "DELETE "); len(got) != 0 {
+							return fmt.Errorf("a role change cancelled the invitation: %v", got)
 						}
 						return nil
 					},
@@ -244,8 +261,8 @@ func TestAccTeamMemberEmailCaseChangeIsNoReplacement(t *testing.T) {
 	})
 }
 
-// role and role_id that name different roles fail the update instead of leaving state that
-// disagrees with the server.
+// role and role_id that name different roles go to the API together, and its refusal fails the update
+// instead of leaving state that disagrees with the server.
 func TestAccTeamMemberRefusesRoleAndRoleIDThatDisagree(t *testing.T) {
 	mock := teamMemberMock(t)
 	both := func(role, roleID string) string {
@@ -259,9 +276,12 @@ func TestAccTeamMemberRefusesRoleAndRoleIDThatDisagree(t *testing.T) {
 				Config:    teamMemberConfig(mock.URL(), "responder", false),
 			},
 			{
-				PreConfig:   func() { acceptInvitation(t, mock) },
+				PreConfig: func() {
+					acceptInvitation(t, mock)
+					mock.FailRequest("POST", "/api/v3/team-members/alice@example.com/change-role", 422, `{"errors":"`+"`role` and `role_id` refer to different roles. Provide only one."+`"}`)
+				},
 				Config:      both("member", "201"),
-				ExpectError: regexp.MustCompile(`role "member" and role_id 201 name different things`),
+				ExpectError: regexp.MustCompile(`role. and .role_id. refer to different roles`),
 			},
 		},
 	})
@@ -326,8 +346,8 @@ func TestAccTeamMemberDeletionProtectionAloneSendsNothing(t *testing.T) {
 						Check: resource.ComposeTestCheckFunc(
 							resource.TestCheckResourceAttr(teamMemberAddr, "role_id", "202"),
 							func(*terraform.State) error {
-								if got := requestsWith(mock, "POST /api/v3/team-members/alice@example.com/change-role/202"); len(got) != 1 {
-									return fmt.Errorf("expected one role change by e-mail, got %v", mock.Requests())
+								if got, err := roleChanges(mock, `{"role":"member"}`); err != nil || len(got) != 1 {
+									return fmt.Errorf("expected one role change by e-mail, got %v: %v", mock.Requests(), err)
 								}
 								return nil
 							},

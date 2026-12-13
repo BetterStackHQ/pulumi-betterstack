@@ -27,7 +27,7 @@ class StatusPageGroupArgs:
 
         :param pulumi.Input[_builtins.str] name: Group name.
         :param pulumi.Input[_builtins.str] organization_id: Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.int] sort_index: Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
+        :param pulumi.Input[_builtins.int] sort_index: Display order among the organization's status page groups. Lower values come first.
         """
         pulumi.set(__self__, "name", name)
         if organization_id is not None:
@@ -63,7 +63,7 @@ class StatusPageGroupArgs:
     @pulumi.getter(name="sortIndex")
     def sort_index(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
+        Display order among the organization's status page groups. Lower values come first.
         """
         return pulumi.get(self, "sort_index")
 
@@ -86,7 +86,7 @@ class _StatusPageGroupState:
         :param pulumi.Input[_builtins.str] created_at: When the status page group was created.
         :param pulumi.Input[_builtins.str] name: Group name.
         :param pulumi.Input[_builtins.str] organization_id: Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.int] sort_index: Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
+        :param pulumi.Input[_builtins.int] sort_index: Display order among the organization's status page groups. Lower values come first.
         :param pulumi.Input[_builtins.str] updated_at: When the status page group was last updated.
         """
         if created_at is not None:
@@ -140,7 +140,7 @@ class _StatusPageGroupState:
     @pulumi.getter(name="sortIndex")
     def sort_index(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
+        Display order among the organization's status page groups. Lower values come first.
         """
         return pulumi.get(self, "sort_index")
 
@@ -211,7 +211,7 @@ class StatusPageGroup(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: Group name.
         :param pulumi.Input[_builtins.str] organization_id: Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.int] sort_index: Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
+        :param pulumi.Input[_builtins.int] sort_index: Display order among the organization's status page groups. Lower values come first.
         """
         ...
     @overload
@@ -314,7 +314,7 @@ class StatusPageGroup(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: When the status page group was created.
         :param pulumi.Input[_builtins.str] name: Group name.
         :param pulumi.Input[_builtins.str] organization_id: Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.int] sort_index: Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
+        :param pulumi.Input[_builtins.int] sort_index: Display order among the organization's status page groups. Lower values come first.
         :param pulumi.Input[_builtins.str] updated_at: When the status page group was last updated.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -356,7 +356,7 @@ class StatusPageGroup(pulumi.CustomResource):
     @pulumi.getter(name="sortIndex")
     def sort_index(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
+        Display order among the organization's status page groups. Lower values come first.
         """
         return pulumi.get(self, "sort_index")
 

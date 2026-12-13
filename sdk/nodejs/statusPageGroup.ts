@@ -82,7 +82,7 @@ export class StatusPageGroup extends pulumi.CustomResource {
      */
     declare public readonly organizationId: pulumi.Output<string>;
     /**
-     * Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
+     * Display order among the organization's status page groups. Lower values come first.
      */
     declare public readonly sortIndex: pulumi.Output<number | undefined>;
     /**
@@ -141,7 +141,7 @@ export interface StatusPageGroupState {
      */
     organizationId?: pulumi.Input<string | undefined>;
     /**
-     * Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
+     * Display order among the organization's status page groups. Lower values come first.
      */
     sortIndex?: pulumi.Input<number | undefined>;
     /**
@@ -163,7 +163,7 @@ export interface StatusPageGroupArgs {
      */
     organizationId?: pulumi.Input<string | undefined>;
     /**
-     * Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
+     * Display order among the organization's status page groups. Lower values come first.
      */
     sortIndex?: pulumi.Input<number | undefined>;
 }

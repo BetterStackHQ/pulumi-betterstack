@@ -44,7 +44,7 @@ resource "betterstack_connection" "connect_grafana_to_one_cluster" {
 ### Required
 
 - `client_type` (String, Forces replacement) Client protocol. Valid values: `clickhouse`, `grafana`.
-- `team_ids` (List of String, Forces replacement) Teams whose data this connection reaches, as `t`-prefixed team IDs such as `t123`. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+- `team_ids` (List of String, Forces replacement) Teams whose data this connection reaches, as `t`-prefixed team IDs such as `t123`. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
 
 ### Optional
 

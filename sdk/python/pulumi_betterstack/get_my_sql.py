@@ -180,7 +180,7 @@ class GetMySQLResult:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Any:
+    def metadata(self) -> Mapping[str, _builtins.str]:
         return pulumi.get(self, "metadata")
 
     @_builtins.property
@@ -303,7 +303,7 @@ def get_my_sql(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_my_sql(name="example")
+    example = betterstack.get_my_sql(name="web-db")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -357,7 +357,7 @@ def get_my_sql_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_my_sql(name="example")
+    example = betterstack.get_my_sql(name="web-db")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

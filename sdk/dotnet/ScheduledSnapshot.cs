@@ -31,7 +31,7 @@ namespace Pulumi.BetterStack
     /// 
     ///     var exampleNetwork = new BetterStack.Network("example", new()
     ///     {
-    ///         Name = "example",
+    ///         Name = "internal",
     ///         IpPrefix = "10.0.0.0",
     ///         IpPrefixLength = 16,
     ///         TeamId = "t123",
@@ -56,7 +56,7 @@ namespace Pulumi.BetterStack
     ///     var exampleScheduledSnapshot = new BetterStack.ScheduledSnapshot("example", new()
     ///     {
     ///         ServerId = exampleServer.Id,
-    ///         Frequency = BetterStack.ScheduledSnapshotFrequency.Hourly,
+    ///         Frequency = BetterStack.ScheduledSnapshotFrequency.Daily,
     ///     });
     /// 
     /// });

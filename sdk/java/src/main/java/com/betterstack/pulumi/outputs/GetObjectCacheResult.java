@@ -10,9 +10,9 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.Double;
 import java.lang.Integer;
-import java.lang.Object;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 @CustomType
@@ -29,7 +29,7 @@ public final class GetObjectCacheResult {
     private String id;
     private Integer listingCacheTtlSeconds;
     private Integer maxCapacityGb;
-    private Object metadata;
+    private Map<String,String> metadata;
     private String name;
     private List<String> networkIds;
     private String placementGroupId;
@@ -80,7 +80,7 @@ public final class GetObjectCacheResult {
     public Integer maxCapacityGb() {
         return this.maxCapacityGb;
     }
-    public Object metadata() {
+    public Map<String,String> metadata() {
         return this.metadata;
     }
     public String name() {
@@ -141,7 +141,7 @@ public final class GetObjectCacheResult {
         private String id;
         private Integer listingCacheTtlSeconds;
         private Integer maxCapacityGb;
-        private Object metadata;
+        private Map<String,String> metadata;
         private String name;
         private List<String> networkIds;
         private String placementGroupId;
@@ -287,7 +287,7 @@ public final class GetObjectCacheResult {
             return this;
         }
         @CustomType.Setter
-        public Builder metadata(Object metadata) {
+        public Builder metadata(Map<String,String> metadata) {
             if (metadata == null) {
               throw new MissingRequiredPropertyException("GetObjectCacheResult", "metadata");
             }

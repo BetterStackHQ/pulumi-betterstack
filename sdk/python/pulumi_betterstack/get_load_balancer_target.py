@@ -78,7 +78,7 @@ class GetLoadBalancerTargetResult:
 
     @_builtins.property
     @pulumi.getter
-    def selector(self) -> Any:
+    def selector(self) -> Mapping[str, _builtins.str]:
         """
         The tags a server must have to receive traffic, as string pairs. A server must have every pair.
         """

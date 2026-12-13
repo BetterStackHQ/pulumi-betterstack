@@ -11,8 +11,8 @@ import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.Integer;
-import java.lang.Object;
 import java.lang.String;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -72,13 +72,13 @@ public final class VolumeArgs extends com.pulumi.resources.ResourceArgs {
      * 
      */
     @Import(name="metadata")
-    private @Nullable Output<Object> metadata;
+    private @Nullable Output<Map<String,String>> metadata;
 
     /**
      * @return Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      * 
      */
-    public Optional<Output<Object>> metadata() {
+    public Optional<Output<Map<String,String>>> metadata() {
         return Optional.ofNullable(this.metadata);
     }
 
@@ -128,6 +128,21 @@ public final class VolumeArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * The ID of the team that owns the volume. A volume belongs to the team of the server you created it on, even after you attach it to another server. Defaults to that team. Must be the team of the server you create the volume on. Keep it unchanged when you attach the volume to a server in another team.
+     * 
+     */
+    @Import(name="teamId")
+    private @Nullable Output<String> teamId;
+
+    /**
+     * @return The ID of the team that owns the volume. A volume belongs to the team of the server you created it on, even after you attach it to another server. Defaults to that team. Must be the team of the server you create the volume on. Keep it unchanged when you attach the volume to a server in another team.
+     * 
+     */
+    public Optional<Output<String>> teamId() {
+        return Optional.ofNullable(this.teamId);
+    }
+
+    /**
      * The kind of storage, always &#39;nvme&#39;. Valid values: &#39;nvme&#39;. Defaults to &#39;nvme&#39;.
      * 
      */
@@ -152,6 +167,7 @@ public final class VolumeArgs extends com.pulumi.resources.ResourceArgs {
         this.name = $.name;
         this.serverId = $.serverId;
         this.sizeGb = $.sizeGb;
+        this.teamId = $.teamId;
         this.volumeType = $.volumeType;
     }
 
@@ -262,7 +278,7 @@ public final class VolumeArgs extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder metadata(@Nullable Output<Object> metadata) {
+        public Builder metadata(@Nullable Output<Map<String,String>> metadata) {
             $.metadata = metadata;
             return this;
         }
@@ -273,7 +289,7 @@ public final class VolumeArgs extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder metadata(Object metadata) {
+        public Builder metadata(Map<String,String> metadata) {
             return metadata(Output.of(metadata));
         }
 
@@ -338,6 +354,27 @@ public final class VolumeArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder sizeGb(Integer sizeGb) {
             return sizeGb(Output.of(sizeGb));
+        }
+
+        /**
+         * @param teamId The ID of the team that owns the volume. A volume belongs to the team of the server you created it on, even after you attach it to another server. Defaults to that team. Must be the team of the server you create the volume on. Keep it unchanged when you attach the volume to a server in another team.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder teamId(@Nullable Output<String> teamId) {
+            $.teamId = teamId;
+            return this;
+        }
+
+        /**
+         * @param teamId The ID of the team that owns the volume. A volume belongs to the team of the server you created it on, even after you attach it to another server. Defaults to that team. Must be the team of the server you create the volume on. Keep it unchanged when you attach the volume to a server in another team.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder teamId(String teamId) {
+            return teamId(Output.of(teamId));
         }
 
         /**

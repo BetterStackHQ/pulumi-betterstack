@@ -70,7 +70,7 @@ public final class GetServerPoolResult {
      */
     private Integer minSize;
     /**
-     * @return The pool&#39;s name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+     * @return The pool&#39;s name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
      * 
      */
     private String name;
@@ -194,7 +194,7 @@ public final class GetServerPoolResult {
         return this.minSize;
     }
     /**
-     * @return The pool&#39;s name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+     * @return The pool&#39;s name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
      * 
      */
     public String name() {

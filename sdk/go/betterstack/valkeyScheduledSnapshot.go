@@ -29,7 +29,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			example, err := betterstack.NewValkey(ctx, "example", &betterstack.ValkeyArgs{
-//				Name:   pulumi.String("example"),
+//				Name:   pulumi.String("web-cache"),
 //				Type:   pulumi.String("VK1"),
 //				TeamId: pulumi.String("t123"),
 //			})
@@ -38,7 +38,7 @@ import (
 //			}
 //			_, err = betterstack.NewValkeyScheduledSnapshot(ctx, "example", &betterstack.ValkeyScheduledSnapshotArgs{
 //				ValkeyId:  example.ID(),
-//				Frequency: pulumi.String(betterstack.ValkeyScheduledSnapshotFrequencyHourly),
+//				Frequency: pulumi.String(betterstack.ValkeyScheduledSnapshotFrequencyDaily),
 //			})
 //			if err != nil {
 //				return err
@@ -67,7 +67,7 @@ type ValkeyScheduledSnapshot struct {
 	Frequency pulumi.StringOutput `pulumi:"frequency"`
 	// When the schedule last ran, or null before the first run.
 	LastRunAt pulumi.StringOutput `pulumi:"lastRunAt"`
-	// The ID of the server that runs the instance's current primary. Changes after a failover.
+	// The ID of the server the schedule's snapshots are taken from.
 	ServerId pulumi.StringOutput `pulumi:"serverId"`
 	// When the schedule was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -117,7 +117,7 @@ type valkeyScheduledSnapshotState struct {
 	Frequency *string `pulumi:"frequency"`
 	// When the schedule last ran, or null before the first run.
 	LastRunAt *string `pulumi:"lastRunAt"`
-	// The ID of the server that runs the instance's current primary. Changes after a failover.
+	// The ID of the server the schedule's snapshots are taken from.
 	ServerId *string `pulumi:"serverId"`
 	// When the schedule was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -132,7 +132,7 @@ type ValkeyScheduledSnapshotState struct {
 	Frequency pulumi.StringPtrInput
 	// When the schedule last ran, or null before the first run.
 	LastRunAt pulumi.StringPtrInput
-	// The ID of the server that runs the instance's current primary. Changes after a failover.
+	// The ID of the server the schedule's snapshots are taken from.
 	ServerId pulumi.StringPtrInput
 	// When the schedule was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -261,7 +261,7 @@ func (o ValkeyScheduledSnapshotOutput) LastRunAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *ValkeyScheduledSnapshot) pulumi.StringOutput { return v.LastRunAt }).(pulumi.StringOutput)
 }
 
-// The ID of the server that runs the instance's current primary. Changes after a failover.
+// The ID of the server the schedule's snapshots are taken from.
 func (o ValkeyScheduledSnapshotOutput) ServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ValkeyScheduledSnapshot) pulumi.StringOutput { return v.ServerId }).(pulumi.StringOutput)
 }

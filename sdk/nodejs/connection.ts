@@ -134,7 +134,7 @@ export class Connection extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly sampleQuery: pulumi.Output<string>;
     /**
-     * Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
      */
     declare public readonly teamIds: pulumi.Output<string[]>;
     /**
@@ -264,7 +264,7 @@ export interface ConnectionState {
      */
     sampleQuery?: pulumi.Input<string | undefined>;
     /**
-     * Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
      */
     teamIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -302,7 +302,7 @@ export interface ConnectionArgs {
      */
     note?: pulumi.Input<string | undefined>;
     /**
-     * Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * Teams whose data this connection reaches, as 't'-prefixed team IDs such as 't123'. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
      */
     teamIds: pulumi.Input<pulumi.Input<string>[]>;
     /**

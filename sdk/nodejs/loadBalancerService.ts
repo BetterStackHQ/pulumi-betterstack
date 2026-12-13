@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = new betterstack.LoadBalancer("example", {
- *     name: "example",
+ *     name: "web-balancer",
  *     type: "LB1",
  *     teamId: "t123",
  * });
@@ -120,7 +120,7 @@ export class LoadBalancerService extends pulumi.CustomResource {
      */
     declare public readonly stickySessions: pulumi.Output<boolean>;
     /**
-     * The latest health of each target, updated about every 30 seconds.
+     * The latest health of each target.
      */
     declare public /*out*/ readonly targetHealths: pulumi.Output<outputs.LoadBalancerServiceTargetHealth[]>;
     /**
@@ -248,7 +248,7 @@ export interface LoadBalancerServiceState {
      */
     stickySessions?: pulumi.Input<boolean | undefined>;
     /**
-     * The latest health of each target, updated about every 30 seconds.
+     * The latest health of each target.
      */
     targetHealths?: pulumi.Input<pulumi.Input<inputs.LoadBalancerServiceTargetHealth>[] | undefined>;
     /**

@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetValkey.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "web-cache",
         ///     });
         /// 
         /// });
@@ -52,7 +52,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetValkey.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "web-cache",
         ///     });
         /// 
         /// });
@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetValkey.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "web-cache",
         ///     });
         /// 
         /// });
@@ -140,7 +140,7 @@ namespace Pulumi.BetterStack
         public readonly string LatestSnapshotAt;
         public readonly int MaxConnections;
         public readonly ImmutableArray<Outputs.GetValkeyMemberResult> Members;
-        public readonly object Metadata;
+        public readonly ImmutableDictionary<string, string> Metadata;
         public readonly string Name;
         public readonly ImmutableArray<string> NetworkIds;
         public readonly string Persistence;
@@ -178,7 +178,7 @@ namespace Pulumi.BetterStack
 
             ImmutableArray<Outputs.GetValkeyMemberResult> members,
 
-            object metadata,
+            ImmutableDictionary<string, string> metadata,
 
             string name,
 

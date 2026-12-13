@@ -3,5 +3,5 @@ provider "betterstack" {
 }
 
 data "betterstack_clickhouse" "example" {
-  name = "example"
+  name = "web-analytics"
 }

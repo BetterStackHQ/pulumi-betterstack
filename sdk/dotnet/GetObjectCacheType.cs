@@ -140,7 +140,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Replacement;
         /// <summary>
-        /// The cache space on NVMe disks, in GB.
+        /// The cache space, in GB.
         /// </summary>
         public readonly int UsableCacheGb;
 

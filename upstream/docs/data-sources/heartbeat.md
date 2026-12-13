@@ -44,7 +44,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `period` (Number) How often the heartbeat expects a request, in seconds. At least `30` and less than a year.
 - `grace` (Number) How late a request can arrive after `period`, in seconds, before it counts as missed. At least `0` and less than a year.
 - `heartbeat_group_id` (String) ID of the heartbeat group this heartbeat belongs to.
-- `sort_index` (Number) A sort value you can set through the API. The dashboard doesn't use it to order heartbeats.
+- `sort_index` (Number) A sort value you can set through the API.
 - `email` (Boolean) Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set.
 - `sms` (Boolean) Whether to send an SMS to the on-call person. Ignored while an escalation policy is set.
 - `call` (Boolean) Whether to call the on-call person. Ignored while an escalation policy is set.
@@ -55,11 +55,12 @@ Set `id`, or filter attributes matching exactly one record.
 - `server_timezone` (String) The time zone your job runs in, as an IANA name like `Europe/Berlin`. Set it so a job scheduled by local time isn't counted as late when the clocks change for daylight saving.
 - `maintenance_from` (String) Start time of the daily maintenance window, like `01:00`. We don't check the heartbeat during the window. Returned as `HH:MM:SS`, or `null` when no window is set.
 - `maintenance_to` (String) End time of the daily maintenance window, like `03:00`. Required with `maintenance_from`. A window that ends before it starts runs overnight. Returned as `HH:MM:SS`, or `null` when no window is set.
-- `maintenance_timezone` (String) Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. `null` means UTC.
+- `maintenance_timezone` (String) Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. `null` means UTC.
 - `maintenance_days` (Set of String) Days of the week the maintenance window applies to, any of `mon`, `tue`, `wed`, `thu`, `fri`, `sat` and `sun`. An overnight window counts for the day it starts.
 - `paused_at` (String (RFC 3339)) When the heartbeat was paused.
 - `created_at` (String (RFC 3339)) When the heartbeat was created.
 - `updated_at` (String (RFC 3339)) When the heartbeat was last updated.
+- `web_url` (String) Link to this heartbeat's page in the Better Stack web app.
 - `team_name` (String) Name of the team that owns this heartbeat.
 - `metadata` (Attributes Map) Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as `u123` and team references as `t123`. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Values under one key must all be the same type and can't repeat. Each key holds its list under `values`, for example `{ owner = { values = [ ... ] } }`. (see [below for nested schema](#nestedatt--metadata))
 - `deletion_protection` (Boolean) Whether destroying or replacing this heartbeat is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.

@@ -53,11 +53,11 @@ Read-Only:
   - `resolve_remove`: Resolves or removes the incident.
 - `wait_before` (Number) How long the step waits after the previous step, in seconds, from `0` to `691200`, which is 8 days. Defaults to `0`. Leave it out when the step waits until a time of day with `wait_until_time`.
 - `wait_until_time` (String) The time of day the step runs, in `HH:MM` format, instead of waiting `wait_before`. Requires `wait_until_timezone`. Responses show it in place of `wait_before` on such steps.
-- `wait_until_timezone` (String) The time zone of `wait_until_time`, as a time zone name such as `London` or `Eastern Time (US & Canada)`.
+- `wait_until_timezone` (String) The time zone of `wait_until_time`, as an IANA name such as `Europe/London` or `America/New_York`. A short name such as `London` is also accepted.
 - `wait_until_days` (List of String) The days on which `wait_until_time` applies, out of `mon`, `tue`, `wed`, `thu`, `fri`, `sat` and `sun`. Defaults to every day.
 - `severity_id` (String) The ID of the severity that sets how the step's members are notified. Required on `escalation` steps. Get the severity ID via [List severities](https://betterstack.com/docs/uptime/api/list-all-severities/).
 - `step_members` (Attributes List) Who or what the step notifies, at least one member. Required on `escalation` steps. Each member has a `type`, plus an `id`, `email` or `metadata_key` depending on the type. (see [below for nested schema](#nestedatt--steps--step_members))
-- `timezone` (String) The time zone of the time window. Required on `time_branching` steps.
+- `timezone` (String) The time zone of the time window, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. Required on `time_branching` steps.
 - `days` (List of String) The days on which the time window applies, out of `mon`, `tue`, `wed`, `thu`, `fri`, `sat` and `sun`. Used on `time_branching` steps and defaults to every day.
 - `time_from` (String) Start of the time window, in `HH:MM` format. Required on `time_branching` steps.
 - `time_to` (String) End of the time window, in `HH:MM` format. Required on `time_branching` steps.

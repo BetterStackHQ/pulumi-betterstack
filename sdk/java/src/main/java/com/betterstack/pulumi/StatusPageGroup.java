@@ -142,14 +142,14 @@ public class StatusPageGroup extends com.pulumi.resources.CustomResource {
         return this.organizationId;
     }
     /**
-     * Display order among the organization&#39;s status page groups. Lower values come first. Writes also accept it as &#39;position&#39;.
+     * Display order among the organization&#39;s status page groups. Lower values come first.
      * 
      */
     @Export(name="sortIndex", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> sortIndex;
 
     /**
-     * @return Display order among the organization&#39;s status page groups. Lower values come first. Writes also accept it as &#39;position&#39;.
+     * @return Display order among the organization&#39;s status page groups. Lower values come first.
      * 
      */
     public Output<Optional<Integer>> sortIndex() {

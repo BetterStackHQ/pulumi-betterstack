@@ -126,7 +126,7 @@ namespace Pulumi.BetterStack
         public readonly string CreatedAt;
         public readonly string Endpoint;
         public readonly ImmutableArray<string> HeaderNames;
-        public readonly object Headers;
+        public readonly ImmutableDictionary<string, string> Headers;
         public readonly string Id;
         public readonly string LastDeliveredAt;
         public readonly string LastError;
@@ -147,7 +147,7 @@ namespace Pulumi.BetterStack
 
             ImmutableArray<string> headerNames,
 
-            object headers,
+            ImmutableDictionary<string, string> headers,
 
             string id,
 

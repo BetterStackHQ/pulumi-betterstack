@@ -168,7 +168,7 @@ class ScheduledVolumeSnapshot(pulumi.CustomResource):
             public_key="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEF0uIiLF54lpavoiG7O95cChLJ80vbi0Nh08Kf3+G/a me@example.com",
             team_id="t123")
         example_network = betterstack.Network("example",
-            name="example",
+            name="internal",
             ip_prefix="10.0.0.0",
             ip_prefix_length=16,
             team_id="t123")
@@ -180,12 +180,12 @@ class ScheduledVolumeSnapshot(pulumi.CustomResource):
             ssh_keys=[example.slug],
             network_ids=[example_network.id])
         example_volume = betterstack.Volume("example",
-            name="example",
+            name="pvc-1769fb8d-6be3-4b70-810e-21004154a69b",
             size_gb=10,
             server_id=example_server.id)
         example_scheduled_volume_snapshot = betterstack.ScheduledVolumeSnapshot("example",
             volume_id=example_volume.id,
-            frequency=betterstack.ScheduledVolumeSnapshotFrequency.HOURLY)
+            frequency=betterstack.ScheduledVolumeSnapshotFrequency.DAILY)
         ```
 
         ## Import
@@ -222,7 +222,7 @@ class ScheduledVolumeSnapshot(pulumi.CustomResource):
             public_key="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEF0uIiLF54lpavoiG7O95cChLJ80vbi0Nh08Kf3+G/a me@example.com",
             team_id="t123")
         example_network = betterstack.Network("example",
-            name="example",
+            name="internal",
             ip_prefix="10.0.0.0",
             ip_prefix_length=16,
             team_id="t123")
@@ -234,12 +234,12 @@ class ScheduledVolumeSnapshot(pulumi.CustomResource):
             ssh_keys=[example.slug],
             network_ids=[example_network.id])
         example_volume = betterstack.Volume("example",
-            name="example",
+            name="pvc-1769fb8d-6be3-4b70-810e-21004154a69b",
             size_gb=10,
             server_id=example_server.id)
         example_scheduled_volume_snapshot = betterstack.ScheduledVolumeSnapshot("example",
             volume_id=example_volume.id,
-            frequency=betterstack.ScheduledVolumeSnapshotFrequency.HOURLY)
+            frequency=betterstack.ScheduledVolumeSnapshotFrequency.DAILY)
         ```
 
         ## Import

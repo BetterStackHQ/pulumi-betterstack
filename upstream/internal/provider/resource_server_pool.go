@@ -19,6 +19,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/objectplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
 
@@ -184,13 +185,13 @@ func (r *ServerPoolResource) Schema(ctx context.Context, req resource.SchemaRequ
 			"image":             schema.StringAttribute{Optional: true, Description: "The slug of the image the spare servers boot from. null for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of image or snapshot_id must be configured.", MarkdownDescription: "The `slug` of the image the spare servers boot from. `null` for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_server_pool"}}},
 			"max_size":          schema.Int64Attribute{Optional: true, Computed: true, Default: int64default.StaticInt64(0), Description: "The most spare servers the pool keeps. The max_size of all your organization's pools together can't be more than its server_pool_size quota.", MarkdownDescription: "The most spare servers the pool keeps. The `max_size` of all your organization's pools together can't be more than its `server_pool_size` quota."},
 			"min_size":          schema.Int64Attribute{Optional: true, Computed: true, Default: int64default.StaticInt64(0), Description: "The fewest spare servers the pool keeps, from 0 up to max_size.", MarkdownDescription: "The fewest spare servers the pool keeps, from 0 up to `max_size`."},
-			"name":              schema.StringAttribute{Required: true, Description: "The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it."},
+			"name":              schema.StringAttribute{Required: true, Description: "The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit."},
 			"public_ipv4":       schema.BoolAttribute{Optional: true, Computed: true, Description: "Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can't be changed after the pool is created.", PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown(), replaceWarningBool{boolplanmodifier.RequiresReplaceIfConfigured(), "betterstack_server_pool"}}},
 			"server_type":       schema.StringAttribute{Optional: true, Computed: true, Description: "The server type of the spare servers. For a pool that boots from a snapshot, the snapshot's server type. Can't be changed after the pool is created.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_server_pool"}}},
 			"shrink_multiplier": schema.Float64Attribute{Optional: true, Computed: true, Description: "How much the pool shrinks while it's full and nobody has claimed a server for idle_minutes. Each minute, target_size is multiplied by this factor, which is more than 0 and at most 1. 1 turns shrinking off.", MarkdownDescription: "How much the pool shrinks while it's full and nobody has claimed a server for `idle_minutes`. Each minute, `target_size` is multiplied by this factor, which is more than 0 and at most 1. `1` turns shrinking off.", PlanModifiers: []planmodifier.Float64{float64planmodifier.UseStateForUnknown()}},
 			"snapshot_id":       schema.StringAttribute{Optional: true, Description: "The ID of the snapshot the spare servers boot from. null for a pool that boots from an image. Can't be changed after the pool is created. At least one of image or snapshot_id must be configured.", MarkdownDescription: "The ID of the snapshot the spare servers boot from. `null` for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_server_pool"}}},
 			"target_size":       schema.Int64Attribute{Computed: true, Description: "The number of spare servers the pool currently aims for, from min_size to max_size. The target grows and shrinks as servers are claimed, and is 0 while the pool is disabled.", MarkdownDescription: "The number of spare servers the pool currently aims for, from `min_size` to `max_size`. The target grows and shrinks as servers are claimed, and is 0 while the pool is disabled."},
-			"team_id":           schema.StringAttribute{Required: true, Description: "The ID of the team that owns the pool and its servers.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_server_pool"}}},
+			"team_id":           schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the team that owns the pool and its servers. Defaults to the provider's team_id. Required when the provider has none.", MarkdownDescription: "The ID of the team that owns the pool and its servers. Defaults to the provider's `team_id`. Required when the provider has none.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_server_pool"}}},
 			"updated_at":        schema.StringAttribute{Computed: true, Description: "When the pool was last updated."},
 			"warming":           schema.Int64Attribute{Computed: true, Description: "How many spare servers are still booting."},
 		},
@@ -253,6 +254,8 @@ func (r *ServerPoolResource) body(ctx context.Context, m ServerPoolModel) map[st
 	}
 	if !m.TeamId.IsNull() && !m.TeamId.IsUnknown() {
 		body["team_id"] = m.TeamId.ValueString()
+	} else if team := r.client.tenants["team_id"]; team != "" {
+		body["team_id"] = team
 	}
 	return body
 }
@@ -487,6 +490,8 @@ func (r *ServerPoolResource) Delete(ctx context.Context, req resource.DeleteRequ
 var serverPoolKeptOnRemoval = []string{"defaults", "shrink_multiplier"}
 
 func (r *ServerPoolResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	refuseUnnamedTeam(ctx, req, resp, r.client, "server pool")
+	refuseMissingTeam(ctx, req, resp, r.client, "server pool")
 	warnKeptOnRemoval(ctx, "betterstack_server_pool", req, resp, serverPoolKeptOnRemoval)
 }
 

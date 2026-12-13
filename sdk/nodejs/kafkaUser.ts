@@ -17,13 +17,13 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = new betterstack.Kafka("example", {
- *     name: "example",
+ *     name: "events-stream",
  *     type: "KA1",
  *     teamId: "t123",
  * });
  * const exampleKafkaUser = new betterstack.KafkaUser("example", {
  *     kafkaId: example.id,
- *     username: "example",
+ *     username: "app-writer",
  * });
  * ```
  *

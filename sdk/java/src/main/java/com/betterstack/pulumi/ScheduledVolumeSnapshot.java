@@ -55,7 +55,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
- *             .name("example")
+ *             .name("internal")
  *             .ipPrefix("10.0.0.0")
  *             .ipPrefixLength(16)
  *             .teamId("t123")
@@ -71,14 +71,14 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var exampleVolume = new Volume("exampleVolume", VolumeArgs.builder()
- *             .name("example")
+ *             .name("pvc-1769fb8d-6be3-4b70-810e-21004154a69b")
  *             .sizeGb(10)
  *             .serverId(exampleServer.id())
  *             .build());
  * 
  *         var exampleScheduledVolumeSnapshot = new ScheduledVolumeSnapshot("exampleScheduledVolumeSnapshot", ScheduledVolumeSnapshotArgs.builder()
  *             .volumeId(exampleVolume.id())
- *             .frequency("hourly")
+ *             .frequency("daily")
  *             .build());
  * 
  *     }}{@code

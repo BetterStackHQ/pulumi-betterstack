@@ -118,7 +118,7 @@ type ExtractedMetric struct {
 	SqlExpression pulumi.StringOutput `pulumi:"sqlExpression"`
 	// Team that owns the metric's source, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
-	// ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+	// ClickHouse type the value is stored as. 'string': Text. 'string_low_cardinality': Text with few distinct values, such as a status or a host name. 'int64_delta': A whole number, stored with delta encoding. 'int64': A whole number. 'uint64_delta': A whole number of zero or more, stored with delta encoding. 'uint64': A whole number of zero or more. 'float64_delta': A decimal number, stored with delta encoding. 'datetime64_delta': A date and time, stored with delta encoding. 'boolean': True or false.
 	Type pulumi.StringOutput `pulumi:"type"`
 }
 
@@ -173,7 +173,7 @@ type extractedMetricState struct {
 	SqlExpression *string `pulumi:"sqlExpression"`
 	// Team that owns the metric's source, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
-	// ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+	// ClickHouse type the value is stored as. 'string': Text. 'string_low_cardinality': Text with few distinct values, such as a status or a host name. 'int64_delta': A whole number, stored with delta encoding. 'int64': A whole number. 'uint64_delta': A whole number of zero or more, stored with delta encoding. 'uint64': A whole number of zero or more. 'float64_delta': A decimal number, stored with delta encoding. 'datetime64_delta': A date and time, stored with delta encoding. 'boolean': True or false.
 	Type *string `pulumi:"type"`
 }
 
@@ -190,7 +190,7 @@ type ExtractedMetricState struct {
 	SqlExpression pulumi.StringPtrInput
 	// Team that owns the metric's source, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
-	// ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+	// ClickHouse type the value is stored as. 'string': Text. 'string_low_cardinality': Text with few distinct values, such as a status or a host name. 'int64_delta': A whole number, stored with delta encoding. 'int64': A whole number. 'uint64_delta': A whole number of zero or more, stored with delta encoding. 'uint64': A whole number of zero or more. 'float64_delta': A decimal number, stored with delta encoding. 'datetime64_delta': A date and time, stored with delta encoding. 'boolean': True or false.
 	Type pulumi.StringPtrInput
 }
 
@@ -211,7 +211,7 @@ type extractedMetricArgs struct {
 	SqlExpression string `pulumi:"sqlExpression"`
 	// Team that owns the metric's source, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
-	// ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+	// ClickHouse type the value is stored as. 'string': Text. 'string_low_cardinality': Text with few distinct values, such as a status or a host name. 'int64_delta': A whole number, stored with delta encoding. 'int64': A whole number. 'uint64_delta': A whole number of zero or more, stored with delta encoding. 'uint64': A whole number of zero or more. 'float64_delta': A decimal number, stored with delta encoding. 'datetime64_delta': A date and time, stored with delta encoding. 'boolean': True or false.
 	Type *string `pulumi:"type"`
 }
 
@@ -229,7 +229,7 @@ type ExtractedMetricArgs struct {
 	SqlExpression pulumi.StringInput
 	// Team that owns the metric's source, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
-	// ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+	// ClickHouse type the value is stored as. 'string': Text. 'string_low_cardinality': Text with few distinct values, such as a status or a host name. 'int64_delta': A whole number, stored with delta encoding. 'int64': A whole number. 'uint64_delta': A whole number of zero or more, stored with delta encoding. 'uint64': A whole number of zero or more. 'float64_delta': A decimal number, stored with delta encoding. 'datetime64_delta': A date and time, stored with delta encoding. 'boolean': True or false.
 	Type pulumi.StringPtrInput
 }
 
@@ -350,7 +350,7 @@ func (o ExtractedMetricOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ExtractedMetric) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }
 
-// ClickHouse type the value is stored as. Valid values: 'string', 'string_low_cardinality', 'int64_delta', 'int64', 'uint64_delta', 'uint64', 'float64_delta', 'datetime64_delta', 'boolean'.
+// ClickHouse type the value is stored as. 'string': Text. 'string_low_cardinality': Text with few distinct values, such as a status or a host name. 'int64_delta': A whole number, stored with delta encoding. 'int64': A whole number. 'uint64_delta': A whole number of zero or more, stored with delta encoding. 'uint64': A whole number of zero or more. 'float64_delta': A decimal number, stored with delta encoding. 'datetime64_delta': A date and time, stored with delta encoding. 'boolean': True or false.
 func (o ExtractedMetricOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *ExtractedMetric) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

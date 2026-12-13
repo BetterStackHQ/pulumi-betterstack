@@ -15,6 +15,10 @@ public final class GetPostgresUserSummary {
     private String createdAt;
     private Boolean defaultUser;
     private String id;
+    /**
+     * @return The user&#39;s access to each database, as a database name mapped to &#39;none&#39;, &#39;read&#39;, &#39;read_write&#39; or &#39;all&#39;.
+     * 
+     */
     private Map<String,String> privileges;
     private String username;
 
@@ -28,6 +32,10 @@ public final class GetPostgresUserSummary {
     public String id() {
         return this.id;
     }
+    /**
+     * @return The user&#39;s access to each database, as a database name mapped to &#39;none&#39;, &#39;read&#39;, &#39;read_write&#39; or &#39;all&#39;.
+     * 
+     */
     public Map<String,String> privileges() {
         return this.privileges;
     }

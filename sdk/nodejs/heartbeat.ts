@@ -70,7 +70,7 @@ import * as utilities from "./utilities";
  *     ],
  *     maintenanceFrom: "00:00:00",
  *     maintenanceTo: "06:00:00",
- *     maintenanceTimezone: "London",
+ *     maintenanceTimezone: "Europe/London",
  * });
  * ```
  *
@@ -153,7 +153,7 @@ export class Heartbeat extends pulumi.CustomResource {
      */
     declare public readonly maintenanceFrom: pulumi.Output<string | undefined>;
     /**
-     * Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+     * Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
      */
     declare public readonly maintenanceTimezone: pulumi.Output<string | undefined>;
     /**
@@ -193,7 +193,7 @@ export class Heartbeat extends pulumi.CustomResource {
      */
     declare public readonly sms: pulumi.Output<boolean>;
     /**
-     * A sort value you can set through the API. The dashboard doesn't use it to order heartbeats.
+     * A sort value you can set through the API.
      */
     declare public readonly sortIndex: pulumi.Output<number | undefined>;
     /**
@@ -220,6 +220,10 @@ export class Heartbeat extends pulumi.CustomResource {
      * The unique URL your service requests to report a heartbeat. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      */
     declare public /*out*/ readonly url: pulumi.Output<string>;
+    /**
+     * Link to this heartbeat's page in the Better Stack web app.
+     */
+    declare public /*out*/ readonly webUrl: pulumi.Output<string>;
 
     /**
      * Create a Heartbeat resource with the given unique name, arguments, and options.
@@ -261,6 +265,7 @@ export class Heartbeat extends pulumi.CustomResource {
             resourceInputs["teamWait"] = state?.teamWait;
             resourceInputs["updatedAt"] = state?.updatedAt;
             resourceInputs["url"] = state?.url;
+            resourceInputs["webUrl"] = state?.webUrl;
         } else {
             const args = argsOrState as HeartbeatArgs | undefined;
             if (args?.grace === undefined && !opts.urn) {
@@ -299,6 +304,7 @@ export class Heartbeat extends pulumi.CustomResource {
             resourceInputs["teamName"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
             resourceInputs["url"] = undefined /*out*/;
+            resourceInputs["webUrl"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const secretOpts = { additionalSecretOutputs: ["url"] };
@@ -352,7 +358,7 @@ export interface HeartbeatState {
      */
     maintenanceFrom?: pulumi.Input<string | undefined>;
     /**
-     * Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+     * Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
      */
     maintenanceTimezone?: pulumi.Input<string | undefined>;
     /**
@@ -392,7 +398,7 @@ export interface HeartbeatState {
      */
     sms?: pulumi.Input<boolean | undefined>;
     /**
-     * A sort value you can set through the API. The dashboard doesn't use it to order heartbeats.
+     * A sort value you can set through the API.
      */
     sortIndex?: pulumi.Input<number | undefined>;
     /**
@@ -419,6 +425,10 @@ export interface HeartbeatState {
      * The unique URL your service requests to report a heartbeat. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      */
     url?: pulumi.Input<string | undefined>;
+    /**
+     * Link to this heartbeat's page in the Better Stack web app.
+     */
+    webUrl?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -462,7 +472,7 @@ export interface HeartbeatArgs {
      */
     maintenanceFrom?: pulumi.Input<string | undefined>;
     /**
-     * Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+     * Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
      */
     maintenanceTimezone?: pulumi.Input<string | undefined>;
     /**
@@ -498,7 +508,7 @@ export interface HeartbeatArgs {
      */
     sms?: pulumi.Input<boolean | undefined>;
     /**
-     * A sort value you can set through the API. The dashboard doesn't use it to order heartbeats.
+     * A sort value you can set through the API.
      */
     sortIndex?: pulumi.Input<number | undefined>;
     /**

@@ -7,16 +7,18 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/dynamicplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/setplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
 var _ resource.Resource = &SshKeyResource{}
 var _ resource.ResourceWithConfigure = &SshKeyResource{}
 var _ resource.ResourceWithImportState = &SshKeyResource{}
+var _ resource.ResourceWithUpgradeState = &SshKeyResource{}
 var _ resource.ResourceWithModifyPlan = &SshKeyResource{}
 
 type SshKeyResource struct {
@@ -28,34 +30,41 @@ func NewSshKeyResource() resource.Resource {
 }
 
 type SshKeyModel struct {
-	Id        types.String  `tfsdk:"id"`
-	CreatedAt types.String  `tfsdk:"created_at"`
-	KeyType   types.String  `tfsdk:"key_type"`
-	Metadata  types.Dynamic `tfsdk:"metadata"`
-	PublicKey types.String  `tfsdk:"public_key"`
-	ServerIds types.Set     `tfsdk:"server_ids"`
-	Slug      types.String  `tfsdk:"slug"`
-	TeamId    types.String  `tfsdk:"team_id"`
-	UpdatedAt types.String  `tfsdk:"updated_at"`
+	Id        types.String `tfsdk:"id"`
+	CreatedAt types.String `tfsdk:"created_at"`
+	KeyType   types.String `tfsdk:"key_type"`
+	Metadata  types.Map    `tfsdk:"metadata"`
+	PublicKey types.String `tfsdk:"public_key"`
+	ServerIds types.Set    `tfsdk:"server_ids"`
+	Slug      types.String `tfsdk:"slug"`
+	TeamId    types.String `tfsdk:"team_id"`
+	UpdatedAt types.String `tfsdk:"updated_at"`
 }
 
 func (r *SshKeyResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
 	resp.TypeName = req.ProviderTypeName + "_ssh_key"
 }
 
+func (r *SshKeyResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
+	var resp resource.SchemaResponse
+	r.Schema(ctx, resource.SchemaRequest{}, &resp)
+	return typedStateUpgraders(ctx, resp.Schema, nil)
+}
+
 func (r *SshKeyResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description:         "An SSH key for the root user of your servers. We add it to a server when the server is created, or later when you attach it.",
 		MarkdownDescription: "An SSH key for the root user of your servers. We add it to a server when the server is created, or later when you attach it.",
+		Version:             1,
 		Attributes: map[string]schema.Attribute{
 			"id":         schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"created_at": schema.StringAttribute{Computed: true, Description: "When the key was created.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
-			"key_type":   schema.StringAttribute{Computed: true, Description: "The type of the key, such as ssh-ed25519, which is the first word of public_key. A server accepts the key only when its image lists the type in ssh_key_types.", MarkdownDescription: "The type of the key, such as `ssh-ed25519`, which is the first word of `public_key`. A server accepts the key only when its image lists the type in `ssh_key_types`."},
-			"metadata":   schema.DynamicAttribute{Optional: true, Computed: true, Description: "Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.", PlanModifiers: []planmodifier.Dynamic{dynamicplanmodifier.UseStateForUnknown()}},
+			"key_type":   schema.StringAttribute{Computed: true, Description: "The type of the key, such as ssh-ed25519. A server accepts the key only when its image lists the type in ssh_key_types.", MarkdownDescription: "The type of the key, such as `ssh-ed25519`. A server accepts the key only when its image lists the type in `ssh_key_types`."},
+			"metadata":   schema.MapAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.", PlanModifiers: []planmodifier.Map{mapplanmodifier.UseStateForUnknown()}},
 			"public_key": schema.StringAttribute{Required: true, Description: "One OpenSSH public key, such as the contents of a .pub file. Never send a private key. Can't be changed after the key is created.", MarkdownDescription: "One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_ssh_key"}}},
 			"server_ids": schema.SetAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can't get it.", PlanModifiers: []planmodifier.Set{setplanmodifier.UseStateForUnknown()}},
 			"slug":       schema.StringAttribute{Required: true, Description: "The key's name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's slug stays taken until the key is removed from every zone.", MarkdownDescription: "The key's name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's `slug` stays taken until the key is removed from every zone.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_ssh_key"}}},
-			"team_id":    schema.StringAttribute{Required: true, Description: "The ID of the team that owns the key. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/).", MarkdownDescription: "The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_ssh_key"}}},
+			"team_id":    schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the team that owns the key. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's team_id. Required when the provider has none.", MarkdownDescription: "The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_ssh_key"}}},
 			"updated_at": schema.StringAttribute{Computed: true, Description: "When the key was last updated."},
 		},
 	}
@@ -86,13 +95,13 @@ func (r *SshKeyResource) body(ctx context.Context, m SshKeyModel) map[string]int
 	}
 	if !m.TeamId.IsNull() && !m.TeamId.IsUnknown() {
 		body["team_id"] = m.TeamId.ValueString()
+	} else if team := r.client.tenants["team_id"]; team != "" {
+		body["team_id"] = team
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -100,12 +109,10 @@ func (r *SshKeyResource) body(ctx context.Context, m SshKeyModel) map[string]int
 // bodyForUpdate excludes create-only fields, which require replacement rather than PATCH.
 func (r *SshKeyResource) bodyForUpdate(ctx context.Context, m SshKeyModel) map[string]interface{} {
 	body := map[string]interface{}{}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -192,17 +199,15 @@ func populateSshKey(ctx context.Context, m *SshKeyModel, attrs map[string]interf
 	if v, ok := stringFromAPI(attrs["team_id"]); ok {
 		m.TeamId = types.StringValue(v)
 	}
-	if raw, ok := attrs["metadata"]; ok && raw != nil {
-		var prior interface{}
-		if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-			if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-				prior, _ = tftypesToAPI(tv)
+	if raw, ok := attrs["metadata"].(map[string]interface{}); ok {
+		vals := make(map[string]string, len(raw))
+		for k, e := range raw {
+			if ev, ok := stringFromAPI(e); ok {
+				vals[k] = ev
 			}
 		}
-		raw = mergeAPIRead(raw, prior, apiValueShape{})
-		if dv, err := types.DynamicType.ValueFromTerraform(ctx, dynamicFromAPI(raw)); err == nil {
-			m.Metadata = dv.(types.Dynamic)
-		}
+		mv, _ := types.MapValueFrom(ctx, types.StringType, vals)
+		m.Metadata = mv
 	}
 }
 
@@ -271,6 +276,8 @@ func (r *SshKeyResource) Delete(ctx context.Context, req resource.DeleteRequest,
 var sshKeyKeptOnRemoval = []string{"metadata", "server_ids"}
 
 func (r *SshKeyResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	refuseUnnamedTeam(ctx, req, resp, r.client, "ssh key")
+	refuseMissingTeam(ctx, req, resp, r.client, "ssh key")
 	warnKeptOnRemoval(ctx, "betterstack_ssh_key", req, resp, sshKeyKeptOnRemoval)
 }
 

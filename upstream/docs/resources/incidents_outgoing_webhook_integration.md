@@ -58,16 +58,17 @@ resource "betterstack_incidents_outgoing_webhook_integration" "custom_on_call_bo
 ### Optional
 
 - `name` (String) The integration's name, shown in the dashboard.
-- `metadata_api_version` (String) How the `$METADATA` variables in the URL and `body_template` render. Defaults to `v3`.
+- `metadata_api_version` (String) How metadata, and team and user IDs, render in the URL, in `body_template` and in the body sent without a template. Defaults to `v3`.
   - `v2`: Renders `$METADATA.<key>` as the key's last plain-text value.
   - `v3`: Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type.
+  - `v4`: Renders metadata as `v3` does, with team and user IDs you can send to the API. A team is `t123` and a user is `u123` in `$TEAM_ID`, metadata values, and a comment's author and mentions, also in the body sent without a template.
 - `on_incident_started` (Boolean) Whether to send the webhook when an incident starts. Only for an `incident_change` webhook. Defaults to `true`.
 - `on_incident_acknowledged` (Boolean) Whether to send the webhook when an incident is acknowledged. Only for an `incident_change` webhook. Defaults to `true`.
 - `on_incident_resolved` (Boolean) Whether to send the webhook when an incident is resolved. Only for an `incident_change` webhook. Defaults to `true`.
 - `on_incident_reopened` (Boolean) Whether to send the webhook when an incident is reopened. Only for an `incident_change` webhook. Defaults to `true`.
 - `on_incident_comment` (Boolean) Whether to send the webhook when a comment is added to an incident. Without a custom template, the body of a comment webhook also has a `comment` object, whose `attributes` hold the comment's `content`, `created_at`, `updated_at`, `user_id` and `user_email`. Only for an `incident_change` webhook. Defaults to `true`.
 - `notify_alongside_primary_responder` (Boolean) Whether to send the webhook when the on-call person is alerted about an incident without an escalation policy. Only for an `incident_change` webhook. Defaults to `true`.
-- `paused` (Boolean, Computed) Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to `true` to pause it. On update, `false` unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
+- `paused` (Boolean, Computed) Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL keeps refusing webhooks or says it's gone. Set it to `true` to pause it. On update, `false` unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
 - `custom_webhook_template_attributes` (Attributes, Computed) Custom request method, headers, body and basic authentication. Without a custom template, an `incident_change` or `monitor_change` webhook sends the incident or monitor under `data`, with what happened in `event`, such as `started` or `created`. Without a custom template, an `on_call_change` webhook sends the on-call schedule's `message`, `emails`, `on_holiday_emails`, `change`, `calendar_id`, `calendar_name` and `primary_calendar` under `data`. Returned as `custom_webhook_template`. Better Stack never returns it, so Terraform keeps the value you set. (see [below for nested schema](#nestedatt--custom_webhook_template_attributes))
 - `team_id` (String) Team that owns this integration, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 

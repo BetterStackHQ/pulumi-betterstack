@@ -366,6 +366,9 @@ func runCLILifecycle(t *testing.T, res *tfbridge.ResourceInfo, fx apitest.SmokeF
 			return nil, err
 		}
 	}
+	if err := mock.SeedTeamParent(fx.TeamParent); err != nil {
+		return nil, err
+	}
 	mock.InjectItemFields(fx.Resource, fx.ComputedItemFields)
 	mock.InjectOnCreate(fx.Resource, fx.Settle)
 

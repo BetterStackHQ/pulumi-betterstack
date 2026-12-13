@@ -117,11 +117,11 @@ type Release struct {
 	Environments pulumi.StringArrayOutput `pulumi:"environments"`
 	// When the release was registered or first seen in an event, whichever came first. Later registrations and events don't change it.
 	FirstSeenAt pulumi.StringOutput `pulumi:"firstSeenAt"`
-	// When an event last carried the release. A registered release shows its registration time until its first event. null for a release with no event since this field was added.
+	// When an event last carried the release. A registered release shows its registration time until its first event.
 	LastSeenAt pulumi.StringOutput `pulumi:"lastSeenAt"`
 	// How the release first became known. 'detected': The release was found in the first event that carries its version. 'reported': The release was registered through this API, MCP or the Sentry CLI.
 	Origin pulumi.StringOutput `pulumi:"origin"`
-	// The team the release is for, as 't123' or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team's applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The ID of the team the release is for, such as 't123'. Get it via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). When you send only a version, the release is registered only on this team's applications. Better Stack never returns it, so Pulumi keeps the value you set.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// When the release was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -175,11 +175,11 @@ type releaseState struct {
 	Environments []string `pulumi:"environments"`
 	// When the release was registered or first seen in an event, whichever came first. Later registrations and events don't change it.
 	FirstSeenAt *string `pulumi:"firstSeenAt"`
-	// When an event last carried the release. A registered release shows its registration time until its first event. null for a release with no event since this field was added.
+	// When an event last carried the release. A registered release shows its registration time until its first event.
 	LastSeenAt *string `pulumi:"lastSeenAt"`
 	// How the release first became known. 'detected': The release was found in the first event that carries its version. 'reported': The release was registered through this API, MCP or the Sentry CLI.
 	Origin *string `pulumi:"origin"`
-	// The team the release is for, as 't123' or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team's applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The ID of the team the release is for, such as 't123'. Get it via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). When you send only a version, the release is registered only on this team's applications. Better Stack never returns it, so Pulumi keeps the value you set.
 	TeamId *string `pulumi:"teamId"`
 	// When the release was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -198,11 +198,11 @@ type ReleaseState struct {
 	Environments pulumi.StringArrayInput
 	// When the release was registered or first seen in an event, whichever came first. Later registrations and events don't change it.
 	FirstSeenAt pulumi.StringPtrInput
-	// When an event last carried the release. A registered release shows its registration time until its first event. null for a release with no event since this field was added.
+	// When an event last carried the release. A registered release shows its registration time until its first event.
 	LastSeenAt pulumi.StringPtrInput
 	// How the release first became known. 'detected': The release was found in the first event that carries its version. 'reported': The release was registered through this API, MCP or the Sentry CLI.
 	Origin pulumi.StringPtrInput
-	// The team the release is for, as 't123' or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team's applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The ID of the team the release is for, such as 't123'. Get it via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). When you send only a version, the release is registered only on this team's applications. Better Stack never returns it, so Pulumi keeps the value you set.
 	TeamId pulumi.StringPtrInput
 	// When the release was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -219,7 +219,7 @@ type releaseArgs struct {
 	ApplicationId string `pulumi:"applicationId"`
 	// Environments this release was deployed to. A single string is accepted too. Added to any environments the release already has. Better Stack never returns it, so Pulumi keeps the value you set.
 	Environment []string `pulumi:"environment"`
-	// The team the release is for, as 't123' or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team's applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The ID of the team the release is for, such as 't123'. Get it via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). When you send only a version, the release is registered only on this team's applications. Better Stack never returns it, so Pulumi keeps the value you set.
 	TeamId *string `pulumi:"teamId"`
 	// Release version or commit ref.
 	Version string `pulumi:"version"`
@@ -231,7 +231,7 @@ type ReleaseArgs struct {
 	ApplicationId pulumi.StringInput
 	// Environments this release was deployed to. A single string is accepted too. Added to any environments the release already has. Better Stack never returns it, so Pulumi keeps the value you set.
 	Environment pulumi.StringArrayInput
-	// The team the release is for, as 't123' or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team's applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The ID of the team the release is for, such as 't123'. Get it via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). When you send only a version, the release is registered only on this team's applications. Better Stack never returns it, so Pulumi keeps the value you set.
 	TeamId pulumi.StringPtrInput
 	// Release version or commit ref.
 	Version pulumi.StringInput
@@ -349,7 +349,7 @@ func (o ReleaseOutput) FirstSeenAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *Release) pulumi.StringOutput { return v.FirstSeenAt }).(pulumi.StringOutput)
 }
 
-// When an event last carried the release. A registered release shows its registration time until its first event. null for a release with no event since this field was added.
+// When an event last carried the release. A registered release shows its registration time until its first event.
 func (o ReleaseOutput) LastSeenAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *Release) pulumi.StringOutput { return v.LastSeenAt }).(pulumi.StringOutput)
 }
@@ -359,7 +359,7 @@ func (o ReleaseOutput) Origin() pulumi.StringOutput {
 	return o.ApplyT(func(v *Release) pulumi.StringOutput { return v.Origin }).(pulumi.StringOutput)
 }
 
-// The team the release is for, as 't123' or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team's applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+// The ID of the team the release is for, such as 't123'. Get it via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). When you send only a version, the release is registered only on this team's applications. Better Stack never returns it, so Pulumi keeps the value you set.
 func (o ReleaseOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Release) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }

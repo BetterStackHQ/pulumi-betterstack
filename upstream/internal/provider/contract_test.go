@@ -142,7 +142,7 @@ func TestRepresentativeBindingsMatchLiteralContracts(t *testing.T) {
 	}{
 		{
 			name: "uptime monitor", binding: monitorBinding,
-			createPath: "/api/v4/monitors", readPath: "/api/v4/monitors/{id}",
+			createPath: "/api/v5/monitors", readPath: "/api/v5/monitors/{id}",
 			envelope: envelope{
 				ItemPath: []string{"data"}, ListPath: []string{"data"}, AttributesPath: []string{"attributes"},
 				IDPath: []string{"id"}, TypePath: []string{"type"}, RequestPath: []string{},
@@ -151,7 +151,7 @@ func TestRepresentativeBindingsMatchLiteralContracts(t *testing.T) {
 		},
 		{
 			name: "telemetry exploration", binding: explorationBinding,
-			createPath: "/api/v4/explorations", readPath: "/api/v4/explorations/{id}",
+			createPath: "/api/v5/explorations", readPath: "/api/v5/explorations/{id}",
 			envelope: envelope{
 				ItemPath: []string{"data"}, ListPath: []string{"data"}, AttributesPath: []string{"attributes"},
 				IDPath: []string{"id"}, TypePath: []string{"type"}, RequestPath: []string{},
@@ -171,8 +171,8 @@ func TestRepresentativeBindingsMatchLiteralContracts(t *testing.T) {
 		},
 		{
 			name: "flat status page", binding: statusPageBinding,
-			createPath: "/api/v5/status-pages",
-			readPath:   "/api/v5/status-pages/{id}",
+			createPath: "/api/v7/status-pages",
+			readPath:   "/api/v7/status-pages/{id}",
 			envelope: envelope{
 				ItemPath: []string{"data"}, ListPath: []string{"data"}, AttributesPath: []string{"attributes"},
 				IDPath: []string{"id"}, TypePath: []string{"type"}, RequestPath: []string{},
@@ -181,7 +181,7 @@ func TestRepresentativeBindingsMatchLiteralContracts(t *testing.T) {
 		},
 		{
 			name: "incidents on-call rotation", binding: onCallRotationBinding,
-			createPath: "/api/v5/on-call-schedules/{id}/rotation", readPath: "/api/v5/on-call-schedules/{id}/rotation",
+			createPath: "/api/v6/on-call-schedules/{id}/rotation", readPath: "/api/v6/on-call-schedules/{id}/rotation",
 			// A bare singleton: the rotation object is the body, addressed by its schedule's id.
 			envelope: envelope{ItemPath: []string{}, AttributesPath: []string{}, IDPath: []string{"id"}, RequestPath: []string{}},
 		},

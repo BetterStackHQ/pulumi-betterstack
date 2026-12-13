@@ -8,6 +8,8 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 @CustomType
 public final class GetObjectCacheBucketResult {
@@ -30,7 +32,13 @@ public final class GetObjectCacheBucketResult {
      * @return The ID of the object cache. Changing it replaces the resource.
      * 
      */
-    private String objectProxyId;
+    private String objectCacheId;
+    /**
+     * @deprecated Use `objectCacheId` instead.
+     * 
+     */
+    @Deprecated
+    private @Nullable String objectProxyId;
     /**
      * @return The access key ID for your storage provider. Not returned after it&#39;s saved.
      * 
@@ -103,8 +111,16 @@ public final class GetObjectCacheBucketResult {
      * @return The ID of the object cache. Changing it replaces the resource.
      * 
      */
-    public String objectProxyId() {
-        return this.objectProxyId;
+    public String objectCacheId() {
+        return this.objectCacheId;
+    }
+    /**
+     * @deprecated Use `objectCacheId` instead.
+     * 
+     */
+    @Deprecated
+    public Optional<String> objectProxyId() {
+        return Optional.ofNullable(this.objectProxyId);
     }
     /**
      * @return The access key ID for your storage provider. Not returned after it&#39;s saved.
@@ -182,7 +198,8 @@ public final class GetObjectCacheBucketResult {
         private String createdAt;
         private String id;
         private String name;
-        private String objectProxyId;
+        private String objectCacheId;
+        private @Nullable String objectProxyId;
         private String originAccessKeyId;
         private String originBucket;
         private String originCreationDate;
@@ -198,6 +215,7 @@ public final class GetObjectCacheBucketResult {
     	      this.createdAt = defaults.createdAt;
     	      this.id = defaults.id;
     	      this.name = defaults.name;
+    	      this.objectCacheId = defaults.objectCacheId;
     	      this.objectProxyId = defaults.objectProxyId;
     	      this.originAccessKeyId = defaults.originAccessKeyId;
     	      this.originBucket = defaults.originBucket;
@@ -235,10 +253,16 @@ public final class GetObjectCacheBucketResult {
             return this;
         }
         @CustomType.Setter
-        public Builder objectProxyId(String objectProxyId) {
-            if (objectProxyId == null) {
-              throw new MissingRequiredPropertyException("GetObjectCacheBucketResult", "objectProxyId");
+        public Builder objectCacheId(String objectCacheId) {
+            if (objectCacheId == null) {
+              throw new MissingRequiredPropertyException("GetObjectCacheBucketResult", "objectCacheId");
             }
+            this.objectCacheId = objectCacheId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder objectProxyId(@Nullable String objectProxyId) {
+
             this.objectProxyId = objectProxyId;
             return this;
         }
@@ -319,6 +343,7 @@ public final class GetObjectCacheBucketResult {
             _resultValue.createdAt = createdAt;
             _resultValue.id = id;
             _resultValue.name = name;
+            _resultValue.objectCacheId = objectCacheId;
             _resultValue.objectProxyId = objectProxyId;
             _resultValue.originAccessKeyId = originAccessKeyId;
             _resultValue.originBucket = originBucket;

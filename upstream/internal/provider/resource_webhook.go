@@ -19,6 +19,7 @@ import (
 var _ resource.Resource = &WebhookResource{}
 var _ resource.ResourceWithConfigure = &WebhookResource{}
 var _ resource.ResourceWithImportState = &WebhookResource{}
+var _ resource.ResourceWithModifyPlan = &WebhookResource{}
 
 type WebhookResource struct {
 	client *Client
@@ -56,10 +57,10 @@ func (r *WebhookResource) Schema(ctx context.Context, req resource.SchemaRequest
 			"name":              schema.StringAttribute{Required: true, Description: "The webhook's name."},
 			"secret":            schema.StringAttribute{Computed: true, Description: "The secret we sign notifications with. Each notification has an X-Signature header, sha256= followed by the HMAC-SHA256 of the body made with this secret. We create the secret with the webhook, and every response includes it.", MarkdownDescription: "The secret we sign notifications with. Each notification has an `X-Signature` header, `sha256=` followed by the HMAC-SHA256 of the body made with this secret. We create the secret with the webhook, and every response includes it.", Sensitive: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"status":            schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString("active"), Description: "Whether we send notifications to the webhook.\n\n- active: We send notifications.\n- paused: We send no notifications until you set it back to active.", MarkdownDescription: "Whether we send notifications to the webhook.\n\n- `active`: We send notifications.\n- `paused`: We send no notifications until you set it back to `active`.", Validators: []validator.String{stringvalidator.OneOf("active", "paused")}},
-			"team_id":           schema.StringAttribute{Required: true, Description: "The ID of the team that owns the webhook. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/).", MarkdownDescription: "The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_webhook"}}},
+			"team_id":           schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the team that owns the webhook. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's team_id. Required when the provider has none.", MarkdownDescription: "The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_webhook"}}},
 			"updated_at":        schema.StringAttribute{Computed: true, Description: "When the webhook was last updated."},
 			"url":               schema.StringAttribute{Required: true, Description: "The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use Test a webhook (https://betterstack.com/docs/cloud/api/webhooks/test-webhook/).", MarkdownDescription: "The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use [Test a webhook](https://betterstack.com/docs/cloud/api/webhooks/test-webhook/)."},
-			"webhook_types":     schema.ListAttribute{Required: true, ElementType: types.StringType, Description: "The kinds of resources we notify about. Accepts server, snapshot, reserved_ip, network, firewall, ssh_key, placement_group, scheduled_snapshot, load_balancer, certificate, volume, volume_snapshot, scheduled_volume_snapshot, valkey, mysql, postgres, clickhouse, kafka and object_proxy. object_proxy covers object caches. A notification names its kind in its object field.", MarkdownDescription: "The kinds of resources we notify about. Accepts `server`, `snapshot`, `reserved_ip`, `network`, `firewall`, `ssh_key`, `placement_group`, `scheduled_snapshot`, `load_balancer`, `certificate`, `volume`, `volume_snapshot`, `scheduled_volume_snapshot`, `valkey`, `mysql`, `postgres`, `clickhouse`, `kafka` and `object_proxy`. `object_proxy` covers object caches. A notification names its kind in its `object` field."},
+			"webhook_types":     schema.ListAttribute{Required: true, ElementType: types.StringType, Description: "The kinds of resources we notify about. Accepts server, snapshot, reserved_ip, network, firewall, ssh_key, placement_group, scheduled_snapshot, load_balancer, certificate, volume, volume_snapshot, scheduled_volume_snapshot, valkey, mysql, postgres, clickhouse, kafka, object_proxy, sandbox, sandbox_snapshot and sandbox_secret. object_proxy covers object caches. A notification names its kind in its object field.", MarkdownDescription: "The kinds of resources we notify about. Accepts `server`, `snapshot`, `reserved_ip`, `network`, `firewall`, `ssh_key`, `placement_group`, `scheduled_snapshot`, `load_balancer`, `certificate`, `volume`, `volume_snapshot`, `scheduled_volume_snapshot`, `valkey`, `mysql`, `postgres`, `clickhouse`, `kafka`, `object_proxy`, `sandbox`, `sandbox_snapshot` and `sandbox_secret`. `object_proxy` covers object caches. A notification names its kind in its `object` field."},
 		},
 	}
 	pulumiSchemaDocs(resp.Schema.Attributes)
@@ -92,6 +93,8 @@ func (r *WebhookResource) body(ctx context.Context, m WebhookModel) map[string]i
 	}
 	if !m.TeamId.IsNull() && !m.TeamId.IsUnknown() {
 		body["team_id"] = m.TeamId.ValueString()
+	} else if team := r.client.tenants["team_id"]; team != "" {
+		body["team_id"] = team
 	}
 	return body
 }
@@ -257,6 +260,11 @@ func (r *WebhookResource) Delete(ctx context.Context, req resource.DeleteRequest
 	if err := r.client.Delete(ctx, webhookBinding, vars); err != nil {
 		addAPIError(&resp.Diagnostics, "deleting webhook", err, req.State.Raw.Type())
 	}
+}
+
+func (r *WebhookResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	refuseUnnamedTeam(ctx, req, resp, r.client, "webhook")
+	refuseMissingTeam(ctx, req, resp, r.client, "webhook")
 }
 
 func (r *WebhookResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {

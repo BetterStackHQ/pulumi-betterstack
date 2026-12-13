@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetLoadBalancer.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "web-balancer",
         ///     });
         /// 
         /// });
@@ -52,7 +52,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetLoadBalancer.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "web-balancer",
         ///     });
         /// 
         /// });
@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetLoadBalancer.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "web-balancer",
         ///     });
         /// 
         /// });
@@ -134,7 +134,7 @@ namespace Pulumi.BetterStack
         public readonly string CreatedAt;
         public readonly ImmutableArray<string> FirewallIds;
         public readonly string Id;
-        public readonly object Metadata;
+        public readonly ImmutableDictionary<string, string> Metadata;
         public readonly string Name;
         public readonly ImmutableArray<string> NetworkIds;
         public readonly ImmutableArray<Outputs.GetLoadBalancerPrivateIpResult> PrivateIps;
@@ -160,7 +160,7 @@ namespace Pulumi.BetterStack
 
             string id,
 
-            object metadata,
+            ImmutableDictionary<string, string> metadata,
 
             string name,
 

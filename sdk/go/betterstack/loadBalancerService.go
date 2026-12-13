@@ -29,7 +29,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			example, err := betterstack.NewLoadBalancer(ctx, "example", &betterstack.LoadBalancerArgs{
-//				Name:   pulumi.String("example"),
+//				Name:   pulumi.String("web-balancer"),
 //				Type:   pulumi.String("LB1"),
 //				TeamId: pulumi.String("t123"),
 //			})
@@ -89,7 +89,7 @@ type LoadBalancerService struct {
 	StickyCookieName pulumi.StringOutput `pulumi:"stickyCookieName"`
 	// Whether a cookie sends each client to the same target. Only 'http' and 'https' services can use sticky sessions. Defaults to false.
 	StickySessions pulumi.BoolOutput `pulumi:"stickySessions"`
-	// The latest health of each target, updated about every 30 seconds.
+	// The latest health of each target.
 	TargetHealths LoadBalancerServiceTargetHealthArrayOutput `pulumi:"targetHealths"`
 	// When the service was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -163,7 +163,7 @@ type loadBalancerServiceState struct {
 	StickyCookieName *string `pulumi:"stickyCookieName"`
 	// Whether a cookie sends each client to the same target. Only 'http' and 'https' services can use sticky sessions. Defaults to false.
 	StickySessions *bool `pulumi:"stickySessions"`
-	// The latest health of each target, updated about every 30 seconds.
+	// The latest health of each target.
 	TargetHealths []LoadBalancerServiceTargetHealth `pulumi:"targetHealths"`
 	// When the service was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -196,7 +196,7 @@ type LoadBalancerServiceState struct {
 	StickyCookieName pulumi.StringPtrInput
 	// Whether a cookie sends each client to the same target. Only 'http' and 'https' services can use sticky sessions. Defaults to false.
 	StickySessions pulumi.BoolPtrInput
-	// The latest health of each target, updated about every 30 seconds.
+	// The latest health of each target.
 	TargetHealths LoadBalancerServiceTargetHealthArrayInput
 	// When the service was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -413,7 +413,7 @@ func (o LoadBalancerServiceOutput) StickySessions() pulumi.BoolOutput {
 	return o.ApplyT(func(v *LoadBalancerService) pulumi.BoolOutput { return v.StickySessions }).(pulumi.BoolOutput)
 }
 
-// The latest health of each target, updated about every 30 seconds.
+// The latest health of each target.
 func (o LoadBalancerServiceOutput) TargetHealths() LoadBalancerServiceTargetHealthArrayOutput {
 	return o.ApplyT(func(v *LoadBalancerService) LoadBalancerServiceTargetHealthArrayOutput { return v.TargetHealths }).(LoadBalancerServiceTargetHealthArrayOutput)
 }

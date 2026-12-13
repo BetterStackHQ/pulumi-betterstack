@@ -32,7 +32,7 @@ public final class GetObjectCacheTypeResult {
      */
     private String replacement;
     /**
-     * @return The cache space on NVMe disks, in GB.
+     * @return The cache space, in GB.
      * 
      */
     private Integer usableCacheGb;
@@ -67,7 +67,7 @@ public final class GetObjectCacheTypeResult {
         return this.replacement;
     }
     /**
-     * @return The cache space on NVMe disks, in GB.
+     * @return The cache space, in GB.
      * 
      */
     public Integer usableCacheGb() {

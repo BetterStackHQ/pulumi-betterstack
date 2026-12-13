@@ -66,7 +66,7 @@ export interface GetKubernetesScheduledSnapshotResult {
      */
     readonly lastRunAt: string;
     /**
-     * The ID of the server that runs the cluster's control plane.
+     * The ID of the server the schedule's snapshots are taken from.
      */
     readonly serverId: string;
     /**

@@ -47,7 +47,7 @@ resource "betterstack_incidents_amazon_sns_integration" "alert_through_an_escala
 ### Optional
 
 - `name` (String) The name of the Amazon SNS integration shown in the dashboard.
-- `escalation_policy_id` (String) ID of the escalation policy for alerts, or `null` to alert the current on-call person directly. Returned as a string.
+- `escalation_policy_id` (String) ID of the escalation policy for alerts, or `null` to alert the current on-call person directly.
 - `paused` (Boolean) Whether the integration is paused. A paused integration opens no incidents. Defaults to `false`.
 - `call` (Boolean) Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to `false`.
 - `sms` (Boolean) Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to `false`.
@@ -71,7 +71,7 @@ resource "betterstack_incidents_amazon_sns_integration" "alert_through_an_escala
   - `all`: A notification resolves an incident when all of `resolved_rules` match.
 - `cause_field` (Attributes, Computed) How to extract the incident cause from the notification that starts an incident. Defaults to the whole message. (see [below for nested schema](#nestedatt--cause_field))
 - `title_field` (Attributes) How to extract a custom incident title from the notification that starts an incident, with the same keys as `cause_field`. By default, the title is the whole SNS `Subject`, with `field_target` set to `sns_envelope`, `target_field` to `Subject` and `match_type` to `match_everything`. `null` extracts no title. Leaving it out clears it, on create too. (see [below for nested schema](#nestedatt--title_field))
-- `started_alert_id_field` (Attributes, Computed) How to extract the alert ID from the notification that starts an incident, with the same keys as `cause_field`. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't `unused`. (see [below for nested schema](#nestedatt--started_alert_id_field))
+- `started_alert_id_field` (Attributes, Computed) How to extract the alert ID from the notification that starts an incident, with the same keys as `cause_field`. Defaults to the whole message. Later notifications acknowledge or resolve the open incident with the same alert ID. Required when `acknowledged_rule_type` or `resolved_rule_type` isn't `unused`. (see [below for nested schema](#nestedatt--started_alert_id_field))
 - `acknowledged_alert_id_field` (Attributes) How to extract the alert ID from a notification that acknowledges an incident, with the same keys as `cause_field`. Required when `acknowledged_rule_type` isn't `unused`. (see [below for nested schema](#nestedatt--acknowledged_alert_id_field))
 - `resolved_alert_id_field` (Attributes) How to extract the alert ID from a notification that resolves an incident, with the same keys as `cause_field`. Required when `resolved_rule_type` isn't `unused`. (see [below for nested schema](#nestedatt--resolved_alert_id_field))
 - `other_started_fields` (Attributes List) Custom fields extracted from the notification that starts an incident, saved as incident metadata. (see [below for nested schema](#nestedatt--other_started_fields))
@@ -454,8 +454,6 @@ Optional:
 - `email` (String) Referenced user's e-mail, returned for a User. A user can also be found by e-mail.
 
 -> The `cause_field`, `title_field`, `started_alert_id_field`, `acknowledged_alert_id_field` and `resolved_alert_id_field` attributes each hold one extraction field, as an object or `null`. `other_started_fields`, `other_acknowledged_fields`, `other_resolved_fields`, `started_rules`, `acknowledged_rules` and `resolved_rules` are lists. Each list is the complete set for its event, and sending one replaces the current list.
-
--> The receiving URL has the form `/api/v1/incoming-webhook/:token`. A new integration extracts the cause and alert ID from the message body, and the title from the SNS Subject. `topic_arn` and `subscription_state` are read-only.
 
 -> Sending `metadata` replaces all of the integration's metadata keys, including keys added through the metadata endpoints at `/api/v4/metadata`. Leave `metadata` out to keep it unchanged, or send `{}` to clear it. Set an integration's metadata either here or through the metadata endpoints, not both.
 

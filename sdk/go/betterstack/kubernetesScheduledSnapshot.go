@@ -29,7 +29,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			example, err := betterstack.NewKubernetesCluster(ctx, "example", &betterstack.KubernetesClusterArgs{
-//				Name:   pulumi.String("example"),
+//				Name:   pulumi.String("bookstore-k8s"),
 //				TeamId: pulumi.String("t123"),
 //			})
 //			if err != nil {
@@ -37,7 +37,7 @@ import (
 //			}
 //			_, err = betterstack.NewKubernetesScheduledSnapshot(ctx, "example", &betterstack.KubernetesScheduledSnapshotArgs{
 //				KubernetesClusterId: example.ID(),
-//				Frequency:           pulumi.String(betterstack.KubernetesScheduledSnapshotFrequencyHourly),
+//				Frequency:           pulumi.String(betterstack.KubernetesScheduledSnapshotFrequencyDaily),
 //			})
 //			if err != nil {
 //				return err
@@ -70,7 +70,7 @@ type KubernetesScheduledSnapshot struct {
 	KubernetesClusterId pulumi.StringOutput `pulumi:"kubernetesClusterId"`
 	// When the schedule last created a snapshot, or null until the schedule first runs.
 	LastRunAt pulumi.StringOutput `pulumi:"lastRunAt"`
-	// The ID of the server that runs the cluster's control plane.
+	// The ID of the server the schedule's snapshots are taken from.
 	ServerId pulumi.StringOutput `pulumi:"serverId"`
 	// When the schedule was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -120,7 +120,7 @@ type kubernetesScheduledSnapshotState struct {
 	KubernetesClusterId *string `pulumi:"kubernetesClusterId"`
 	// When the schedule last created a snapshot, or null until the schedule first runs.
 	LastRunAt *string `pulumi:"lastRunAt"`
-	// The ID of the server that runs the cluster's control plane.
+	// The ID of the server the schedule's snapshots are taken from.
 	ServerId *string `pulumi:"serverId"`
 	// When the schedule was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -135,7 +135,7 @@ type KubernetesScheduledSnapshotState struct {
 	KubernetesClusterId pulumi.StringPtrInput
 	// When the schedule last created a snapshot, or null until the schedule first runs.
 	LastRunAt pulumi.StringPtrInput
-	// The ID of the server that runs the cluster's control plane.
+	// The ID of the server the schedule's snapshots are taken from.
 	ServerId pulumi.StringPtrInput
 	// When the schedule was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -267,7 +267,7 @@ func (o KubernetesScheduledSnapshotOutput) LastRunAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesScheduledSnapshot) pulumi.StringOutput { return v.LastRunAt }).(pulumi.StringOutput)
 }
 
-// The ID of the server that runs the cluster's control plane.
+// The ID of the server the schedule's snapshots are taken from.
 func (o KubernetesScheduledSnapshotOutput) ServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesScheduledSnapshot) pulumi.StringOutput { return v.ServerId }).(pulumi.StringOutput)
 }

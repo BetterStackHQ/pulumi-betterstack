@@ -55,8 +55,6 @@ import * as utilities from "./utilities";
  *
  * > A team's `id` is a string with a 't' prefix, such as `"t123"`, the same form the other Better Stack APIs use for 'team_id'.
  *
- * > When a change's incident settings are refused, nothing changes. When a new team's incident settings are refused, the team isn't created.
- *
  * ## Import
  *
  * Import an existing team by its ID. Get the ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
@@ -106,7 +104,7 @@ export class Team extends pulumi.CustomResource {
      */
     declare public readonly incidentGroupingMetadataScope: pulumi.Output<string[]>;
     /**
-     * Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
+     * Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. Defaults to '300'. Defaults to '300'.
      */
     declare public readonly incidentGroupingPeriod: pulumi.Output<number>;
     /**
@@ -225,7 +223,7 @@ export interface TeamState {
      */
     incidentGroupingMetadataScope?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
+     * Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. Defaults to '300'. Defaults to '300'.
      */
     incidentGroupingPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -287,7 +285,7 @@ export interface TeamArgs {
      */
     incidentGroupingMetadataScope?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
+     * Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. Defaults to '300'. Defaults to '300'.
      */
     incidentGroupingPeriod?: pulumi.Input<number | undefined>;
     /**

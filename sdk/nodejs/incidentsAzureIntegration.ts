@@ -60,8 +60,6 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
- * > You can send 'alerting_rule' on create and update, but responses don't return it.
- *
  * ## Import
  *
  * Import an existing Azure integration by its ID. Get the ID via [List Azure integrations](https://betterstack.com/docs/uptime/api/list-all-azure-integrations/).

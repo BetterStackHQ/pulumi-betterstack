@@ -25,7 +25,7 @@ resource "betterstack_ssh_key" "example" {
 }
 
 resource "betterstack_network" "example" {
-  name             = "example"
+  name             = "internal"
   ip_prefix        = "10.0.0.0"
   ip_prefix_length = 16
   team_id          = "t123"
@@ -49,7 +49,6 @@ resource "betterstack_server" "example" {
 - `server_type` (String) The name of the server type, such as `AM4`. The type sets the server's size. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/).
 - `image` (String, Forces replacement) The `slug` of the server's image, such as `ubuntu-26-04`. `null` when the image was removed after the server was created. Get the images via [List images](https://betterstack.com/docs/cloud/api/images/list-images/).
 - `ssh_keys` (Set of String) The `slug` of each of the server's SSH keys. We add them to the server at its first boot.
-- `team_id` (String, Forces replacement) The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 
 ### Optional
 
@@ -69,7 +68,8 @@ resource "betterstack_server" "example" {
 - `vulnerability_monitoring` (Boolean) Whether we scan the server daily for open ports and vulnerable software versions. Get the latest findings via [Get a server's security scan](https://betterstack.com/docs/cloud/api/servers/security-scan-server/). Defaults to `false`.
 - `observability` (Boolean, Forces replacement) Whether we installed the Better Stack collector when the server was created. Can't be changed after the server is created. Defaults to `false`.
 - `nested_virtualization` (Boolean, Forces replacement) Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to `false`.
-- `metadata` (Dynamic, Computed) Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+- `team_id` (String, Forces replacement) The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
+- `metadata` (Map of String, Computed) Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 
 ### Read-Only
 
@@ -100,7 +100,7 @@ resource "betterstack_server" "example" {
 - `cloudflare_records` (Attributes List) The Cloudflare DNS records that point to the server. The list holds the A and AAAA records you asked for on create, and the CNAME, A and AAAA records of the server's subdomain in `onbetterstack.com`. (see [below for nested schema](#nestedatt--cloudflare_records))
 - `connection_tracking` (Attributes) How many connections the server has, and the most it can have. When the server goes over its `budget`, new connections are dropped. (see [below for nested schema](#nestedatt--connection_tracking))
 - `lock` (Attributes) Why and when we locked the server. `null` when the server isn't locked. A locked server keeps running, but its network is cut and you can't change it. (see [below for nested schema](#nestedatt--lock))
-- `created_at` (String (RFC 3339)) When the server was created. For a server moved to your team from another team's server pool, when it was moved.
+- `created_at` (String (RFC 3339)) When the server was created.
 - `updated_at` (String (RFC 3339)) When the server was last updated.
 
 <a id="nestedatt--ip_addresses"></a>
@@ -141,9 +141,9 @@ Optional:
 
 Optional:
 
-- `budget` (Number) The most connections the server can have at once, 60,000 per vCPU of its type.
+- `budget` (Number) The most connections the server can have at once.
 - `entries` (Number) How many connections the server had at the last count. `null` before the first count.
-- `measured_at` (String (RFC 3339)) When we last counted the connections. We count once a minute.
+- `measured_at` (String (RFC 3339)) When we last counted the connections.
 - `over_budget` (Boolean) Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget.
 
 <a id="nestedatt--lock"></a>

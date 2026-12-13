@@ -123,7 +123,7 @@ namespace Pulumi.BetterStack
         /// Your own tags, as string keys and values. At most 10. An update replaces every tag.
         /// </summary>
         [Output("metadata")]
-        public Output<object> Metadata { get; private set; } = null!;
+        public Output<ImmutableDictionary<string, string>> Metadata { get; private set; } = null!;
 
         /// <summary>
         /// The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
@@ -168,7 +168,7 @@ namespace Pulumi.BetterStack
         public Output<string> StatusMessage { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the object cache. Can't be changed after the object cache is created.
+        /// The ID of the team that owns the object cache. Defaults to the provider's `TeamId`. Required when the provider has none. Can't be changed after the object cache is created.
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
@@ -298,11 +298,17 @@ namespace Pulumi.BetterStack
         [Input("maxCapacityGb")]
         public Input<int>? MaxCapacityGb { get; set; }
 
+        [Input("metadata")]
+        private InputMap<string>? _metadata;
+
         /// <summary>
         /// Your own tags, as string keys and values. At most 10. An update replaces every tag.
         /// </summary>
-        [Input("metadata")]
-        public Input<object>? Metadata { get; set; }
+        public InputMap<string> Metadata
+        {
+            get => _metadata ?? (_metadata = new InputMap<string>());
+            set => _metadata = value;
+        }
 
         /// <summary>
         /// The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
@@ -341,10 +347,10 @@ namespace Pulumi.BetterStack
         public Input<bool>? PublicIpv4 { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the object cache. Can't be changed after the object cache is created.
+        /// The ID of the team that owns the object cache. Defaults to the provider's `TeamId`. Required when the provider has none. Can't be changed after the object cache is created.
         /// </summary>
-        [Input("teamId", required: true)]
-        public Input<string> TeamId { get; set; } = null!;
+        [Input("teamId")]
+        public Input<string>? TeamId { get; set; }
 
         /// <summary>
         /// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
@@ -444,11 +450,17 @@ namespace Pulumi.BetterStack
         [Input("maxCapacityGb")]
         public Input<int>? MaxCapacityGb { get; set; }
 
+        [Input("metadata")]
+        private InputMap<string>? _metadata;
+
         /// <summary>
         /// Your own tags, as string keys and values. At most 10. An update replaces every tag.
         /// </summary>
-        [Input("metadata")]
-        public Input<object>? Metadata { get; set; }
+        public InputMap<string> Metadata
+        {
+            get => _metadata ?? (_metadata = new InputMap<string>());
+            set => _metadata = value;
+        }
 
         /// <summary>
         /// The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
@@ -499,7 +511,7 @@ namespace Pulumi.BetterStack
         public Input<string>? StatusMessage { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the object cache. Can't be changed after the object cache is created.
+        /// The ID of the team that owns the object cache. Defaults to the provider's `TeamId`. Required when the provider has none. Can't be changed after the object cache is created.
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }

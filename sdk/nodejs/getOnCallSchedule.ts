@@ -58,6 +58,7 @@ export interface GetOnCallScheduleResult {
     readonly teamId: string;
     readonly teamName: string;
     readonly useExistingSlackGroup: boolean;
+    readonly webUrl: string;
 }
 /**
  * An on-call schedule says who on your team is on call and when. A schedule has a rotation that puts people on call in turns, and overrides that put someone else on call for a while.

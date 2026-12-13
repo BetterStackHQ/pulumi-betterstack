@@ -10,6 +10,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
 )
@@ -17,6 +18,7 @@ import (
 var _ resource.Resource = &FirewallResource{}
 var _ resource.ResourceWithConfigure = &FirewallResource{}
 var _ resource.ResourceWithImportState = &FirewallResource{}
+var _ resource.ResourceWithModifyPlan = &FirewallResource{}
 
 type FirewallResource struct {
 	client *Client
@@ -144,7 +146,7 @@ func (r *FirewallResource) Schema(ctx context.Context, req resource.SchemaReques
 			"created_at": schema.StringAttribute{Computed: true, Description: "When the firewall was created.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"name":       schema.StringAttribute{Required: true, Description: "The firewall's name, unique in your organization."},
 			"rules":      schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true, Description: "The rule's ID, a UUID."}, "direction": schema.StringAttribute{Computed: true, Description: "Which traffic the rule matches, inbound or outbound.", MarkdownDescription: "Which traffic the rule matches, `inbound` or `outbound`."}, "protocol": schema.StringAttribute{Computed: true, Description: "The IP protocol the rule matches. any matches every protocol.", MarkdownDescription: "The IP protocol the rule matches. `any` matches every protocol."}, "ip_addresses": schema.ListAttribute{Computed: true, ElementType: types.StringType, Description: "The addresses the rule applies to, in CIDR notation."}, "port_from": schema.Int64Attribute{Computed: true, Description: "The first port of the range."}, "port_to": schema.Int64Attribute{Computed: true, Description: "The last port of the range, or null when the rule matches only port_from.", MarkdownDescription: "The last port of the range, or `null` when the rule matches only `port_from`."}}}, Description: "The firewall's rules. Add a rule via Create a firewall rule (https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via Remove a firewall rule (https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/).", MarkdownDescription: "The firewall's rules. Add a rule via [Create a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/create-firewall-rule/) and remove one via [Remove a firewall rule](https://betterstack.com/docs/cloud/api/firewall-rules/delete-firewall-rule/)."},
-			"team_id":    schema.StringAttribute{Required: true, Description: "The ID of the team that owns the firewall. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/).", MarkdownDescription: "The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_firewall"}}},
+			"team_id":    schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the team that owns the firewall. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's team_id. Required when the provider has none.", MarkdownDescription: "The ID of the team that owns the firewall. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_firewall"}}},
 			"updated_at": schema.StringAttribute{Computed: true, Description: "When the firewall was last updated."},
 		},
 	}
@@ -167,6 +169,8 @@ func (r *FirewallResource) body(ctx context.Context, m FirewallModel) map[string
 	}
 	if !m.TeamId.IsNull() && !m.TeamId.IsUnknown() {
 		body["team_id"] = m.TeamId.ValueString()
+	} else if team := r.client.tenants["team_id"]; team != "" {
+		body["team_id"] = team
 	}
 	return body
 }
@@ -321,6 +325,11 @@ func (r *FirewallResource) Delete(ctx context.Context, req resource.DeleteReques
 	if err := r.client.Delete(ctx, firewallBinding, vars); err != nil {
 		addAPIError(&resp.Diagnostics, "deleting firewall", err, req.State.Raw.Type())
 	}
+}
+
+func (r *FirewallResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	refuseUnnamedTeam(ctx, req, resp, r.client, "firewall")
+	refuseMissingTeam(ctx, req, resp, r.client, "firewall")
 }
 
 func (r *FirewallResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {

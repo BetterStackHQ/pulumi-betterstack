@@ -17,12 +17,12 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = new betterstack.KubernetesCluster("example", {
- *     name: "example",
+ *     name: "bookstore-k8s",
  *     teamId: "t123",
  * });
  * const exampleKubernetesScheduledSnapshot = new betterstack.KubernetesScheduledSnapshot("example", {
  *     kubernetesClusterId: example.id,
- *     frequency: betterstack.KubernetesScheduledSnapshotFrequency.Hourly,
+ *     frequency: betterstack.KubernetesScheduledSnapshotFrequency.Daily,
  * });
  * ```
  *
@@ -83,7 +83,7 @@ export class KubernetesScheduledSnapshot extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly lastRunAt: pulumi.Output<string>;
     /**
-     * The ID of the server that runs the cluster's control plane.
+     * The ID of the server the schedule's snapshots are taken from.
      */
     declare public /*out*/ readonly serverId: pulumi.Output<string>;
     /**
@@ -151,7 +151,7 @@ export interface KubernetesScheduledSnapshotState {
      */
     lastRunAt?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the server that runs the cluster's control plane.
+     * The ID of the server the schedule's snapshots are taken from.
      */
     serverId?: pulumi.Input<string | undefined>;
     /**

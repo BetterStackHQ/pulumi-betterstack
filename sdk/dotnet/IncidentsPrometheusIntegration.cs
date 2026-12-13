@@ -94,8 +94,6 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// &gt; You can send 'alerting_rule' on create and update, but responses don't return it.
-    /// 
     /// ## Import
     /// 
     /// Import an existing Prometheus integration by its ID. Get the ID via [List Prometheus integrations](https://betterstack.com/docs/uptime/api/list-all-prometheus-integrations/).

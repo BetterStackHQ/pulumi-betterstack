@@ -31,7 +31,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.NewClickHouse(ctx, "example", &betterstack.ClickHouseArgs{
-//				Name:   pulumi.String("example"),
+//				Name:   pulumi.String("web-analytics"),
 //				Type:   pulumi.String("CH1"),
 //				TeamId: pulumi.String("t123"),
 //			})
@@ -77,18 +77,18 @@ type ClickHouse struct {
 	// The node that runs the instance. An instance has one.
 	Members ClickHouseMemberArrayOutput `pulumi:"members"`
 	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
-	Metadata pulumi.AnyOutput `pulumi:"metadata"`
+	Metadata pulumi.StringMapOutput `pulumi:"metadata"`
 	// The instance's name, at most 255 characters. Must be unique among your organization's ClickHouse instances that aren't 'destroyed' or 'failed'.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The IDs of the private networks attached to the instance. Each network must be in the instance's team.
 	NetworkIds pulumi.StringArrayOutput `pulumi:"networkIds"`
 	// Whether the instance accepts connections on a public IP. The TLS ports '9440' and '8443' are public. The ports without TLS stay on private networks. Defaults to false.
 	PublicAccess pulumi.BoolOutput `pulumi:"publicAccess"`
-	// The instance's state. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': The instance works, but needs attention. `statusMessage` says why. 'rescaling': We're changing the type. When the change doesn't complete, the instance returns to 'running' with a `statusMessage`. 'upgrading': We're upgrading the ClickHouse version. The upgrade is done when the instance is 'running' on the new `engineVersion`. When the instance is 'running' on the old version with a `statusMessage`, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. The instance is 'running' again once ClickHouse responds to queries. 'failed': The instance couldn't be created or recovered. A failed instance stays in this state. 'destroyed': The instance is deleted.
+	// The instance's state. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': The instance works, but needs attention. `statusMessage` says why. 'rescaling': We're changing the type. When the change doesn't complete, the instance returns to 'running' with a `statusMessage`. 'upgrading': We're upgrading the ClickHouse version. The upgrade is done when the instance is 'running' on the new `engineVersion`. When the instance is 'running' on the old version with a `statusMessage`, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. 'failed': The instance couldn't be created or recovered. A failed instance stays in this state. 'destroyed': The instance is deleted.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Why the instance failed or is degraded, or why an operation didn't complete.
 	StatusMessage pulumi.StringOutput `pulumi:"statusMessage"`
-	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringOutput `pulumi:"term"`
@@ -111,9 +111,6 @@ func NewClickHouse(ctx *pulumi.Context,
 
 	if args.Name == nil {
 		return nil, errors.New("invalid value for required argument 'Name'")
-	}
-	if args.TeamId == nil {
-		return nil, errors.New("invalid value for required argument 'TeamId'")
 	}
 	if args.Type == nil {
 		return nil, errors.New("invalid value for required argument 'Type'")
@@ -162,18 +159,18 @@ type clickHouseState struct {
 	// The node that runs the instance. An instance has one.
 	Members []ClickHouseMember `pulumi:"members"`
 	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// The instance's name, at most 255 characters. Must be unique among your organization's ClickHouse instances that aren't 'destroyed' or 'failed'.
 	Name *string `pulumi:"name"`
 	// The IDs of the private networks attached to the instance. Each network must be in the instance's team.
 	NetworkIds []string `pulumi:"networkIds"`
 	// Whether the instance accepts connections on a public IP. The TLS ports '9440' and '8443' are public. The ports without TLS stay on private networks. Defaults to false.
 	PublicAccess *bool `pulumi:"publicAccess"`
-	// The instance's state. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': The instance works, but needs attention. `statusMessage` says why. 'rescaling': We're changing the type. When the change doesn't complete, the instance returns to 'running' with a `statusMessage`. 'upgrading': We're upgrading the ClickHouse version. The upgrade is done when the instance is 'running' on the new `engineVersion`. When the instance is 'running' on the old version with a `statusMessage`, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. The instance is 'running' again once ClickHouse responds to queries. 'failed': The instance couldn't be created or recovered. A failed instance stays in this state. 'destroyed': The instance is deleted.
+	// The instance's state. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': The instance works, but needs attention. `statusMessage` says why. 'rescaling': We're changing the type. When the change doesn't complete, the instance returns to 'running' with a `statusMessage`. 'upgrading': We're upgrading the ClickHouse version. The upgrade is done when the instance is 'running' on the new `engineVersion`. When the instance is 'running' on the old version with a `statusMessage`, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. 'failed': The instance couldn't be created or recovered. A failed instance stays in this state. 'destroyed': The instance is deleted.
 	Status *string `pulumi:"status"`
 	// Why the instance failed or is degraded, or why an operation didn't complete.
 	StatusMessage *string `pulumi:"statusMessage"`
-	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
 	TeamId *string `pulumi:"teamId"`
 	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
@@ -209,18 +206,18 @@ type ClickHouseState struct {
 	// The node that runs the instance. An instance has one.
 	Members ClickHouseMemberArrayInput
 	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// The instance's name, at most 255 characters. Must be unique among your organization's ClickHouse instances that aren't 'destroyed' or 'failed'.
 	Name pulumi.StringPtrInput
 	// The IDs of the private networks attached to the instance. Each network must be in the instance's team.
 	NetworkIds pulumi.StringArrayInput
 	// Whether the instance accepts connections on a public IP. The TLS ports '9440' and '8443' are public. The ports without TLS stay on private networks. Defaults to false.
 	PublicAccess pulumi.BoolPtrInput
-	// The instance's state. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': The instance works, but needs attention. `statusMessage` says why. 'rescaling': We're changing the type. When the change doesn't complete, the instance returns to 'running' with a `statusMessage`. 'upgrading': We're upgrading the ClickHouse version. The upgrade is done when the instance is 'running' on the new `engineVersion`. When the instance is 'running' on the old version with a `statusMessage`, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. The instance is 'running' again once ClickHouse responds to queries. 'failed': The instance couldn't be created or recovered. A failed instance stays in this state. 'destroyed': The instance is deleted.
+	// The instance's state. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': The instance works, but needs attention. `statusMessage` says why. 'rescaling': We're changing the type. When the change doesn't complete, the instance returns to 'running' with a `statusMessage`. 'upgrading': We're upgrading the ClickHouse version. The upgrade is done when the instance is 'running' on the new `engineVersion`. When the instance is 'running' on the old version with a `statusMessage`, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. 'failed': The instance couldn't be created or recovered. A failed instance stays in this state. 'destroyed': The instance is deleted.
 	Status pulumi.StringPtrInput
 	// Why the instance failed or is degraded, or why an operation didn't complete.
 	StatusMessage pulumi.StringPtrInput
-	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
 	TeamId pulumi.StringPtrInput
 	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
@@ -246,15 +243,15 @@ type clickHouseArgs struct {
 	// The ID of the firewall attached to the instance. An instance can have at most one firewall.
 	FirewallIds []string `pulumi:"firewallIds"`
 	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// The instance's name, at most 255 characters. Must be unique among your organization's ClickHouse instances that aren't 'destroyed' or 'failed'.
 	Name string `pulumi:"name"`
 	// The IDs of the private networks attached to the instance. Each network must be in the instance's team.
 	NetworkIds []string `pulumi:"networkIds"`
 	// Whether the instance accepts connections on a public IP. The TLS ports '9440' and '8443' are public. The ports without TLS stay on private networks. Defaults to false.
 	PublicAccess *bool `pulumi:"publicAccess"`
-	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
-	TeamId string `pulumi:"teamId"`
+	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
+	TeamId *string `pulumi:"teamId"`
 	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
 	// The default time zone for date and time functions, `UTC` or an IANA name such as `Europe/Prague`. A change applies to connections opened after it. Defaults to `UTC`.
@@ -272,15 +269,15 @@ type ClickHouseArgs struct {
 	// The ID of the firewall attached to the instance. An instance can have at most one firewall.
 	FirewallIds pulumi.StringArrayInput
 	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// The instance's name, at most 255 characters. Must be unique among your organization's ClickHouse instances that aren't 'destroyed' or 'failed'.
 	Name pulumi.StringInput
 	// The IDs of the private networks attached to the instance. Each network must be in the instance's team.
 	NetworkIds pulumi.StringArrayInput
 	// Whether the instance accepts connections on a public IP. The TLS ports '9440' and '8443' are public. The ports without TLS stay on private networks. Defaults to false.
 	PublicAccess pulumi.BoolPtrInput
-	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
-	TeamId pulumi.StringInput
+	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
+	TeamId pulumi.StringPtrInput
 	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
 	// The default time zone for date and time functions, `UTC` or an IANA name such as `Europe/Prague`. A change applies to connections opened after it. Defaults to `UTC`.
@@ -427,8 +424,8 @@ func (o ClickHouseOutput) Members() ClickHouseMemberArrayOutput {
 }
 
 // Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
-func (o ClickHouseOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v *ClickHouse) pulumi.AnyOutput { return v.Metadata }).(pulumi.AnyOutput)
+func (o ClickHouseOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ClickHouse) pulumi.StringMapOutput { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 // The instance's name, at most 255 characters. Must be unique among your organization's ClickHouse instances that aren't 'destroyed' or 'failed'.
@@ -446,7 +443,7 @@ func (o ClickHouseOutput) PublicAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ClickHouse) pulumi.BoolOutput { return v.PublicAccess }).(pulumi.BoolOutput)
 }
 
-// The instance's state. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': The instance works, but needs attention. `statusMessage` says why. 'rescaling': We're changing the type. When the change doesn't complete, the instance returns to 'running' with a `statusMessage`. 'upgrading': We're upgrading the ClickHouse version. The upgrade is done when the instance is 'running' on the new `engineVersion`. When the instance is 'running' on the old version with a `statusMessage`, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. The instance is 'running' again once ClickHouse responds to queries. 'failed': The instance couldn't be created or recovered. A failed instance stays in this state. 'destroyed': The instance is deleted.
+// The instance's state. 'provisioning': We're creating the instance. 'running': The instance is ready. 'degraded': The instance works, but needs attention. `statusMessage` says why. 'rescaling': We're changing the type. When the change doesn't complete, the instance returns to 'running' with a `statusMessage`. 'upgrading': We're upgrading the ClickHouse version. The upgrade is done when the instance is 'running' on the new `engineVersion`. When the instance is 'running' on the old version with a `statusMessage`, the upgrade failed. 'restoring': We're restoring a snapshot onto the instance. 'failed': The instance couldn't be created or recovered. A failed instance stays in this state. 'destroyed': The instance is deleted.
 func (o ClickHouseOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClickHouse) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -456,7 +453,7 @@ func (o ClickHouseOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClickHouse) pulumi.StringOutput { return v.StatusMessage }).(pulumi.StringOutput)
 }
 
-// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
 func (o ClickHouseOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClickHouse) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }

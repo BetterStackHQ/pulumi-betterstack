@@ -74,7 +74,7 @@ type LookupWebhookResult struct {
 	UpdatedAt string `pulumi:"updatedAt"`
 	// The URL we send notifications to.
 	Url string `pulumi:"url"`
-	// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
+	// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka', 'object_proxy', 'sandbox', 'sandbox_snapshot' and 'sandbox_secret'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
 	WebhookTypes []string `pulumi:"webhookTypes"`
 }
 
@@ -153,7 +153,7 @@ func (o LookupWebhookResultOutput) Url() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupWebhookResult) string { return v.Url }).(pulumi.StringOutput)
 }
 
-// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
+// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka', 'object_proxy', 'sandbox', 'sandbox_snapshot' and 'sandbox_secret'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
 func (o LookupWebhookResultOutput) WebhookTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupWebhookResult) []string { return v.WebhookTypes }).(pulumi.StringArrayOutput)
 }

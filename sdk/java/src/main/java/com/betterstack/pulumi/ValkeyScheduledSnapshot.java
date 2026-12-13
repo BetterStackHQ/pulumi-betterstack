@@ -43,14 +43,14 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var example = new Valkey("example", ValkeyArgs.builder()
- *             .name("example")
+ *             .name("web-cache")
  *             .type("VK1")
  *             .teamId("t123")
  *             .build());
  * 
  *         var exampleValkeyScheduledSnapshot = new ValkeyScheduledSnapshot("exampleValkeyScheduledSnapshot", ValkeyScheduledSnapshotArgs.builder()
  *             .valkeyId(example.id())
- *             .frequency("hourly")
+ *             .frequency("daily")
  *             .build());
  * 
  *     }
@@ -114,14 +114,14 @@ public class ValkeyScheduledSnapshot extends com.pulumi.resources.CustomResource
         return this.lastRunAt;
     }
     /**
-     * The ID of the server that runs the instance&#39;s current primary. Changes after a failover.
+     * The ID of the server the schedule&#39;s snapshots are taken from.
      * 
      */
     @Export(name="serverId", refs={String.class}, tree="[0]")
     private Output<String> serverId;
 
     /**
-     * @return The ID of the server that runs the instance&#39;s current primary. Changes after a failover.
+     * @return The ID of the server the schedule&#39;s snapshots are taken from.
      * 
      */
     public Output<String> serverId() {

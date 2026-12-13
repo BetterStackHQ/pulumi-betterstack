@@ -130,7 +130,7 @@ export class IncidentsIncomingWebhookIntegration extends pulumi.CustomResource {
      */
     declare public readonly email: pulumi.Output<boolean>;
     /**
-     * ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+     * ID of the escalation policy for alerts, or null to alert the current on-call person directly.
      */
     declare public readonly escalationPolicyId: pulumi.Output<string | undefined>;
     /**
@@ -356,7 +356,7 @@ export interface IncidentsIncomingWebhookIntegrationState {
      */
     email?: pulumi.Input<boolean | undefined>;
     /**
-     * ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+     * ID of the escalation policy for alerts, or null to alert the current on-call person directly.
      */
     escalationPolicyId?: pulumi.Input<string | undefined>;
     /**
@@ -490,7 +490,7 @@ export interface IncidentsIncomingWebhookIntegrationArgs {
      */
     email?: pulumi.Input<boolean | undefined>;
     /**
-     * ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+     * ID of the escalation policy for alerts, or null to alert the current on-call person directly.
      */
     escalationPolicyId?: pulumi.Input<string | undefined>;
     /**

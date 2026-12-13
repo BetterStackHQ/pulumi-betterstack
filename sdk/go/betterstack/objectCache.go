@@ -83,7 +83,7 @@ type ObjectCache struct {
 	// The cache space to use, in GB, from 10 to `usableCacheGb`.
 	MaxCapacityGb pulumi.IntOutput `pulumi:"maxCapacityGb"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag.
-	Metadata pulumi.AnyOutput `pulumi:"metadata"`
+	Metadata pulumi.StringMapOutput `pulumi:"metadata"`
 	// The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The IDs of the networks attached to the object cache.
@@ -98,7 +98,7 @@ type ObjectCache struct {
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Why the object cache failed or is 'degraded', or null when there's nothing to report.
 	StatusMessage pulumi.StringOutput `pulumi:"statusMessage"`
-	// The ID of the team that owns the object cache. Can't be changed after the object cache is created.
+	// The ID of the team that owns the object cache. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the object cache is created.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringOutput `pulumi:"term"`
@@ -122,9 +122,6 @@ func NewObjectCache(ctx *pulumi.Context,
 	}
 	if args.Name == nil {
 		return nil, errors.New("invalid value for required argument 'Name'")
-	}
-	if args.TeamId == nil {
-		return nil, errors.New("invalid value for required argument 'TeamId'")
 	}
 	if args.Type == nil {
 		return nil, errors.New("invalid value for required argument 'Type'")
@@ -175,7 +172,7 @@ type objectCacheState struct {
 	// The cache space to use, in GB, from 10 to `usableCacheGb`.
 	MaxCapacityGb *int `pulumi:"maxCapacityGb"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
 	Name *string `pulumi:"name"`
 	// The IDs of the networks attached to the object cache.
@@ -190,7 +187,7 @@ type objectCacheState struct {
 	Status *string `pulumi:"status"`
 	// Why the object cache failed or is 'degraded', or null when there's nothing to report.
 	StatusMessage *string `pulumi:"statusMessage"`
-	// The ID of the team that owns the object cache. Can't be changed after the object cache is created.
+	// The ID of the team that owns the object cache. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the object cache is created.
 	TeamId *string `pulumi:"teamId"`
 	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
@@ -226,7 +223,7 @@ type ObjectCacheState struct {
 	// The cache space to use, in GB, from 10 to `usableCacheGb`.
 	MaxCapacityGb pulumi.IntPtrInput
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
 	Name pulumi.StringPtrInput
 	// The IDs of the networks attached to the object cache.
@@ -241,7 +238,7 @@ type ObjectCacheState struct {
 	Status pulumi.StringPtrInput
 	// Why the object cache failed or is 'degraded', or null when there's nothing to report.
 	StatusMessage pulumi.StringPtrInput
-	// The ID of the team that owns the object cache. Can't be changed after the object cache is created.
+	// The ID of the team that owns the object cache. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the object cache is created.
 	TeamId pulumi.StringPtrInput
 	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
@@ -273,7 +270,7 @@ type objectCacheArgs struct {
 	// The cache space to use, in GB, from 10 to `usableCacheGb`.
 	MaxCapacityGb *int `pulumi:"maxCapacityGb"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
 	Name string `pulumi:"name"`
 	// The IDs of the networks attached to the object cache.
@@ -284,8 +281,8 @@ type objectCacheArgs struct {
 	PublicAccess *bool `pulumi:"publicAccess"`
 	// Whether the object cache has a public IPv4 address. Can't be changed after the object cache is created. Defaults to false.
 	PublicIpv4 *bool `pulumi:"publicIpv4"`
-	// The ID of the team that owns the object cache. Can't be changed after the object cache is created.
-	TeamId string `pulumi:"teamId"`
+	// The ID of the team that owns the object cache. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the object cache is created.
+	TeamId *string `pulumi:"teamId"`
 	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
 	// The object cache's type, such as `OP100`.
@@ -309,7 +306,7 @@ type ObjectCacheArgs struct {
 	// The cache space to use, in GB, from 10 to `usableCacheGb`.
 	MaxCapacityGb pulumi.IntPtrInput
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
 	Name pulumi.StringInput
 	// The IDs of the networks attached to the object cache.
@@ -320,8 +317,8 @@ type ObjectCacheArgs struct {
 	PublicAccess pulumi.BoolPtrInput
 	// Whether the object cache has a public IPv4 address. Can't be changed after the object cache is created. Defaults to false.
 	PublicIpv4 pulumi.BoolPtrInput
-	// The ID of the team that owns the object cache. Can't be changed after the object cache is created.
-	TeamId pulumi.StringInput
+	// The ID of the team that owns the object cache. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the object cache is created.
+	TeamId pulumi.StringPtrInput
 	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
 	// The object cache's type, such as `OP100`.
@@ -471,8 +468,8 @@ func (o ObjectCacheOutput) MaxCapacityGb() pulumi.IntOutput {
 }
 
 // Your own tags, as string keys and values. At most 10. An update replaces every tag.
-func (o ObjectCacheOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v *ObjectCache) pulumi.AnyOutput { return v.Metadata }).(pulumi.AnyOutput)
+func (o ObjectCacheOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ObjectCache) pulumi.StringMapOutput { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 // The object cache's name, at most 255 characters. Must be unique among your organization's object caches that aren't 'failed' or 'destroyed'.
@@ -510,7 +507,7 @@ func (o ObjectCacheOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v *ObjectCache) pulumi.StringOutput { return v.StatusMessage }).(pulumi.StringOutput)
 }
 
-// The ID of the team that owns the object cache. Can't be changed after the object cache is created.
+// The ID of the team that owns the object cache. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the object cache is created.
 func (o ObjectCacheOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ObjectCache) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }

@@ -1054,6 +1054,25 @@ func (keepTimeZoneName) PlanModifyString(ctx context.Context, req planmodifier.S
 	}
 }
 
+// refuseTeamMove fails the plan of an object whose configuration names another team than the one it is
+// in. The API picks the team itself (a Cloud volume is in the team of the server it was created on), so a
+// replacement would delete the object, with its data, and could create it in the same team again.
+type refuseTeamMove struct{}
+
+func (refuseTeamMove) Description(context.Context) string {
+	return "Refuses another team than the one the object is in."
+}
+
+func (m refuseTeamMove) MarkdownDescription(ctx context.Context) string { return m.Description(ctx) }
+
+func (refuseTeamMove) PlanModifyString(_ context.Context, req planmodifier.StringRequest, resp *planmodifier.StringResponse) {
+	if req.State.Raw.IsNull() || req.Plan.Raw.IsNull() || req.ConfigValue.IsNull() || req.ConfigValue.IsUnknown() || req.StateValue.ValueString() == "" || req.ConfigValue.Equal(req.StateValue) {
+		return
+	}
+	resp.Diagnostics.AddAttributeError(req.Path, "The team can't be changed",
+		fmt.Sprintf("This resource is in team %s, and the configuration sets %s to %s. Set it to %q, or remove it.", req.StateValue.ValueString(), req.Path, req.ConfigValue.ValueString(), req.StateValue.ValueString()))
+}
+
 // keepFilledString and keepFilledInt64 plan an attribute the API sets by itself, which a plain
 // optional attribute would plan null on the next apply, its update sending that null and undoing
 // the value. With fillers (a dashboard's group, set by the resource_group_name it was created with),
@@ -1172,7 +1191,7 @@ func sameSpelledValue(a, b string) bool {
 }
 
 // planNoChangeForZoneNames plans no change when a zone the configuration spells under its other
-// name is the only difference from state. The framework compares the configuration with state
+// name, top-level or nested in a listed attribute, is the only difference from state. The framework compares the configuration with state
 // before any plan modifier runs, sees the two spellings as a change and marks every unconfigured
 // computed attribute unknown (updated_at, status), so the plan is an update even after
 // keepTimeZoneName plans the zone in state, and the update writes the same zone back every time.
@@ -1184,11 +1203,18 @@ func planNoChangeForZoneNames(ctx context.Context, req resource.ModifyPlanReques
 	}
 	renamed := false
 	for _, name := range zones {
-		var config, state types.String
-		if req.Config.GetAttribute(ctx, path.Root(name), &config).HasError() || req.State.GetAttribute(ctx, path.Root(name), &state).HasError() {
+		at := tftypes.NewAttributePath().WithAttributeName(name)
+		config, _, err := tftypes.WalkAttributePath(req.Config.Raw, at)
+		if err != nil {
 			return
 		}
-		if !config.IsNull() && !state.IsNull() && config.ValueString() != state.ValueString() && sameSpelledValue(config.ValueString(), state.ValueString()) {
+		state, _, err := tftypes.WalkAttributePath(req.State.Raw, at)
+		if err != nil {
+			return
+		}
+		c, cok := config.(tftypes.Value)
+		s, sok := state.(tftypes.Value)
+		if cok && sok && respelled(c, s) {
 			renamed = true
 		}
 	}
@@ -1218,16 +1244,53 @@ func planNoChangeForZoneNames(ctx context.Context, req resource.ModifyPlanReques
 	}
 }
 
+// respelled is true when a string in the configuration, at any depth (a zone in an escalation
+// policy's steps), differs from the same place in state only in its spelling.
+func respelled(config, state tftypes.Value) bool {
+	found := false
+	_ = tftypes.Walk(config, func(p *tftypes.AttributePath, v tftypes.Value) (bool, error) {
+		if found || !v.IsKnown() || v.IsNull() || !v.Type().Is(tftypes.String) {
+			return !found, nil
+		}
+		prior, _, err := tftypes.WalkAttributePath(state, p)
+		if err != nil {
+			return true, nil
+		}
+		s, ok := prior.(tftypes.Value)
+		if !ok || !s.IsKnown() || s.IsNull() {
+			return true, nil
+		}
+		var a, b string
+		if v.As(&a) != nil || s.As(&b) != nil {
+			return true, nil
+		}
+		found = a != b && sameSpelledValue(a, b)
+		return !found, nil
+	})
+	return found
+}
+
 // sameTimeZone reports whether two spellings name one zone: a Rails name is read as the IANA ID
 // Rails maps it to (ActiveSupport::TimeZone::MAPPING), and an IANA ID as itself.
 func sameTimeZone(a, b string) bool {
 	ianaOf := func(zone string) string {
 		if iana, ok := railsTimeZones[zone]; ok {
+			zone = iana
+		}
+		if iana, ok := legacyTimeZoneIDs[zone]; ok {
 			return iana
 		}
 		return zone
 	}
 	return ianaOf(a) == ianaOf(b)
+}
+
+// legacyTimeZoneIDs are the tzdb IDs Rails 8.1 renamed, which the apps still take and store as the
+// Rails name (uptime's RailsTimezoneNames::LEGACY_IANA_IDS), so a read returns the current ID.
+var legacyTimeZoneIDs = map[string]string{
+	"Europe/Kiev":     "Europe/Kyiv",
+	"Asia/Rangoon":    "Asia/Yangon",
+	"America/Godthab": "America/Nuuk",
 }
 
 // railsTimeZones is ActiveSupport::TimeZone::MAPPING (activesupport 8.1.3): each Rails time zone
@@ -2167,6 +2230,78 @@ func refuseUnnamedTeam(ctx context.Context, req resource.ModifyPlanRequest, resp
 		fmt.Sprintf("It is in team %s, and the provider's team_id is %s. Set team_id = %q on it, so that a replacement or a re-creation stays in team %s instead of moving to %s.", current.ValueString(), provider, current.ValueString(), current.ValueString(), provider))
 }
 
+// teamOfParent answers the team a create names when the API puts the new object in the team of another
+// one (a volume in its server's), whatever the provider's team is. A configured team that isn't that
+// one is refused before anything is created.
+func teamOfParent(ctx context.Context, client *Client, parent *apiBinding, field, noun string, id, configured types.String, diags *diag.Diagnostics) types.String {
+	out, found, err := client.Get(ctx, parent, map[string]string{"id": id.ValueString()})
+	if err != nil {
+		diags.AddAttributeError(path.Root(field), "reading the "+noun+"'s team", err.Error())
+		return configured
+	}
+	if !found {
+		diags.AddAttributeError(path.Root(field), "The "+noun+" wasn't found", fmt.Sprintf("No %s with the ID %s exists, or the API token can't read it.", noun, id.ValueString()))
+		return configured
+	}
+	team, _ := out["team_id"].(string)
+	if team == "" {
+		diags.AddAttributeError(path.Root(field), "The "+noun+"'s team is unknown", "The API's answer has no team_id.")
+		return configured
+	}
+	if !configured.IsNull() && !configured.IsUnknown() && configured.ValueString() != team {
+		diags.AddAttributeError(path.Root("team_id"), "The "+noun+" is in another team",
+			fmt.Sprintf("The %s is in team %s, and the configuration sets team_id to %s. Set it to %q, or remove it.", noun, team, configured.ValueString(), team))
+	}
+	return types.StringValue(team)
+}
+
+// refuseMissingTeam fails the plan of an object the API creates in the team its request names, when
+// neither the configuration nor the provider names one. Found during the apply, a replacement would have
+// deleted the object already. An object that exists is refused too: its next replacement would need the team.
+// A provider team known only after apply counts as named for a new object. An existing one could move to it
+// in a replacement, so its configuration names the team.
+func refuseMissingTeam(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse, client *Client, noun string) {
+	if req.Plan.Raw.IsNull() || client == nil || client.tenants["team_id"] != "" {
+		return
+	}
+	var configured, current types.String
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("team_id"), &configured)...)
+	if !configured.IsNull() {
+		return
+	}
+	if !client.unknownTeam {
+		resp.Diagnostics.AddAttributeError(path.Root("team_id"), "The "+noun+" needs a team",
+			"Set team_id on it, or on the provider, to the ID of a team, such as t123.")
+		return
+	}
+	if req.State.Raw.IsNull() {
+		return
+	}
+	resp.Diagnostics.Append(req.State.GetAttribute(ctx, path.Root("team_id"), &current)...)
+	if current.ValueString() == "" {
+		return
+	}
+	resp.Diagnostics.AddAttributeError(path.Root("team_id"), "The "+noun+" could move to another team",
+		fmt.Sprintf("It is in team %s, and the provider's team_id is known only after apply. Set team_id = %q on it, so that a replacement or a re-creation stays in team %s.", current.ValueString(), current.ValueString(), current.ValueString()))
+}
+
+// checkTeamOfParent refuses at plan what teamOfParent would refuse during the create. Terraform plans a
+// replacement's create with no prior state, so it is refused here before its delete runs (a volume attached
+// to a server in another team since, whose team_id names its own). A parent not created yet is checked
+// during the apply.
+func checkTeamOfParent(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse, client *Client, parent *apiBinding, field, noun string) {
+	if req.Plan.Raw.IsNull() || !req.State.Raw.IsNull() || client == nil {
+		return
+	}
+	var id, configured types.String
+	resp.Diagnostics.Append(req.Plan.GetAttribute(ctx, path.Root(field), &id)...)
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("team_id"), &configured)...)
+	if resp.Diagnostics.HasError() || id.IsNull() || id.IsUnknown() {
+		return
+	}
+	teamOfParent(ctx, client, parent, field, noun, id, configured, &resp.Diagnostics)
+}
+
 // refuseProtectedDelete stops a delete of an object whose state still has deletion_protection = true.
 // The plan checks above never see a pulumi destroy, a terraform apply -replace or a tainted object,
 // so the delete itself checks too, before it sends force=true.
@@ -2648,6 +2783,44 @@ func (keyReplaceString) PlanModifyString(ctx context.Context, req planmodifier.S
 	}
 	if req.PlanValue.IsUnknown() || !strings.EqualFold(req.StateValue.ValueString(), req.PlanValue.ValueString()) {
 		resp.RequiresReplace = true
+	}
+}
+
+// renamedString plans both names of a renamed attribute (a parent's terraform_old_name:): each holds
+// the value configured under the new name, else under the old one, and one of them is required. A
+// configuration moving from the old name to the new one so plans no change, and a state an earlier
+// release wrote reads its value into the new name (state_upgrade.go).
+type renamedString struct {
+	current string
+	old     string
+}
+
+func (m renamedString) Description(ctx context.Context) string {
+	return "Holds the value configured as " + m.current + " or under its old name " + m.old + "."
+}
+
+func (m renamedString) MarkdownDescription(ctx context.Context) string { return m.Description(ctx) }
+
+func (m renamedString) PlanModifyString(ctx context.Context, req planmodifier.StringRequest, resp *planmodifier.StringResponse) {
+	var current, old types.String
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root(m.current), &current)...)
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root(m.old), &old)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	switch {
+	case !current.IsNull() && !old.IsNull():
+		if req.Path.Equal(path.Root(m.current)) {
+			resp.Diagnostics.AddAttributeError(req.Path, "Conflicting attributes", m.old+" is the old name of "+m.current+". Set only "+m.current+".")
+		}
+	case !current.IsNull():
+		resp.PlanValue = current
+	case !old.IsNull():
+		resp.PlanValue = old
+	default:
+		if req.Path.Equal(path.Root(m.current)) {
+			resp.Diagnostics.AddAttributeError(req.Path, "Missing required argument", "The argument "+m.current+" is required.")
+		}
 	}
 }
 

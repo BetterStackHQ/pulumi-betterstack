@@ -56,14 +56,14 @@ class HeartbeatArgs:
         :param pulumi.Input[_builtins.str] heartbeat_group_id: ID of the heartbeat group this heartbeat belongs to.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] maintenance_days: Days of the week the maintenance window applies to, any of 'mon', 'tue', 'wed', 'thu', 'fri', 'sat' and 'sun'. An overnight window counts for the day it starts. Defaults to `["mon", "tue", "wed", "thu", "fri", "sat", "sun"]`.
         :param pulumi.Input[_builtins.str] maintenance_from: Start time of the daily maintenance window, like `01:00`. We don't check the heartbeat during the window. Returned as `HH:MM:SS`, or null when no window is set.
-        :param pulumi.Input[_builtins.str] maintenance_timezone: Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+        :param pulumi.Input[_builtins.str] maintenance_timezone: Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
         :param pulumi.Input[_builtins.str] maintenance_to: End time of the daily maintenance window, like `03:00`. Required with `maintenance_from`. A window that ends before it starts runs overnight. Returned as `HH:MM:SS`, or null when no window is set.
         :param pulumi.Input[Mapping[str, pulumi.Input['HeartbeatMetadataArgs']]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Values under one key must all be the same type and can't repeat. An update replaces all of the heartbeat's metadata with the object. `{}` removes it all. Leave `metadata` out to keep it. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.bool] paused: Whether the heartbeat is paused. A paused heartbeat doesn't notify you about downtime. Set it to false to resume it. Defaults to false.
         :param pulumi.Input[_builtins.bool] push: Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input[_builtins.str] server_timezone: The time zone your job runs in, as an IANA name like `Europe/Berlin`. Set it so a job scheduled by local time isn't counted as late when the clocks change for daylight saving. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
         :param pulumi.Input[_builtins.bool] sms: Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[_builtins.int] sort_index: A sort value you can set through the API. The dashboard doesn't use it to order heartbeats.
+        :param pulumi.Input[_builtins.int] sort_index: A sort value you can set through the API.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this heartbeat, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.int] team_wait: Seconds to wait before escalating to the whole team. '0' alerts the whole team right away, and null never escalates to the team. Ignored while an escalation policy is set.
         """
@@ -243,7 +243,7 @@ class HeartbeatArgs:
     @pulumi.getter(name="maintenanceTimezone")
     def maintenance_timezone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+        Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
         """
         return pulumi.get(self, "maintenance_timezone")
 
@@ -327,7 +327,7 @@ class HeartbeatArgs:
     @pulumi.getter(name="sortIndex")
     def sort_index(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        A sort value you can set through the API. The dashboard doesn't use it to order heartbeats.
+        A sort value you can set through the API.
         """
         return pulumi.get(self, "sort_index")
 
@@ -389,7 +389,8 @@ class _HeartbeatState:
                  team_name: pulumi.Input[Optional[_builtins.str]] = None,
                  team_wait: pulumi.Input[Optional[_builtins.int]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None,
-                 url: pulumi.Input[Optional[_builtins.str]] = None):
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 web_url: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Heartbeat resources.
 
@@ -403,7 +404,7 @@ class _HeartbeatState:
         :param pulumi.Input[_builtins.str] heartbeat_group_id: ID of the heartbeat group this heartbeat belongs to.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] maintenance_days: Days of the week the maintenance window applies to, any of 'mon', 'tue', 'wed', 'thu', 'fri', 'sat' and 'sun'. An overnight window counts for the day it starts. Defaults to `["mon", "tue", "wed", "thu", "fri", "sat", "sun"]`.
         :param pulumi.Input[_builtins.str] maintenance_from: Start time of the daily maintenance window, like `01:00`. We don't check the heartbeat during the window. Returned as `HH:MM:SS`, or null when no window is set.
-        :param pulumi.Input[_builtins.str] maintenance_timezone: Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+        :param pulumi.Input[_builtins.str] maintenance_timezone: Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
         :param pulumi.Input[_builtins.str] maintenance_to: End time of the daily maintenance window, like `03:00`. Required with `maintenance_from`. A window that ends before it starts runs overnight. Returned as `HH:MM:SS`, or null when no window is set.
         :param pulumi.Input[Mapping[str, pulumi.Input['HeartbeatMetadataArgs']]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Values under one key must all be the same type and can't repeat. An update replaces all of the heartbeat's metadata with the object. `{}` removes it all. Leave `metadata` out to keep it. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] name: Heartbeat name.
@@ -413,13 +414,14 @@ class _HeartbeatState:
         :param pulumi.Input[_builtins.bool] push: Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input[_builtins.str] server_timezone: The time zone your job runs in, as an IANA name like `Europe/Berlin`. Set it so a job scheduled by local time isn't counted as late when the clocks change for daylight saving. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
         :param pulumi.Input[_builtins.bool] sms: Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[_builtins.int] sort_index: A sort value you can set through the API. The dashboard doesn't use it to order heartbeats.
+        :param pulumi.Input[_builtins.int] sort_index: A sort value you can set through the API.
         :param pulumi.Input[_builtins.str] status: The heartbeat's current status. `paused`: The heartbeat is paused. 'pending': The first request hasn't arrived yet. 'maintenance': The heartbeat is in its maintenance window. 'up': There's no open incident. 'validating': Requests arrive again, and the open incident resolves once the recovery period passes. 'down': A request didn't arrive in time or reported a failure.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this heartbeat, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns this heartbeat.
         :param pulumi.Input[_builtins.int] team_wait: Seconds to wait before escalating to the whole team. '0' alerts the whole team right away, and null never escalates to the team. Ignored while an escalation policy is set.
         :param pulumi.Input[_builtins.str] updated_at: When the heartbeat was last updated.
         :param pulumi.Input[_builtins.str] url: The unique URL your service requests to report a heartbeat. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        :param pulumi.Input[_builtins.str] web_url: Link to this heartbeat's page in the Better Stack web app.
         """
         if call is not None:
             pulumi.set(__self__, "call", call)
@@ -475,6 +477,8 @@ class _HeartbeatState:
             pulumi.set(__self__, "updated_at", updated_at)
         if url is not None:
             pulumi.set(__self__, "url", url)
+        if web_url is not None:
+            pulumi.set(__self__, "web_url", web_url)
 
     @_builtins.property
     @pulumi.getter
@@ -600,7 +604,7 @@ class _HeartbeatState:
     @pulumi.getter(name="maintenanceTimezone")
     def maintenance_timezone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+        Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
         """
         return pulumi.get(self, "maintenance_timezone")
 
@@ -720,7 +724,7 @@ class _HeartbeatState:
     @pulumi.getter(name="sortIndex")
     def sort_index(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        A sort value you can set through the API. The dashboard doesn't use it to order heartbeats.
+        A sort value you can set through the API.
         """
         return pulumi.get(self, "sort_index")
 
@@ -799,6 +803,18 @@ class _HeartbeatState:
     @url.setter
     def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="webUrl")
+    def web_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Link to this heartbeat's page in the Better Stack web app.
+        """
+        return pulumi.get(self, "web_url")
+
+    @web_url.setter
+    def web_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "web_url", value)
 
 
 @pulumi.type_token("betterstack:index/heartbeat:Heartbeat")
@@ -888,7 +904,7 @@ class Heartbeat(pulumi.CustomResource):
             ],
             maintenance_from="00:00:00",
             maintenance_to="06:00:00",
-            maintenance_timezone="London")
+            maintenance_timezone="Europe/London")
         ```
 
         > Sending `metadata` replaces all of the heartbeat's metadata keys, including keys added through the metadata endpoints at `/api/v4/metadata`. Leave `metadata` out to keep it unchanged, or send `{}` to clear it. Set a heartbeat's metadata either here or through the metadata endpoints, not both.
@@ -913,7 +929,7 @@ class Heartbeat(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] heartbeat_group_id: ID of the heartbeat group this heartbeat belongs to.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] maintenance_days: Days of the week the maintenance window applies to, any of 'mon', 'tue', 'wed', 'thu', 'fri', 'sat' and 'sun'. An overnight window counts for the day it starts. Defaults to `["mon", "tue", "wed", "thu", "fri", "sat", "sun"]`.
         :param pulumi.Input[_builtins.str] maintenance_from: Start time of the daily maintenance window, like `01:00`. We don't check the heartbeat during the window. Returned as `HH:MM:SS`, or null when no window is set.
-        :param pulumi.Input[_builtins.str] maintenance_timezone: Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+        :param pulumi.Input[_builtins.str] maintenance_timezone: Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
         :param pulumi.Input[_builtins.str] maintenance_to: End time of the daily maintenance window, like `03:00`. Required with `maintenance_from`. A window that ends before it starts runs overnight. Returned as `HH:MM:SS`, or null when no window is set.
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['HeartbeatMetadataArgs', 'HeartbeatMetadataArgsDict', 'outputs.HeartbeatMetadata']]]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Values under one key must all be the same type and can't repeat. An update replaces all of the heartbeat's metadata with the object. `{}` removes it all. Leave `metadata` out to keep it. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] name: Heartbeat name.
@@ -922,7 +938,7 @@ class Heartbeat(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] push: Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input[_builtins.str] server_timezone: The time zone your job runs in, as an IANA name like `Europe/Berlin`. Set it so a job scheduled by local time isn't counted as late when the clocks change for daylight saving. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
         :param pulumi.Input[_builtins.bool] sms: Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[_builtins.int] sort_index: A sort value you can set through the API. The dashboard doesn't use it to order heartbeats.
+        :param pulumi.Input[_builtins.int] sort_index: A sort value you can set through the API.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this heartbeat, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.int] team_wait: Seconds to wait before escalating to the whole team. '0' alerts the whole team right away, and null never escalates to the team. Ignored while an escalation policy is set.
         """
@@ -991,7 +1007,7 @@ class Heartbeat(pulumi.CustomResource):
             ],
             maintenance_from="00:00:00",
             maintenance_to="06:00:00",
-            maintenance_timezone="London")
+            maintenance_timezone="Europe/London")
         ```
 
         > Sending `metadata` replaces all of the heartbeat's metadata keys, including keys added through the metadata endpoints at `/api/v4/metadata`. Leave `metadata` out to keep it unchanged, or send `{}` to clear it. Set a heartbeat's metadata either here or through the metadata endpoints, not both.
@@ -1083,6 +1099,7 @@ class Heartbeat(pulumi.CustomResource):
             __props__.__dict__["team_name"] = None
             __props__.__dict__["updated_at"] = None
             __props__.__dict__["url"] = None
+            __props__.__dict__["web_url"] = None
         secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["url"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(Heartbeat, __self__).__init__(
@@ -1121,7 +1138,8 @@ class Heartbeat(pulumi.CustomResource):
             team_name: pulumi.Input[Optional[_builtins.str]] = None,
             team_wait: pulumi.Input[Optional[_builtins.int]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
-            url: pulumi.Input[Optional[_builtins.str]] = None) -> 'Heartbeat':
+            url: pulumi.Input[Optional[_builtins.str]] = None,
+            web_url: pulumi.Input[Optional[_builtins.str]] = None) -> 'Heartbeat':
         """
         Get an existing Heartbeat resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -1139,7 +1157,7 @@ class Heartbeat(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] heartbeat_group_id: ID of the heartbeat group this heartbeat belongs to.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] maintenance_days: Days of the week the maintenance window applies to, any of 'mon', 'tue', 'wed', 'thu', 'fri', 'sat' and 'sun'. An overnight window counts for the day it starts. Defaults to `["mon", "tue", "wed", "thu", "fri", "sat", "sun"]`.
         :param pulumi.Input[_builtins.str] maintenance_from: Start time of the daily maintenance window, like `01:00`. We don't check the heartbeat during the window. Returned as `HH:MM:SS`, or null when no window is set.
-        :param pulumi.Input[_builtins.str] maintenance_timezone: Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+        :param pulumi.Input[_builtins.str] maintenance_timezone: Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
         :param pulumi.Input[_builtins.str] maintenance_to: End time of the daily maintenance window, like `03:00`. Required with `maintenance_from`. A window that ends before it starts runs overnight. Returned as `HH:MM:SS`, or null when no window is set.
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['HeartbeatMetadataArgs', 'HeartbeatMetadataArgsDict', 'outputs.HeartbeatMetadata']]]] metadata: Custom metadata. Each key holds a list of values. A value is a string, written as `{type: "String", value}`, or a catalog reference, written as `{type, item_id, name, email}`. User references are returned as 'u123' and team references as 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Values under one key must all be the same type and can't repeat. An update replaces all of the heartbeat's metadata with the object. `{}` removes it all. Leave `metadata` out to keep it. Each key holds its list under `values`.
         :param pulumi.Input[_builtins.str] name: Heartbeat name.
@@ -1149,13 +1167,14 @@ class Heartbeat(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] push: Whether to send a push notification to the on-call person. Ignored while an escalation policy is set. Defaults to false.
         :param pulumi.Input[_builtins.str] server_timezone: The time zone your job runs in, as an IANA name like `Europe/Berlin`. Set it so a job scheduled by local time isn't counted as late when the clocks change for daylight saving. Only accepted for a `period` of at least 3600 seconds, which is 1 hour. Remove the argument or set it to an empty string to clear it.
         :param pulumi.Input[_builtins.bool] sms: Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to false.
-        :param pulumi.Input[_builtins.int] sort_index: A sort value you can set through the API. The dashboard doesn't use it to order heartbeats.
+        :param pulumi.Input[_builtins.int] sort_index: A sort value you can set through the API.
         :param pulumi.Input[_builtins.str] status: The heartbeat's current status. `paused`: The heartbeat is paused. 'pending': The first request hasn't arrived yet. 'maintenance': The heartbeat is in its maintenance window. 'up': There's no open incident. 'validating': Requests arrive again, and the open incident resolves once the recovery period passes. 'down': A request didn't arrive in time or reported a failure.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this heartbeat, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns this heartbeat.
         :param pulumi.Input[_builtins.int] team_wait: Seconds to wait before escalating to the whole team. '0' alerts the whole team right away, and null never escalates to the team. Ignored while an escalation policy is set.
         :param pulumi.Input[_builtins.str] updated_at: When the heartbeat was last updated.
         :param pulumi.Input[_builtins.str] url: The unique URL your service requests to report a heartbeat. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        :param pulumi.Input[_builtins.str] web_url: Link to this heartbeat's page in the Better Stack web app.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1188,6 +1207,7 @@ class Heartbeat(pulumi.CustomResource):
         __props__.__dict__["team_wait"] = team_wait
         __props__.__dict__["updated_at"] = updated_at
         __props__.__dict__["url"] = url
+        __props__.__dict__["web_url"] = web_url
         return Heartbeat(resource_name, opts=opts, __props__=__props__)
 
     @_builtins.property
@@ -1274,7 +1294,7 @@ class Heartbeat(pulumi.CustomResource):
     @pulumi.getter(name="maintenanceTimezone")
     def maintenance_timezone(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+        Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
         """
         return pulumi.get(self, "maintenance_timezone")
 
@@ -1354,7 +1374,7 @@ class Heartbeat(pulumi.CustomResource):
     @pulumi.getter(name="sortIndex")
     def sort_index(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        A sort value you can set through the API. The dashboard doesn't use it to order heartbeats.
+        A sort value you can set through the API.
         """
         return pulumi.get(self, "sort_index")
 
@@ -1405,4 +1425,12 @@ class Heartbeat(pulumi.CustomResource):
         The unique URL your service requests to report a heartbeat. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         """
         return pulumi.get(self, "url")
+
+    @_builtins.property
+    @pulumi.getter(name="webUrl")
+    def web_url(self) -> pulumi.Output[_builtins.str]:
+        """
+        Link to this heartbeat's page in the Better Stack web app.
+        """
+        return pulumi.get(self, "web_url")
 

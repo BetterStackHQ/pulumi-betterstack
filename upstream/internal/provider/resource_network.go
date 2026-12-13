@@ -10,12 +10,14 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
 var _ resource.Resource = &NetworkResource{}
 var _ resource.ResourceWithConfigure = &NetworkResource{}
 var _ resource.ResourceWithImportState = &NetworkResource{}
+var _ resource.ResourceWithModifyPlan = &NetworkResource{}
 
 type NetworkResource struct {
 	client *Client
@@ -49,7 +51,7 @@ func (r *NetworkResource) Schema(ctx context.Context, req resource.SchemaRequest
 			"ip_prefix":        schema.StringAttribute{Required: true, Description: "The IPv4 or IPv6 address the network's range starts at, such as 10.0.0.0.", MarkdownDescription: "The IPv4 or IPv6 address the network's range starts at, such as `10.0.0.0`.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_network"}}},
 			"ip_prefix_length": schema.Int64Attribute{Required: true, Description: "The prefix length of the network's range, such as 24 for an IPv4 range of 256 addresses. Accepts 0 to 128. Use at most 32 for an IPv4 range.", MarkdownDescription: "The prefix length of the network's range, such as `24` for an IPv4 range of 256 addresses. Accepts `0` to `128`. Use at most `32` for an IPv4 range.", PlanModifiers: []planmodifier.Int64{replaceWarningInt64{int64planmodifier.RequiresReplace(), "betterstack_network"}}},
 			"name":             schema.StringAttribute{Required: true, Description: "The network's name."},
-			"team_id":          schema.StringAttribute{Required: true, Description: "The ID of the team that owns the network. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/).", MarkdownDescription: "The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_network"}}},
+			"team_id":          schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the team that owns the network. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's team_id. Required when the provider has none.", MarkdownDescription: "The ID of the team that owns the network. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_network"}}},
 			"updated_at":       schema.StringAttribute{Computed: true, Description: "When the network was last updated."},
 		},
 	}
@@ -78,6 +80,8 @@ func (r *NetworkResource) body(ctx context.Context, m NetworkModel) map[string]i
 	}
 	if !m.TeamId.IsNull() && !m.TeamId.IsUnknown() {
 		body["team_id"] = m.TeamId.ValueString()
+	} else if team := r.client.tenants["team_id"]; team != "" {
+		body["team_id"] = team
 	}
 	return body
 }
@@ -210,6 +214,11 @@ func (r *NetworkResource) Delete(ctx context.Context, req resource.DeleteRequest
 	if err := r.client.Delete(ctx, networkBinding, vars); err != nil {
 		addAPIError(&resp.Diagnostics, "deleting network", err, req.State.Raw.Type())
 	}
+}
+
+func (r *NetworkResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	refuseUnnamedTeam(ctx, req, resp, r.client, "network")
+	refuseMissingTeam(ctx, req, resp, r.client, "network")
 }
 
 func (r *NetworkResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {

@@ -155,6 +155,21 @@ public final class OnCallScheduleState extends com.pulumi.resources.ResourceArgs
         return Optional.ofNullable(this.useExistingSlackGroup);
     }
 
+    /**
+     * Link to this schedule&#39;s page in the Better Stack web app.
+     * 
+     */
+    @Import(name="webUrl")
+    private @Nullable Output<String> webUrl;
+
+    /**
+     * @return Link to this schedule&#39;s page in the Better Stack web app.
+     * 
+     */
+    public Optional<Output<String>> webUrl() {
+        return Optional.ofNullable(this.webUrl);
+    }
+
     private OnCallScheduleState() {}
 
     private OnCallScheduleState(OnCallScheduleState $) {
@@ -167,6 +182,7 @@ public final class OnCallScheduleState extends com.pulumi.resources.ResourceArgs
         this.teamId = $.teamId;
         this.teamName = $.teamName;
         this.useExistingSlackGroup = $.useExistingSlackGroup;
+        this.webUrl = $.webUrl;
     }
 
     public static Builder builder() {
@@ -404,6 +420,27 @@ public final class OnCallScheduleState extends com.pulumi.resources.ResourceArgs
          */
         public Builder useExistingSlackGroup(Boolean useExistingSlackGroup) {
             return useExistingSlackGroup(Output.of(useExistingSlackGroup));
+        }
+
+        /**
+         * @param webUrl Link to this schedule&#39;s page in the Better Stack web app.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder webUrl(@Nullable Output<String> webUrl) {
+            $.webUrl = webUrl;
+            return this;
+        }
+
+        /**
+         * @param webUrl Link to this schedule&#39;s page in the Better Stack web app.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder webUrl(String webUrl) {
+            return webUrl(Output.of(webUrl));
         }
 
         public OnCallScheduleState build() {

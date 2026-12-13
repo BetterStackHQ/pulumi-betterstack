@@ -166,7 +166,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string EmailAddress;
         /// <summary>
-        /// ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        /// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         /// </summary>
         public readonly string EscalationPolicyId;
         /// <summary>

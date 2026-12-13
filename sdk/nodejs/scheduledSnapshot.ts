@@ -22,7 +22,7 @@ import * as utilities from "./utilities";
  *     teamId: "t123",
  * });
  * const exampleNetwork = new betterstack.Network("example", {
- *     name: "example",
+ *     name: "internal",
  *     ipPrefix: "10.0.0.0",
  *     ipPrefixLength: 16,
  *     teamId: "t123",
@@ -37,7 +37,7 @@ import * as utilities from "./utilities";
  * });
  * const exampleScheduledSnapshot = new betterstack.ScheduledSnapshot("example", {
  *     serverId: exampleServer.id,
- *     frequency: betterstack.ScheduledSnapshotFrequency.Hourly,
+ *     frequency: betterstack.ScheduledSnapshotFrequency.Daily,
  * });
  * ```
  *

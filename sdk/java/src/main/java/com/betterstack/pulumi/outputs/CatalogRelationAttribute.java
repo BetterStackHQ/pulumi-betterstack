@@ -25,7 +25,7 @@ public final class CatalogRelationAttribute {
      */
     private String name;
     /**
-     * @return Display order, set by the order of the list. Primary attributes count from 0 and added attributes from 1000.
+     * @return Display order, set by the order of the list.
      * 
      */
     private @Nullable Integer position;
@@ -51,7 +51,7 @@ public final class CatalogRelationAttribute {
         return this.name;
     }
     /**
-     * @return Display order, set by the order of the list. Primary attributes count from 0 and added attributes from 1000.
+     * @return Display order, set by the order of the list.
      * 
      */
     public Optional<Integer> position() {

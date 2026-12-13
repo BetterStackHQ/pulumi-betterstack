@@ -29,7 +29,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.NewLoadBalancer(ctx, "example", &betterstack.LoadBalancerArgs{
-//				Name:   pulumi.String("example"),
+//				Name:   pulumi.String("web-balancer"),
 //				Type:   pulumi.String("LB1"),
 //				TeamId: pulumi.String("t123"),
 //			})
@@ -61,7 +61,7 @@ type LoadBalancer struct {
 	// The IDs of the firewalls attached to the load balancer, at most one.
 	FirewallIds pulumi.StringArrayOutput `pulumi:"firewallIds"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
-	Metadata pulumi.AnyOutput `pulumi:"metadata"`
+	Metadata pulumi.StringMapOutput `pulumi:"metadata"`
 	// The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The IDs of the networks attached to the load balancer.
@@ -78,7 +78,7 @@ type LoadBalancer struct {
 	StatusMessage pulumi.StringOutput `pulumi:"statusMessage"`
 	// The targets that receive the traffic. A 'label_selector' target is one entry, however many servers match it.
 	Targets LoadBalancerTargetSummaryArrayOutput `pulumi:"targets"`
-	// The ID of the team that owns the load balancer. Can't be changed after the load balancer is created.
+	// The ID of the team that owns the load balancer. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the load balancer is created.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringOutput `pulumi:"term"`
@@ -97,9 +97,6 @@ func NewLoadBalancer(ctx *pulumi.Context,
 
 	if args.Name == nil {
 		return nil, errors.New("invalid value for required argument 'Name'")
-	}
-	if args.TeamId == nil {
-		return nil, errors.New("invalid value for required argument 'TeamId'")
 	}
 	if args.Type == nil {
 		return nil, errors.New("invalid value for required argument 'Type'")
@@ -136,7 +133,7 @@ type loadBalancerState struct {
 	// The IDs of the firewalls attached to the load balancer, at most one.
 	FirewallIds []string `pulumi:"firewallIds"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
 	Name *string `pulumi:"name"`
 	// The IDs of the networks attached to the load balancer.
@@ -153,7 +150,7 @@ type loadBalancerState struct {
 	StatusMessage *string `pulumi:"statusMessage"`
 	// The targets that receive the traffic. A 'label_selector' target is one entry, however many servers match it.
 	Targets []LoadBalancerTargetSummary `pulumi:"targets"`
-	// The ID of the team that owns the load balancer. Can't be changed after the load balancer is created.
+	// The ID of the team that owns the load balancer. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the load balancer is created.
 	TeamId *string `pulumi:"teamId"`
 	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
@@ -173,7 +170,7 @@ type LoadBalancerState struct {
 	// The IDs of the firewalls attached to the load balancer, at most one.
 	FirewallIds pulumi.StringArrayInput
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
 	Name pulumi.StringPtrInput
 	// The IDs of the networks attached to the load balancer.
@@ -190,7 +187,7 @@ type LoadBalancerState struct {
 	StatusMessage pulumi.StringPtrInput
 	// The targets that receive the traffic. A 'label_selector' target is one entry, however many servers match it.
 	Targets LoadBalancerTargetSummaryArrayInput
-	// The ID of the team that owns the load balancer. Can't be changed after the load balancer is created.
+	// The ID of the team that owns the load balancer. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the load balancer is created.
 	TeamId pulumi.StringPtrInput
 	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
@@ -210,13 +207,13 @@ type loadBalancerArgs struct {
 	// The IDs of the firewalls attached to the load balancer, at most one.
 	FirewallIds []string `pulumi:"firewallIds"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
 	Name string `pulumi:"name"`
 	// The IDs of the networks attached to the load balancer.
 	NetworkIds []string `pulumi:"networkIds"`
-	// The ID of the team that owns the load balancer. Can't be changed after the load balancer is created.
-	TeamId string `pulumi:"teamId"`
+	// The ID of the team that owns the load balancer. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the load balancer is created.
+	TeamId *string `pulumi:"teamId"`
 	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
 	// The load balancer's type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
@@ -230,13 +227,13 @@ type LoadBalancerArgs struct {
 	// The IDs of the firewalls attached to the load balancer, at most one.
 	FirewallIds pulumi.StringArrayInput
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
 	Name pulumi.StringInput
 	// The IDs of the networks attached to the load balancer.
 	NetworkIds pulumi.StringArrayInput
-	// The ID of the team that owns the load balancer. Can't be changed after the load balancer is created.
-	TeamId pulumi.StringInput
+	// The ID of the team that owns the load balancer. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the load balancer is created.
+	TeamId pulumi.StringPtrInput
 	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
 	// The load balancer's type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).
@@ -351,8 +348,8 @@ func (o LoadBalancerOutput) FirewallIds() pulumi.StringArrayOutput {
 }
 
 // Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
-func (o LoadBalancerOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v *LoadBalancer) pulumi.AnyOutput { return v.Metadata }).(pulumi.AnyOutput)
+func (o LoadBalancerOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *LoadBalancer) pulumi.StringMapOutput { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 // The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
@@ -395,7 +392,7 @@ func (o LoadBalancerOutput) Targets() LoadBalancerTargetSummaryArrayOutput {
 	return o.ApplyT(func(v *LoadBalancer) LoadBalancerTargetSummaryArrayOutput { return v.Targets }).(LoadBalancerTargetSummaryArrayOutput)
 }
 
-// The ID of the team that owns the load balancer. Can't be changed after the load balancer is created.
+// The ID of the team that owns the load balancer. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the load balancer is created.
 func (o LoadBalancerOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }

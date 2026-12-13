@@ -50,18 +50,18 @@ public final class WebhookArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
      * 
      */
-    @Import(name="teamId", required=true)
-    private Output<String> teamId;
+    @Import(name="teamId")
+    private @Nullable Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * @return The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
      * 
      */
-    public Output<String> teamId() {
-        return this.teamId;
+    public Optional<Output<String>> teamId() {
+        return Optional.ofNullable(this.teamId);
     }
 
     /**
@@ -80,14 +80,14 @@ public final class WebhookArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The kinds of resources we notify about. Accepts &#39;server&#39;, &#39;snapshot&#39;, &#39;reserved_ip&#39;, &#39;network&#39;, &#39;firewall&#39;, &#39;ssh_key&#39;, &#39;placement_group&#39;, &#39;scheduled_snapshot&#39;, &#39;load_balancer&#39;, &#39;certificate&#39;, &#39;volume&#39;, &#39;volume_snapshot&#39;, &#39;scheduled_volume_snapshot&#39;, &#39;valkey&#39;, &#39;mysql&#39;, &#39;postgres&#39;, &#39;clickhouse&#39;, &#39;kafka&#39; and &#39;object_proxy&#39;. &#39;object_proxy&#39; covers object caches. A notification names its kind in its &#39;object&#39; field.
+     * The kinds of resources we notify about. Accepts &#39;server&#39;, &#39;snapshot&#39;, &#39;reserved_ip&#39;, &#39;network&#39;, &#39;firewall&#39;, &#39;ssh_key&#39;, &#39;placement_group&#39;, &#39;scheduled_snapshot&#39;, &#39;load_balancer&#39;, &#39;certificate&#39;, &#39;volume&#39;, &#39;volume_snapshot&#39;, &#39;scheduled_volume_snapshot&#39;, &#39;valkey&#39;, &#39;mysql&#39;, &#39;postgres&#39;, &#39;clickhouse&#39;, &#39;kafka&#39;, &#39;object_proxy&#39;, &#39;sandbox&#39;, &#39;sandbox_snapshot&#39; and &#39;sandbox_secret&#39;. &#39;object_proxy&#39; covers object caches. A notification names its kind in its &#39;object&#39; field.
      * 
      */
     @Import(name="webhookTypes", required=true)
     private Output<List<String>> webhookTypes;
 
     /**
-     * @return The kinds of resources we notify about. Accepts &#39;server&#39;, &#39;snapshot&#39;, &#39;reserved_ip&#39;, &#39;network&#39;, &#39;firewall&#39;, &#39;ssh_key&#39;, &#39;placement_group&#39;, &#39;scheduled_snapshot&#39;, &#39;load_balancer&#39;, &#39;certificate&#39;, &#39;volume&#39;, &#39;volume_snapshot&#39;, &#39;scheduled_volume_snapshot&#39;, &#39;valkey&#39;, &#39;mysql&#39;, &#39;postgres&#39;, &#39;clickhouse&#39;, &#39;kafka&#39; and &#39;object_proxy&#39;. &#39;object_proxy&#39; covers object caches. A notification names its kind in its &#39;object&#39; field.
+     * @return The kinds of resources we notify about. Accepts &#39;server&#39;, &#39;snapshot&#39;, &#39;reserved_ip&#39;, &#39;network&#39;, &#39;firewall&#39;, &#39;ssh_key&#39;, &#39;placement_group&#39;, &#39;scheduled_snapshot&#39;, &#39;load_balancer&#39;, &#39;certificate&#39;, &#39;volume&#39;, &#39;volume_snapshot&#39;, &#39;scheduled_volume_snapshot&#39;, &#39;valkey&#39;, &#39;mysql&#39;, &#39;postgres&#39;, &#39;clickhouse&#39;, &#39;kafka&#39;, &#39;object_proxy&#39;, &#39;sandbox&#39;, &#39;sandbox_snapshot&#39; and &#39;sandbox_secret&#39;. &#39;object_proxy&#39; covers object caches. A notification names its kind in its &#39;object&#39; field.
      * 
      */
     public Output<List<String>> webhookTypes() {
@@ -185,18 +185,18 @@ public final class WebhookArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+         * @param teamId The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
          * 
          * @return builder
          * 
          */
-        public Builder teamId(Output<String> teamId) {
+        public Builder teamId(@Nullable Output<String> teamId) {
             $.teamId = teamId;
             return this;
         }
 
         /**
-         * @param teamId The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+         * @param teamId The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
          * 
          * @return builder
          * 
@@ -227,7 +227,7 @@ public final class WebhookArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param webhookTypes The kinds of resources we notify about. Accepts &#39;server&#39;, &#39;snapshot&#39;, &#39;reserved_ip&#39;, &#39;network&#39;, &#39;firewall&#39;, &#39;ssh_key&#39;, &#39;placement_group&#39;, &#39;scheduled_snapshot&#39;, &#39;load_balancer&#39;, &#39;certificate&#39;, &#39;volume&#39;, &#39;volume_snapshot&#39;, &#39;scheduled_volume_snapshot&#39;, &#39;valkey&#39;, &#39;mysql&#39;, &#39;postgres&#39;, &#39;clickhouse&#39;, &#39;kafka&#39; and &#39;object_proxy&#39;. &#39;object_proxy&#39; covers object caches. A notification names its kind in its &#39;object&#39; field.
+         * @param webhookTypes The kinds of resources we notify about. Accepts &#39;server&#39;, &#39;snapshot&#39;, &#39;reserved_ip&#39;, &#39;network&#39;, &#39;firewall&#39;, &#39;ssh_key&#39;, &#39;placement_group&#39;, &#39;scheduled_snapshot&#39;, &#39;load_balancer&#39;, &#39;certificate&#39;, &#39;volume&#39;, &#39;volume_snapshot&#39;, &#39;scheduled_volume_snapshot&#39;, &#39;valkey&#39;, &#39;mysql&#39;, &#39;postgres&#39;, &#39;clickhouse&#39;, &#39;kafka&#39;, &#39;object_proxy&#39;, &#39;sandbox&#39;, &#39;sandbox_snapshot&#39; and &#39;sandbox_secret&#39;. &#39;object_proxy&#39; covers object caches. A notification names its kind in its &#39;object&#39; field.
          * 
          * @return builder
          * 
@@ -238,7 +238,7 @@ public final class WebhookArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param webhookTypes The kinds of resources we notify about. Accepts &#39;server&#39;, &#39;snapshot&#39;, &#39;reserved_ip&#39;, &#39;network&#39;, &#39;firewall&#39;, &#39;ssh_key&#39;, &#39;placement_group&#39;, &#39;scheduled_snapshot&#39;, &#39;load_balancer&#39;, &#39;certificate&#39;, &#39;volume&#39;, &#39;volume_snapshot&#39;, &#39;scheduled_volume_snapshot&#39;, &#39;valkey&#39;, &#39;mysql&#39;, &#39;postgres&#39;, &#39;clickhouse&#39;, &#39;kafka&#39; and &#39;object_proxy&#39;. &#39;object_proxy&#39; covers object caches. A notification names its kind in its &#39;object&#39; field.
+         * @param webhookTypes The kinds of resources we notify about. Accepts &#39;server&#39;, &#39;snapshot&#39;, &#39;reserved_ip&#39;, &#39;network&#39;, &#39;firewall&#39;, &#39;ssh_key&#39;, &#39;placement_group&#39;, &#39;scheduled_snapshot&#39;, &#39;load_balancer&#39;, &#39;certificate&#39;, &#39;volume&#39;, &#39;volume_snapshot&#39;, &#39;scheduled_volume_snapshot&#39;, &#39;valkey&#39;, &#39;mysql&#39;, &#39;postgres&#39;, &#39;clickhouse&#39;, &#39;kafka&#39;, &#39;object_proxy&#39;, &#39;sandbox&#39;, &#39;sandbox_snapshot&#39; and &#39;sandbox_secret&#39;. &#39;object_proxy&#39; covers object caches. A notification names its kind in its &#39;object&#39; field.
          * 
          * @return builder
          * 
@@ -248,7 +248,7 @@ public final class WebhookArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param webhookTypes The kinds of resources we notify about. Accepts &#39;server&#39;, &#39;snapshot&#39;, &#39;reserved_ip&#39;, &#39;network&#39;, &#39;firewall&#39;, &#39;ssh_key&#39;, &#39;placement_group&#39;, &#39;scheduled_snapshot&#39;, &#39;load_balancer&#39;, &#39;certificate&#39;, &#39;volume&#39;, &#39;volume_snapshot&#39;, &#39;scheduled_volume_snapshot&#39;, &#39;valkey&#39;, &#39;mysql&#39;, &#39;postgres&#39;, &#39;clickhouse&#39;, &#39;kafka&#39; and &#39;object_proxy&#39;. &#39;object_proxy&#39; covers object caches. A notification names its kind in its &#39;object&#39; field.
+         * @param webhookTypes The kinds of resources we notify about. Accepts &#39;server&#39;, &#39;snapshot&#39;, &#39;reserved_ip&#39;, &#39;network&#39;, &#39;firewall&#39;, &#39;ssh_key&#39;, &#39;placement_group&#39;, &#39;scheduled_snapshot&#39;, &#39;load_balancer&#39;, &#39;certificate&#39;, &#39;volume&#39;, &#39;volume_snapshot&#39;, &#39;scheduled_volume_snapshot&#39;, &#39;valkey&#39;, &#39;mysql&#39;, &#39;postgres&#39;, &#39;clickhouse&#39;, &#39;kafka&#39;, &#39;object_proxy&#39;, &#39;sandbox&#39;, &#39;sandbox_snapshot&#39; and &#39;sandbox_secret&#39;. &#39;object_proxy&#39; covers object caches. A notification names its kind in its &#39;object&#39; field.
          * 
          * @return builder
          * 
@@ -260,9 +260,6 @@ public final class WebhookArgs extends com.pulumi.resources.ResourceArgs {
         public WebhookArgs build() {
             if ($.name == null) {
                 throw new MissingRequiredPropertyException("WebhookArgs", "name");
-            }
-            if ($.teamId == null) {
-                throw new MissingRequiredPropertyException("WebhookArgs", "teamId");
             }
             if ($.url == null) {
                 throw new MissingRequiredPropertyException("WebhookArgs", "url");

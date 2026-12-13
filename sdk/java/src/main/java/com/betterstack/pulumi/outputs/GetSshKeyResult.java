@@ -5,9 +5,9 @@ package com.betterstack.pulumi.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
-import java.lang.Object;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 @CustomType
@@ -23,7 +23,7 @@ public final class GetSshKeyResult {
      */
     private String id;
     /**
-     * @return The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in &#39;ssh_key_types&#39;.
+     * @return The type of the key, such as `ssh-ed25519`. A server accepts the key only when its image lists the type in &#39;ssh_key_types&#39;.
      * 
      */
     private String keyType;
@@ -31,7 +31,7 @@ public final class GetSshKeyResult {
      * @return Your own tags, as string keys and values. At most 10.
      * 
      */
-    private Object metadata;
+    private Map<String,String> metadata;
     /**
      * @return One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key.
      * 
@@ -74,7 +74,7 @@ public final class GetSshKeyResult {
         return this.id;
     }
     /**
-     * @return The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in &#39;ssh_key_types&#39;.
+     * @return The type of the key, such as `ssh-ed25519`. A server accepts the key only when its image lists the type in &#39;ssh_key_types&#39;.
      * 
      */
     public String keyType() {
@@ -84,7 +84,7 @@ public final class GetSshKeyResult {
      * @return Your own tags, as string keys and values. At most 10.
      * 
      */
-    public Object metadata() {
+    public Map<String,String> metadata() {
         return this.metadata;
     }
     /**
@@ -135,7 +135,7 @@ public final class GetSshKeyResult {
         private String createdAt;
         private String id;
         private String keyType;
-        private Object metadata;
+        private Map<String,String> metadata;
         private String publicKey;
         private List<String> serverIds;
         private String slug;
@@ -180,7 +180,7 @@ public final class GetSshKeyResult {
             return this;
         }
         @CustomType.Setter
-        public Builder metadata(Object metadata) {
+        public Builder metadata(Map<String,String> metadata) {
             if (metadata == null) {
               throw new MissingRequiredPropertyException("GetSshKeyResult", "metadata");
             }

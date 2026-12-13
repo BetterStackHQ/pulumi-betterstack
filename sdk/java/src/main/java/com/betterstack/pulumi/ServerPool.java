@@ -219,14 +219,14 @@ public class ServerPool extends com.pulumi.resources.CustomResource {
         return this.minSize;
     }
     /**
-     * The pool&#39;s name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+     * The pool&#39;s name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The pool&#39;s name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+     * @return The pool&#39;s name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
      * 
      */
     public Output<String> name() {
@@ -303,14 +303,14 @@ public class ServerPool extends com.pulumi.resources.CustomResource {
         return this.targetSize;
     }
     /**
-     * The ID of the team that owns the pool and its servers.
+     * The ID of the team that owns the pool and its servers. Defaults to the provider&#39;s `teamId`. Required when the provider has none.
      * 
      */
     @Export(name="teamId", refs={String.class}, tree="[0]")
     private Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the pool and its servers.
+     * @return The ID of the team that owns the pool and its servers. Defaults to the provider&#39;s `teamId`. Required when the provider has none.
      * 
      */
     public Output<String> teamId() {

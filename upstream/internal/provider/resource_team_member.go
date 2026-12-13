@@ -4,7 +4,6 @@ package provider
 import (
 	"context"
 	"fmt"
-	"net/url"
 	"strings"
 
 	"github.com/hashicorp/terraform-plugin-framework/path"
@@ -44,6 +43,7 @@ type TeamMemberModel struct {
 	Role               types.String `tfsdk:"role"`
 	RoleId             types.String `tfsdk:"role_id"`
 	TeamId             types.String `tfsdk:"team_id"`
+	TimeZone           types.String `tfsdk:"time_zone"`
 }
 
 func (r *TeamMemberResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -66,6 +66,7 @@ func (r *TeamMemberResource) Schema(ctx context.Context, req resource.SchemaRequ
 			"role":                 schema.StringAttribute{Optional: true, Computed: true, Description: "The member's built-in role in this team. A user can have a different role in each team. null on an invitation to a custom role. With neither role nor role_id, an invitation gets the responder role.\n\n- admin: Can access every feature in every team, including billing, organization settings and API tokens. The API never assigns it.\n- billing_admin: Can manage subscriptions, invoices and payment settings for the whole organization, without access to operational features.\n- team_lead: Can access monitors, incidents, on-call, status pages, telemetry and AI SRE, invite team members and change their roles.\n- responder: Can access monitors, incidents, on-call, status pages, telemetry and AI SRE, and invite team members.\n- member: Can access sources, Live tail, dashboards, error tracking, session replays and AI SRE, without monitors, incidents or on-call.\n- custom: The member has a custom role. Assign one with role_id instead.", MarkdownDescription: "The member's built-in role in this team. A user can have a different role in each team. `null` on an invitation to a custom role. With neither `role` nor `role_id`, an invitation gets the responder role.\n\n- `admin`: Can access every feature in every team, including billing, organization settings and API tokens. The API never assigns it.\n- `billing_admin`: Can manage subscriptions, invoices and payment settings for the whole organization, without access to operational features.\n- `team_lead`: Can access monitors, incidents, on-call, status pages, telemetry and AI SRE, invite team members and change their roles.\n- `responder`: Can access monitors, incidents, on-call, status pages, telemetry and AI SRE, and invite team members.\n- `member`: Can access sources, Live tail, dashboards, error tracking, session replays and AI SRE, without monitors, incidents or on-call.\n- `custom`: The member has a custom role. Assign one with `role_id` instead.", Validators: []validator.String{stringvalidator.OneOf("admin", "billing_admin", "team_lead", "responder", "member", "custom")}},
 			"role_id":              schema.StringAttribute{Optional: true, Computed: true, Description: "ID of the member's role, or of the role an invitation gives, custom roles included. Get the IDs via List roles (https://betterstack.com/docs/uptime/api/roles/list/). When role is also given, both must name the same role.", MarkdownDescription: "ID of the member's role, or of the role an invitation gives, custom roles included. Get the IDs via [List roles](https://betterstack.com/docs/uptime/api/roles/list/). When `role` is also given, both must name the same role."},
 			"team_id":              schema.StringAttribute{Optional: true, Computed: true, Description: "Team the membership is in, such as t123. Defaults to the provider's team_id. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.", MarkdownDescription: "Team the membership is in, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_team_member"}}},
+			"time_zone":            schema.StringAttribute{Computed: true, Description: "The member's time zone as an IANA name, such as Europe/Prague, or null when it isn't known. Absent on a pending invitation.", MarkdownDescription: "The member's time zone as an IANA name, such as `Europe/Prague`, or `null` when it isn't known. Absent on a pending invitation."},
 		},
 	}
 	pulumiSchemaDocs(resp.Schema.Attributes)
@@ -202,7 +203,7 @@ func (r *TeamMemberResource) Read(ctx context.Context, req resource.ReadRequest,
 	}
 	// A key can name a different kind of object over time (an invitation, then the member who
 	// accepted it): what the read doesn't carry is null now, not the old object's value.
-	for _, name := range []string{"created_at", "first_name", "invited_at", "last_name"} {
+	for _, name := range []string{"created_at", "first_name", "invited_at", "last_name", "time_zone"} {
 		if _, ok := out[name]; !ok {
 			out[name] = nil
 		}
@@ -270,6 +271,15 @@ func populateTeamMember(ctx context.Context, m *TeamMemberModel, attrs map[strin
 		lv, _ := types.ListValueFrom(ctx, types.StringType, vals)
 		m.MobileAppPlatforms = lv
 	}
+	if rawValue, exists := attrs["time_zone"]; exists {
+		if rawValue == nil {
+			m.TimeZone = types.StringNull()
+		} else {
+			if v, ok := stringFromAPI(attrs["time_zone"]); ok {
+				m.TimeZone = types.StringValue(v)
+			}
+		}
+	}
 	if rawValue, exists := attrs["invited_at"]; exists {
 		if rawValue == nil {
 			m.InvitedAt = types.StringNull()
@@ -315,7 +325,7 @@ func (r *TeamMemberResource) Update(ctx context.Context, req resource.UpdateRequ
 	ctx = inStateTeam(ctx, state.TeamId.ValueString())
 	vars := map[string]string{}
 	vars["email"] = state.Id.ValueString()
-	current, found, err := r.client.Get(ctx, teamMemberBinding, vars)
+	_, found, err := r.client.Get(ctx, teamMemberBinding, vars)
 	if err != nil {
 		addAPIError(&resp.Diagnostics, "reading team_member before updating it", err, req.Plan.Raw.Type())
 		return
@@ -324,66 +334,25 @@ func (r *TeamMemberResource) Update(ctx context.Context, req resource.UpdateRequ
 		resp.Diagnostics.AddError("updating team_member", fmt.Sprintf("%s no longer exists. Run plan again to create it.", state.Id.ValueString()))
 		return
 	}
-	if raw, ok := current["invited_at"]; ok && raw != nil {
-		// No update reaches the object while invited_at is set: delete it and create it again.
-		var request TeamMemberModel
-		resp.Diagnostics.Append(configWithPlannedUnknowns(ctx, req.Config, req.Plan, nullValue(req.Plan.Raw.Type()), &request)...)
-		if resp.Diagnostics.HasError() {
-			return
-		}
-		if err := r.client.Delete(ctx, teamMemberBinding, vars); err != nil {
-			addAPIError(&resp.Diagnostics, "deleting team_member to create it again", err, req.Plan.Raw.Type())
-			return
-		}
-		out, err := r.client.Create(ctx, teamMemberBinding, map[string]string{}, r.body(ctx, request))
-		if err == nil && len(out) == 0 {
-			out, _, err = r.client.Get(ctx, teamMemberBinding, vars)
-		}
-		if err != nil {
-			addAPIError(&resp.Diagnostics, "creating team_member again", err, req.Plan.Raw.Type())
-			resp.State.RemoveResource(ctx)
-			return
-		}
-		if out == nil {
-			out = map[string]interface{}{}
-		}
-		out["id"] = state.Id.ValueString()
-		resp.State.Raw = stateFromPlan(req.Plan.Raw, req.State.Raw, out)
+	// The body carries what the configuration sets, never a value read back from an earlier change,
+	// and the API resolves a name and checks that two values name the same thing.
+	var config TeamMemberModel
+	resp.Diagnostics.Append(req.Config.Get(ctx, &config)...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
-	if !plan.RoleId.IsNull() && !plan.RoleId.IsUnknown() {
-		vars["role_id"] = plan.RoleId.ValueString()
+	attrs := map[string]interface{}{}
+	if !config.Role.IsNull() && !config.Role.IsUnknown() {
+		attrs["role"] = config.Role.ValueString()
 	}
-	if !plan.Role.IsNull() && !plan.Role.IsUnknown() {
-		// role names what role_id identifies: find the role that matches.
-		want := plan.Role.ValueString()
-		records, err := r.client.List(ctx, roleBinding, map[string]string{}, url.Values{})
-		if err != nil {
-			addAPIError(&resp.Diagnostics, "looking up role for team_member", err, req.Plan.Raw.Type())
-			return
-		}
-		var matches []string
-		for _, rec := range records {
-			if stringifyScalar(rec["role"]) == want {
-				matches = append(matches, stringifyScalar(rec["id"]))
-			}
-		}
-		switch configured := vars["role_id"]; {
-		case configured != "" && !containsString(matches, configured):
-			resp.Diagnostics.AddError("updating team_member", fmt.Sprintf("role %q and role_id %s name different things. Set one of them, or both to the same one.", want, configured))
-			return
-		case configured == "" && len(matches) != 1:
-			resp.Diagnostics.AddError("updating team_member", fmt.Sprintf("%d records have role %q, so role can't name one. Set role_id instead.", len(matches), want))
-			return
-		case configured == "":
-			vars["role_id"] = matches[0]
-		}
+	if !config.RoleId.IsNull() && !config.RoleId.IsUnknown() {
+		attrs["role_id"] = config.RoleId.ValueString()
 	}
-	if vars["role_id"] == "" {
-		resp.Diagnostics.AddError("updating team_member", "Set role_id or role to change it.")
+	if len(attrs) == 0 {
+		resp.Diagnostics.AddError("updating team_member", "Set role or role_id to change it.")
 		return
 	}
-	out, err := r.client.Update(ctx, teamMemberBinding, vars, nil)
+	out, err := r.client.Update(ctx, teamMemberBinding, vars, attrs)
 	if err != nil {
 		addAPIError(&resp.Diagnostics, "updating team_member", err, req.Plan.Raw.Type())
 		return
@@ -391,7 +360,7 @@ func (r *TeamMemberResource) Update(ctx context.Context, req resource.UpdateRequ
 	if out == nil {
 		out = map[string]interface{}{}
 	}
-	for _, name := range []string{"created_at", "first_name", "invited_at", "last_name"} {
+	for _, name := range []string{"created_at", "first_name", "invited_at", "last_name", "time_zone"} {
 		if _, ok := out[name]; !ok {
 			out[name] = nil
 		}
@@ -463,12 +432,12 @@ func (r *TeamMemberResource) ModifyPlan(ctx context.Context, req resource.Modify
 			plan.Role = types.StringUnknown()
 		}
 		if inPlace && !state.InvitedAt.IsNull() && !state.InvitedAt.IsUnknown() {
-			summary := fmt.Sprintf("%s is deleted and created again", state.Id.ValueString())
+			summary := fmt.Sprintf("%s changes in place", state.Id.ValueString())
 			if pulumiNames != nil {
 				// The bridge prints a warning's detail before its summary: one sentence reads right.
-				resp.Diagnostics.AddWarning("", summary+". "+"This is a pending invitation, and an invitation's role can't be changed, so applying the change cancels it and sends a new invitation e-mail with the new role. If it has been accepted by then, the member's role changes in place instead.")
+				resp.Diagnostics.AddWarning("", summary+". "+"The invitation is still pending, so applying the change gives it the new role and sends the invitation e-mail again. A member who accepted it before the apply gets the new role in place.")
 			} else {
-				resp.Diagnostics.AddWarning(summary, "This is a pending invitation, and an invitation's role can't be changed, so applying the change cancels it and sends a new invitation e-mail with the new role. If it has been accepted by then, the member's role changes in place instead.")
+				resp.Diagnostics.AddWarning(summary, "The invitation is still pending, so applying the change gives it the new role and sends the invitation e-mail again. A member who accepted it before the apply gets the new role in place.")
 			}
 		}
 		resp.Diagnostics.Append(resp.Plan.Set(ctx, plan)...)

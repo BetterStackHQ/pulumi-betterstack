@@ -92,14 +92,14 @@ public final class ReleaseState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * When an event last carried the release. A registered release shows its registration time until its first event. null for a release with no event since this field was added.
+     * When an event last carried the release. A registered release shows its registration time until its first event.
      * 
      */
     @Import(name="lastSeenAt")
     private @Nullable Output<String> lastSeenAt;
 
     /**
-     * @return When an event last carried the release. A registered release shows its registration time until its first event. null for a release with no event since this field was added.
+     * @return When an event last carried the release. A registered release shows its registration time until its first event.
      * 
      */
     public Optional<Output<String>> lastSeenAt() {
@@ -122,14 +122,14 @@ public final class ReleaseState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The team the release is for, as &#39;t123&#39; or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team&#39;s applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The ID of the team the release is for, such as &#39;t123&#39;. Get it via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). When you send only a version, the release is registered only on this team&#39;s applications. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Import(name="teamId")
     private @Nullable Output<String> teamId;
 
     /**
-     * @return The team the release is for, as &#39;t123&#39; or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team&#39;s applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return The ID of the team the release is for, such as &#39;t123&#39;. Get it via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). When you send only a version, the release is registered only on this team&#39;s applications. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Optional<Output<String>> teamId() {
@@ -325,7 +325,7 @@ public final class ReleaseState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastSeenAt When an event last carried the release. A registered release shows its registration time until its first event. null for a release with no event since this field was added.
+         * @param lastSeenAt When an event last carried the release. A registered release shows its registration time until its first event.
          * 
          * @return builder
          * 
@@ -336,7 +336,7 @@ public final class ReleaseState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastSeenAt When an event last carried the release. A registered release shows its registration time until its first event. null for a release with no event since this field was added.
+         * @param lastSeenAt When an event last carried the release. A registered release shows its registration time until its first event.
          * 
          * @return builder
          * 
@@ -367,7 +367,7 @@ public final class ReleaseState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The team the release is for, as &#39;t123&#39; or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team&#39;s applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param teamId The ID of the team the release is for, such as &#39;t123&#39;. Get it via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). When you send only a version, the release is registered only on this team&#39;s applications. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -378,7 +378,7 @@ public final class ReleaseState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The team the release is for, as &#39;t123&#39; or as the team ID the Sentry CLI sends as `SENTRY_ORG`. When you send only a version, the release is registered only on this team&#39;s applications. An unknown team is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param teamId The ID of the team the release is for, such as &#39;t123&#39;. Get it via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). When you send only a version, the release is registered only on this team&#39;s applications. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 

@@ -132,7 +132,7 @@ export class IncidentsOutgoingWebhookIntegration extends pulumi.CustomResource {
      */
     declare public readonly customWebhookTemplateAttributes: pulumi.Output<outputs.IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes>;
     /**
-     * How the `$METADATA` variables in the URL and `bodyTemplate` render. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type.
+     * How metadata, and team and user IDs, render in the URL, in `bodyTemplate` and in the body sent without a template. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type. 'v4': Renders metadata as 'v3' does, with team and user IDs you can send to the API. A team is 't123' and a user is 'u123' in `$TEAM_ID`, metadata values, and a comment's author and mentions, also in the body sent without a template.
      */
     declare public readonly metadataApiVersion: pulumi.Output<string>;
     /**
@@ -164,7 +164,7 @@ export class IncidentsOutgoingWebhookIntegration extends pulumi.CustomResource {
      */
     declare public readonly onIncidentStarted: pulumi.Output<boolean>;
     /**
-     * Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
+     * Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL keeps refusing webhooks or says it's gone. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
      */
     declare public readonly paused: pulumi.Output<boolean>;
     /**
@@ -254,7 +254,7 @@ export interface IncidentsOutgoingWebhookIntegrationState {
      */
     customWebhookTemplateAttributes?: pulumi.Input<inputs.IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes | undefined>;
     /**
-     * How the `$METADATA` variables in the URL and `bodyTemplate` render. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type.
+     * How metadata, and team and user IDs, render in the URL, in `bodyTemplate` and in the body sent without a template. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type. 'v4': Renders metadata as 'v3' does, with team and user IDs you can send to the API. A team is 't123' and a user is 'u123' in `$TEAM_ID`, metadata values, and a comment's author and mentions, also in the body sent without a template.
      */
     metadataApiVersion?: pulumi.Input<string | enums.IncidentsOutgoingWebhookIntegrationMetadataApiVersion | undefined>;
     /**
@@ -286,7 +286,7 @@ export interface IncidentsOutgoingWebhookIntegrationState {
      */
     onIncidentStarted?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
+     * Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL keeps refusing webhooks or says it's gone. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
      */
     paused?: pulumi.Input<boolean | undefined>;
     /**
@@ -316,7 +316,7 @@ export interface IncidentsOutgoingWebhookIntegrationArgs {
      */
     customWebhookTemplateAttributes?: pulumi.Input<inputs.IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes | undefined>;
     /**
-     * How the `$METADATA` variables in the URL and `bodyTemplate` render. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type.
+     * How metadata, and team and user IDs, render in the URL, in `bodyTemplate` and in the body sent without a template. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type. 'v4': Renders metadata as 'v3' does, with team and user IDs you can send to the API. A team is 't123' and a user is 'u123' in `$TEAM_ID`, metadata values, and a comment's author and mentions, also in the body sent without a template.
      */
     metadataApiVersion?: pulumi.Input<string | enums.IncidentsOutgoingWebhookIntegrationMetadataApiVersion | undefined>;
     /**
@@ -348,7 +348,7 @@ export interface IncidentsOutgoingWebhookIntegrationArgs {
      */
     onIncidentStarted?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
+     * Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL keeps refusing webhooks or says it's gone. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
      */
     paused?: pulumi.Input<boolean | undefined>;
     /**

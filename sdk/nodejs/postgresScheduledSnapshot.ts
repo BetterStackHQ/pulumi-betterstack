@@ -17,13 +17,13 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = new betterstack.Postgres("example", {
- *     name: "example",
+ *     name: "web-pgdb",
  *     type: "PG1",
  *     teamId: "t123",
  * });
  * const examplePostgresScheduledSnapshot = new betterstack.PostgresScheduledSnapshot("example", {
  *     postgresId: example.id,
- *     frequency: betterstack.PostgresScheduledSnapshotFrequency.Hourly,
+ *     frequency: betterstack.PostgresScheduledSnapshotFrequency.Daily,
  * });
  * ```
  *
@@ -82,7 +82,7 @@ export class PostgresScheduledSnapshot extends pulumi.CustomResource {
      */
     declare public readonly postgresId: pulumi.Output<string>;
     /**
-     * The ID of the server that runs the instance's primary. Changes when the instance fails over.
+     * The ID of the server the schedule's snapshots are taken from.
      */
     declare public /*out*/ readonly serverId: pulumi.Output<string>;
     /**
@@ -150,7 +150,7 @@ export interface PostgresScheduledSnapshotState {
      */
     postgresId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the server that runs the instance's primary. Changes when the instance fails over.
+     * The ID of the server the schedule's snapshots are taken from.
      */
     serverId?: pulumi.Input<string | undefined>;
     /**

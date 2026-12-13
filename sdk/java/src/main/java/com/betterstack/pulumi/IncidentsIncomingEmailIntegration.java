@@ -275,14 +275,14 @@ public class IncidentsIncomingEmailIntegration extends com.pulumi.resources.Cust
         return this.emailAddress;
     }
     /**
-     * ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+     * ID of the escalation policy for alerts, or null to alert the current on-call person directly.
      * 
      */
     @Export(name="escalationPolicyId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> escalationPolicyId;
 
     /**
-     * @return ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+     * @return ID of the escalation policy for alerts, or null to alert the current on-call person directly.
      * 
      */
     public Output<Optional<String>> escalationPolicyId() {

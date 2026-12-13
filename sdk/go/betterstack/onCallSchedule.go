@@ -99,6 +99,8 @@ type OnCallSchedule struct {
 	TeamName pulumi.StringOutput `pulumi:"teamName"`
 	// Whether `slackGroupHandle` names a user group that already exists in your connected Slack workspace, instead of a new group we create. An existing group keeps its other members. A handle that one of your Slack user groups already uses is refused unless this is true, and a handle no group uses is refused when it's true. Sent without `slackGroupHandle`, the setting applies to the current handle. Defaults to false.
 	UseExistingSlackGroup pulumi.BoolOutput `pulumi:"useExistingSlackGroup"`
+	// Link to this schedule's page in the Better Stack web app.
+	WebUrl pulumi.StringOutput `pulumi:"webUrl"`
 }
 
 // NewOnCallSchedule registers a new resource with the given unique name, arguments, and options.
@@ -152,6 +154,8 @@ type onCallScheduleState struct {
 	TeamName *string `pulumi:"teamName"`
 	// Whether `slackGroupHandle` names a user group that already exists in your connected Slack workspace, instead of a new group we create. An existing group keeps its other members. A handle that one of your Slack user groups already uses is refused unless this is true, and a handle no group uses is refused when it's true. Sent without `slackGroupHandle`, the setting applies to the current handle. Defaults to false.
 	UseExistingSlackGroup *bool `pulumi:"useExistingSlackGroup"`
+	// Link to this schedule's page in the Better Stack web app.
+	WebUrl *string `pulumi:"webUrl"`
 }
 
 type OnCallScheduleState struct {
@@ -173,6 +177,8 @@ type OnCallScheduleState struct {
 	TeamName pulumi.StringPtrInput
 	// Whether `slackGroupHandle` names a user group that already exists in your connected Slack workspace, instead of a new group we create. An existing group keeps its other members. A handle that one of your Slack user groups already uses is refused unless this is true, and a handle no group uses is refused when it's true. Sent without `slackGroupHandle`, the setting applies to the current handle. Defaults to false.
 	UseExistingSlackGroup pulumi.BoolPtrInput
+	// Link to this schedule's page in the Better Stack web app.
+	WebUrl pulumi.StringPtrInput
 }
 
 func (OnCallScheduleState) ElementType() reflect.Type {
@@ -332,6 +338,11 @@ func (o OnCallScheduleOutput) TeamName() pulumi.StringOutput {
 // Whether `slackGroupHandle` names a user group that already exists in your connected Slack workspace, instead of a new group we create. An existing group keeps its other members. A handle that one of your Slack user groups already uses is refused unless this is true, and a handle no group uses is refused when it's true. Sent without `slackGroupHandle`, the setting applies to the current handle. Defaults to false.
 func (o OnCallScheduleOutput) UseExistingSlackGroup() pulumi.BoolOutput {
 	return o.ApplyT(func(v *OnCallSchedule) pulumi.BoolOutput { return v.UseExistingSlackGroup }).(pulumi.BoolOutput)
+}
+
+// Link to this schedule's page in the Better Stack web app.
+func (o OnCallScheduleOutput) WebUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v *OnCallSchedule) pulumi.StringOutput { return v.WebUrl }).(pulumi.StringOutput)
 }
 
 type OnCallScheduleArrayOutput struct{ *pulumi.OutputState }

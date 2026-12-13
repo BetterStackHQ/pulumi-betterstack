@@ -8,10 +8,21 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/path"
+
+	"github.com/hashicorp/terraform-plugin-framework-validators/datasourcevalidator"
 )
 
 var _ datasource.DataSource = &ObjectCacheBucketDataSource{}
 var _ datasource.DataSourceWithConfigure = &ObjectCacheBucketDataSource{}
+var _ datasource.DataSourceWithConfigValidators = &ObjectCacheBucketDataSource{}
+
+// ConfigValidators requires exactly one name of each renamed parent: the new one or its deprecated old one.
+func (d *ObjectCacheBucketDataSource) ConfigValidators(context.Context) []datasource.ConfigValidator {
+	return []datasource.ConfigValidator{
+		datasourcevalidator.ExactlyOneOf(path.MatchRoot("object_cache_id"), path.MatchRoot("object_proxy_id")),
+	}
+}
 
 type ObjectCacheBucketDataSource struct {
 	client *Client
@@ -33,7 +44,8 @@ func (d *ObjectCacheBucketDataSource) Schema(ctx context.Context, req datasource
 			"id":                       schema.StringAttribute{Required: true, Description: "The ID of the object cache bucket to look up."},
 			"created_at":               schema.StringAttribute{Computed: true, Description: "When the bucket was added."},
 			"name":                     schema.StringAttribute{Computed: true, Description: "The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit."},
-			"object_proxy_id":          schema.StringAttribute{Required: true, Description: "The ID of the object cache."},
+			"object_cache_id":          schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the object cache."},
+			"object_proxy_id":          schema.StringAttribute{Optional: true, DeprecationMessage: "Use `object_cache_id` instead.", Description: "The old name of object_cache_id, still accepted. Use object_cache_id instead.", MarkdownDescription: "The old name of `object_cache_id`, still accepted. Use `object_cache_id` instead."},
 			"origin_access_key_id":     schema.StringAttribute{Computed: true, Description: "The access key ID for your storage provider. Not returned after it's saved.", Sensitive: true},
 			"origin_bucket":            schema.StringAttribute{Computed: true, Description: "The name of the bucket at your storage provider, at most 255 characters."},
 			"origin_creation_date":     schema.StringAttribute{Computed: true, Description: "When the bucket at your storage provider was created, as your storage provider reports it."},
@@ -62,7 +74,10 @@ func (d *ObjectCacheBucketDataSource) Read(ctx context.Context, req datasource.R
 		return
 	}
 	vars := map[string]string{}
-	vars["object_proxy_id"] = data.ObjectProxyId.ValueString()
+	if data.ObjectCacheId.IsNull() || data.ObjectCacheId.IsUnknown() {
+		data.ObjectCacheId = data.ObjectProxyId
+	}
+	vars["object_cache_id"] = data.ObjectCacheId.ValueString()
 	// No member GET is described: read through the list and match the id client-side.
 	out, found, err := d.client.FindInList(ctx, objectCacheBucketBinding, vars, data.Id.ValueString(), url.Values{})
 	if err != nil {

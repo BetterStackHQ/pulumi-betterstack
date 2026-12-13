@@ -3,12 +3,12 @@ provider "betterstack" {
 }
 
 resource "betterstack_kafka" "example" {
-  name    = "example"
+  name    = "events-stream"
   type    = "KA1"
   team_id = "t123"
 }
 
 resource "betterstack_kafka_topic" "example" {
   kafka_id = betterstack_kafka.example.id
-  name     = "example"
+  name     = "orders"
 }

@@ -61,7 +61,7 @@ type LookupPlacementGroupResult struct {
 	// The placement group's ID, a UUID.
 	Id string `pulumi:"id"`
 	// Your own tags, as string keys and values. At most 10.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// The group's name.
 	Name string `pulumi:"name"`
 	// How we place the group's servers. When there isn't room, the server is still created, on another host. 'spread': We put each server on a different host when we can. 'compact': We put the servers on as few hosts as we can.
@@ -115,8 +115,8 @@ func (o LookupPlacementGroupResultOutput) Id() pulumi.StringOutput {
 }
 
 // Your own tags, as string keys and values. At most 10.
-func (o LookupPlacementGroupResultOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v LookupPlacementGroupResult) interface{} { return v.Metadata }).(pulumi.AnyOutput)
+func (o LookupPlacementGroupResultOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupPlacementGroupResult) map[string]string { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 // The group's name.

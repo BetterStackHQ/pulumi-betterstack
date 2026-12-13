@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getClickHouse({
- *     name: "example",
+ *     name: "web-analytics",
  * });
  * ```
  *
@@ -57,7 +57,7 @@ export interface GetClickHouseResult {
     readonly latestSnapshotAt: string;
     readonly maxConcurrentQueries: number;
     readonly members: outputs.GetClickHouseMember[];
-    readonly metadata: any;
+    readonly metadata: {[key: string]: string};
     readonly name: string;
     readonly networkIds: string[];
     readonly publicAccess: boolean;
@@ -80,7 +80,7 @@ export interface GetClickHouseResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getClickHouse({
- *     name: "example",
+ *     name: "web-analytics",
  * });
  * ```
  *

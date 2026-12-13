@@ -54,6 +54,7 @@ export interface GetSourceArgs {
 export interface GetSourceResult {
     readonly blockedMetrics: string[];
     readonly cluster: string;
+    readonly collectorId: string;
     readonly connectedSourceIds: string[];
     readonly createdAt: string;
     readonly customBucket: outputs.GetSourceCustomBucket;

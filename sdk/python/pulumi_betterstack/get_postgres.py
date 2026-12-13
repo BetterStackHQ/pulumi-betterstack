@@ -207,7 +207,7 @@ class GetPostgresResult:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Any:
+    def metadata(self) -> Mapping[str, _builtins.str]:
         return pulumi.get(self, "metadata")
 
     @_builtins.property
@@ -339,7 +339,7 @@ def get_postgres(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_postgres(name="example")
+    example = betterstack.get_postgres(name="web-pgdb")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -397,7 +397,7 @@ def get_postgres_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = No
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_postgres(name="example")
+    example = betterstack.get_postgres(name="web-pgdb")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

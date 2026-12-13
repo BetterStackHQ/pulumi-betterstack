@@ -40,6 +40,7 @@ type OnCallScheduleModel struct {
 	TeamId                types.String `tfsdk:"team_id"`
 	TeamName              types.String `tfsdk:"team_name"`
 	UseExistingSlackGroup types.Bool   `tfsdk:"use_existing_slack_group"`
+	WebUrl                types.String `tfsdk:"web_url"`
 }
 
 type OnCallScheduleSlackGroupsModel struct {
@@ -565,6 +566,7 @@ func (r *OnCallScheduleResource) Schema(ctx context.Context, req resource.Schema
 			"team_id":                  schema.StringAttribute{Optional: true, Computed: true, Description: "Team that owns the schedule, such as t123. Defaults to the provider's team_id. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.", MarkdownDescription: "Team that owns the schedule, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_on_call_schedule"}}},
 			"team_name":                schema.StringAttribute{Computed: true, Description: "Name of the team that owns the schedule.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"use_existing_slack_group": schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(false), Description: "Whether slack_group_handle names a user group that already exists in your connected Slack workspace, instead of a new group we create. An existing group keeps its other members. A handle that one of your Slack user groups already uses is refused unless this is true, and a handle no group uses is refused when it's true. Sent without slack_group_handle, the setting applies to the current handle.", MarkdownDescription: "Whether `slack_group_handle` names a user group that already exists in your connected Slack workspace, instead of a new group we create. An existing group keeps its other members. A handle that one of your Slack user groups already uses is refused unless this is `true`, and a handle no group uses is refused when it's `true`. Sent without `slack_group_handle`, the setting applies to the current handle."},
+			"web_url":                  schema.StringAttribute{Computed: true, Description: "Link to this schedule's page in the Better Stack web app."},
 		},
 	}
 	pulumiSchemaDocs(resp.Schema.Attributes)
@@ -756,6 +758,9 @@ func populateOnCallSchedule(ctx context.Context, m *OnCallScheduleModel, attrs m
 		}
 		lv, _ := types.ListValueFrom(ctx, types.ObjectType{AttrTypes: onCallScheduleShiftsAttrTypes()}, items)
 		m.Shifts = lv
+	}
+	if v, ok := stringFromAPI(attrs["web_url"]); ok {
+		m.WebUrl = types.StringValue(v)
 	}
 	if v, ok := stringFromAPI(attrs["team_id"]); ok {
 		m.TeamId = types.StringValue(v)

@@ -38,7 +38,7 @@ class GetClickHouseVersionResult:
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> _builtins.str:
         """
-        The ClickHouse LTS version as major and minor, such as `26.8`. We install its latest patch release and keep it updated.
+        The ClickHouse LTS version as major and minor, such as `26.8`.
         """
         return pulumi.get(self, "engine_version")
 
@@ -78,7 +78,7 @@ def get_click_house_version(engine_version: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str engine_version: The ClickHouse LTS version as major and minor, such as `26.8`. We install its latest patch release and keep it updated.
+    :param _builtins.str engine_version: The ClickHouse LTS version as major and minor, such as `26.8`.
     """
     __args__ = dict()
     __args__['engineVersion'] = engine_version
@@ -105,7 +105,7 @@ def get_click_house_version_output(engine_version: pulumi.Input[Optional[_builti
     ```
 
 
-    :param _builtins.str engine_version: The ClickHouse LTS version as major and minor, such as `26.8`. We install its latest patch release and keep it updated.
+    :param _builtins.str engine_version: The ClickHouse LTS version as major and minor, such as `26.8`.
     """
     __args__ = dict()
     __args__['engineVersion'] = engine_version

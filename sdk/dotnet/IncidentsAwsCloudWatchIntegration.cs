@@ -94,8 +94,6 @@ namespace Pulumi.BetterStack
     /// });
     /// ```
     /// 
-    /// &gt; The 'alerting_rule' attribute is accepted on create and update but never returned.
-    /// 
     /// ## Import
     /// 
     /// Import an existing AWS CloudWatch integration by its ID. Get the ID via [List AWS CloudWatch integrations](https://betterstack.com/docs/uptime/api/list-all-aws-cloudwatch-integrations/).

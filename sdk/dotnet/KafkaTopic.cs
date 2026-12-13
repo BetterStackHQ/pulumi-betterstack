@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
     /// {
     ///     var example = new BetterStack.Kafka("example", new()
     ///     {
-    ///         Name = "example",
+    ///         Name = "events-stream",
     ///         Type = "KA1",
     ///         TeamId = "t123",
     ///     });
@@ -34,7 +34,7 @@ namespace Pulumi.BetterStack
     ///     var exampleKafkaTopic = new BetterStack.KafkaTopic("example", new()
     ///     {
     ///         KafkaId = example.Id,
-    ///         Name = "example",
+    ///         Name = "orders",
     ///     });
     /// 
     /// });
@@ -54,7 +54,7 @@ namespace Pulumi.BetterStack
     public partial class KafkaTopic : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The most disk space the topic can use on each broker, in bytes. The budget is `Partitions` times `RetentionBytes`, plus one segment for each partition.
+        /// The most disk space the topic can use on each broker, in bytes.
         /// </summary>
         [Output("budgetBytes")]
         public Output<int> BudgetBytes { get; private set; } = null!;
@@ -229,7 +229,7 @@ namespace Pulumi.BetterStack
     public sealed class KafkaTopicState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The most disk space the topic can use on each broker, in bytes. The budget is `Partitions` times `RetentionBytes`, plus one segment for each partition.
+        /// The most disk space the topic can use on each broker, in bytes.
         /// </summary>
         [Input("budgetBytes")]
         public Input<int>? BudgetBytes { get; set; }

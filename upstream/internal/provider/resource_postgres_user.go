@@ -10,7 +10,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/dynamicplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -19,6 +19,7 @@ import (
 var _ resource.Resource = &PostgresUserResource{}
 var _ resource.ResourceWithConfigure = &PostgresUserResource{}
 var _ resource.ResourceWithImportState = &PostgresUserResource{}
+var _ resource.ResourceWithUpgradeState = &PostgresUserResource{}
 var _ resource.ResourceWithModifyPlan = &PostgresUserResource{}
 
 type PostgresUserResource struct {
@@ -30,28 +31,35 @@ func NewPostgresUserResource() resource.Resource {
 }
 
 type PostgresUserModel struct {
-	Id          types.String  `tfsdk:"id"`
-	CreatedAt   types.String  `tfsdk:"created_at"`
-	DefaultUser types.Bool    `tfsdk:"default_user"`
-	PostgresId  types.String  `tfsdk:"postgres_id"`
-	Privileges  types.Dynamic `tfsdk:"privileges"`
-	Username    types.String  `tfsdk:"username"`
+	Id          types.String `tfsdk:"id"`
+	CreatedAt   types.String `tfsdk:"created_at"`
+	DefaultUser types.Bool   `tfsdk:"default_user"`
+	PostgresId  types.String `tfsdk:"postgres_id"`
+	Privileges  types.Map    `tfsdk:"privileges"`
+	Username    types.String `tfsdk:"username"`
 }
 
 func (r *PostgresUserResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
 	resp.TypeName = req.ProviderTypeName + "_postgres_user"
 }
 
+func (r *PostgresUserResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
+	var resp resource.SchemaResponse
+	r.Schema(ctx, resource.SchemaRequest{}, &resp)
+	return typedStateUpgraders(ctx, resp.Schema, nil)
+}
+
 func (r *PostgresUserResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description:         "A user of a PostgreSQL instance, with its access level on each database.",
 		MarkdownDescription: "A user of a PostgreSQL instance, with its access level on each database.",
+		Version:             1,
 		Attributes: map[string]schema.Attribute{
 			"id":           schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"created_at":   schema.StringAttribute{Computed: true, Description: "When the user was created.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"default_user": schema.BoolAttribute{Computed: true, Description: "Whether this is the instance's default admin user. The default user's access can't be changed. The default user can't be deleted.", MarkdownDescription: "Whether this is the instance's default `admin` user. The default user's access can't be changed. The default user can't be deleted."},
 			"postgres_id":  schema.StringAttribute{Required: true, Description: "The ID of the PostgreSQL instance.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_postgres_user"}}},
-			"privileges":   schema.DynamicAttribute{Optional: true, Computed: true, Description: "The user's access to each database, as an object that maps a database name to an access level, such as {\"appdb\": \"read_write\"}. A database that isn't in the object gets no access. read can read the tables in the public schema. read_write can also add, change and delete rows and run functions, but can't create tables. all can also create tables and schemas and maintain them, such as with VACUUM. none gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.", MarkdownDescription: "The user's access to each database, as an object that maps a database name to an access level, such as `{\"appdb\": \"read_write\"}`. A database that isn't in the object gets no access. `read` can read the tables in the `public` schema. `read_write` can also add, change and delete rows and run functions, but can't create tables. `all` can also create tables and schemas and maintain them, such as with `VACUUM`. `none` gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.", PlanModifiers: []planmodifier.Dynamic{dynamicplanmodifier.UseStateForUnknown()}},
+			"privileges":   schema.MapAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "The user's access to each database, as an object that maps a database name to an access level, such as {\"appdb\": \"read_write\"}. A database that isn't in the object gets no access. read can read the tables in the public schema. read_write can also add, change and delete rows and run functions, but can't create tables. all can also create tables and schemas and maintain them, such as with VACUUM. none gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.", MarkdownDescription: "The user's access to each database, as an object that maps a database name to an access level, such as `{\"appdb\": \"read_write\"}`. A database that isn't in the object gets no access. `read` can read the tables in the `public` schema. `read_write` can also add, change and delete rows and run functions, but can't create tables. `all` can also create tables and schemas and maintain them, such as with `VACUUM`. `none` gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.", PlanModifiers: []planmodifier.Map{mapplanmodifier.UseStateForUnknown()}},
 			"username":     schema.StringAttribute{Required: true, Description: "The user's name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be postgres or pgbouncer, or start with pg_. Can't be changed after the user is created.", MarkdownDescription: "The user's name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be `postgres` or `pgbouncer`, or start with `pg_`. Can't be changed after the user is created.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_postgres_user"}}},
 		},
 	}
@@ -72,12 +80,10 @@ func (r *PostgresUserResource) body(ctx context.Context, m PostgresUserModel) ma
 	if !m.Username.IsNull() && !m.Username.IsUnknown() {
 		body["username"] = m.Username.ValueString()
 	}
-	if !m.Privileges.IsNull() && !m.Privileges.IsUnknown() && !m.Privileges.IsUnderlyingValueNull() && !m.Privileges.IsUnderlyingValueUnknown() {
-		if tv, err := m.Privileges.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["privileges"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Privileges.IsNull() && !m.Privileges.IsUnknown() {
+		vals := map[string]string{}
+		m.Privileges.ElementsAs(ctx, &vals, false)
+		body["privileges"] = vals
 	}
 	return body
 }
@@ -85,12 +91,10 @@ func (r *PostgresUserResource) body(ctx context.Context, m PostgresUserModel) ma
 // bodyForUpdate excludes create-only fields, which require replacement rather than PATCH.
 func (r *PostgresUserResource) bodyForUpdate(ctx context.Context, m PostgresUserModel) map[string]interface{} {
 	body := map[string]interface{}{}
-	if !m.Privileges.IsNull() && !m.Privileges.IsUnknown() && !m.Privileges.IsUnderlyingValueNull() && !m.Privileges.IsUnderlyingValueUnknown() {
-		if tv, err := m.Privileges.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["privileges"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Privileges.IsNull() && !m.Privileges.IsUnknown() {
+		vals := map[string]string{}
+		m.Privileges.ElementsAs(ctx, &vals, false)
+		body["privileges"] = vals
 	}
 	return body
 }
@@ -176,17 +180,15 @@ func populatePostgresUser(ctx context.Context, m *PostgresUserModel, attrs map[s
 	if v, ok := boolFromAPI(attrs["default_user"]); ok {
 		m.DefaultUser = types.BoolValue(v)
 	}
-	if raw, ok := attrs["privileges"]; ok && raw != nil {
-		var prior interface{}
-		if !m.Privileges.IsNull() && !m.Privileges.IsUnknown() && !m.Privileges.IsUnderlyingValueNull() && !m.Privileges.IsUnderlyingValueUnknown() {
-			if tv, err := m.Privileges.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-				prior, _ = tftypesToAPI(tv)
+	if raw, ok := attrs["privileges"].(map[string]interface{}); ok {
+		vals := make(map[string]string, len(raw))
+		for k, e := range raw {
+			if ev, ok := stringFromAPI(e); ok {
+				vals[k] = ev
 			}
 		}
-		raw = mergeAPIRead(raw, prior, apiValueShape{})
-		if dv, err := types.DynamicType.ValueFromTerraform(ctx, dynamicFromAPI(raw)); err == nil {
-			m.Privileges = dv.(types.Dynamic)
-		}
+		mv, _ := types.MapValueFrom(ctx, types.StringType, vals)
+		m.Privileges = mv
 	}
 	if v, ok := stringFromAPI(attrs["created_at"]); ok {
 		m.CreatedAt = datetimeValue(m.CreatedAt, v)

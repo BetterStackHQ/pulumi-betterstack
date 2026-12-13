@@ -3,7 +3,7 @@ provider "betterstack" {
 }
 
 resource "betterstack_otlp" "example" {
-  name           = "example"
+  name           = "metrics-to-telemetry"
   endpoint       = "https://otlp.example.com"
   resource_types = ["server"]
   team_id        = "t123"

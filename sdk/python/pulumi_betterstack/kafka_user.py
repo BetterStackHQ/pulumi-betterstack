@@ -198,12 +198,12 @@ class KafkaUser(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.Kafka("example",
-            name="example",
+            name="events-stream",
             type="KA1",
             team_id="t123")
         example_kafka_user = betterstack.KafkaUser("example",
             kafka_id=example.id,
-            username="example")
+            username="app-writer")
         ```
 
         This object lives under a parent collection, so its parent is part of its address.
@@ -239,12 +239,12 @@ class KafkaUser(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.Kafka("example",
-            name="example",
+            name="events-stream",
             type="KA1",
             team_id="t123")
         example_kafka_user = betterstack.KafkaUser("example",
             kafka_id=example.id,
-            username="example")
+            username="app-writer")
         ```
 
         This object lives under a parent collection, so its parent is part of its address.

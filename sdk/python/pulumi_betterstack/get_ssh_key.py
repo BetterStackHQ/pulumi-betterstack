@@ -75,13 +75,13 @@ class GetSshKeyResult:
     @pulumi.getter(name="keyType")
     def key_type(self) -> _builtins.str:
         """
-        The type of the key, such as `ssh-ed25519`, which is the first word of `public_key`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+        The type of the key, such as `ssh-ed25519`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
         """
         return pulumi.get(self, "key_type")
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Any:
+    def metadata(self) -> Mapping[str, _builtins.str]:
         """
         Your own tags, as string keys and values. At most 10.
         """

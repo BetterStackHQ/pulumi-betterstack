@@ -64,7 +64,7 @@ type LookupStatusPageGroupResult struct {
 	Name string `pulumi:"name"`
 	// Organization the group belongs to, such as '123'. Required when you sign in with OAuth and can access more than one organization. Without it, the group belongs to your token's organization. Not returned in responses.
 	OrganizationId string `pulumi:"organizationId"`
-	// Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
+	// Display order among the organization's status page groups. Lower values come first.
 	SortIndex int `pulumi:"sortIndex"`
 	// When the status page group was last updated.
 	UpdatedAt string `pulumi:"updatedAt"`
@@ -120,7 +120,7 @@ func (o LookupStatusPageGroupResultOutput) OrganizationId() pulumi.StringOutput 
 	return o.ApplyT(func(v LookupStatusPageGroupResult) string { return v.OrganizationId }).(pulumi.StringOutput)
 }
 
-// Display order among the organization's status page groups. Lower values come first. Writes also accept it as 'position'.
+// Display order among the organization's status page groups. Lower values come first.
 func (o LookupStatusPageGroupResultOutput) SortIndex() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupStatusPageGroupResult) int { return v.SortIndex }).(pulumi.IntOutput)
 }

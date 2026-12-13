@@ -171,7 +171,7 @@ export interface GetStatusPageResult {
      */
     readonly passwordEnabled: boolean;
     /**
-     * The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+     * The address visitors open the page at.
      */
     readonly publicUrl: string;
     /**
@@ -203,7 +203,7 @@ export interface GetStatusPageResult {
      */
     readonly theme: string;
     /**
-     * Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+     * Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
      */
     readonly timezone: string;
     /**

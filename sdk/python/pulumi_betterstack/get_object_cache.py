@@ -166,7 +166,7 @@ class GetObjectCacheResult:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Any:
+    def metadata(self) -> Mapping[str, _builtins.str]:
         return pulumi.get(self, "metadata")
 
     @_builtins.property
@@ -276,7 +276,7 @@ def get_object_cache(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_object_cache(status="provisioning")
+    example = betterstack.get_object_cache(status="running")
     ```
 
     Set `id`, or filter attributes matching exactly one record.
@@ -327,7 +327,7 @@ def get_object_cache_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] 
     import pulumi
     import pulumi_betterstack as betterstack
 
-    example = betterstack.get_object_cache(status="provisioning")
+    example = betterstack.get_object_cache(status="running")
     ```
 
     Set `id`, or filter attributes matching exactly one record.

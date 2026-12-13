@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetObjectCacheBucket.Invoke(new()
         ///     {
-        ///         ObjectProxyId = "12345",
+        ///         ObjectCacheId = "12345",
         ///         Id = "12345",
         ///     });
         /// 
@@ -51,7 +51,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetObjectCacheBucket.Invoke(new()
         ///     {
-        ///         ObjectProxyId = "12345",
+        ///         ObjectCacheId = "12345",
         ///         Id = "12345",
         ///     });
         /// 
@@ -76,7 +76,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetObjectCacheBucket.Invoke(new()
         ///     {
-        ///         ObjectProxyId = "12345",
+        ///         ObjectCacheId = "12345",
         ///         Id = "12345",
         ///     });
         /// 
@@ -99,8 +99,11 @@ namespace Pulumi.BetterStack
         /// <summary>
         /// The ID of the object cache. Changing it replaces the resource.
         /// </summary>
-        [Input("objectProxyId", required: true)]
-        public string ObjectProxyId { get; set; } = null!;
+        [Input("objectCacheId")]
+        public string? ObjectCacheId { get; set; }
+
+        [Input("objectProxyId")]
+        public string? ObjectProxyId { get; set; }
 
         public GetObjectCacheBucketArgs()
         {
@@ -119,8 +122,11 @@ namespace Pulumi.BetterStack
         /// <summary>
         /// The ID of the object cache. Changing it replaces the resource.
         /// </summary>
-        [Input("objectProxyId", required: true)]
-        public Input<string> ObjectProxyId { get; set; } = null!;
+        [Input("objectCacheId")]
+        public Input<string>? ObjectCacheId { get; set; }
+
+        [Input("objectProxyId")]
+        public Input<string>? ObjectProxyId { get; set; }
 
         public GetObjectCacheBucketInvokeArgs()
         {
@@ -147,7 +153,8 @@ namespace Pulumi.BetterStack
         /// <summary>
         /// The ID of the object cache. Changing it replaces the resource.
         /// </summary>
-        public readonly string ObjectProxyId;
+        public readonly string ObjectCacheId;
+        public readonly string? ObjectProxyId;
         /// <summary>
         /// The access key ID for your storage provider. Not returned after it's saved.
         /// </summary>
@@ -193,7 +200,9 @@ namespace Pulumi.BetterStack
 
             string name,
 
-            string objectProxyId,
+            string objectCacheId,
+
+            string? objectProxyId,
 
             string originAccessKeyId,
 
@@ -216,6 +225,7 @@ namespace Pulumi.BetterStack
             CreatedAt = createdAt;
             Id = id;
             Name = name;
+            ObjectCacheId = objectCacheId;
             ObjectProxyId = objectProxyId;
             OriginAccessKeyId = originAccessKeyId;
             OriginBucket = originBucket;

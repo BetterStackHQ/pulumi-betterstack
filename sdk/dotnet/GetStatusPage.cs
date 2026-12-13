@@ -246,7 +246,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly bool PasswordEnabled;
         /// <summary>
-        /// The address visitors open the page at. The `CustomDomain` when the page has one, otherwise the betterstack.com `Subdomain`.
+        /// The address visitors open the page at.
         /// </summary>
         public readonly string PublicUrl;
         /// <summary>
@@ -278,7 +278,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string Theme;
         /// <summary>
-        /// Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+        /// Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
         /// </summary>
         public readonly string Timezone;
         /// <summary>

@@ -50,7 +50,7 @@ data "betterstack_load_balancer_service" "example" {
 - `proxy_protocol` (String) The PROXY protocol version the targets accept, or `disabled`. A `udp` service can't use it. Valid values: `disabled`, `v1`, `v2`.
 - `certificate_ids` (List of String) The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/).
 - `health_check` (Attributes) How the service checks that its targets are healthy. (see [below for nested schema](#nestedatt--health_check))
-- `target_health` (Attributes List) The latest health of each target, updated about every 30 seconds. (see [below for nested schema](#nestedatt--target_health))
+- `target_health` (Attributes List) The latest health of each target. (see [below for nested schema](#nestedatt--target_health))
 - `created_at` (String (RFC 3339)) When the service was created.
 - `updated_at` (String (RFC 3339)) When the service was last updated.
 

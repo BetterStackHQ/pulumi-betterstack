@@ -5,9 +5,9 @@ package com.betterstack.pulumi.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
-import java.lang.Object;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 @CustomType
@@ -15,7 +15,7 @@ public final class GetOtlpResult {
     private String createdAt;
     private String endpoint;
     private List<String> headerNames;
-    private Object headers;
+    private Map<String,String> headers;
     private String id;
     private String lastDeliveredAt;
     private String lastError;
@@ -38,7 +38,7 @@ public final class GetOtlpResult {
     public List<String> headerNames() {
         return this.headerNames;
     }
-    public Object headers() {
+    public Map<String,String> headers() {
         return this.headers;
     }
     public String id() {
@@ -87,7 +87,7 @@ public final class GetOtlpResult {
         private String createdAt;
         private String endpoint;
         private List<String> headerNames;
-        private Object headers;
+        private Map<String,String> headers;
         private String id;
         private String lastDeliveredAt;
         private String lastError;
@@ -147,7 +147,7 @@ public final class GetOtlpResult {
             return headerNames(List.of(headerNames));
         }
         @CustomType.Setter
-        public Builder headers(Object headers) {
+        public Builder headers(Map<String,String> headers) {
             if (headers == null) {
               throw new MissingRequiredPropertyException("GetOtlpResult", "headers");
             }

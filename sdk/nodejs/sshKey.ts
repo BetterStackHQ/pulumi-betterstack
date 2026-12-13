@@ -65,13 +65,13 @@ export class SshKey extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
     /**
-     * The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+     * The type of the key, such as `ssh-ed25519`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
      */
     declare public /*out*/ readonly keyType: pulumi.Output<string>;
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
-    declare public readonly metadata: pulumi.Output<any>;
+    declare public readonly metadata: pulumi.Output<{[key: string]: string}>;
     /**
      * One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
      */
@@ -85,7 +85,7 @@ export class SshKey extends pulumi.CustomResource {
      */
     declare public readonly slug: pulumi.Output<string>;
     /**
-     * The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
     declare public readonly teamId: pulumi.Output<string>;
     /**
@@ -122,9 +122,6 @@ export class SshKey extends pulumi.CustomResource {
             if (args?.slug === undefined && !opts.urn) {
                 throw new Error("Missing required property 'slug'");
             }
-            if (args?.teamId === undefined && !opts.urn) {
-                throw new Error("Missing required property 'teamId'");
-            }
             resourceInputs["metadata"] = args?.metadata;
             resourceInputs["publicKey"] = args?.publicKey;
             resourceInputs["serverIds"] = args?.serverIds;
@@ -148,13 +145,13 @@ export interface SshKeyState {
      */
     createdAt?: pulumi.Input<string | undefined>;
     /**
-     * The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+     * The type of the key, such as `ssh-ed25519`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
      */
     keyType?: pulumi.Input<string | undefined>;
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
-    metadata?: any | undefined;
+    metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
      */
@@ -168,7 +165,7 @@ export interface SshKeyState {
      */
     slug?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
@@ -184,7 +181,7 @@ export interface SshKeyArgs {
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
      */
-    metadata?: any | undefined;
+    metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
      */
@@ -198,7 +195,7 @@ export interface SshKeyArgs {
      */
     slug: pulumi.Input<string>;
     /**
-     * The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
      */
-    teamId: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
 }

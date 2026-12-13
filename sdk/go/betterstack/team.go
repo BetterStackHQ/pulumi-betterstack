@@ -109,8 +109,6 @@ import (
 //
 // > A team's `id` is a string with a 't' prefix, such as `"t123"`, the same form the other Better Stack APIs use for 'team_id'.
 //
-// > When a change's incident settings are refused, nothing changes. When a new team's incident settings are refused, the team isn't created.
-//
 // ## Import
 //
 // Import an existing team by its ID. Get the ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
@@ -127,7 +125,7 @@ type Team struct {
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
 	// Metadata keys whose values must match for incidents to be grouped. New teams start with `["Origin"]`. null groups the same way as `["Origin"]`. Defaults to `["Origin"]`.
 	IncidentGroupingMetadataScope pulumi.StringArrayOutput `pulumi:"incidentGroupingMetadataScope"`
-	// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
+	// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. Defaults to '300'. Defaults to '300'.
 	IncidentGroupingPeriod pulumi.IntOutput `pulumi:"incidentGroupingPeriod"`
 	// The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
 	LogoRemoteUrl pulumi.StringPtrOutput `pulumi:"logoRemoteUrl"`
@@ -192,7 +190,7 @@ type teamState struct {
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// Metadata keys whose values must match for incidents to be grouped. New teams start with `["Origin"]`. null groups the same way as `["Origin"]`. Defaults to `["Origin"]`.
 	IncidentGroupingMetadataScope []string `pulumi:"incidentGroupingMetadataScope"`
-	// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
+	// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. Defaults to '300'. Defaults to '300'.
 	IncidentGroupingPeriod *int `pulumi:"incidentGroupingPeriod"`
 	// The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
 	LogoRemoteUrl *string `pulumi:"logoRemoteUrl"`
@@ -225,7 +223,7 @@ type TeamState struct {
 	DeletionProtection pulumi.BoolPtrInput
 	// Metadata keys whose values must match for incidents to be grouped. New teams start with `["Origin"]`. null groups the same way as `["Origin"]`. Defaults to `["Origin"]`.
 	IncidentGroupingMetadataScope pulumi.StringArrayInput
-	// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
+	// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. Defaults to '300'. Defaults to '300'.
 	IncidentGroupingPeriod pulumi.IntPtrInput
 	// The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
 	LogoRemoteUrl pulumi.StringPtrInput
@@ -260,7 +258,7 @@ type teamArgs struct {
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// Metadata keys whose values must match for incidents to be grouped. New teams start with `["Origin"]`. null groups the same way as `["Origin"]`. Defaults to `["Origin"]`.
 	IncidentGroupingMetadataScope []string `pulumi:"incidentGroupingMetadataScope"`
-	// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
+	// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. Defaults to '300'. Defaults to '300'.
 	IncidentGroupingPeriod *int `pulumi:"incidentGroupingPeriod"`
 	// The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
 	LogoRemoteUrl *string `pulumi:"logoRemoteUrl"`
@@ -288,7 +286,7 @@ type TeamArgs struct {
 	DeletionProtection pulumi.BoolPtrInput
 	// Metadata keys whose values must match for incidents to be grouped. New teams start with `["Origin"]`. null groups the same way as `["Origin"]`. Defaults to `["Origin"]`.
 	IncidentGroupingMetadataScope pulumi.StringArrayInput
-	// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
+	// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. Defaults to '300'. Defaults to '300'.
 	IncidentGroupingPeriod pulumi.IntPtrInput
 	// The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
 	LogoRemoteUrl pulumi.StringPtrInput
@@ -412,7 +410,7 @@ func (o TeamOutput) IncidentGroupingMetadataScope() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Team) pulumi.StringArrayOutput { return v.IncidentGroupingMetadataScope }).(pulumi.StringArrayOutput)
 }
 
-// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
+// Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. Defaults to '300'. Defaults to '300'.
 func (o TeamOutput) IncidentGroupingPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v *Team) pulumi.IntOutput { return v.IncidentGroupingPeriod }).(pulumi.IntOutput)
 }

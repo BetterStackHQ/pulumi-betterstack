@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetMySQL.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "web-db",
         ///     });
         /// 
         /// });
@@ -52,7 +52,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetMySQL.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "web-db",
         ///     });
         /// 
         /// });
@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetMySQL.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "web-db",
         ///     });
         /// 
         /// });
@@ -142,7 +142,7 @@ namespace Pulumi.BetterStack
         public readonly int MaxAllowedPacket;
         public readonly int MaxConnections;
         public readonly ImmutableArray<Outputs.GetMySQLMemberResult> Members;
-        public readonly object Metadata;
+        public readonly ImmutableDictionary<string, string> Metadata;
         public readonly string Name;
         public readonly ImmutableArray<string> NetworkIds;
         public readonly bool PublicAccess;
@@ -186,7 +186,7 @@ namespace Pulumi.BetterStack
 
             ImmutableArray<Outputs.GetMySQLMemberResult> members,
 
-            object metadata,
+            ImmutableDictionary<string, string> metadata,
 
             string name,
 

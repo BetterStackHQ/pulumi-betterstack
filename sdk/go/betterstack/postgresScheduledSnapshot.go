@@ -29,7 +29,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			example, err := betterstack.NewPostgres(ctx, "example", &betterstack.PostgresArgs{
-//				Name:   pulumi.String("example"),
+//				Name:   pulumi.String("web-pgdb"),
 //				Type:   pulumi.String("PG1"),
 //				TeamId: pulumi.String("t123"),
 //			})
@@ -38,7 +38,7 @@ import (
 //			}
 //			_, err = betterstack.NewPostgresScheduledSnapshot(ctx, "example", &betterstack.PostgresScheduledSnapshotArgs{
 //				PostgresId: example.ID(),
-//				Frequency:  pulumi.String(betterstack.PostgresScheduledSnapshotFrequencyHourly),
+//				Frequency:  pulumi.String(betterstack.PostgresScheduledSnapshotFrequencyDaily),
 //			})
 //			if err != nil {
 //				return err
@@ -69,7 +69,7 @@ type PostgresScheduledSnapshot struct {
 	LastRunAt pulumi.StringOutput `pulumi:"lastRunAt"`
 	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId pulumi.StringOutput `pulumi:"postgresId"`
-	// The ID of the server that runs the instance's primary. Changes when the instance fails over.
+	// The ID of the server the schedule's snapshots are taken from.
 	ServerId pulumi.StringOutput `pulumi:"serverId"`
 	// When the schedule was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -119,7 +119,7 @@ type postgresScheduledSnapshotState struct {
 	LastRunAt *string `pulumi:"lastRunAt"`
 	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId *string `pulumi:"postgresId"`
-	// The ID of the server that runs the instance's primary. Changes when the instance fails over.
+	// The ID of the server the schedule's snapshots are taken from.
 	ServerId *string `pulumi:"serverId"`
 	// When the schedule was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -134,7 +134,7 @@ type PostgresScheduledSnapshotState struct {
 	LastRunAt pulumi.StringPtrInput
 	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId pulumi.StringPtrInput
-	// The ID of the server that runs the instance's primary. Changes when the instance fails over.
+	// The ID of the server the schedule's snapshots are taken from.
 	ServerId pulumi.StringPtrInput
 	// When the schedule was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -266,7 +266,7 @@ func (o PostgresScheduledSnapshotOutput) PostgresId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PostgresScheduledSnapshot) pulumi.StringOutput { return v.PostgresId }).(pulumi.StringOutput)
 }
 
-// The ID of the server that runs the instance's primary. Changes when the instance fails over.
+// The ID of the server the schedule's snapshots are taken from.
 func (o PostgresScheduledSnapshotOutput) ServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PostgresScheduledSnapshot) pulumi.StringOutput { return v.ServerId }).(pulumi.StringOutput)
 }

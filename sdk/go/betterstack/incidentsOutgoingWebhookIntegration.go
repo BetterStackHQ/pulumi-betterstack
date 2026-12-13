@@ -154,7 +154,7 @@ type IncidentsOutgoingWebhookIntegration struct {
 	CustomWebhookTemplate IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateOutput `pulumi:"customWebhookTemplate"`
 	// Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call schedule's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
 	CustomWebhookTemplateAttributes IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesOutput `pulumi:"customWebhookTemplateAttributes"`
-	// How the `$METADATA` variables in the URL and `bodyTemplate` render. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type.
+	// How metadata, and team and user IDs, render in the URL, in `bodyTemplate` and in the body sent without a template. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type. 'v4': Renders metadata as 'v3' does, with team and user IDs you can send to the API. A team is 't123' and a user is 'u123' in `$TEAM_ID`, metadata values, and a comment's author and mentions, also in the body sent without a template.
 	MetadataApiVersion pulumi.StringOutput `pulumi:"metadataApiVersion"`
 	// The integration's name, shown in the dashboard.
 	Name pulumi.StringPtrOutput `pulumi:"name"`
@@ -170,7 +170,7 @@ type IncidentsOutgoingWebhookIntegration struct {
 	OnIncidentResolved pulumi.BoolOutput `pulumi:"onIncidentResolved"`
 	// Whether to send the webhook when an incident starts. Only for an 'incident_change' webhook. Defaults to true.
 	OnIncidentStarted pulumi.BoolOutput `pulumi:"onIncidentStarted"`
-	// Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
+	// Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL keeps refusing webhooks or says it's gone. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
 	Paused pulumi.BoolOutput `pulumi:"paused"`
 	// Team that owns this integration, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
@@ -222,7 +222,7 @@ type incidentsOutgoingWebhookIntegrationState struct {
 	CustomWebhookTemplate *IncidentsOutgoingWebhookIntegrationCustomWebhookTemplate `pulumi:"customWebhookTemplate"`
 	// Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call schedule's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
 	CustomWebhookTemplateAttributes *IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes `pulumi:"customWebhookTemplateAttributes"`
-	// How the `$METADATA` variables in the URL and `bodyTemplate` render. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type.
+	// How metadata, and team and user IDs, render in the URL, in `bodyTemplate` and in the body sent without a template. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type. 'v4': Renders metadata as 'v3' does, with team and user IDs you can send to the API. A team is 't123' and a user is 'u123' in `$TEAM_ID`, metadata values, and a comment's author and mentions, also in the body sent without a template.
 	MetadataApiVersion *string `pulumi:"metadataApiVersion"`
 	// The integration's name, shown in the dashboard.
 	Name *string `pulumi:"name"`
@@ -238,7 +238,7 @@ type incidentsOutgoingWebhookIntegrationState struct {
 	OnIncidentResolved *bool `pulumi:"onIncidentResolved"`
 	// Whether to send the webhook when an incident starts. Only for an 'incident_change' webhook. Defaults to true.
 	OnIncidentStarted *bool `pulumi:"onIncidentStarted"`
-	// Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
+	// Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL keeps refusing webhooks or says it's gone. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
 	Paused *bool `pulumi:"paused"`
 	// Team that owns this integration, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
@@ -255,7 +255,7 @@ type IncidentsOutgoingWebhookIntegrationState struct {
 	CustomWebhookTemplate IncidentsOutgoingWebhookIntegrationCustomWebhookTemplatePtrInput
 	// Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call schedule's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
 	CustomWebhookTemplateAttributes IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesPtrInput
-	// How the `$METADATA` variables in the URL and `bodyTemplate` render. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type.
+	// How metadata, and team and user IDs, render in the URL, in `bodyTemplate` and in the body sent without a template. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type. 'v4': Renders metadata as 'v3' does, with team and user IDs you can send to the API. A team is 't123' and a user is 'u123' in `$TEAM_ID`, metadata values, and a comment's author and mentions, also in the body sent without a template.
 	MetadataApiVersion pulumi.StringPtrInput
 	// The integration's name, shown in the dashboard.
 	Name pulumi.StringPtrInput
@@ -271,7 +271,7 @@ type IncidentsOutgoingWebhookIntegrationState struct {
 	OnIncidentResolved pulumi.BoolPtrInput
 	// Whether to send the webhook when an incident starts. Only for an 'incident_change' webhook. Defaults to true.
 	OnIncidentStarted pulumi.BoolPtrInput
-	// Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
+	// Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL keeps refusing webhooks or says it's gone. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
 	Paused pulumi.BoolPtrInput
 	// Team that owns this integration, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
@@ -290,7 +290,7 @@ func (IncidentsOutgoingWebhookIntegrationState) ElementType() reflect.Type {
 type incidentsOutgoingWebhookIntegrationArgs struct {
 	// Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call schedule's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
 	CustomWebhookTemplateAttributes *IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes `pulumi:"customWebhookTemplateAttributes"`
-	// How the `$METADATA` variables in the URL and `bodyTemplate` render. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type.
+	// How metadata, and team and user IDs, render in the URL, in `bodyTemplate` and in the body sent without a template. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type. 'v4': Renders metadata as 'v3' does, with team and user IDs you can send to the API. A team is 't123' and a user is 'u123' in `$TEAM_ID`, metadata values, and a comment's author and mentions, also in the body sent without a template.
 	MetadataApiVersion *string `pulumi:"metadataApiVersion"`
 	// The integration's name, shown in the dashboard.
 	Name *string `pulumi:"name"`
@@ -306,7 +306,7 @@ type incidentsOutgoingWebhookIntegrationArgs struct {
 	OnIncidentResolved *bool `pulumi:"onIncidentResolved"`
 	// Whether to send the webhook when an incident starts. Only for an 'incident_change' webhook. Defaults to true.
 	OnIncidentStarted *bool `pulumi:"onIncidentStarted"`
-	// Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
+	// Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL keeps refusing webhooks or says it's gone. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
 	Paused *bool `pulumi:"paused"`
 	// Team that owns this integration, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
@@ -320,7 +320,7 @@ type incidentsOutgoingWebhookIntegrationArgs struct {
 type IncidentsOutgoingWebhookIntegrationArgs struct {
 	// Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call schedule's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
 	CustomWebhookTemplateAttributes IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesPtrInput
-	// How the `$METADATA` variables in the URL and `bodyTemplate` render. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type.
+	// How metadata, and team and user IDs, render in the URL, in `bodyTemplate` and in the body sent without a template. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type. 'v4': Renders metadata as 'v3' does, with team and user IDs you can send to the API. A team is 't123' and a user is 'u123' in `$TEAM_ID`, metadata values, and a comment's author and mentions, also in the body sent without a template.
 	MetadataApiVersion pulumi.StringPtrInput
 	// The integration's name, shown in the dashboard.
 	Name pulumi.StringPtrInput
@@ -336,7 +336,7 @@ type IncidentsOutgoingWebhookIntegrationArgs struct {
 	OnIncidentResolved pulumi.BoolPtrInput
 	// Whether to send the webhook when an incident starts. Only for an 'incident_change' webhook. Defaults to true.
 	OnIncidentStarted pulumi.BoolPtrInput
-	// Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
+	// Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL keeps refusing webhooks or says it's gone. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
 	Paused pulumi.BoolPtrInput
 	// Team that owns this integration, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
@@ -447,7 +447,7 @@ func (o IncidentsOutgoingWebhookIntegrationOutput) CustomWebhookTemplateAttribut
 	}).(IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesOutput)
 }
 
-// How the `$METADATA` variables in the URL and `bodyTemplate` render. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type.
+// How metadata, and team and user IDs, render in the URL, in `bodyTemplate` and in the body sent without a template. Defaults to 'v3'. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type. 'v4': Renders metadata as 'v3' does, with team and user IDs you can send to the API. A team is 't123' and a user is 'u123' in `$TEAM_ID`, metadata values, and a comment's author and mentions, also in the body sent without a template.
 func (o IncidentsOutgoingWebhookIntegrationOutput) MetadataApiVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *IncidentsOutgoingWebhookIntegration) pulumi.StringOutput { return v.MetadataApiVersion }).(pulumi.StringOutput)
 }
@@ -489,7 +489,7 @@ func (o IncidentsOutgoingWebhookIntegrationOutput) OnIncidentStarted() pulumi.Bo
 	return o.ApplyT(func(v *IncidentsOutgoingWebhookIntegration) pulumi.BoolOutput { return v.OnIncidentStarted }).(pulumi.BoolOutput)
 }
 
-// Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
+// Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL keeps refusing webhooks or says it's gone. Set it to true to pause it. On update, false unpauses it and starts the count of refused webhooks over. On update, leave it out to keep a pause the integration made itself.
 func (o IncidentsOutgoingWebhookIntegrationOutput) Paused() pulumi.BoolOutput {
 	return o.ApplyT(func(v *IncidentsOutgoingWebhookIntegration) pulumi.BoolOutput { return v.Paused }).(pulumi.BoolOutput)
 }

@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetObjectCache(ctx, &betterstack.LookupObjectCacheArgs{
-//				Status: pulumi.StringRef("provisioning"),
+//				Status: pulumi.StringRef("running"),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -71,7 +71,7 @@ type LookupObjectCacheResult struct {
 	Id                     string                        `pulumi:"id"`
 	ListingCacheTtlSeconds int                           `pulumi:"listingCacheTtlSeconds"`
 	MaxCapacityGb          int                           `pulumi:"maxCapacityGb"`
-	Metadata               interface{}                   `pulumi:"metadata"`
+	Metadata               map[string]string             `pulumi:"metadata"`
 	Name                   string                        `pulumi:"name"`
 	NetworkIds             []string                      `pulumi:"networkIds"`
 	PlacementGroupId       string                        `pulumi:"placementGroupId"`
@@ -165,8 +165,8 @@ func (o LookupObjectCacheResultOutput) MaxCapacityGb() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupObjectCacheResult) int { return v.MaxCapacityGb }).(pulumi.IntOutput)
 }
 
-func (o LookupObjectCacheResultOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v LookupObjectCacheResult) interface{} { return v.Metadata }).(pulumi.AnyOutput)
+func (o LookupObjectCacheResultOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupObjectCacheResult) map[string]string { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 func (o LookupObjectCacheResultOutput) Name() pulumi.StringOutput {

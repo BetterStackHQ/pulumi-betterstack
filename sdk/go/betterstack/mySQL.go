@@ -31,7 +31,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.NewMySQL(ctx, "example", &betterstack.MySQLArgs{
-//				Name:   pulumi.String("example"),
+//				Name:   pulumi.String("web-db"),
 //				Type:   pulumi.String("MY1"),
 //				TeamId: pulumi.String("t123"),
 //			})
@@ -79,7 +79,7 @@ type MySQL struct {
 	// The instance's nodes, the primary and its replicas. A replica's `replicationLagSeconds` says how many seconds the replica is behind the primary. `replicationLagSeconds` is null on the primary.
 	Members MySQLMemberArrayOutput `pulumi:"members"`
 	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
-	Metadata pulumi.AnyOutput `pulumi:"metadata"`
+	Metadata pulumi.StringMapOutput `pulumi:"metadata"`
 	// The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't 'destroyed' or 'failed'.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The IDs of the private networks attached to every node. Each network must be in the instance's team.
@@ -98,7 +98,7 @@ type MySQL struct {
 	Status pulumi.StringOutput `pulumi:"status"`
 	// More about the status, such as what failed or which action didn't finish. null when there's nothing to report.
 	StatusMessage pulumi.StringOutput `pulumi:"statusMessage"`
-	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringOutput `pulumi:"term"`
@@ -119,9 +119,6 @@ func NewMySQL(ctx *pulumi.Context,
 
 	if args.Name == nil {
 		return nil, errors.New("invalid value for required argument 'Name'")
-	}
-	if args.TeamId == nil {
-		return nil, errors.New("invalid value for required argument 'TeamId'")
 	}
 	if args.Type == nil {
 		return nil, errors.New("invalid value for required argument 'Type'")
@@ -174,7 +171,7 @@ type mySQLState struct {
 	// The instance's nodes, the primary and its replicas. A replica's `replicationLagSeconds` says how many seconds the replica is behind the primary. `replicationLagSeconds` is null on the primary.
 	Members []MySQLMember `pulumi:"members"`
 	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't 'destroyed' or 'failed'.
 	Name *string `pulumi:"name"`
 	// The IDs of the private networks attached to every node. Each network must be in the instance's team.
@@ -193,7 +190,7 @@ type mySQLState struct {
 	Status *string `pulumi:"status"`
 	// More about the status, such as what failed or which action didn't finish. null when there's nothing to report.
 	StatusMessage *string `pulumi:"statusMessage"`
-	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
 	TeamId *string `pulumi:"teamId"`
 	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
@@ -231,7 +228,7 @@ type MySQLState struct {
 	// The instance's nodes, the primary and its replicas. A replica's `replicationLagSeconds` says how many seconds the replica is behind the primary. `replicationLagSeconds` is null on the primary.
 	Members MySQLMemberArrayInput
 	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't 'destroyed' or 'failed'.
 	Name pulumi.StringPtrInput
 	// The IDs of the private networks attached to every node. Each network must be in the instance's team.
@@ -250,7 +247,7 @@ type MySQLState struct {
 	Status pulumi.StringPtrInput
 	// More about the status, such as what failed or which action didn't finish. null when there's nothing to report.
 	StatusMessage pulumi.StringPtrInput
-	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
 	TeamId pulumi.StringPtrInput
 	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
@@ -278,7 +275,7 @@ type mySQLArgs struct {
 	// The largest packet MySQL accepts, in bytes, from '16777216' to '1073741824'. Defaults to '67108864'.
 	MaxAllowedPacket *int `pulumi:"maxAllowedPacket"`
 	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't 'destroyed' or 'failed'.
 	Name string `pulumi:"name"`
 	// The IDs of the private networks attached to every node. Each network must be in the instance's team.
@@ -291,8 +288,8 @@ type mySQLArgs struct {
 	SqlMode *string `pulumi:"sqlMode"`
 	// Whether new tables must have a primary key. Defaults to false.
 	SqlRequirePrimaryKey *bool `pulumi:"sqlRequirePrimaryKey"`
-	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
-	TeamId string `pulumi:"teamId"`
+	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
+	TeamId *string `pulumi:"teamId"`
 	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
 	// The instance's type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).
@@ -312,7 +309,7 @@ type MySQLArgs struct {
 	// The largest packet MySQL accepts, in bytes, from '16777216' to '1073741824'. Defaults to '67108864'.
 	MaxAllowedPacket pulumi.IntPtrInput
 	// Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't 'destroyed' or 'failed'.
 	Name pulumi.StringInput
 	// The IDs of the private networks attached to every node. Each network must be in the instance's team.
@@ -325,8 +322,8 @@ type MySQLArgs struct {
 	SqlMode pulumi.StringPtrInput
 	// Whether new tables must have a primary key. Defaults to false.
 	SqlRequirePrimaryKey pulumi.BoolPtrInput
-	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
-	TeamId pulumi.StringInput
+	// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
+	TeamId pulumi.StringPtrInput
 	// The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
 	// The instance's type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).
@@ -481,8 +478,8 @@ func (o MySQLOutput) Members() MySQLMemberArrayOutput {
 }
 
 // Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
-func (o MySQLOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v *MySQL) pulumi.AnyOutput { return v.Metadata }).(pulumi.AnyOutput)
+func (o MySQLOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *MySQL) pulumi.StringMapOutput { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 // The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't 'destroyed' or 'failed'.
@@ -530,7 +527,7 @@ func (o MySQLOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v *MySQL) pulumi.StringOutput { return v.StatusMessage }).(pulumi.StringOutput)
 }
 
-// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
+// The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the instance is created.
 func (o MySQLOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *MySQL) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }

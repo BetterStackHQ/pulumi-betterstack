@@ -163,7 +163,7 @@ type OnCallRotation struct {
 	ApplyFrom pulumi.StringOutput `pulumi:"applyFrom"`
 	// Time zone for `applyFrom`. Ignored when `applyFrom` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
 	ApplyFromTimezone pulumi.StringOutput `pulumi:"applyFromTimezone"`
-	// The time zone `workingHours` are read in. Same as `timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set.
+	// The time zone `workingHours` are read in, as an IANA name such as `Europe/Prague`.
 	EffectiveTimezone pulumi.StringOutput `pulumi:"effectiveTimezone"`
 	// When the rotation schedule ends. Must be after `startRotationsAt`. Shifts after it are removed. Leave it out to keep the rotation running.
 	EndRotationsAt pulumi.StringOutput `pulumi:"endRotationsAt"`
@@ -177,7 +177,7 @@ type OnCallRotation struct {
 	StartRotationsAt pulumi.StringOutput `pulumi:"startRotationsAt"`
 	// Team of the rotation's on-call schedule, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
-	// Time zone for `workingHours` and for handovers across daylight saving changes. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
+	// Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
 	Timezone pulumi.StringOutput `pulumi:"timezone"`
 	// E-mail addresses of users in the rotation, in shift order. Each must be a responder in the schedule's team.
 	Users pulumi.StringArrayOutput `pulumi:"users"`
@@ -234,7 +234,7 @@ type onCallRotationState struct {
 	ApplyFrom *string `pulumi:"applyFrom"`
 	// Time zone for `applyFrom`. Ignored when `applyFrom` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
 	ApplyFromTimezone *string `pulumi:"applyFromTimezone"`
-	// The time zone `workingHours` are read in. Same as `timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set.
+	// The time zone `workingHours` are read in, as an IANA name such as `Europe/Prague`.
 	EffectiveTimezone *string `pulumi:"effectiveTimezone"`
 	// When the rotation schedule ends. Must be after `startRotationsAt`. Shifts after it are removed. Leave it out to keep the rotation running.
 	EndRotationsAt *string `pulumi:"endRotationsAt"`
@@ -248,7 +248,7 @@ type onCallRotationState struct {
 	StartRotationsAt *string `pulumi:"startRotationsAt"`
 	// Team of the rotation's on-call schedule, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
-	// Time zone for `workingHours` and for handovers across daylight saving changes. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
+	// Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
 	Timezone *string `pulumi:"timezone"`
 	// E-mail addresses of users in the rotation, in shift order. Each must be a responder in the schedule's team.
 	Users []string `pulumi:"users"`
@@ -261,7 +261,7 @@ type OnCallRotationState struct {
 	ApplyFrom pulumi.StringPtrInput
 	// Time zone for `applyFrom`. Ignored when `applyFrom` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
 	ApplyFromTimezone pulumi.StringPtrInput
-	// The time zone `workingHours` are read in. Same as `timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set.
+	// The time zone `workingHours` are read in, as an IANA name such as `Europe/Prague`.
 	EffectiveTimezone pulumi.StringPtrInput
 	// When the rotation schedule ends. Must be after `startRotationsAt`. Shifts after it are removed. Leave it out to keep the rotation running.
 	EndRotationsAt pulumi.StringPtrInput
@@ -275,7 +275,7 @@ type OnCallRotationState struct {
 	StartRotationsAt pulumi.StringPtrInput
 	// Team of the rotation's on-call schedule, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
-	// Time zone for `workingHours` and for handovers across daylight saving changes. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
+	// Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
 	Timezone pulumi.StringPtrInput
 	// E-mail addresses of users in the rotation, in shift order. Each must be a responder in the schedule's team.
 	Users pulumi.StringArrayInput
@@ -304,7 +304,7 @@ type onCallRotationArgs struct {
 	StartRotationsAt string `pulumi:"startRotationsAt"`
 	// Team of the rotation's on-call schedule, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
-	// Time zone for `workingHours` and for handovers across daylight saving changes. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
+	// Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
 	Timezone *string `pulumi:"timezone"`
 	// E-mail addresses of users in the rotation, in shift order. Each must be a responder in the schedule's team.
 	Users []string `pulumi:"users"`
@@ -330,7 +330,7 @@ type OnCallRotationArgs struct {
 	StartRotationsAt pulumi.StringInput
 	// Team of the rotation's on-call schedule, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
-	// Time zone for `workingHours` and for handovers across daylight saving changes. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
+	// Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
 	Timezone pulumi.StringPtrInput
 	// E-mail addresses of users in the rotation, in shift order. Each must be a responder in the schedule's team.
 	Users pulumi.StringArrayInput
@@ -435,7 +435,7 @@ func (o OnCallRotationOutput) ApplyFromTimezone() pulumi.StringOutput {
 	return o.ApplyT(func(v *OnCallRotation) pulumi.StringOutput { return v.ApplyFromTimezone }).(pulumi.StringOutput)
 }
 
-// The time zone `workingHours` are read in. Same as `timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set.
+// The time zone `workingHours` are read in, as an IANA name such as `Europe/Prague`.
 func (o OnCallRotationOutput) EffectiveTimezone() pulumi.StringOutput {
 	return o.ApplyT(func(v *OnCallRotation) pulumi.StringOutput { return v.EffectiveTimezone }).(pulumi.StringOutput)
 }
@@ -470,7 +470,7 @@ func (o OnCallRotationOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *OnCallRotation) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }
 
-// Time zone for `workingHours` and for handovers across daylight saving changes. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
+// Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
 func (o OnCallRotationOutput) Timezone() pulumi.StringOutput {
 	return o.ApplyT(func(v *OnCallRotation) pulumi.StringOutput { return v.Timezone }).(pulumi.StringOutput)
 }

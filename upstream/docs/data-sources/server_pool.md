@@ -30,7 +30,7 @@ data "betterstack_server_pool" "example" {
 ### Read-Only
 
 - `id` (String) The pool's ID, a UUID.
-- `name` (String) The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+- `name` (String) The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
 - `server_type` (String) The server type of the spare servers. For a pool that boots from a snapshot, the snapshot's server type.
 - `snapshot_id` (String) The ID of the snapshot the spare servers boot from. `null` for a pool that boots from an image.
 - `image` (String) The `slug` of the image the spare servers boot from. `null` for a pool that boots from a snapshot.

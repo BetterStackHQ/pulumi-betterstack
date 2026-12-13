@@ -43,6 +43,7 @@ public final class GetHeartbeatResult {
     private Integer teamWait;
     private String updatedAt;
     private String url;
+    private String webUrl;
 
     private GetHeartbeatResult() {}
     public Boolean call() {
@@ -129,6 +130,9 @@ public final class GetHeartbeatResult {
     public String url() {
         return this.url;
     }
+    public String webUrl() {
+        return this.webUrl;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -167,6 +171,7 @@ public final class GetHeartbeatResult {
         private Integer teamWait;
         private String updatedAt;
         private String url;
+        private String webUrl;
         public Builder() {}
         public Builder(GetHeartbeatResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -198,6 +203,7 @@ public final class GetHeartbeatResult {
     	      this.teamWait = defaults.teamWait;
     	      this.updatedAt = defaults.updatedAt;
     	      this.url = defaults.url;
+    	      this.webUrl = defaults.webUrl;
         }
 
         @CustomType.Setter
@@ -427,6 +433,14 @@ public final class GetHeartbeatResult {
             this.url = url;
             return this;
         }
+        @CustomType.Setter
+        public Builder webUrl(String webUrl) {
+            if (webUrl == null) {
+              throw new MissingRequiredPropertyException("GetHeartbeatResult", "webUrl");
+            }
+            this.webUrl = webUrl;
+            return this;
+        }
         public GetHeartbeatResult build() {
             final var _resultValue = new GetHeartbeatResult();
             _resultValue.call = call;
@@ -457,6 +471,7 @@ public final class GetHeartbeatResult {
             _resultValue.teamWait = teamWait;
             _resultValue.updatedAt = updatedAt;
             _resultValue.url = url;
+            _resultValue.webUrl = webUrl;
             return _resultValue;
         }
     }

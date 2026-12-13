@@ -9,8 +9,8 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/dynamicplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64default"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/setplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
@@ -25,6 +25,7 @@ import (
 var _ resource.Resource = &PostgresResource{}
 var _ resource.ResourceWithConfigure = &PostgresResource{}
 var _ resource.ResourceWithImportState = &PostgresResource{}
+var _ resource.ResourceWithUpgradeState = &PostgresResource{}
 var _ resource.ResourceWithModifyPlan = &PostgresResource{}
 
 type PostgresResource struct {
@@ -36,38 +37,38 @@ func NewPostgresResource() resource.Resource {
 }
 
 type PostgresModel struct {
-	Id                              types.String  `tfsdk:"id"`
-	AvailableEngineVersions         types.List    `tfsdk:"available_engine_versions"`
-	CreatedAt                       types.String  `tfsdk:"created_at"`
-	Database                        types.String  `tfsdk:"database"`
-	Databases                       types.List    `tfsdk:"databases"`
-	DeletionProtection              types.Bool    `tfsdk:"deletion_protection"`
-	Endpoint                        types.Object  `tfsdk:"endpoint"`
-	EnginePatchVersion              types.String  `tfsdk:"engine_patch_version"`
-	EngineVersion                   types.String  `tfsdk:"engine_version"`
-	FirewallIds                     types.Set     `tfsdk:"firewall_ids"`
-	IdleInTransactionSessionTimeout types.Int64   `tfsdk:"idle_in_transaction_session_timeout"`
-	LatestSnapshotAt                types.String  `tfsdk:"latest_snapshot_at"`
-	LogMinDurationStatement         types.Int64   `tfsdk:"log_min_duration_statement"`
-	MaxConnections                  types.Int64   `tfsdk:"max_connections"`
-	MaxPooledConnections            types.Int64   `tfsdk:"max_pooled_connections"`
-	Members                         types.List    `tfsdk:"members"`
-	Metadata                        types.Dynamic `tfsdk:"metadata"`
-	Name                            types.String  `tfsdk:"name"`
-	NetworkIds                      types.Set     `tfsdk:"network_ids"`
-	PublicAccess                    types.Bool    `tfsdk:"public_access"`
-	ReadOnly                        types.Bool    `tfsdk:"read_only"`
-	ReplicaCount                    types.Int64   `tfsdk:"replica_count"`
-	StatementTimeout                types.Int64   `tfsdk:"statement_timeout"`
-	Status                          types.String  `tfsdk:"status"`
-	StatusMessage                   types.String  `tfsdk:"status_message"`
-	TeamId                          types.String  `tfsdk:"team_id"`
-	Term                            types.String  `tfsdk:"term"`
-	Type                            types.String  `tfsdk:"type"`
-	UpdatedAt                       types.String  `tfsdk:"updated_at"`
-	UsableStorageGb                 types.Int64   `tfsdk:"usable_storage_gb"`
-	Users                           types.List    `tfsdk:"users"`
-	WorkMemMb                       types.Int64   `tfsdk:"work_mem_mb"`
+	Id                              types.String `tfsdk:"id"`
+	AvailableEngineVersions         types.List   `tfsdk:"available_engine_versions"`
+	CreatedAt                       types.String `tfsdk:"created_at"`
+	Database                        types.String `tfsdk:"database"`
+	Databases                       types.List   `tfsdk:"databases"`
+	DeletionProtection              types.Bool   `tfsdk:"deletion_protection"`
+	Endpoint                        types.Object `tfsdk:"endpoint"`
+	EnginePatchVersion              types.String `tfsdk:"engine_patch_version"`
+	EngineVersion                   types.String `tfsdk:"engine_version"`
+	FirewallIds                     types.Set    `tfsdk:"firewall_ids"`
+	IdleInTransactionSessionTimeout types.Int64  `tfsdk:"idle_in_transaction_session_timeout"`
+	LatestSnapshotAt                types.String `tfsdk:"latest_snapshot_at"`
+	LogMinDurationStatement         types.Int64  `tfsdk:"log_min_duration_statement"`
+	MaxConnections                  types.Int64  `tfsdk:"max_connections"`
+	MaxPooledConnections            types.Int64  `tfsdk:"max_pooled_connections"`
+	Members                         types.List   `tfsdk:"members"`
+	Metadata                        types.Map    `tfsdk:"metadata"`
+	Name                            types.String `tfsdk:"name"`
+	NetworkIds                      types.Set    `tfsdk:"network_ids"`
+	PublicAccess                    types.Bool   `tfsdk:"public_access"`
+	ReadOnly                        types.Bool   `tfsdk:"read_only"`
+	ReplicaCount                    types.Int64  `tfsdk:"replica_count"`
+	StatementTimeout                types.Int64  `tfsdk:"statement_timeout"`
+	Status                          types.String `tfsdk:"status"`
+	StatusMessage                   types.String `tfsdk:"status_message"`
+	TeamId                          types.String `tfsdk:"team_id"`
+	Term                            types.String `tfsdk:"term"`
+	Type                            types.String `tfsdk:"type"`
+	UpdatedAt                       types.String `tfsdk:"updated_at"`
+	UsableStorageGb                 types.Int64  `tfsdk:"usable_storage_gb"`
+	Users                           types.List   `tfsdk:"users"`
+	WorkMemMb                       types.Int64  `tfsdk:"work_mem_mb"`
 }
 
 type PostgresEndpointModel struct {
@@ -499,12 +500,11 @@ func flattenPostgresUsers(ctx context.Context, prior types.Object, raw map[strin
 		m.DefaultUser = types.BoolValue(v)
 	}
 	if raw, ok := raw["privileges"].(map[string]interface{}); ok {
-		vals := map[string]string{}
-		for k, vv := range raw {
-			if vv == nil {
-				continue
+		vals := make(map[string]string, len(raw))
+		for k, e := range raw {
+			if ev, ok := stringFromAPI(e); ok {
+				vals[k] = ev
 			}
-			vals[k] = stringifyScalar(vv)
 		}
 		mv, _ := types.MapValueFrom(ctx, types.StringType, vals)
 		m.Privileges = mv
@@ -520,10 +520,17 @@ func (r *PostgresResource) Metadata(ctx context.Context, req resource.MetadataRe
 	resp.TypeName = req.ProviderTypeName + "_postgres"
 }
 
+func (r *PostgresResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
+	var resp resource.SchemaResponse
+	r.Schema(ctx, resource.SchemaRequest{}, &resp)
+	return typedStateUpgraders(ctx, resp.Schema, nil)
+}
+
 func (r *PostgresResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description:         "A managed PostgreSQL instance with up to two read replicas. Clients connect straight to PostgreSQL, or through PgBouncer, which pools connections.",
 		MarkdownDescription: "A managed PostgreSQL instance with up to two read replicas. Clients connect straight to PostgreSQL, or through PgBouncer, which pools connections.",
+		Version:             1,
 		Attributes: map[string]schema.Attribute{
 			"id":                                  schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"available_engine_versions":           schema.ListAttribute{Computed: true, ElementType: types.StringType, Description: "The major versions you can upgrade the instance to. An upgrade can't be undone."},
@@ -541,7 +548,7 @@ func (r *PostgresResource) Schema(ctx context.Context, req resource.SchemaReques
 			"max_connections":                     schema.Int64Attribute{Computed: true, Description: "How many clients can connect straight to PostgreSQL at once, without going through PgBouncer."},
 			"max_pooled_connections":              schema.Int64Attribute{Computed: true, Description: "How many clients can connect through PgBouncer at once."},
 			"members":                             schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true, Description: "The node's ID."}, "role": schema.StringAttribute{Computed: true, Description: "Whether the node is the primary or a replica.\n\n- primary: The node that accepts writes.\n- replica: A read-only copy of the primary.", MarkdownDescription: "Whether the node is the primary or a replica.\n\n- `primary`: The node that accepts writes.\n- `replica`: A read-only copy of the primary."}, "status": schema.StringAttribute{Computed: true, Description: "The node's status."}, "replication_lag_seconds": schema.Float64Attribute{Computed: true, Description: "How far the replica is behind the primary, in seconds, or null on the primary.", MarkdownDescription: "How far the replica is behind the primary, in seconds, or `null` on the primary."}, "disk_used_bytes": schema.Int64Attribute{Computed: true, Description: "The disk space the node uses, in bytes."}, "private_ips": schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"network_id": schema.StringAttribute{Computed: true, Description: "The ID of the private network."}, "ip_address": schema.StringAttribute{Computed: true, Description: "The address in that network."}}}, Description: "The node's addresses in your private networks."}, "created_at": schema.StringAttribute{Computed: true, Description: "When the node was created."}}}, Description: "The instance's nodes, the primary and its replicas."},
-			"metadata":                            schema.DynamicAttribute{Optional: true, Computed: true, Description: "Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.", PlanModifiers: []planmodifier.Dynamic{dynamicplanmodifier.UseStateForUnknown()}},
+			"metadata":                            schema.MapAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.", PlanModifiers: []planmodifier.Map{mapplanmodifier.UseStateForUnknown()}},
 			"name":                                schema.StringAttribute{Required: true, Description: "The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't destroyed or failed.", MarkdownDescription: "The instance's name, at most 255 characters. Must be unique among your organization's PostgreSQL instances that aren't `destroyed` or `failed`."},
 			"network_ids":                         schema.SetAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "The IDs of the private networks attached to every node. Each network must be in the instance's team.", PlanModifiers: []planmodifier.Set{setplanmodifier.UseStateForUnknown()}},
 			"public_access":                       schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(false), Description: "Whether clients can also connect to the instance from the internet. Connections use TLS."},
@@ -550,12 +557,12 @@ func (r *PostgresResource) Schema(ctx context.Context, req resource.SchemaReques
 			"statement_timeout":                   schema.Int64Attribute{Optional: true, Computed: true, Default: int64default.StaticInt64(0), Description: "How long a statement can run before PostgreSQL cancels it, in milliseconds, from 0 to 3600000. Set it to 0 for no limit.", MarkdownDescription: "How long a statement can run before PostgreSQL cancels it, in milliseconds, from `0` to `3600000`. Set it to `0` for no limit."},
 			"status":                              schema.StringAttribute{Computed: true, Description: "The instance's status. After you create or restore an instance, get it until its status is running. A failed or destroyed instance stays that way.\n\n- provisioning: We're setting up the instance.\n- running: The instance is ready.\n- degraded: A node is down, replication is broken or the disk is nearly full. status_message says which.\n- rescaling: We're changing the instance's type.\n- upgrading: We're upgrading PostgreSQL to a new major version.\n- restoring: We're restoring the instance from a snapshot.\n- failed: Setting up the instance failed. status_message says why.\n- destroyed: The instance is deleted.", MarkdownDescription: "The instance's status. After you create or restore an instance, get it until its status is `running`. A failed or destroyed instance stays that way.\n\n- `provisioning`: We're setting up the instance.\n- `running`: The instance is ready.\n- `degraded`: A node is down, replication is broken or the disk is nearly full. `status_message` says which.\n- `rescaling`: We're changing the instance's type.\n- `upgrading`: We're upgrading PostgreSQL to a new major version.\n- `restoring`: We're restoring the instance from a snapshot.\n- `failed`: Setting up the instance failed. `status_message` says why.\n- `destroyed`: The instance is deleted."},
 			"status_message":                      schema.StringAttribute{Computed: true, Description: "More about the status, such as why the instance failed or is degraded, that a replica is being rebuilt, or that an action didn't finish."},
-			"team_id":                             schema.StringAttribute{Required: true, Description: "The ID of the team that owns the instance. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.", MarkdownDescription: "The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_postgres"}}},
+			"team_id":                             schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the team that owns the instance. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's team_id. Required when the provider has none. Can't be changed after the instance is created.", MarkdownDescription: "The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the instance is created.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_postgres"}}},
 			"term":                                schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString("monthly"), Description: "The billing term. On update, a new term starts at once, and billing ends the current one.\n\n- monthly: Billed each month.\n- annual: Paid for a year at a time.", MarkdownDescription: "The billing term. On update, a new term starts at once, and billing ends the current one.\n\n- `monthly`: Billed each month.\n- `annual`: Paid for a year at a time.", Validators: []validator.String{stringvalidator.OneOf("monthly", "annual")}},
 			"type":                                schema.StringAttribute{Required: true, Description: "The instance's type, such as PG1, which sets its size. Get the types via List PostgreSQL types (https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/).", MarkdownDescription: "The instance's type, such as `PG1`, which sets its size. Get the types via [List PostgreSQL types](https://betterstack.com/docs/cloud/api/postgres-types/list-postgres-types/)."},
 			"updated_at":                          schema.StringAttribute{Computed: true, Description: "When the instance was last updated."},
 			"usable_storage_gb":                   schema.Int64Attribute{Computed: true, Description: "The disk space for your data, in GiB."},
-			"users":                               schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true}, "username": schema.StringAttribute{Computed: true}, "default_user": schema.BoolAttribute{Computed: true}, "privileges": schema.MapAttribute{Computed: true, ElementType: types.StringType}, "created_at": schema.StringAttribute{Computed: true}}}, Description: "The instance's users. Add users via Create a PostgreSQL user (https://betterstack.com/docs/cloud/api/postgres-users/create-postgres-user/), and get a user's password via Get a PostgreSQL user's credentials (https://betterstack.com/docs/cloud/api/postgres-users/credentials-postgres-user/).", MarkdownDescription: "The instance's users. Add users via [Create a PostgreSQL user](https://betterstack.com/docs/cloud/api/postgres-users/create-postgres-user/), and get a user's password via [Get a PostgreSQL user's credentials](https://betterstack.com/docs/cloud/api/postgres-users/credentials-postgres-user/)."},
+			"users":                               schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true}, "username": schema.StringAttribute{Computed: true}, "default_user": schema.BoolAttribute{Computed: true}, "privileges": schema.MapAttribute{Computed: true, ElementType: types.StringType, Description: "The user's access to each database, as a database name mapped to none, read, read_write or all.", MarkdownDescription: "The user's access to each database, as a database name mapped to `none`, `read`, `read_write` or `all`."}, "created_at": schema.StringAttribute{Computed: true}}}, Description: "The instance's users. Add users via Create a PostgreSQL user (https://betterstack.com/docs/cloud/api/postgres-users/create-postgres-user/), and get a user's password via Get a PostgreSQL user's credentials (https://betterstack.com/docs/cloud/api/postgres-users/credentials-postgres-user/).", MarkdownDescription: "The instance's users. Add users via [Create a PostgreSQL user](https://betterstack.com/docs/cloud/api/postgres-users/create-postgres-user/), and get a user's password via [Get a PostgreSQL user's credentials](https://betterstack.com/docs/cloud/api/postgres-users/credentials-postgres-user/)."},
 			"work_mem_mb":                         schema.Int64Attribute{Optional: true, Computed: true, Default: int64default.StaticInt64(4), Description: "The memory each sort or hash operation can use, in MiB, from 1 to 256.", MarkdownDescription: "The memory each sort or hash operation can use, in MiB, from `1` to `256`."},
 		},
 	}
@@ -618,13 +625,13 @@ func (r *PostgresResource) body(ctx context.Context, m PostgresModel) map[string
 	}
 	if !m.TeamId.IsNull() && !m.TeamId.IsUnknown() {
 		body["team_id"] = m.TeamId.ValueString()
+	} else if team := r.client.tenants["team_id"]; team != "" {
+		body["team_id"] = team
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -656,12 +663,10 @@ func (r *PostgresResource) bodyForUpdate(ctx context.Context, m PostgresModel) m
 	if !m.Term.IsNull() && !m.Term.IsUnknown() {
 		body["term"] = m.Term.ValueString()
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -923,17 +928,15 @@ func populatePostgres(ctx context.Context, m *PostgresModel, attrs map[string]in
 	if v, ok := stringFromAPI(attrs["team_id"]); ok {
 		m.TeamId = types.StringValue(v)
 	}
-	if raw, ok := attrs["metadata"]; ok && raw != nil {
-		var prior interface{}
-		if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-			if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-				prior, _ = tftypesToAPI(tv)
+	if raw, ok := attrs["metadata"].(map[string]interface{}); ok {
+		vals := make(map[string]string, len(raw))
+		for k, e := range raw {
+			if ev, ok := stringFromAPI(e); ok {
+				vals[k] = ev
 			}
 		}
-		raw = mergeAPIRead(raw, prior, apiValueShape{})
-		if dv, err := types.DynamicType.ValueFromTerraform(ctx, dynamicFromAPI(raw)); err == nil {
-			m.Metadata = dv.(types.Dynamic)
-		}
+		mv, _ := types.MapValueFrom(ctx, types.StringType, vals)
+		m.Metadata = mv
 	}
 }
 
@@ -1032,6 +1035,8 @@ func (r *PostgresResource) Delete(ctx context.Context, req resource.DeleteReques
 var postgresKeptOnRemoval = []string{"engine_version", "firewall_ids", "metadata", "network_ids"}
 
 func (r *PostgresResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	refuseUnnamedTeam(ctx, req, resp, r.client, "postgres")
+	refuseMissingTeam(ctx, req, resp, r.client, "postgres")
 	refuseProtectedDestroy(ctx, req, resp, "postgres")
 	warnKeptOnRemoval(ctx, "betterstack_postgres", req, resp, postgresKeptOnRemoval)
 }

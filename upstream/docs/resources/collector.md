@@ -88,7 +88,7 @@ resource "betterstack_collector" "in_source_group" {
 - `id` (String) The ID of this collector.
 - `annotations` (Attributes) Log sampling and trace collection that Kubernetes annotations set. The collector uses these values instead of `configuration.services_options` and `configuration.namespaces_options`. Is `null` when no annotation sets either. (see [below for nested schema](#nestedatt--annotations))
 - `secret` (String, Sensitive) Secret the deployed collector authenticates with. Returned in every response. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
-- `status` (String) The collector's status, worked out from its hosts, one of `pending`, `up`, `degraded`, `unknown`, `partially_up`, `unsupported_version` or `down`.
+- `status` (String) The collector's status, one of `pending`, `up`, `degraded`, `unknown`, `partially_up`, `unsupported_version` or `down`.
 - `source_id` (String) ID of the source the collector sends data to.
 - `installation_guide_url` (String) Link to the installation guide for the collector's platform, with the install command that uses its `secret`.
 - `pinged_at` (String (RFC 3339)) When a host of the collector last checked in, or `null` when no host has checked in yet.

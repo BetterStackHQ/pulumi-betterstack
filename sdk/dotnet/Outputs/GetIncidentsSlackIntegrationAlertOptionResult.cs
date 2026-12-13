@@ -50,7 +50,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string TeamName;
         /// <summary>
-        /// Type of routing target. 'team': A team, notified through the channels turned on in this entry. 'policy': An escalation policy. 'escalation_policy': An escalation policy, the same as 'policy'.
+        /// Type of routing target. 'team': A team, notified through the channels turned on in this entry. 'policy': An escalation policy, which alerts through its own steps. 'escalation_policy': An escalation policy, the same as 'policy'.
         /// </summary>
         public readonly string Type;
 

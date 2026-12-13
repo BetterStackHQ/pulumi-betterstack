@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetScheduledSnapshot.Invoke(new()
         ///     {
-        ///         ServerId = "12345",
+        ///         ServerId = "7e297181-f678-4b87-a2cf-704540457066",
         ///     });
         /// 
         /// });
@@ -52,7 +52,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetScheduledSnapshot.Invoke(new()
         ///     {
-        ///         ServerId = "12345",
+        ///         ServerId = "7e297181-f678-4b87-a2cf-704540457066",
         ///     });
         /// 
         /// });
@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetScheduledSnapshot.Invoke(new()
         ///     {
-        ///         ServerId = "12345",
+        ///         ServerId = "7e297181-f678-4b87-a2cf-704540457066",
         ///     });
         /// 
         /// });

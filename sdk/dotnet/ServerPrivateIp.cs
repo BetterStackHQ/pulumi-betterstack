@@ -33,7 +33,7 @@ namespace Pulumi.BetterStack
     /// 
     ///     var exampleNetwork = new BetterStack.Network("example", new()
     ///     {
-    ///         Name = "example",
+    ///         Name = "internal",
     ///         IpPrefix = "10.0.0.0",
     ///         IpPrefixLength = 16,
     ///         TeamId = "t123",

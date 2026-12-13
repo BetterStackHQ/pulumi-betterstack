@@ -76,6 +76,7 @@ export interface GetHeartbeatResult {
     readonly teamWait: number;
     readonly updatedAt: string;
     readonly url: string;
+    readonly webUrl: string;
 }
 /**
  * A heartbeat watches a cron job or background service. Your job requests the heartbeat's URL on a schedule, and we alert you when a request doesn't arrive in time.

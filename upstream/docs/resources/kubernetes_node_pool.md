@@ -17,13 +17,13 @@ provider "betterstack" {
 }
 
 resource "betterstack_kubernetes_cluster" "example" {
-  name    = "example"
+  name    = "bookstore-k8s"
   team_id = "t123"
 }
 
 resource "betterstack_kubernetes_node_pool" "example" {
   kubernetes_cluster_id = betterstack_kubernetes_cluster.example.id
-  name                  = "example"
+  name                  = "workers"
   server_type           = "AM2"
 }
 ```
@@ -44,7 +44,7 @@ This object lives under a parent collection, so its parent is part of its addres
 ### Optional
 
 - `node_count` (Number) How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to `1`.
-- `labels` (Dynamic, Computed) The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
+- `labels` (Map of String, Computed) The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
 - `taints` (Attributes List, Computed) The Kubernetes taints of the workers, or an empty list when there are none. (see [below for nested schema](#nestedatt--taints))
 
 ### Read-Only
@@ -53,7 +53,7 @@ This object lives under a parent collection, so its parent is part of its addres
 - `id` (String) The node pool's ID, a UUID.
 - `status` (String) The node pool's state. The node pool is ready when the cluster is `running` and every worker of the node pool is `ready`.
   - `active`: The node pool isn't changing size. The node pool's workers can still be joining or being replaced.
-  - `scaling`: We're adding or removing workers to reach `node_count`. Scaling happens after you change `node_count`, or when the node pool has more or fewer workers than `node_count`.
+  - `scaling`: We're adding or removing workers to reach `node_count`.
   - `deleting`: We're removing the node pool.
   - `destroyed`: The node pool is deleted.
 - `status_message` (String) Why the node pool has fewer workers than `node_count`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. `null` again once the node pool reaches `node_count`.

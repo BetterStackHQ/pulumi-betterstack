@@ -50,7 +50,7 @@ export interface GetPlacementGroupResult {
     /**
      * Your own tags, as string keys and values. At most 10.
      */
-    readonly metadata: any;
+    readonly metadata: {[key: string]: string};
     /**
      * The group's name.
      */

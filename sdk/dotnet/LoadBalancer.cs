@@ -24,7 +24,7 @@ namespace Pulumi.BetterStack
     /// {
     ///     var example = new BetterStack.LoadBalancer("example", new()
     ///     {
-    ///         Name = "example",
+    ///         Name = "web-balancer",
     ///         Type = "LB1",
     ///         TeamId = "t123",
     ///     });
@@ -71,7 +71,7 @@ namespace Pulumi.BetterStack
         /// Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
         /// </summary>
         [Output("metadata")]
-        public Output<object> Metadata { get; private set; } = null!;
+        public Output<ImmutableDictionary<string, string>> Metadata { get; private set; } = null!;
 
         /// <summary>
         /// The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
@@ -122,7 +122,7 @@ namespace Pulumi.BetterStack
         public Output<ImmutableArray<Outputs.LoadBalancerTargetSummary>> Targets { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the load balancer. Can't be changed after the load balancer is created.
+        /// The ID of the team that owns the load balancer. Defaults to the provider's `TeamId`. Required when the provider has none. Can't be changed after the load balancer is created.
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
@@ -210,11 +210,17 @@ namespace Pulumi.BetterStack
             set => _firewallIds = value;
         }
 
+        [Input("metadata")]
+        private InputMap<string>? _metadata;
+
         /// <summary>
         /// Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
         /// </summary>
-        [Input("metadata")]
-        public Input<object>? Metadata { get; set; }
+        public InputMap<string> Metadata
+        {
+            get => _metadata ?? (_metadata = new InputMap<string>());
+            set => _metadata = value;
+        }
 
         /// <summary>
         /// The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
@@ -235,10 +241,10 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The ID of the team that owns the load balancer. Can't be changed after the load balancer is created.
+        /// The ID of the team that owns the load balancer. Defaults to the provider's `TeamId`. Required when the provider has none. Can't be changed after the load balancer is created.
         /// </summary>
-        [Input("teamId", required: true)]
-        public Input<string> TeamId { get; set; } = null!;
+        [Input("teamId")]
+        public Input<string>? TeamId { get; set; }
 
         /// <summary>
         /// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
@@ -290,11 +296,17 @@ namespace Pulumi.BetterStack
             set => _firewallIds = value;
         }
 
+        [Input("metadata")]
+        private InputMap<string>? _metadata;
+
         /// <summary>
         /// Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
         /// </summary>
-        [Input("metadata")]
-        public Input<object>? Metadata { get; set; }
+        public InputMap<string> Metadata
+        {
+            get => _metadata ?? (_metadata = new InputMap<string>());
+            set => _metadata = value;
+        }
 
         /// <summary>
         /// The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
@@ -375,7 +387,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The ID of the team that owns the load balancer. Can't be changed after the load balancer is created.
+        /// The ID of the team that owns the load balancer. Defaults to the provider's `TeamId`. Required when the provider has none. Can't be changed after the load balancer is created.
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }

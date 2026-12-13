@@ -11,8 +11,8 @@ import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import java.lang.Boolean;
-import java.lang.Object;
 import java.lang.String;
+import java.util.Map;
 import javax.annotation.Nullable;
 
 /**
@@ -45,14 +45,14 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var example = new Postgres("example", PostgresArgs.builder()
- *             .name("example")
+ *             .name("web-pgdb")
  *             .type("PG1")
  *             .teamId("t123")
  *             .build());
  * 
  *         var examplePostgresUser = new PostgresUser("examplePostgresUser", PostgresUserArgs.builder()
  *             .postgresId(example.id())
- *             .username("example")
+ *             .username("reporting")
  *             .build());
  * 
  *     }
@@ -119,14 +119,14 @@ public class PostgresUser extends com.pulumi.resources.CustomResource {
      * The user&#39;s access to each database, as an object that maps a database name to an access level, such as `{&#34;appdb&#34;: &#39;read_write&#39;}`. A database that isn&#39;t in the object gets no access. &#39;read&#39; can read the tables in the &#39;public&#39; schema. &#39;read_write&#39; can also add, change and delete rows and run functions, but can&#39;t create tables. &#39;all&#39; can also create tables and schemas and maintain them, such as with `VACUUM`. &#39;none&#39; gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user&#39;s access to every database.
      * 
      */
-    @Export(name="privileges", refs={Object.class}, tree="[0]")
-    private Output<Object> privileges;
+    @Export(name="privileges", refs={Map.class,String.class}, tree="[0,1,1]")
+    private Output<Map<String,String>> privileges;
 
     /**
      * @return The user&#39;s access to each database, as an object that maps a database name to an access level, such as `{&#34;appdb&#34;: &#39;read_write&#39;}`. A database that isn&#39;t in the object gets no access. &#39;read&#39; can read the tables in the &#39;public&#39; schema. &#39;read_write&#39; can also add, change and delete rows and run functions, but can&#39;t create tables. &#39;all&#39; can also create tables and schemas and maintain them, such as with `VACUUM`. &#39;none&#39; gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user&#39;s access to every database.
      * 
      */
-    public Output<Object> privileges() {
+    public Output<Map<String,String>> privileges() {
         return this.privileges;
     }
     /**

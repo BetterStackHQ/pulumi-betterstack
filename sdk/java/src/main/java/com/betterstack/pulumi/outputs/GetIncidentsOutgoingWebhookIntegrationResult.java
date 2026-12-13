@@ -29,7 +29,7 @@ public final class GetIncidentsOutgoingWebhookIntegrationResult {
      */
     private String id;
     /**
-     * @return How the `$METADATA` variables in the URL and `bodyTemplate` render. &#39;v2&#39;: Renders `$METADATA.&lt;key&gt;` as the key&#39;s last plain-text value. &#39;v3&#39;: Renders `$METADATA.&lt;key&gt;` as all the key&#39;s values joined by commas. `$METADATA_ARRAY` and `$METADATA.&lt;key&gt;.values` list each value with its type.
+     * @return How metadata, and team and user IDs, render in the URL, in `bodyTemplate` and in the body sent without a template. &#39;v2&#39;: Renders `$METADATA.&lt;key&gt;` as the key&#39;s last plain-text value. &#39;v3&#39;: Renders `$METADATA.&lt;key&gt;` as all the key&#39;s values joined by commas. `$METADATA_ARRAY` and `$METADATA.&lt;key&gt;.values` list each value with its type. &#39;v4&#39;: Renders metadata as &#39;v3&#39; does, with team and user IDs you can send to the API. A team is &#39;t123&#39; and a user is &#39;u123&#39; in `$TEAM_ID`, metadata values, and a comment&#39;s author and mentions, also in the body sent without a template.
      * 
      */
     private String metadataApiVersion;
@@ -69,7 +69,7 @@ public final class GetIncidentsOutgoingWebhookIntegrationResult {
      */
     private Boolean onIncidentStarted;
     /**
-     * @return Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429.
+     * @return Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL keeps refusing webhooks or says it&#39;s gone.
      * 
      */
     private Boolean paused;
@@ -117,7 +117,7 @@ public final class GetIncidentsOutgoingWebhookIntegrationResult {
         return this.id;
     }
     /**
-     * @return How the `$METADATA` variables in the URL and `bodyTemplate` render. &#39;v2&#39;: Renders `$METADATA.&lt;key&gt;` as the key&#39;s last plain-text value. &#39;v3&#39;: Renders `$METADATA.&lt;key&gt;` as all the key&#39;s values joined by commas. `$METADATA_ARRAY` and `$METADATA.&lt;key&gt;.values` list each value with its type.
+     * @return How metadata, and team and user IDs, render in the URL, in `bodyTemplate` and in the body sent without a template. &#39;v2&#39;: Renders `$METADATA.&lt;key&gt;` as the key&#39;s last plain-text value. &#39;v3&#39;: Renders `$METADATA.&lt;key&gt;` as all the key&#39;s values joined by commas. `$METADATA_ARRAY` and `$METADATA.&lt;key&gt;.values` list each value with its type. &#39;v4&#39;: Renders metadata as &#39;v3&#39; does, with team and user IDs you can send to the API. A team is &#39;t123&#39; and a user is &#39;u123&#39; in `$TEAM_ID`, metadata values, and a comment&#39;s author and mentions, also in the body sent without a template.
      * 
      */
     public String metadataApiVersion() {
@@ -173,7 +173,7 @@ public final class GetIncidentsOutgoingWebhookIntegrationResult {
         return this.onIncidentStarted;
     }
     /**
-     * @return Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429.
+     * @return Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL keeps refusing webhooks or says it&#39;s gone.
      * 
      */
     public Boolean paused() {

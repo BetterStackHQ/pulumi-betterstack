@@ -24,8 +24,8 @@ namespace Pulumi.BetterStack
     /// {
     ///     var example = new BetterStack.Webhook("example", new()
     ///     {
-    ///         Name = "example",
-    ///         Url = "https://example.com",
+    ///         Name = "prod-events",
+    ///         Url = "https://hooks.example.com/cloud",
     ///         WebhookTypes = new[]
     ///         {
     ///             "server",
@@ -35,8 +35,6 @@ namespace Pulumi.BetterStack
     /// 
     /// });
     /// ```
-    /// 
-    /// &gt; The servers behind managed services, such as a MySQL instance's nodes, send no notifications.
     /// 
     /// ## Import
     /// 
@@ -80,7 +78,7 @@ namespace Pulumi.BetterStack
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        /// The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `TeamId`. Required when the provider has none.
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
@@ -98,7 +96,7 @@ namespace Pulumi.BetterStack
         public Output<string> Url { get; private set; } = null!;
 
         /// <summary>
-        /// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
+        /// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka', 'object_proxy', 'sandbox', 'sandbox_snapshot' and 'sandbox_secret'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
         /// </summary>
         [Output("webhookTypes")]
         public Output<ImmutableArray<string>> WebhookTypes { get; private set; } = null!;
@@ -167,10 +165,10 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.WebhookStatus>? Status { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        /// The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `TeamId`. Required when the provider has none.
         /// </summary>
-        [Input("teamId", required: true)]
-        public Input<string> TeamId { get; set; } = null!;
+        [Input("teamId")]
+        public Input<string>? TeamId { get; set; }
 
         /// <summary>
         /// The URL we send notifications to. Use an HTTPS URL to protect what the notifications contain. To check that the URL receives notifications, use [Test a webhook](https://betterstack.com/docs/cloud/api/webhooks/test-webhook/).
@@ -182,7 +180,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _webhookTypes;
 
         /// <summary>
-        /// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
+        /// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka', 'object_proxy', 'sandbox', 'sandbox_snapshot' and 'sandbox_secret'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
         /// </summary>
         public InputList<string> WebhookTypes
         {
@@ -239,7 +237,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.WebhookStatus>? Status { get; set; }
 
         /// <summary>
-        /// The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        /// The ID of the team that owns the webhook. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `TeamId`. Required when the provider has none.
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }
@@ -260,7 +258,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _webhookTypes;
 
         /// <summary>
-        /// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka' and 'object_proxy'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
+        /// The kinds of resources we notify about. Accepts 'server', 'snapshot', 'reserved_ip', 'network', 'firewall', 'ssh_key', 'placement_group', 'scheduled_snapshot', 'load_balancer', 'certificate', 'volume', 'volume_snapshot', 'scheduled_volume_snapshot', 'valkey', 'mysql', 'postgres', 'clickhouse', 'kafka', 'object_proxy', 'sandbox', 'sandbox_snapshot' and 'sandbox_secret'. 'object_proxy' covers object caches. A notification names its kind in its 'object' field.
         /// </summary>
         public InputList<string> WebhookTypes
         {

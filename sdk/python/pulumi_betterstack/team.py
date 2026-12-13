@@ -37,7 +37,7 @@ class TeamArgs:
         :param pulumi.Input[_builtins.str] name: The team's name. Must be unique in the organization, ignoring letter case.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] incident_grouping_metadata_scope: Metadata keys whose values must match for incidents to be grouped. New teams start with `["Origin"]`. null groups the same way as `["Origin"]`. Defaults to `["Origin"]`.
-        :param pulumi.Input[_builtins.int] incident_grouping_period: Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
+        :param pulumi.Input[_builtins.int] incident_grouping_period: Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. Defaults to '300'. Defaults to '300'.
         :param pulumi.Input[_builtins.str] logo_remote_url: The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
         :param pulumi.Input[_builtins.bool] notify_about_all_incidents_in_a_group: Whether every incident in a group alerts, rather than only the first. New teams start at true. Defaults to true.
         :param pulumi.Input[_builtins.bool] on_call_reminder_email: Send on-call reminders by e-mail. New teams start at true.
@@ -111,7 +111,7 @@ class TeamArgs:
     @pulumi.getter(name="incidentGroupingPeriod")
     def incident_grouping_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
+        Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. Defaults to '300'. Defaults to '300'.
         """
         return pulumi.get(self, "incident_grouping_period")
 
@@ -240,7 +240,7 @@ class _TeamState:
         :param pulumi.Input[_builtins.str] created_at: When the team was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] incident_grouping_metadata_scope: Metadata keys whose values must match for incidents to be grouped. New teams start with `["Origin"]`. null groups the same way as `["Origin"]`. Defaults to `["Origin"]`.
-        :param pulumi.Input[_builtins.int] incident_grouping_period: Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
+        :param pulumi.Input[_builtins.int] incident_grouping_period: Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. Defaults to '300'. Defaults to '300'.
         :param pulumi.Input[_builtins.str] logo_remote_url: The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
         :param pulumi.Input[_builtins.str] name: The team's name. Must be unique in the organization, ignoring letter case.
         :param pulumi.Input[_builtins.bool] notify_about_all_incidents_in_a_group: Whether every incident in a group alerts, rather than only the first. New teams start at true. Defaults to true.
@@ -324,7 +324,7 @@ class _TeamState:
     @pulumi.getter(name="incidentGroupingPeriod")
     def incident_grouping_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
+        Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. Defaults to '300'. Defaults to '300'.
         """
         return pulumi.get(self, "incident_grouping_period")
 
@@ -532,8 +532,6 @@ class Team(pulumi.CustomResource):
 
         > A team's `id` is a string with a 't' prefix, such as `"t123"`, the same form the other Better Stack APIs use for 'team_id'.
 
-        > When a change's incident settings are refused, nothing changes. When a new team's incident settings are refused, the team isn't created.
-
         ## Import
 
         Import an existing team by its ID. Get the ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
@@ -547,7 +545,7 @@ class Team(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] incident_grouping_metadata_scope: Metadata keys whose values must match for incidents to be grouped. New teams start with `["Origin"]`. null groups the same way as `["Origin"]`. Defaults to `["Origin"]`.
-        :param pulumi.Input[_builtins.int] incident_grouping_period: Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
+        :param pulumi.Input[_builtins.int] incident_grouping_period: Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. Defaults to '300'. Defaults to '300'.
         :param pulumi.Input[_builtins.str] logo_remote_url: The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
         :param pulumi.Input[_builtins.str] name: The team's name. Must be unique in the organization, ignoring letter case.
         :param pulumi.Input[_builtins.bool] notify_about_all_incidents_in_a_group: Whether every incident in a group alerts, rather than only the first. New teams start at true. Defaults to true.
@@ -611,8 +609,6 @@ class Team(pulumi.CustomResource):
         > The 'logo_url' and `logo_remote_url` attributes must be absolute URLs, or the change is refused. A URL that redirects isn't followed.
 
         > A team's `id` is a string with a 't' prefix, such as `"t123"`, the same form the other Better Stack APIs use for 'team_id'.
-
-        > When a change's incident settings are refused, nothing changes. When a new team's incident settings are refused, the team isn't created.
 
         ## Import
 
@@ -711,7 +707,7 @@ class Team(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: When the team was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this team is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] incident_grouping_metadata_scope: Metadata keys whose values must match for incidents to be grouped. New teams start with `["Origin"]`. null groups the same way as `["Origin"]`. Defaults to `["Origin"]`.
-        :param pulumi.Input[_builtins.int] incident_grouping_period: Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
+        :param pulumi.Input[_builtins.int] incident_grouping_period: Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. Defaults to '300'. Defaults to '300'.
         :param pulumi.Input[_builtins.str] logo_remote_url: The URL the team's logo was fetched from. Accepts an image URL, and we fetch the logo from it. Remove the argument to remove the logo.
         :param pulumi.Input[_builtins.str] name: The team's name. Must be unique in the organization, ignoring letter case.
         :param pulumi.Input[_builtins.bool] notify_about_all_incidents_in_a_group: Whether every incident in a group alerts, rather than only the first. New teams start at true. Defaults to true.
@@ -773,7 +769,7 @@ class Team(pulumi.CustomResource):
     @pulumi.getter(name="incidentGroupingPeriod")
     def incident_grouping_period(self) -> pulumi.Output[_builtins.int]:
         """
-        Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'. Defaults to '300'.
+        Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. Defaults to '300'. Defaults to '300'.
         """
         return pulumi.get(self, "incident_grouping_period")
 

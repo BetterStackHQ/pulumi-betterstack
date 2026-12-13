@@ -19,7 +19,7 @@ provider "betterstack" {
 }
 
 resource "betterstack_mysql" "example" {
-  name    = "example"
+  name    = "web-db"
   type    = "MY1"
   team_id = "t123"
 }
@@ -31,7 +31,6 @@ resource "betterstack_mysql" "example" {
 
 - `name` (String) The instance's name, at most 255 characters. Must be unique among your organization's MySQL instances that aren't `destroyed` or `failed`.
 - `type` (String) The instance's type, such as `MY1`, which sets its size. Get the types via [List MySQL types](https://betterstack.com/docs/cloud/api/mysql-types/list-mysql-types/).
-- `team_id` (String, Forces replacement) The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can't be changed after the instance is created.
 
 ### Optional
 
@@ -48,7 +47,8 @@ resource "betterstack_mysql" "example" {
 - `term` (String) The billing term. On update, a new term starts at once, and billing ends the current one. Defaults to `monthly`.
   - `monthly`: Billed each month.
   - `annual`: Paid for a year at a time.
-- `metadata` (Dynamic, Computed) Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
+- `team_id` (String, Forces replacement) The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the instance is created.
+- `metadata` (Map of String, Computed) Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
 
 ### Read-Only
 

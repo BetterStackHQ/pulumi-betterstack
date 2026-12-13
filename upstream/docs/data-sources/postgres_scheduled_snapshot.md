@@ -35,7 +35,7 @@ data "betterstack_postgres_scheduled_snapshot" "example" {
 ### Read-Only
 
 - `id` (String) The schedule's ID, a UUID.
-- `server_id` (String) The ID of the server that runs the instance's primary. Changes when the instance fails over.
+- `server_id` (String) The ID of the server the schedule's snapshots are taken from.
 - `frequency` (String) How often we create a snapshot. A `monthly` schedule follows calendar months. Valid values: `hourly`, `daily`, `weekly`, `monthly`.
 - `last_run_at` (String (RFC 3339)) When the schedule last ran, or `null` until the schedule first runs.
 - `created_at` (String (RFC 3339)) When the schedule was created.

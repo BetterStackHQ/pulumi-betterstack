@@ -31,7 +31,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			example, err := betterstack.NewKafka(ctx, "example", &betterstack.KafkaArgs{
-//				Name:   pulumi.String("example"),
+//				Name:   pulumi.String("events-stream"),
 //				Type:   pulumi.String("KA1"),
 //				TeamId: pulumi.String("t123"),
 //			})
@@ -40,7 +40,7 @@ import (
 //			}
 //			_, err = betterstack.NewKafkaTopic(ctx, "example", &betterstack.KafkaTopicArgs{
 //				KafkaId: example.ID(),
-//				Name:    pulumi.String("example"),
+//				Name:    pulumi.String("orders"),
 //			})
 //			if err != nil {
 //				return err
@@ -63,7 +63,7 @@ import (
 type KafkaTopic struct {
 	pulumi.CustomResourceState
 
-	// The most disk space the topic can use on each broker, in bytes. The budget is `partitions` times `retentionBytes`, plus one segment for each partition.
+	// The most disk space the topic can use on each broker, in bytes.
 	BudgetBytes pulumi.IntOutput `pulumi:"budgetBytes"`
 	// How Kafka removes old messages. 'delete': Deletes messages older than the retention time or past the retention size. 'compact': Keeps only the latest message for each key. 'compact_delete': Keeps only the latest message for each key, and also deletes messages past retention. Kafka calls it `compact,delete`.
 	CleanupPolicy pulumi.StringOutput `pulumi:"cleanupPolicy"`
@@ -125,7 +125,7 @@ func GetKafkaTopic(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering KafkaTopic resources.
 type kafkaTopicState struct {
-	// The most disk space the topic can use on each broker, in bytes. The budget is `partitions` times `retentionBytes`, plus one segment for each partition.
+	// The most disk space the topic can use on each broker, in bytes.
 	BudgetBytes *int `pulumi:"budgetBytes"`
 	// How Kafka removes old messages. 'delete': Deletes messages older than the retention time or past the retention size. 'compact': Keeps only the latest message for each key. 'compact_delete': Keeps only the latest message for each key, and also deletes messages past retention. Kafka calls it `compact,delete`.
 	CleanupPolicy *string `pulumi:"cleanupPolicy"`
@@ -152,7 +152,7 @@ type kafkaTopicState struct {
 }
 
 type KafkaTopicState struct {
-	// The most disk space the topic can use on each broker, in bytes. The budget is `partitions` times `retentionBytes`, plus one segment for each partition.
+	// The most disk space the topic can use on each broker, in bytes.
 	BudgetBytes pulumi.IntPtrInput
 	// How Kafka removes old messages. 'delete': Deletes messages older than the retention time or past the retention size. 'compact': Keeps only the latest message for each key. 'compact_delete': Keeps only the latest message for each key, and also deletes messages past retention. Kafka calls it `compact,delete`.
 	CleanupPolicy pulumi.StringPtrInput
@@ -308,7 +308,7 @@ func (o KafkaTopicOutput) ToKafkaTopicOutputWithContext(ctx context.Context) Kaf
 	return o
 }
 
-// The most disk space the topic can use on each broker, in bytes. The budget is `partitions` times `retentionBytes`, plus one segment for each partition.
+// The most disk space the topic can use on each broker, in bytes.
 func (o KafkaTopicOutput) BudgetBytes() pulumi.IntOutput {
 	return o.ApplyT(func(v *KafkaTopic) pulumi.IntOutput { return v.BudgetBytes }).(pulumi.IntOutput)
 }

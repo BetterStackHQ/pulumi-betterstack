@@ -61,7 +61,7 @@ export interface GetServerResult {
     readonly image: string;
     readonly ipAddresses: outputs.GetServerIpAddress[];
     readonly lock: outputs.GetServerLock;
-    readonly metadata: any;
+    readonly metadata: {[key: string]: string};
     readonly name: string;
     readonly nestedVirtualization: boolean;
     readonly networkIds: string[];

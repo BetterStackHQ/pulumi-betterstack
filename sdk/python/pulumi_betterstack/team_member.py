@@ -117,7 +117,8 @@ class _TeamMemberState:
                  mobile_app_platforms: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  role: pulumi.Input[Optional[Union[_builtins.str, 'TeamMemberRole']]] = None,
                  role_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 team_id: pulumi.Input[Optional[_builtins.str]] = None):
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 time_zone: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering TeamMember resources.
 
@@ -131,6 +132,7 @@ class _TeamMemberState:
         :param pulumi.Input[Union[_builtins.str, 'TeamMemberRole']] role: The member's built-in role in this team. A user can have a different role in each team. null on an invitation to a custom role. With neither `role` nor `role_id`, an invitation gets the responder role. 'admin': Can access every feature in every team, including billing, organization settings and API tokens. The API never assigns it. 'billing_admin': Can manage subscriptions, invoices and payment settings for the whole organization, without access to operational features. 'team_lead': Can access monitors, incidents, on-call, status pages, telemetry and AI SRE, invite team members and change their roles. 'responder': Can access monitors, incidents, on-call, status pages, telemetry and AI SRE, and invite team members. 'member': Can access sources, Live tail, dashboards, error tracking, session replays and AI SRE, without monitors, incidents or on-call. 'custom': The member has a custom role. Assign one with `role_id` instead.
         :param pulumi.Input[_builtins.str] role_id: ID of the member's role, or of the role an invitation gives, custom roles included. Get the IDs via [List roles](https://betterstack.com/docs/uptime/api/roles/list/). When `role` is also given, both must name the same role.
         :param pulumi.Input[_builtins.str] team_id: Team the membership is in, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
+        :param pulumi.Input[_builtins.str] time_zone: The member's time zone as an IANA name, such as `Europe/Prague`, or null when it isn't known. Absent on a pending invitation.
         """
         if created_at is not None:
             pulumi.set(__self__, "created_at", created_at)
@@ -152,6 +154,8 @@ class _TeamMemberState:
             pulumi.set(__self__, "role_id", role_id)
         if team_id is not None:
             pulumi.set(__self__, "team_id", team_id)
+        if time_zone is not None:
+            pulumi.set(__self__, "time_zone", time_zone)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -272,6 +276,18 @@ class _TeamMemberState:
     @team_id.setter
     def team_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "team_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="timeZone")
+    def time_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The member's time zone as an IANA name, such as `Europe/Prague`, or null when it isn't known. Absent on a pending invitation.
+        """
+        return pulumi.get(self, "time_zone")
+
+    @time_zone.setter
+    def time_zone(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "time_zone", value)
 
 
 @pulumi.type_token("betterstack:index/teamMember:TeamMember")
@@ -439,6 +455,7 @@ class TeamMember(pulumi.CustomResource):
             __props__.__dict__["invited_at"] = None
             __props__.__dict__["last_name"] = None
             __props__.__dict__["mobile_app_platforms"] = None
+            __props__.__dict__["time_zone"] = None
         super(TeamMember, __self__).__init__(
             'betterstack:index/teamMember:TeamMember',
             resource_name,
@@ -458,7 +475,8 @@ class TeamMember(pulumi.CustomResource):
             mobile_app_platforms: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             role: pulumi.Input[Optional[Union[_builtins.str, 'TeamMemberRole']]] = None,
             role_id: pulumi.Input[Optional[_builtins.str]] = None,
-            team_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'TeamMember':
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            time_zone: pulumi.Input[Optional[_builtins.str]] = None) -> 'TeamMember':
         """
         Get an existing TeamMember resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -476,6 +494,7 @@ class TeamMember(pulumi.CustomResource):
         :param pulumi.Input[Union[_builtins.str, 'TeamMemberRole']] role: The member's built-in role in this team. A user can have a different role in each team. null on an invitation to a custom role. With neither `role` nor `role_id`, an invitation gets the responder role. 'admin': Can access every feature in every team, including billing, organization settings and API tokens. The API never assigns it. 'billing_admin': Can manage subscriptions, invoices and payment settings for the whole organization, without access to operational features. 'team_lead': Can access monitors, incidents, on-call, status pages, telemetry and AI SRE, invite team members and change their roles. 'responder': Can access monitors, incidents, on-call, status pages, telemetry and AI SRE, and invite team members. 'member': Can access sources, Live tail, dashboards, error tracking, session replays and AI SRE, without monitors, incidents or on-call. 'custom': The member has a custom role. Assign one with `role_id` instead.
         :param pulumi.Input[_builtins.str] role_id: ID of the member's role, or of the role an invitation gives, custom roles included. Get the IDs via [List roles](https://betterstack.com/docs/uptime/api/roles/list/). When `role` is also given, both must name the same role.
         :param pulumi.Input[_builtins.str] team_id: Team the membership is in, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
+        :param pulumi.Input[_builtins.str] time_zone: The member's time zone as an IANA name, such as `Europe/Prague`, or null when it isn't known. Absent on a pending invitation.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -491,6 +510,7 @@ class TeamMember(pulumi.CustomResource):
         __props__.__dict__["role"] = role
         __props__.__dict__["role_id"] = role_id
         __props__.__dict__["team_id"] = team_id
+        __props__.__dict__["time_zone"] = time_zone
         return TeamMember(resource_name, opts=opts, __props__=__props__)
 
     @_builtins.property
@@ -572,4 +592,12 @@ class TeamMember(pulumi.CustomResource):
         Team the membership is in, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         """
         return pulumi.get(self, "team_id")
+
+    @_builtins.property
+    @pulumi.getter(name="timeZone")
+    def time_zone(self) -> pulumi.Output[_builtins.str]:
+        """
+        The member's time zone as an IANA name, such as `Europe/Prague`, or null when it isn't known. Absent on a pending invitation.
+        """
+        return pulumi.get(self, "time_zone")
 

@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetClickHouse(ctx, &betterstack.LookupClickHouseArgs{
-//				Name: pulumi.StringRef("example"),
+//				Name: pulumi.StringRef("web-analytics"),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -70,7 +70,7 @@ type LookupClickHouseResult struct {
 	LatestSnapshotAt        string                `pulumi:"latestSnapshotAt"`
 	MaxConcurrentQueries    int                   `pulumi:"maxConcurrentQueries"`
 	Members                 []GetClickHouseMember `pulumi:"members"`
-	Metadata                interface{}           `pulumi:"metadata"`
+	Metadata                map[string]string     `pulumi:"metadata"`
 	Name                    string                `pulumi:"name"`
 	NetworkIds              []string              `pulumi:"networkIds"`
 	PublicAccess            bool                  `pulumi:"publicAccess"`
@@ -159,8 +159,8 @@ func (o LookupClickHouseResultOutput) Members() GetClickHouseMemberArrayOutput {
 	return o.ApplyT(func(v LookupClickHouseResult) []GetClickHouseMember { return v.Members }).(GetClickHouseMemberArrayOutput)
 }
 
-func (o LookupClickHouseResultOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v LookupClickHouseResult) interface{} { return v.Metadata }).(pulumi.AnyOutput)
+func (o LookupClickHouseResultOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupClickHouseResult) map[string]string { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 func (o LookupClickHouseResultOutput) Name() pulumi.StringOutput {

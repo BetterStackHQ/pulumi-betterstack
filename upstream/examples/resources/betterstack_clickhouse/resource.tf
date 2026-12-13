@@ -3,7 +3,7 @@ provider "betterstack" {
 }
 
 resource "betterstack_clickhouse" "example" {
-  name    = "example"
+  name    = "web-analytics"
   type    = "CH1"
   team_id = "t123"
 }

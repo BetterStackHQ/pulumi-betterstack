@@ -68,7 +68,7 @@ type LookupPostgresUserResult struct {
 	// The ID of the PostgreSQL instance. Changing it replaces the resource.
 	PostgresId string `pulumi:"postgresId"`
 	// The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access.
-	Privileges interface{} `pulumi:"privileges"`
+	Privileges map[string]string `pulumi:"privileges"`
 	// The user's name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore.
 	Username string `pulumi:"username"`
 }
@@ -126,8 +126,8 @@ func (o LookupPostgresUserResultOutput) PostgresId() pulumi.StringOutput {
 }
 
 // The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access.
-func (o LookupPostgresUserResultOutput) Privileges() pulumi.AnyOutput {
-	return o.ApplyT(func(v LookupPostgresUserResult) interface{} { return v.Privileges }).(pulumi.AnyOutput)
+func (o LookupPostgresUserResultOutput) Privileges() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupPostgresUserResult) map[string]string { return v.Privileges }).(pulumi.StringMapOutput)
 }
 
 // The user's name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore.

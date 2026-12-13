@@ -58,17 +58,17 @@ type SshKey struct {
 
 	// When the key was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
-	// The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+	// The type of the key, such as `ssh-ed25519`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
 	KeyType pulumi.StringOutput `pulumi:"keyType"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-	Metadata pulumi.AnyOutput `pulumi:"metadata"`
+	Metadata pulumi.StringMapOutput `pulumi:"metadata"`
 	// One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
 	PublicKey pulumi.StringOutput `pulumi:"publicKey"`
 	// The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
 	ServerIds pulumi.StringArrayOutput `pulumi:"serverIds"`
 	// The key's name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's `slug` stays taken until the key is removed from every zone.
 	Slug pulumi.StringOutput `pulumi:"slug"`
-	// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// When the key was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -86,9 +86,6 @@ func NewSshKey(ctx *pulumi.Context,
 	}
 	if args.Slug == nil {
 		return nil, errors.New("invalid value for required argument 'Slug'")
-	}
-	if args.TeamId == nil {
-		return nil, errors.New("invalid value for required argument 'TeamId'")
 	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource SshKey
@@ -115,17 +112,17 @@ func GetSshKey(ctx *pulumi.Context,
 type sshKeyState struct {
 	// When the key was created.
 	CreatedAt *string `pulumi:"createdAt"`
-	// The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+	// The type of the key, such as `ssh-ed25519`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
 	KeyType *string `pulumi:"keyType"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
 	PublicKey *string `pulumi:"publicKey"`
 	// The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
 	ServerIds []string `pulumi:"serverIds"`
 	// The key's name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's `slug` stays taken until the key is removed from every zone.
 	Slug *string `pulumi:"slug"`
-	// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId *string `pulumi:"teamId"`
 	// When the key was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -134,17 +131,17 @@ type sshKeyState struct {
 type SshKeyState struct {
 	// When the key was created.
 	CreatedAt pulumi.StringPtrInput
-	// The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+	// The type of the key, such as `ssh-ed25519`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
 	KeyType pulumi.StringPtrInput
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
 	PublicKey pulumi.StringPtrInput
 	// The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
 	ServerIds pulumi.StringArrayInput
 	// The key's name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's `slug` stays taken until the key is removed from every zone.
 	Slug pulumi.StringPtrInput
-	// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId pulumi.StringPtrInput
 	// When the key was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -156,29 +153,29 @@ func (SshKeyState) ElementType() reflect.Type {
 
 type sshKeyArgs struct {
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
 	PublicKey string `pulumi:"publicKey"`
 	// The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
 	ServerIds []string `pulumi:"serverIds"`
 	// The key's name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's `slug` stays taken until the key is removed from every zone.
 	Slug string `pulumi:"slug"`
-	// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-	TeamId string `pulumi:"teamId"`
+	// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
+	TeamId *string `pulumi:"teamId"`
 }
 
 // The set of arguments for constructing a SshKey resource.
 type SshKeyArgs struct {
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
 	PublicKey pulumi.StringInput
 	// The IDs of the servers to add the new key to, at most 100, in any zone. Only running servers get the key. The key is created even when a server can't get it. Better Stack never returns it, so Pulumi keeps the value you set.
 	ServerIds pulumi.StringArrayInput
 	// The key's name. Must be unique in its team, up to 255 characters long, and start and end with a letter or digit. Dots, hyphens and underscores are allowed in between. A deleted key's `slug` stays taken until the key is removed from every zone.
 	Slug pulumi.StringInput
-	// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-	TeamId pulumi.StringInput
+	// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
+	TeamId pulumi.StringPtrInput
 }
 
 func (SshKeyArgs) ElementType() reflect.Type {
@@ -273,14 +270,14 @@ func (o SshKeyOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *SshKey) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// The type of the key, such as `ssh-ed25519`, which is the first word of `publicKey`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
+// The type of the key, such as `ssh-ed25519`. A server accepts the key only when its image lists the type in 'ssh_key_types'.
 func (o SshKeyOutput) KeyType() pulumi.StringOutput {
 	return o.ApplyT(func(v *SshKey) pulumi.StringOutput { return v.KeyType }).(pulumi.StringOutput)
 }
 
 // Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-func (o SshKeyOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v *SshKey) pulumi.AnyOutput { return v.Metadata }).(pulumi.AnyOutput)
+func (o SshKeyOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *SshKey) pulumi.StringMapOutput { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 // One OpenSSH public key, such as the contents of a `.pub` file. Never send a private key. Can't be changed after the key is created.
@@ -298,7 +295,7 @@ func (o SshKeyOutput) Slug() pulumi.StringOutput {
 	return o.ApplyT(func(v *SshKey) pulumi.StringOutput { return v.Slug }).(pulumi.StringOutput)
 }
 
-// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+// The ID of the team that owns the key. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 func (o SshKeyOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SshKey) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }

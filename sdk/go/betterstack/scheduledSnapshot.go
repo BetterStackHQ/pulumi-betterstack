@@ -37,7 +37,7 @@ import (
 //				return err
 //			}
 //			exampleNetwork, err := betterstack.NewNetwork(ctx, "example", &betterstack.NetworkArgs{
-//				Name:           pulumi.String("example"),
+//				Name:           pulumi.String("internal"),
 //				IpPrefix:       pulumi.String("10.0.0.0"),
 //				IpPrefixLength: pulumi.Int(16),
 //				TeamId:         pulumi.String("t123"),
@@ -62,7 +62,7 @@ import (
 //			}
 //			_, err = betterstack.NewScheduledSnapshot(ctx, "example", &betterstack.ScheduledSnapshotArgs{
 //				ServerId:  exampleServer.ID(),
-//				Frequency: pulumi.String(betterstack.ScheduledSnapshotFrequencyHourly),
+//				Frequency: pulumi.String(betterstack.ScheduledSnapshotFrequencyDaily),
 //			})
 //			if err != nil {
 //				return err

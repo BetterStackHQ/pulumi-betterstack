@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetClickHouse.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "web-analytics",
         ///     });
         /// 
         /// });
@@ -52,7 +52,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetClickHouse.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "web-analytics",
         ///     });
         /// 
         /// });
@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetClickHouse.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "web-analytics",
         ///     });
         /// 
         /// });
@@ -140,7 +140,7 @@ namespace Pulumi.BetterStack
         public readonly string LatestSnapshotAt;
         public readonly int MaxConcurrentQueries;
         public readonly ImmutableArray<Outputs.GetClickHouseMemberResult> Members;
-        public readonly object Metadata;
+        public readonly ImmutableDictionary<string, string> Metadata;
         public readonly string Name;
         public readonly ImmutableArray<string> NetworkIds;
         public readonly bool PublicAccess;
@@ -177,7 +177,7 @@ namespace Pulumi.BetterStack
 
             ImmutableArray<Outputs.GetClickHouseMemberResult> members,
 
-            object metadata,
+            ImmutableDictionary<string, string> metadata,
 
             string name,
 

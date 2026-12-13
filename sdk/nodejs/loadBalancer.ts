@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = new betterstack.LoadBalancer("example", {
- *     name: "example",
+ *     name: "web-balancer",
  *     type: "LB1",
  *     teamId: "t123",
  * });
@@ -78,7 +78,7 @@ export class LoadBalancer extends pulumi.CustomResource {
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
      */
-    declare public readonly metadata: pulumi.Output<any>;
+    declare public readonly metadata: pulumi.Output<{[key: string]: string}>;
     /**
      * The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
      */
@@ -112,7 +112,7 @@ export class LoadBalancer extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly targets: pulumi.Output<outputs.LoadBalancerTargetSummary[]>;
     /**
-     * The ID of the team that owns the load balancer. Can't be changed after the load balancer is created.
+     * The ID of the team that owns the load balancer. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the load balancer is created.
      */
     declare public readonly teamId: pulumi.Output<string>;
     /**
@@ -163,9 +163,6 @@ export class LoadBalancer extends pulumi.CustomResource {
             if (args?.name === undefined && !opts.urn) {
                 throw new Error("Missing required property 'name'");
             }
-            if (args?.teamId === undefined && !opts.urn) {
-                throw new Error("Missing required property 'teamId'");
-            }
             if (args?.type === undefined && !opts.urn) {
                 throw new Error("Missing required property 'type'");
             }
@@ -215,7 +212,7 @@ export interface LoadBalancerState {
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
      */
-    metadata?: any | undefined;
+    metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
      */
@@ -249,7 +246,7 @@ export interface LoadBalancerState {
      */
     targets?: pulumi.Input<pulumi.Input<inputs.LoadBalancerTargetSummary>[] | undefined>;
     /**
-     * The ID of the team that owns the load balancer. Can't be changed after the load balancer is created.
+     * The ID of the team that owns the load balancer. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the load balancer is created.
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
@@ -281,7 +278,7 @@ export interface LoadBalancerArgs {
     /**
      * Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.
      */
-    metadata?: any | undefined;
+    metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The load balancer's name. Must be unique among your organization's load balancers that aren't 'failed' or 'destroyed'.
      */
@@ -291,9 +288,9 @@ export interface LoadBalancerArgs {
      */
     networkIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The ID of the team that owns the load balancer. Can't be changed after the load balancer is created.
+     * The ID of the team that owns the load balancer. Defaults to the provider's `teamId`. Required when the provider has none. Can't be changed after the load balancer is created.
      */
-    teamId: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
     /**
      * The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
      */

@@ -17,7 +17,7 @@ provider "betterstack" {
 }
 
 data "betterstack_object_cache_bucket" "example" {
-  object_proxy_id = "12345"
+  object_cache_id = "12345"
   id              = "12345"
 }
 ```
@@ -26,7 +26,7 @@ data "betterstack_object_cache_bucket" "example" {
 
 ### Address
 
-- `object_proxy_id` (String, Required) The ID of the object cache. Changing it replaces the resource.
+- `object_cache_id` (String, Required) The ID of the object cache. Changing it replaces the resource.
 
 ### Required
 

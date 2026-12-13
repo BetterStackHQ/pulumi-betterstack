@@ -43,7 +43,7 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var example = new ClickHouse("example", ClickHouseArgs.builder()
- *             .name("example")
+ *             .name("web-analytics")
  *             .type("CH1")
  *             .teamId("t123")
  *             .build());
@@ -128,14 +128,14 @@ public class ClickHouseScheduledSnapshot extends com.pulumi.resources.CustomReso
         return this.lastRunAt;
     }
     /**
-     * The ID of the server that runs the instance.
+     * The ID of the server the schedule&#39;s snapshots are taken from.
      * 
      */
     @Export(name="serverId", refs={String.class}, tree="[0]")
     private Output<String> serverId;
 
     /**
-     * @return The ID of the server that runs the instance.
+     * @return The ID of the server the schedule&#39;s snapshots are taken from.
      * 
      */
     public Output<String> serverId() {

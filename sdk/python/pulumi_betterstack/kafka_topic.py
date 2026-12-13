@@ -170,7 +170,7 @@ class _KafkaTopicState:
         """
         Input properties used for looking up and filtering KafkaTopic resources.
 
-        :param pulumi.Input[_builtins.int] budget_bytes: The most disk space the topic can use on each broker, in bytes. The budget is `partitions` times `retention_bytes`, plus one segment for each partition.
+        :param pulumi.Input[_builtins.int] budget_bytes: The most disk space the topic can use on each broker, in bytes.
         :param pulumi.Input[Union[_builtins.str, 'KafkaTopicCleanupPolicy']] cleanup_policy: How Kafka removes old messages. 'delete': Deletes messages older than the retention time or past the retention size. 'compact': Keeps only the latest message for each key. 'compact_delete': Keeps only the latest message for each key, and also deletes messages past retention. Kafka calls it `compact,delete`.
         :param pulumi.Input[_builtins.str] created_at: When the topic was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this kafka topic is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
@@ -212,7 +212,7 @@ class _KafkaTopicState:
     @pulumi.getter(name="budgetBytes")
     def budget_bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The most disk space the topic can use on each broker, in bytes. The budget is `partitions` times `retention_bytes`, plus one segment for each partition.
+        The most disk space the topic can use on each broker, in bytes.
         """
         return pulumi.get(self, "budget_bytes")
 
@@ -380,12 +380,12 @@ class KafkaTopic(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.Kafka("example",
-            name="example",
+            name="events-stream",
             type="KA1",
             team_id="t123")
         example_kafka_topic = betterstack.KafkaTopic("example",
             kafka_id=example.id,
-            name="example")
+            name="orders")
         ```
 
         This object lives under a parent collection, so its parent is part of its address.
@@ -428,12 +428,12 @@ class KafkaTopic(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.Kafka("example",
-            name="example",
+            name="events-stream",
             type="KA1",
             team_id="t123")
         example_kafka_topic = betterstack.KafkaTopic("example",
             kafka_id=example.id,
-            name="example")
+            name="orders")
         ```
 
         This object lives under a parent collection, so its parent is part of its address.
@@ -524,7 +524,7 @@ class KafkaTopic(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] budget_bytes: The most disk space the topic can use on each broker, in bytes. The budget is `partitions` times `retention_bytes`, plus one segment for each partition.
+        :param pulumi.Input[_builtins.int] budget_bytes: The most disk space the topic can use on each broker, in bytes.
         :param pulumi.Input[Union[_builtins.str, 'KafkaTopicCleanupPolicy']] cleanup_policy: How Kafka removes old messages. 'delete': Deletes messages older than the retention time or past the retention size. 'compact': Keeps only the latest message for each key. 'compact_delete': Keeps only the latest message for each key, and also deletes messages past retention. Kafka calls it `compact,delete`.
         :param pulumi.Input[_builtins.str] created_at: When the topic was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this kafka topic is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
@@ -559,7 +559,7 @@ class KafkaTopic(pulumi.CustomResource):
     @pulumi.getter(name="budgetBytes")
     def budget_bytes(self) -> pulumi.Output[_builtins.int]:
         """
-        The most disk space the topic can use on each broker, in bytes. The budget is `partitions` times `retention_bytes`, plus one segment for each partition.
+        The most disk space the topic can use on each broker, in bytes.
         """
         return pulumi.get(self, "budget_bytes")
 

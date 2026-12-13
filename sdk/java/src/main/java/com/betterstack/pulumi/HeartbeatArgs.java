@@ -157,14 +157,14 @@ public final class HeartbeatArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+     * Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
      * 
      */
     @Import(name="maintenanceTimezone")
     private @Nullable Output<String> maintenanceTimezone;
 
     /**
-     * @return Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+     * @return Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
      * 
      */
     public Optional<Output<String>> maintenanceTimezone() {
@@ -292,14 +292,14 @@ public final class HeartbeatArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A sort value you can set through the API. The dashboard doesn&#39;t use it to order heartbeats.
+     * A sort value you can set through the API.
      * 
      */
     @Import(name="sortIndex")
     private @Nullable Output<Integer> sortIndex;
 
     /**
-     * @return A sort value you can set through the API. The dashboard doesn&#39;t use it to order heartbeats.
+     * @return A sort value you can set through the API.
      * 
      */
     public Optional<Output<Integer>> sortIndex() {
@@ -580,7 +580,7 @@ public final class HeartbeatArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maintenanceTimezone Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+         * @param maintenanceTimezone Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
          * 
          * @return builder
          * 
@@ -591,7 +591,7 @@ public final class HeartbeatArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maintenanceTimezone Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+         * @param maintenanceTimezone Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
          * 
          * @return builder
          * 
@@ -769,7 +769,7 @@ public final class HeartbeatArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sortIndex A sort value you can set through the API. The dashboard doesn&#39;t use it to order heartbeats.
+         * @param sortIndex A sort value you can set through the API.
          * 
          * @return builder
          * 
@@ -780,7 +780,7 @@ public final class HeartbeatArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sortIndex A sort value you can set through the API. The dashboard doesn&#39;t use it to order heartbeats.
+         * @param sortIndex A sort value you can set through the API.
          * 
          * @return builder
          * 

@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetVolume.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "pvc-1769fb8d-6be3-4b70-810e-21004154a69b",
         ///     });
         /// 
         /// });
@@ -52,7 +52,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetVolume.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "pvc-1769fb8d-6be3-4b70-810e-21004154a69b",
         ///     });
         /// 
         /// });
@@ -78,7 +78,7 @@ namespace Pulumi.BetterStack
         /// {
         ///     var example = BetterStack.GetVolume.Invoke(new()
         ///     {
-        ///         Name = "example",
+        ///         Name = "pvc-1769fb8d-6be3-4b70-810e-21004154a69b",
         ///     });
         /// 
         /// });
@@ -143,7 +143,7 @@ namespace Pulumi.BetterStack
         public readonly string Format;
         public readonly string Id;
         public readonly Outputs.GetVolumeLockResult Lock;
-        public readonly object Metadata;
+        public readonly ImmutableDictionary<string, string> Metadata;
         public readonly string MountPath;
         public readonly string Name;
         public readonly string ServerId;
@@ -171,7 +171,7 @@ namespace Pulumi.BetterStack
 
             Outputs.GetVolumeLockResult @lock,
 
-            object metadata,
+            ImmutableDictionary<string, string> metadata,
 
             string mountPath,
 

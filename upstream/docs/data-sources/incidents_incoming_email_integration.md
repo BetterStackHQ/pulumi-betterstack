@@ -30,7 +30,7 @@ data "betterstack_incidents_incoming_email_integration" "example" {
 ### Read-Only
 
 - `name` (String) The name of the e-mail integration shown in the dashboard.
-- `escalation_policy_id` (String) ID of the escalation policy for alerts, or `null` to alert the current on-call person directly. Returned as a string.
+- `escalation_policy_id` (String) ID of the escalation policy for alerts, or `null` to alert the current on-call person directly.
 - `email_address` (String) The address to forward your e-mails to. E-mails sent to it open incidents.
 - `paused` (Boolean) Whether the integration is paused. A paused integration opens no incidents.
 - `call` (Boolean) Whether to call the on-call person. Ignored while an escalation policy is set.

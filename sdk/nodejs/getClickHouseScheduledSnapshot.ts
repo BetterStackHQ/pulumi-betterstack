@@ -66,7 +66,7 @@ export interface GetClickHouseScheduledSnapshotResult {
      */
     readonly lastRunAt: string;
     /**
-     * The ID of the server that runs the instance.
+     * The ID of the server the schedule's snapshots are taken from.
      */
     readonly serverId: string;
     /**

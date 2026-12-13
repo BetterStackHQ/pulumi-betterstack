@@ -1,4 +1,4 @@
 resource "betterstack_application" "example" {
-  name     = "example"
-  platform = "aiohttp_errors"
+  name     = "Acme web"
+  platform = "rails_errors"
 }

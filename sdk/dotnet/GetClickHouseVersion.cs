@@ -94,7 +94,7 @@ namespace Pulumi.BetterStack
     public sealed class GetClickHouseVersionArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The ClickHouse LTS version as major and minor, such as `26.8`. We install its latest patch release and keep it updated.
+        /// The ClickHouse LTS version as major and minor, such as `26.8`.
         /// </summary>
         [Input("engineVersion", required: true)]
         public string EngineVersion { get; set; } = null!;
@@ -108,7 +108,7 @@ namespace Pulumi.BetterStack
     public sealed class GetClickHouseVersionInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The ClickHouse LTS version as major and minor, such as `26.8`. We install its latest patch release and keep it updated.
+        /// The ClickHouse LTS version as major and minor, such as `26.8`.
         /// </summary>
         [Input("engineVersion", required: true)]
         public Input<string> EngineVersion { get; set; } = null!;
@@ -124,7 +124,7 @@ namespace Pulumi.BetterStack
     public sealed class GetClickHouseVersionResult
     {
         /// <summary>
-        /// The ClickHouse LTS version as major and minor, such as `26.8`. We install its latest patch release and keep it updated.
+        /// The ClickHouse LTS version as major and minor, such as `26.8`.
         /// </summary>
         public readonly string EngineVersion;
         /// <summary>

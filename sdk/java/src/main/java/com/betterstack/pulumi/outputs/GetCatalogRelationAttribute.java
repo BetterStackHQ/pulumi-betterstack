@@ -23,7 +23,7 @@ public final class GetCatalogRelationAttribute {
      */
     private String name;
     /**
-     * @return Display order, set by the order of the list. Primary attributes count from 0 and added attributes from 1000.
+     * @return Display order, set by the order of the list.
      * 
      */
     private Integer position;
@@ -49,7 +49,7 @@ public final class GetCatalogRelationAttribute {
         return this.name;
     }
     /**
-     * @return Display order, set by the order of the list. Primary attributes count from 0 and added attributes from 1000.
+     * @return Display order, set by the order of the list.
      * 
      */
     public Integer position() {

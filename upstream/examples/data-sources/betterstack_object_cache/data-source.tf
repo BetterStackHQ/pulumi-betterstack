@@ -3,5 +3,5 @@ provider "betterstack" {
 }
 
 data "betterstack_object_cache" "example" {
-  status = "provisioning"
+  status = "running"
 }

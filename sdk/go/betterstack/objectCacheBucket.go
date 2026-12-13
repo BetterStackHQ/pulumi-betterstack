@@ -45,11 +45,11 @@ import (
 //				return err
 //			}
 //			_, err = betterstack.NewObjectCacheBucket(ctx, "example", &betterstack.ObjectCacheBucketArgs{
-//				ObjectProxyId:         example.ID(),
+//				ObjectCacheId:         example.ID(),
 //				OriginEndpoint:        pulumi.String("https://s3.us-west-2.amazonaws.com"),
 //				OriginBucket:          pulumi.String("my-bucket"),
-//				OriginAccessKeyId:     pulumi.String("12345"),
-//				OriginSecretAccessKey: pulumi.String("example"),
+//				OriginAccessKeyId:     pulumi.String("fixture-r2-key-id"),
+//				OriginSecretAccessKey: pulumi.String("fixture-r2-secret"),
 //			})
 //			if err != nil {
 //				return err
@@ -64,10 +64,10 @@ import (
 //
 // ## Import
 //
-// Import an existing object cache bucket by its ID as `object_proxy_id/id`.
+// Import an existing object cache bucket by its ID as `object_cache_id/id`.
 //
 // ```sh
-// $ pulumi import betterstack:index/objectCacheBucket:ObjectCacheBucket example <object_proxy_id>/12345
+// $ pulumi import betterstack:index/objectCacheBucket:ObjectCacheBucket example <object_cache_id>/12345
 // ```
 type ObjectCacheBucket struct {
 	pulumi.CustomResourceState
@@ -77,6 +77,10 @@ type ObjectCacheBucket struct {
 	// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'. Can't be changed after the bucket is added.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The ID of the object cache. Changing it replaces the resource.
+	ObjectCacheId pulumi.StringOutput `pulumi:"objectCacheId"`
+	// The old name of `objectCacheId`, still accepted. Use `objectCacheId` instead.
+	//
+	// Deprecated: Use `objectCacheId` instead.
 	ObjectProxyId pulumi.StringOutput `pulumi:"objectProxyId"`
 	// The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 	OriginAccessKeyId pulumi.StringOutput `pulumi:"originAccessKeyId"`
@@ -105,9 +109,6 @@ func NewObjectCacheBucket(ctx *pulumi.Context,
 		return nil, errors.New("missing one or more required arguments")
 	}
 
-	if args.ObjectProxyId == nil {
-		return nil, errors.New("invalid value for required argument 'ObjectProxyId'")
-	}
 	if args.OriginAccessKeyId == nil {
 		return nil, errors.New("invalid value for required argument 'OriginAccessKeyId'")
 	}
@@ -159,6 +160,10 @@ type objectCacheBucketState struct {
 	// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'. Can't be changed after the bucket is added.
 	Name *string `pulumi:"name"`
 	// The ID of the object cache. Changing it replaces the resource.
+	ObjectCacheId *string `pulumi:"objectCacheId"`
+	// The old name of `objectCacheId`, still accepted. Use `objectCacheId` instead.
+	//
+	// Deprecated: Use `objectCacheId` instead.
 	ObjectProxyId *string `pulumi:"objectProxyId"`
 	// The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 	OriginAccessKeyId *string `pulumi:"originAccessKeyId"`
@@ -186,6 +191,10 @@ type ObjectCacheBucketState struct {
 	// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'. Can't be changed after the bucket is added.
 	Name pulumi.StringPtrInput
 	// The ID of the object cache. Changing it replaces the resource.
+	ObjectCacheId pulumi.StringPtrInput
+	// The old name of `objectCacheId`, still accepted. Use `objectCacheId` instead.
+	//
+	// Deprecated: Use `objectCacheId` instead.
 	ObjectProxyId pulumi.StringPtrInput
 	// The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 	OriginAccessKeyId pulumi.StringPtrInput
@@ -215,7 +224,11 @@ type objectCacheBucketArgs struct {
 	// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'. Can't be changed after the bucket is added.
 	Name *string `pulumi:"name"`
 	// The ID of the object cache. Changing it replaces the resource.
-	ObjectProxyId string `pulumi:"objectProxyId"`
+	ObjectCacheId *string `pulumi:"objectCacheId"`
+	// The old name of `objectCacheId`, still accepted. Use `objectCacheId` instead.
+	//
+	// Deprecated: Use `objectCacheId` instead.
+	ObjectProxyId *string `pulumi:"objectProxyId"`
 	// The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 	OriginAccessKeyId string `pulumi:"originAccessKeyId"`
 	// The name of the bucket at your storage provider, at most 255 characters. Can't be changed after the bucket is added.
@@ -237,7 +250,11 @@ type ObjectCacheBucketArgs struct {
 	// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'. Can't be changed after the bucket is added.
 	Name pulumi.StringPtrInput
 	// The ID of the object cache. Changing it replaces the resource.
-	ObjectProxyId pulumi.StringInput
+	ObjectCacheId pulumi.StringPtrInput
+	// The old name of `objectCacheId`, still accepted. Use `objectCacheId` instead.
+	//
+	// Deprecated: Use `objectCacheId` instead.
+	ObjectProxyId pulumi.StringPtrInput
 	// The access key ID for your storage provider. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 	OriginAccessKeyId pulumi.StringInput
 	// The name of the bucket at your storage provider, at most 255 characters. Can't be changed after the bucket is added.
@@ -352,6 +369,13 @@ func (o ObjectCacheBucketOutput) Name() pulumi.StringOutput {
 }
 
 // The ID of the object cache. Changing it replaces the resource.
+func (o ObjectCacheBucketOutput) ObjectCacheId() pulumi.StringOutput {
+	return o.ApplyT(func(v *ObjectCacheBucket) pulumi.StringOutput { return v.ObjectCacheId }).(pulumi.StringOutput)
+}
+
+// The old name of `objectCacheId`, still accepted. Use `objectCacheId` instead.
+//
+// Deprecated: Use `objectCacheId` instead.
 func (o ObjectCacheBucketOutput) ObjectProxyId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ObjectCacheBucket) pulumi.StringOutput { return v.ObjectProxyId }).(pulumi.StringOutput)
 }

@@ -23,33 +23,32 @@ __all__ = ['KafkaArgs', 'Kafka']
 class KafkaArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
-                 team_id: pulumi.Input[_builtins.str],
                  type: pulumi.Input[_builtins.str],
                  broker_count: pulumi.Input[Optional[_builtins.int]] = None,
                  deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  engine_version: pulumi.Input[Optional[_builtins.str]] = None,
                  firewall_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  public_access: pulumi.Input[Optional[_builtins.bool]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  term: pulumi.Input[Optional[Union[_builtins.str, 'KafkaTerm']]] = None):
         """
         The set of arguments for constructing a Kafka resource.
 
         :param pulumi.Input[_builtins.str] name: The cluster's name, at most 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the cluster. Can't be changed after the cluster is created.
         :param pulumi.Input[_builtins.str] type: The cluster's type, such as `KA1`.
         :param pulumi.Input[_builtins.int] broker_count: The number of brokers, '1' for development or '3' to keep the cluster running when a broker fails. Can't be changed after the cluster is created.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this kafka is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.str] engine_version: The Kafka version as major and minor, such as `4.4`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The IDs of the firewalls attached to every broker. A cluster can have one firewall.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of your networks attached to every broker.
         :param pulumi.Input[_builtins.bool] public_access: Whether the cluster also has public endpoints. Clients connect with TLS and SCRAM on both the private and the public endpoints.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the cluster. Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the cluster is created.
         :param pulumi.Input[Union[_builtins.str, 'KafkaTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
         pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "team_id", team_id)
         pulumi.set(__self__, "type", type)
         if broker_count is not None:
             pulumi.set(__self__, "broker_count", broker_count)
@@ -65,6 +64,8 @@ class KafkaArgs:
             pulumi.set(__self__, "network_ids", network_ids)
         if public_access is not None:
             pulumi.set(__self__, "public_access", public_access)
+        if team_id is not None:
+            pulumi.set(__self__, "team_id", team_id)
         if term is not None:
             pulumi.set(__self__, "term", term)
 
@@ -79,18 +80,6 @@ class KafkaArgs:
     @name.setter
     def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
-
-    @_builtins.property
-    @pulumi.getter(name="teamId")
-    def team_id(self) -> pulumi.Input[_builtins.str]:
-        """
-        The ID of the team that owns the cluster. Can't be changed after the cluster is created.
-        """
-        return pulumi.get(self, "team_id")
-
-    @team_id.setter
-    def team_id(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "team_id", value)
 
     @_builtins.property
     @pulumi.getter
@@ -154,14 +143,14 @@ class KafkaArgs:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[Any]:
+    def metadata(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Your own tags, as string keys and values. At most 10. An update replaces every tag.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[Any]):
+    def metadata(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
@@ -189,6 +178,18 @@ class KafkaArgs:
         pulumi.set(self, "public_access", value)
 
     @_builtins.property
+    @pulumi.getter(name="teamId")
+    def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the team that owns the cluster. Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the cluster is created.
+        """
+        return pulumi.get(self, "team_id")
+
+    @team_id.setter
+    def team_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "team_id", value)
+
+    @_builtins.property
     @pulumi.getter
     def term(self) -> pulumi.Input[Optional[Union[_builtins.str, 'KafkaTerm']]]:
         """
@@ -214,7 +215,7 @@ class _KafkaState:
                  engine_version: pulumi.Input[Optional[_builtins.str]] = None,
                  firewall_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  max_partitions: pulumi.Input[Optional[_builtins.int]] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  min_insync_replicas: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -245,7 +246,7 @@ class _KafkaState:
         :param pulumi.Input[_builtins.str] engine_version: The Kafka version as major and minor, such as `4.4`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The IDs of the firewalls attached to every broker. A cluster can have one firewall.
         :param pulumi.Input[_builtins.int] max_partitions: The most partitions the cluster's type allows across all topics.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag.
         :param pulumi.Input[_builtins.int] min_insync_replicas: The number of copies that must confirm a write, '1' with one broker and '2' with three.
         :param pulumi.Input[_builtins.str] name: The cluster's name, at most 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of your networks attached to every broker.
@@ -255,8 +256,8 @@ class _KafkaState:
         :param pulumi.Input[_builtins.str] status: The cluster's state. 'provisioning': We're starting the brokers and installing Kafka. 'running': The cluster is ready. Right after it's created, brokers can still be starting. 'degraded': A broker is down, partitions are missing copies or a disk is almost full. `status_message` says which. 'rescaling': We're changing the cluster's type. 'upgrading': We're upgrading the cluster to a newer Kafka version. 'failed': We couldn't create the cluster. `status_message` says why. 'destroyed': The cluster is destroyed.
         :param pulumi.Input[_builtins.str] status_message: Why the cluster is in its current state, such as which broker is down, or null when there's nothing to report.
         :param pulumi.Input[_builtins.int] storage_budget_bytes: The storage budget of each broker, in bytes. All topics together must fit in it.
-        :param pulumi.Input[_builtins.int] storage_budget_used_bytes: The storage your topics reserve, in bytes. Each topic reserves its `retention_bytes` times its number of partitions, plus one segment for each partition.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the cluster. Can't be changed after the cluster is created.
+        :param pulumi.Input[_builtins.int] storage_budget_used_bytes: The storage your topics reserve, in bytes.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the cluster. Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the cluster is created.
         :param pulumi.Input[Union[_builtins.str, 'KafkaTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[Sequence[pulumi.Input['KafkaTopicSummaryArgs']]] topics: The cluster's topics. Add a topic via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
         :param pulumi.Input[_builtins.str] type: The cluster's type, such as `KA1`.
@@ -443,14 +444,14 @@ class _KafkaState:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[Any]:
+    def metadata(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Your own tags, as string keys and values. At most 10. An update replaces every tag.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[Any]):
+    def metadata(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
@@ -565,7 +566,7 @@ class _KafkaState:
     @pulumi.getter(name="storageBudgetUsedBytes")
     def storage_budget_used_bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The storage your topics reserve, in bytes. Each topic reserves its `retention_bytes` times its number of partitions, plus one segment for each partition.
+        The storage your topics reserve, in bytes.
         """
         return pulumi.get(self, "storage_budget_used_bytes")
 
@@ -577,7 +578,7 @@ class _KafkaState:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the team that owns the cluster. Can't be changed after the cluster is created.
+        The ID of the team that owns the cluster. Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the cluster is created.
         """
         return pulumi.get(self, "team_id")
 
@@ -668,7 +669,7 @@ class Kafka(pulumi.CustomResource):
                  deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  engine_version: pulumi.Input[Optional[_builtins.str]] = None,
                  firewall_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  public_access: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -677,7 +678,7 @@ class Kafka(pulumi.CustomResource):
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        A managed Kafka cluster with one or three brokers, running in KRaft mode.
+        A managed Kafka cluster with one or three brokers.
 
         > Destroying a Kafka cluster deletes its data for good, so `deletion_protection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `deletion_protection` to false and run pulumi up.
 
@@ -688,7 +689,7 @@ class Kafka(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.Kafka("example",
-            name="example",
+            name="events-stream",
             type="KA1",
             team_id="t123")
         ```
@@ -710,11 +711,11 @@ class Kafka(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this kafka is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.str] engine_version: The Kafka version as major and minor, such as `4.4`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The IDs of the firewalls attached to every broker. A cluster can have one firewall.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag.
         :param pulumi.Input[_builtins.str] name: The cluster's name, at most 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of your networks attached to every broker.
         :param pulumi.Input[_builtins.bool] public_access: Whether the cluster also has public endpoints. Clients connect with TLS and SCRAM on both the private and the public endpoints.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the cluster. Can't be changed after the cluster is created.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the cluster. Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the cluster is created.
         :param pulumi.Input[Union[_builtins.str, 'KafkaTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[_builtins.str] type: The cluster's type, such as `KA1`.
         """
@@ -725,7 +726,7 @@ class Kafka(pulumi.CustomResource):
                  args: KafkaArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        A managed Kafka cluster with one or three brokers, running in KRaft mode.
+        A managed Kafka cluster with one or three brokers.
 
         > Destroying a Kafka cluster deletes its data for good, so `deletion_protection` is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set `deletion_protection` to false and run pulumi up.
 
@@ -736,7 +737,7 @@ class Kafka(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.Kafka("example",
-            name="example",
+            name="events-stream",
             type="KA1",
             team_id="t123")
         ```
@@ -771,7 +772,7 @@ class Kafka(pulumi.CustomResource):
                  deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  engine_version: pulumi.Input[Optional[_builtins.str]] = None,
                  firewall_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  public_access: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -797,8 +798,6 @@ class Kafka(pulumi.CustomResource):
             __props__.__dict__["name"] = name
             __props__.__dict__["network_ids"] = network_ids
             __props__.__dict__["public_access"] = public_access
-            if team_id is None and not opts.urn:
-                raise TypeError("Missing required property 'team_id'")
             __props__.__dict__["team_id"] = team_id
             __props__.__dict__["term"] = term
             if type is None and not opts.urn:
@@ -841,7 +840,7 @@ class Kafka(pulumi.CustomResource):
             engine_version: pulumi.Input[Optional[_builtins.str]] = None,
             firewall_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             max_partitions: pulumi.Input[Optional[_builtins.int]] = None,
-            metadata: Optional[Any] = None,
+            metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             min_insync_replicas: pulumi.Input[Optional[_builtins.int]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -876,7 +875,7 @@ class Kafka(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] engine_version: The Kafka version as major and minor, such as `4.4`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The IDs of the firewalls attached to every broker. A cluster can have one firewall.
         :param pulumi.Input[_builtins.int] max_partitions: The most partitions the cluster's type allows across all topics.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag.
         :param pulumi.Input[_builtins.int] min_insync_replicas: The number of copies that must confirm a write, '1' with one broker and '2' with three.
         :param pulumi.Input[_builtins.str] name: The cluster's name, at most 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of your networks attached to every broker.
@@ -886,8 +885,8 @@ class Kafka(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] status: The cluster's state. 'provisioning': We're starting the brokers and installing Kafka. 'running': The cluster is ready. Right after it's created, brokers can still be starting. 'degraded': A broker is down, partitions are missing copies or a disk is almost full. `status_message` says which. 'rescaling': We're changing the cluster's type. 'upgrading': We're upgrading the cluster to a newer Kafka version. 'failed': We couldn't create the cluster. `status_message` says why. 'destroyed': The cluster is destroyed.
         :param pulumi.Input[_builtins.str] status_message: Why the cluster is in its current state, such as which broker is down, or null when there's nothing to report.
         :param pulumi.Input[_builtins.int] storage_budget_bytes: The storage budget of each broker, in bytes. All topics together must fit in it.
-        :param pulumi.Input[_builtins.int] storage_budget_used_bytes: The storage your topics reserve, in bytes. Each topic reserves its `retention_bytes` times its number of partitions, plus one segment for each partition.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the cluster. Can't be changed after the cluster is created.
+        :param pulumi.Input[_builtins.int] storage_budget_used_bytes: The storage your topics reserve, in bytes.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the cluster. Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the cluster is created.
         :param pulumi.Input[Union[_builtins.str, 'KafkaTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Billing ends the current term and starts the new one. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[Sequence[pulumi.Input[Union['KafkaTopicSummaryArgs', 'KafkaTopicSummaryArgsDict', 'outputs.KafkaTopicSummary']]]] topics: The cluster's topics. Add a topic via [Create a Kafka topic](https://betterstack.com/docs/cloud/api/kafka-topics/create-kafka-topic/).
         :param pulumi.Input[_builtins.str] type: The cluster's type, such as `KA1`.
@@ -1011,7 +1010,7 @@ class Kafka(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> pulumi.Output[Any]:
+    def metadata(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
         Your own tags, as string keys and values. At most 10. An update replaces every tag.
         """
@@ -1093,7 +1092,7 @@ class Kafka(pulumi.CustomResource):
     @pulumi.getter(name="storageBudgetUsedBytes")
     def storage_budget_used_bytes(self) -> pulumi.Output[_builtins.int]:
         """
-        The storage your topics reserve, in bytes. Each topic reserves its `retention_bytes` times its number of partitions, plus one segment for each partition.
+        The storage your topics reserve, in bytes.
         """
         return pulumi.get(self, "storage_budget_used_bytes")
 
@@ -1101,7 +1100,7 @@ class Kafka(pulumi.CustomResource):
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the team that owns the cluster. Can't be changed after the cluster is created.
+        The ID of the team that owns the cluster. Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the cluster is created.
         """
         return pulumi.get(self, "team_id")
 

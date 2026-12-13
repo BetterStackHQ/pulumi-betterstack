@@ -171,14 +171,14 @@ public final class HeartbeatState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+     * Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
      * 
      */
     @Import(name="maintenanceTimezone")
     private @Nullable Output<String> maintenanceTimezone;
 
     /**
-     * @return Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+     * @return Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
      * 
      */
     public Optional<Output<String>> maintenanceTimezone() {
@@ -321,14 +321,14 @@ public final class HeartbeatState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A sort value you can set through the API. The dashboard doesn&#39;t use it to order heartbeats.
+     * A sort value you can set through the API.
      * 
      */
     @Import(name="sortIndex")
     private @Nullable Output<Integer> sortIndex;
 
     /**
-     * @return A sort value you can set through the API. The dashboard doesn&#39;t use it to order heartbeats.
+     * @return A sort value you can set through the API.
      * 
      */
     public Optional<Output<Integer>> sortIndex() {
@@ -425,6 +425,21 @@ public final class HeartbeatState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.url);
     }
 
+    /**
+     * Link to this heartbeat&#39;s page in the Better Stack web app.
+     * 
+     */
+    @Import(name="webUrl")
+    private @Nullable Output<String> webUrl;
+
+    /**
+     * @return Link to this heartbeat&#39;s page in the Better Stack web app.
+     * 
+     */
+    public Optional<Output<String>> webUrl() {
+        return Optional.ofNullable(this.webUrl);
+    }
+
     private HeartbeatState() {}
 
     private HeartbeatState(HeartbeatState $) {
@@ -455,6 +470,7 @@ public final class HeartbeatState extends com.pulumi.resources.ResourceArgs {
         this.teamWait = $.teamWait;
         this.updatedAt = $.updatedAt;
         this.url = $.url;
+        this.webUrl = $.webUrl;
     }
 
     public static Builder builder() {
@@ -696,7 +712,7 @@ public final class HeartbeatState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maintenanceTimezone Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+         * @param maintenanceTimezone Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
          * 
          * @return builder
          * 
@@ -707,7 +723,7 @@ public final class HeartbeatState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maintenanceTimezone Time zone of the maintenance window, as a short name like `Amsterdam` or an IANA name like `Europe/Amsterdam`. Returned as the short name. null means UTC.
+         * @param maintenanceTimezone Time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null means UTC.
          * 
          * @return builder
          * 
@@ -906,7 +922,7 @@ public final class HeartbeatState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sortIndex A sort value you can set through the API. The dashboard doesn&#39;t use it to order heartbeats.
+         * @param sortIndex A sort value you can set through the API.
          * 
          * @return builder
          * 
@@ -917,7 +933,7 @@ public final class HeartbeatState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sortIndex A sort value you can set through the API. The dashboard doesn&#39;t use it to order heartbeats.
+         * @param sortIndex A sort value you can set through the API.
          * 
          * @return builder
          * 
@@ -1050,6 +1066,27 @@ public final class HeartbeatState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder url(String url) {
             return url(Output.of(url));
+        }
+
+        /**
+         * @param webUrl Link to this heartbeat&#39;s page in the Better Stack web app.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder webUrl(@Nullable Output<String> webUrl) {
+            $.webUrl = webUrl;
+            return this;
+        }
+
+        /**
+         * @param webUrl Link to this heartbeat&#39;s page in the Better Stack web app.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder webUrl(String webUrl) {
+            return webUrl(Output.of(webUrl));
         }
 
         public HeartbeatState build() {

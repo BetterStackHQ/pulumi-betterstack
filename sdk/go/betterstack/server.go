@@ -39,7 +39,7 @@ import (
 //				return err
 //			}
 //			exampleNetwork, err := betterstack.NewNetwork(ctx, "example", &betterstack.NetworkArgs{
-//				Name:           pulumi.String("example"),
+//				Name:           pulumi.String("internal"),
 //				IpPrefix:       pulumi.String("10.0.0.0"),
 //				IpPrefixLength: pulumi.Int(16),
 //				TeamId:         pulumi.String("t123"),
@@ -90,7 +90,7 @@ type Server struct {
 	CloudflareRecords ServerCloudflareRecordArrayOutput `pulumi:"cloudflareRecords"`
 	// How many connections the server has, and the most it can have. When the server goes over its `budget`, new connections are dropped.
 	ConnectionTracking ServerConnectionTrackingOutput `pulumi:"connectionTracking"`
-	// When the server was created. For a server moved to your team from another team's server pool, when it was moved.
+	// When the server was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Whether DDoS protection is on. Can't be changed after the server is created. Defaults to false.
 	DdosProtection pulumi.BoolOutput `pulumi:"ddosProtection"`
@@ -107,7 +107,7 @@ type Server struct {
 	// Why and when we locked the server. null when the server isn't locked. A locked server keeps running, but its network is cut and you can't change it.
 	Lock ServerLockOutput `pulumi:"lock"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-	Metadata pulumi.AnyOutput `pulumi:"metadata"`
+	Metadata pulumi.StringMapOutput `pulumi:"metadata"`
 	// The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
@@ -136,7 +136,7 @@ type Server struct {
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
 	Subdomain pulumi.BoolOutput `pulumi:"subdomain"`
-	// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// The billing term. The server's public IPs and add-ons are billed on the same term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringOutput `pulumi:"term"`
@@ -166,9 +166,6 @@ func NewServer(ctx *pulumi.Context,
 	}
 	if args.SshKeys == nil {
 		return nil, errors.New("invalid value for required argument 'SshKeys'")
-	}
-	if args.TeamId == nil {
-		return nil, errors.New("invalid value for required argument 'TeamId'")
 	}
 	if args.UserData != nil {
 		args.UserData = pulumi.ToSecret(args.UserData).(pulumi.StringPtrInput)
@@ -208,7 +205,7 @@ type serverState struct {
 	CloudflareRecords []ServerCloudflareRecord `pulumi:"cloudflareRecords"`
 	// How many connections the server has, and the most it can have. When the server goes over its `budget`, new connections are dropped.
 	ConnectionTracking *ServerConnectionTracking `pulumi:"connectionTracking"`
-	// When the server was created. For a server moved to your team from another team's server pool, when it was moved.
+	// When the server was created.
 	CreatedAt *string `pulumi:"createdAt"`
 	// Whether DDoS protection is on. Can't be changed after the server is created. Defaults to false.
 	DdosProtection *bool `pulumi:"ddosProtection"`
@@ -225,7 +222,7 @@ type serverState struct {
 	// Why and when we locked the server. null when the server isn't locked. A locked server keeps running, but its network is cut and you can't change it.
 	Lock *ServerLock `pulumi:"lock"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
 	Name *string `pulumi:"name"`
 	// Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
@@ -254,7 +251,7 @@ type serverState struct {
 	Status *string `pulumi:"status"`
 	// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
 	Subdomain *bool `pulumi:"subdomain"`
-	// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId *string `pulumi:"teamId"`
 	// The billing term. The server's public IPs and add-ons are billed on the same term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
@@ -275,7 +272,7 @@ type ServerState struct {
 	CloudflareRecords ServerCloudflareRecordArrayInput
 	// How many connections the server has, and the most it can have. When the server goes over its `budget`, new connections are dropped.
 	ConnectionTracking ServerConnectionTrackingPtrInput
-	// When the server was created. For a server moved to your team from another team's server pool, when it was moved.
+	// When the server was created.
 	CreatedAt pulumi.StringPtrInput
 	// Whether DDoS protection is on. Can't be changed after the server is created. Defaults to false.
 	DdosProtection pulumi.BoolPtrInput
@@ -292,7 +289,7 @@ type ServerState struct {
 	// Why and when we locked the server. null when the server isn't locked. A locked server keeps running, but its network is cut and you can't change it.
 	Lock ServerLockPtrInput
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
 	Name pulumi.StringPtrInput
 	// Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
@@ -321,7 +318,7 @@ type ServerState struct {
 	Status pulumi.StringPtrInput
 	// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
 	Subdomain pulumi.BoolPtrInput
-	// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId pulumi.StringPtrInput
 	// The billing term. The server's public IPs and add-ons are billed on the same term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
@@ -349,7 +346,7 @@ type serverArgs struct {
 	// The 'slug' of the server's image, such as `ubuntu-26-04`. null when the image was removed after the server was created. Get the images via [List images](https://betterstack.com/docs/cloud/api/images/list-images/).
 	Image string `pulumi:"image"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
 	Name string `pulumi:"name"`
 	// Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
@@ -370,8 +367,8 @@ type serverArgs struct {
 	SshKeys []string `pulumi:"sshKeys"`
 	// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
 	Subdomain *bool `pulumi:"subdomain"`
-	// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-	TeamId string `pulumi:"teamId"`
+	// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
+	TeamId *string `pulumi:"teamId"`
 	// The billing term. The server's public IPs and add-ons are billed on the same term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
 	// A cloud-init `#cloud-config` document or a script that runs at the first boot, at most 32 KiB. A script starts with `#!`. We don't store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
@@ -393,7 +390,7 @@ type ServerArgs struct {
 	// The 'slug' of the server's image, such as `ubuntu-26-04`. null when the image was removed after the server was created. Get the images via [List images](https://betterstack.com/docs/cloud/api/images/list-images/).
 	Image pulumi.StringInput
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
 	Name pulumi.StringInput
 	// Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
@@ -414,8 +411,8 @@ type ServerArgs struct {
 	SshKeys pulumi.StringArrayInput
 	// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
 	Subdomain pulumi.BoolPtrInput
-	// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-	TeamId pulumi.StringInput
+	// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
+	TeamId pulumi.StringPtrInput
 	// The billing term. The server's public IPs and add-ons are billed on the same term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
 	// A cloud-init `#cloud-config` document or a script that runs at the first boot, at most 32 KiB. A script starts with `#!`. We don't store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
@@ -531,7 +528,7 @@ func (o ServerOutput) ConnectionTracking() ServerConnectionTrackingOutput {
 	return o.ApplyT(func(v *Server) ServerConnectionTrackingOutput { return v.ConnectionTracking }).(ServerConnectionTrackingOutput)
 }
 
-// When the server was created. For a server moved to your team from another team's server pool, when it was moved.
+// When the server was created.
 func (o ServerOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *Server) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
@@ -572,8 +569,8 @@ func (o ServerOutput) Lock() ServerLockOutput {
 }
 
 // Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-func (o ServerOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v *Server) pulumi.AnyOutput { return v.Metadata }).(pulumi.AnyOutput)
+func (o ServerOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *Server) pulumi.StringMapOutput { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 // The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
@@ -646,7 +643,7 @@ func (o ServerOutput) Subdomain() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Server) pulumi.BoolOutput { return v.Subdomain }).(pulumi.BoolOutput)
 }
 
-// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 func (o ServerOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Server) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }

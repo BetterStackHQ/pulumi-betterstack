@@ -156,14 +156,14 @@ public final class IncidentsIncomingWebhookIntegrationState extends com.pulumi.r
     }
 
     /**
-     * ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+     * ID of the escalation policy for alerts, or null to alert the current on-call person directly.
      * 
      */
     @Import(name="escalationPolicyId")
     private @Nullable Output<String> escalationPolicyId;
 
     /**
-     * @return ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+     * @return ID of the escalation policy for alerts, or null to alert the current on-call person directly.
      * 
      */
     public Optional<Output<String>> escalationPolicyId() {
@@ -785,7 +785,7 @@ public final class IncidentsIncomingWebhookIntegrationState extends com.pulumi.r
         }
 
         /**
-         * @param escalationPolicyId ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+         * @param escalationPolicyId ID of the escalation policy for alerts, or null to alert the current on-call person directly.
          * 
          * @return builder
          * 
@@ -796,7 +796,7 @@ public final class IncidentsIncomingWebhookIntegrationState extends com.pulumi.r
         }
 
         /**
-         * @param escalationPolicyId ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+         * @param escalationPolicyId ID of the escalation policy for alerts, or null to alert the current on-call person directly.
          * 
          * @return builder
          * 

@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack
     /// {
     ///     var example = new BetterStack.LoadBalancer("example", new()
     ///     {
-    ///         Name = "example",
+    ///         Name = "web-balancer",
     ///         Type = "LB1",
     ///         TeamId = "t123",
     ///     });
@@ -35,9 +35,9 @@ namespace Pulumi.BetterStack
     ///     {
     ///         LoadBalancerId = example.Id,
     ///         Type = BetterStack.LoadBalancerTargetType.LabelSelector,
-    ///         Selector = new Dictionary&lt;string, object?&gt;
+    ///         Selector = 
     ///         {
-    ///             ["role"] = "web",
+    ///             { "role", "web" },
     ///         },
     ///     });
     /// 
@@ -73,7 +73,7 @@ namespace Pulumi.BetterStack
         /// The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can't be empty.
         /// </summary>
         [Output("selector")]
-        public Output<object?> Selector { get; private set; } = null!;
+        public Output<ImmutableDictionary<string, string>?> Selector { get; private set; } = null!;
 
         /// <summary>
         /// The ID of the server to send traffic to. The server must be in the load balancer's team. A load balancer can have each server as a target once.
@@ -152,11 +152,17 @@ namespace Pulumi.BetterStack
         [Input("loadBalancerId", required: true)]
         public Input<string> LoadBalancerId { get; set; } = null!;
 
+        [Input("selector")]
+        private InputMap<string>? _selector;
+
         /// <summary>
         /// The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can't be empty.
         /// </summary>
-        [Input("selector")]
-        public Input<object>? Selector { get; set; }
+        public InputMap<string> Selector
+        {
+            get => _selector ?? (_selector = new InputMap<string>());
+            set => _selector = value;
+        }
 
         /// <summary>
         /// The ID of the server to send traffic to. The server must be in the load balancer's team. A load balancer can have each server as a target once.
@@ -196,11 +202,17 @@ namespace Pulumi.BetterStack
         [Input("loadBalancerId")]
         public Input<string>? LoadBalancerId { get; set; }
 
+        [Input("selector")]
+        private InputMap<string>? _selector;
+
         /// <summary>
         /// The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can't be empty.
         /// </summary>
-        [Input("selector")]
-        public Input<object>? Selector { get; set; }
+        public InputMap<string> Selector
+        {
+            get => _selector ?? (_selector = new InputMap<string>());
+            set => _selector = value;
+        }
 
         /// <summary>
         /// The ID of the server to send traffic to. The server must be in the load balancer's team. A load balancer can have each server as a target once.

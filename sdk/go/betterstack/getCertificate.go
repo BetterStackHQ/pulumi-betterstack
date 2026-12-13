@@ -60,22 +60,22 @@ type LookupCertificateArgs struct {
 
 // A collection of values returned by getCertificate.
 type LookupCertificateResult struct {
-	Certificate     string      `pulumi:"certificate"`
-	CertificateType string      `pulumi:"certificateType"`
-	CreatedAt       string      `pulumi:"createdAt"`
-	DomainNames     []string    `pulumi:"domainNames"`
-	Fingerprint     string      `pulumi:"fingerprint"`
-	Id              string      `pulumi:"id"`
-	LastIssuedAt    string      `pulumi:"lastIssuedAt"`
-	Metadata        interface{} `pulumi:"metadata"`
-	Name            string      `pulumi:"name"`
-	NotValidAfter   string      `pulumi:"notValidAfter"`
-	NotValidBefore  string      `pulumi:"notValidBefore"`
-	PrivateKey      string      `pulumi:"privateKey"`
-	Status          string      `pulumi:"status"`
-	StatusMessage   string      `pulumi:"statusMessage"`
-	TeamId          string      `pulumi:"teamId"`
-	UpdatedAt       string      `pulumi:"updatedAt"`
+	Certificate     string            `pulumi:"certificate"`
+	CertificateType string            `pulumi:"certificateType"`
+	CreatedAt       string            `pulumi:"createdAt"`
+	DomainNames     []string          `pulumi:"domainNames"`
+	Fingerprint     string            `pulumi:"fingerprint"`
+	Id              string            `pulumi:"id"`
+	LastIssuedAt    string            `pulumi:"lastIssuedAt"`
+	Metadata        map[string]string `pulumi:"metadata"`
+	Name            string            `pulumi:"name"`
+	NotValidAfter   string            `pulumi:"notValidAfter"`
+	NotValidBefore  string            `pulumi:"notValidBefore"`
+	PrivateKey      string            `pulumi:"privateKey"`
+	Status          string            `pulumi:"status"`
+	StatusMessage   string            `pulumi:"statusMessage"`
+	TeamId          string            `pulumi:"teamId"`
+	UpdatedAt       string            `pulumi:"updatedAt"`
 }
 
 func LookupCertificateOutput(ctx *pulumi.Context, args LookupCertificateOutputArgs, opts ...pulumi.InvokeOption) LookupCertificateResultOutput {
@@ -138,8 +138,8 @@ func (o LookupCertificateResultOutput) LastIssuedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupCertificateResult) string { return v.LastIssuedAt }).(pulumi.StringOutput)
 }
 
-func (o LookupCertificateResultOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v LookupCertificateResult) interface{} { return v.Metadata }).(pulumi.AnyOutput)
+func (o LookupCertificateResultOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupCertificateResult) map[string]string { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 func (o LookupCertificateResultOutput) Name() pulumi.StringOutput {

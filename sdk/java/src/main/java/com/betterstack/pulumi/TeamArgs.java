@@ -50,14 +50,14 @@ public final class TeamArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Seconds within which a new incident is grouped with an earlier one that&#39;s still open, for example &#39;300&#39; for 5 minutes. &#39;0&#39; never groups incidents. From &#39;0&#39; to &#39;2147483647&#39;, and new teams start at &#39;300&#39;. Defaults to &#39;300&#39;.
+     * Seconds within which a new incident is grouped with an earlier one that&#39;s still open, for example &#39;300&#39; for 5 minutes. &#39;0&#39; never groups incidents. Defaults to &#39;300&#39;. Defaults to &#39;300&#39;.
      * 
      */
     @Import(name="incidentGroupingPeriod")
     private @Nullable Output<Integer> incidentGroupingPeriod;
 
     /**
-     * @return Seconds within which a new incident is grouped with an earlier one that&#39;s still open, for example &#39;300&#39; for 5 minutes. &#39;0&#39; never groups incidents. From &#39;0&#39; to &#39;2147483647&#39;, and new teams start at &#39;300&#39;. Defaults to &#39;300&#39;.
+     * @return Seconds within which a new incident is grouped with an earlier one that&#39;s still open, for example &#39;300&#39; for 5 minutes. &#39;0&#39; never groups incidents. Defaults to &#39;300&#39;. Defaults to &#39;300&#39;.
      * 
      */
     public Optional<Output<Integer>> incidentGroupingPeriod() {
@@ -287,7 +287,7 @@ public final class TeamArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param incidentGroupingPeriod Seconds within which a new incident is grouped with an earlier one that&#39;s still open, for example &#39;300&#39; for 5 minutes. &#39;0&#39; never groups incidents. From &#39;0&#39; to &#39;2147483647&#39;, and new teams start at &#39;300&#39;. Defaults to &#39;300&#39;.
+         * @param incidentGroupingPeriod Seconds within which a new incident is grouped with an earlier one that&#39;s still open, for example &#39;300&#39; for 5 minutes. &#39;0&#39; never groups incidents. Defaults to &#39;300&#39;. Defaults to &#39;300&#39;.
          * 
          * @return builder
          * 
@@ -298,7 +298,7 @@ public final class TeamArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param incidentGroupingPeriod Seconds within which a new incident is grouped with an earlier one that&#39;s still open, for example &#39;300&#39; for 5 minutes. &#39;0&#39; never groups incidents. From &#39;0&#39; to &#39;2147483647&#39;, and new teams start at &#39;300&#39;. Defaults to &#39;300&#39;.
+         * @param incidentGroupingPeriod Seconds within which a new incident is grouped with an earlier one that&#39;s still open, for example &#39;300&#39; for 5 minutes. &#39;0&#39; never groups incidents. Defaults to &#39;300&#39;. Defaults to &#39;300&#39;.
          * 
          * @return builder
          * 

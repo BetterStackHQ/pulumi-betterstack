@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetVolume(ctx, &betterstack.LookupVolumeArgs{
-//				Name: pulumi.StringRef("example"),
+//				Name: pulumi.StringRef("pvc-1769fb8d-6be3-4b70-810e-21004154a69b"),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -60,23 +60,23 @@ type LookupVolumeArgs struct {
 
 // A collection of values returned by getVolume.
 type LookupVolumeResult struct {
-	AutoMount          bool          `pulumi:"autoMount"`
-	CreatedAt          string        `pulumi:"createdAt"`
-	DeletionProtection bool          `pulumi:"deletionProtection"`
-	DevicePath         string        `pulumi:"devicePath"`
-	FailureReason      string        `pulumi:"failureReason"`
-	Format             string        `pulumi:"format"`
-	Id                 string        `pulumi:"id"`
-	Lock               GetVolumeLock `pulumi:"lock"`
-	Metadata           interface{}   `pulumi:"metadata"`
-	MountPath          string        `pulumi:"mountPath"`
-	Name               string        `pulumi:"name"`
-	ServerId           string        `pulumi:"serverId"`
-	SizeGb             int           `pulumi:"sizeGb"`
-	Status             string        `pulumi:"status"`
-	TeamId             string        `pulumi:"teamId"`
-	UpdatedAt          string        `pulumi:"updatedAt"`
-	VolumeType         string        `pulumi:"volumeType"`
+	AutoMount          bool              `pulumi:"autoMount"`
+	CreatedAt          string            `pulumi:"createdAt"`
+	DeletionProtection bool              `pulumi:"deletionProtection"`
+	DevicePath         string            `pulumi:"devicePath"`
+	FailureReason      string            `pulumi:"failureReason"`
+	Format             string            `pulumi:"format"`
+	Id                 string            `pulumi:"id"`
+	Lock               GetVolumeLock     `pulumi:"lock"`
+	Metadata           map[string]string `pulumi:"metadata"`
+	MountPath          string            `pulumi:"mountPath"`
+	Name               string            `pulumi:"name"`
+	ServerId           string            `pulumi:"serverId"`
+	SizeGb             int               `pulumi:"sizeGb"`
+	Status             string            `pulumi:"status"`
+	TeamId             string            `pulumi:"teamId"`
+	UpdatedAt          string            `pulumi:"updatedAt"`
+	VolumeType         string            `pulumi:"volumeType"`
 }
 
 func LookupVolumeOutput(ctx *pulumi.Context, args LookupVolumeOutputArgs, opts ...pulumi.InvokeOption) LookupVolumeResultOutput {
@@ -143,8 +143,8 @@ func (o LookupVolumeResultOutput) Lock() GetVolumeLockOutput {
 	return o.ApplyT(func(v LookupVolumeResult) GetVolumeLock { return v.Lock }).(GetVolumeLockOutput)
 }
 
-func (o LookupVolumeResultOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v LookupVolumeResult) interface{} { return v.Metadata }).(pulumi.AnyOutput)
+func (o LookupVolumeResultOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupVolumeResult) map[string]string { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 func (o LookupVolumeResultOutput) MountPath() pulumi.StringOutput {

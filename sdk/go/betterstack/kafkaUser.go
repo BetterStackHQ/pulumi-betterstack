@@ -29,7 +29,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			example, err := betterstack.NewKafka(ctx, "example", &betterstack.KafkaArgs{
-//				Name:   pulumi.String("example"),
+//				Name:   pulumi.String("events-stream"),
 //				Type:   pulumi.String("KA1"),
 //				TeamId: pulumi.String("t123"),
 //			})
@@ -38,7 +38,7 @@ import (
 //			}
 //			_, err = betterstack.NewKafkaUser(ctx, "example", &betterstack.KafkaUserArgs{
 //				KafkaId:  example.ID(),
-//				Username: pulumi.String("example"),
+//				Username: pulumi.String("app-writer"),
 //			})
 //			if err != nil {
 //				return err

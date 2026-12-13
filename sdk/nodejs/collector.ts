@@ -220,7 +220,7 @@ export class Collector extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly sourceId: pulumi.Output<string>;
     /**
-     * The collector's status, worked out from its hosts, one of 'pending', 'up', 'degraded', 'unknown', 'partially_up', 'unsupported_version' or 'down'.
+     * The collector's status, one of 'pending', 'up', 'degraded', 'unknown', 'partially_up', 'unsupported_version' or 'down'.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -446,7 +446,7 @@ export interface CollectorState {
      */
     sourceId?: pulumi.Input<string | undefined>;
     /**
-     * The collector's status, worked out from its hosts, one of 'pending', 'up', 'degraded', 'unknown', 'partially_up', 'unsupported_version' or 'down'.
+     * The collector's status, one of 'pending', 'up', 'degraded', 'unknown', 'partially_up', 'unsupported_version' or 'down'.
      */
     status?: pulumi.Input<string | undefined>;
     /**

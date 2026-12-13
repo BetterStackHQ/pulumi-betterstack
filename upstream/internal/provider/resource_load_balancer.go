@@ -10,7 +10,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/dynamicplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/setplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
@@ -25,6 +25,7 @@ import (
 var _ resource.Resource = &LoadBalancerResource{}
 var _ resource.ResourceWithConfigure = &LoadBalancerResource{}
 var _ resource.ResourceWithImportState = &LoadBalancerResource{}
+var _ resource.ResourceWithUpgradeState = &LoadBalancerResource{}
 var _ resource.ResourceWithModifyPlan = &LoadBalancerResource{}
 
 type LoadBalancerResource struct {
@@ -36,24 +37,24 @@ func NewLoadBalancerResource() resource.Resource {
 }
 
 type LoadBalancerModel struct {
-	Id              types.String  `tfsdk:"id"`
-	Algorithm       types.String  `tfsdk:"algorithm"`
-	ConfigAppliedAt types.String  `tfsdk:"config_applied_at"`
-	CreatedAt       types.String  `tfsdk:"created_at"`
-	FirewallIds     types.Set     `tfsdk:"firewall_ids"`
-	Metadata        types.Dynamic `tfsdk:"metadata"`
-	Name            types.String  `tfsdk:"name"`
-	NetworkIds      types.Set     `tfsdk:"network_ids"`
-	PrivateIps      types.List    `tfsdk:"private_ips"`
-	PublicIps       types.List    `tfsdk:"public_ips"`
-	Services        types.List    `tfsdk:"services"`
-	Status          types.String  `tfsdk:"status"`
-	StatusMessage   types.String  `tfsdk:"status_message"`
-	Targets         types.List    `tfsdk:"targets"`
-	TeamId          types.String  `tfsdk:"team_id"`
-	Term            types.String  `tfsdk:"term"`
-	Type            types.String  `tfsdk:"type"`
-	UpdatedAt       types.String  `tfsdk:"updated_at"`
+	Id              types.String `tfsdk:"id"`
+	Algorithm       types.String `tfsdk:"algorithm"`
+	ConfigAppliedAt types.String `tfsdk:"config_applied_at"`
+	CreatedAt       types.String `tfsdk:"created_at"`
+	FirewallIds     types.Set    `tfsdk:"firewall_ids"`
+	Metadata        types.Map    `tfsdk:"metadata"`
+	Name            types.String `tfsdk:"name"`
+	NetworkIds      types.Set    `tfsdk:"network_ids"`
+	PrivateIps      types.List   `tfsdk:"private_ips"`
+	PublicIps       types.List   `tfsdk:"public_ips"`
+	Services        types.List   `tfsdk:"services"`
+	Status          types.String `tfsdk:"status"`
+	StatusMessage   types.String `tfsdk:"status_message"`
+	Targets         types.List   `tfsdk:"targets"`
+	TeamId          types.String `tfsdk:"team_id"`
+	Term            types.String `tfsdk:"term"`
+	Type            types.String `tfsdk:"type"`
+	UpdatedAt       types.String `tfsdk:"updated_at"`
 }
 
 type LoadBalancerPublicIpsModel struct {
@@ -642,26 +643,33 @@ func (r *LoadBalancerResource) Metadata(ctx context.Context, req resource.Metada
 	resp.TypeName = req.ProviderTypeName + "_load_balancer"
 }
 
+func (r *LoadBalancerResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
+	var resp resource.SchemaResponse
+	r.Schema(ctx, resource.SchemaRequest{}, &resp)
+	return typedStateUpgraders(ctx, resp.Schema, nil)
+}
+
 func (r *LoadBalancerResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description:         "A managed load balancer that spreads TCP, UDP, HTTP and HTTPS traffic over your servers. A load balancer has services that listen for traffic and targets that receive it.",
 		MarkdownDescription: "A managed load balancer that spreads TCP, UDP, HTTP and HTTPS traffic over your servers. A load balancer has services that listen for traffic and targets that receive it.",
+		Version:             1,
 		Attributes: map[string]schema.Attribute{
 			"id":                schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"algorithm":         schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString("round_robin"), Description: "How the load balancer picks a target for each connection.\n\n- round_robin: Sends each new connection to the next target in turn.\n- least_connections: Sends each new connection to the target with the fewest open connections.\n- source_ip: Sends all connections from one client IP to the same target.", MarkdownDescription: "How the load balancer picks a target for each connection.\n\n- `round_robin`: Sends each new connection to the next target in turn.\n- `least_connections`: Sends each new connection to the target with the fewest open connections.\n- `source_ip`: Sends all connections from one client IP to the same target.", Validators: []validator.String{stringvalidator.OneOf("round_robin", "least_connections", "source_ip")}},
 			"config_applied_at": schema.StringAttribute{Computed: true, Description: "When we last applied the configuration to the load balancer, or null until we first apply it.", MarkdownDescription: "When we last applied the configuration to the load balancer, or `null` until we first apply it."},
 			"created_at":        schema.StringAttribute{Computed: true, Description: "When the load balancer was created.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"firewall_ids":      schema.SetAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "The IDs of the firewalls attached to the load balancer, at most one.", PlanModifiers: []planmodifier.Set{setplanmodifier.UseStateForUnknown()}},
-			"metadata":          schema.DynamicAttribute{Optional: true, Computed: true, Description: "Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.", PlanModifiers: []planmodifier.Dynamic{dynamicplanmodifier.UseStateForUnknown()}},
+			"metadata":          schema.MapAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "Your own tags, as string keys and values. At most 10. An update replaces every tag, so an empty object removes every tag.", PlanModifiers: []planmodifier.Map{mapplanmodifier.UseStateForUnknown()}},
 			"name":              schema.StringAttribute{Required: true, Description: "The load balancer's name. Must be unique among your organization's load balancers that aren't failed or destroyed.", MarkdownDescription: "The load balancer's name. Must be unique among your organization's load balancers that aren't `failed` or `destroyed`."},
 			"network_ids":       schema.SetAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "The IDs of the networks attached to the load balancer.", PlanModifiers: []planmodifier.Set{setplanmodifier.UseStateForUnknown()}},
 			"private_ips":       schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"network_id": schema.StringAttribute{Computed: true}, "ip_address": schema.StringAttribute{Computed: true}}}, Description: "The load balancer's private IP in each attached network."},
 			"public_ips":        schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"ip": schema.StringAttribute{Computed: true}, "type": schema.StringAttribute{Computed: true}}}, Description: "The load balancer's public IP addresses, one IPv4 and one IPv6."},
-			"services":          schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true, Description: "The service's ID."}, "protocol": schema.StringAttribute{Computed: true, Description: "The protocol the service listens for.\n\n- tcp: Forwards TCP connections.\n- http: Forwards HTTP requests.\n- https: Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests.\n- udp: Forwards UDP traffic.", MarkdownDescription: "The protocol the service listens for.\n\n- `tcp`: Forwards TCP connections.\n- `http`: Forwards HTTP requests.\n- `https`: Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests.\n- `udp`: Forwards UDP traffic."}, "listen_port": schema.Int64Attribute{Computed: true, Description: "The port the service listens on."}, "destination_port": schema.Int64Attribute{Computed: true, Description: "The port on the targets that traffic goes to."}, "redirect_http": schema.BoolAttribute{Computed: true, Description: "Whether HTTP requests are redirected to this HTTPS service."}, "http_timeout_seconds": schema.Int64Attribute{Computed: true, Description: "How long the service waits for a client or a target to send data during an HTTP request, in seconds."}, "sticky_sessions": schema.BoolAttribute{Computed: true, Description: "Whether a cookie sends each client to the same target."}, "sticky_cookie_name": schema.StringAttribute{Computed: true, Description: "The name of the sticky session cookie."}, "sticky_cookie_lifetime_seconds": schema.Int64Attribute{Computed: true, Description: "How long the sticky session cookie lasts, in seconds."}, "proxy_protocol": schema.StringAttribute{Computed: true, Description: "The PROXY protocol version the targets accept, or disabled.", MarkdownDescription: "The PROXY protocol version the targets accept, or `disabled`."}, "certificate_ids": schema.ListAttribute{Computed: true, ElementType: types.StringType, Description: "The IDs of the certificates the service presents."}, "target_health": schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"service_id": schema.StringAttribute{Computed: true, Description: "The ID of the service."}, "server_id": schema.StringAttribute{Computed: true, Description: "The ID of the target server."}, "state": schema.StringAttribute{Computed: true, Description: "Whether the target is healthy.\n\n- up: The target passes its checks.\n- down: The target fails its checks.\n- unknown: We have no result for the target yet.", MarkdownDescription: "Whether the target is healthy.\n\n- `up`: The target passes its checks.\n- `down`: The target fails its checks.\n- `unknown`: We have no result for the target yet."}, "state_changed_at": schema.StringAttribute{Computed: true, Description: "When state last changed, or null.", MarkdownDescription: "When `state` last changed, or `null`."}, "status_message": schema.StringAttribute{Computed: true, Description: "Why the target is down, or null.", MarkdownDescription: "Why the target is down, or `null`."}}}, Description: "The latest health of each target, updated about every 30 seconds."}, "health_check": schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"protocol": schema.StringAttribute{Computed: true, Description: "How we check the targets.\n\n- tcp: Checks that the target accepts a TCP connection.\n- http: Sends an HTTP request to the target.", MarkdownDescription: "How we check the targets.\n\n- `tcp`: Checks that the target accepts a TCP connection.\n- `http`: Sends an HTTP request to the target."}, "port": schema.Int64Attribute{Computed: true, Description: "The port we check."}, "interval_seconds": schema.Int64Attribute{Computed: true, Description: "How often we check each target, in seconds."}, "timeout_seconds": schema.Int64Attribute{Computed: true, Description: "The check timeout in seconds."}, "retries": schema.Int64Attribute{Computed: true, Description: "How many checks in a row must fail before a target is down."}, "domain": schema.StringAttribute{Computed: true, Description: "The hostname we send in the Host header of an HTTP check.", MarkdownDescription: "The hostname we send in the `Host` header of an HTTP check."}, "path": schema.StringAttribute{Computed: true, Description: "The path an HTTP check requests."}, "response": schema.StringAttribute{Computed: true, Description: "Text the response must contain."}, "status_codes": schema.StringAttribute{Computed: true, Description: "The status codes that pass, separated by commas. In a pattern, ? matches one digit and * any number of digits.", MarkdownDescription: "The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits."}, "tls": schema.BoolAttribute{Computed: true, Description: "Whether checks connect with TLS."}}, Description: "How the service checks that its targets are healthy."}, "created_at": schema.StringAttribute{Computed: true, Description: "When the service was created."}, "updated_at": schema.StringAttribute{Computed: true, Description: "When the service was last updated."}}}, Description: "The services that listen for traffic, with their settings and the latest health of each target. Add a service via Create a load balancer service (https://betterstack.com/docs/cloud/api/load-balancer-services/create-load-balancer-service/).", MarkdownDescription: "The services that listen for traffic, with their settings and the latest health of each target. Add a service via [Create a load balancer service](https://betterstack.com/docs/cloud/api/load-balancer-services/create-load-balancer-service/)."},
+			"services":          schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true, Description: "The service's ID."}, "protocol": schema.StringAttribute{Computed: true, Description: "The protocol the service listens for.\n\n- tcp: Forwards TCP connections.\n- http: Forwards HTTP requests.\n- https: Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests.\n- udp: Forwards UDP traffic.", MarkdownDescription: "The protocol the service listens for.\n\n- `tcp`: Forwards TCP connections.\n- `http`: Forwards HTTP requests.\n- `https`: Decrypts HTTPS traffic with the service's certificates and forwards HTTP requests.\n- `udp`: Forwards UDP traffic."}, "listen_port": schema.Int64Attribute{Computed: true, Description: "The port the service listens on."}, "destination_port": schema.Int64Attribute{Computed: true, Description: "The port on the targets that traffic goes to."}, "redirect_http": schema.BoolAttribute{Computed: true, Description: "Whether HTTP requests are redirected to this HTTPS service."}, "http_timeout_seconds": schema.Int64Attribute{Computed: true, Description: "How long the service waits for a client or a target to send data during an HTTP request, in seconds."}, "sticky_sessions": schema.BoolAttribute{Computed: true, Description: "Whether a cookie sends each client to the same target."}, "sticky_cookie_name": schema.StringAttribute{Computed: true, Description: "The name of the sticky session cookie."}, "sticky_cookie_lifetime_seconds": schema.Int64Attribute{Computed: true, Description: "How long the sticky session cookie lasts, in seconds."}, "proxy_protocol": schema.StringAttribute{Computed: true, Description: "The PROXY protocol version the targets accept, or disabled.", MarkdownDescription: "The PROXY protocol version the targets accept, or `disabled`."}, "certificate_ids": schema.ListAttribute{Computed: true, ElementType: types.StringType, Description: "The IDs of the certificates the service presents."}, "target_health": schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"service_id": schema.StringAttribute{Computed: true, Description: "The ID of the service."}, "server_id": schema.StringAttribute{Computed: true, Description: "The ID of the target server."}, "state": schema.StringAttribute{Computed: true, Description: "Whether the target is healthy.\n\n- up: The target passes its checks.\n- down: The target fails its checks.\n- unknown: We have no result for the target yet.", MarkdownDescription: "Whether the target is healthy.\n\n- `up`: The target passes its checks.\n- `down`: The target fails its checks.\n- `unknown`: We have no result for the target yet."}, "state_changed_at": schema.StringAttribute{Computed: true, Description: "When state last changed, or null.", MarkdownDescription: "When `state` last changed, or `null`."}, "status_message": schema.StringAttribute{Computed: true, Description: "Why the target is down, or null.", MarkdownDescription: "Why the target is down, or `null`."}}}, Description: "The latest health of each target."}, "health_check": schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"protocol": schema.StringAttribute{Computed: true, Description: "How we check the targets.\n\n- tcp: Checks that the target accepts a TCP connection.\n- http: Sends an HTTP request to the target.", MarkdownDescription: "How we check the targets.\n\n- `tcp`: Checks that the target accepts a TCP connection.\n- `http`: Sends an HTTP request to the target."}, "port": schema.Int64Attribute{Computed: true, Description: "The port we check."}, "interval_seconds": schema.Int64Attribute{Computed: true, Description: "How often we check each target, in seconds."}, "timeout_seconds": schema.Int64Attribute{Computed: true, Description: "The check timeout in seconds."}, "retries": schema.Int64Attribute{Computed: true, Description: "How many checks in a row must fail before a target is down."}, "domain": schema.StringAttribute{Computed: true, Description: "The hostname we send in the Host header of an HTTP check.", MarkdownDescription: "The hostname we send in the `Host` header of an HTTP check."}, "path": schema.StringAttribute{Computed: true, Description: "The path an HTTP check requests."}, "response": schema.StringAttribute{Computed: true, Description: "Text the response must contain."}, "status_codes": schema.StringAttribute{Computed: true, Description: "The status codes that pass, separated by commas. In a pattern, ? matches one digit and * any number of digits.", MarkdownDescription: "The status codes that pass, separated by commas. In a pattern, `?` matches one digit and `*` any number of digits."}, "tls": schema.BoolAttribute{Computed: true, Description: "Whether checks connect with TLS."}}, Description: "How the service checks that its targets are healthy."}, "created_at": schema.StringAttribute{Computed: true, Description: "When the service was created."}, "updated_at": schema.StringAttribute{Computed: true, Description: "When the service was last updated."}}}, Description: "The services that listen for traffic, with their settings and the latest health of each target. Add a service via Create a load balancer service (https://betterstack.com/docs/cloud/api/load-balancer-services/create-load-balancer-service/).", MarkdownDescription: "The services that listen for traffic, with their settings and the latest health of each target. Add a service via [Create a load balancer service](https://betterstack.com/docs/cloud/api/load-balancer-services/create-load-balancer-service/)."},
 			"status":            schema.StringAttribute{Computed: true, Description: "The load balancer's state.\n\n- provisioning: We're starting the load balancer.\n- running: The load balancer is ready. status_message reports any problem. config_applied_at says when we last applied your configuration.\n- rescaling: We're changing the load balancer's type. The load balancer returns to running even when we couldn't apply its configuration yet. status_message then says why.\n- failed: We couldn't create the load balancer. status_message says why.\n- destroyed: The load balancer is deleted.", MarkdownDescription: "The load balancer's state.\n\n- `provisioning`: We're starting the load balancer.\n- `running`: The load balancer is ready. `status_message` reports any problem. `config_applied_at` says when we last applied your configuration.\n- `rescaling`: We're changing the load balancer's type. The load balancer returns to `running` even when we couldn't apply its configuration yet. `status_message` then says why.\n- `failed`: We couldn't create the load balancer. `status_message` says why.\n- `destroyed`: The load balancer is deleted."},
 			"status_message":    schema.StringAttribute{Computed: true, Description: "What went wrong when we created or configured the load balancer, or what's wrong with it now. null when there's nothing to report.", MarkdownDescription: "What went wrong when we created or configured the load balancer, or what's wrong with it now. `null` when there's nothing to report."},
 			"targets":           schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true, Description: "The target's ID."}, "type": schema.StringAttribute{Computed: true, Description: "What the target points at.\n\n- server: One server, in server_id.\n- label_selector: Every server that has the tags in selector.", MarkdownDescription: "What the target points at.\n\n- `server`: One server, in `server_id`.\n- `label_selector`: Every server that has the tags in `selector`."}, "server_id": schema.StringAttribute{Computed: true, Description: "The ID of the server to send traffic to."}, "selector": schema.StringAttribute{Computed: true, Description: "The tags a server must have to receive traffic, as string pairs. A server must have every pair. Written as JSON, with jsonencode()."}, "use_private_ip": schema.BoolAttribute{Computed: true, Description: "Whether to send traffic to the servers' private IP on a network they share with the load balancer, instead of their public IP."}, "created_at": schema.StringAttribute{Computed: true, Description: "When the target was added."}, "updated_at": schema.StringAttribute{Computed: true, Description: "When the target was last updated."}}}, Description: "The targets that receive the traffic. A label_selector target is one entry, however many servers match it.", MarkdownDescription: "The targets that receive the traffic. A `label_selector` target is one entry, however many servers match it."},
-			"team_id":           schema.StringAttribute{Required: true, Description: "The ID of the team that owns the load balancer. Can't be changed after the load balancer is created.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_load_balancer"}}},
+			"team_id":           schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the team that owns the load balancer. Defaults to the provider's team_id. Required when the provider has none. Can't be changed after the load balancer is created.", MarkdownDescription: "The ID of the team that owns the load balancer. Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the load balancer is created.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_load_balancer"}}},
 			"term":              schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString("monthly"), Description: "The billing term. A change applies at once, from monthly to annual or back. Billing ends the current term and starts the new one.\n\n- monthly: Billed each month.\n- annual: Paid for a year at a time.", MarkdownDescription: "The billing term. A change applies at once, from `monthly` to `annual` or back. Billing ends the current term and starts the new one.\n\n- `monthly`: Billed each month.\n- `annual`: Paid for a year at a time.", Validators: []validator.String{stringvalidator.OneOf("monthly", "annual")}},
 			"type":              schema.StringAttribute{Required: true, Description: "The load balancer's type, such as LB1. Get the types via List load balancer types (https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/).", MarkdownDescription: "The load balancer's type, such as `LB1`. Get the types via [List load balancer types](https://betterstack.com/docs/cloud/api/load-balancer-types/list-load-balancer-types/)."},
 			"updated_at":        schema.StringAttribute{Computed: true, Description: "When the load balancer was last updated."},
@@ -705,13 +713,13 @@ func (r *LoadBalancerResource) body(ctx context.Context, m LoadBalancerModel) ma
 	}
 	if !m.TeamId.IsNull() && !m.TeamId.IsUnknown() {
 		body["team_id"] = m.TeamId.ValueString()
+	} else if team := r.client.tenants["team_id"]; team != "" {
+		body["team_id"] = team
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -728,12 +736,10 @@ func (r *LoadBalancerResource) bodyForUpdate(ctx context.Context, m LoadBalancer
 	if !m.Term.IsNull() && !m.Term.IsUnknown() {
 		body["term"] = m.Term.ValueString()
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -946,17 +952,15 @@ func populateLoadBalancer(ctx context.Context, m *LoadBalancerModel, attrs map[s
 	if v, ok := stringFromAPI(attrs["team_id"]); ok {
 		m.TeamId = types.StringValue(v)
 	}
-	if raw, ok := attrs["metadata"]; ok && raw != nil {
-		var prior interface{}
-		if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-			if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-				prior, _ = tftypesToAPI(tv)
+	if raw, ok := attrs["metadata"].(map[string]interface{}); ok {
+		vals := make(map[string]string, len(raw))
+		for k, e := range raw {
+			if ev, ok := stringFromAPI(e); ok {
+				vals[k] = ev
 			}
 		}
-		raw = mergeAPIRead(raw, prior, apiValueShape{})
-		if dv, err := types.DynamicType.ValueFromTerraform(ctx, dynamicFromAPI(raw)); err == nil {
-			m.Metadata = dv.(types.Dynamic)
-		}
+		mv, _ := types.MapValueFrom(ctx, types.StringType, vals)
+		m.Metadata = mv
 	}
 }
 
@@ -1020,6 +1024,8 @@ func (r *LoadBalancerResource) Delete(ctx context.Context, req resource.DeleteRe
 var loadBalancerKeptOnRemoval = []string{"firewall_ids", "metadata", "network_ids"}
 
 func (r *LoadBalancerResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	refuseUnnamedTeam(ctx, req, resp, r.client, "load balancer")
+	refuseMissingTeam(ctx, req, resp, r.client, "load balancer")
 	warnKeptOnRemoval(ctx, "betterstack_load_balancer", req, resp, loadBalancerKeptOnRemoval)
 }
 

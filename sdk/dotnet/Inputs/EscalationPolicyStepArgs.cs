@@ -109,7 +109,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<string>? TimeTo { get; set; }
 
         /// <summary>
-        /// The time zone of the time window. Required on 'time_branching' steps.
+        /// The time zone of the time window, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. Required on 'time_branching' steps.
         /// </summary>
         [Input("timezone")]
         public Input<string>? Timezone { get; set; }
@@ -145,7 +145,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<string>? WaitUntilTime { get; set; }
 
         /// <summary>
-        /// The time zone of `WaitUntilTime`, as a time zone name such as `London` or `Eastern Time (US &amp; Canada)`.
+        /// The time zone of `WaitUntilTime`, as an IANA name such as `Europe/London` or `America/New_York`. A short name such as `London` is also accepted.
         /// </summary>
         [Input("waitUntilTimezone")]
         public Input<string>? WaitUntilTimezone { get; set; }

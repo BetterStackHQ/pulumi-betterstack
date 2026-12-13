@@ -62,7 +62,7 @@ export interface GetValkeyScheduledSnapshotResult {
      */
     readonly lastRunAt: string;
     /**
-     * The ID of the server that runs the instance's current primary. Changes after a failover.
+     * The ID of the server the schedule's snapshots are taken from.
      */
     readonly serverId: string;
     /**

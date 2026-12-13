@@ -14,13 +14,13 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = new betterstack.Postgres("example", {
- *     name: "example",
+ *     name: "web-pgdb",
  *     type: "PG1",
  *     teamId: "t123",
  * });
  * const examplePostgresUser = new betterstack.PostgresUser("example", {
  *     postgresId: example.id,
- *     username: "example",
+ *     username: "reporting",
  * });
  * ```
  *
@@ -77,7 +77,7 @@ export class PostgresUser extends pulumi.CustomResource {
     /**
      * The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
      */
-    declare public readonly privileges: pulumi.Output<any>;
+    declare public readonly privileges: pulumi.Output<{[key: string]: string}>;
     /**
      * The user's name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres' or 'pgbouncer', or start with `pg_`. Can't be changed after the user is created.
      */
@@ -139,7 +139,7 @@ export interface PostgresUserState {
     /**
      * The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
      */
-    privileges?: any | undefined;
+    privileges?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The user's name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres' or 'pgbouncer', or start with `pg_`. Can't be changed after the user is created.
      */
@@ -157,7 +157,7 @@ export interface PostgresUserArgs {
     /**
      * The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": 'read_write'}`. A database that isn't in the object gets no access. 'read' can read the tables in the 'public' schema. 'read_write' can also add, change and delete rows and run functions, but can't create tables. 'all' can also create tables and schemas and maintain them, such as with `VACUUM`. 'none' gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
      */
-    privileges?: any | undefined;
+    privileges?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The user's name in PostgreSQL. Accepts up to 63 lowercase letters, digits and underscores, and must start with a letter or an underscore. Can't be 'postgres' or 'pgbouncer', or start with `pg_`. Can't be changed after the user is created.
      */

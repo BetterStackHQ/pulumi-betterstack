@@ -66,7 +66,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string? TimeTo;
         /// <summary>
-        /// The time zone of the time window. Required on 'time_branching' steps.
+        /// The time zone of the time window, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. Required on 'time_branching' steps.
         /// </summary>
         public readonly string? Timezone;
         /// <summary>
@@ -86,7 +86,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string? WaitUntilTime;
         /// <summary>
-        /// The time zone of `WaitUntilTime`, as a time zone name such as `London` or `Eastern Time (US &amp; Canada)`.
+        /// The time zone of `WaitUntilTime`, as an IANA name such as `Europe/London` or `America/New_York`. A short name such as `London` is also accepted.
         /// </summary>
         public readonly string? WaitUntilTimezone;
 

@@ -33,5 +33,5 @@ Set `id`, or filter attributes matching exactly one record.
 ### Read-Only
 
 - `id` (String) The Cloudflare account ID, such as `023e105f4ecef8ad9ca31a8372d0c353`. Send it as `cloudflare_account_id` in a server's `cloudflare_records`.
-- `primary` (Boolean) Whether the account is your team's primary Cloudflare account. The web app picks the primary account first when you add DNS records to a new server. A team with connected accounts has one primary account.
+- `primary` (Boolean) Whether the account is your team's primary Cloudflare account.
 - `available` (Boolean) Whether we can add DNS records in the account. An account is unavailable when Cloudflare no longer grants access to it. Connect the account again in [Better Stack → Integrations → Cloudflare](https://cloud.betterstack.com/team/t0/integrations/cloudflare).

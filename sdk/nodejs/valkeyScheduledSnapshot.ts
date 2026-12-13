@@ -17,13 +17,13 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = new betterstack.Valkey("example", {
- *     name: "example",
+ *     name: "web-cache",
  *     type: "VK1",
  *     teamId: "t123",
  * });
  * const exampleValkeyScheduledSnapshot = new betterstack.ValkeyScheduledSnapshot("example", {
  *     valkeyId: example.id,
- *     frequency: betterstack.ValkeyScheduledSnapshotFrequency.Hourly,
+ *     frequency: betterstack.ValkeyScheduledSnapshotFrequency.Daily,
  * });
  * ```
  *
@@ -78,7 +78,7 @@ export class ValkeyScheduledSnapshot extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly lastRunAt: pulumi.Output<string>;
     /**
-     * The ID of the server that runs the instance's current primary. Changes after a failover.
+     * The ID of the server the schedule's snapshots are taken from.
      */
     declare public /*out*/ readonly serverId: pulumi.Output<string>;
     /**
@@ -146,7 +146,7 @@ export interface ValkeyScheduledSnapshotState {
      */
     lastRunAt?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the server that runs the instance's current primary. Changes after a failover.
+     * The ID of the server the schedule's snapshots are taken from.
      */
     serverId?: pulumi.Input<string | undefined>;
     /**

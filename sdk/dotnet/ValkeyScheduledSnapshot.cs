@@ -24,7 +24,7 @@ namespace Pulumi.BetterStack
     /// {
     ///     var example = new BetterStack.Valkey("example", new()
     ///     {
-    ///         Name = "example",
+    ///         Name = "web-cache",
     ///         Type = "VK1",
     ///         TeamId = "t123",
     ///     });
@@ -32,7 +32,7 @@ namespace Pulumi.BetterStack
     ///     var exampleValkeyScheduledSnapshot = new BetterStack.ValkeyScheduledSnapshot("example", new()
     ///     {
     ///         ValkeyId = example.Id,
-    ///         Frequency = BetterStack.ValkeyScheduledSnapshotFrequency.Hourly,
+    ///         Frequency = BetterStack.ValkeyScheduledSnapshotFrequency.Daily,
     ///     });
     /// 
     /// });
@@ -70,7 +70,7 @@ namespace Pulumi.BetterStack
         public Output<string> LastRunAt { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the server that runs the instance's current primary. Changes after a failover.
+        /// The ID of the server the schedule's snapshots are taken from.
         /// </summary>
         [Output("serverId")]
         public Output<string> ServerId { get; private set; } = null!;
@@ -173,7 +173,7 @@ namespace Pulumi.BetterStack
         public Input<string>? LastRunAt { get; set; }
 
         /// <summary>
-        /// The ID of the server that runs the instance's current primary. Changes after a failover.
+        /// The ID of the server the schedule's snapshots are taken from.
         /// </summary>
         [Input("serverId")]
         public Input<string>? ServerId { get; set; }

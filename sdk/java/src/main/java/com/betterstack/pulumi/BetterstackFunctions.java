@@ -2195,7 +2195,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getClickHouse(GetClickHouseArgs.builder()
-     *             .name("example")
+     *             .name("web-analytics")
      *             .build());
      * 
      *     }
@@ -2237,7 +2237,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getClickHouse(GetClickHouseArgs.builder()
-     *             .name("example")
+     *             .name("web-analytics")
      *             .build());
      * 
      *     }
@@ -2279,7 +2279,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getClickHouse(GetClickHouseArgs.builder()
-     *             .name("example")
+     *             .name("web-analytics")
      *             .build());
      * 
      *     }
@@ -2321,7 +2321,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getClickHouse(GetClickHouseArgs.builder()
-     *             .name("example")
+     *             .name("web-analytics")
      *             .build());
      * 
      *     }
@@ -2363,7 +2363,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getClickHouse(GetClickHouseArgs.builder()
-     *             .name("example")
+     *             .name("web-analytics")
      *             .build());
      * 
      *     }
@@ -2405,7 +2405,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getClickHouse(GetClickHouseArgs.builder()
-     *             .name("example")
+     *             .name("web-analytics")
      *             .build());
      * 
      *     }
@@ -2447,7 +2447,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getClickHouse(GetClickHouseArgs.builder()
-     *             .name("example")
+     *             .name("web-analytics")
      *             .build());
      * 
      *     }
@@ -13363,7 +13363,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getIpList:getIpList", TypeShape.of(GetIpListResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A managed Kafka cluster with one or three brokers, running in KRaft mode.
+     * A managed Kafka cluster with one or three brokers.
      * 
      * ## Example Usage
      * 
@@ -13390,7 +13390,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKafka(GetKafkaArgs.builder()
-     *             .name("example")
+     *             .name("events-stream")
      *             .build());
      * 
      *     }
@@ -13405,7 +13405,7 @@ public final class BetterstackFunctions {
         return getKafka(GetKafkaArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * A managed Kafka cluster with one or three brokers, running in KRaft mode.
+     * A managed Kafka cluster with one or three brokers.
      * 
      * ## Example Usage
      * 
@@ -13432,7 +13432,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKafka(GetKafkaArgs.builder()
-     *             .name("example")
+     *             .name("events-stream")
      *             .build());
      * 
      *     }
@@ -13447,7 +13447,7 @@ public final class BetterstackFunctions {
         return getKafkaPlain(GetKafkaPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * A managed Kafka cluster with one or three brokers, running in KRaft mode.
+     * A managed Kafka cluster with one or three brokers.
      * 
      * ## Example Usage
      * 
@@ -13474,7 +13474,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKafka(GetKafkaArgs.builder()
-     *             .name("example")
+     *             .name("events-stream")
      *             .build());
      * 
      *     }
@@ -13489,7 +13489,7 @@ public final class BetterstackFunctions {
         return getKafka(args, InvokeOptions.Empty);
     }
     /**
-     * A managed Kafka cluster with one or three brokers, running in KRaft mode.
+     * A managed Kafka cluster with one or three brokers.
      * 
      * ## Example Usage
      * 
@@ -13516,7 +13516,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKafka(GetKafkaArgs.builder()
-     *             .name("example")
+     *             .name("events-stream")
      *             .build());
      * 
      *     }
@@ -13531,7 +13531,7 @@ public final class BetterstackFunctions {
         return getKafkaPlain(args, InvokeOptions.Empty);
     }
     /**
-     * A managed Kafka cluster with one or three brokers, running in KRaft mode.
+     * A managed Kafka cluster with one or three brokers.
      * 
      * ## Example Usage
      * 
@@ -13558,7 +13558,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKafka(GetKafkaArgs.builder()
-     *             .name("example")
+     *             .name("events-stream")
      *             .build());
      * 
      *     }
@@ -13573,7 +13573,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getKafka:getKafka", TypeShape.of(GetKafkaResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A managed Kafka cluster with one or three brokers, running in KRaft mode.
+     * A managed Kafka cluster with one or three brokers.
      * 
      * ## Example Usage
      * 
@@ -13600,7 +13600,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKafka(GetKafkaArgs.builder()
-     *             .name("example")
+     *             .name("events-stream")
      *             .build());
      * 
      *     }
@@ -13615,7 +13615,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getKafka:getKafka", TypeShape.of(GetKafkaResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A managed Kafka cluster with one or three brokers, running in KRaft mode.
+     * A managed Kafka cluster with one or three brokers.
      * 
      * ## Example Usage
      * 
@@ -13642,7 +13642,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKafka(GetKafkaArgs.builder()
-     *             .name("example")
+     *             .name("events-stream")
      *             .build());
      * 
      *     }
@@ -14514,7 +14514,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKubernetesCluster(GetKubernetesClusterArgs.builder()
-     *             .name("example")
+     *             .name("bookstore-k8s")
      *             .build());
      * 
      *     }
@@ -14556,7 +14556,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKubernetesCluster(GetKubernetesClusterArgs.builder()
-     *             .name("example")
+     *             .name("bookstore-k8s")
      *             .build());
      * 
      *     }
@@ -14598,7 +14598,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKubernetesCluster(GetKubernetesClusterArgs.builder()
-     *             .name("example")
+     *             .name("bookstore-k8s")
      *             .build());
      * 
      *     }
@@ -14640,7 +14640,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKubernetesCluster(GetKubernetesClusterArgs.builder()
-     *             .name("example")
+     *             .name("bookstore-k8s")
      *             .build());
      * 
      *     }
@@ -14682,7 +14682,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKubernetesCluster(GetKubernetesClusterArgs.builder()
-     *             .name("example")
+     *             .name("bookstore-k8s")
      *             .build());
      * 
      *     }
@@ -14724,7 +14724,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKubernetesCluster(GetKubernetesClusterArgs.builder()
-     *             .name("example")
+     *             .name("bookstore-k8s")
      *             .build());
      * 
      *     }
@@ -14766,7 +14766,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getKubernetesCluster(GetKubernetesClusterArgs.builder()
-     *             .name("example")
+     *             .name("bookstore-k8s")
      *             .build());
      * 
      *     }
@@ -15428,7 +15428,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getLoadBalancer(GetLoadBalancerArgs.builder()
-     *             .name("example")
+     *             .name("web-balancer")
      *             .build());
      * 
      *     }
@@ -15470,7 +15470,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getLoadBalancer(GetLoadBalancerArgs.builder()
-     *             .name("example")
+     *             .name("web-balancer")
      *             .build());
      * 
      *     }
@@ -15512,7 +15512,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getLoadBalancer(GetLoadBalancerArgs.builder()
-     *             .name("example")
+     *             .name("web-balancer")
      *             .build());
      * 
      *     }
@@ -15554,7 +15554,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getLoadBalancer(GetLoadBalancerArgs.builder()
-     *             .name("example")
+     *             .name("web-balancer")
      *             .build());
      * 
      *     }
@@ -15596,7 +15596,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getLoadBalancer(GetLoadBalancerArgs.builder()
-     *             .name("example")
+     *             .name("web-balancer")
      *             .build());
      * 
      *     }
@@ -15638,7 +15638,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getLoadBalancer(GetLoadBalancerArgs.builder()
-     *             .name("example")
+     *             .name("web-balancer")
      *             .build());
      * 
      *     }
@@ -15680,7 +15680,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getLoadBalancer(GetLoadBalancerArgs.builder()
-     *             .name("example")
+     *             .name("web-balancer")
      *             .build());
      * 
      *     }
@@ -17144,7 +17144,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMySQL(GetMySQLArgs.builder()
-     *             .name("example")
+     *             .name("web-db")
      *             .build());
      * 
      *     }
@@ -17186,7 +17186,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMySQL(GetMySQLArgs.builder()
-     *             .name("example")
+     *             .name("web-db")
      *             .build());
      * 
      *     }
@@ -17228,7 +17228,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMySQL(GetMySQLArgs.builder()
-     *             .name("example")
+     *             .name("web-db")
      *             .build());
      * 
      *     }
@@ -17270,7 +17270,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMySQL(GetMySQLArgs.builder()
-     *             .name("example")
+     *             .name("web-db")
      *             .build());
      * 
      *     }
@@ -17312,7 +17312,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMySQL(GetMySQLArgs.builder()
-     *             .name("example")
+     *             .name("web-db")
      *             .build());
      * 
      *     }
@@ -17354,7 +17354,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMySQL(GetMySQLArgs.builder()
-     *             .name("example")
+     *             .name("web-db")
      *             .build());
      * 
      *     }
@@ -17396,7 +17396,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getMySQL(GetMySQLArgs.builder()
-     *             .name("example")
+     *             .name("web-db")
      *             .build());
      * 
      *     }
@@ -18263,7 +18263,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getObjectCache(GetObjectCacheArgs.builder()
-     *             .status("provisioning")
+     *             .status("running")
      *             .build());
      * 
      *     }
@@ -18305,7 +18305,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getObjectCache(GetObjectCacheArgs.builder()
-     *             .status("provisioning")
+     *             .status("running")
      *             .build());
      * 
      *     }
@@ -18347,7 +18347,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getObjectCache(GetObjectCacheArgs.builder()
-     *             .status("provisioning")
+     *             .status("running")
      *             .build());
      * 
      *     }
@@ -18389,7 +18389,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getObjectCache(GetObjectCacheArgs.builder()
-     *             .status("provisioning")
+     *             .status("running")
      *             .build());
      * 
      *     }
@@ -18431,7 +18431,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getObjectCache(GetObjectCacheArgs.builder()
-     *             .status("provisioning")
+     *             .status("running")
      *             .build());
      * 
      *     }
@@ -18473,7 +18473,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getObjectCache(GetObjectCacheArgs.builder()
-     *             .status("provisioning")
+     *             .status("running")
      *             .build());
      * 
      *     }
@@ -18515,7 +18515,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getObjectCache(GetObjectCacheArgs.builder()
-     *             .status("provisioning")
+     *             .status("running")
      *             .build());
      * 
      *     }
@@ -18557,7 +18557,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getObjectCacheBucket(GetObjectCacheBucketArgs.builder()
-     *             .objectProxyId("12345")
+     *             .objectCacheId("12345")
      *             .id("12345")
      *             .build());
      * 
@@ -18598,7 +18598,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getObjectCacheBucket(GetObjectCacheBucketArgs.builder()
-     *             .objectProxyId("12345")
+     *             .objectCacheId("12345")
      *             .id("12345")
      *             .build());
      * 
@@ -18639,7 +18639,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getObjectCacheBucket(GetObjectCacheBucketArgs.builder()
-     *             .objectProxyId("12345")
+     *             .objectCacheId("12345")
      *             .id("12345")
      *             .build());
      * 
@@ -18680,7 +18680,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getObjectCacheBucket(GetObjectCacheBucketArgs.builder()
-     *             .objectProxyId("12345")
+     *             .objectCacheId("12345")
      *             .id("12345")
      *             .build());
      * 
@@ -18721,7 +18721,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getObjectCacheBucket(GetObjectCacheBucketArgs.builder()
-     *             .objectProxyId("12345")
+     *             .objectCacheId("12345")
      *             .id("12345")
      *             .build());
      * 
@@ -19974,7 +19974,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getPostgres(GetPostgresArgs.builder()
-     *             .name("example")
+     *             .name("web-pgdb")
      *             .build());
      * 
      *     }
@@ -20016,7 +20016,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getPostgres(GetPostgresArgs.builder()
-     *             .name("example")
+     *             .name("web-pgdb")
      *             .build());
      * 
      *     }
@@ -20058,7 +20058,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getPostgres(GetPostgresArgs.builder()
-     *             .name("example")
+     *             .name("web-pgdb")
      *             .build());
      * 
      *     }
@@ -20100,7 +20100,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getPostgres(GetPostgresArgs.builder()
-     *             .name("example")
+     *             .name("web-pgdb")
      *             .build());
      * 
      *     }
@@ -20142,7 +20142,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getPostgres(GetPostgresArgs.builder()
-     *             .name("example")
+     *             .name("web-pgdb")
      *             .build());
      * 
      *     }
@@ -20184,7 +20184,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getPostgres(GetPostgresArgs.builder()
-     *             .name("example")
+     *             .name("web-pgdb")
      *             .build());
      * 
      *     }
@@ -20226,7 +20226,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getPostgres(GetPostgresArgs.builder()
-     *             .name("example")
+     *             .name("web-pgdb")
      *             .build());
      * 
      *     }
@@ -22392,7 +22392,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getScheduledSnapshot(GetScheduledSnapshotArgs.builder()
-     *             .serverId("12345")
+     *             .serverId("7e297181-f678-4b87-a2cf-704540457066")
      *             .build());
      * 
      *     }
@@ -22434,7 +22434,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getScheduledSnapshot(GetScheduledSnapshotArgs.builder()
-     *             .serverId("12345")
+     *             .serverId("7e297181-f678-4b87-a2cf-704540457066")
      *             .build());
      * 
      *     }
@@ -22476,7 +22476,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getScheduledSnapshot(GetScheduledSnapshotArgs.builder()
-     *             .serverId("12345")
+     *             .serverId("7e297181-f678-4b87-a2cf-704540457066")
      *             .build());
      * 
      *     }
@@ -22518,7 +22518,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getScheduledSnapshot(GetScheduledSnapshotArgs.builder()
-     *             .serverId("12345")
+     *             .serverId("7e297181-f678-4b87-a2cf-704540457066")
      *             .build());
      * 
      *     }
@@ -22560,7 +22560,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getScheduledSnapshot(GetScheduledSnapshotArgs.builder()
-     *             .serverId("12345")
+     *             .serverId("7e297181-f678-4b87-a2cf-704540457066")
      *             .build());
      * 
      *     }
@@ -22602,7 +22602,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getScheduledSnapshot(GetScheduledSnapshotArgs.builder()
-     *             .serverId("12345")
+     *             .serverId("7e297181-f678-4b87-a2cf-704540457066")
      *             .build());
      * 
      *     }
@@ -22644,7 +22644,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getScheduledSnapshot(GetScheduledSnapshotArgs.builder()
-     *             .serverId("12345")
+     *             .serverId("7e297181-f678-4b87-a2cf-704540457066")
      *             .build());
      * 
      *     }
@@ -25985,7 +25985,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getValkey(GetValkeyArgs.builder()
-     *             .name("example")
+     *             .name("web-cache")
      *             .build());
      * 
      *     }
@@ -26027,7 +26027,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getValkey(GetValkeyArgs.builder()
-     *             .name("example")
+     *             .name("web-cache")
      *             .build());
      * 
      *     }
@@ -26069,7 +26069,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getValkey(GetValkeyArgs.builder()
-     *             .name("example")
+     *             .name("web-cache")
      *             .build());
      * 
      *     }
@@ -26111,7 +26111,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getValkey(GetValkeyArgs.builder()
-     *             .name("example")
+     *             .name("web-cache")
      *             .build());
      * 
      *     }
@@ -26153,7 +26153,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getValkey(GetValkeyArgs.builder()
-     *             .name("example")
+     *             .name("web-cache")
      *             .build());
      * 
      *     }
@@ -26195,7 +26195,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getValkey(GetValkeyArgs.builder()
-     *             .name("example")
+     *             .name("web-cache")
      *             .build());
      * 
      *     }
@@ -26237,7 +26237,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getValkey(GetValkeyArgs.builder()
-     *             .name("example")
+     *             .name("web-cache")
      *             .build());
      * 
      *     }
@@ -26904,7 +26904,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getVolume(GetVolumeArgs.builder()
-     *             .name("example")
+     *             .name("pvc-1769fb8d-6be3-4b70-810e-21004154a69b")
      *             .build());
      * 
      *     }
@@ -26946,7 +26946,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getVolume(GetVolumeArgs.builder()
-     *             .name("example")
+     *             .name("pvc-1769fb8d-6be3-4b70-810e-21004154a69b")
      *             .build());
      * 
      *     }
@@ -26988,7 +26988,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getVolume(GetVolumeArgs.builder()
-     *             .name("example")
+     *             .name("pvc-1769fb8d-6be3-4b70-810e-21004154a69b")
      *             .build());
      * 
      *     }
@@ -27030,7 +27030,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getVolume(GetVolumeArgs.builder()
-     *             .name("example")
+     *             .name("pvc-1769fb8d-6be3-4b70-810e-21004154a69b")
      *             .build());
      * 
      *     }
@@ -27072,7 +27072,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getVolume(GetVolumeArgs.builder()
-     *             .name("example")
+     *             .name("pvc-1769fb8d-6be3-4b70-810e-21004154a69b")
      *             .build());
      * 
      *     }
@@ -27114,7 +27114,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getVolume(GetVolumeArgs.builder()
-     *             .name("example")
+     *             .name("pvc-1769fb8d-6be3-4b70-810e-21004154a69b")
      *             .build());
      * 
      *     }
@@ -27156,7 +27156,7 @@ public final class BetterstackFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = BetterstackFunctions.getVolume(GetVolumeArgs.builder()
-     *             .name("example")
+     *             .name("pvc-1769fb8d-6be3-4b70-810e-21004154a69b")
      *             .build());
      * 
      *     }

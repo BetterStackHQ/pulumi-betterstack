@@ -58,7 +58,7 @@ export interface GetObjectCacheTypeResult {
      */
     readonly replacement: string;
     /**
-     * The cache space on NVMe disks, in GB.
+     * The cache space, in GB.
      */
     readonly usableCacheGb: number;
 }

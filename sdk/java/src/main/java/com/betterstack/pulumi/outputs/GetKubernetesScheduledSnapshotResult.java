@@ -36,7 +36,7 @@ public final class GetKubernetesScheduledSnapshotResult {
      */
     private String lastRunAt;
     /**
-     * @return The ID of the server that runs the cluster&#39;s control plane.
+     * @return The ID of the server the schedule&#39;s snapshots are taken from.
      * 
      */
     private String serverId;
@@ -83,7 +83,7 @@ public final class GetKubernetesScheduledSnapshotResult {
         return this.lastRunAt;
     }
     /**
-     * @return The ID of the server that runs the cluster&#39;s control plane.
+     * @return The ID of the server the schedule&#39;s snapshots are taken from.
      * 
      */
     public String serverId() {

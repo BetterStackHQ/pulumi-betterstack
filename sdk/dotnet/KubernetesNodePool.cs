@@ -24,14 +24,14 @@ namespace Pulumi.BetterStack
     /// {
     ///     var example = new BetterStack.KubernetesCluster("example", new()
     ///     {
-    ///         Name = "example",
+    ///         Name = "bookstore-k8s",
     ///         TeamId = "t123",
     ///     });
     /// 
     ///     var exampleKubernetesNodePool = new BetterStack.KubernetesNodePool("example", new()
     ///     {
     ///         KubernetesClusterId = example.Id,
-    ///         Name = "example",
+    ///         Name = "workers",
     ///         ServerType = "AM2",
     ///     });
     /// 
@@ -63,7 +63,7 @@ namespace Pulumi.BetterStack
         /// The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
         /// </summary>
         [Output("labels")]
-        public Output<object> Labels { get; private set; } = null!;
+        public Output<ImmutableDictionary<string, string>> Labels { get; private set; } = null!;
 
         /// <summary>
         /// The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
@@ -102,7 +102,7 @@ namespace Pulumi.BetterStack
         public Output<string> ServerType { get; private set; } = null!;
 
         /// <summary>
-        /// The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `Scaling`: We're adding or removing workers to reach `NodeCount`. Scaling happens after you change `NodeCount`, or when the node pool has more or fewer workers than `NodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
+        /// The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `Scaling`: We're adding or removing workers to reach `NodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -172,11 +172,17 @@ namespace Pulumi.BetterStack
         [Input("kubernetesClusterId", required: true)]
         public Input<string> KubernetesClusterId { get; set; } = null!;
 
+        [Input("labels")]
+        private InputMap<string>? _labels;
+
         /// <summary>
         /// The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
         /// </summary>
-        [Input("labels")]
-        public Input<object>? Labels { get; set; }
+        public InputMap<string> Labels
+        {
+            get => _labels ?? (_labels = new InputMap<string>());
+            set => _labels = value;
+        }
 
         /// <summary>
         /// The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
@@ -222,11 +228,17 @@ namespace Pulumi.BetterStack
         [Input("kubernetesClusterId")]
         public Input<string>? KubernetesClusterId { get; set; }
 
+        [Input("labels")]
+        private InputMap<string>? _labels;
+
         /// <summary>
         /// The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
         /// </summary>
-        [Input("labels")]
-        public Input<object>? Labels { get; set; }
+        public InputMap<string> Labels
+        {
+            get => _labels ?? (_labels = new InputMap<string>());
+            set => _labels = value;
+        }
 
         /// <summary>
         /// The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
@@ -271,7 +283,7 @@ namespace Pulumi.BetterStack
         public Input<string>? ServerType { get; set; }
 
         /// <summary>
-        /// The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `Scaling`: We're adding or removing workers to reach `NodeCount`. Scaling happens after you change `NodeCount`, or when the node pool has more or fewer workers than `NodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
+        /// The node pool's state. The node pool is ready when the cluster is 'running' and every worker of the node pool is 'ready'. 'active': The node pool isn't changing size. The node pool's workers can still be joining or being replaced. `Scaling`: We're adding or removing workers to reach `NodeCount`. 'deleting': We're removing the node pool. 'destroyed': The node pool is deleted.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

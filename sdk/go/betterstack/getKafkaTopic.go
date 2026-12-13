@@ -59,7 +59,7 @@ type LookupKafkaTopicArgs struct {
 
 // A collection of values returned by getKafkaTopic.
 type LookupKafkaTopicResult struct {
-	// The most disk space the topic can use on each broker, in bytes. The budget is `partitions` times `retentionBytes`, plus one segment for each partition.
+	// The most disk space the topic can use on each broker, in bytes.
 	BudgetBytes int `pulumi:"budgetBytes"`
 	// How Kafka removes old messages. 'delete': Deletes messages older than the retention time or past the retention size. 'compact': Keeps only the latest message for each key. 'compact_delete': Keeps only the latest message for each key, and also deletes messages past retention. Kafka calls it `compact,delete`.
 	CleanupPolicy string `pulumi:"cleanupPolicy"`
@@ -119,7 +119,7 @@ func (o LookupKafkaTopicResultOutput) ToLookupKafkaTopicResultOutputWithContext(
 	return o
 }
 
-// The most disk space the topic can use on each broker, in bytes. The budget is `partitions` times `retentionBytes`, plus one segment for each partition.
+// The most disk space the topic can use on each broker, in bytes.
 func (o LookupKafkaTopicResultOutput) BudgetBytes() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupKafkaTopicResult) int { return v.BudgetBytes }).(pulumi.IntOutput)
 }

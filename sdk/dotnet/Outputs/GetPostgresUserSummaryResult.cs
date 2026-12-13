@@ -16,6 +16,9 @@ namespace Pulumi.BetterStack.Outputs
         public readonly string CreatedAt;
         public readonly bool DefaultUser;
         public readonly string Id;
+        /// <summary>
+        /// The user's access to each database, as a database name mapped to 'none', 'read', 'read_write' or 'all'.
+        /// </summary>
         public readonly ImmutableDictionary<string, string> Privileges;
         public readonly string Username;
 

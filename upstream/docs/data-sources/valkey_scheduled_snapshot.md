@@ -35,7 +35,7 @@ data "betterstack_valkey_scheduled_snapshot" "example" {
 ### Read-Only
 
 - `id` (String) The schedule ID, a UUID.
-- `server_id` (String) The ID of the server that runs the instance's current primary. Changes after a failover.
+- `server_id` (String) The ID of the server the schedule's snapshots are taken from.
 - `frequency` (String) How often we create a snapshot. A `monthly` schedule follows calendar months. Valid values: `hourly`, `daily`, `weekly`, `monthly`.
 - `last_run_at` (String (RFC 3339)) When the schedule last ran, or `null` before the first run.
 - `created_at` (String (RFC 3339)) When the schedule was created.

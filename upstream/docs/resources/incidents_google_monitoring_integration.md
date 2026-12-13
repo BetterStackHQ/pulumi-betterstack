@@ -67,8 +67,6 @@ resource "betterstack_incidents_google_monitoring_integration" "alert_through_an
 - `webhook_url` (String, Sensitive) The URL to paste into Google Monitoring. Alerts Google Monitoring sends to it open incidents. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
 - `team_name` (String) Name of the team that owns this integration.
 
--> The `alerting_rule` attribute is accepted on create and update but never returned.
-
 ## Import
 
 Import an existing Google Monitoring integration by its ID. Get the ID via [List Google Monitoring integrations](https://betterstack.com/docs/uptime/api/list-all-google-monitoring-integrations/).

@@ -143,7 +143,7 @@ namespace Pulumi.BetterStack
         public Output<Outputs.ApplicationCustomBucket?> CustomBucket { get; private set; } = null!;
 
         /// <summary>
-        /// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `CorrelateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+        /// The data region or dedicated cluster to store the application's data in. Get it via [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `CorrelateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
         /// </summary>
         [Output("dataRegion")]
         public Output<string> DataRegion { get; private set; } = null!;
@@ -161,7 +161,7 @@ namespace Pulumi.BetterStack
         public Output<string> Dsn { get; private set; } = null!;
 
         /// <summary>
-        /// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
+        /// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to the longest retention your other applications use when that's longer.
         /// </summary>
         [Output("errorsRetention")]
         public Output<int> ErrorsRetention { get; private set; } = null!;
@@ -281,7 +281,7 @@ namespace Pulumi.BetterStack
         public Output<string> UpdatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping, which groups exceptions by error name and call stack on most platforms. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
+        /// The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
         /// </summary>
         [Output("vrlTransformationExceptions")]
         public Output<string> VrlTransformationExceptions { get; private set; } = null!;
@@ -406,7 +406,7 @@ namespace Pulumi.BetterStack
         public Input<Inputs.ApplicationCustomBucketArgs>? CustomBucket { get; set; }
 
         /// <summary>
-        /// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `CorrelateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+        /// The data region or dedicated cluster to store the application's data in. Get it via [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `CorrelateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
         /// </summary>
         [Input("dataRegion")]
         public Input<string>? DataRegion { get; set; }
@@ -418,7 +418,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
+        /// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to the longest retention your other applications use when that's longer.
         /// </summary>
         [Input("errorsRetention")]
         public Input<int>? ErrorsRetention { get; set; }
@@ -478,7 +478,7 @@ namespace Pulumi.BetterStack
         public Input<string>? TeamId { get; set; }
 
         /// <summary>
-        /// The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping, which groups exceptions by error name and call stack on most platforms. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
+        /// The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
         /// </summary>
         [Input("vrlTransformationExceptions")]
         public Input<string>? VrlTransformationExceptions { get; set; }
@@ -564,7 +564,7 @@ namespace Pulumi.BetterStack
         public Input<Inputs.ApplicationCustomBucketGetArgs>? CustomBucket { get; set; }
 
         /// <summary>
-        /// The data region, 'europe', 'us', 'singapore' or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `CorrelateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
+        /// The data region or dedicated cluster to store the application's data in. Get it via [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `CorrelateWithSourceId` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
         /// </summary>
         [Input("dataRegion")]
         public Input<string>? DataRegion { get; set; }
@@ -592,7 +592,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to a longer one your other applications already use.
+        /// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to the longest retention your other applications use when that's longer.
         /// </summary>
         [Input("errorsRetention")]
         public Input<int>? ErrorsRetention { get; set; }
@@ -738,7 +738,7 @@ namespace Pulumi.BetterStack
         public Input<string>? UpdatedAt { get; set; }
 
         /// <summary>
-        /// The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping, which groups exceptions by error name and call stack on most platforms. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
+        /// The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
         /// </summary>
         [Input("vrlTransformationExceptions")]
         public Input<string>? VrlTransformationExceptions { get; set; }

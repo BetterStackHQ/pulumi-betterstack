@@ -90,6 +90,12 @@ namespace Pulumi.BetterStack
         public Output<string> Cluster { get; private set; } = null!;
 
         /// <summary>
+        /// The ID of the collector this source belongs to, or null. Get and change a collector's settings with [Get a collector](https://betterstack.com/docs/logs/api/get-a-single-collector/) and [Update a collector](https://betterstack.com/docs/logs/api/update-a-collector/).
+        /// </summary>
+        [Output("collectorId")]
+        public Output<string> CollectorId { get; private set; } = null!;
+
+        /// <summary>
         /// IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
         /// </summary>
         [Output("connectedSourceIds")]
@@ -554,6 +560,12 @@ namespace Pulumi.BetterStack
         /// </summary>
         [Input("cluster")]
         public Input<string>? Cluster { get; set; }
+
+        /// <summary>
+        /// The ID of the collector this source belongs to, or null. Get and change a collector's settings with [Get a collector](https://betterstack.com/docs/logs/api/get-a-single-collector/) and [Update a collector](https://betterstack.com/docs/logs/api/update-a-collector/).
+        /// </summary>
+        [Input("collectorId")]
+        public Input<string>? CollectorId { get; set; }
 
         [Input("connectedSourceIds")]
         private InputList<string>? _connectedSourceIds;

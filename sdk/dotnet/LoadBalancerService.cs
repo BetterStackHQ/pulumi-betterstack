@@ -24,7 +24,7 @@ namespace Pulumi.BetterStack
     /// {
     ///     var example = new BetterStack.LoadBalancer("example", new()
     ///     {
-    ///         Name = "example",
+    ///         Name = "web-balancer",
     ///         Type = "LB1",
     ///         TeamId = "t123",
     ///     });
@@ -132,7 +132,7 @@ namespace Pulumi.BetterStack
         public Output<bool> StickySessions { get; private set; } = null!;
 
         /// <summary>
-        /// The latest health of each target, updated about every 30 seconds.
+        /// The latest health of each target.
         /// </summary>
         [Output("targetHealths")]
         public Output<ImmutableArray<Outputs.LoadBalancerServiceTargetHealth>> TargetHealths { get; private set; } = null!;
@@ -364,7 +364,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.LoadBalancerServiceTargetHealthGetArgs>? _targetHealths;
 
         /// <summary>
-        /// The latest health of each target, updated about every 30 seconds.
+        /// The latest health of each target.
         /// </summary>
         public InputList<Inputs.LoadBalancerServiceTargetHealthGetArgs> TargetHealths
         {

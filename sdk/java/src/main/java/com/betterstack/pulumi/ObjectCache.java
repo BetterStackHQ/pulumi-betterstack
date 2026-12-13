@@ -15,9 +15,9 @@ import com.pulumi.core.internal.Codegen;
 import java.lang.Boolean;
 import java.lang.Double;
 import java.lang.Integer;
-import java.lang.Object;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import javax.annotation.Nullable;
 
@@ -235,14 +235,14 @@ public class ObjectCache extends com.pulumi.resources.CustomResource {
      * Your own tags, as string keys and values. At most 10. An update replaces every tag.
      * 
      */
-    @Export(name="metadata", refs={Object.class}, tree="[0]")
-    private Output<Object> metadata;
+    @Export(name="metadata", refs={Map.class,String.class}, tree="[0,1,1]")
+    private Output<Map<String,String>> metadata;
 
     /**
      * @return Your own tags, as string keys and values. At most 10. An update replaces every tag.
      * 
      */
-    public Output<Object> metadata() {
+    public Output<Map<String,String>> metadata() {
         return this.metadata;
     }
     /**
@@ -344,14 +344,14 @@ public class ObjectCache extends com.pulumi.resources.CustomResource {
         return this.statusMessage;
     }
     /**
-     * The ID of the team that owns the object cache. Can&#39;t be changed after the object cache is created.
+     * The ID of the team that owns the object cache. Defaults to the provider&#39;s `teamId`. Required when the provider has none. Can&#39;t be changed after the object cache is created.
      * 
      */
     @Export(name="teamId", refs={String.class}, tree="[0]")
     private Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the object cache. Can&#39;t be changed after the object cache is created.
+     * @return The ID of the team that owns the object cache. Defaults to the provider&#39;s `teamId`. Required when the provider has none. Can&#39;t be changed after the object cache is created.
      * 
      */
     public Output<String> teamId() {

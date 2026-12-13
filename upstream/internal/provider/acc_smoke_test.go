@@ -183,15 +183,15 @@ var smokeCases = []smokeCase{
 		idKey: "id",
 		createConfig: `resource "betterstack_certificate" "test" {
   name    = "example"
-  team_id = "12345"
+  team_id = "t123"
 }`,
 		updateConfig: `resource "betterstack_certificate" "test" {
   name    = "example-updated"
-  team_id = "12345"
+  team_id = "t123"
 }`,
 		replaceConfig: `resource "betterstack_certificate" "test" {
   name             = "example"
-  team_id          = "12345"
+  team_id          = "t123"
   certificate_type = "managed"
 }`,
 		importIgnore:   []string{"private_key"},
@@ -206,68 +206,68 @@ var smokeCases = []smokeCase{
 		createConfig: `resource "betterstack_clickhouse" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   deletion_protection = false
 }`,
 		updateConfig: `resource "betterstack_clickhouse" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   timezone            = "UTC-updated"
   deletion_protection = false
 }`,
 		inPlaceConfigs: []string{`resource "betterstack_clickhouse" "test" {
   name                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   type                = "example-updated"
   deletion_protection = false
 }`, `resource "betterstack_clickhouse" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   engine_version      = "example-updated"
   deletion_protection = false
 }`, `resource "betterstack_clickhouse" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   network_ids         = ["one"]
   deletion_protection = false
 }`, `resource "betterstack_clickhouse" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   network_ids         = ["one", "two"]
   deletion_protection = false
 }`, `resource "betterstack_clickhouse" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   network_ids         = ["three"]
   deletion_protection = false
 }`, `resource "betterstack_clickhouse" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   firewall_ids        = ["one"]
   deletion_protection = false
 }`, `resource "betterstack_clickhouse" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   firewall_ids        = ["one", "two"]
   deletion_protection = false
 }`, `resource "betterstack_clickhouse" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   firewall_ids        = ["three"]
   deletion_protection = false
 }`},
 		replaceConfig: `resource "betterstack_clickhouse" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345-updated"
+  team_id             = "t456"
   deletion_protection = false
 }`,
 		importIgnore:   []string{"deletion_protection"},
@@ -595,15 +595,15 @@ var smokeCases = []smokeCase{
 		idKey: "id",
 		createConfig: `resource "betterstack_firewall" "test" {
   name    = "example"
-  team_id = "12345"
+  team_id = "t123"
 }`,
 		updateConfig: `resource "betterstack_firewall" "test" {
   name    = "example-updated"
-  team_id = "12345"
+  team_id = "t123"
 }`,
 		replaceConfig: `resource "betterstack_firewall" "test" {
   name    = "example"
-  team_id = "12345-updated"
+  team_id = "t456"
 }`,
 		importIgnore:   []string{},
 		importParts:    []string{"id"},
@@ -942,67 +942,67 @@ var smokeCases = []smokeCase{
 		createConfig: `resource "betterstack_kafka" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   deletion_protection = false
 }`,
 		updateConfig: `resource "betterstack_kafka" "test" {
   name                = "example-updated"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   deletion_protection = false
 }`,
 		inPlaceConfigs: []string{`resource "betterstack_kafka" "test" {
   name                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   type                = "example-updated"
   deletion_protection = false
 }`, `resource "betterstack_kafka" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   engine_version      = "example-updated"
   deletion_protection = false
 }`, `resource "betterstack_kafka" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   network_ids         = ["one"]
   deletion_protection = false
 }`, `resource "betterstack_kafka" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   network_ids         = ["one", "two"]
   deletion_protection = false
 }`, `resource "betterstack_kafka" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   network_ids         = ["three"]
   deletion_protection = false
 }`, `resource "betterstack_kafka" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   firewall_ids        = ["one"]
   deletion_protection = false
 }`, `resource "betterstack_kafka" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   firewall_ids        = ["one", "two"]
   deletion_protection = false
 }`, `resource "betterstack_kafka" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   firewall_ids        = ["three"]
   deletion_protection = false
 }`},
 		replaceConfig: `resource "betterstack_kafka" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345-updated"
+  team_id             = "t456"
   deletion_protection = false
 }`,
 		importIgnore:   []string{"deletion_protection"},
@@ -1059,53 +1059,53 @@ var smokeCases = []smokeCase{
 		idKey: "id",
 		createConfig: `resource "betterstack_kubernetes_cluster" "test" {
   name                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   deletion_protection = false
 }`,
 		updateConfig: `resource "betterstack_kubernetes_cluster" "test" {
   name                = "example-updated"
-  team_id             = "12345"
+  team_id             = "t123"
   deletion_protection = false
 }`,
 		inPlaceConfigs: []string{`resource "betterstack_kubernetes_cluster" "test" {
   name                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   version             = "example-updated"
   deletion_protection = false
 }`, `resource "betterstack_kubernetes_cluster" "test" {
   name                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   network_ids         = ["one"]
   deletion_protection = false
 }`, `resource "betterstack_kubernetes_cluster" "test" {
   name                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   network_ids         = ["one", "two"]
   deletion_protection = false
 }`, `resource "betterstack_kubernetes_cluster" "test" {
   name                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   network_ids         = ["three"]
   deletion_protection = false
 }`, `resource "betterstack_kubernetes_cluster" "test" {
   name                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   firewall_ids        = ["one"]
   deletion_protection = false
 }`, `resource "betterstack_kubernetes_cluster" "test" {
   name                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   firewall_ids        = ["one", "two"]
   deletion_protection = false
 }`, `resource "betterstack_kubernetes_cluster" "test" {
   name                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   firewall_ids        = ["three"]
   deletion_protection = false
 }`},
 		replaceConfig: `resource "betterstack_kubernetes_cluster" "test" {
   name                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   pod_cidr            = "example-updated"
   deletion_protection = false
 }`,
@@ -1161,52 +1161,52 @@ var smokeCases = []smokeCase{
 		createConfig: `resource "betterstack_load_balancer" "test" {
   name    = "example"
   type    = "example"
-  team_id = "12345"
+  team_id = "t123"
 }`,
 		updateConfig: `resource "betterstack_load_balancer" "test" {
   name    = "example-updated"
   type    = "example"
-  team_id = "12345"
+  team_id = "t123"
 }`,
 		inPlaceConfigs: []string{`resource "betterstack_load_balancer" "test" {
   name    = "example"
-  team_id = "12345"
+  team_id = "t123"
   type    = "example-updated"
 }`, `resource "betterstack_load_balancer" "test" {
   name        = "example"
   type        = "example"
-  team_id     = "12345"
+  team_id     = "t123"
   network_ids = ["one"]
 }`, `resource "betterstack_load_balancer" "test" {
   name        = "example"
   type        = "example"
-  team_id     = "12345"
+  team_id     = "t123"
   network_ids = ["one", "two"]
 }`, `resource "betterstack_load_balancer" "test" {
   name        = "example"
   type        = "example"
-  team_id     = "12345"
+  team_id     = "t123"
   network_ids = ["three"]
 }`, `resource "betterstack_load_balancer" "test" {
   name         = "example"
   type         = "example"
-  team_id      = "12345"
+  team_id      = "t123"
   firewall_ids = ["one"]
 }`, `resource "betterstack_load_balancer" "test" {
   name         = "example"
   type         = "example"
-  team_id      = "12345"
+  team_id      = "t123"
   firewall_ids = ["one", "two"]
 }`, `resource "betterstack_load_balancer" "test" {
   name         = "example"
   type         = "example"
-  team_id      = "12345"
+  team_id      = "t123"
   firewall_ids = ["three"]
 }`},
 		replaceConfig: `resource "betterstack_load_balancer" "test" {
   name    = "example"
   type    = "example"
-  team_id = "12345-updated"
+  team_id = "t456"
 }`,
 		importIgnore:   []string{},
 		importParts:    []string{"id"},
@@ -1320,68 +1320,68 @@ var smokeCases = []smokeCase{
 		createConfig: `resource "betterstack_mysql" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   deletion_protection = false
 }`,
 		updateConfig: `resource "betterstack_mysql" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   sql_mode            = "example-updated"
   deletion_protection = false
 }`,
 		inPlaceConfigs: []string{`resource "betterstack_mysql" "test" {
   name                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   type                = "example-updated"
   deletion_protection = false
 }`, `resource "betterstack_mysql" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   engine_version      = "example-updated"
   deletion_protection = false
 }`, `resource "betterstack_mysql" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   network_ids         = ["one"]
   deletion_protection = false
 }`, `resource "betterstack_mysql" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   network_ids         = ["one", "two"]
   deletion_protection = false
 }`, `resource "betterstack_mysql" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   network_ids         = ["three"]
   deletion_protection = false
 }`, `resource "betterstack_mysql" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   firewall_ids        = ["one"]
   deletion_protection = false
 }`, `resource "betterstack_mysql" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   firewall_ids        = ["one", "two"]
   deletion_protection = false
 }`, `resource "betterstack_mysql" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   firewall_ids        = ["three"]
   deletion_protection = false
 }`},
 		replaceConfig: `resource "betterstack_mysql" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345-updated"
+  team_id             = "t456"
   deletion_protection = false
 }`,
 		importIgnore:   []string{"deletion_protection"},
@@ -1411,19 +1411,19 @@ var smokeCases = []smokeCase{
   name             = "example"
   ip_prefix        = "example"
   ip_prefix_length = 1
-  team_id          = "12345"
+  team_id          = "t123"
 }`,
 		updateConfig: `resource "betterstack_network" "test" {
   name             = "example-updated"
   ip_prefix        = "example"
   ip_prefix_length = 1
-  team_id          = "12345"
+  team_id          = "t123"
 }`,
 		replaceConfig: `resource "betterstack_network" "test" {
   name             = "example"
   ip_prefix        = "example-updated"
   ip_prefix_length = 1
-  team_id          = "12345"
+  team_id          = "t123"
 }`,
 		importIgnore:   []string{},
 		importParts:    []string{"id"},
@@ -1438,61 +1438,61 @@ var smokeCases = []smokeCase{
   name    = "example"
   type    = "example"
   buckets = [{ origin_endpoint = "example", origin_bucket = "example", origin_access_key_id = "12345", origin_secret_access_key = "example" }]
-  team_id = "12345"
+  team_id = "t123"
 }`,
 		updateConfig: `resource "betterstack_object_cache" "test" {
   name    = "example-updated"
   type    = "example"
   buckets = [{ origin_endpoint = "example", origin_bucket = "example", origin_access_key_id = "12345", origin_secret_access_key = "example" }]
-  team_id = "12345"
+  team_id = "t123"
 }`,
 		inPlaceConfigs: []string{`resource "betterstack_object_cache" "test" {
   name    = "example"
   buckets = [{ origin_endpoint = "example", origin_bucket = "example", origin_access_key_id = "12345", origin_secret_access_key = "example" }]
-  team_id = "12345"
+  team_id = "t123"
   type    = "example-updated"
 }`, `resource "betterstack_object_cache" "test" {
   name        = "example"
   type        = "example"
   buckets     = [{ origin_endpoint = "example", origin_bucket = "example", origin_access_key_id = "12345", origin_secret_access_key = "example" }]
-  team_id     = "12345"
+  team_id     = "t123"
   network_ids = ["one"]
 }`, `resource "betterstack_object_cache" "test" {
   name        = "example"
   type        = "example"
   buckets     = [{ origin_endpoint = "example", origin_bucket = "example", origin_access_key_id = "12345", origin_secret_access_key = "example" }]
-  team_id     = "12345"
+  team_id     = "t123"
   network_ids = ["one", "two"]
 }`, `resource "betterstack_object_cache" "test" {
   name        = "example"
   type        = "example"
   buckets     = [{ origin_endpoint = "example", origin_bucket = "example", origin_access_key_id = "12345", origin_secret_access_key = "example" }]
-  team_id     = "12345"
+  team_id     = "t123"
   network_ids = ["three"]
 }`, `resource "betterstack_object_cache" "test" {
   name         = "example"
   type         = "example"
   buckets      = [{ origin_endpoint = "example", origin_bucket = "example", origin_access_key_id = "12345", origin_secret_access_key = "example" }]
-  team_id      = "12345"
+  team_id      = "t123"
   firewall_ids = ["one"]
 }`, `resource "betterstack_object_cache" "test" {
   name         = "example"
   type         = "example"
   buckets      = [{ origin_endpoint = "example", origin_bucket = "example", origin_access_key_id = "12345", origin_secret_access_key = "example" }]
-  team_id      = "12345"
+  team_id      = "t123"
   firewall_ids = ["one", "two"]
 }`, `resource "betterstack_object_cache" "test" {
   name         = "example"
   type         = "example"
   buckets      = [{ origin_endpoint = "example", origin_bucket = "example", origin_access_key_id = "12345", origin_secret_access_key = "example" }]
-  team_id      = "12345"
+  team_id      = "t123"
   firewall_ids = ["three"]
 }`},
 		replaceConfig: `resource "betterstack_object_cache" "test" {
   name               = "example"
   type               = "example"
   buckets            = [{ origin_endpoint = "example", origin_bucket = "example", origin_access_key_id = "12345", origin_secret_access_key = "example" }]
-  team_id            = "12345"
+  team_id            = "t123"
   placement_group_id = "12345-updated"
 }`,
 		importIgnore:   []string{"buckets.", "firewall_ids"},
@@ -1506,14 +1506,14 @@ var smokeCases = []smokeCase{
 		addr:  "betterstack_object_cache_bucket.test",
 		idKey: "id",
 		createConfig: `resource "betterstack_object_cache_bucket" "test" {
-  object_proxy_id          = "12345"
+  object_cache_id          = "12345"
   origin_endpoint          = "example"
   origin_bucket            = "example"
   origin_access_key_id     = "12345"
   origin_secret_access_key = "example"
 }`,
 		updateConfig: `resource "betterstack_object_cache_bucket" "test" {
-  object_proxy_id          = "12345"
+  object_cache_id          = "12345"
   origin_endpoint          = "example"
   origin_bucket            = "example"
   origin_access_key_id     = "12345"
@@ -1521,7 +1521,7 @@ var smokeCases = []smokeCase{
   origin_region            = "example-updated"
 }`,
 		replaceConfig: `resource "betterstack_object_cache_bucket" "test" {
-  object_proxy_id          = "12345"
+  object_cache_id          = "12345"
   origin_endpoint          = "example"
   origin_bucket            = "example"
   origin_access_key_id     = "12345"
@@ -1529,7 +1529,7 @@ var smokeCases = []smokeCase{
   name                     = "example-updated"
 }`,
 		importIgnore:   []string{"origin_access_key_id", "origin_secret_access_key"},
-		importParts:    []string{"object_proxy_id", "id"},
+		importParts:    []string{"object_cache_id", "id"},
 		computedFields: map[string]map[string]interface{}{},
 		computedChecks: map[string]string{},
 	},
@@ -1581,19 +1581,19 @@ var smokeCases = []smokeCase{
   name           = "example"
   endpoint       = "example"
   resource_types = ["example"]
-  team_id        = "12345"
+  team_id        = "t123"
 }`,
 		updateConfig: `resource "betterstack_otlp" "test" {
   name           = "example-updated"
   endpoint       = "example"
   resource_types = ["example"]
-  team_id        = "12345"
+  team_id        = "t123"
 }`,
 		replaceConfig: `resource "betterstack_otlp" "test" {
   name           = "example"
   endpoint       = "example"
   resource_types = ["example"]
-  team_id        = "12345-updated"
+  team_id        = "t456"
 }`,
 		importIgnore:   []string{"headers"},
 		importParts:    []string{"id"},
@@ -1607,17 +1607,17 @@ var smokeCases = []smokeCase{
 		createConfig: `resource "betterstack_placement_group" "test" {
   name           = "example"
   placement_type = "spread"
-  team_id        = "12345"
+  team_id        = "t123"
 }`,
 		updateConfig: `resource "betterstack_placement_group" "test" {
   name           = "example-updated"
   placement_type = "spread"
-  team_id        = "12345"
+  team_id        = "t123"
 }`,
 		replaceConfig: `resource "betterstack_placement_group" "test" {
   name           = "example"
   placement_type = "compact"
-  team_id        = "12345"
+  team_id        = "t123"
 }`,
 		importIgnore:   []string{},
 		importParts:    []string{"id"},
@@ -1631,67 +1631,67 @@ var smokeCases = []smokeCase{
 		createConfig: `resource "betterstack_postgres" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   deletion_protection = false
 }`,
 		updateConfig: `resource "betterstack_postgres" "test" {
   name                = "example-updated"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   deletion_protection = false
 }`,
 		inPlaceConfigs: []string{`resource "betterstack_postgres" "test" {
   name                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   type                = "example-updated"
   deletion_protection = false
 }`, `resource "betterstack_postgres" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   engine_version      = "example-updated"
   deletion_protection = false
 }`, `resource "betterstack_postgres" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   network_ids         = ["one"]
   deletion_protection = false
 }`, `resource "betterstack_postgres" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   network_ids         = ["one", "two"]
   deletion_protection = false
 }`, `resource "betterstack_postgres" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   network_ids         = ["three"]
   deletion_protection = false
 }`, `resource "betterstack_postgres" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   firewall_ids        = ["one"]
   deletion_protection = false
 }`, `resource "betterstack_postgres" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   firewall_ids        = ["one", "two"]
   deletion_protection = false
 }`, `resource "betterstack_postgres" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   firewall_ids        = ["three"]
   deletion_protection = false
 }`},
 		replaceConfig: `resource "betterstack_postgres" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   database            = "example-updated"
   deletion_protection = false
 }`,
@@ -1774,16 +1774,16 @@ var smokeCases = []smokeCase{
 		idKey: "id",
 		createConfig: `resource "betterstack_reserved_ip" "test" {
   type    = "ipv4"
-  team_id = "12345"
+  team_id = "t123"
 }`,
 		updateConfig: `resource "betterstack_reserved_ip" "test" {
   type    = "ipv4"
-  team_id = "12345"
+  team_id = "t123"
   name    = "example-updated"
 }`,
 		replaceConfig: `resource "betterstack_reserved_ip" "test" {
   type    = "ipv6"
-  team_id = "12345"
+  team_id = "t123"
 }`,
 		importIgnore:   []string{},
 		importParts:    []string{"id"},
@@ -1833,7 +1833,7 @@ var smokeCases = []smokeCase{
   server_type         = "example"
   image               = "example"
   ssh_keys            = ["example"]
-  team_id             = "12345"
+  team_id             = "t123"
   deletion_protection = false
 }`,
 		updateConfig: `resource "betterstack_server" "test" {
@@ -1841,14 +1841,14 @@ var smokeCases = []smokeCase{
   server_type         = "example"
   image               = "example"
   ssh_keys            = ["example"]
-  team_id             = "12345"
+  team_id             = "t123"
   deletion_protection = false
 }`,
 		inPlaceConfigs: []string{`resource "betterstack_server" "test" {
   name                = "example"
   image               = "example"
   ssh_keys            = ["example"]
-  team_id             = "12345"
+  team_id             = "t123"
   server_type         = "example-updated"
   deletion_protection = false
 }`, `resource "betterstack_server" "test" {
@@ -1856,7 +1856,7 @@ var smokeCases = []smokeCase{
   server_type         = "example"
   image               = "example"
   ssh_keys            = ["example"]
-  team_id             = "12345"
+  team_id             = "t123"
   network_ids         = ["one"]
   deletion_protection = false
 }`, `resource "betterstack_server" "test" {
@@ -1864,7 +1864,7 @@ var smokeCases = []smokeCase{
   server_type         = "example"
   image               = "example"
   ssh_keys            = ["example"]
-  team_id             = "12345"
+  team_id             = "t123"
   network_ids         = ["one", "two"]
   deletion_protection = false
 }`, `resource "betterstack_server" "test" {
@@ -1872,7 +1872,7 @@ var smokeCases = []smokeCase{
   server_type         = "example"
   image               = "example"
   ssh_keys            = ["example"]
-  team_id             = "12345"
+  team_id             = "t123"
   network_ids         = ["three"]
   deletion_protection = false
 }`, `resource "betterstack_server" "test" {
@@ -1880,7 +1880,7 @@ var smokeCases = []smokeCase{
   server_type         = "example"
   image               = "example"
   ssh_keys            = ["example"]
-  team_id             = "12345"
+  team_id             = "t123"
   firewall_ids        = ["one"]
   deletion_protection = false
 }`, `resource "betterstack_server" "test" {
@@ -1888,7 +1888,7 @@ var smokeCases = []smokeCase{
   server_type         = "example"
   image               = "example"
   ssh_keys            = ["example"]
-  team_id             = "12345"
+  team_id             = "t123"
   firewall_ids        = ["one", "two"]
   deletion_protection = false
 }`, `resource "betterstack_server" "test" {
@@ -1896,28 +1896,28 @@ var smokeCases = []smokeCase{
   server_type         = "example"
   image               = "example"
   ssh_keys            = ["example"]
-  team_id             = "12345"
+  team_id             = "t123"
   firewall_ids        = ["three"]
   deletion_protection = false
 }`, `resource "betterstack_server" "test" {
   name                = "example"
   server_type         = "example"
   image               = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   ssh_keys            = ["one"]
   deletion_protection = false
 }`, `resource "betterstack_server" "test" {
   name                = "example"
   server_type         = "example"
   image               = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   ssh_keys            = ["one", "two"]
   deletion_protection = false
 }`, `resource "betterstack_server" "test" {
   name                = "example"
   server_type         = "example"
   image               = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   ssh_keys            = ["three"]
   deletion_protection = false
 }`, `resource "betterstack_server" "test" {
@@ -1925,7 +1925,7 @@ var smokeCases = []smokeCase{
   server_type         = "example"
   image               = "example"
   ssh_keys            = ["example"]
-  team_id             = "12345"
+  team_id             = "t123"
   reserved_ip_ids     = ["one"]
   deletion_protection = false
 }`, `resource "betterstack_server" "test" {
@@ -1933,7 +1933,7 @@ var smokeCases = []smokeCase{
   server_type         = "example"
   image               = "example"
   ssh_keys            = ["example"]
-  team_id             = "12345"
+  team_id             = "t123"
   reserved_ip_ids     = ["one", "two"]
   deletion_protection = false
 }`, `resource "betterstack_server" "test" {
@@ -1941,7 +1941,7 @@ var smokeCases = []smokeCase{
   server_type         = "example"
   image               = "example"
   ssh_keys            = ["example"]
-  team_id             = "12345"
+  team_id             = "t123"
   reserved_ip_ids     = ["three"]
   deletion_protection = false
 }`},
@@ -1950,7 +1950,7 @@ var smokeCases = []smokeCase{
   server_type         = "example"
   image               = "example-updated"
   ssh_keys            = ["example"]
-  team_id             = "12345"
+  team_id             = "t123"
   deletion_protection = false
 }`,
 		importIgnore:   []string{"deletion_protection", "public_ipv4", "reserved_ip_ids", "user_data"},
@@ -1965,17 +1965,17 @@ var smokeCases = []smokeCase{
 		idKey: "id",
 		createConfig: `resource "betterstack_server_pool" "test" {
   name    = "example"
-  team_id = "12345"
+  team_id = "t123"
   image   = "example"
 }`,
 		updateConfig: `resource "betterstack_server_pool" "test" {
   name    = "example-updated"
-  team_id = "12345"
+  team_id = "t123"
   image   = "example"
 }`,
 		replaceConfig: `resource "betterstack_server_pool" "test" {
   name        = "example"
-  team_id     = "12345"
+  team_id     = "t123"
   image       = "example"
   server_type = "example-updated"
 }`,
@@ -2124,28 +2124,28 @@ var smokeCases = []smokeCase{
 		createConfig: `resource "betterstack_ssh_key" "test" {
   slug       = "example"
   public_key = "example"
-  team_id    = "12345"
+  team_id    = "t123"
 }`,
 		inPlaceConfigs: []string{`resource "betterstack_ssh_key" "test" {
   slug       = "example"
   public_key = "example"
-  team_id    = "12345"
+  team_id    = "t123"
   server_ids = ["one"]
 }`, `resource "betterstack_ssh_key" "test" {
   slug       = "example"
   public_key = "example"
-  team_id    = "12345"
+  team_id    = "t123"
   server_ids = ["one", "two"]
 }`, `resource "betterstack_ssh_key" "test" {
   slug       = "example"
   public_key = "example"
-  team_id    = "12345"
+  team_id    = "t123"
   server_ids = ["three"]
 }`},
 		replaceConfig: `resource "betterstack_ssh_key" "test" {
   slug       = "example-updated"
   public_key = "example"
-  team_id    = "12345"
+  team_id    = "t123"
 }`,
 		importIgnore:   []string{"server_ids"},
 		importParts:    []string{"id"},
@@ -2247,67 +2247,67 @@ var smokeCases = []smokeCase{
 		createConfig: `resource "betterstack_valkey" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   deletion_protection = false
 }`,
 		updateConfig: `resource "betterstack_valkey" "test" {
   name                = "example-updated"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   deletion_protection = false
 }`,
 		inPlaceConfigs: []string{`resource "betterstack_valkey" "test" {
   name                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   type                = "example-updated"
   deletion_protection = false
 }`, `resource "betterstack_valkey" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   engine_version      = "example-updated"
   deletion_protection = false
 }`, `resource "betterstack_valkey" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   network_ids         = ["one"]
   deletion_protection = false
 }`, `resource "betterstack_valkey" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   network_ids         = ["one", "two"]
   deletion_protection = false
 }`, `resource "betterstack_valkey" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   network_ids         = ["three"]
   deletion_protection = false
 }`, `resource "betterstack_valkey" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   firewall_ids        = ["one"]
   deletion_protection = false
 }`, `resource "betterstack_valkey" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   firewall_ids        = ["one", "two"]
   deletion_protection = false
 }`, `resource "betterstack_valkey" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345"
+  team_id             = "t123"
   firewall_ids        = ["three"]
   deletion_protection = false
 }`},
 		replaceConfig: `resource "betterstack_valkey" "test" {
   name                = "example"
   type                = "example"
-  team_id             = "12345-updated"
+  team_id             = "t456"
   deletion_protection = false
 }`,
 		importIgnore:   []string{"deletion_protection"},
@@ -2363,8 +2363,11 @@ var smokeCases = []smokeCase{
   format              = "xfs"
   deletion_protection = false
 }`,
-		importIgnore:   []string{"deletion_protection"},
-		importParts:    []string{"id"},
+		importIgnore: []string{"deletion_protection"},
+		importParts:  []string{"id"},
+		seed: func(mock *MockAPI) error {
+			return mock.SeedTeamParent(&SmokeSeed{Resource: "server", ID: "12345"})
+		},
 		settle:         map[string]interface{}{"status": "attached"},
 		computedFields: map[string]map[string]interface{}{},
 		computedChecks: map[string]string{},
@@ -2377,19 +2380,19 @@ var smokeCases = []smokeCase{
   name          = "example"
   url           = "https://example.com"
   webhook_types = ["example"]
-  team_id       = "12345"
+  team_id       = "t123"
 }`,
 		updateConfig: `resource "betterstack_webhook" "test" {
   name          = "example-updated"
   url           = "https://example.com"
   webhook_types = ["example"]
-  team_id       = "12345"
+  team_id       = "t123"
 }`,
 		replaceConfig: `resource "betterstack_webhook" "test" {
   name          = "example"
   url           = "https://example.com"
   webhook_types = ["example"]
-  team_id       = "12345-updated"
+  team_id       = "t456"
 }`,
 		importIgnore:   []string{},
 		importParts:    []string{"id"},

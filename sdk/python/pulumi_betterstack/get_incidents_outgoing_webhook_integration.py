@@ -105,7 +105,7 @@ class GetIncidentsOutgoingWebhookIntegrationResult:
     @pulumi.getter(name="metadataApiVersion")
     def metadata_api_version(self) -> _builtins.str:
         """
-        How the `$METADATA` variables in the URL and `body_template` render. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type.
+        How metadata, and team and user IDs, render in the URL, in `body_template` and in the body sent without a template. 'v2': Renders `$METADATA.<key>` as the key's last plain-text value. 'v3': Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type. 'v4': Renders metadata as 'v3' does, with team and user IDs you can send to the API. A team is 't123' and a user is 'u123' in `$TEAM_ID`, metadata values, and a comment's author and mentions, also in the body sent without a template.
         """
         return pulumi.get(self, "metadata_api_version")
 
@@ -169,7 +169,7 @@ class GetIncidentsOutgoingWebhookIntegrationResult:
     @pulumi.getter
     def paused(self) -> _builtins.bool:
         """
-        Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL refuses 10 webhooks in a row over at least an hour, or refuses one with 410 Gone. A refusal is any 4xx status other than 408 and 429.
+        Whether the integration is paused. A paused integration sends no webhooks. The integration pauses itself when your URL keeps refusing webhooks or says it's gone.
         """
         return pulumi.get(self, "paused")
 

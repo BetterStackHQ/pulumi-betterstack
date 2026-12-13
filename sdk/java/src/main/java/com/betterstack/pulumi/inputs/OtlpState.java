@@ -8,9 +8,9 @@ import com.betterstack.pulumi.enums.OtlpTemporality;
 import com.pulumi.core.Either;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
-import java.lang.Object;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -70,13 +70,13 @@ public final class OtlpState extends com.pulumi.resources.ResourceArgs {
      * 
      */
     @Import(name="headers")
-    private @Nullable Output<Object> headers;
+    private @Nullable Output<Map<String,String>> headers;
 
     /**
      * @return The headers your receiver needs, such as `Authorization`, as an object that maps each header to a string value. You can send up to 16 headers, 8 KiB in total. We set `Content-Type`, `Content-Encoding` and `User-Agent` ourselves, and connection and proxy headers such as `Host`, `Connection` or `X-Forwarded-For` aren&#39;t allowed. An update replaces all headers. Responses show only the names, in `headerNames`. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
-    public Optional<Output<Object>> headers() {
+    public Optional<Output<Map<String,String>>> headers() {
         return Optional.ofNullable(this.headers);
     }
 
@@ -186,14 +186,14 @@ public final class OtlpState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
      * 
      */
     @Import(name="teamId")
     private @Nullable Output<String> teamId;
 
     /**
-     * @return The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * @return The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
      * 
      */
     public Optional<Output<String>> teamId() {
@@ -346,7 +346,7 @@ public final class OtlpState extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder headers(@Nullable Output<Object> headers) {
+        public Builder headers(@Nullable Output<Map<String,String>> headers) {
             $.headers = headers;
             return this;
         }
@@ -357,7 +357,7 @@ public final class OtlpState extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder headers(Object headers) {
+        public Builder headers(Map<String,String> headers) {
             return headers(Output.of(headers));
         }
 
@@ -539,7 +539,7 @@ public final class OtlpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+         * @param teamId The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
          * 
          * @return builder
          * 
@@ -550,7 +550,7 @@ public final class OtlpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param teamId The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+         * @param teamId The ID of the team whose metrics the export sends. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none.
          * 
          * @return builder
          * 

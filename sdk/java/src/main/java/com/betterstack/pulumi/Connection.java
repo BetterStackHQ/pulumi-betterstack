@@ -284,14 +284,14 @@ public class Connection extends com.pulumi.resources.CustomResource {
         return this.sampleQuery;
     }
     /**
-     * Teams whose data this connection reaches, as &#39;t&#39;-prefixed team IDs such as &#39;t123&#39;. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * Teams whose data this connection reaches, as &#39;t&#39;-prefixed team IDs such as &#39;t123&#39;. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
      * 
      */
     @Export(name="teamIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> teamIds;
 
     /**
-     * @return Teams whose data this connection reaches, as &#39;t&#39;-prefixed team IDs such as &#39;t123&#39;. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+     * @return Teams whose data this connection reaches, as &#39;t&#39;-prefixed team IDs such as &#39;t123&#39;. Get the IDs via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). A team API token can name only its own team. Use a global API token to create a connection for other teams.
      * 
      */
     public Output<List<String>> teamIds() {

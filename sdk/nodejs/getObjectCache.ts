@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getObjectCache({
- *     status: "provisioning",
+ *     status: "running",
  * });
  * ```
  *
@@ -58,7 +58,7 @@ export interface GetObjectCacheResult {
     readonly id: string;
     readonly listingCacheTtlSeconds: number;
     readonly maxCapacityGb: number;
-    readonly metadata: any;
+    readonly metadata: {[key: string]: string};
     readonly name: string;
     readonly networkIds: string[];
     readonly placementGroupId: string;
@@ -82,7 +82,7 @@ export interface GetObjectCacheResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getObjectCache({
- *     status: "provisioning",
+ *     status: "running",
  * });
  * ```
  *

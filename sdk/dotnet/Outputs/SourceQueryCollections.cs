@@ -26,7 +26,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string? MetricsAppFilter;
         /// <summary>
-        /// The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
+        /// The collection with the most recent data, keyed by the kind of data, such as 'logs' or 'metrics'.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Recent;
         /// <summary>

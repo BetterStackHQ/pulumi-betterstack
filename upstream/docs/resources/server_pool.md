@@ -32,12 +32,10 @@ At least one of `image` or `snapshot_id` must be configured. The provider valida
 
 ### Required
 
-- `name` (String) The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
-- `team_id` (String, Forces replacement) The ID of the team that owns the pool and its servers.
+- `name` (String) The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
 
 ### Optional
 
-- `defaults` (Attributes, Computed) What every spare server gets when it boots, such as `ssh_keys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns. (see [below for nested schema](#nestedatt--defaults))
 - `server_type` (String, Forces replacement) The server type of the spare servers. For a pool that boots from a snapshot, the snapshot's server type. Can't be changed after the pool is created.
 - `snapshot_id` (String, Forces replacement) The ID of the snapshot the spare servers boot from. `null` for a pool that boots from an image. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
 - `image` (String, Forces replacement) The `slug` of the image the spare servers boot from. `null` for a pool that boots from a snapshot. Can't be changed after the pool is created. At least one of `image` or `snapshot_id` must be configured.
@@ -48,6 +46,8 @@ At least one of `image` or `snapshot_id` must be configured. The provider valida
 - `idle_minutes` (Number) How many minutes without a claim before the pool shrinks, from 1 to 1440. Defaults to `5`.
 - `enabled` (Boolean) Whether the pool keeps spare servers. A disabled pool removes all its spare servers and keeps its settings. Claiming from a disabled pool is refused. Defaults to `true`.
 - `public_ipv4` (Boolean, Forces replacement) Whether the spare servers get a public IPv4 address. A server without one has only IPv6. Can't be changed after the pool is created. Defaults to `true`.
+- `defaults` (Attributes, Computed) What every spare server gets when it boots, such as `ssh_keys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns. (see [below for nested schema](#nestedatt--defaults))
+- `team_id` (String, Forces replacement) The ID of the team that owns the pool and its servers. Defaults to the provider's `team_id`. Required when the provider has none.
 
 ### Read-Only
 

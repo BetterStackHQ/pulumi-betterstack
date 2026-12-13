@@ -217,14 +217,14 @@ public final class EscalationPolicyStepArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The time zone of the time window. Required on &#39;time_branching&#39; steps.
+     * The time zone of the time window, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. Required on &#39;time_branching&#39; steps.
      * 
      */
     @Import(name="timezone")
     private @Nullable Output<String> timezone;
 
     /**
-     * @return The time zone of the time window. Required on &#39;time_branching&#39; steps.
+     * @return The time zone of the time window, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. Required on &#39;time_branching&#39; steps.
      * 
      */
     public Optional<Output<String>> timezone() {
@@ -292,14 +292,14 @@ public final class EscalationPolicyStepArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The time zone of `waitUntilTime`, as a time zone name such as `London` or `Eastern Time (US &amp; Canada)`.
+     * The time zone of `waitUntilTime`, as an IANA name such as `Europe/London` or `America/New_York`. A short name such as `London` is also accepted.
      * 
      */
     @Import(name="waitUntilTimezone")
     private @Nullable Output<String> waitUntilTimezone;
 
     /**
-     * @return The time zone of `waitUntilTime`, as a time zone name such as `London` or `Eastern Time (US &amp; Canada)`.
+     * @return The time zone of `waitUntilTime`, as an IANA name such as `Europe/London` or `America/New_York`. A short name such as `London` is also accepted.
      * 
      */
     public Optional<Output<String>> waitUntilTimezone() {
@@ -652,7 +652,7 @@ public final class EscalationPolicyStepArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param timezone The time zone of the time window. Required on &#39;time_branching&#39; steps.
+         * @param timezone The time zone of the time window, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. Required on &#39;time_branching&#39; steps.
          * 
          * @return builder
          * 
@@ -663,7 +663,7 @@ public final class EscalationPolicyStepArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param timezone The time zone of the time window. Required on &#39;time_branching&#39; steps.
+         * @param timezone The time zone of the time window, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. Required on &#39;time_branching&#39; steps.
          * 
          * @return builder
          * 
@@ -767,7 +767,7 @@ public final class EscalationPolicyStepArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param waitUntilTimezone The time zone of `waitUntilTime`, as a time zone name such as `London` or `Eastern Time (US &amp; Canada)`.
+         * @param waitUntilTimezone The time zone of `waitUntilTime`, as an IANA name such as `Europe/London` or `America/New_York`. A short name such as `London` is also accepted.
          * 
          * @return builder
          * 
@@ -778,7 +778,7 @@ public final class EscalationPolicyStepArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param waitUntilTimezone The time zone of `waitUntilTime`, as a time zone name such as `London` or `Eastern Time (US &amp; Canada)`.
+         * @param waitUntilTimezone The time zone of `waitUntilTime`, as an IANA name such as `Europe/London` or `America/New_York`. A short name such as `London` is also accepted.
          * 
          * @return builder
          * 

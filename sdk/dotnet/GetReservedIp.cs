@@ -136,7 +136,7 @@ namespace Pulumi.BetterStack
         /// <summary>
         /// Your own tags, as string keys and values. At most 10.
         /// </summary>
-        public readonly object Metadata;
+        public readonly ImmutableDictionary<string, string> Metadata;
         /// <summary>
         /// The reserved IP's name, unique in the organization.
         /// </summary>
@@ -180,7 +180,7 @@ namespace Pulumi.BetterStack
 
             string ip,
 
-            object metadata,
+            ImmutableDictionary<string, string> metadata,
 
             string name,
 

@@ -17,13 +17,13 @@ provider "betterstack" {
 }
 
 resource "betterstack_kubernetes_cluster" "example" {
-  name    = "example"
+  name    = "bookstore-k8s"
   team_id = "t123"
 }
 
 resource "betterstack_kubernetes_scheduled_snapshot" "example" {
   kubernetes_cluster_id = betterstack_kubernetes_cluster.example.id
-  frequency             = "hourly"
+  frequency             = "daily"
 }
 ```
 
@@ -43,7 +43,7 @@ This object lives under a parent collection, so its parent is part of its addres
 
 - `id` (String) The ID of this Kubernetes scheduled snapshot.
 - `id` (String) The schedule's ID, a UUID.
-- `server_id` (String) The ID of the server that runs the cluster's control plane.
+- `server_id` (String) The ID of the server the schedule's snapshots are taken from.
 - `last_run_at` (String (RFC 3339)) When the schedule last created a snapshot, or `null` until the schedule first runs.
 - `created_at` (String (RFC 3339)) When the schedule was created.
 - `updated_at` (String (RFC 3339)) When the schedule was last updated.

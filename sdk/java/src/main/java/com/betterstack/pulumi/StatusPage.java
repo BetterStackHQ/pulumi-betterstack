@@ -585,14 +585,14 @@ public class StatusPage extends com.pulumi.resources.CustomResource {
         return this.passwordEnabled;
     }
     /**
-     * The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+     * The address visitors open the page at.
      * 
      */
     @Export(name="publicUrl", refs={String.class}, tree="[0]")
     private Output<String> publicUrl;
 
     /**
-     * @return The address visitors open the page at. The `customDomain` when the page has one, otherwise the betterstack.com `subdomain`.
+     * @return The address visitors open the page at.
      * 
      */
     public Output<String> publicUrl() {
@@ -697,14 +697,14 @@ public class StatusPage extends com.pulumi.resources.CustomResource {
         return this.theme;
     }
     /**
-     * Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+     * Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
      * 
      */
     @Export(name="timezone", refs={String.class}, tree="[0]")
     private Output<String> timezone;
 
     /**
-     * @return Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+     * @return Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
      * 
      */
     public Output<String> timezone() {

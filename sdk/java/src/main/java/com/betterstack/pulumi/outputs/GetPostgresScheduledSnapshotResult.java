@@ -36,7 +36,7 @@ public final class GetPostgresScheduledSnapshotResult {
      */
     private String postgresId;
     /**
-     * @return The ID of the server that runs the instance&#39;s primary. Changes when the instance fails over.
+     * @return The ID of the server the schedule&#39;s snapshots are taken from.
      * 
      */
     private String serverId;
@@ -83,7 +83,7 @@ public final class GetPostgresScheduledSnapshotResult {
         return this.postgresId;
     }
     /**
-     * @return The ID of the server that runs the instance&#39;s primary. Changes when the instance fails over.
+     * @return The ID of the server the schedule&#39;s snapshots are taken from.
      * 
      */
     public String serverId() {

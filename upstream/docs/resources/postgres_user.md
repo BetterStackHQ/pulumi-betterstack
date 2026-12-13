@@ -17,14 +17,14 @@ provider "betterstack" {
 }
 
 resource "betterstack_postgres" "example" {
-  name    = "example"
+  name    = "web-pgdb"
   type    = "PG1"
   team_id = "t123"
 }
 
 resource "betterstack_postgres_user" "example" {
   postgres_id = betterstack_postgres.example.id
-  username    = "example"
+  username    = "reporting"
 }
 ```
 
@@ -42,7 +42,7 @@ This object lives under a parent collection, so its parent is part of its addres
 
 ### Optional
 
-- `privileges` (Dynamic, Computed) The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": "read_write"}`. A database that isn't in the object gets no access. `read` can read the tables in the `public` schema. `read_write` can also add, change and delete rows and run functions, but can't create tables. `all` can also create tables and schemas and maintain them, such as with `VACUUM`. `none` gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
+- `privileges` (Map of String, Computed) The user's access to each database, as an object that maps a database name to an access level, such as `{"appdb": "read_write"}`. A database that isn't in the object gets no access. `read` can read the tables in the `public` schema. `read_write` can also add, change and delete rows and run functions, but can't create tables. `all` can also create tables and schemas and maintain them, such as with `VACUUM`. `none` gives no access. Each key must be a database of this instance. Leave it out for no access to any database. On update, the object you send replaces the user's access to every database.
 
 ### Read-Only
 

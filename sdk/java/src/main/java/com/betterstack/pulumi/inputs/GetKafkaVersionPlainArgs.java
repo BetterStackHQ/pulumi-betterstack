@@ -14,14 +14,14 @@ public final class GetKafkaVersionPlainArgs extends com.pulumi.resources.InvokeA
     public static final GetKafkaVersionPlainArgs Empty = new GetKafkaVersionPlainArgs();
 
     /**
-     * The version as major and minor number, such as `4.4`. We pick the patch release and apply patch updates automatically.
+     * The version as major and minor number, such as `4.4`.
      * 
      */
     @Import(name="engineVersion", required=true)
     private String engineVersion;
 
     /**
-     * @return The version as major and minor number, such as `4.4`. We pick the patch release and apply patch updates automatically.
+     * @return The version as major and minor number, such as `4.4`.
      * 
      */
     public String engineVersion() {
@@ -53,7 +53,7 @@ public final class GetKafkaVersionPlainArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param engineVersion The version as major and minor number, such as `4.4`. We pick the patch release and apply patch updates automatically.
+         * @param engineVersion The version as major and minor number, such as `4.4`.
          * 
          * @return builder
          * 

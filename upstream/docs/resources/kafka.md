@@ -2,12 +2,12 @@
 page_title: "betterstack_kafka Resource - terraform-provider-betterstack"
 subcategory: "Cloud"
 description: |-
-  A managed Kafka cluster with one or three brokers, running in KRaft mode.
+  A managed Kafka cluster with one or three brokers.
 ---
 
 # betterstack_kafka (Resource)
 
-A managed Kafka cluster with one or three brokers, running in KRaft mode.
+A managed Kafka cluster with one or three brokers.
 
 ~> Destroying a Kafka cluster deletes its data for good, so `deletion_protection` is on by default: Terraform refuses to destroy or replace it until you set `deletion_protection = false` and apply.
 
@@ -19,7 +19,7 @@ provider "betterstack" {
 }
 
 resource "betterstack_kafka" "example" {
-  name    = "example"
+  name    = "events-stream"
   type    = "KA1"
   team_id = "t123"
 }
@@ -31,7 +31,6 @@ resource "betterstack_kafka" "example" {
 
 - `name` (String) The cluster's name, at most 255 characters. Must be unique among your organization's clusters that aren't `failed` or `destroyed`.
 - `type` (String) The cluster's type, such as `KA1`.
-- `team_id` (String, Forces replacement) The ID of the team that owns the cluster. Can't be changed after the cluster is created.
 
 ### Optional
 
@@ -44,7 +43,8 @@ resource "betterstack_kafka" "example" {
 - `term` (String) The billing term. A change applies at once, from `monthly` to `annual` or back. Billing ends the current term and starts the new one. Defaults to `monthly`.
   - `monthly`: Billed each month.
   - `annual`: Paid for a year at a time.
-- `metadata` (Dynamic, Computed) Your own tags, as string keys and values. At most 10. An update replaces every tag.
+- `team_id` (String, Forces replacement) The ID of the team that owns the cluster. Defaults to the provider's `team_id`. Required when the provider has none. Can't be changed after the cluster is created.
+- `metadata` (Map of String, Computed) Your own tags, as string keys and values. At most 10. An update replaces every tag.
 
 ### Read-Only
 
@@ -55,7 +55,7 @@ resource "betterstack_kafka" "example" {
 - `usable_storage_gb` (Number) The storage for your topics on each broker, in GiB.
 - `max_partitions` (Number) The most partitions the cluster's type allows across all topics.
 - `storage_budget_bytes` (Number) The storage budget of each broker, in bytes. All topics together must fit in it.
-- `storage_budget_used_bytes` (Number) The storage your topics reserve, in bytes. Each topic reserves its `retention_bytes` times its number of partitions, plus one segment for each partition.
+- `storage_budget_used_bytes` (Number) The storage your topics reserve, in bytes.
 - `partition_count` (Number) The number of partitions across all topics.
 - `engine_patch_version` (String) The exact Kafka release installed, such as `4.4.0`.
 - `available_engine_versions` (List of String) The versions you can upgrade the cluster to, which is only the next version we offer. Empty when the cluster runs the newest version.

@@ -77,7 +77,7 @@ public final class GetDashboardChartQuery {
      */
     private String queryType;
     /**
-     * @return The sources the query reads, as a &#39;source&#39; variable&#39;s name such as &#39;source&#39;, or `source:` with specific sources such as `source:1729445:exceptions`. An &#39;sql_expression&#39; query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to &#39;source&#39;.
+     * @return The sources the query reads, as a &#39;source&#39; variable&#39;s name such as &#39;source&#39;, or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source&#39;s metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An &#39;sql_expression&#39; query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to &#39;source&#39;.
      * 
      */
     private String sourceVariable;
@@ -191,7 +191,7 @@ public final class GetDashboardChartQuery {
         return this.queryType;
     }
     /**
-     * @return The sources the query reads, as a &#39;source&#39; variable&#39;s name such as &#39;source&#39;, or `source:` with specific sources such as `source:1729445:exceptions`. An &#39;sql_expression&#39; query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to &#39;source&#39;.
+     * @return The sources the query reads, as a &#39;source&#39; variable&#39;s name such as &#39;source&#39;, or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source&#39;s metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An &#39;sql_expression&#39; query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to &#39;source&#39;.
      * 
      */
     public String sourceVariable() {

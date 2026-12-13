@@ -250,7 +250,7 @@ class _LoadBalancerServiceState:
         :param pulumi.Input[_builtins.int] sticky_cookie_lifetime_seconds: How long the sticky session cookie lasts, 1–86400 seconds. Defaults to '300'.
         :param pulumi.Input[_builtins.str] sticky_cookie_name: The name of the sticky session cookie, 1–64 letters, digits, underscores, dots or hyphens. Defaults to `BSLBSTICKY`.
         :param pulumi.Input[_builtins.bool] sticky_sessions: Whether a cookie sends each client to the same target. Only 'http' and 'https' services can use sticky sessions. Defaults to false.
-        :param pulumi.Input[Sequence[pulumi.Input['LoadBalancerServiceTargetHealthArgs']]] target_healths: The latest health of each target, updated about every 30 seconds.
+        :param pulumi.Input[Sequence[pulumi.Input['LoadBalancerServiceTargetHealthArgs']]] target_healths: The latest health of each target.
         :param pulumi.Input[_builtins.str] updated_at: When the service was last updated.
         """
         if certificate_ids is not None:
@@ -444,7 +444,7 @@ class _LoadBalancerServiceState:
     @pulumi.getter(name="targetHealths")
     def target_healths(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['LoadBalancerServiceTargetHealthArgs']]]]:
         """
-        The latest health of each target, updated about every 30 seconds.
+        The latest health of each target.
         """
         return pulumi.get(self, "target_healths")
 
@@ -494,7 +494,7 @@ class LoadBalancerService(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.LoadBalancer("example",
-            name="example",
+            name="web-balancer",
             type="LB1",
             team_id="t123")
         example_load_balancer_service = betterstack.LoadBalancerService("example",
@@ -546,7 +546,7 @@ class LoadBalancerService(pulumi.CustomResource):
         import pulumi_betterstack as betterstack
 
         example = betterstack.LoadBalancer("example",
-            name="example",
+            name="web-balancer",
             type="LB1",
             team_id="t123")
         example_load_balancer_service = betterstack.LoadBalancerService("example",
@@ -671,7 +671,7 @@ class LoadBalancerService(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] sticky_cookie_lifetime_seconds: How long the sticky session cookie lasts, 1–86400 seconds. Defaults to '300'.
         :param pulumi.Input[_builtins.str] sticky_cookie_name: The name of the sticky session cookie, 1–64 letters, digits, underscores, dots or hyphens. Defaults to `BSLBSTICKY`.
         :param pulumi.Input[_builtins.bool] sticky_sessions: Whether a cookie sends each client to the same target. Only 'http' and 'https' services can use sticky sessions. Defaults to false.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['LoadBalancerServiceTargetHealthArgs', 'LoadBalancerServiceTargetHealthArgsDict', 'outputs.LoadBalancerServiceTargetHealth']]]] target_healths: The latest health of each target, updated about every 30 seconds.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['LoadBalancerServiceTargetHealthArgs', 'LoadBalancerServiceTargetHealthArgsDict', 'outputs.LoadBalancerServiceTargetHealth']]]] target_healths: The latest health of each target.
         :param pulumi.Input[_builtins.str] updated_at: When the service was last updated.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -803,7 +803,7 @@ class LoadBalancerService(pulumi.CustomResource):
     @pulumi.getter(name="targetHealths")
     def target_healths(self) -> pulumi.Output[Sequence['outputs.LoadBalancerServiceTargetHealth']]:
         """
-        The latest health of each target, updated about every 30 seconds.
+        The latest health of each target.
         """
         return pulumi.get(self, "target_healths")
 

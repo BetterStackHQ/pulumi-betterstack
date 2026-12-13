@@ -87,7 +87,7 @@ export interface GetServerPoolResult {
      */
     readonly minSize: number;
     /**
-     * The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit. Spare servers are named after the pool, with a hyphen and 6 hex characters added. A server gets its own name when you claim it.
+     * The pool's name. Must be unique in the team, with up to 63 lowercase letters, digits and hyphens, and start and end with a letter or digit.
      */
     readonly name: string;
     /**

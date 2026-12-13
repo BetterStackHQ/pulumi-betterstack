@@ -90,7 +90,7 @@ class GetOtlpResult:
 
     @_builtins.property
     @pulumi.getter
-    def headers(self) -> Any:
+    def headers(self) -> Mapping[str, _builtins.str]:
         return pulumi.get(self, "headers")
 
     @_builtins.property

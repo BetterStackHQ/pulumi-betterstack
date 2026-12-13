@@ -22,23 +22,22 @@ __all__ = ['ReservedIpArgs', 'ReservedIp']
 @pulumi.input_type
 class ReservedIpArgs:
     def __init__(__self__, *,
-                 team_id: pulumi.Input[_builtins.str],
                  type: pulumi.Input[Union[_builtins.str, 'ReservedIpType']],
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  ptr_record: pulumi.Input[Optional[_builtins.str]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  term: pulumi.Input[Optional[Union[_builtins.str, 'ReservedIpTerm']]] = None):
         """
         The set of arguments for constructing a ReservedIp resource.
 
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         :param pulumi.Input[Union[_builtins.str, 'ReservedIpType']] type: Whether it's an IPv4 or an IPv6 address. Can't be changed after the reserved IP is created. Valid values: 'ipv4', 'ipv6'.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] name: The reserved IP's name, unique in the organization.
         :param pulumi.Input[_builtins.str] ptr_record: The reverse DNS name for the address. A `ptr_record` you send when you assign the address replaces this one while the address stays assigned.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[Union[_builtins.str, 'ReservedIpTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         """
-        pulumi.set(__self__, "team_id", team_id)
         pulumi.set(__self__, "type", type)
         if metadata is not None:
             pulumi.set(__self__, "metadata", metadata)
@@ -46,20 +45,10 @@ class ReservedIpArgs:
             pulumi.set(__self__, "name", name)
         if ptr_record is not None:
             pulumi.set(__self__, "ptr_record", ptr_record)
+        if team_id is not None:
+            pulumi.set(__self__, "team_id", team_id)
         if term is not None:
             pulumi.set(__self__, "term", term)
-
-    @_builtins.property
-    @pulumi.getter(name="teamId")
-    def team_id(self) -> pulumi.Input[_builtins.str]:
-        """
-        The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-        """
-        return pulumi.get(self, "team_id")
-
-    @team_id.setter
-    def team_id(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "team_id", value)
 
     @_builtins.property
     @pulumi.getter
@@ -75,14 +64,14 @@ class ReservedIpArgs:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[Any]:
+    def metadata(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[Any]):
+    def metadata(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
@@ -110,6 +99,18 @@ class ReservedIpArgs:
         pulumi.set(self, "ptr_record", value)
 
     @_builtins.property
+    @pulumi.getter(name="teamId")
+    def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
+        """
+        return pulumi.get(self, "team_id")
+
+    @team_id.setter
+    def team_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "team_id", value)
+
+    @_builtins.property
     @pulumi.getter
     def term(self) -> pulumi.Input[Optional[Union[_builtins.str, 'ReservedIpTerm']]]:
         """
@@ -128,7 +129,7 @@ class _ReservedIpState:
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  gateway: pulumi.Input[Optional[_builtins.str]] = None,
                  ip: pulumi.Input[Optional[_builtins.str]] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  ptr_record: pulumi.Input[Optional[_builtins.str]] = None,
                  server: pulumi.Input[Optional['ReservedIpServerArgs']] = None,
@@ -143,12 +144,12 @@ class _ReservedIpState:
         :param pulumi.Input[_builtins.str] created_at: When the reserved IP was created.
         :param pulumi.Input[_builtins.str] gateway: The gateway for the address, for when you configure the server's network yourself.
         :param pulumi.Input[_builtins.str] ip: The IP address.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] name: The reserved IP's name, unique in the organization.
         :param pulumi.Input[_builtins.str] ptr_record: The reverse DNS name for the address. A `ptr_record` you send when you assign the address replaces this one while the address stays assigned.
         :param pulumi.Input['ReservedIpServerArgs'] server: The server the address is assigned to, or null when the address isn't assigned.
         :param pulumi.Input[_builtins.str] server_id: The ID of the server the address is assigned to, or null when the address isn't assigned. To change it, use [Assign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and [Unassign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/).
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[Union[_builtins.str, 'ReservedIpTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[Union[_builtins.str, 'ReservedIpType']] type: Whether it's an IPv4 or an IPv6 address. Can't be changed after the reserved IP is created. Valid values: 'ipv4', 'ipv6'.
         :param pulumi.Input[_builtins.str] updated_at: When the reserved IP was last updated.
@@ -216,14 +217,14 @@ class _ReservedIpState:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[Any]:
+    def metadata(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[Any]):
+    def metadata(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
@@ -278,7 +279,7 @@ class _ReservedIpState:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         """
         return pulumi.get(self, "team_id")
 
@@ -329,7 +330,7 @@ class ReservedIp(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  ptr_record: pulumi.Input[Optional[_builtins.str]] = None,
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -361,10 +362,10 @@ class ReservedIp(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] name: The reserved IP's name, unique in the organization.
         :param pulumi.Input[_builtins.str] ptr_record: The reverse DNS name for the address. A `ptr_record` you send when you assign the address replaces this one while the address stays assigned.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[Union[_builtins.str, 'ReservedIpTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[Union[_builtins.str, 'ReservedIpType']] type: Whether it's an IPv4 or an IPv6 address. Can't be changed after the reserved IP is created. Valid values: 'ipv4', 'ipv6'.
         """
@@ -412,7 +413,7 @@ class ReservedIp(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  ptr_record: pulumi.Input[Optional[_builtins.str]] = None,
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -430,8 +431,6 @@ class ReservedIp(pulumi.CustomResource):
             __props__.__dict__["metadata"] = metadata
             __props__.__dict__["name"] = name
             __props__.__dict__["ptr_record"] = ptr_record
-            if team_id is None and not opts.urn:
-                raise TypeError("Missing required property 'team_id'")
             __props__.__dict__["team_id"] = team_id
             __props__.__dict__["term"] = term
             if type is None and not opts.urn:
@@ -456,7 +455,7 @@ class ReservedIp(pulumi.CustomResource):
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             gateway: pulumi.Input[Optional[_builtins.str]] = None,
             ip: pulumi.Input[Optional[_builtins.str]] = None,
-            metadata: Optional[Any] = None,
+            metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             ptr_record: pulumi.Input[Optional[_builtins.str]] = None,
             server: pulumi.Input[Optional[Union['ReservedIpServerArgs', 'ReservedIpServerArgsDict', 'outputs.ReservedIpServer']]] = None,
@@ -475,12 +474,12 @@ class ReservedIp(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: When the reserved IP was created.
         :param pulumi.Input[_builtins.str] gateway: The gateway for the address, for when you configure the server's network yourself.
         :param pulumi.Input[_builtins.str] ip: The IP address.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] name: The reserved IP's name, unique in the organization.
         :param pulumi.Input[_builtins.str] ptr_record: The reverse DNS name for the address. A `ptr_record` you send when you assign the address replaces this one while the address stays assigned.
         :param pulumi.Input[Union['ReservedIpServerArgs', 'ReservedIpServerArgsDict', 'outputs.ReservedIpServer']] server: The server the address is assigned to, or null when the address isn't assigned.
         :param pulumi.Input[_builtins.str] server_id: The ID of the server the address is assigned to, or null when the address isn't assigned. To change it, use [Assign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and [Unassign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/).
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[Union[_builtins.str, 'ReservedIpTerm']] term: The billing term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[Union[_builtins.str, 'ReservedIpType']] type: Whether it's an IPv4 or an IPv6 address. Can't be changed after the reserved IP is created. Valid values: 'ipv4', 'ipv6'.
         :param pulumi.Input[_builtins.str] updated_at: When the reserved IP was last updated.
@@ -529,7 +528,7 @@ class ReservedIp(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> pulumi.Output[Any]:
+    def metadata(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
         Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         """
@@ -571,7 +570,7 @@ class ReservedIp(pulumi.CustomResource):
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         """
         return pulumi.get(self, "team_id")
 

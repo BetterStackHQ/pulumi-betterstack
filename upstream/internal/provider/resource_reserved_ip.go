@@ -8,7 +8,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/dynamicplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
@@ -22,6 +22,7 @@ import (
 var _ resource.Resource = &ReservedIpResource{}
 var _ resource.ResourceWithConfigure = &ReservedIpResource{}
 var _ resource.ResourceWithImportState = &ReservedIpResource{}
+var _ resource.ResourceWithUpgradeState = &ReservedIpResource{}
 var _ resource.ResourceWithModifyPlan = &ReservedIpResource{}
 
 type ReservedIpResource struct {
@@ -33,19 +34,19 @@ func NewReservedIpResource() resource.Resource {
 }
 
 type ReservedIpModel struct {
-	Id        types.String  `tfsdk:"id"`
-	CreatedAt types.String  `tfsdk:"created_at"`
-	Gateway   types.String  `tfsdk:"gateway"`
-	Ip        types.String  `tfsdk:"ip"`
-	Metadata  types.Dynamic `tfsdk:"metadata"`
-	Name      types.String  `tfsdk:"name"`
-	PtrRecord types.String  `tfsdk:"ptr_record"`
-	Server    types.Object  `tfsdk:"server"`
-	ServerId  types.String  `tfsdk:"server_id"`
-	TeamId    types.String  `tfsdk:"team_id"`
-	Term      types.String  `tfsdk:"term"`
-	Type      types.String  `tfsdk:"type"`
-	UpdatedAt types.String  `tfsdk:"updated_at"`
+	Id        types.String `tfsdk:"id"`
+	CreatedAt types.String `tfsdk:"created_at"`
+	Gateway   types.String `tfsdk:"gateway"`
+	Ip        types.String `tfsdk:"ip"`
+	Metadata  types.Map    `tfsdk:"metadata"`
+	Name      types.String `tfsdk:"name"`
+	PtrRecord types.String `tfsdk:"ptr_record"`
+	Server    types.Object `tfsdk:"server"`
+	ServerId  types.String `tfsdk:"server_id"`
+	TeamId    types.String `tfsdk:"team_id"`
+	Term      types.String `tfsdk:"term"`
+	Type      types.String `tfsdk:"type"`
+	UpdatedAt types.String `tfsdk:"updated_at"`
 }
 
 type ReservedIpServerModel struct {
@@ -106,21 +107,28 @@ func (r *ReservedIpResource) Metadata(ctx context.Context, req resource.Metadata
 	resp.TypeName = req.ProviderTypeName + "_reserved_ip"
 }
 
+func (r *ReservedIpResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
+	var resp resource.SchemaResponse
+	r.Schema(ctx, resource.SchemaRequest{}, &resp)
+	return typedStateUpgraders(ctx, resp.Schema, nil)
+}
+
 func (r *ReservedIpResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description:         "A public IP address that belongs to your team instead of a server. You can move a reserved IP between servers, and you keep it when you delete a server.",
 		MarkdownDescription: "A public IP address that belongs to your team instead of a server. You can move a reserved IP between servers, and you keep it when you delete a server.",
+		Version:             1,
 		Attributes: map[string]schema.Attribute{
 			"id":         schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"created_at": schema.StringAttribute{Computed: true, Description: "When the reserved IP was created.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"gateway":    schema.StringAttribute{Computed: true, Description: "The gateway for the address, for when you configure the server's network yourself."},
 			"ip":         schema.StringAttribute{Computed: true, Description: "The IP address."},
-			"metadata":   schema.DynamicAttribute{Optional: true, Computed: true, Description: "Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.", PlanModifiers: []planmodifier.Dynamic{dynamicplanmodifier.UseStateForUnknown()}},
+			"metadata":   schema.MapAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.", PlanModifiers: []planmodifier.Map{mapplanmodifier.UseStateForUnknown()}},
 			"name":       schema.StringAttribute{Optional: true, Description: "The reserved IP's name, unique in the organization."},
 			"ptr_record": schema.StringAttribute{Optional: true, Description: "The reverse DNS name for the address. A ptr_record you send when you assign the address replaces this one while the address stays assigned.", MarkdownDescription: "The reverse DNS name for the address. A `ptr_record` you send when you assign the address replaces this one while the address stays assigned."},
 			"server":     schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true, Description: "The server's ID."}, "name": schema.StringAttribute{Computed: true, Description: "The server's name."}, "status": schema.StringAttribute{Computed: true, Description: "The server's status, such as running.", MarkdownDescription: "The server's status, such as `running`."}}, Description: "The server the address is assigned to, or null when the address isn't assigned.", MarkdownDescription: "The server the address is assigned to, or `null` when the address isn't assigned."},
 			"server_id":  schema.StringAttribute{Computed: true, Description: "The ID of the server the address is assigned to, or null when the address isn't assigned. To change it, use Assign a reserved IP (https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and Unassign a reserved IP (https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/).", MarkdownDescription: "The ID of the server the address is assigned to, or `null` when the address isn't assigned. To change it, use [Assign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and [Unassign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/)."},
-			"team_id":    schema.StringAttribute{Required: true, Description: "The ID of the team that owns the reserved IP. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/).", MarkdownDescription: "The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_reserved_ip"}}},
+			"team_id":    schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the team that owns the reserved IP. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's team_id. Required when the provider has none.", MarkdownDescription: "The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_reserved_ip"}}},
 			"term":       schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString("monthly"), Description: "The billing term. A change applies at once, from monthly to annual or back.\n\n- monthly: Billed each month.\n- annual: Paid for a year at a time.", MarkdownDescription: "The billing term. A change applies at once, from `monthly` to `annual` or back.\n\n- `monthly`: Billed each month.\n- `annual`: Paid for a year at a time.", Validators: []validator.String{stringvalidator.OneOf("monthly", "annual")}},
 			"type":       schema.StringAttribute{Required: true, Description: "Whether it's an IPv4 or an IPv6 address. Can't be changed after the reserved IP is created.", Validators: []validator.String{stringvalidator.OneOf("ipv4", "ipv6")}, PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_reserved_ip"}}},
 			"updated_at": schema.StringAttribute{Computed: true, Description: "When the reserved IP was last updated."},
@@ -154,13 +162,13 @@ func (r *ReservedIpResource) body(ctx context.Context, m ReservedIpModel) map[st
 	}
 	if !m.TeamId.IsNull() && !m.TeamId.IsUnknown() {
 		body["team_id"] = m.TeamId.ValueString()
+	} else if team := r.client.tenants["team_id"]; team != "" {
+		body["team_id"] = team
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -177,12 +185,10 @@ func (r *ReservedIpResource) bodyForUpdate(ctx context.Context, m ReservedIpMode
 	if !m.PtrRecord.IsNull() && !m.PtrRecord.IsUnknown() {
 		body["ptr_record"] = m.PtrRecord.ValueString()
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -327,17 +333,15 @@ func populateReservedIp(ctx context.Context, m *ReservedIpModel, attrs map[strin
 	if v, ok := stringFromAPI(attrs["team_id"]); ok {
 		m.TeamId = types.StringValue(v)
 	}
-	if raw, ok := attrs["metadata"]; ok && raw != nil {
-		var prior interface{}
-		if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-			if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-				prior, _ = tftypesToAPI(tv)
+	if raw, ok := attrs["metadata"].(map[string]interface{}); ok {
+		vals := make(map[string]string, len(raw))
+		for k, e := range raw {
+			if ev, ok := stringFromAPI(e); ok {
+				vals[k] = ev
 			}
 		}
-		raw = mergeAPIRead(raw, prior, apiValueShape{})
-		if dv, err := types.DynamicType.ValueFromTerraform(ctx, dynamicFromAPI(raw)); err == nil {
-			m.Metadata = dv.(types.Dynamic)
-		}
+		mv, _ := types.MapValueFrom(ctx, types.StringType, vals)
+		m.Metadata = mv
 	}
 }
 
@@ -389,6 +393,8 @@ func (r *ReservedIpResource) Delete(ctx context.Context, req resource.DeleteRequ
 var reservedIpKeptOnRemoval = []string{"metadata"}
 
 func (r *ReservedIpResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	refuseUnnamedTeam(ctx, req, resp, r.client, "reserved ip")
+	refuseMissingTeam(ctx, req, resp, r.client, "reserved ip")
 	warnKeptOnRemoval(ctx, "betterstack_reserved_ip", req, resp, reservedIpKeptOnRemoval)
 }
 

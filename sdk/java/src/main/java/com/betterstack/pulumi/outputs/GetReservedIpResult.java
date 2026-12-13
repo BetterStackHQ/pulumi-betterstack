@@ -6,8 +6,8 @@ package com.betterstack.pulumi.outputs;
 import com.betterstack.pulumi.outputs.GetReservedIpServer;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
-import java.lang.Object;
 import java.lang.String;
+import java.util.Map;
 import java.util.Objects;
 
 @CustomType
@@ -36,7 +36,7 @@ public final class GetReservedIpResult {
      * @return Your own tags, as string keys and values. At most 10.
      * 
      */
-    private Object metadata;
+    private Map<String,String> metadata;
     /**
      * @return The reserved IP&#39;s name, unique in the organization.
      * 
@@ -111,7 +111,7 @@ public final class GetReservedIpResult {
      * @return Your own tags, as string keys and values. At most 10.
      * 
      */
-    public Object metadata() {
+    public Map<String,String> metadata() {
         return this.metadata;
     }
     /**
@@ -184,7 +184,7 @@ public final class GetReservedIpResult {
         private String gateway;
         private String id;
         private String ip;
-        private Object metadata;
+        private Map<String,String> metadata;
         private String name;
         private String ptrRecord;
         private GetReservedIpServer server;
@@ -244,7 +244,7 @@ public final class GetReservedIpResult {
             return this;
         }
         @CustomType.Setter
-        public Builder metadata(Object metadata) {
+        public Builder metadata(Map<String,String> metadata) {
             if (metadata == null) {
               throw new MissingRequiredPropertyException("GetReservedIpResult", "metadata");
             }

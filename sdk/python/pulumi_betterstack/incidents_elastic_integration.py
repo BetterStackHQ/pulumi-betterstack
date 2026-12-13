@@ -454,8 +454,6 @@ class IncidentsElasticIntegration(pulumi.CustomResource):
             escalation_policy_id=on_call.id)
         ```
 
-        > You can send 'alerting_rule' on create and update, but responses don't return it.
-
         ## Import
 
         Import an existing Elastic integration by its ID. Get the ID via [List Elastic integrations](https://betterstack.com/docs/uptime/api/list-all-elastic-integrations/).
@@ -534,8 +532,6 @@ class IncidentsElasticIntegration(pulumi.CustomResource):
             team_wait=180,
             escalation_policy_id=on_call.id)
         ```
-
-        > You can send 'alerting_rule' on create and update, but responses don't return it.
 
         ## Import
 

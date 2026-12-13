@@ -28,7 +28,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.GetScheduledSnapshot(ctx, &betterstack.LookupScheduledSnapshotArgs{
-//				ServerId: pulumi.StringRef("12345"),
+//				ServerId: pulumi.StringRef("7e297181-f678-4b87-a2cf-704540457066"),
 //			}, nil)
 //			if err != nil {
 //				return err

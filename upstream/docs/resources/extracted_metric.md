@@ -60,7 +60,16 @@ This object lives under a parent collection, so its parent is part of its addres
 ### Optional
 
 - `team_id` (String) Team that owns the metric's source, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
-- `type` (String, Computed) ClickHouse type the value is stored as. Valid values: `string`, `string_low_cardinality`, `int64_delta`, `int64`, `uint64_delta`, `uint64`, `float64_delta`, `datetime64_delta`, `boolean`.
+- `type` (String, Computed) ClickHouse type the value is stored as.
+  - `string`: Text.
+  - `string_low_cardinality`: Text with few distinct values, such as a status or a host name.
+  - `int64_delta`: A whole number, stored with delta encoding.
+  - `int64`: A whole number.
+  - `uint64_delta`: A whole number of zero or more, stored with delta encoding.
+  - `uint64`: A whole number of zero or more.
+  - `float64_delta`: A decimal number, stored with delta encoding.
+  - `datetime64_delta`: A date and time, stored with delta encoding.
+  - `boolean`: True or false.
 - `aggregations` (List of String, Computed) Aggregations to precompute, `avg`, `count`, `uniq`, `max`, `min`, `sum` or `histogram`. An empty array makes this a label rather than a metric.
 - `build_type` (String) Whether this change also applies to logs already stored. Defaults to `new_data`. Better Stack never returns it, so Terraform keeps the value you set.
   - `new_data`: Applies the rule to new logs only.

@@ -1720,7 +1720,9 @@
         }
       ],
       "ignored_fields": [],
-      "instructions": [],
+      "instructions": [
+        "Rewrite every `source:<table name>` in `source_variable` as `source:<source ID>:logs`, such as `source:${betterstack_source.app.id}:logs`. A table name is refused there, and the value reads back as source IDs with their type. Migrate rewrites `source:${<source>.table_name}` itself."
+      ],
       "source_provider": "registry.terraform.io/BetterStackHQ/logtail",
       "source_type": "logtail_dashboard_alert",
       "kind": "resource",
@@ -1820,6 +1822,7 @@
         "settings"
       ],
       "instructions": [
+        "Rewrite every `source:<table name>` in `source_variable` as `source:<source ID>:logs`, such as `source:${betterstack_source.app.id}:logs`. A table name is refused there, and the value reads back as source IDs with their type. Migrate rewrites `source:${<source>.table_name}` itself.",
         "Keep every attribute. Convert query blocks to queries preserving SQL, source variables and the x/y/w/h layout. The legacy settings JSON string becomes the typed settings object: write each setting you manage as an attribute, such as unit, decimal_places or legend. The move leaves settings out of the moved state, and the first refresh reads them, so nothing on the chart changes. The legacy dashboard_id/chart_id composite id becomes the bare chart id with dashboard_id beside it. created_at and updated_at are gone: Better Stack never returned them. Never recreate a chart: that deletes its alerts. Keep read-only query-builder/PQL/funnel payloads unchanged."
       ],
       "source_provider": "registry.terraform.io/BetterStackHQ/logtail",
@@ -2322,6 +2325,7 @@
         "chart[].settings"
       ],
       "instructions": [
+        "Rewrite every `source:<table name>` in `source_variable` as `source:<source ID>:logs`, such as `source:${betterstack_source.app.id}:logs`. A table name is refused there, and the value reads back as source IDs with their type. Migrate rewrites `source:${<source>.table_name}` itself.",
         "Keep every attribute under its current name. Check the exploration's team with `betterstack exploration get ID`, move the existing exploration ID and select that team on the provider instead of team_name. Turn the chart block into an object, write the settings you manage as attributes of the typed chart.settings object, which the move leaves out of the moved state and the first refresh reads, and rename the query and variable blocks to queries and variables. A multi_select_with_sql variable becomes a select_with_sql variable with allow_multiple_values = true, which is how Better Stack stores it. Keep every SQL, source variable, date range, group and selection setting. Leave out only the empty optional query strings and variable SQL definitions that the legacy provider left out too. chart.name stays a computed output.",
         "Preserve existing query-builder/PQL/funnel payloads without rewriting them; name-only updates must not replace the queries. Migration does not recreate the exploration or its alert history."
       ],
@@ -2382,7 +2386,9 @@
         }
       ],
       "ignored_fields": [],
-      "instructions": [],
+      "instructions": [
+        "Rewrite every `source:<table name>` in `source_variable` as `source:<source ID>:logs`, such as `source:${betterstack_source.app.id}:logs`. A table name is refused there, and the value reads back as source IDs with their type. Migrate rewrites `source:${<source>.table_name}` itself."
+      ],
       "source_provider": "registry.terraform.io/BetterStackHQ/logtail",
       "source_type": "logtail_exploration_alert",
       "kind": "resource",
@@ -2493,6 +2499,15 @@
       "transforms": [],
       "ignored_fields": [],
       "instructions": [],
+      "reference_rewrites": {
+        "source:${table_name}:logs": "source:${id}:logs",
+        "source:${table_name}:metrics": "source:${id}:metrics",
+        "source:${table_name}:spans": "source:${id}:spans",
+        "source:${table_name}:exceptions": "source:${id}:exceptions",
+        "source:${table_name}:events": "source:${id}:events",
+        "source:${table_name}:replays": "source:${id}:replays",
+        "source:${table_name}:web_events": "source:${id}:web_events"
+      },
       "source_provider": "registry.terraform.io/BetterStackHQ/logtail",
       "source_type": "logtail_source",
       "kind": "data_source",
@@ -2584,9 +2599,19 @@
         "custom_bucket[].name"
       ],
       "instructions": [
+        "A logtail_source whose platform is `collector` moves to betterstack_collector instead, which holds the collector's settings. Import the collector by the source's `collector_id`.",
         "Keep every attribute. Run `betterstack source get ID` with the token the provider will use and check its t-prefixed team_id before moving. The legacy numeric team_id and team_name are not IDs to prefix: put the checked team on the provider, or on the source's own team_id for a source in another team.",
         "Convert custom_bucket from a one-element block to an object, retaining secret_access_key from the existing sensitive input. Keep the original source id. Convert the historical vrl_transformation alias to vrl_transformation_logs; conflicting nonempty values require operator resolution. A claude_platform source receives spans and no logs, so its live_tail_pattern moves to live_tail_pattern_spans. A source that receives neither logs nor spans, such as one on prometheus_scrape, has no Live tail format: drop live_tail_pattern from its configuration. Drop code_mapping_stack_root and code_mapping_source_root: a telemetry source refuses them, they belong to errors applications. Remove name from custom_bucket: Better Stack reads the bucket name from its endpoint."
       ],
+      "reference_rewrites": {
+        "source:${table_name}:logs": "source:${id}:logs",
+        "source:${table_name}:metrics": "source:${id}:metrics",
+        "source:${table_name}:spans": "source:${id}:spans",
+        "source:${table_name}:exceptions": "source:${id}:exceptions",
+        "source:${table_name}:events": "source:${id}:events",
+        "source:${table_name}:replays": "source:${id}:replays",
+        "source:${table_name}:web_events": "source:${id}:web_events"
+      },
       "source_provider": "registry.terraform.io/BetterStackHQ/logtail",
       "source_type": "logtail_source",
       "kind": "resource",

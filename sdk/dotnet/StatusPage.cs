@@ -310,7 +310,7 @@ namespace Pulumi.BetterStack
         public Output<bool> PasswordEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// The address visitors open the page at. The `CustomDomain` when the page has one, otherwise the betterstack.com `Subdomain`.
+        /// The address visitors open the page at.
         /// </summary>
         [Output("publicUrl")]
         public Output<string> PublicUrl { get; private set; } = null!;
@@ -358,7 +358,7 @@ namespace Pulumi.BetterStack
         public Output<string> Theme { get; private set; } = null!;
 
         /// <summary>
-        /// Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+        /// Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
         /// </summary>
         [Output("timezone")]
         public Output<string> Timezone { get; private set; } = null!;
@@ -671,7 +671,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.StatusPageTheme>? Theme { get; set; }
 
         /// <summary>
-        /// Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+        /// Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
         /// </summary>
         [Input("timezone", required: true)]
         public Input<string> Timezone { get; set; } = null!;
@@ -905,7 +905,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? PasswordEnabled { get; set; }
 
         /// <summary>
-        /// The address visitors open the page at. The `CustomDomain` when the page has one, otherwise the betterstack.com `Subdomain`.
+        /// The address visitors open the page at.
         /// </summary>
         [Input("publicUrl")]
         public Input<string>? PublicUrl { get; set; }
@@ -959,7 +959,7 @@ namespace Pulumi.BetterStack
         public InputUnion<string, Pulumi.BetterStack.StatusPageTheme>? Theme { get; set; }
 
         /// <summary>
-        /// Time zone the page shows times in, as a Rails time zone name such as `Tokyo` or an IANA ID such as `Europe/Prague`. Returned as the Rails name.
+        /// Time zone the page shows times in, as an IANA name such as `Europe/Prague`. A short name such as `Tokyo` is also accepted.
         /// </summary>
         [Input("timezone")]
         public Input<string>? Timezone { get; set; }

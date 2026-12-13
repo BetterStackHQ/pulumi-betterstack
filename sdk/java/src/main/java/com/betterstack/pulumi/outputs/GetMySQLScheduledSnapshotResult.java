@@ -36,7 +36,7 @@ public final class GetMySQLScheduledSnapshotResult {
      */
     private String mysqlId;
     /**
-     * @return The ID of the server that runs the instance&#39;s primary. Changes when the instance fails over.
+     * @return The ID of the server the schedule&#39;s snapshots are taken from.
      * 
      */
     private String serverId;
@@ -83,7 +83,7 @@ public final class GetMySQLScheduledSnapshotResult {
         return this.mysqlId;
     }
     /**
-     * @return The ID of the server that runs the instance&#39;s primary. Changes when the instance fails over.
+     * @return The ID of the server the schedule&#39;s snapshots are taken from.
      * 
      */
     public String serverId() {

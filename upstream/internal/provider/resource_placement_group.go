@@ -7,7 +7,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/dynamicplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
@@ -19,6 +19,7 @@ import (
 var _ resource.Resource = &PlacementGroupResource{}
 var _ resource.ResourceWithConfigure = &PlacementGroupResource{}
 var _ resource.ResourceWithImportState = &PlacementGroupResource{}
+var _ resource.ResourceWithUpgradeState = &PlacementGroupResource{}
 var _ resource.ResourceWithModifyPlan = &PlacementGroupResource{}
 
 type PlacementGroupResource struct {
@@ -30,32 +31,39 @@ func NewPlacementGroupResource() resource.Resource {
 }
 
 type PlacementGroupModel struct {
-	Id            types.String  `tfsdk:"id"`
-	CreatedAt     types.String  `tfsdk:"created_at"`
-	Metadata      types.Dynamic `tfsdk:"metadata"`
-	Name          types.String  `tfsdk:"name"`
-	PlacementType types.String  `tfsdk:"placement_type"`
-	ServerIds     types.List    `tfsdk:"server_ids"`
-	TeamId        types.String  `tfsdk:"team_id"`
-	UpdatedAt     types.String  `tfsdk:"updated_at"`
+	Id            types.String `tfsdk:"id"`
+	CreatedAt     types.String `tfsdk:"created_at"`
+	Metadata      types.Map    `tfsdk:"metadata"`
+	Name          types.String `tfsdk:"name"`
+	PlacementType types.String `tfsdk:"placement_type"`
+	ServerIds     types.List   `tfsdk:"server_ids"`
+	TeamId        types.String `tfsdk:"team_id"`
+	UpdatedAt     types.String `tfsdk:"updated_at"`
 }
 
 func (r *PlacementGroupResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
 	resp.TypeName = req.ProviderTypeName + "_placement_group"
 }
 
+func (r *PlacementGroupResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
+	var resp resource.SchemaResponse
+	r.Schema(ctx, resource.SchemaRequest{}, &resp)
+	return typedStateUpgraders(ctx, resp.Schema, nil)
+}
+
 func (r *PlacementGroupResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description:         "A group of servers that we either spread across different hosts or pack onto as few hosts as we can, as long as there's room.",
 		MarkdownDescription: "A group of servers that we either spread across different hosts or pack onto as few hosts as we can, as long as there's room.",
+		Version:             1,
 		Attributes: map[string]schema.Attribute{
 			"id":             schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"created_at":     schema.StringAttribute{Computed: true, Description: "When the group was created.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
-			"metadata":       schema.DynamicAttribute{Optional: true, Computed: true, Description: "Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.", PlanModifiers: []planmodifier.Dynamic{dynamicplanmodifier.UseStateForUnknown()}},
+			"metadata":       schema.MapAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.", PlanModifiers: []planmodifier.Map{mapplanmodifier.UseStateForUnknown()}},
 			"name":           schema.StringAttribute{Required: true, Description: "The group's name."},
 			"placement_type": schema.StringAttribute{Required: true, Description: "How we place the group's servers. When there isn't room, the server is still created, on another host. Can't be changed after the group is created.\n\n- spread: We put each server on a different host when we can.\n- compact: We put the servers on as few hosts as we can.", MarkdownDescription: "How we place the group's servers. When there isn't room, the server is still created, on another host. Can't be changed after the group is created.\n\n- `spread`: We put each server on a different host when we can.\n- `compact`: We put the servers on as few hosts as we can.", Validators: []validator.String{stringvalidator.OneOf("spread", "compact")}, PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_placement_group"}}},
 			"server_ids":     schema.ListAttribute{Computed: true, ElementType: types.StringType, Description: "The IDs of the servers in the group. A server joins the group when you create it with placement_group_id.", MarkdownDescription: "The IDs of the servers in the group. A server joins the group when you create it with `placement_group_id`."},
-			"team_id":        schema.StringAttribute{Required: true, Description: "The ID of the team that owns the group. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/).", MarkdownDescription: "The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_placement_group"}}},
+			"team_id":        schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the team that owns the group. Get the team ID via List teams (https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's team_id. Required when the provider has none.", MarkdownDescription: "The ID of the team that owns the group. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_placement_group"}}},
 			"updated_at":     schema.StringAttribute{Computed: true, Description: "When the group was last updated."},
 		},
 	}
@@ -81,13 +89,13 @@ func (r *PlacementGroupResource) body(ctx context.Context, m PlacementGroupModel
 	}
 	if !m.TeamId.IsNull() && !m.TeamId.IsUnknown() {
 		body["team_id"] = m.TeamId.ValueString()
+	} else if team := r.client.tenants["team_id"]; team != "" {
+		body["team_id"] = team
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -98,12 +106,10 @@ func (r *PlacementGroupResource) bodyForUpdate(ctx context.Context, m PlacementG
 	if !m.Name.IsNull() && !m.Name.IsUnknown() {
 		body["name"] = m.Name.ValueString()
 	}
-	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-		if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-			if av, err := tftypesToAPI(tv); err == nil {
-				body["metadata"] = projectAPIWrite(av, apiValueShape{})
-			}
-		}
+	if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() {
+		vals := map[string]string{}
+		m.Metadata.ElementsAs(ctx, &vals, false)
+		body["metadata"] = vals
 	}
 	return body
 }
@@ -197,17 +203,15 @@ func populatePlacementGroup(ctx context.Context, m *PlacementGroupModel, attrs m
 	if v, ok := stringFromAPI(attrs["team_id"]); ok {
 		m.TeamId = types.StringValue(v)
 	}
-	if raw, ok := attrs["metadata"]; ok && raw != nil {
-		var prior interface{}
-		if !m.Metadata.IsNull() && !m.Metadata.IsUnknown() && !m.Metadata.IsUnderlyingValueNull() && !m.Metadata.IsUnderlyingValueUnknown() {
-			if tv, err := m.Metadata.UnderlyingValue().ToTerraformValue(ctx); err == nil {
-				prior, _ = tftypesToAPI(tv)
+	if raw, ok := attrs["metadata"].(map[string]interface{}); ok {
+		vals := make(map[string]string, len(raw))
+		for k, e := range raw {
+			if ev, ok := stringFromAPI(e); ok {
+				vals[k] = ev
 			}
 		}
-		raw = mergeAPIRead(raw, prior, apiValueShape{})
-		if dv, err := types.DynamicType.ValueFromTerraform(ctx, dynamicFromAPI(raw)); err == nil {
-			m.Metadata = dv.(types.Dynamic)
-		}
+		mv, _ := types.MapValueFrom(ctx, types.StringType, vals)
+		m.Metadata = mv
 	}
 }
 
@@ -254,6 +258,8 @@ func (r *PlacementGroupResource) Delete(ctx context.Context, req resource.Delete
 var placementGroupKeptOnRemoval = []string{"metadata"}
 
 func (r *PlacementGroupResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	refuseUnnamedTeam(ctx, req, resp, r.client, "placement group")
+	refuseMissingTeam(ctx, req, resp, r.client, "placement group")
 	warnKeptOnRemoval(ctx, "betterstack_placement_group", req, resp, placementGroupKeptOnRemoval)
 }
 

@@ -112,7 +112,7 @@ class GetTeamResult:
     @pulumi.getter(name="incidentGroupingPeriod")
     def incident_grouping_period(self) -> _builtins.int:
         """
-        Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'.
+        Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. Defaults to '300'.
         """
         return pulumi.get(self, "incident_grouping_period")
 

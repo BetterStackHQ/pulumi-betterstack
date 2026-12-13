@@ -42,4 +42,4 @@ Read-Only:
 - `name` (String) Attribute name. Names must be unique within the relation.
 - `primary` (Boolean) Whether records are matched by this attribute. Defaults to `false`.
 - `id` (String) ID of an existing attribute to keep. Leave it out to keep the attribute with the same name, or to add a new one.
-- `position` (Number) Display order, set by the order of the list. Primary attributes count from 0 and added attributes from 1000.
+- `position` (Number) Display order, set by the order of the list.

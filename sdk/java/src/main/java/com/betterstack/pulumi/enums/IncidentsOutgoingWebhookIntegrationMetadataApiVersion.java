@@ -11,7 +11,8 @@ import java.util.StringJoiner;
     @EnumType
     public enum IncidentsOutgoingWebhookIntegrationMetadataApiVersion {
         V2("v2"),
-        V3("v3");
+        V3("v3"),
+        V4("v4");
 
         private final String value;
 

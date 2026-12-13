@@ -2005,7 +2005,7 @@ type CatalogRelationAttribute struct {
 	Id *string `pulumi:"id"`
 	// Attribute name. Names must be unique within the relation.
 	Name string `pulumi:"name"`
-	// Display order, set by the order of the list. Primary attributes count from 0 and added attributes from 1000.
+	// Display order, set by the order of the list.
 	Position *int `pulumi:"position"`
 	// Whether records are matched by this attribute. Defaults to false.
 	Primary *bool `pulumi:"primary"`
@@ -2027,7 +2027,7 @@ type CatalogRelationAttributeArgs struct {
 	Id pulumi.StringPtrInput `pulumi:"id"`
 	// Attribute name. Names must be unique within the relation.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Display order, set by the order of the list. Primary attributes count from 0 and added attributes from 1000.
+	// Display order, set by the order of the list.
 	Position pulumi.IntPtrInput `pulumi:"position"`
 	// Whether records are matched by this attribute. Defaults to false.
 	Primary pulumi.BoolPtrInput `pulumi:"primary"`
@@ -2094,7 +2094,7 @@ func (o CatalogRelationAttributeOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v CatalogRelationAttribute) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Display order, set by the order of the list. Primary attributes count from 0 and added attributes from 1000.
+// Display order, set by the order of the list.
 func (o CatalogRelationAttributeOutput) Position() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v CatalogRelationAttribute) *int { return v.Position }).(pulumi.IntPtrOutput)
 }
@@ -5999,7 +5999,7 @@ type DashboardChartQuery struct {
 	PqlQuery *string `pulumi:"pqlQuery"`
 	// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
 	QueryType *string `pulumi:"queryType"`
-	// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` with specific sources such as `source:1729445:exceptions`. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to 'source'.
+	// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to 'source'.
 	SourceVariable *string `pulumi:"sourceVariable"`
 	// The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries.
 	SqlQuery *string `pulumi:"sqlQuery"`
@@ -6049,7 +6049,7 @@ type DashboardChartQueryArgs struct {
 	PqlQuery pulumi.StringPtrInput `pulumi:"pqlQuery"`
 	// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
 	QueryType pulumi.StringPtrInput `pulumi:"queryType"`
-	// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` with specific sources such as `source:1729445:exceptions`. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to 'source'.
+	// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to 'source'.
 	SourceVariable pulumi.StringPtrInput `pulumi:"sourceVariable"`
 	// The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries.
 	SqlQuery pulumi.StringPtrInput `pulumi:"sqlQuery"`
@@ -6171,7 +6171,7 @@ func (o DashboardChartQueryOutput) QueryType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DashboardChartQuery) *string { return v.QueryType }).(pulumi.StringPtrOutput)
 }
 
-// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` with specific sources such as `source:1729445:exceptions`. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to 'source'.
+// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to 'source'.
 func (o DashboardChartQueryOutput) SourceVariable() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DashboardChartQuery) *string { return v.SourceVariable }).(pulumi.StringPtrOutput)
 }
@@ -13326,7 +13326,7 @@ type EscalationPolicyStep struct {
 	TimeFrom *string `pulumi:"timeFrom"`
 	// End of the time window, in `HH:MM` format. Required on 'time_branching' steps.
 	TimeTo *string `pulumi:"timeTo"`
-	// The time zone of the time window. Required on 'time_branching' steps.
+	// The time zone of the time window, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. Required on 'time_branching' steps.
 	Timezone *string `pulumi:"timezone"`
 	// The step type. 'escalation': Notifies people or integrations. 'time_branching': Acts when the incident happens in a time window, and otherwise continues with the next step. 'metadata_branching': Acts when the incident's metadata matches a value, and otherwise continues with the next step. 'instructions': Posts instructions into the incident timeline. 'resolve_remove': Resolves or removes the incident.
 	Type string `pulumi:"type"`
@@ -13336,7 +13336,7 @@ type EscalationPolicyStep struct {
 	WaitUntilDays []string `pulumi:"waitUntilDays"`
 	// The time of day the step runs, in `HH:MM` format, instead of waiting `waitBefore`. Requires `waitUntilTimezone`. Responses show it in place of `waitBefore` on such steps.
 	WaitUntilTime *string `pulumi:"waitUntilTime"`
-	// The time zone of `waitUntilTime`, as a time zone name such as `London` or `Eastern Time (US & Canada)`.
+	// The time zone of `waitUntilTime`, as an IANA name such as `Europe/London` or `America/New_York`. A short name such as `London` is also accepted.
 	WaitUntilTimezone *string `pulumi:"waitUntilTimezone"`
 }
 
@@ -13378,7 +13378,7 @@ type EscalationPolicyStepArgs struct {
 	TimeFrom pulumi.StringPtrInput `pulumi:"timeFrom"`
 	// End of the time window, in `HH:MM` format. Required on 'time_branching' steps.
 	TimeTo pulumi.StringPtrInput `pulumi:"timeTo"`
-	// The time zone of the time window. Required on 'time_branching' steps.
+	// The time zone of the time window, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. Required on 'time_branching' steps.
 	Timezone pulumi.StringPtrInput `pulumi:"timezone"`
 	// The step type. 'escalation': Notifies people or integrations. 'time_branching': Acts when the incident happens in a time window, and otherwise continues with the next step. 'metadata_branching': Acts when the incident's metadata matches a value, and otherwise continues with the next step. 'instructions': Posts instructions into the incident timeline. 'resolve_remove': Resolves or removes the incident.
 	Type pulumi.StringInput `pulumi:"type"`
@@ -13388,7 +13388,7 @@ type EscalationPolicyStepArgs struct {
 	WaitUntilDays pulumi.StringArrayInput `pulumi:"waitUntilDays"`
 	// The time of day the step runs, in `HH:MM` format, instead of waiting `waitBefore`. Requires `waitUntilTimezone`. Responses show it in place of `waitBefore` on such steps.
 	WaitUntilTime pulumi.StringPtrInput `pulumi:"waitUntilTime"`
-	// The time zone of `waitUntilTime`, as a time zone name such as `London` or `Eastern Time (US & Canada)`.
+	// The time zone of `waitUntilTime`, as an IANA name such as `Europe/London` or `America/New_York`. A short name such as `London` is also accepted.
 	WaitUntilTimezone pulumi.StringPtrInput `pulumi:"waitUntilTimezone"`
 }
 
@@ -13508,7 +13508,7 @@ func (o EscalationPolicyStepOutput) TimeTo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EscalationPolicyStep) *string { return v.TimeTo }).(pulumi.StringPtrOutput)
 }
 
-// The time zone of the time window. Required on 'time_branching' steps.
+// The time zone of the time window, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. Required on 'time_branching' steps.
 func (o EscalationPolicyStepOutput) Timezone() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EscalationPolicyStep) *string { return v.Timezone }).(pulumi.StringPtrOutput)
 }
@@ -13533,7 +13533,7 @@ func (o EscalationPolicyStepOutput) WaitUntilTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EscalationPolicyStep) *string { return v.WaitUntilTime }).(pulumi.StringPtrOutput)
 }
 
-// The time zone of `waitUntilTime`, as a time zone name such as `London` or `Eastern Time (US & Canada)`.
+// The time zone of `waitUntilTime`, as an IANA name such as `Europe/London` or `America/New_York`. A short name such as `London` is also accepted.
 func (o EscalationPolicyStepOutput) WaitUntilTimezone() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EscalationPolicyStep) *string { return v.WaitUntilTimezone }).(pulumi.StringPtrOutput)
 }
@@ -15734,7 +15734,7 @@ type ExplorationQuery struct {
 	PqlQuery *string `pulumi:"pqlQuery"`
 	// Query type. A read-only query can't be edited, only replaced with a writable one. Responses can also hold 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the web app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `staticText`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. Read-only. 'tail_query_builder': A tail chart's query made in the query builder. Read-only. 'query_builder': A query made in the query builder. Read-only. `funnelQuery`: A funnel's one query. You can write it through the API.
 	QueryType *string `pulumi:"queryType"`
-	// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `<source_id>:<type>`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
+	// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to 'source' on create.
 	SourceVariable *string `pulumi:"sourceVariable"`
 	// The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries, and omitted when not set. Read-only except for 'sql_expression'.
 	SqlQuery *string `pulumi:"sqlQuery"`
@@ -15784,7 +15784,7 @@ type ExplorationQueryArgs struct {
 	PqlQuery pulumi.StringPtrInput `pulumi:"pqlQuery"`
 	// Query type. A read-only query can't be edited, only replaced with a writable one. Responses can also hold 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the web app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `staticText`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. Read-only. 'tail_query_builder': A tail chart's query made in the query builder. Read-only. 'query_builder': A query made in the query builder. Read-only. `funnelQuery`: A funnel's one query. You can write it through the API.
 	QueryType pulumi.StringPtrInput `pulumi:"queryType"`
-	// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `<source_id>:<type>`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
+	// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to 'source' on create.
 	SourceVariable pulumi.StringPtrInput `pulumi:"sourceVariable"`
 	// The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries, and omitted when not set. Read-only except for 'sql_expression'.
 	SqlQuery pulumi.StringPtrInput `pulumi:"sqlQuery"`
@@ -15906,7 +15906,7 @@ func (o ExplorationQueryOutput) QueryType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ExplorationQuery) *string { return v.QueryType }).(pulumi.StringPtrOutput)
 }
 
-// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `<source_id>:<type>`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
+// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to 'source' on create.
 func (o ExplorationQueryOutput) SourceVariable() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ExplorationQuery) *string { return v.SourceVariable }).(pulumi.StringPtrOutput)
 }
@@ -30664,7 +30664,7 @@ type LoadBalancerServiceSummary struct {
 	StickyCookieName *string `pulumi:"stickyCookieName"`
 	// Whether a cookie sends each client to the same target.
 	StickySessions *bool `pulumi:"stickySessions"`
-	// The latest health of each target, updated about every 30 seconds.
+	// The latest health of each target.
 	TargetHealths []LoadBalancerServiceSummaryTargetHealth `pulumi:"targetHealths"`
 	// When the service was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -30708,7 +30708,7 @@ type LoadBalancerServiceSummaryArgs struct {
 	StickyCookieName pulumi.StringPtrInput `pulumi:"stickyCookieName"`
 	// Whether a cookie sends each client to the same target.
 	StickySessions pulumi.BoolPtrInput `pulumi:"stickySessions"`
-	// The latest health of each target, updated about every 30 seconds.
+	// The latest health of each target.
 	TargetHealths LoadBalancerServiceSummaryTargetHealthArrayInput `pulumi:"targetHealths"`
 	// When the service was last updated.
 	UpdatedAt pulumi.StringPtrInput `pulumi:"updatedAt"`
@@ -30830,7 +30830,7 @@ func (o LoadBalancerServiceSummaryOutput) StickySessions() pulumi.BoolPtrOutput 
 	return o.ApplyT(func(v LoadBalancerServiceSummary) *bool { return v.StickySessions }).(pulumi.BoolPtrOutput)
 }
 
-// The latest health of each target, updated about every 30 seconds.
+// The latest health of each target.
 func (o LoadBalancerServiceSummaryOutput) TargetHealths() LoadBalancerServiceSummaryTargetHealthArrayOutput {
 	return o.ApplyT(func(v LoadBalancerServiceSummary) []LoadBalancerServiceSummaryTargetHealth { return v.TargetHealths }).(LoadBalancerServiceSummaryTargetHealthArrayOutput)
 }
@@ -34818,11 +34818,12 @@ func (o PostgresMemberPrivateIpArrayOutput) Index(i pulumi.IntInput) PostgresMem
 }
 
 type PostgresUserSummary struct {
-	CreatedAt   *string           `pulumi:"createdAt"`
-	DefaultUser *bool             `pulumi:"defaultUser"`
-	Id          *string           `pulumi:"id"`
-	Privileges  map[string]string `pulumi:"privileges"`
-	Username    *string           `pulumi:"username"`
+	CreatedAt   *string `pulumi:"createdAt"`
+	DefaultUser *bool   `pulumi:"defaultUser"`
+	Id          *string `pulumi:"id"`
+	// The user's access to each database, as a database name mapped to 'none', 'read', 'read_write' or 'all'.
+	Privileges map[string]string `pulumi:"privileges"`
+	Username   *string           `pulumi:"username"`
 }
 
 // PostgresUserSummaryInput is an input type that accepts PostgresUserSummaryArgs and PostgresUserSummaryOutput values.
@@ -34840,8 +34841,9 @@ type PostgresUserSummaryArgs struct {
 	CreatedAt   pulumi.StringPtrInput `pulumi:"createdAt"`
 	DefaultUser pulumi.BoolPtrInput   `pulumi:"defaultUser"`
 	Id          pulumi.StringPtrInput `pulumi:"id"`
-	Privileges  pulumi.StringMapInput `pulumi:"privileges"`
-	Username    pulumi.StringPtrInput `pulumi:"username"`
+	// The user's access to each database, as a database name mapped to 'none', 'read', 'read_write' or 'all'.
+	Privileges pulumi.StringMapInput `pulumi:"privileges"`
+	Username   pulumi.StringPtrInput `pulumi:"username"`
 }
 
 func (PostgresUserSummaryArgs) ElementType() reflect.Type {
@@ -34907,6 +34909,7 @@ func (o PostgresUserSummaryOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PostgresUserSummary) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
+// The user's access to each database, as a database name mapped to 'none', 'read', 'read_write' or 'all'.
 func (o PostgresUserSummaryOutput) Privileges() pulumi.StringMapOutput {
 	return o.ApplyT(func(v PostgresUserSummary) map[string]string { return v.Privileges }).(pulumi.StringMapOutput)
 }
@@ -35262,11 +35265,11 @@ func (o ServerCloudflareRecordArrayOutput) Index(i pulumi.IntInput) ServerCloudf
 }
 
 type ServerConnectionTracking struct {
-	// The most connections the server can have at once, 60,000 per vCPU of its type.
+	// The most connections the server can have at once.
 	Budget *int `pulumi:"budget"`
 	// How many connections the server had at the last count. null before the first count.
 	Entries *int `pulumi:"entries"`
-	// When we last counted the connections. We count once a minute.
+	// When we last counted the connections.
 	MeasuredAt *string `pulumi:"measuredAt"`
 	// Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget.
 	OverBudget *bool `pulumi:"overBudget"`
@@ -35284,11 +35287,11 @@ type ServerConnectionTrackingInput interface {
 }
 
 type ServerConnectionTrackingArgs struct {
-	// The most connections the server can have at once, 60,000 per vCPU of its type.
+	// The most connections the server can have at once.
 	Budget pulumi.IntPtrInput `pulumi:"budget"`
 	// How many connections the server had at the last count. null before the first count.
 	Entries pulumi.IntPtrInput `pulumi:"entries"`
-	// When we last counted the connections. We count once a minute.
+	// When we last counted the connections.
 	MeasuredAt pulumi.StringPtrInput `pulumi:"measuredAt"`
 	// Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget.
 	OverBudget pulumi.BoolPtrInput `pulumi:"overBudget"`
@@ -35371,7 +35374,7 @@ func (o ServerConnectionTrackingOutput) ToServerConnectionTrackingPtrOutputWithC
 	}).(ServerConnectionTrackingPtrOutput)
 }
 
-// The most connections the server can have at once, 60,000 per vCPU of its type.
+// The most connections the server can have at once.
 func (o ServerConnectionTrackingOutput) Budget() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ServerConnectionTracking) *int { return v.Budget }).(pulumi.IntPtrOutput)
 }
@@ -35381,7 +35384,7 @@ func (o ServerConnectionTrackingOutput) Entries() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ServerConnectionTracking) *int { return v.Entries }).(pulumi.IntPtrOutput)
 }
 
-// When we last counted the connections. We count once a minute.
+// When we last counted the connections.
 func (o ServerConnectionTrackingOutput) MeasuredAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServerConnectionTracking) *string { return v.MeasuredAt }).(pulumi.StringPtrOutput)
 }
@@ -35415,7 +35418,7 @@ func (o ServerConnectionTrackingPtrOutput) Elem() ServerConnectionTrackingOutput
 	}).(ServerConnectionTrackingOutput)
 }
 
-// The most connections the server can have at once, 60,000 per vCPU of its type.
+// The most connections the server can have at once.
 func (o ServerConnectionTrackingPtrOutput) Budget() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ServerConnectionTracking) *int {
 		if v == nil {
@@ -35435,7 +35438,7 @@ func (o ServerConnectionTrackingPtrOutput) Entries() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// When we last counted the connections. We count once a minute.
+// When we last counted the connections.
 func (o ServerConnectionTrackingPtrOutput) MeasuredAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServerConnectionTracking) *string {
 		if v == nil {
@@ -36398,7 +36401,7 @@ type SourceQueryCollections struct {
 	Database *string `pulumi:"database"`
 	// The condition that keeps only the source's rows in its parent's metrics collection. null unless the source is connected to a source.
 	MetricsAppFilter *string `pulumi:"metricsAppFilter"`
-	// The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
+	// The collection with the most recent data, keyed by the kind of data, such as 'logs' or 'metrics'.
 	Recent map[string]string `pulumi:"recent"`
 	// The collection that holds older rows of every type.
 	S3 *string `pulumi:"s3"`
@@ -36424,7 +36427,7 @@ type SourceQueryCollectionsArgs struct {
 	Database pulumi.StringPtrInput `pulumi:"database"`
 	// The condition that keeps only the source's rows in its parent's metrics collection. null unless the source is connected to a source.
 	MetricsAppFilter pulumi.StringPtrInput `pulumi:"metricsAppFilter"`
-	// The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
+	// The collection with the most recent data, keyed by the kind of data, such as 'logs' or 'metrics'.
 	Recent pulumi.StringMapInput `pulumi:"recent"`
 	// The collection that holds older rows of every type.
 	S3 pulumi.StringPtrInput `pulumi:"s3"`
@@ -36524,7 +36527,7 @@ func (o SourceQueryCollectionsOutput) MetricsAppFilter() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v SourceQueryCollections) *string { return v.MetricsAppFilter }).(pulumi.StringPtrOutput)
 }
 
-// The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
+// The collection with the most recent data, keyed by the kind of data, such as 'logs' or 'metrics'.
 func (o SourceQueryCollectionsOutput) Recent() pulumi.StringMapOutput {
 	return o.ApplyT(func(v SourceQueryCollections) map[string]string { return v.Recent }).(pulumi.StringMapOutput)
 }
@@ -36593,7 +36596,7 @@ func (o SourceQueryCollectionsPtrOutput) MetricsAppFilter() pulumi.StringPtrOutp
 	}).(pulumi.StringPtrOutput)
 }
 
-// The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
+// The collection with the most recent data, keyed by the kind of data, such as 'logs' or 'metrics'.
 func (o SourceQueryCollectionsPtrOutput) Recent() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *SourceQueryCollections) map[string]string {
 		if v == nil {
@@ -37057,9 +37060,9 @@ func (o StatusPageSectionArrayOutput) Index(i pulumi.IntInput) StatusPageSection
 }
 
 type StatusPageSectionResource struct {
-	// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `resourceId`. A `resourceId` sent along with it is ignored. null for every other type.
+	// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. Send it in place of `resourceId`, and the value is found, or created if it doesn't exist yet. null for every other type.
 	CatalogReference *StatusPageSectionResourceCatalogReference `pulumi:"catalogReference"`
-	// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `resourceId`, so a `resourceId` sent with `chartId` is ignored. null for every other type.
+	// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. null for every other type.
 	ChartId *string `pulumi:"chartId"`
 	// Text shown to visitors in a tooltip next to the resource.
 	Explanation *string `pulumi:"explanation"`
@@ -37075,7 +37078,7 @@ type StatusPageSectionResource struct {
 	MarkAsDownMetadataRule *StatusPageSectionResourceMarkAsDownMetadataRule `pulumi:"markAsDownMetadataRule"`
 	// Name shown publicly. Required for a new resource.
 	PublicName *string `pulumi:"publicName"`
-	// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
+	// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. A `LogsChart` resource shows the chart in `chartId` instead, and a `CatalogReference` resource the value in `catalogReference`. `resourceId` is null for both. A `resourceId` sent for either is refused.
 	ResourceId *string `pulumi:"resourceId"`
 	// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that creates incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
 	ResourceType *string `pulumi:"resourceType"`
@@ -37095,9 +37098,9 @@ type StatusPageSectionResourceInput interface {
 }
 
 type StatusPageSectionResourceArgs struct {
-	// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `resourceId`. A `resourceId` sent along with it is ignored. null for every other type.
+	// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. Send it in place of `resourceId`, and the value is found, or created if it doesn't exist yet. null for every other type.
 	CatalogReference StatusPageSectionResourceCatalogReferencePtrInput `pulumi:"catalogReference"`
-	// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `resourceId`, so a `resourceId` sent with `chartId` is ignored. null for every other type.
+	// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. null for every other type.
 	ChartId pulumi.StringPtrInput `pulumi:"chartId"`
 	// Text shown to visitors in a tooltip next to the resource.
 	Explanation pulumi.StringPtrInput `pulumi:"explanation"`
@@ -37113,7 +37116,7 @@ type StatusPageSectionResourceArgs struct {
 	MarkAsDownMetadataRule StatusPageSectionResourceMarkAsDownMetadataRulePtrInput `pulumi:"markAsDownMetadataRule"`
 	// Name shown publicly. Required for a new resource.
 	PublicName pulumi.StringPtrInput `pulumi:"publicName"`
-	// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
+	// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. A `LogsChart` resource shows the chart in `chartId` instead, and a `CatalogReference` resource the value in `catalogReference`. `resourceId` is null for both. A `resourceId` sent for either is refused.
 	ResourceId pulumi.StringPtrInput `pulumi:"resourceId"`
 	// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that creates incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
 	ResourceType pulumi.StringPtrInput `pulumi:"resourceType"`
@@ -37172,14 +37175,14 @@ func (o StatusPageSectionResourceOutput) ToStatusPageSectionResourceOutputWithCo
 	return o
 }
 
-// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `resourceId`. A `resourceId` sent along with it is ignored. null for every other type.
+// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. Send it in place of `resourceId`, and the value is found, or created if it doesn't exist yet. null for every other type.
 func (o StatusPageSectionResourceOutput) CatalogReference() StatusPageSectionResourceCatalogReferencePtrOutput {
 	return o.ApplyT(func(v StatusPageSectionResource) *StatusPageSectionResourceCatalogReference {
 		return v.CatalogReference
 	}).(StatusPageSectionResourceCatalogReferencePtrOutput)
 }
 
-// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `resourceId`, so a `resourceId` sent with `chartId` is ignored. null for every other type.
+// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. null for every other type.
 func (o StatusPageSectionResourceOutput) ChartId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatusPageSectionResource) *string { return v.ChartId }).(pulumi.StringPtrOutput)
 }
@@ -37223,7 +37226,7 @@ func (o StatusPageSectionResourceOutput) PublicName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatusPageSectionResource) *string { return v.PublicName }).(pulumi.StringPtrOutput)
 }
 
-// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
+// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. A `LogsChart` resource shows the chart in `chartId` instead, and a `CatalogReference` resource the value in `catalogReference`. `resourceId` is null for both. A `resourceId` sent for either is refused.
 func (o StatusPageSectionResourceOutput) ResourceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatusPageSectionResource) *string { return v.ResourceId }).(pulumi.StringPtrOutput)
 }
@@ -40240,7 +40243,7 @@ type GetCatalogRelationAttribute struct {
 	Id string `pulumi:"id"`
 	// Attribute name. Names must be unique within the relation.
 	Name string `pulumi:"name"`
-	// Display order, set by the order of the list. Primary attributes count from 0 and added attributes from 1000.
+	// Display order, set by the order of the list.
 	Position int `pulumi:"position"`
 	// Whether records are matched by this attribute. Defaults to false.
 	Primary bool `pulumi:"primary"`
@@ -40262,7 +40265,7 @@ type GetCatalogRelationAttributeArgs struct {
 	Id pulumi.StringInput `pulumi:"id"`
 	// Attribute name. Names must be unique within the relation.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Display order, set by the order of the list. Primary attributes count from 0 and added attributes from 1000.
+	// Display order, set by the order of the list.
 	Position pulumi.IntInput `pulumi:"position"`
 	// Whether records are matched by this attribute. Defaults to false.
 	Primary pulumi.BoolInput `pulumi:"primary"`
@@ -40329,7 +40332,7 @@ func (o GetCatalogRelationAttributeOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCatalogRelationAttribute) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Display order, set by the order of the list. Primary attributes count from 0 and added attributes from 1000.
+// Display order, set by the order of the list.
 func (o GetCatalogRelationAttributeOutput) Position() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCatalogRelationAttribute) int { return v.Position }).(pulumi.IntOutput)
 }
@@ -42779,7 +42782,7 @@ type GetDashboardChartQuery struct {
 	PqlQuery string `pulumi:"pqlQuery"`
 	// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
 	QueryType string `pulumi:"queryType"`
-	// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` with specific sources such as `source:1729445:exceptions`. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to 'source'.
+	// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to 'source'.
 	SourceVariable string `pulumi:"sourceVariable"`
 	// The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries.
 	SqlQuery string `pulumi:"sqlQuery"`
@@ -42829,7 +42832,7 @@ type GetDashboardChartQueryArgs struct {
 	PqlQuery pulumi.StringInput `pulumi:"pqlQuery"`
 	// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
 	QueryType pulumi.StringInput `pulumi:"queryType"`
-	// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` with specific sources such as `source:1729445:exceptions`. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to 'source'.
+	// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to 'source'.
 	SourceVariable pulumi.StringInput `pulumi:"sourceVariable"`
 	// The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries.
 	SqlQuery pulumi.StringInput `pulumi:"sqlQuery"`
@@ -42951,7 +42954,7 @@ func (o GetDashboardChartQueryOutput) QueryType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDashboardChartQuery) string { return v.QueryType }).(pulumi.StringOutput)
 }
 
-// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` with specific sources such as `source:1729445:exceptions`. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:1729445:exceptions}}`. Defaults to 'source'.
+// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to 'source'.
 func (o GetDashboardChartQueryOutput) SourceVariable() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDashboardChartQuery) string { return v.SourceVariable }).(pulumi.StringOutput)
 }
@@ -48661,7 +48664,7 @@ type GetEscalationPolicyStep struct {
 	TimeFrom string `pulumi:"timeFrom"`
 	// End of the time window, in `HH:MM` format. Required on 'time_branching' steps.
 	TimeTo string `pulumi:"timeTo"`
-	// The time zone of the time window. Required on 'time_branching' steps.
+	// The time zone of the time window, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. Required on 'time_branching' steps.
 	Timezone string `pulumi:"timezone"`
 	// The step type. 'escalation': Notifies people or integrations. 'time_branching': Acts when the incident happens in a time window, and otherwise continues with the next step. 'metadata_branching': Acts when the incident's metadata matches a value, and otherwise continues with the next step. 'instructions': Posts instructions into the incident timeline. 'resolve_remove': Resolves or removes the incident.
 	Type string `pulumi:"type"`
@@ -48671,7 +48674,7 @@ type GetEscalationPolicyStep struct {
 	WaitUntilDays []string `pulumi:"waitUntilDays"`
 	// The time of day the step runs, in `HH:MM` format, instead of waiting `waitBefore`. Requires `waitUntilTimezone`. Responses show it in place of `waitBefore` on such steps.
 	WaitUntilTime string `pulumi:"waitUntilTime"`
-	// The time zone of `waitUntilTime`, as a time zone name such as `London` or `Eastern Time (US & Canada)`.
+	// The time zone of `waitUntilTime`, as an IANA name such as `Europe/London` or `America/New_York`. A short name such as `London` is also accepted.
 	WaitUntilTimezone string `pulumi:"waitUntilTimezone"`
 }
 
@@ -48713,7 +48716,7 @@ type GetEscalationPolicyStepArgs struct {
 	TimeFrom pulumi.StringInput `pulumi:"timeFrom"`
 	// End of the time window, in `HH:MM` format. Required on 'time_branching' steps.
 	TimeTo pulumi.StringInput `pulumi:"timeTo"`
-	// The time zone of the time window. Required on 'time_branching' steps.
+	// The time zone of the time window, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. Required on 'time_branching' steps.
 	Timezone pulumi.StringInput `pulumi:"timezone"`
 	// The step type. 'escalation': Notifies people or integrations. 'time_branching': Acts when the incident happens in a time window, and otherwise continues with the next step. 'metadata_branching': Acts when the incident's metadata matches a value, and otherwise continues with the next step. 'instructions': Posts instructions into the incident timeline. 'resolve_remove': Resolves or removes the incident.
 	Type pulumi.StringInput `pulumi:"type"`
@@ -48723,7 +48726,7 @@ type GetEscalationPolicyStepArgs struct {
 	WaitUntilDays pulumi.StringArrayInput `pulumi:"waitUntilDays"`
 	// The time of day the step runs, in `HH:MM` format, instead of waiting `waitBefore`. Requires `waitUntilTimezone`. Responses show it in place of `waitBefore` on such steps.
 	WaitUntilTime pulumi.StringInput `pulumi:"waitUntilTime"`
-	// The time zone of `waitUntilTime`, as a time zone name such as `London` or `Eastern Time (US & Canada)`.
+	// The time zone of `waitUntilTime`, as an IANA name such as `Europe/London` or `America/New_York`. A short name such as `London` is also accepted.
 	WaitUntilTimezone pulumi.StringInput `pulumi:"waitUntilTimezone"`
 }
 
@@ -48843,7 +48846,7 @@ func (o GetEscalationPolicyStepOutput) TimeTo() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEscalationPolicyStep) string { return v.TimeTo }).(pulumi.StringOutput)
 }
 
-// The time zone of the time window. Required on 'time_branching' steps.
+// The time zone of the time window, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. Required on 'time_branching' steps.
 func (o GetEscalationPolicyStepOutput) Timezone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEscalationPolicyStep) string { return v.Timezone }).(pulumi.StringOutput)
 }
@@ -48868,7 +48871,7 @@ func (o GetEscalationPolicyStepOutput) WaitUntilTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEscalationPolicyStep) string { return v.WaitUntilTime }).(pulumi.StringOutput)
 }
 
-// The time zone of `waitUntilTime`, as a time zone name such as `London` or `Eastern Time (US & Canada)`.
+// The time zone of `waitUntilTime`, as an IANA name such as `Europe/London` or `America/New_York`. A short name such as `London` is also accepted.
 func (o GetEscalationPolicyStepOutput) WaitUntilTimezone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEscalationPolicyStep) string { return v.WaitUntilTimezone }).(pulumi.StringOutput)
 }
@@ -50285,7 +50288,7 @@ type GetExplorationQuery struct {
 	PqlQuery string `pulumi:"pqlQuery"`
 	// Query type. A read-only query can't be edited, only replaced with a writable one. Responses can also hold 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the web app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `staticText`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. Read-only. 'tail_query_builder': A tail chart's query made in the query builder. Read-only. 'query_builder': A query made in the query builder. Read-only. `funnelQuery`: A funnel's one query. You can write it through the API.
 	QueryType string `pulumi:"queryType"`
-	// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `<source_id>:<type>`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
+	// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to 'source' on create.
 	SourceVariable string `pulumi:"sourceVariable"`
 	// The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries, and omitted when not set. Read-only except for 'sql_expression'.
 	SqlQuery string `pulumi:"sqlQuery"`
@@ -50335,7 +50338,7 @@ type GetExplorationQueryArgs struct {
 	PqlQuery pulumi.StringInput `pulumi:"pqlQuery"`
 	// Query type. A read-only query can't be edited, only replaced with a writable one. Responses can also hold 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the web app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `staticText`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. Read-only. 'tail_query_builder': A tail chart's query made in the query builder. Read-only. 'query_builder': A query made in the query builder. Read-only. `funnelQuery`: A funnel's one query. You can write it through the API.
 	QueryType pulumi.StringInput `pulumi:"queryType"`
-	// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `<source_id>:<type>`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
+	// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to 'source' on create.
 	SourceVariable pulumi.StringInput `pulumi:"sourceVariable"`
 	// The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries, and omitted when not set. Read-only except for 'sql_expression'.
 	SqlQuery pulumi.StringInput `pulumi:"sqlQuery"`
@@ -50457,7 +50460,7 @@ func (o GetExplorationQueryOutput) QueryType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExplorationQuery) string { return v.QueryType }).(pulumi.StringOutput)
 }
 
-// The sources the query reads, either the name of a 'source' variable, such as 'source', or `source:` followed by specific sources, each a table name or `<source_id>:<type>`, such as `source:1729445:exceptions` for one source's errors. Defaults to 'source' on create.
+// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to 'source' on create.
 func (o GetExplorationQueryOutput) SourceVariable() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExplorationQuery) string { return v.SourceVariable }).(pulumi.StringOutput)
 }
@@ -59390,7 +59393,7 @@ type GetIncidentsSlackIntegrationAlertOption struct {
 	TeamId string `pulumi:"teamId"`
 	// The escalation policy's team name. Only on policy entries.
 	TeamName string `pulumi:"teamName"`
-	// Type of routing target. 'team': A team, notified through the channels turned on in this entry. 'policy': An escalation policy. 'escalation_policy': An escalation policy, the same as 'policy'.
+	// Type of routing target. 'team': A team, notified through the channels turned on in this entry. 'policy': An escalation policy, which alerts through its own steps. 'escalation_policy': An escalation policy, the same as 'policy'.
 	Type string `pulumi:"type"`
 }
 
@@ -59424,7 +59427,7 @@ type GetIncidentsSlackIntegrationAlertOptionArgs struct {
 	TeamId pulumi.StringInput `pulumi:"teamId"`
 	// The escalation policy's team name. Only on policy entries.
 	TeamName pulumi.StringInput `pulumi:"teamName"`
-	// Type of routing target. 'team': A team, notified through the channels turned on in this entry. 'policy': An escalation policy. 'escalation_policy': An escalation policy, the same as 'policy'.
+	// Type of routing target. 'team': A team, notified through the channels turned on in this entry. 'policy': An escalation policy, which alerts through its own steps. 'escalation_policy': An escalation policy, the same as 'policy'.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -59524,7 +59527,7 @@ func (o GetIncidentsSlackIntegrationAlertOptionOutput) TeamName() pulumi.StringO
 	return o.ApplyT(func(v GetIncidentsSlackIntegrationAlertOption) string { return v.TeamName }).(pulumi.StringOutput)
 }
 
-// Type of routing target. 'team': A team, notified through the channels turned on in this entry. 'policy': An escalation policy. 'escalation_policy': An escalation policy, the same as 'policy'.
+// Type of routing target. 'team': A team, notified through the channels turned on in this entry. 'policy': An escalation policy, which alerts through its own steps. 'escalation_policy': An escalation policy, the same as 'policy'.
 func (o GetIncidentsSlackIntegrationAlertOptionOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsSlackIntegrationAlertOption) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -62082,7 +62085,7 @@ type GetLoadBalancerServiceSummary struct {
 	StickyCookieName string `pulumi:"stickyCookieName"`
 	// Whether a cookie sends each client to the same target.
 	StickySessions bool `pulumi:"stickySessions"`
-	// The latest health of each target, updated about every 30 seconds.
+	// The latest health of each target.
 	TargetHealths []GetLoadBalancerServiceSummaryTargetHealth `pulumi:"targetHealths"`
 	// When the service was last updated.
 	UpdatedAt string `pulumi:"updatedAt"`
@@ -62126,7 +62129,7 @@ type GetLoadBalancerServiceSummaryArgs struct {
 	StickyCookieName pulumi.StringInput `pulumi:"stickyCookieName"`
 	// Whether a cookie sends each client to the same target.
 	StickySessions pulumi.BoolInput `pulumi:"stickySessions"`
-	// The latest health of each target, updated about every 30 seconds.
+	// The latest health of each target.
 	TargetHealths GetLoadBalancerServiceSummaryTargetHealthArrayInput `pulumi:"targetHealths"`
 	// When the service was last updated.
 	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
@@ -62248,7 +62251,7 @@ func (o GetLoadBalancerServiceSummaryOutput) StickySessions() pulumi.BoolOutput 
 	return o.ApplyT(func(v GetLoadBalancerServiceSummary) bool { return v.StickySessions }).(pulumi.BoolOutput)
 }
 
-// The latest health of each target, updated about every 30 seconds.
+// The latest health of each target.
 func (o GetLoadBalancerServiceSummaryOutput) TargetHealths() GetLoadBalancerServiceSummaryTargetHealthArrayOutput {
 	return o.ApplyT(func(v GetLoadBalancerServiceSummary) []GetLoadBalancerServiceSummaryTargetHealth {
 		return v.TargetHealths
@@ -65605,11 +65608,12 @@ func (o GetPostgresMemberPrivateIpArrayOutput) Index(i pulumi.IntInput) GetPostg
 }
 
 type GetPostgresUserSummary struct {
-	CreatedAt   string            `pulumi:"createdAt"`
-	DefaultUser bool              `pulumi:"defaultUser"`
-	Id          string            `pulumi:"id"`
-	Privileges  map[string]string `pulumi:"privileges"`
-	Username    string            `pulumi:"username"`
+	CreatedAt   string `pulumi:"createdAt"`
+	DefaultUser bool   `pulumi:"defaultUser"`
+	Id          string `pulumi:"id"`
+	// The user's access to each database, as a database name mapped to 'none', 'read', 'read_write' or 'all'.
+	Privileges map[string]string `pulumi:"privileges"`
+	Username   string            `pulumi:"username"`
 }
 
 // GetPostgresUserSummaryInput is an input type that accepts GetPostgresUserSummaryArgs and GetPostgresUserSummaryOutput values.
@@ -65624,11 +65628,12 @@ type GetPostgresUserSummaryInput interface {
 }
 
 type GetPostgresUserSummaryArgs struct {
-	CreatedAt   pulumi.StringInput    `pulumi:"createdAt"`
-	DefaultUser pulumi.BoolInput      `pulumi:"defaultUser"`
-	Id          pulumi.StringInput    `pulumi:"id"`
-	Privileges  pulumi.StringMapInput `pulumi:"privileges"`
-	Username    pulumi.StringInput    `pulumi:"username"`
+	CreatedAt   pulumi.StringInput `pulumi:"createdAt"`
+	DefaultUser pulumi.BoolInput   `pulumi:"defaultUser"`
+	Id          pulumi.StringInput `pulumi:"id"`
+	// The user's access to each database, as a database name mapped to 'none', 'read', 'read_write' or 'all'.
+	Privileges pulumi.StringMapInput `pulumi:"privileges"`
+	Username   pulumi.StringInput    `pulumi:"username"`
 }
 
 func (GetPostgresUserSummaryArgs) ElementType() reflect.Type {
@@ -65694,6 +65699,7 @@ func (o GetPostgresUserSummaryOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPostgresUserSummary) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// The user's access to each database, as a database name mapped to 'none', 'read', 'read_write' or 'all'.
 func (o GetPostgresUserSummaryOutput) Privileges() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetPostgresUserSummary) map[string]string { return v.Privileges }).(pulumi.StringMapOutput)
 }
@@ -69164,11 +69170,11 @@ func (o GetServerCloudflareRecordArrayOutput) Index(i pulumi.IntInput) GetServer
 }
 
 type GetServerConnectionTracking struct {
-	// The most connections the server can have at once, 60,000 per vCPU of its type.
+	// The most connections the server can have at once.
 	Budget int `pulumi:"budget"`
 	// How many connections the server had at the last count. null before the first count.
 	Entries int `pulumi:"entries"`
-	// When we last counted the connections. We count once a minute.
+	// When we last counted the connections.
 	MeasuredAt string `pulumi:"measuredAt"`
 	// Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget.
 	OverBudget bool `pulumi:"overBudget"`
@@ -69186,11 +69192,11 @@ type GetServerConnectionTrackingInput interface {
 }
 
 type GetServerConnectionTrackingArgs struct {
-	// The most connections the server can have at once, 60,000 per vCPU of its type.
+	// The most connections the server can have at once.
 	Budget pulumi.IntInput `pulumi:"budget"`
 	// How many connections the server had at the last count. null before the first count.
 	Entries pulumi.IntInput `pulumi:"entries"`
-	// When we last counted the connections. We count once a minute.
+	// When we last counted the connections.
 	MeasuredAt pulumi.StringInput `pulumi:"measuredAt"`
 	// Whether the server has more connections than its `budget`. New connections are dropped until it's back under the budget.
 	OverBudget pulumi.BoolInput `pulumi:"overBudget"`
@@ -69222,7 +69228,7 @@ func (o GetServerConnectionTrackingOutput) ToGetServerConnectionTrackingOutputWi
 	return o
 }
 
-// The most connections the server can have at once, 60,000 per vCPU of its type.
+// The most connections the server can have at once.
 func (o GetServerConnectionTrackingOutput) Budget() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerConnectionTracking) int { return v.Budget }).(pulumi.IntOutput)
 }
@@ -69232,7 +69238,7 @@ func (o GetServerConnectionTrackingOutput) Entries() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerConnectionTracking) int { return v.Entries }).(pulumi.IntOutput)
 }
 
-// When we last counted the connections. We count once a minute.
+// When we last counted the connections.
 func (o GetServerConnectionTrackingOutput) MeasuredAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerConnectionTracking) string { return v.MeasuredAt }).(pulumi.StringOutput)
 }
@@ -69840,7 +69846,7 @@ type GetSourceQueryCollections struct {
 	Database string `pulumi:"database"`
 	// The condition that keeps only the source's rows in its parent's metrics collection. null unless the source is connected to a source.
 	MetricsAppFilter string `pulumi:"metricsAppFilter"`
-	// The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
+	// The collection with the most recent data, keyed by the kind of data, such as 'logs' or 'metrics'.
 	Recent map[string]string `pulumi:"recent"`
 	// The collection that holds older rows of every type.
 	S3 string `pulumi:"s3"`
@@ -69866,7 +69872,7 @@ type GetSourceQueryCollectionsArgs struct {
 	Database pulumi.StringInput `pulumi:"database"`
 	// The condition that keeps only the source's rows in its parent's metrics collection. null unless the source is connected to a source.
 	MetricsAppFilter pulumi.StringInput `pulumi:"metricsAppFilter"`
-	// The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
+	// The collection with the most recent data, keyed by the kind of data, such as 'logs' or 'metrics'.
 	Recent pulumi.StringMapInput `pulumi:"recent"`
 	// The collection that holds older rows of every type.
 	S3 pulumi.StringInput `pulumi:"s3"`
@@ -69915,7 +69921,7 @@ func (o GetSourceQueryCollectionsOutput) MetricsAppFilter() pulumi.StringOutput 
 	return o.ApplyT(func(v GetSourceQueryCollections) string { return v.MetricsAppFilter }).(pulumi.StringOutput)
 }
 
-// The collection with the last 30 minutes of data, keyed by the kind of data, such as 'logs' or 'metrics'.
+// The collection with the most recent data, keyed by the kind of data, such as 'logs' or 'metrics'.
 func (o GetSourceQueryCollectionsOutput) Recent() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetSourceQueryCollections) map[string]string { return v.Recent }).(pulumi.StringMapOutput)
 }
@@ -70364,9 +70370,9 @@ func (o GetStatusPageSectionArrayOutput) Index(i pulumi.IntInput) GetStatusPageS
 }
 
 type GetStatusPageSectionResource struct {
-	// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `resourceId`. A `resourceId` sent along with it is ignored. null for every other type.
+	// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. Send it in place of `resourceId`, and the value is found, or created if it doesn't exist yet. null for every other type.
 	CatalogReference GetStatusPageSectionResourceCatalogReference `pulumi:"catalogReference"`
-	// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `resourceId`, so a `resourceId` sent with `chartId` is ignored. null for every other type.
+	// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. null for every other type.
 	ChartId string `pulumi:"chartId"`
 	// Text shown to visitors in a tooltip next to the resource.
 	Explanation string `pulumi:"explanation"`
@@ -70382,7 +70388,7 @@ type GetStatusPageSectionResource struct {
 	MarkAsDownMetadataRule GetStatusPageSectionResourceMarkAsDownMetadataRule `pulumi:"markAsDownMetadataRule"`
 	// Name shown publicly. Required for a new resource.
 	PublicName string `pulumi:"publicName"`
-	// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
+	// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. A `LogsChart` resource shows the chart in `chartId` instead, and a `CatalogReference` resource the value in `catalogReference`. `resourceId` is null for both. A `resourceId` sent for either is refused.
 	ResourceId string `pulumi:"resourceId"`
 	// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that creates incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
 	ResourceType string `pulumi:"resourceType"`
@@ -70402,9 +70408,9 @@ type GetStatusPageSectionResourceInput interface {
 }
 
 type GetStatusPageSectionResourceArgs struct {
-	// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `resourceId`. A `resourceId` sent along with it is ignored. null for every other type.
+	// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. Send it in place of `resourceId`, and the value is found, or created if it doesn't exist yet. null for every other type.
 	CatalogReference GetStatusPageSectionResourceCatalogReferenceInput `pulumi:"catalogReference"`
-	// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `resourceId`, so a `resourceId` sent with `chartId` is ignored. null for every other type.
+	// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. null for every other type.
 	ChartId pulumi.StringInput `pulumi:"chartId"`
 	// Text shown to visitors in a tooltip next to the resource.
 	Explanation pulumi.StringInput `pulumi:"explanation"`
@@ -70420,7 +70426,7 @@ type GetStatusPageSectionResourceArgs struct {
 	MarkAsDownMetadataRule GetStatusPageSectionResourceMarkAsDownMetadataRuleInput `pulumi:"markAsDownMetadataRule"`
 	// Name shown publicly. Required for a new resource.
 	PublicName pulumi.StringInput `pulumi:"publicName"`
-	// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
+	// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. A `LogsChart` resource shows the chart in `chartId` instead, and a `CatalogReference` resource the value in `catalogReference`. `resourceId` is null for both. A `resourceId` sent for either is refused.
 	ResourceId pulumi.StringInput `pulumi:"resourceId"`
 	// Type of the underlying resource. Required for a new resource. `Monitor`: Shows a monitor. `MonitorGroup`: Shows a monitor group. `Heartbeat`: Shows a heartbeat. `HeartbeatGroup`: Shows a heartbeat group. `WebhookIntegration`: Shows an integration that creates incidents from another tool's alerts, such as Datadog or Grafana. `EmailIntegration`: Shows an e-mail integration. `IncomingWebhook`: Shows an incoming webhook. `AmazonSnsIntegration`: Shows an Amazon SNS integration. `ManuallyTrackedItem`: Shows a manually tracked item, which we create when you leave out `resourceId`. `LogsChart`: Shows a dashboard chart, given in `chartId`. `CatalogReference`: Shows a catalog value, given in `catalogReference`. `ThirdPartyService`: Shows the status of a third-party service. A third-party service resource can only be added in the status page editor. When you send the resource back with its `id`, it keeps the services it shows.
 	ResourceType pulumi.StringInput `pulumi:"resourceType"`
@@ -70479,14 +70485,14 @@ func (o GetStatusPageSectionResourceOutput) ToGetStatusPageSectionResourceOutput
 	return o
 }
 
-// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. We find or create the catalog value, and it sets the resource's `resourceId`. A `resourceId` sent along with it is ignored. null for every other type.
+// For a `CatalogReference` resource, the catalog value it shows, as on a status page resource. Send it in place of `resourceId`, and the value is found, or created if it doesn't exist yet. null for every other type.
 func (o GetStatusPageSectionResourceOutput) CatalogReference() GetStatusPageSectionResourceCatalogReferenceOutput {
 	return o.ApplyT(func(v GetStatusPageSectionResource) GetStatusPageSectionResourceCatalogReference {
 		return v.CatalogReference
 	}).(GetStatusPageSectionResourceCatalogReferenceOutput)
 }
 
-// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. The chart decides the resource's `resourceId`, so a `resourceId` sent with `chartId` is ignored. null for every other type.
+// For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. null for every other type.
 func (o GetStatusPageSectionResourceOutput) ChartId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStatusPageSectionResource) string { return v.ChartId }).(pulumi.StringOutput)
 }
@@ -70530,7 +70536,7 @@ func (o GetStatusPageSectionResourceOutput) PublicName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStatusPageSectionResource) string { return v.PublicName }).(pulumi.StringOutput)
 }
 
-// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. Neither does a resource whose `catalogReference` names a catalog value or whose `chartId` names a dashboard chart.
+// ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. A `LogsChart` resource shows the chart in `chartId` instead, and a `CatalogReference` resource the value in `catalogReference`. `resourceId` is null for both. A `resourceId` sent for either is refused.
 func (o GetStatusPageSectionResourceOutput) ResourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStatusPageSectionResource) string { return v.ResourceId }).(pulumi.StringOutput)
 }

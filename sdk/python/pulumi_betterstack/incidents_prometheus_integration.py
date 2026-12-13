@@ -454,8 +454,6 @@ class IncidentsPrometheusIntegration(pulumi.CustomResource):
             escalation_policy_id=on_call.id)
         ```
 
-        > You can send 'alerting_rule' on create and update, but responses don't return it.
-
         ## Import
 
         Import an existing Prometheus integration by its ID. Get the ID via [List Prometheus integrations](https://betterstack.com/docs/uptime/api/list-all-prometheus-integrations/).
@@ -534,8 +532,6 @@ class IncidentsPrometheusIntegration(pulumi.CustomResource):
             team_wait=180,
             escalation_policy_id=on_call.id)
         ```
-
-        > You can send 'alerting_rule' on create and update, but responses don't return it.
 
         ## Import
 

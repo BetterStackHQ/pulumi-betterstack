@@ -31,5 +31,5 @@ data "betterstack_clickhouse_version" "example" {
 
 ### Read-Only
 
-- `engine_version` (String) The ClickHouse LTS version as major and minor, such as `26.8`. We install its latest patch release and keep it updated.
+- `engine_version` (String) The ClickHouse LTS version as major and minor, such as `26.8`.
 - `latest` (Boolean) Whether a new instance gets this version when you leave out `engine_version`.

@@ -28,7 +28,7 @@ namespace Pulumi.BetterStack
     /// {
     ///     var example = new BetterStack.Postgres("example", new()
     ///     {
-    ///         Name = "example",
+    ///         Name = "web-pgdb",
     ///         Type = "PG1",
     ///         TeamId = "t123",
     ///     });
@@ -36,7 +36,7 @@ namespace Pulumi.BetterStack
     ///     var examplePostgresDatabase = new BetterStack.PostgresDatabase("example", new()
     ///     {
     ///         PostgresId = example.Id,
-    ///         Name = "example",
+    ///         Name = "defaultdb",
     ///     });
     /// 
     /// });

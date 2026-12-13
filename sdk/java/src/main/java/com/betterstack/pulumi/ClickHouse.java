@@ -14,9 +14,9 @@ import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import java.lang.Boolean;
 import java.lang.Integer;
-import java.lang.Object;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import javax.annotation.Nullable;
 
 /**
@@ -49,7 +49,7 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var example = new ClickHouse("example", ClickHouseArgs.builder()
- *             .name("example")
+ *             .name("web-analytics")
  *             .type("CH1")
  *             .teamId("t123")
  *             .build());
@@ -216,14 +216,14 @@ public class ClickHouse extends com.pulumi.resources.CustomResource {
      * Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      * 
      */
-    @Export(name="metadata", refs={Object.class}, tree="[0]")
-    private Output<Object> metadata;
+    @Export(name="metadata", refs={Map.class,String.class}, tree="[0,1,1]")
+    private Output<Map<String,String>> metadata;
 
     /**
      * @return Your own tags, as string keys and values. At most 10. On update, the tags you send replace every tag, so an empty object removes them all.
      * 
      */
-    public Output<Object> metadata() {
+    public Output<Map<String,String>> metadata() {
         return this.metadata;
     }
     /**
@@ -269,14 +269,14 @@ public class ClickHouse extends com.pulumi.resources.CustomResource {
         return this.publicAccess;
     }
     /**
-     * The instance&#39;s state. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: The instance works, but needs attention. `statusMessage` says why. &#39;rescaling&#39;: We&#39;re changing the type. When the change doesn&#39;t complete, the instance returns to &#39;running&#39; with a `statusMessage`. &#39;upgrading&#39;: We&#39;re upgrading the ClickHouse version. The upgrade is done when the instance is &#39;running&#39; on the new `engineVersion`. When the instance is &#39;running&#39; on the old version with a `statusMessage`, the upgrade failed. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. The instance is &#39;running&#39; again once ClickHouse responds to queries. &#39;failed&#39;: The instance couldn&#39;t be created or recovered. A failed instance stays in this state. &#39;destroyed&#39;: The instance is deleted.
+     * The instance&#39;s state. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: The instance works, but needs attention. `statusMessage` says why. &#39;rescaling&#39;: We&#39;re changing the type. When the change doesn&#39;t complete, the instance returns to &#39;running&#39; with a `statusMessage`. &#39;upgrading&#39;: We&#39;re upgrading the ClickHouse version. The upgrade is done when the instance is &#39;running&#39; on the new `engineVersion`. When the instance is &#39;running&#39; on the old version with a `statusMessage`, the upgrade failed. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. &#39;failed&#39;: The instance couldn&#39;t be created or recovered. A failed instance stays in this state. &#39;destroyed&#39;: The instance is deleted.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The instance&#39;s state. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: The instance works, but needs attention. `statusMessage` says why. &#39;rescaling&#39;: We&#39;re changing the type. When the change doesn&#39;t complete, the instance returns to &#39;running&#39; with a `statusMessage`. &#39;upgrading&#39;: We&#39;re upgrading the ClickHouse version. The upgrade is done when the instance is &#39;running&#39; on the new `engineVersion`. When the instance is &#39;running&#39; on the old version with a `statusMessage`, the upgrade failed. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. The instance is &#39;running&#39; again once ClickHouse responds to queries. &#39;failed&#39;: The instance couldn&#39;t be created or recovered. A failed instance stays in this state. &#39;destroyed&#39;: The instance is deleted.
+     * @return The instance&#39;s state. &#39;provisioning&#39;: We&#39;re creating the instance. &#39;running&#39;: The instance is ready. &#39;degraded&#39;: The instance works, but needs attention. `statusMessage` says why. &#39;rescaling&#39;: We&#39;re changing the type. When the change doesn&#39;t complete, the instance returns to &#39;running&#39; with a `statusMessage`. &#39;upgrading&#39;: We&#39;re upgrading the ClickHouse version. The upgrade is done when the instance is &#39;running&#39; on the new `engineVersion`. When the instance is &#39;running&#39; on the old version with a `statusMessage`, the upgrade failed. &#39;restoring&#39;: We&#39;re restoring a snapshot onto the instance. &#39;failed&#39;: The instance couldn&#39;t be created or recovered. A failed instance stays in this state. &#39;destroyed&#39;: The instance is deleted.
      * 
      */
     public Output<String> status() {
@@ -297,14 +297,14 @@ public class ClickHouse extends com.pulumi.resources.CustomResource {
         return this.statusMessage;
     }
     /**
-     * The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can&#39;t be changed after the instance is created.
+     * The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none. Can&#39;t be changed after the instance is created.
      * 
      */
     @Export(name="teamId", refs={String.class}, tree="[0]")
     private Output<String> teamId;
 
     /**
-     * @return The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Can&#39;t be changed after the instance is created.
+     * @return The ID of the team that owns the instance. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider&#39;s `teamId`. Required when the provider has none. Can&#39;t be changed after the instance is created.
      * 
      */
     public Output<String> teamId() {

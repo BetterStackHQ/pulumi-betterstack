@@ -160,7 +160,7 @@ namespace Pulumi.BetterStack
         public Output<string> EmailAddress { get; private set; } = null!;
 
         /// <summary>
-        /// ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        /// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         /// </summary>
         [Output("escalationPolicyId")]
         public Output<string?> EscalationPolicyId { get; private set; } = null!;
@@ -381,7 +381,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? Email { get; set; }
 
         /// <summary>
-        /// ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        /// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         /// </summary>
         [Input("escalationPolicyId")]
         public Input<string>? EscalationPolicyId { get; set; }
@@ -599,7 +599,7 @@ namespace Pulumi.BetterStack
         public Input<string>? EmailAddress { get; set; }
 
         /// <summary>
-        /// ID of the escalation policy for alerts, or null to alert the current on-call person directly. Returned as a string.
+        /// ID of the escalation policy for alerts, or null to alert the current on-call person directly.
         /// </summary>
         [Input("escalationPolicyId")]
         public Input<string>? EscalationPolicyId { get; set; }

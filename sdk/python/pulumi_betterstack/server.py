@@ -26,12 +26,11 @@ class ServerArgs:
                  name: pulumi.Input[_builtins.str],
                  server_type: pulumi.Input[_builtins.str],
                  ssh_keys: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
-                 team_id: pulumi.Input[_builtins.str],
                  ai_engineer_access: pulumi.Input[Optional[_builtins.bool]] = None,
                  ddos_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  firewall_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  nested_virtualization: pulumi.Input[Optional[_builtins.bool]] = None,
                  network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  observability: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -39,6 +38,7 @@ class ServerArgs:
                  public_ipv4: pulumi.Input[Optional[_builtins.bool]] = None,
                  reserved_ip_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  subdomain: pulumi.Input[Optional[_builtins.bool]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  term: pulumi.Input[Optional[Union[_builtins.str, 'ServerTerm']]] = None,
                  user_data: pulumi.Input[Optional[_builtins.str]] = None,
                  vulnerability_monitoring: pulumi.Input[Optional[_builtins.bool]] = None):
@@ -49,12 +49,11 @@ class ServerArgs:
         :param pulumi.Input[_builtins.str] name: The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
         :param pulumi.Input[_builtins.str] server_type: The name of the server type, such as `AM4`. The type sets the server's size. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ssh_keys: The 'slug' of each of the server's SSH keys. We add them to the server at its first boot.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
         :param pulumi.Input[_builtins.bool] ai_engineer_access: Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22. Defaults to true.
         :param pulumi.Input[_builtins.bool] ddos_protection: Whether DDoS protection is on. Can't be changed after the server is created. Defaults to false.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this server is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The firewall attached to the server, as a list with at most one ID. Must belong to the server's team.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.bool] nested_virtualization: Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to the server.
         :param pulumi.Input[_builtins.bool] observability: Whether we installed the Better Stack collector when the server was created. Can't be changed after the server is created. Defaults to false.
@@ -62,6 +61,7 @@ class ServerArgs:
         :param pulumi.Input[_builtins.bool] public_ipv4: Whether the server gets a public IPv4 address. A server without one has only IPv6 and can't boot with a reserved IPv4 address. Can't be changed after the server is created. Defaults to true. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] reserved_ip_ids: The IDs of the reserved IPs the server boots with, instead of new addresses. Each one must belong to the server's team and not be assigned to a server. A reserved address the server boots with stays on it until the server is destroyed. Responses show the addresses in `ip_addresses` instead. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.bool] subdomain: Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflare_records`. An update adds or removes the subdomain. Defaults to true.
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[Union[_builtins.str, 'ServerTerm']] term: The billing term. The server's public IPs and add-ons are billed on the same term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[_builtins.str] user_data: A cloud-init `#cloud-config` document or a script that runs at the first boot, at most 32 KiB. A script starts with `#!`. We don't store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.bool] vulnerability_monitoring: Whether we scan the server daily for open ports and vulnerable software versions. Get the latest findings via [Get a server's security scan](https://betterstack.com/docs/cloud/api/servers/security-scan-server/). Defaults to false.
@@ -70,7 +70,6 @@ class ServerArgs:
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "server_type", server_type)
         pulumi.set(__self__, "ssh_keys", ssh_keys)
-        pulumi.set(__self__, "team_id", team_id)
         if ai_engineer_access is not None:
             pulumi.set(__self__, "ai_engineer_access", ai_engineer_access)
         if ddos_protection is not None:
@@ -95,6 +94,8 @@ class ServerArgs:
             pulumi.set(__self__, "reserved_ip_ids", reserved_ip_ids)
         if subdomain is not None:
             pulumi.set(__self__, "subdomain", subdomain)
+        if team_id is not None:
+            pulumi.set(__self__, "team_id", team_id)
         if term is not None:
             pulumi.set(__self__, "term", term)
         if user_data is not None:
@@ -151,18 +152,6 @@ class ServerArgs:
         pulumi.set(self, "ssh_keys", value)
 
     @_builtins.property
-    @pulumi.getter(name="teamId")
-    def team_id(self) -> pulumi.Input[_builtins.str]:
-        """
-        The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-        """
-        return pulumi.get(self, "team_id")
-
-    @team_id.setter
-    def team_id(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "team_id", value)
-
-    @_builtins.property
     @pulumi.getter(name="aiEngineerAccess")
     def ai_engineer_access(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -212,14 +201,14 @@ class ServerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[Any]:
+    def metadata(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[Any]):
+    def metadata(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
@@ -307,6 +296,18 @@ class ServerArgs:
         pulumi.set(self, "subdomain", value)
 
     @_builtins.property
+    @pulumi.getter(name="teamId")
+    def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
+        """
+        return pulumi.get(self, "team_id")
+
+    @team_id.setter
+    def team_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "team_id", value)
+
+    @_builtins.property
     @pulumi.getter
     def term(self) -> pulumi.Input[Optional[Union[_builtins.str, 'ServerTerm']]]:
         """
@@ -358,7 +359,7 @@ class _ServerState:
                  image: pulumi.Input[Optional[_builtins.str]] = None,
                  ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input['ServerIpAddressArgs']]]] = None,
                  lock: pulumi.Input[Optional['ServerLockArgs']] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  nested_virtualization: pulumi.Input[Optional[_builtins.bool]] = None,
                  network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -385,7 +386,7 @@ class _ServerState:
         :param pulumi.Input[_builtins.str] claimed_at: When the server was claimed from its server pool. null for a server that's still in its pool, and for a server you created directly.
         :param pulumi.Input[Sequence[pulumi.Input['ServerCloudflareRecordArgs']]] cloudflare_records: The Cloudflare DNS records that point to the server. The list holds the A and AAAA records you asked for on create, and the CNAME, A and AAAA records of the server's subdomain in `onbetterstack.com`.
         :param pulumi.Input['ServerConnectionTrackingArgs'] connection_tracking: How many connections the server has, and the most it can have. When the server goes over its `budget`, new connections are dropped.
-        :param pulumi.Input[_builtins.str] created_at: When the server was created. For a server moved to your team from another team's server pool, when it was moved.
+        :param pulumi.Input[_builtins.str] created_at: When the server was created.
         :param pulumi.Input[_builtins.bool] ddos_protection: Whether DDoS protection is on. Can't be changed after the server is created. Defaults to false.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this server is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.int] disk_size_gb: The size of the root disk, in GiB. Can differ from the type's 'storage_gb' after a rescale that kept the disk size. A later rescale needs a type with at least this much storage, because disks never shrink.
@@ -393,7 +394,7 @@ class _ServerState:
         :param pulumi.Input[_builtins.str] image: The 'slug' of the server's image, such as `ubuntu-26-04`. null when the image was removed after the server was created. Get the images via [List images](https://betterstack.com/docs/cloud/api/images/list-images/).
         :param pulumi.Input[Sequence[pulumi.Input['ServerIpAddressArgs']]] ip_addresses: The server's public addresses. Get the network interface of each via [List server public IPs](https://betterstack.com/docs/cloud/api/server-public-ips/list-server-public-ips/).
         :param pulumi.Input['ServerLockArgs'] lock: Why and when we locked the server. null when the server isn't locked. A locked server keeps running, but its network is cut and you can't change it.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] name: The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
         :param pulumi.Input[_builtins.bool] nested_virtualization: Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to the server.
@@ -408,7 +409,7 @@ class _ServerState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ssh_keys: The 'slug' of each of the server's SSH keys. We add them to the server at its first boot.
         :param pulumi.Input[_builtins.str] status: The server's current status. After you start, stop or change the server, get it again until the change has finished. 'starting': The server is booting. 'running': The server is running. 'stopping': The server is shutting down. 'stopped': The server is stopped. 'pooled': The server is waiting in a server pool. The server is running and billed, and nobody has claimed it yet. 'snapshotting': We're creating a snapshot of the server. 'migrating': We're moving the server to another host. 'rescuing': The server is in rescue mode. 'restoring': We're restoring the server from a snapshot. 'rescaling': We're changing the server's type. 'destroyed': The server is destroyed. 'terminating': We're ending a spot server. 'terminated': We've ended a spot server.
         :param pulumi.Input[_builtins.bool] subdomain: Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflare_records`. An update adds or removes the subdomain. Defaults to true.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[Union[_builtins.str, 'ServerTerm']] term: The billing term. The server's public IPs and add-ons are billed on the same term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[_builtins.str] updated_at: When the server was last updated.
         :param pulumi.Input[_builtins.str] user_data: A cloud-init `#cloud-config` document or a script that runs at the first boot, at most 32 KiB. A script starts with `#!`. We don't store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
@@ -531,7 +532,7 @@ class _ServerState:
     @pulumi.getter(name="createdAt")
     def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        When the server was created. For a server moved to your team from another team's server pool, when it was moved.
+        When the server was created.
         """
         return pulumi.get(self, "created_at")
 
@@ -625,14 +626,14 @@ class _ServerState:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[Any]:
+    def metadata(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[Any]):
+    def metadata(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
@@ -807,7 +808,7 @@ class _ServerState:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         """
         return pulumi.get(self, "team_id")
 
@@ -875,7 +876,7 @@ class Server(pulumi.CustomResource):
                  deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  firewall_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  image: pulumi.Input[Optional[_builtins.str]] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  nested_virtualization: pulumi.Input[Optional[_builtins.bool]] = None,
                  network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -907,7 +908,7 @@ class Server(pulumi.CustomResource):
             public_key="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEF0uIiLF54lpavoiG7O95cChLJ80vbi0Nh08Kf3+G/a me@example.com",
             team_id="t123")
         example_network = betterstack.Network("example",
-            name="example",
+            name="internal",
             ip_prefix="10.0.0.0",
             ip_prefix_length=16,
             team_id="t123")
@@ -940,7 +941,7 @@ class Server(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this server is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The firewall attached to the server, as a list with at most one ID. Must belong to the server's team.
         :param pulumi.Input[_builtins.str] image: The 'slug' of the server's image, such as `ubuntu-26-04`. null when the image was removed after the server was created. Get the images via [List images](https://betterstack.com/docs/cloud/api/images/list-images/).
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] name: The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
         :param pulumi.Input[_builtins.bool] nested_virtualization: Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to the server.
@@ -951,7 +952,7 @@ class Server(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] server_type: The name of the server type, such as `AM4`. The type sets the server's size. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ssh_keys: The 'slug' of each of the server's SSH keys. We add them to the server at its first boot.
         :param pulumi.Input[_builtins.bool] subdomain: Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflare_records`. An update adds or removes the subdomain. Defaults to true.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[Union[_builtins.str, 'ServerTerm']] term: The billing term. The server's public IPs and add-ons are billed on the same term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[_builtins.str] user_data: A cloud-init `#cloud-config` document or a script that runs at the first boot, at most 32 KiB. A script starts with `#!`. We don't store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.bool] vulnerability_monitoring: Whether we scan the server daily for open ports and vulnerable software versions. Get the latest findings via [Get a server's security scan](https://betterstack.com/docs/cloud/api/servers/security-scan-server/). Defaults to false.
@@ -978,7 +979,7 @@ class Server(pulumi.CustomResource):
             public_key="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEF0uIiLF54lpavoiG7O95cChLJ80vbi0Nh08Kf3+G/a me@example.com",
             team_id="t123")
         example_network = betterstack.Network("example",
-            name="example",
+            name="internal",
             ip_prefix="10.0.0.0",
             ip_prefix_length=16,
             team_id="t123")
@@ -1024,7 +1025,7 @@ class Server(pulumi.CustomResource):
                  deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  firewall_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  image: pulumi.Input[Optional[_builtins.str]] = None,
-                 metadata: Optional[Any] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  nested_virtualization: pulumi.Input[Optional[_builtins.bool]] = None,
                  network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -1072,8 +1073,6 @@ class Server(pulumi.CustomResource):
                 raise TypeError("Missing required property 'ssh_keys'")
             __props__.__dict__["ssh_keys"] = ssh_keys
             __props__.__dict__["subdomain"] = subdomain
-            if team_id is None and not opts.urn:
-                raise TypeError("Missing required property 'team_id'")
             __props__.__dict__["team_id"] = team_id
             __props__.__dict__["term"] = term
             __props__.__dict__["user_data"] = None if user_data is None else pulumi.Output.secret(user_data)
@@ -1114,7 +1113,7 @@ class Server(pulumi.CustomResource):
             image: pulumi.Input[Optional[_builtins.str]] = None,
             ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ServerIpAddressArgs', 'ServerIpAddressArgsDict', 'outputs.ServerIpAddress']]]]] = None,
             lock: pulumi.Input[Optional[Union['ServerLockArgs', 'ServerLockArgsDict', 'outputs.ServerLock']]] = None,
-            metadata: Optional[Any] = None,
+            metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             nested_virtualization: pulumi.Input[Optional[_builtins.bool]] = None,
             network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -1145,7 +1144,7 @@ class Server(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] claimed_at: When the server was claimed from its server pool. null for a server that's still in its pool, and for a server you created directly.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ServerCloudflareRecordArgs', 'ServerCloudflareRecordArgsDict', 'outputs.ServerCloudflareRecord']]]] cloudflare_records: The Cloudflare DNS records that point to the server. The list holds the A and AAAA records you asked for on create, and the CNAME, A and AAAA records of the server's subdomain in `onbetterstack.com`.
         :param pulumi.Input[Union['ServerConnectionTrackingArgs', 'ServerConnectionTrackingArgsDict', 'outputs.ServerConnectionTracking']] connection_tracking: How many connections the server has, and the most it can have. When the server goes over its `budget`, new connections are dropped.
-        :param pulumi.Input[_builtins.str] created_at: When the server was created. For a server moved to your team from another team's server pool, when it was moved.
+        :param pulumi.Input[_builtins.str] created_at: When the server was created.
         :param pulumi.Input[_builtins.bool] ddos_protection: Whether DDoS protection is on. Can't be changed after the server is created. Defaults to false.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this server is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[_builtins.int] disk_size_gb: The size of the root disk, in GiB. Can differ from the type's 'storage_gb' after a rescale that kept the disk size. A later rescale needs a type with at least this much storage, because disks never shrink.
@@ -1153,7 +1152,7 @@ class Server(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] image: The 'slug' of the server's image, such as `ubuntu-26-04`. null when the image was removed after the server was created. Get the images via [List images](https://betterstack.com/docs/cloud/api/images/list-images/).
         :param pulumi.Input[Sequence[pulumi.Input[Union['ServerIpAddressArgs', 'ServerIpAddressArgsDict', 'outputs.ServerIpAddress']]]] ip_addresses: The server's public addresses. Get the network interface of each via [List server public IPs](https://betterstack.com/docs/cloud/api/server-public-ips/list-server-public-ips/).
         :param pulumi.Input[Union['ServerLockArgs', 'ServerLockArgsDict', 'outputs.ServerLock']] lock: Why and when we locked the server. null when the server isn't locked. A locked server keeps running, but its network is cut and you can't change it.
-        :param Any metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         :param pulumi.Input[_builtins.str] name: The server's name. Must be unique among your organization's servers that aren't 'destroyed' or 'terminated'.
         :param pulumi.Input[_builtins.bool] nested_virtualization: Whether nested virtualization is on. A server with nested virtualization can run its own virtual machines. Can't be changed after the server is created. Defaults to false.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to the server.
@@ -1168,7 +1167,7 @@ class Server(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ssh_keys: The 'slug' of each of the server's SSH keys. We add them to the server at its first boot.
         :param pulumi.Input[_builtins.str] status: The server's current status. After you start, stop or change the server, get it again until the change has finished. 'starting': The server is booting. 'running': The server is running. 'stopping': The server is shutting down. 'stopped': The server is stopped. 'pooled': The server is waiting in a server pool. The server is running and billed, and nobody has claimed it yet. 'snapshotting': We're creating a snapshot of the server. 'migrating': We're moving the server to another host. 'rescuing': The server is in rescue mode. 'restoring': We're restoring the server from a snapshot. 'rescaling': We're changing the server's type. 'destroyed': The server is destroyed. 'terminating': We're ending a spot server. 'terminated': We've ended a spot server.
         :param pulumi.Input[_builtins.bool] subdomain: Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflare_records`. An update adds or removes the subdomain. Defaults to true.
-        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[Union[_builtins.str, 'ServerTerm']] term: The billing term. The server's public IPs and add-ons are billed on the same term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[_builtins.str] updated_at: When the server was last updated.
         :param pulumi.Input[_builtins.str] user_data: A cloud-init `#cloud-config` document or a script that runs at the first boot, at most 32 KiB. A script starts with `#!`. We don't store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
@@ -1248,7 +1247,7 @@ class Server(pulumi.CustomResource):
     @pulumi.getter(name="createdAt")
     def created_at(self) -> pulumi.Output[_builtins.str]:
         """
-        When the server was created. For a server moved to your team from another team's server pool, when it was moved.
+        When the server was created.
         """
         return pulumi.get(self, "created_at")
 
@@ -1310,7 +1309,7 @@ class Server(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> pulumi.Output[Any]:
+    def metadata(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
         Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
         """
@@ -1432,7 +1431,7 @@ class Server(pulumi.CustomResource):
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+        The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         """
         return pulumi.get(self, "team_id")
 

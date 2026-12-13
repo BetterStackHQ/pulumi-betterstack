@@ -31,7 +31,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.NewKubernetesCluster(ctx, "example", &betterstack.KubernetesClusterArgs{
-//				Name:   pulumi.String("example"),
+//				Name:   pulumi.String("bookstore-k8s"),
 //				TeamId: pulumi.String("t123"),
 //			})
 //			if err != nil {
@@ -72,7 +72,7 @@ type KubernetesCluster struct {
 	// When the newest 'available' snapshot of the control plane was created, or null when there is none.
 	LatestSnapshotAt pulumi.StringOutput `pulumi:"latestSnapshotAt"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
-	Metadata pulumi.AnyOutput `pulumi:"metadata"`
+	Metadata pulumi.StringMapOutput `pulumi:"metadata"`
 	// The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
@@ -93,7 +93,7 @@ type KubernetesCluster struct {
 	Status pulumi.StringOutput `pulumi:"status"`
 	// What went wrong while creating, scaling or running the cluster, or null.
 	StatusMessage pulumi.StringOutput `pulumi:"statusMessage"`
-	// The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// When the cluster was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -110,9 +110,6 @@ func NewKubernetesCluster(ctx *pulumi.Context,
 
 	if args.Name == nil {
 		return nil, errors.New("invalid value for required argument 'Name'")
-	}
-	if args.TeamId == nil {
-		return nil, errors.New("invalid value for required argument 'TeamId'")
 	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource KubernetesCluster
@@ -154,7 +151,7 @@ type kubernetesClusterState struct {
 	// When the newest 'available' snapshot of the control plane was created, or null when there is none.
 	LatestSnapshotAt *string `pulumi:"latestSnapshotAt"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
 	Name *string `pulumi:"name"`
 	// The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
@@ -175,7 +172,7 @@ type kubernetesClusterState struct {
 	Status *string `pulumi:"status"`
 	// What went wrong while creating, scaling or running the cluster, or null.
 	StatusMessage *string `pulumi:"statusMessage"`
-	// The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId *string `pulumi:"teamId"`
 	// When the cluster was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -201,7 +198,7 @@ type KubernetesClusterState struct {
 	// When the newest 'available' snapshot of the control plane was created, or null when there is none.
 	LatestSnapshotAt pulumi.StringPtrInput
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
 	Name pulumi.StringPtrInput
 	// The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
@@ -222,7 +219,7 @@ type KubernetesClusterState struct {
 	Status pulumi.StringPtrInput
 	// What went wrong while creating, scaling or running the cluster, or null.
 	StatusMessage pulumi.StringPtrInput
-	// The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId pulumi.StringPtrInput
 	// When the cluster was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -242,7 +239,7 @@ type kubernetesClusterArgs struct {
 	// The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
 	FirewallIds []string `pulumi:"firewallIds"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
 	Name string `pulumi:"name"`
 	// The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
@@ -251,8 +248,8 @@ type kubernetesClusterArgs struct {
 	PodCidr *string `pulumi:"podCidr"`
 	// The IPv4 range for Kubernetes services. Can't overlap `podCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.43.0.0/16`.
 	ServiceCidr *string `pulumi:"serviceCidr"`
-	// The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-	TeamId string `pulumi:"teamId"`
+	// The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
+	TeamId *string `pulumi:"teamId"`
 	// The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. Get the versions via [List Kubernetes versions](https://betterstack.com/docs/cloud/api/kubernetes-versions/list-kubernetes-versions/).
 	Version *string `pulumi:"version"`
 }
@@ -266,7 +263,7 @@ type KubernetesClusterArgs struct {
 	// The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
 	FirewallIds pulumi.StringArrayInput
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
 	Name pulumi.StringInput
 	// The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
@@ -275,8 +272,8 @@ type KubernetesClusterArgs struct {
 	PodCidr pulumi.StringPtrInput
 	// The IPv4 range for Kubernetes services. Can't overlap `podCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.43.0.0/16`.
 	ServiceCidr pulumi.StringPtrInput
-	// The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-	TeamId pulumi.StringInput
+	// The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
+	TeamId pulumi.StringPtrInput
 	// The Kubernetes version as major and minor number, such as `1.36`. Defaults to the newest version. Get the versions via [List Kubernetes versions](https://betterstack.com/docs/cloud/api/kubernetes-versions/list-kubernetes-versions/).
 	Version pulumi.StringPtrInput
 }
@@ -409,8 +406,8 @@ func (o KubernetesClusterOutput) LatestSnapshotAt() pulumi.StringOutput {
 }
 
 // Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
-func (o KubernetesClusterOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v *KubernetesCluster) pulumi.AnyOutput { return v.Metadata }).(pulumi.AnyOutput)
+func (o KubernetesClusterOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringMapOutput { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 // The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
@@ -463,7 +460,7 @@ func (o KubernetesClusterOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringOutput { return v.StatusMessage }).(pulumi.StringOutput)
 }
 
-// The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+// The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 func (o KubernetesClusterOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }

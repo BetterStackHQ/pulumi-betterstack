@@ -32,7 +32,7 @@ func (d *PlacementGroupDataSource) Schema(ctx context.Context, req datasource.Sc
 		Attributes: map[string]schema.Attribute{
 			"id":             schema.StringAttribute{Required: true, Description: "The ID of the placement group to look up."},
 			"created_at":     schema.StringAttribute{Computed: true, Description: "When the group was created."},
-			"metadata":       schema.DynamicAttribute{Computed: true, Description: "Your own tags, as string keys and values. At most 10."},
+			"metadata":       schema.MapAttribute{Computed: true, ElementType: types.StringType, Description: "Your own tags, as string keys and values. At most 10."},
 			"name":           schema.StringAttribute{Computed: true, Description: "The group's name."},
 			"placement_type": schema.StringAttribute{Computed: true, Description: "How we place the group's servers. When there isn't room, the server is still created, on another host.\n\n- spread: We put each server on a different host when we can.\n- compact: We put the servers on as few hosts as we can.", MarkdownDescription: "How we place the group's servers. When there isn't room, the server is still created, on another host.\n\n- `spread`: We put each server on a different host when we can.\n- `compact`: We put the servers on as few hosts as we can."},
 			"server_ids":     schema.ListAttribute{Computed: true, ElementType: types.StringType, Description: "The IDs of the servers in the group. A server joins the group when you create it with placement_group_id.", MarkdownDescription: "The IDs of the servers in the group. A server joins the group when you create it with `placement_group_id`."},

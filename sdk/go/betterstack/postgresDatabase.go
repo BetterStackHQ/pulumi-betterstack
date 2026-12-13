@@ -33,7 +33,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			example, err := betterstack.NewPostgres(ctx, "example", &betterstack.PostgresArgs{
-//				Name:   pulumi.String("example"),
+//				Name:   pulumi.String("web-pgdb"),
 //				Type:   pulumi.String("PG1"),
 //				TeamId: pulumi.String("t123"),
 //			})
@@ -42,7 +42,7 @@ import (
 //			}
 //			_, err = betterstack.NewPostgresDatabase(ctx, "example", &betterstack.PostgresDatabaseArgs{
 //				PostgresId: example.ID(),
-//				Name:       pulumi.String("example"),
+//				Name:       pulumi.String("defaultdb"),
 //			})
 //			if err != nil {
 //				return err

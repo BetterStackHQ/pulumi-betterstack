@@ -109,6 +109,10 @@ export class OnCallSchedule extends pulumi.CustomResource {
      * Whether `slackGroupHandle` names a user group that already exists in your connected Slack workspace, instead of a new group we create. An existing group keeps its other members. A handle that one of your Slack user groups already uses is refused unless this is true, and a handle no group uses is refused when it's true. Sent without `slackGroupHandle`, the setting applies to the current handle. Defaults to false.
      */
     declare public readonly useExistingSlackGroup: pulumi.Output<boolean>;
+    /**
+     * Link to this schedule's page in the Better Stack web app.
+     */
+    declare public /*out*/ readonly webUrl: pulumi.Output<string>;
 
     /**
      * Create a OnCallSchedule resource with the given unique name, arguments, and options.
@@ -132,6 +136,7 @@ export class OnCallSchedule extends pulumi.CustomResource {
             resourceInputs["teamId"] = state?.teamId;
             resourceInputs["teamName"] = state?.teamName;
             resourceInputs["useExistingSlackGroup"] = state?.useExistingSlackGroup;
+            resourceInputs["webUrl"] = state?.webUrl;
         } else {
             const args = argsOrState as OnCallScheduleArgs | undefined;
             if (args?.name === undefined && !opts.urn) {
@@ -146,6 +151,7 @@ export class OnCallSchedule extends pulumi.CustomResource {
             resourceInputs["shifts"] = undefined /*out*/;
             resourceInputs["slackGroups"] = undefined /*out*/;
             resourceInputs["teamName"] = undefined /*out*/;
+            resourceInputs["webUrl"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(OnCallSchedule.__pulumiType, name, resourceInputs, opts);
@@ -192,6 +198,10 @@ export interface OnCallScheduleState {
      * Whether `slackGroupHandle` names a user group that already exists in your connected Slack workspace, instead of a new group we create. An existing group keeps its other members. A handle that one of your Slack user groups already uses is refused unless this is true, and a handle no group uses is refused when it's true. Sent without `slackGroupHandle`, the setting applies to the current handle. Defaults to false.
      */
     useExistingSlackGroup?: pulumi.Input<boolean | undefined>;
+    /**
+     * Link to this schedule's page in the Better Stack web app.
+     */
+    webUrl?: pulumi.Input<string | undefined>;
 }
 
 /**

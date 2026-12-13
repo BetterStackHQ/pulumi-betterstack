@@ -430,14 +430,14 @@ public final class CollectorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The collector&#39;s status, worked out from its hosts, one of &#39;pending&#39;, &#39;up&#39;, &#39;degraded&#39;, &#39;unknown&#39;, &#39;partially_up&#39;, &#39;unsupported_version&#39; or &#39;down&#39;.
+     * The collector&#39;s status, one of &#39;pending&#39;, &#39;up&#39;, &#39;degraded&#39;, &#39;unknown&#39;, &#39;partially_up&#39;, &#39;unsupported_version&#39; or &#39;down&#39;.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The collector&#39;s status, worked out from its hosts, one of &#39;pending&#39;, &#39;up&#39;, &#39;degraded&#39;, &#39;unknown&#39;, &#39;partially_up&#39;, &#39;unsupported_version&#39; or &#39;down&#39;.
+     * @return The collector&#39;s status, one of &#39;pending&#39;, &#39;up&#39;, &#39;degraded&#39;, &#39;unknown&#39;, &#39;partially_up&#39;, &#39;unsupported_version&#39; or &#39;down&#39;.
      * 
      */
     public Optional<Output<String>> status() {
@@ -1177,7 +1177,7 @@ public final class CollectorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The collector&#39;s status, worked out from its hosts, one of &#39;pending&#39;, &#39;up&#39;, &#39;degraded&#39;, &#39;unknown&#39;, &#39;partially_up&#39;, &#39;unsupported_version&#39; or &#39;down&#39;.
+         * @param status The collector&#39;s status, one of &#39;pending&#39;, &#39;up&#39;, &#39;degraded&#39;, &#39;unknown&#39;, &#39;partially_up&#39;, &#39;unsupported_version&#39; or &#39;down&#39;.
          * 
          * @return builder
          * 
@@ -1188,7 +1188,7 @@ public final class CollectorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The collector&#39;s status, worked out from its hosts, one of &#39;pending&#39;, &#39;up&#39;, &#39;degraded&#39;, &#39;unknown&#39;, &#39;partially_up&#39;, &#39;unsupported_version&#39; or &#39;down&#39;.
+         * @param status The collector&#39;s status, one of &#39;pending&#39;, &#39;up&#39;, &#39;degraded&#39;, &#39;unknown&#39;, &#39;partially_up&#39;, &#39;unsupported_version&#39; or &#39;down&#39;.
          * 
          * @return builder
          * 

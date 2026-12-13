@@ -56,7 +56,7 @@ export interface GetTeamResult {
      */
     readonly incidentGroupingMetadataScope: string[];
     /**
-     * Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. From '0' to '2147483647', and new teams start at '300'.
+     * Seconds within which a new incident is grouped with an earlier one that's still open, for example '300' for 5 minutes. '0' never groups incidents. Defaults to '300'.
      */
     readonly incidentGroupingPeriod: number;
     /**

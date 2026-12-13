@@ -31,7 +31,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			example, err := betterstack.NewLoadBalancer(ctx, "example", &betterstack.LoadBalancerArgs{
-//				Name:   pulumi.String("example"),
+//				Name:   pulumi.String("web-balancer"),
 //				Type:   pulumi.String("LB1"),
 //				TeamId: pulumi.String("t123"),
 //			})
@@ -41,9 +41,9 @@ import (
 //			_, err = betterstack.NewLoadBalancerTarget(ctx, "example", &betterstack.LoadBalancerTargetArgs{
 //				LoadBalancerId: example.ID(),
 //				Type:           pulumi.String(betterstack.LoadBalancerTargetTypeLabelSelector),
-//				Selector: pulumi.Any(map[string]interface{}{
-//					"role": "web",
-//				}),
+//				Selector: pulumi.StringMap{
+//					"role": pulumi.String("web"),
+//				},
 //			})
 //			if err != nil {
 //				return err
@@ -71,7 +71,7 @@ type LoadBalancerTarget struct {
 	// The ID of the load balancer. Changing it replaces the resource.
 	LoadBalancerId pulumi.StringOutput `pulumi:"loadBalancerId"`
 	// The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can't be empty.
-	Selector pulumi.AnyOutput `pulumi:"selector"`
+	Selector pulumi.StringMapOutput `pulumi:"selector"`
 	// The ID of the server to send traffic to. The server must be in the load balancer's team. A load balancer can have each server as a target once.
 	ServerId pulumi.StringPtrOutput `pulumi:"serverId"`
 	// What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server that has the tags in `selector`. Send `selector` and leave out `serverId`.
@@ -123,7 +123,7 @@ type loadBalancerTargetState struct {
 	// The ID of the load balancer. Changing it replaces the resource.
 	LoadBalancerId *string `pulumi:"loadBalancerId"`
 	// The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can't be empty.
-	Selector interface{} `pulumi:"selector"`
+	Selector map[string]string `pulumi:"selector"`
 	// The ID of the server to send traffic to. The server must be in the load balancer's team. A load balancer can have each server as a target once.
 	ServerId *string `pulumi:"serverId"`
 	// What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server that has the tags in `selector`. Send `selector` and leave out `serverId`.
@@ -140,7 +140,7 @@ type LoadBalancerTargetState struct {
 	// The ID of the load balancer. Changing it replaces the resource.
 	LoadBalancerId pulumi.StringPtrInput
 	// The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can't be empty.
-	Selector pulumi.Input
+	Selector pulumi.StringMapInput
 	// The ID of the server to send traffic to. The server must be in the load balancer's team. A load balancer can have each server as a target once.
 	ServerId pulumi.StringPtrInput
 	// What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server that has the tags in `selector`. Send `selector` and leave out `serverId`.
@@ -159,7 +159,7 @@ type loadBalancerTargetArgs struct {
 	// The ID of the load balancer. Changing it replaces the resource.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
 	// The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can't be empty.
-	Selector interface{} `pulumi:"selector"`
+	Selector map[string]string `pulumi:"selector"`
 	// The ID of the server to send traffic to. The server must be in the load balancer's team. A load balancer can have each server as a target once.
 	ServerId *string `pulumi:"serverId"`
 	// What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server that has the tags in `selector`. Send `selector` and leave out `serverId`.
@@ -173,7 +173,7 @@ type LoadBalancerTargetArgs struct {
 	// The ID of the load balancer. Changing it replaces the resource.
 	LoadBalancerId pulumi.StringInput
 	// The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can't be empty.
-	Selector pulumi.Input
+	Selector pulumi.StringMapInput
 	// The ID of the server to send traffic to. The server must be in the load balancer's team. A load balancer can have each server as a target once.
 	ServerId pulumi.StringPtrInput
 	// What the target points at. 'server': One server. Send `serverId` and leave out `selector`. 'label_selector': Every server that has the tags in `selector`. Send `selector` and leave out `serverId`.
@@ -280,8 +280,8 @@ func (o LoadBalancerTargetOutput) LoadBalancerId() pulumi.StringOutput {
 }
 
 // The tags a server must have to receive traffic, as string pairs. A server must have every pair. Keys and values can't be empty.
-func (o LoadBalancerTargetOutput) Selector() pulumi.AnyOutput {
-	return o.ApplyT(func(v *LoadBalancerTarget) pulumi.AnyOutput { return v.Selector }).(pulumi.AnyOutput)
+func (o LoadBalancerTargetOutput) Selector() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *LoadBalancerTarget) pulumi.StringMapOutput { return v.Selector }).(pulumi.StringMapOutput)
 }
 
 // The ID of the server to send traffic to. The server must be in the load balancer's team. A load balancer can have each server as a target once.

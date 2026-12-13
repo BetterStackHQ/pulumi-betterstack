@@ -53,7 +53,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
- *             .name("example")
+ *             .name("internal")
  *             .ipPrefix("10.0.0.0")
  *             .ipPrefixLength(16)
  *             .teamId("t123")
@@ -70,7 +70,7 @@ import javax.annotation.Nullable;
  * 
  *         var exampleScheduledSnapshot = new ScheduledSnapshot("exampleScheduledSnapshot", ScheduledSnapshotArgs.builder()
  *             .serverId(exampleServer.id())
- *             .frequency("hourly")
+ *             .frequency("daily")
  *             .build());
  * 
  *     }}{@code

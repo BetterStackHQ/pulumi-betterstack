@@ -66,6 +66,7 @@ resource "betterstack_team_member" "invite_into_a_custom_role_by_id" {
 - `first_name` (String) The member's first name, or `null` when they haven't set one. Absent on a pending invitation.
 - `last_name` (String) The member's last name, or `null` when they haven't set one. Absent on a pending invitation.
 - `mobile_app_platforms` (List of String) The platforms the member's mobile apps receive push notifications on, `ios` and `android`, or empty when none. Absent on a pending invitation.
+- `time_zone` (String) The member's time zone as an IANA name, such as `Europe/Prague`, or `null` when it isn't known. Absent on a pending invitation.
 - `invited_at` (String (RFC 3339)) When the invitation was created. Present only on a pending invitation.
 - `created_at` (String (RFC 3339)) When the user account was created. Absent on a pending invitation.
 

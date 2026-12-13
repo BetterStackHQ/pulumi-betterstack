@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getMySQL({
- *     name: "example",
+ *     name: "web-db",
  * });
  * ```
  *
@@ -59,7 +59,7 @@ export interface GetMySQLResult {
     readonly maxAllowedPacket: number;
     readonly maxConnections: number;
     readonly members: outputs.GetMySQLMember[];
-    readonly metadata: any;
+    readonly metadata: {[key: string]: string};
     readonly name: string;
     readonly networkIds: string[];
     readonly publicAccess: boolean;
@@ -85,7 +85,7 @@ export interface GetMySQLResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getMySQL({
- *     name: "example",
+ *     name: "web-db",
  * });
  * ```
  *

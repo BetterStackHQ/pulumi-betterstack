@@ -312,8 +312,6 @@ class Metadata(pulumi.CustomResource):
 
         > Sending 'metadata' when you create or update a monitor, heartbeat or integration replaces all of its metadata keys, including keys set here. Edit an object's metadata either here or through its 'metadata' field, not both.
 
-        > A value is `{type: "String", value: "..."}` or a reference to an item in the organization. An item is looked up by `{type: <ItemType>, item_id: <id>}`, `{type:, name:}` or `{type: "User", email:}`. Every response returns a reference as `{type:, item_id:, name:}`, plus `email` for a User. A reference's type is one of `User`, `Team`, `EscalationPolicy`, `OnCallSchedule`, `Monitor`, `SlackIntegration`, `LinearIntegration`, `JiraIntegration`, `MicrosoftTeamsIntegration`, `ZapierZap`, `OutgoingWebhook`, `PagerDutyIntegration` or `Source`. A team's `item_id` is its ID starting with 't', such as 't123', and is accepted the same way.
-
         ## Import
 
         Import an existing metadata by its ID. Get the ID from the matching get function, which finds it by `owner_type`, `owner_id` or `key`.
@@ -395,8 +393,6 @@ class Metadata(pulumi.CustomResource):
         > The `owner_id` attribute is the object's ID, as its own endpoints return it. Some `owner_type` values don't match a resource name in this API. For example, `WebhookIntegration` covers integrations such as Datadog, Grafana, Prometheus and AWS CloudWatch.
 
         > Sending 'metadata' when you create or update a monitor, heartbeat or integration replaces all of its metadata keys, including keys set here. Edit an object's metadata either here or through its 'metadata' field, not both.
-
-        > A value is `{type: "String", value: "..."}` or a reference to an item in the organization. An item is looked up by `{type: <ItemType>, item_id: <id>}`, `{type:, name:}` or `{type: "User", email:}`. Every response returns a reference as `{type:, item_id:, name:}`, plus `email` for a User. A reference's type is one of `User`, `Team`, `EscalationPolicy`, `OnCallSchedule`, `Monitor`, `SlackIntegration`, `LinearIntegration`, `JiraIntegration`, `MicrosoftTeamsIntegration`, `ZapierZap`, `OutgoingWebhook`, `PagerDutyIntegration` or `Source`. A team's `item_id` is its ID starting with 't', such as 't123', and is accepted the same way.
 
         ## Import
 

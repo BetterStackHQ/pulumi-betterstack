@@ -58,7 +58,7 @@ type ReservedIp struct {
 	// The IP address.
 	Ip pulumi.StringOutput `pulumi:"ip"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-	Metadata pulumi.AnyOutput `pulumi:"metadata"`
+	Metadata pulumi.StringMapOutput `pulumi:"metadata"`
 	// The reserved IP's name, unique in the organization.
 	Name pulumi.StringPtrOutput `pulumi:"name"`
 	// The reverse DNS name for the address. A `ptrRecord` you send when you assign the address replaces this one while the address stays assigned.
@@ -67,7 +67,7 @@ type ReservedIp struct {
 	Server ReservedIpServerOutput `pulumi:"server"`
 	// The ID of the server the address is assigned to, or null when the address isn't assigned. To change it, use [Assign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and [Unassign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/).
 	ServerId pulumi.StringOutput `pulumi:"serverId"`
-	// The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringOutput `pulumi:"term"`
@@ -84,9 +84,6 @@ func NewReservedIp(ctx *pulumi.Context,
 		return nil, errors.New("missing one or more required arguments")
 	}
 
-	if args.TeamId == nil {
-		return nil, errors.New("invalid value for required argument 'TeamId'")
-	}
 	if args.Type == nil {
 		return nil, errors.New("invalid value for required argument 'Type'")
 	}
@@ -120,7 +117,7 @@ type reservedIpState struct {
 	// The IP address.
 	Ip *string `pulumi:"ip"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// The reserved IP's name, unique in the organization.
 	Name *string `pulumi:"name"`
 	// The reverse DNS name for the address. A `ptrRecord` you send when you assign the address replaces this one while the address stays assigned.
@@ -129,7 +126,7 @@ type reservedIpState struct {
 	Server *ReservedIpServer `pulumi:"server"`
 	// The ID of the server the address is assigned to, or null when the address isn't assigned. To change it, use [Assign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and [Unassign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/).
 	ServerId *string `pulumi:"serverId"`
-	// The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId *string `pulumi:"teamId"`
 	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
@@ -147,7 +144,7 @@ type ReservedIpState struct {
 	// The IP address.
 	Ip pulumi.StringPtrInput
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// The reserved IP's name, unique in the organization.
 	Name pulumi.StringPtrInput
 	// The reverse DNS name for the address. A `ptrRecord` you send when you assign the address replaces this one while the address stays assigned.
@@ -156,7 +153,7 @@ type ReservedIpState struct {
 	Server ReservedIpServerPtrInput
 	// The ID of the server the address is assigned to, or null when the address isn't assigned. To change it, use [Assign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/assign-reserved-ip/) and [Unassign a reserved IP](https://betterstack.com/docs/cloud/api/reserved-ips/unassign-reserved-ip/).
 	ServerId pulumi.StringPtrInput
-	// The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+	// The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId pulumi.StringPtrInput
 	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
@@ -172,13 +169,13 @@ func (ReservedIpState) ElementType() reflect.Type {
 
 type reservedIpArgs struct {
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-	Metadata interface{} `pulumi:"metadata"`
+	Metadata map[string]string `pulumi:"metadata"`
 	// The reserved IP's name, unique in the organization.
 	Name *string `pulumi:"name"`
 	// The reverse DNS name for the address. A `ptrRecord` you send when you assign the address replaces this one while the address stays assigned.
 	PtrRecord *string `pulumi:"ptrRecord"`
-	// The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-	TeamId string `pulumi:"teamId"`
+	// The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
+	TeamId *string `pulumi:"teamId"`
 	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term *string `pulumi:"term"`
 	// Whether it's an IPv4 or an IPv6 address. Can't be changed after the reserved IP is created. Valid values: 'ipv4', 'ipv6'.
@@ -188,13 +185,13 @@ type reservedIpArgs struct {
 // The set of arguments for constructing a ReservedIp resource.
 type ReservedIpArgs struct {
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-	Metadata pulumi.Input
+	Metadata pulumi.StringMapInput
 	// The reserved IP's name, unique in the organization.
 	Name pulumi.StringPtrInput
 	// The reverse DNS name for the address. A `ptrRecord` you send when you assign the address replaces this one while the address stays assigned.
 	PtrRecord pulumi.StringPtrInput
-	// The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
-	TeamId pulumi.StringInput
+	// The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
+	TeamId pulumi.StringPtrInput
 	// The billing term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
 	Term pulumi.StringPtrInput
 	// Whether it's an IPv4 or an IPv6 address. Can't be changed after the reserved IP is created. Valid values: 'ipv4', 'ipv6'.
@@ -304,8 +301,8 @@ func (o ReservedIpOutput) Ip() pulumi.StringOutput {
 }
 
 // Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
-func (o ReservedIpOutput) Metadata() pulumi.AnyOutput {
-	return o.ApplyT(func(v *ReservedIp) pulumi.AnyOutput { return v.Metadata }).(pulumi.AnyOutput)
+func (o ReservedIpOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ReservedIp) pulumi.StringMapOutput { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 // The reserved IP's name, unique in the organization.
@@ -328,7 +325,7 @@ func (o ReservedIpOutput) ServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReservedIp) pulumi.StringOutput { return v.ServerId }).(pulumi.StringOutput)
 }
 
-// The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
+// The ID of the team that owns the reserved IP. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 func (o ReservedIpOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReservedIp) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
 }

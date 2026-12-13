@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getPostgres({
- *     name: "example",
+ *     name: "web-pgdb",
  * });
  * ```
  *
@@ -62,7 +62,7 @@ export interface GetPostgresResult {
     readonly maxConnections: number;
     readonly maxPooledConnections: number;
     readonly members: outputs.GetPostgresMember[];
-    readonly metadata: any;
+    readonly metadata: {[key: string]: string};
     readonly name: string;
     readonly networkIds: string[];
     readonly publicAccess: boolean;
@@ -89,7 +89,7 @@ export interface GetPostgresResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getPostgres({
- *     name: "example",
+ *     name: "web-pgdb",
  * });
  * ```
  *

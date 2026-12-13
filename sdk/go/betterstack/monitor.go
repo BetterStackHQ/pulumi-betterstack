@@ -191,7 +191,7 @@ type Monitor struct {
 	MaintenanceDays pulumi.StringArrayOutput `pulumi:"maintenanceDays"`
 	// Start of the daily maintenance window, when we don't check, as `HH:MM:SS`, like `01:00:00`. null when no window is set.
 	MaintenanceFrom pulumi.StringPtrOutput `pulumi:"maintenanceFrom"`
-	// The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn't set, which works as UTC. Defaults to `UTC`.
+	// The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn't set, which works as UTC. Defaults to `UTC`.
 	MaintenanceTimezone pulumi.StringOutput `pulumi:"maintenanceTimezone"`
 	// End of the daily maintenance window, as `HH:MM:SS`, like `03:00:00`. Required with `maintenanceFrom`. null when no window is set.
 	MaintenanceTo pulumi.StringPtrOutput `pulumi:"maintenanceTo"`
@@ -251,6 +251,8 @@ type Monitor struct {
 	Url pulumi.StringPtrOutput `pulumi:"url"`
 	// Whether a check fails on an invalid SSL certificate. Defaults to true.
 	VerifySsl pulumi.BoolOutput `pulumi:"verifySsl"`
+	// Link to this monitor's page in the Better Stack web app.
+	WebUrl pulumi.StringOutput `pulumi:"webUrl"`
 }
 
 // NewMonitor registers a new resource with the given unique name, arguments, and options.
@@ -344,7 +346,7 @@ type monitorState struct {
 	MaintenanceDays []string `pulumi:"maintenanceDays"`
 	// Start of the daily maintenance window, when we don't check, as `HH:MM:SS`, like `01:00:00`. null when no window is set.
 	MaintenanceFrom *string `pulumi:"maintenanceFrom"`
-	// The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn't set, which works as UTC. Defaults to `UTC`.
+	// The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn't set, which works as UTC. Defaults to `UTC`.
 	MaintenanceTimezone *string `pulumi:"maintenanceTimezone"`
 	// End of the daily maintenance window, as `HH:MM:SS`, like `03:00:00`. Required with `maintenanceFrom`. null when no window is set.
 	MaintenanceTo *string `pulumi:"maintenanceTo"`
@@ -404,6 +406,8 @@ type monitorState struct {
 	Url *string `pulumi:"url"`
 	// Whether a check fails on an invalid SSL certificate. Defaults to true.
 	VerifySsl *bool `pulumi:"verifySsl"`
+	// Link to this monitor's page in the Better Stack web app.
+	WebUrl *string `pulumi:"webUrl"`
 }
 
 type MonitorState struct {
@@ -453,7 +457,7 @@ type MonitorState struct {
 	MaintenanceDays pulumi.StringArrayInput
 	// Start of the daily maintenance window, when we don't check, as `HH:MM:SS`, like `01:00:00`. null when no window is set.
 	MaintenanceFrom pulumi.StringPtrInput
-	// The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn't set, which works as UTC. Defaults to `UTC`.
+	// The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn't set, which works as UTC. Defaults to `UTC`.
 	MaintenanceTimezone pulumi.StringPtrInput
 	// End of the daily maintenance window, as `HH:MM:SS`, like `03:00:00`. Required with `maintenanceFrom`. null when no window is set.
 	MaintenanceTo pulumi.StringPtrInput
@@ -513,6 +517,8 @@ type MonitorState struct {
 	Url pulumi.StringPtrInput
 	// Whether a check fails on an invalid SSL certificate. Defaults to true.
 	VerifySsl pulumi.BoolPtrInput
+	// Link to this monitor's page in the Better Stack web app.
+	WebUrl pulumi.StringPtrInput
 }
 
 func (MonitorState) ElementType() reflect.Type {
@@ -556,7 +562,7 @@ type monitorArgs struct {
 	MaintenanceDays []string `pulumi:"maintenanceDays"`
 	// Start of the daily maintenance window, when we don't check, as `HH:MM:SS`, like `01:00:00`. null when no window is set.
 	MaintenanceFrom *string `pulumi:"maintenanceFrom"`
-	// The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn't set, which works as UTC. Defaults to `UTC`.
+	// The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn't set, which works as UTC. Defaults to `UTC`.
 	MaintenanceTimezone *string `pulumi:"maintenanceTimezone"`
 	// End of the daily maintenance window, as `HH:MM:SS`, like `03:00:00`. Required with `maintenanceFrom`. null when no window is set.
 	MaintenanceTo *string `pulumi:"maintenanceTo"`
@@ -648,7 +654,7 @@ type MonitorArgs struct {
 	MaintenanceDays pulumi.StringArrayInput
 	// Start of the daily maintenance window, when we don't check, as `HH:MM:SS`, like `01:00:00`. null when no window is set.
 	MaintenanceFrom pulumi.StringPtrInput
-	// The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn't set, which works as UTC. Defaults to `UTC`.
+	// The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn't set, which works as UTC. Defaults to `UTC`.
 	MaintenanceTimezone pulumi.StringPtrInput
 	// End of the daily maintenance window, as `HH:MM:SS`, like `03:00:00`. Required with `maintenanceFrom`. null when no window is set.
 	MaintenanceTo pulumi.StringPtrInput
@@ -904,7 +910,7 @@ func (o MonitorOutput) MaintenanceFrom() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.StringPtrOutput { return v.MaintenanceFrom }).(pulumi.StringPtrOutput)
 }
 
-// The time zone of the maintenance window, as a Rails time zone name like `Amsterdam` or its IANA ID like `Europe/Amsterdam`. null when it isn't set, which works as UTC. Defaults to `UTC`.
+// The time zone of the maintenance window, as an IANA name like `Europe/Amsterdam`. A short name like `Amsterdam` is also accepted. null when it isn't set, which works as UTC. Defaults to `UTC`.
 func (o MonitorOutput) MaintenanceTimezone() pulumi.StringOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.StringOutput { return v.MaintenanceTimezone }).(pulumi.StringOutput)
 }
@@ -1052,6 +1058,11 @@ func (o MonitorOutput) Url() pulumi.StringPtrOutput {
 // Whether a check fails on an invalid SSL certificate. Defaults to true.
 func (o MonitorOutput) VerifySsl() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.BoolOutput { return v.VerifySsl }).(pulumi.BoolOutput)
+}
+
+// Link to this monitor's page in the Better Stack web app.
+func (o MonitorOutput) WebUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v *Monitor) pulumi.StringOutput { return v.WebUrl }).(pulumi.StringOutput)
 }
 
 type MonitorArrayOutput struct{ *pulumi.OutputState }

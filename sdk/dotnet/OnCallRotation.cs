@@ -156,7 +156,7 @@ namespace Pulumi.BetterStack
         public Output<string> ApplyFromTimezone { get; private set; } = null!;
 
         /// <summary>
-        /// The time zone `WorkingHours` are read in. Same as `Timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set.
+        /// The time zone `WorkingHours` are read in, as an IANA name such as `Europe/Prague`.
         /// </summary>
         [Output("effectiveTimezone")]
         public Output<string> EffectiveTimezone { get; private set; } = null!;
@@ -198,7 +198,7 @@ namespace Pulumi.BetterStack
         public Output<string> TeamId { get; private set; } = null!;
 
         /// <summary>
-        /// Time zone for `WorkingHours` and for handovers across daylight saving changes. A new rotation with `WorkingHours` defaults to UTC. Leave it out to keep the previous time zone.
+        /// Time zone for `WorkingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `WorkingHours` defaults to UTC. Leave it out to keep the previous time zone.
         /// </summary>
         [Output("timezone")]
         public Output<string> Timezone { get; private set; } = null!;
@@ -311,7 +311,7 @@ namespace Pulumi.BetterStack
         public Input<string>? TeamId { get; set; }
 
         /// <summary>
-        /// Time zone for `WorkingHours` and for handovers across daylight saving changes. A new rotation with `WorkingHours` defaults to UTC. Leave it out to keep the previous time zone.
+        /// Time zone for `WorkingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `WorkingHours` defaults to UTC. Leave it out to keep the previous time zone.
         /// </summary>
         [Input("timezone")]
         public Input<string>? Timezone { get; set; }
@@ -361,7 +361,7 @@ namespace Pulumi.BetterStack
         public Input<string>? ApplyFromTimezone { get; set; }
 
         /// <summary>
-        /// The time zone `WorkingHours` are read in. Same as `Timezone` when it's set, otherwise the schedule's default time zone, or `UTC` when neither is set.
+        /// The time zone `WorkingHours` are read in, as an IANA name such as `Europe/Prague`.
         /// </summary>
         [Input("effectiveTimezone")]
         public Input<string>? EffectiveTimezone { get; set; }
@@ -403,7 +403,7 @@ namespace Pulumi.BetterStack
         public Input<string>? TeamId { get; set; }
 
         /// <summary>
-        /// Time zone for `WorkingHours` and for handovers across daylight saving changes. A new rotation with `WorkingHours` defaults to UTC. Leave it out to keep the previous time zone.
+        /// Time zone for `WorkingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `WorkingHours` defaults to UTC. Leave it out to keep the previous time zone.
         /// </summary>
         [Input("timezone")]
         public Input<string>? Timezone { get; set; }

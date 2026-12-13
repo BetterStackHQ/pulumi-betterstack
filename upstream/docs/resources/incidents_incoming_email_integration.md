@@ -45,7 +45,7 @@ resource "betterstack_incidents_incoming_email_integration" "alert_through_an_es
 ### Optional
 
 - `name` (String) The name of the e-mail integration shown in the dashboard.
-- `escalation_policy_id` (String) ID of the escalation policy for alerts, or `null` to alert the current on-call person directly. Returned as a string.
+- `escalation_policy_id` (String) ID of the escalation policy for alerts, or `null` to alert the current on-call person directly.
 - `paused` (Boolean) Whether the integration is paused. A paused integration opens no incidents. Defaults to `false`.
 - `call` (Boolean) Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to `false`.
 - `sms` (Boolean) Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to `false`.

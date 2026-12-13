@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getKubernetesCluster({
- *     name: "example",
+ *     name: "bookstore-k8s",
  * });
  * ```
  *
@@ -55,7 +55,7 @@ export interface GetKubernetesClusterResult {
     readonly id: string;
     readonly kubeconfigRotatedAt: string;
     readonly latestSnapshotAt: string;
-    readonly metadata: any;
+    readonly metadata: {[key: string]: string};
     readonly name: string;
     readonly networkIds: string[];
     readonly nodePools: outputs.GetKubernetesClusterNodePool[];
@@ -80,7 +80,7 @@ export interface GetKubernetesClusterResult {
  * import * as betterstack from "@better_stack/pulumi";
  *
  * const example = betterstack.getKubernetesCluster({
- *     name: "example",
+ *     name: "bookstore-k8s",
  * });
  * ```
  *

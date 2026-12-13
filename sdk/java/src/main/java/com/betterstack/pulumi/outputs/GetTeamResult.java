@@ -34,7 +34,7 @@ public final class GetTeamResult {
      */
     private List<String> incidentGroupingMetadataScope;
     /**
-     * @return Seconds within which a new incident is grouped with an earlier one that&#39;s still open, for example &#39;300&#39; for 5 minutes. &#39;0&#39; never groups incidents. From &#39;0&#39; to &#39;2147483647&#39;, and new teams start at &#39;300&#39;.
+     * @return Seconds within which a new incident is grouped with an earlier one that&#39;s still open, for example &#39;300&#39; for 5 minutes. &#39;0&#39; never groups incidents. Defaults to &#39;300&#39;.
      * 
      */
     private Integer incidentGroupingPeriod;
@@ -124,7 +124,7 @@ public final class GetTeamResult {
         return this.incidentGroupingMetadataScope;
     }
     /**
-     * @return Seconds within which a new incident is grouped with an earlier one that&#39;s still open, for example &#39;300&#39; for 5 minutes. &#39;0&#39; never groups incidents. From &#39;0&#39; to &#39;2147483647&#39;, and new teams start at &#39;300&#39;.
+     * @return Seconds within which a new incident is grouped with an earlier one that&#39;s still open, for example &#39;300&#39; for 5 minutes. &#39;0&#39; never groups incidents. Defaults to &#39;300&#39;.
      * 
      */
     public Integer incidentGroupingPeriod() {

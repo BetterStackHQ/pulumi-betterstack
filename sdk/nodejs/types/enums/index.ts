@@ -479,6 +479,7 @@ export type IncidentsOutgoingPagerDutyIntegrationSeverity = (typeof IncidentsOut
 export const IncidentsOutgoingWebhookIntegrationMetadataApiVersion = {
     V2: "v2",
     V3: "v3",
+    V4: "v4",
 } as const;
 
 export type IncidentsOutgoingWebhookIntegrationMetadataApiVersion = (typeof IncidentsOutgoingWebhookIntegrationMetadataApiVersion)[keyof typeof IncidentsOutgoingWebhookIntegrationMetadataApiVersion];

@@ -15,11 +15,15 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/types"
+
+	"github.com/hashicorp/terraform-plugin-framework-validators/resourcevalidator"
 )
 
 var _ resource.Resource = &ObjectCacheBucketResource{}
 var _ resource.ResourceWithConfigure = &ObjectCacheBucketResource{}
 var _ resource.ResourceWithImportState = &ObjectCacheBucketResource{}
+var _ resource.ResourceWithUpgradeState = &ObjectCacheBucketResource{}
+var _ resource.ResourceWithConfigValidators = &ObjectCacheBucketResource{}
 
 type ObjectCacheBucketResource struct {
 	client *Client
@@ -33,6 +37,7 @@ type ObjectCacheBucketModel struct {
 	Id                    types.String `tfsdk:"id"`
 	CreatedAt             types.String `tfsdk:"created_at"`
 	Name                  types.String `tfsdk:"name"`
+	ObjectCacheId         types.String `tfsdk:"object_cache_id"`
 	ObjectProxyId         types.String `tfsdk:"object_proxy_id"`
 	OriginAccessKeyId     types.String `tfsdk:"origin_access_key_id"`
 	OriginBucket          types.String `tfsdk:"origin_bucket"`
@@ -49,15 +54,23 @@ func (r *ObjectCacheBucketResource) Metadata(ctx context.Context, req resource.M
 	resp.TypeName = req.ProviderTypeName + "_object_cache_bucket"
 }
 
+func (r *ObjectCacheBucketResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
+	var resp resource.SchemaResponse
+	r.Schema(ctx, resource.SchemaRequest{}, &resp)
+	return typedStateUpgraders(ctx, resp.Schema, map[string]string{"object_cache_id": "object_proxy_id"})
+}
+
 func (r *ObjectCacheBucketResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description:         "A bucket an object cache serves. Each one maps to a bucket at your S3-compatible storage provider.",
 		MarkdownDescription: "A bucket an object cache serves. Each one maps to a bucket at your S3-compatible storage provider.",
+		Version:             1,
 		Attributes: map[string]schema.Attribute{
 			"id":                       schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"created_at":               schema.StringAttribute{Computed: true, Description: "When the bucket was added.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"name":                     schema.StringAttribute{Optional: true, Computed: true, Description: "The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to origin_bucket. Can't be changed after the bucket is added.", MarkdownDescription: "The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to `origin_bucket`. Can't be changed after the bucket is added.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_object_cache_bucket"}}},
-			"object_proxy_id":          schema.StringAttribute{Required: true, Description: "The ID of the object cache.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_object_cache_bucket"}}},
+			"object_cache_id":          schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the object cache.", PlanModifiers: []planmodifier.String{renamedString{"object_cache_id", "object_proxy_id"}, replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_object_cache_bucket"}}},
+			"object_proxy_id":          schema.StringAttribute{Optional: true, Computed: true, DeprecationMessage: "Use `object_cache_id` instead.", Description: "The old name of object_cache_id, still accepted. Use object_cache_id instead.", MarkdownDescription: "The old name of `object_cache_id`, still accepted. Use `object_cache_id` instead.", PlanModifiers: []planmodifier.String{renamedString{"object_cache_id", "object_proxy_id"}}},
 			"origin_access_key_id":     schema.StringAttribute{Required: true, Description: "The access key ID for your storage provider. Not returned after it's saved.", Sensitive: true},
 			"origin_bucket":            schema.StringAttribute{Required: true, Description: "The name of the bucket at your storage provider, at most 255 characters. Can't be changed after the bucket is added.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_object_cache_bucket"}}},
 			"origin_creation_date":     schema.StringAttribute{Computed: true, Description: "When the bucket at your storage provider was created, as your storage provider reports it."},
@@ -70,6 +83,12 @@ func (r *ObjectCacheBucketResource) Schema(ctx context.Context, req resource.Sch
 		},
 	}
 	pulumiSchemaDocs(resp.Schema.Attributes)
+}
+
+func (r *ObjectCacheBucketResource) ConfigValidators(context.Context) []resource.ConfigValidator {
+	return []resource.ConfigValidator{
+		resourcevalidator.ExactlyOneOf(path.MatchRoot("object_cache_id"), path.MatchRoot("object_proxy_id")),
+	}
 }
 
 func (r *ObjectCacheBucketResource) Configure(ctx context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
@@ -140,7 +159,10 @@ func (r *ObjectCacheBucketResource) Create(ctx context.Context, req resource.Cre
 		return
 	}
 	vars := map[string]string{}
-	vars["object_proxy_id"] = plan.ObjectProxyId.ValueString()
+	if plan.ObjectCacheId.IsNull() || plan.ObjectCacheId.IsUnknown() {
+		plan.ObjectCacheId = plan.ObjectProxyId
+	}
+	vars["object_cache_id"] = plan.ObjectCacheId.ValueString()
 	out, err := r.client.Create(ctx, objectCacheBucketBinding, vars, r.body(ctx, request))
 	// The API took the create but its work didn't finish (wait.go): the object exists, so it goes
 	// into state, which the error taints, and the next apply replaces it.
@@ -174,7 +196,10 @@ func (r *ObjectCacheBucketResource) Read(ctx context.Context, req resource.ReadR
 		return
 	}
 	vars := map[string]string{}
-	vars["object_proxy_id"] = state.ObjectProxyId.ValueString()
+	if state.ObjectCacheId.IsNull() || state.ObjectCacheId.IsUnknown() {
+		state.ObjectCacheId = state.ObjectProxyId
+	}
+	vars["object_cache_id"] = state.ObjectCacheId.ValueString()
 	// The API describes no member GET, so Read goes through the list (narrowed by state-known
 	// filters) and matches the id client-side.
 	q := url.Values{}
@@ -277,7 +302,10 @@ func (r *ObjectCacheBucketResource) Update(ctx context.Context, req resource.Upd
 		request.OriginRegion = plan.OriginRegion
 	}
 	vars := map[string]string{}
-	vars["object_proxy_id"] = plan.ObjectProxyId.ValueString()
+	if plan.ObjectCacheId.IsNull() || plan.ObjectCacheId.IsUnknown() {
+		plan.ObjectCacheId = plan.ObjectProxyId
+	}
+	vars["object_cache_id"] = plan.ObjectCacheId.ValueString()
 	vars["id"] = plan.Id.ValueString()
 	out, err := r.client.Update(ctx, objectCacheBucketBinding, vars, r.bodyForUpdate(ctx, request))
 	if err != nil {
@@ -298,7 +326,10 @@ func (r *ObjectCacheBucketResource) Delete(ctx context.Context, req resource.Del
 		return
 	}
 	vars := map[string]string{}
-	vars["object_proxy_id"] = state.ObjectProxyId.ValueString()
+	if state.ObjectCacheId.IsNull() || state.ObjectCacheId.IsUnknown() {
+		state.ObjectCacheId = state.ObjectProxyId
+	}
+	vars["object_cache_id"] = state.ObjectCacheId.ValueString()
 	vars["id"] = state.Id.ValueString()
 	if err := r.client.Delete(ctx, objectCacheBucketBinding, vars); err != nil {
 		addAPIError(&resp.Diagnostics, "deleting object_cache_bucket", err, req.State.Raw.Type())
@@ -306,16 +337,17 @@ func (r *ObjectCacheBucketResource) Delete(ctx context.Context, req resource.Del
 }
 
 // The object hangs off a parent collection, so its address is composite:
-// object_proxy_id/id.
+// object_cache_id/id.
 func (r *ObjectCacheBucketResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
 	markImported(ctx, resp.Private, &resp.Diagnostics)
 	parts := strings.Split(req.ID, "/")
 	if len(parts) != 2 {
 		resp.Diagnostics.AddError("importing object_cache_bucket",
-			fmt.Sprintf("expected an id of the form object_proxy_id/id, got %q", req.ID))
+			fmt.Sprintf("expected an id of the form object_cache_id/id, got %q", req.ID))
 		return
 	}
 	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("object_proxy_id"), parts[0])...)
+	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("object_cache_id"), parts[0])...)
 	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("id"), parts[1])...)
 	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("origin_region"), "us-east-1")...)
 	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("origin_force_path_style"), true)...)
