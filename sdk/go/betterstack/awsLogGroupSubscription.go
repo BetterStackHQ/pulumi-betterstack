@@ -181,6 +181,12 @@ func (AwsLogGroupSubscriptionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*awsLogGroupSubscriptionState)(nil)).Elem()
 }
 
+// AwsLogGroupSubscriptionExists checks whether an existing AwsLogGroupSubscription resource with the given ID exists.
+func AwsLogGroupSubscriptionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AwsLogGroupSubscriptionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/awsLogGroupSubscription:AwsLogGroupSubscription", id, state, "", opts...)
+}
+
 type awsLogGroupSubscriptionArgs struct {
 	// CloudWatch log-group name.
 	Name string `pulumi:"name"`

@@ -842,6 +842,50 @@ class Dashboard(pulumi.CustomResource):
         __props__.__dict__["variables"] = variables
         return Dashboard(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            charts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DashboardChartSummaryArgs', 'DashboardChartSummaryArgsDict', 'outputs.DashboardChartSummary']]]]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            dashboard_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            date_range_from: pulumi.Input[Optional[_builtins.str]] = None,
+            date_range_to: pulumi.Input[Optional[_builtins.str]] = None,
+            has_overlaps: pulumi.Input[Optional[_builtins.bool]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            product: pulumi.Input[Optional[Union[_builtins.str, 'DashboardProduct']]] = None,
+            refresh_interval: pulumi.Input[Optional[_builtins.int]] = None,
+            resource_group_name: pulumi.Input[Optional[_builtins.str]] = None,
+            sections: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DashboardSectionSummaryArgs', 'DashboardSectionSummaryArgsDict', 'outputs.DashboardSectionSummary']]]]] = None,
+            source_eligibility_sql: pulumi.Input[Optional[_builtins.str]] = None,
+            source_id: pulumi.Input[Optional[_builtins.str]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            team_name: pulumi.Input[Optional[_builtins.str]] = None,
+            template_id: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            url: pulumi.Input[Optional[_builtins.str]] = None,
+            variables: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DashboardVariableArgs', 'DashboardVariableArgsDict', 'outputs.DashboardVariable']]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["charts"] = charts
+        __props__["createdAt"] = created_at
+        __props__["dashboardGroupId"] = dashboard_group_id
+        __props__["dateRangeFrom"] = date_range_from
+        __props__["dateRangeTo"] = date_range_to
+        __props__["hasOverlaps"] = has_overlaps
+        __props__["name"] = name
+        __props__["product"] = product
+        __props__["refreshInterval"] = refresh_interval
+        __props__["resourceGroupName"] = resource_group_name
+        __props__["sections"] = sections
+        __props__["sourceEligibilitySql"] = source_eligibility_sql
+        __props__["sourceId"] = source_id
+        __props__["teamId"] = team_id
+        __props__["teamName"] = team_name
+        __props__["templateId"] = template_id
+        __props__["updatedAt"] = updated_at
+        __props__["url"] = url
+        __props__["variables"] = variables
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/dashboard:Dashboard', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter
     def charts(self) -> pulumi.Output[Sequence['outputs.DashboardChartSummary']]:

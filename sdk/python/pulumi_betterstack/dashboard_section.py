@@ -418,6 +418,24 @@ class DashboardSection(pulumi.CustomResource):
         __props__.__dict__["y"] = y
         return DashboardSection(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            collapsed: pulumi.Input[Optional[_builtins.bool]] = None,
+            dashboard_id: pulumi.Input[Optional[_builtins.str]] = None,
+            explanation: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            y: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["collapsed"] = collapsed
+        __props__["dashboardId"] = dashboard_id
+        __props__["explanation"] = explanation
+        __props__["name"] = name
+        __props__["teamId"] = team_id
+        __props__["y"] = y
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/dashboardSection:DashboardSection', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter
     def collapsed(self) -> pulumi.Output[_builtins.bool]:

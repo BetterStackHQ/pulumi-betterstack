@@ -695,6 +695,42 @@ class LoadBalancerService(pulumi.CustomResource):
         __props__.__dict__["updated_at"] = updated_at
         return LoadBalancerService(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            certificate_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            destination_port: pulumi.Input[Optional[_builtins.int]] = None,
+            health_check: pulumi.Input[Optional[Union['LoadBalancerServiceHealthCheckArgs', 'LoadBalancerServiceHealthCheckArgsDict', 'outputs.LoadBalancerServiceHealthCheck']]] = None,
+            http_timeout_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+            listen_port: pulumi.Input[Optional[_builtins.int]] = None,
+            load_balancer_id: pulumi.Input[Optional[_builtins.str]] = None,
+            protocol: pulumi.Input[Optional[Union[_builtins.str, 'LoadBalancerServiceProtocol']]] = None,
+            proxy_protocol: pulumi.Input[Optional[Union[_builtins.str, 'LoadBalancerServiceProxyProtocol']]] = None,
+            redirect_http: pulumi.Input[Optional[_builtins.bool]] = None,
+            sticky_cookie_lifetime_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+            sticky_cookie_name: pulumi.Input[Optional[_builtins.str]] = None,
+            sticky_sessions: pulumi.Input[Optional[_builtins.bool]] = None,
+            target_healths: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LoadBalancerServiceTargetHealthArgs', 'LoadBalancerServiceTargetHealthArgsDict', 'outputs.LoadBalancerServiceTargetHealth']]]]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["certificateIds"] = certificate_ids
+        __props__["createdAt"] = created_at
+        __props__["destinationPort"] = destination_port
+        __props__["healthCheck"] = health_check
+        __props__["httpTimeoutSeconds"] = http_timeout_seconds
+        __props__["listenPort"] = listen_port
+        __props__["loadBalancerId"] = load_balancer_id
+        __props__["protocol"] = protocol
+        __props__["proxyProtocol"] = proxy_protocol
+        __props__["redirectHttp"] = redirect_http
+        __props__["stickyCookieLifetimeSeconds"] = sticky_cookie_lifetime_seconds
+        __props__["stickyCookieName"] = sticky_cookie_name
+        __props__["stickySessions"] = sticky_sessions
+        __props__["targetHealths"] = target_healths
+        __props__["updatedAt"] = updated_at
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/loadBalancerService:LoadBalancerService', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="certificateIds")
     def certificate_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:

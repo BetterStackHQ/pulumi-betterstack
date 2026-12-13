@@ -159,6 +159,12 @@ func (SourceGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*sourceGroupState)(nil)).Elem()
 }
 
+// SourceGroupExists checks whether an existing SourceGroup resource with the given ID exists.
+func SourceGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SourceGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/sourceGroup:SourceGroup", id, state, "", opts...)
+}
+
 type sourceGroupArgs struct {
 	// Group name.
 	Name string `pulumi:"name"`

@@ -432,6 +432,24 @@ class FirewallRule(pulumi.CustomResource):
         __props__.__dict__["protocol"] = protocol
         return FirewallRule(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            direction: pulumi.Input[Optional[Union[_builtins.str, 'FirewallRuleDirection']]] = None,
+            firewall_id: pulumi.Input[Optional[_builtins.str]] = None,
+            ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            port_from: pulumi.Input[Optional[_builtins.int]] = None,
+            port_to: pulumi.Input[Optional[_builtins.int]] = None,
+            protocol: pulumi.Input[Optional[Union[_builtins.str, 'FirewallRuleProtocol']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["direction"] = direction
+        __props__["firewallId"] = firewall_id
+        __props__["ipAddresses"] = ip_addresses
+        __props__["portFrom"] = port_from
+        __props__["portTo"] = port_to
+        __props__["protocol"] = protocol
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/firewallRule:FirewallRule', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter
     def direction(self) -> pulumi.Output[_builtins.str]:

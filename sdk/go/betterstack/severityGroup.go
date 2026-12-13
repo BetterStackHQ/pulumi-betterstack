@@ -159,6 +159,12 @@ func (SeverityGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*severityGroupState)(nil)).Elem()
 }
 
+// SeverityGroupExists checks whether an existing SeverityGroup resource with the given ID exists.
+func SeverityGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SeverityGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/severityGroup:SeverityGroup", id, state, "", opts...)
+}
+
 type severityGroupArgs struct {
 	// Group name.
 	Name string `pulumi:"name"`

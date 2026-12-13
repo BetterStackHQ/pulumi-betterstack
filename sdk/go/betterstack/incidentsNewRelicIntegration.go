@@ -239,6 +239,12 @@ func (IncidentsNewRelicIntegrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*incidentsNewRelicIntegrationState)(nil)).Elem()
 }
 
+// IncidentsNewRelicIntegrationExists checks whether an existing IncidentsNewRelicIntegration resource with the given ID exists.
+func IncidentsNewRelicIntegrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IncidentsNewRelicIntegrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/incidentsNewRelicIntegration:IncidentsNewRelicIntegration", id, state, "", opts...)
+}
+
 type incidentsNewRelicIntegrationArgs struct {
 	// Which New Relic alert levels open incidents. Defaults to 'alert'. 'alert': Opens an incident for alerts only. 'alert_and_warn': Opens an incident for alerts and warnings.
 	AlertingRule *string `pulumi:"alertingRule"`

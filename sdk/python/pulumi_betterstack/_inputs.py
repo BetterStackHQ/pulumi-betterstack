@@ -3947,11 +3947,11 @@ class DashboardChartQueryArgsDict(TypedDict):
     """
     source_variable: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to 'source'.
+    The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source'.
     """
     sql_query: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnel_query` queries.
+    The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnel_query` queries. The sources it names are returned by source ID and type, such as `{{source:123:logs}}`.
     """
     static_text: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -4007,8 +4007,8 @@ class DashboardChartQueryArgs:
         :param pulumi.Input[Sequence[pulumi.Input['DashboardChartQueryPointSizeArgs']]] point_size: Point size blocks of a 'query_builder' or 'tail_query_builder' query. Left out when not set. Read-only.
         :param pulumi.Input[_builtins.str] pql_query: PQL source of a 'pql_expression' query. Read-only.
         :param pulumi.Input[_builtins.str] query_type: The query's type. You can write 'sql_expression', 'tail_query' and `static_text` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnel_query`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
-        :param pulumi.Input[_builtins.str] source_variable: The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to 'source'.
-        :param pulumi.Input[_builtins.str] sql_query: The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnel_query` queries.
+        :param pulumi.Input[_builtins.str] source_variable: The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source'.
+        :param pulumi.Input[_builtins.str] sql_query: The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnel_query` queries. The sources it names are returned by source ID and type, such as `{{source:123:logs}}`.
         :param pulumi.Input[_builtins.str] static_text: The Markdown text a `static_text` query shows. Left out when not set.
         :param pulumi.Input[Sequence[pulumi.Input['DashboardChartQueryWhereArgs']]] where: Where blocks of a 'query_builder' or 'tail_query_builder' query, as an empty list when there are none. Read-only.
         :param pulumi.Input[_builtins.str] where_condition: The filter of a 'tail_query' or 'tail_query_builder' query. Left out when not set.
@@ -4188,7 +4188,7 @@ class DashboardChartQueryArgs:
     @pulumi.getter(name="sourceVariable")
     def source_variable(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to 'source'.
+        The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source'.
         """
         return pulumi.get(self, "source_variable")
 
@@ -4200,7 +4200,7 @@ class DashboardChartQueryArgs:
     @pulumi.getter(name="sqlQuery")
     def sql_query(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnel_query` queries.
+        The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnel_query` queries. The sources it names are returned by source ID and type, such as `{{source:123:logs}}`.
         """
         return pulumi.get(self, "sql_query")
 
@@ -12548,11 +12548,11 @@ class ExplorationQueryArgsDict(TypedDict):
     """
     source_variable: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to 'source' on create.
+    The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source' on create.
     """
     sql_query: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnel_query` queries, and omitted when not set. Read-only except for 'sql_expression'.
+    The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnel_query` queries, and omitted when not set. Read-only except for 'sql_expression'. The sources it names are returned by source ID and type, such as `{{source:123:logs}}`.
     """
     static_text: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -12608,8 +12608,8 @@ class ExplorationQueryArgs:
         :param pulumi.Input[Sequence[pulumi.Input['ExplorationQueryPointSizeArgs']]] point_size: Point size blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
         :param pulumi.Input[_builtins.str] pql_query: The PQL the query is written in. Present only for 'pql_expression' queries.
         :param pulumi.Input[_builtins.str] query_type: Query type. A read-only query can't be edited, only replaced with a writable one. Responses can also hold 'promql_query', 'promql_v2_query' and 'promql_via_llm' for queries made in the web app. 'sql_expression': A query written in SQL. You can write it through the API. 'tail_query': The filter of a tail chart. You can write it through the API. `static_text`: The text of a 'static_text_chart'. You can write it through the API. 'pql_expression': A query written in PQL. Read-only. 'tail_query_builder': A tail chart's query made in the query builder. Read-only. 'query_builder': A query made in the query builder. Read-only. `funnel_query`: A funnel's one query. You can write it through the API.
-        :param pulumi.Input[_builtins.str] source_variable: The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to 'source' on create.
-        :param pulumi.Input[_builtins.str] sql_query: The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnel_query` queries, and omitted when not set. Read-only except for 'sql_expression'.
+        :param pulumi.Input[_builtins.str] source_variable: The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source' on create.
+        :param pulumi.Input[_builtins.str] sql_query: The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnel_query` queries, and omitted when not set. Read-only except for 'sql_expression'. The sources it names are returned by source ID and type, such as `{{source:123:logs}}`.
         :param pulumi.Input[_builtins.str] static_text: The query's Markdown content. Present only for `static_text` queries, and omitted when not set.
         :param pulumi.Input[Sequence[pulumi.Input['ExplorationQueryWhereArgs']]] where: Where blocks of a 'query_builder' or 'tail_query_builder' query. Read-only.
         :param pulumi.Input[_builtins.str] where_condition: The query's filter. Present only for 'tail_query' and 'tail_query_builder' queries, and omitted when not set.
@@ -12789,7 +12789,7 @@ class ExplorationQueryArgs:
     @pulumi.getter(name="sourceVariable")
     def source_variable(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to 'source' on create.
+        The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source' on create.
         """
         return pulumi.get(self, "source_variable")
 
@@ -12801,7 +12801,7 @@ class ExplorationQueryArgs:
     @pulumi.getter(name="sqlQuery")
     def sql_query(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnel_query` queries, and omitted when not set. Read-only except for 'sql_expression'.
+        The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnel_query` queries, and omitted when not set. Read-only except for 'sql_expression'. The sources it names are returned by source ID and type, such as `{{source:123:logs}}`.
         """
         return pulumi.get(self, "sql_query")
 

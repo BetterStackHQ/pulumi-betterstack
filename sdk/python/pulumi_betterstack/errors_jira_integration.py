@@ -670,6 +670,40 @@ class ErrorsJiraIntegration(pulumi.CustomResource):
         __props__.__dict__["team_name"] = team_name
         return ErrorsJiraIntegration(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            affected_users_threshold_count: pulumi.Input[Optional[_builtins.int]] = None,
+            applications: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ErrorsJiraIntegrationApplicationArgs', 'ErrorsJiraIntegrationApplicationArgsDict', 'outputs.ErrorsJiraIntegrationApplication']]]]] = None,
+            integration_id: pulumi.Input[Optional[_builtins.str]] = None,
+            jira_fields: Optional[Any] = None,
+            jira_issue_type_id: pulumi.Input[Optional[_builtins.str]] = None,
+            jira_project_key: pulumi.Input[Optional[_builtins.str]] = None,
+            jira_site_url: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            notifications: pulumi.Input[Optional[Union['ErrorsJiraIntegrationNotificationsArgs', 'ErrorsJiraIntegrationNotificationsArgsDict', 'outputs.ErrorsJiraIntegrationNotifications']]] = None,
+            occurrence_threshold_count: pulumi.Input[Optional[_builtins.int]] = None,
+            occurrence_threshold_interval: pulumi.Input[Optional[Union[_builtins.str, 'ErrorsJiraIntegrationOccurrenceThresholdInterval']]] = None,
+            tag_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ErrorsJiraIntegrationTagFilterArgs', 'ErrorsJiraIntegrationTagFilterArgsDict', 'outputs.ErrorsJiraIntegrationTagFilter']]]]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            team_name: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["affectedUsersThresholdCount"] = affected_users_threshold_count
+        __props__["applications"] = applications
+        __props__["integrationId"] = integration_id
+        __props__["jiraFields"] = jira_fields
+        __props__["jiraIssueTypeId"] = jira_issue_type_id
+        __props__["jiraProjectKey"] = jira_project_key
+        __props__["jiraSiteUrl"] = jira_site_url
+        __props__["name"] = name
+        __props__["notifications"] = notifications
+        __props__["occurrenceThresholdCount"] = occurrence_threshold_count
+        __props__["occurrenceThresholdInterval"] = occurrence_threshold_interval
+        __props__["tagFilters"] = tag_filters
+        __props__["teamId"] = team_id
+        __props__["teamName"] = team_name
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/errorsJiraIntegration:ErrorsJiraIntegration', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="affectedUsersThresholdCount")
     def affected_users_threshold_count(self) -> pulumi.Output[_builtins.int]:

@@ -287,6 +287,12 @@ func (PostgresState) ElementType() reflect.Type {
 	return reflect.TypeOf((*postgresState)(nil)).Elem()
 }
 
+// PostgresExists checks whether an existing Postgres resource with the given ID exists.
+func PostgresExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PostgresState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/postgres:Postgres", id, state, "", opts...)
+}
+
 type postgresArgs struct {
 	// The name of the instance's first database. Defaults to 'defaultdb'. Defaults to 'defaultdb'. Better Stack never returns it, so Pulumi keeps the value you set.
 	Database *string `pulumi:"database"`

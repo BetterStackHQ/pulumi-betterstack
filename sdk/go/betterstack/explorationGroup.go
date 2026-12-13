@@ -124,6 +124,12 @@ func (ExplorationGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*explorationGroupState)(nil)).Elem()
 }
 
+// ExplorationGroupExists checks whether an existing ExplorationGroup resource with the given ID exists.
+func ExplorationGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ExplorationGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/explorationGroup:ExplorationGroup", id, state, "", opts...)
+}
+
 type explorationGroupArgs struct {
 	// Group name.
 	Name string `pulumi:"name"`

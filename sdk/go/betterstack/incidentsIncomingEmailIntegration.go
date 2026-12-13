@@ -337,6 +337,12 @@ func (IncidentsIncomingEmailIntegrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*incidentsIncomingEmailIntegrationState)(nil)).Elem()
 }
 
+// IncidentsIncomingEmailIntegrationExists checks whether an existing IncidentsIncomingEmailIntegration resource with the given ID exists.
+func IncidentsIncomingEmailIntegrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IncidentsIncomingEmailIntegrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/incidentsIncomingEmailIntegration:IncidentsIncomingEmailIntegration", id, state, "", opts...)
+}
+
 type incidentsIncomingEmailIntegrationArgs struct {
 	// How to extract the alert ID from an e-mail that acknowledges an incident, with the same keys as `causeField`. Required when `acknowledgedRuleType` isn't 'unused'.
 	AcknowledgedAlertIdField *IncidentsIncomingEmailIntegrationAcknowledgedAlertIdField `pulumi:"acknowledgedAlertIdField"`

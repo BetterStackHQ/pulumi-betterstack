@@ -147,6 +147,12 @@ func (SourceGcpProjectState) ElementType() reflect.Type {
 	return reflect.TypeOf((*sourceGcpProjectState)(nil)).Elem()
 }
 
+// SourceGcpProjectExists checks whether an existing SourceGcpProject resource with the given ID exists.
+func SourceGcpProjectExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SourceGcpProjectState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/sourceGcpProject:SourceGcpProject", id, state, "", opts...)
+}
+
 type sourceGcpProjectArgs struct {
 	// Better Stack's own ID for a Google Cloud project that another 'gcp' source in your organization connected, to reuse that connection. Better Stack's ID differs from the project's ID and number. At least one of `gcpProjectId` or `gcpAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
 	GcpAccountId *string `pulumi:"gcpAccountId"`

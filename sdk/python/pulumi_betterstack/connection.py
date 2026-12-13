@@ -637,6 +637,44 @@ class Connection(pulumi.CustomResource):
         __props__.__dict__["valid_until"] = valid_until
         return Connection(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            client_type: pulumi.Input[Optional[Union[_builtins.str, 'ConnectionClientType']]] = None,
+            cluster: pulumi.Input[Optional[_builtins.str]] = None,
+            clusters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ConnectionClusterArgs', 'ConnectionClusterArgsDict', 'outputs.ConnectionCluster']]]]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            created_by: pulumi.Input[Optional[Union['ConnectionCreatedByArgs', 'ConnectionCreatedByArgsDict', 'outputs.ConnectionCreatedBy']]] = None,
+            data_sources: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ConnectionDataSourceArgs', 'ConnectionDataSourceArgsDict', 'outputs.ConnectionDataSource']]]]] = None,
+            host: pulumi.Input[Optional[_builtins.str]] = None,
+            ip_allowlist: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            note: pulumi.Input[Optional[_builtins.str]] = None,
+            password: pulumi.Input[Optional[_builtins.str]] = None,
+            port: pulumi.Input[Optional[_builtins.int]] = None,
+            sample_query: pulumi.Input[Optional[_builtins.str]] = None,
+            team_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            team_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            username: pulumi.Input[Optional[_builtins.str]] = None,
+            valid_until: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["clientType"] = client_type
+        __props__["cluster"] = cluster
+        __props__["clusters"] = clusters
+        __props__["createdAt"] = created_at
+        __props__["createdBy"] = created_by
+        __props__["dataSources"] = data_sources
+        __props__["host"] = host
+        __props__["ipAllowlist"] = ip_allowlist
+        __props__["note"] = note
+        __props__["password"] = password
+        __props__["port"] = port
+        __props__["sampleQuery"] = sample_query
+        __props__["teamIds"] = team_ids
+        __props__["teamNames"] = team_names
+        __props__["username"] = username
+        __props__["validUntil"] = valid_until
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/connection:Connection', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="clientType")
     def client_type(self) -> pulumi.Output[_builtins.str]:

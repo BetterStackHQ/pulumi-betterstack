@@ -397,6 +397,24 @@ class IncidentsOutgoingPagerDutyIntegration(pulumi.CustomResource):
         __props__.__dict__["team_name"] = team_name
         return IncidentsOutgoingPagerDutyIntegration(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            key: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            notify_alongside_primary_responder: pulumi.Input[Optional[_builtins.bool]] = None,
+            severity: pulumi.Input[Optional[Union[_builtins.str, 'IncidentsOutgoingPagerDutyIntegrationSeverity']]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            team_name: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["key"] = key
+        __props__["name"] = name
+        __props__["notifyAlongsidePrimaryResponder"] = notify_alongside_primary_responder
+        __props__["severity"] = severity
+        __props__["teamId"] = team_id
+        __props__["teamName"] = team_name
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/incidentsOutgoingPagerDutyIntegration:IncidentsOutgoingPagerDutyIntegration', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter
     def key(self) -> pulumi.Output[_builtins.str]:

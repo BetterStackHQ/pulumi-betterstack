@@ -201,6 +201,12 @@ func (LoadBalancerState) ElementType() reflect.Type {
 	return reflect.TypeOf((*loadBalancerState)(nil)).Elem()
 }
 
+// LoadBalancerExists checks whether an existing LoadBalancer resource with the given ID exists.
+func LoadBalancerExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LoadBalancerState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/loadBalancer:LoadBalancer", id, state, "", opts...)
+}
+
 type loadBalancerArgs struct {
 	// How the load balancer picks a target for each connection. Defaults to 'round_robin'. 'round_robin': Sends each new connection to the next target in turn. 'least_connections': Sends each new connection to the target with the fewest open connections. 'source_ip': Sends all connections from one client IP to the same target.
 	Algorithm *string `pulumi:"algorithm"`

@@ -144,6 +144,12 @@ func (KafkaUserState) ElementType() reflect.Type {
 	return reflect.TypeOf((*kafkaUserState)(nil)).Elem()
 }
 
+// KafkaUserExists checks whether an existing KafkaUser resource with the given ID exists.
+func KafkaUserExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *KafkaUserState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/kafkaUser:KafkaUser", id, state, "", opts...)
+}
+
 type kafkaUserArgs struct {
 	// The ID of the Kafka cluster. Changing it replaces the resource.
 	KafkaId string `pulumi:"kafkaId"`

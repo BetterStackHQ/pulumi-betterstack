@@ -483,6 +483,26 @@ class ExtractedMetric(pulumi.CustomResource):
         __props__.__dict__["type"] = type
         return ExtractedMetric(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            aggregations: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            build_type: pulumi.Input[Optional[Union[_builtins.str, 'ExtractedMetricBuildType']]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            source_id: pulumi.Input[Optional[_builtins.str]] = None,
+            sql_expression: pulumi.Input[Optional[_builtins.str]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            type: pulumi.Input[Optional[Union[_builtins.str, 'ExtractedMetricType']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["aggregations"] = aggregations
+        __props__["buildType"] = build_type
+        __props__["name"] = name
+        __props__["sourceId"] = source_id
+        __props__["sqlExpression"] = sql_expression
+        __props__["teamId"] = team_id
+        __props__["type"] = type
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/extractedMetric:ExtractedMetric', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter
     def aggregations(self) -> pulumi.Output[Sequence[_builtins.str]]:

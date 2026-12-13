@@ -352,6 +352,12 @@ func (HeartbeatState) ElementType() reflect.Type {
 	return reflect.TypeOf((*heartbeatState)(nil)).Elem()
 }
 
+// HeartbeatExists checks whether an existing Heartbeat resource with the given ID exists.
+func HeartbeatExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *HeartbeatState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/heartbeat:Heartbeat", id, state, "", opts...)
+}
+
 type heartbeatArgs struct {
 	// Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Call *bool `pulumi:"call"`

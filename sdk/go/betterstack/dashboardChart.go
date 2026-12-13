@@ -286,6 +286,12 @@ func (DashboardChartState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dashboardChartState)(nil)).Elem()
 }
 
+// DashboardChartExists checks whether an existing DashboardChart resource with the given ID exists.
+func DashboardChartExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DashboardChartState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/dashboardChart:DashboardChart", id, state, "", opts...)
+}
+
 type dashboardChartArgs struct {
 	// Chart type. Only a 'line_chart' can have more than one query. An update can't change it to a type the chart's existing queries or alerts don't work with, or change the type of a chart whose Log filtering query has query blocks. Changing it in an update without `queries` turns Drag & drop queries into 'sql_expression' queries with the same SQL. 'line_chart': Accepts 'sql_expression' and 'tail_query' queries. 'bar_chart': Accepts 'sql_expression' and 'tail_query' queries. 'pie_chart': Accepts 'sql_expression' queries. 'scatter_chart': Accepts 'sql_expression' queries. 'gauge_chart': Accepts 'sql_expression' and 'tail_query' queries. 'number_chart': Accepts 'sql_expression' and 'tail_query' queries. 'heatmap_chart': Accepts 'sql_expression' queries. 'table_chart': Accepts 'sql_expression' queries. 'map_chart': Accepts 'sql_expression' queries. 'text_chart': Accepts 'sql_expression' and 'tail_query' queries. 'tail_chart': Accepts 'tail_query' queries. 'static_text_chart': Accepts a `staticText` query. 'funnel_chart': Holds a `funnelQuery` query made in the app. 'funnel_trend_chart': Holds a `funnelQuery` query made in the app. 'anomalies_chart': Accepts 'tail_query' queries. 'hierarchy_chart': Accepts 'sql_expression' queries.
 	ChartType string `pulumi:"chartType"`

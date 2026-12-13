@@ -220,6 +220,12 @@ func (ObjectCacheBucketState) ElementType() reflect.Type {
 	return reflect.TypeOf((*objectCacheBucketState)(nil)).Elem()
 }
 
+// ObjectCacheBucketExists checks whether an existing ObjectCacheBucket resource with the given ID exists.
+func ObjectCacheBucketExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ObjectCacheBucketState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/objectCacheBucket:ObjectCacheBucket", id, state, "", opts...)
+}
+
 type objectCacheBucketArgs struct {
 	// The bucket name clients use with the object cache, 3–63 lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit. Must be unique in the object cache. Defaults to 'origin_bucket'. Can't be changed after the bucket is added.
 	Name *string `pulumi:"name"`

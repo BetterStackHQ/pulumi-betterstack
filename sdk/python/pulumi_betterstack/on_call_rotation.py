@@ -753,6 +753,36 @@ class OnCallRotation(pulumi.CustomResource):
         __props__.__dict__["working_hours"] = working_hours
         return OnCallRotation(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            apply_from: pulumi.Input[Optional[_builtins.str]] = None,
+            apply_from_timezone: pulumi.Input[Optional[_builtins.str]] = None,
+            effective_timezone: pulumi.Input[Optional[_builtins.str]] = None,
+            end_rotations_at: pulumi.Input[Optional[_builtins.str]] = None,
+            rotation_interval: pulumi.Input[Optional[Union[_builtins.str, 'OnCallRotationRotationInterval']]] = None,
+            rotation_length: pulumi.Input[Optional[_builtins.int]] = None,
+            schedule_id: pulumi.Input[Optional[_builtins.str]] = None,
+            start_rotations_at: pulumi.Input[Optional[_builtins.str]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            timezone: pulumi.Input[Optional[_builtins.str]] = None,
+            users: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            working_hours: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OnCallRotationWorkingHourArgs', 'OnCallRotationWorkingHourArgsDict', 'outputs.OnCallRotationWorkingHour']]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["applyFrom"] = apply_from
+        __props__["applyFromTimezone"] = apply_from_timezone
+        __props__["effectiveTimezone"] = effective_timezone
+        __props__["endRotationsAt"] = end_rotations_at
+        __props__["rotationInterval"] = rotation_interval
+        __props__["rotationLength"] = rotation_length
+        __props__["scheduleId"] = schedule_id
+        __props__["startRotationsAt"] = start_rotations_at
+        __props__["teamId"] = team_id
+        __props__["timezone"] = timezone
+        __props__["users"] = users
+        __props__["workingHours"] = working_hours
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/onCallRotation:OnCallRotation', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="applyFrom")
     def apply_from(self) -> pulumi.Output[_builtins.str]:

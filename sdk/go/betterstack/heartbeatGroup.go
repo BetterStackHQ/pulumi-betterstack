@@ -165,6 +165,12 @@ func (HeartbeatGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*heartbeatGroupState)(nil)).Elem()
 }
 
+// HeartbeatGroupExists checks whether an existing HeartbeatGroup resource with the given ID exists.
+func HeartbeatGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *HeartbeatGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/heartbeatGroup:HeartbeatGroup", id, state, "", opts...)
+}
+
 type heartbeatGroupArgs struct {
 	// Group name.
 	Name string `pulumi:"name"`

@@ -233,6 +233,12 @@ func (IncidentsAzureIntegrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*incidentsAzureIntegrationState)(nil)).Elem()
 }
 
+// IncidentsAzureIntegrationExists checks whether an existing IncidentsAzureIntegration resource with the given ID exists.
+func IncidentsAzureIntegrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IncidentsAzureIntegrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/incidentsAzureIntegration:IncidentsAzureIntegration", id, state, "", opts...)
+}
+
 type incidentsAzureIntegrationArgs struct {
 	// Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Call *bool `pulumi:"call"`

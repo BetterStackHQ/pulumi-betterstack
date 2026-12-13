@@ -169,6 +169,12 @@ func (ErrorsMicrosoftTeamsIntegrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*errorsMicrosoftTeamsIntegrationState)(nil)).Elem()
 }
 
+// ErrorsMicrosoftTeamsIntegrationExists checks whether an existing ErrorsMicrosoftTeamsIntegration resource with the given ID exists.
+func ErrorsMicrosoftTeamsIntegrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ErrorsMicrosoftTeamsIntegrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/errorsMicrosoftTeamsIntegration:ErrorsMicrosoftTeamsIntegration", id, state, "", opts...)
+}
+
 type errorsMicrosoftTeamsIntegrationArgs struct {
 	// Total number of affected users for `notifications.affected_users_threshold`. A positive whole number. Defaults to '10'.
 	AffectedUsersThresholdCount *int `pulumi:"affectedUsersThresholdCount"`

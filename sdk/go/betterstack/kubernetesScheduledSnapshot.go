@@ -145,6 +145,12 @@ func (KubernetesScheduledSnapshotState) ElementType() reflect.Type {
 	return reflect.TypeOf((*kubernetesScheduledSnapshotState)(nil)).Elem()
 }
 
+// KubernetesScheduledSnapshotExists checks whether an existing KubernetesScheduledSnapshot resource with the given ID exists.
+func KubernetesScheduledSnapshotExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *KubernetesScheduledSnapshotState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/kubernetesScheduledSnapshot:KubernetesScheduledSnapshot", id, state, "", opts...)
+}
+
 type kubernetesScheduledSnapshotArgs struct {
 	// How often to create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency string `pulumi:"frequency"`

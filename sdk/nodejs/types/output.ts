@@ -781,11 +781,11 @@ export interface DashboardChartQuery {
      */
     queryType: string;
     /**
-     * The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to 'source'.
+     * The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source'.
      */
     sourceVariable: string;
     /**
-     * The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries.
+     * The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries. The sources it names are returned by source ID and type, such as `{{source:123:logs}}`.
      */
     sqlQuery: string;
     /**
@@ -2558,11 +2558,11 @@ export interface ExplorationQuery {
      */
     queryType: string;
     /**
-     * The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to 'source' on create.
+     * The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source' on create.
      */
     sourceVariable: string;
     /**
-     * The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries, and omitted when not set. Read-only except for 'sql_expression'.
+     * The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries, and omitted when not set. Read-only except for 'sql_expression'. The sources it names are returned by source ID and type, such as `{{source:123:logs}}`.
      */
     sqlQuery: string;
     /**
@@ -4081,11 +4081,11 @@ export interface GetDashboardChartQuery {
      */
     queryType: string;
     /**
-     * The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to 'source'.
+     * The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source'.
      */
     sourceVariable: string;
     /**
-     * The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries.
+     * The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries. The sources it names are returned by source ID and type, such as `{{source:123:logs}}`.
      */
     sqlQuery: string;
     /**
@@ -5873,11 +5873,11 @@ export interface GetExplorationQuery {
      */
     queryType: string;
     /**
-     * The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to 'source' on create.
+     * The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source' on create.
      */
     sourceVariable: string;
     /**
-     * The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries, and omitted when not set. Read-only except for 'sql_expression'.
+     * The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries, and omitted when not set. Read-only except for 'sql_expression'. The sources it names are returned by source ID and type, such as `{{source:123:logs}}`.
      */
     sqlQuery: string;
     /**

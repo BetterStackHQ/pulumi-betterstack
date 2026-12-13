@@ -187,6 +187,12 @@ func (ErrorsJiraIntegrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*errorsJiraIntegrationState)(nil)).Elem()
 }
 
+// ErrorsJiraIntegrationExists checks whether an existing ErrorsJiraIntegration resource with the given ID exists.
+func ErrorsJiraIntegrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ErrorsJiraIntegrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/errorsJiraIntegration:ErrorsJiraIntegration", id, state, "", opts...)
+}
+
 type errorsJiraIntegrationArgs struct {
 	// Total number of affected users for `notifications.affected_users_threshold`. A positive whole number. Defaults to '10'.
 	AffectedUsersThresholdCount *int `pulumi:"affectedUsersThresholdCount"`

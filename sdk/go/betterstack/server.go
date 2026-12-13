@@ -334,6 +334,12 @@ func (ServerState) ElementType() reflect.Type {
 	return reflect.TypeOf((*serverState)(nil)).Elem()
 }
 
+// ServerExists checks whether an existing Server resource with the given ID exists.
+func ServerExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ServerState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/server:Server", id, state, "", opts...)
+}
+
 type serverArgs struct {
 	// Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22. Defaults to true.
 	AiEngineerAccess *bool `pulumi:"aiEngineerAccess"`

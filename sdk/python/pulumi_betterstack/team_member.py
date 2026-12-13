@@ -513,6 +513,34 @@ class TeamMember(pulumi.CustomResource):
         __props__.__dict__["time_zone"] = time_zone
         return TeamMember(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+            email: pulumi.Input[Optional[_builtins.str]] = None,
+            first_name: pulumi.Input[Optional[_builtins.str]] = None,
+            invited_at: pulumi.Input[Optional[_builtins.str]] = None,
+            last_name: pulumi.Input[Optional[_builtins.str]] = None,
+            mobile_app_platforms: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            role: pulumi.Input[Optional[Union[_builtins.str, 'TeamMemberRole']]] = None,
+            role_id: pulumi.Input[Optional[_builtins.str]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            time_zone: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["createdAt"] = created_at
+        __props__["deletionProtection"] = deletion_protection
+        __props__["email"] = email
+        __props__["firstName"] = first_name
+        __props__["invitedAt"] = invited_at
+        __props__["lastName"] = last_name
+        __props__["mobileAppPlatforms"] = mobile_app_platforms
+        __props__["role"] = role
+        __props__["roleId"] = role_id
+        __props__["teamId"] = team_id
+        __props__["timeZone"] = time_zone
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/teamMember:TeamMember', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="createdAt")
     def created_at(self) -> pulumi.Output[_builtins.str]:

@@ -1211,6 +1211,76 @@ class Server(pulumi.CustomResource):
         __props__.__dict__["vulnerability_monitoring"] = vulnerability_monitoring
         return Server(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            ai_engineer_access: pulumi.Input[Optional[_builtins.bool]] = None,
+            claimed_at: pulumi.Input[Optional[_builtins.str]] = None,
+            cloudflare_records: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ServerCloudflareRecordArgs', 'ServerCloudflareRecordArgsDict', 'outputs.ServerCloudflareRecord']]]]] = None,
+            connection_tracking: pulumi.Input[Optional[Union['ServerConnectionTrackingArgs', 'ServerConnectionTrackingArgsDict', 'outputs.ServerConnectionTracking']]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            ddos_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+            deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+            disk_size_gb: pulumi.Input[Optional[_builtins.int]] = None,
+            firewall_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            image: pulumi.Input[Optional[_builtins.str]] = None,
+            ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ServerIpAddressArgs', 'ServerIpAddressArgsDict', 'outputs.ServerIpAddress']]]]] = None,
+            lock: pulumi.Input[Optional[Union['ServerLockArgs', 'ServerLockArgsDict', 'outputs.ServerLock']]] = None,
+            metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            nested_virtualization: pulumi.Input[Optional[_builtins.bool]] = None,
+            network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            observability: pulumi.Input[Optional[_builtins.bool]] = None,
+            placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            pool_id: pulumi.Input[Optional[_builtins.str]] = None,
+            private_ips: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ServerPrivateIpItemArgs', 'ServerPrivateIpItemArgsDict', 'outputs.ServerPrivateIpItem']]]]] = None,
+            public_ipv4: pulumi.Input[Optional[_builtins.bool]] = None,
+            rescue_state: pulumi.Input[Optional[_builtins.str]] = None,
+            reserved_ip_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            server_type: pulumi.Input[Optional[_builtins.str]] = None,
+            ssh_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            subdomain: pulumi.Input[Optional[_builtins.bool]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            term: pulumi.Input[Optional[Union[_builtins.str, 'ServerTerm']]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            user_data: pulumi.Input[Optional[_builtins.str]] = None,
+            vulnerability_monitoring: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["aiEngineerAccess"] = ai_engineer_access
+        __props__["claimedAt"] = claimed_at
+        __props__["cloudflareRecords"] = cloudflare_records
+        __props__["connectionTracking"] = connection_tracking
+        __props__["createdAt"] = created_at
+        __props__["ddosProtection"] = ddos_protection
+        __props__["deletionProtection"] = deletion_protection
+        __props__["diskSizeGb"] = disk_size_gb
+        __props__["firewallIds"] = firewall_ids
+        __props__["image"] = image
+        __props__["ipAddresses"] = ip_addresses
+        __props__["lock"] = lock
+        __props__["metadata"] = metadata
+        __props__["name"] = name
+        __props__["nestedVirtualization"] = nested_virtualization
+        __props__["networkIds"] = network_ids
+        __props__["observability"] = observability
+        __props__["placementGroupId"] = placement_group_id
+        __props__["poolId"] = pool_id
+        __props__["privateIps"] = private_ips
+        __props__["publicIpv4"] = public_ipv4
+        __props__["rescueState"] = rescue_state
+        __props__["reservedIpIds"] = reserved_ip_ids
+        __props__["serverType"] = server_type
+        __props__["sshKeys"] = ssh_keys
+        __props__["status"] = status
+        __props__["subdomain"] = subdomain
+        __props__["teamId"] = team_id
+        __props__["term"] = term
+        __props__["updatedAt"] = updated_at
+        __props__["userData"] = user_data
+        __props__["vulnerabilityMonitoring"] = vulnerability_monitoring
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/server:Server', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="aiEngineerAccess")
     def ai_engineer_access(self) -> pulumi.Output[_builtins.bool]:

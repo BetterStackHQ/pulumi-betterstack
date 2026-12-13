@@ -1415,6 +1415,82 @@ class IncidentsAmazonSnsIntegration(pulumi.CustomResource):
         __props__.__dict__["url"] = url
         return IncidentsAmazonSnsIntegration(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            acknowledged_alert_id_field: pulumi.Input[Optional[Union['IncidentsAmazonSnsIntegrationAcknowledgedAlertIdFieldArgs', 'IncidentsAmazonSnsIntegrationAcknowledgedAlertIdFieldArgsDict', 'outputs.IncidentsAmazonSnsIntegrationAcknowledgedAlertIdField']]] = None,
+            acknowledged_rule_type: pulumi.Input[Optional[Union[_builtins.str, 'IncidentsAmazonSnsIntegrationAcknowledgedRuleType']]] = None,
+            acknowledged_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentsAmazonSnsIntegrationAcknowledgedRuleArgs', 'IncidentsAmazonSnsIntegrationAcknowledgedRuleArgsDict', 'outputs.IncidentsAmazonSnsIntegrationAcknowledgedRule']]]]] = None,
+            call: pulumi.Input[Optional[_builtins.bool]] = None,
+            cause_field: pulumi.Input[Optional[Union['IncidentsAmazonSnsIntegrationCauseFieldArgs', 'IncidentsAmazonSnsIntegrationCauseFieldArgsDict', 'outputs.IncidentsAmazonSnsIntegrationCauseField']]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            critical_alert: pulumi.Input[Optional[_builtins.bool]] = None,
+            email: pulumi.Input[Optional[_builtins.bool]] = None,
+            escalation_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+            metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['IncidentsAmazonSnsIntegrationMetadataArgs', 'IncidentsAmazonSnsIntegrationMetadataArgsDict', 'outputs.IncidentsAmazonSnsIntegrationMetadata']]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            other_acknowledged_fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldArgs', 'IncidentsAmazonSnsIntegrationOtherAcknowledgedFieldArgsDict', 'outputs.IncidentsAmazonSnsIntegrationOtherAcknowledgedField']]]]] = None,
+            other_resolved_fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentsAmazonSnsIntegrationOtherResolvedFieldArgs', 'IncidentsAmazonSnsIntegrationOtherResolvedFieldArgsDict', 'outputs.IncidentsAmazonSnsIntegrationOtherResolvedField']]]]] = None,
+            other_started_fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentsAmazonSnsIntegrationOtherStartedFieldArgs', 'IncidentsAmazonSnsIntegrationOtherStartedFieldArgsDict', 'outputs.IncidentsAmazonSnsIntegrationOtherStartedField']]]]] = None,
+            paused: pulumi.Input[Optional[_builtins.bool]] = None,
+            push: pulumi.Input[Optional[_builtins.bool]] = None,
+            recovery_period: pulumi.Input[Optional[_builtins.int]] = None,
+            resolved_alert_id_field: pulumi.Input[Optional[Union['IncidentsAmazonSnsIntegrationResolvedAlertIdFieldArgs', 'IncidentsAmazonSnsIntegrationResolvedAlertIdFieldArgsDict', 'outputs.IncidentsAmazonSnsIntegrationResolvedAlertIdField']]] = None,
+            resolved_rule_type: pulumi.Input[Optional[Union[_builtins.str, 'IncidentsAmazonSnsIntegrationResolvedRuleType']]] = None,
+            resolved_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentsAmazonSnsIntegrationResolvedRuleArgs', 'IncidentsAmazonSnsIntegrationResolvedRuleArgsDict', 'outputs.IncidentsAmazonSnsIntegrationResolvedRule']]]]] = None,
+            sample_body: pulumi.Input[Optional[_builtins.str]] = None,
+            sample_headers: pulumi.Input[Optional[_builtins.str]] = None,
+            sample_query_string: pulumi.Input[Optional[_builtins.str]] = None,
+            sms: pulumi.Input[Optional[_builtins.bool]] = None,
+            started_alert_id_field: pulumi.Input[Optional[Union['IncidentsAmazonSnsIntegrationStartedAlertIdFieldArgs', 'IncidentsAmazonSnsIntegrationStartedAlertIdFieldArgsDict', 'outputs.IncidentsAmazonSnsIntegrationStartedAlertIdField']]] = None,
+            started_rule_type: pulumi.Input[Optional[Union[_builtins.str, 'IncidentsAmazonSnsIntegrationStartedRuleType']]] = None,
+            started_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentsAmazonSnsIntegrationStartedRuleArgs', 'IncidentsAmazonSnsIntegrationStartedRuleArgsDict', 'outputs.IncidentsAmazonSnsIntegrationStartedRule']]]]] = None,
+            subscription_state: pulumi.Input[Optional[_builtins.str]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            team_name: pulumi.Input[Optional[_builtins.str]] = None,
+            team_wait: pulumi.Input[Optional[_builtins.int]] = None,
+            title_field: pulumi.Input[Optional[Union['IncidentsAmazonSnsIntegrationTitleFieldArgs', 'IncidentsAmazonSnsIntegrationTitleFieldArgsDict', 'outputs.IncidentsAmazonSnsIntegrationTitleField']]] = None,
+            topic_arn: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            url: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["acknowledgedAlertIdField"] = acknowledged_alert_id_field
+        __props__["acknowledgedRuleType"] = acknowledged_rule_type
+        __props__["acknowledgedRules"] = acknowledged_rules
+        __props__["call"] = call
+        __props__["causeField"] = cause_field
+        __props__["createdAt"] = created_at
+        __props__["criticalAlert"] = critical_alert
+        __props__["email"] = email
+        __props__["escalationPolicyId"] = escalation_policy_id
+        __props__["metadata"] = metadata
+        __props__["name"] = name
+        __props__["otherAcknowledgedFields"] = other_acknowledged_fields
+        __props__["otherResolvedFields"] = other_resolved_fields
+        __props__["otherStartedFields"] = other_started_fields
+        __props__["paused"] = paused
+        __props__["push"] = push
+        __props__["recoveryPeriod"] = recovery_period
+        __props__["resolvedAlertIdField"] = resolved_alert_id_field
+        __props__["resolvedRuleType"] = resolved_rule_type
+        __props__["resolvedRules"] = resolved_rules
+        __props__["sampleBody"] = sample_body
+        __props__["sampleHeaders"] = sample_headers
+        __props__["sampleQueryString"] = sample_query_string
+        __props__["sms"] = sms
+        __props__["startedAlertIdField"] = started_alert_id_field
+        __props__["startedRuleType"] = started_rule_type
+        __props__["startedRules"] = started_rules
+        __props__["subscriptionState"] = subscription_state
+        __props__["teamId"] = team_id
+        __props__["teamName"] = team_name
+        __props__["teamWait"] = team_wait
+        __props__["titleField"] = title_field
+        __props__["topicArn"] = topic_arn
+        __props__["updatedAt"] = updated_at
+        __props__["url"] = url
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/incidentsAmazonSnsIntegration:IncidentsAmazonSnsIntegration', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="acknowledgedAlertIdField")
     def acknowledged_alert_id_field(self) -> pulumi.Output[Optional['outputs.IncidentsAmazonSnsIntegrationAcknowledgedAlertIdField']]:

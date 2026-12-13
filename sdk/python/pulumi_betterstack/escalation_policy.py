@@ -564,6 +564,30 @@ class EscalationPolicy(pulumi.CustomResource):
         __props__.__dict__["team_name"] = team_name
         return EscalationPolicy(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            escalation_policy_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            fallback_escalation_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+            incident_token: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            repeat_count: pulumi.Input[Optional[_builtins.int]] = None,
+            repeat_delay: pulumi.Input[Optional[_builtins.int]] = None,
+            steps: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EscalationPolicyStepArgs', 'EscalationPolicyStepArgsDict', 'outputs.EscalationPolicyStep']]]]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            team_name: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["escalationPolicyGroupId"] = escalation_policy_group_id
+        __props__["fallbackEscalationPolicyId"] = fallback_escalation_policy_id
+        __props__["incidentToken"] = incident_token
+        __props__["name"] = name
+        __props__["repeatCount"] = repeat_count
+        __props__["repeatDelay"] = repeat_delay
+        __props__["steps"] = steps
+        __props__["teamId"] = team_id
+        __props__["teamName"] = team_name
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/escalationPolicy:EscalationPolicy', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="escalationPolicyGroupId")
     def escalation_policy_group_id(self) -> pulumi.Output[Optional[_builtins.str]]:

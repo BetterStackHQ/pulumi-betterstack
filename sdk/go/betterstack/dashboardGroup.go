@@ -124,6 +124,12 @@ func (DashboardGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dashboardGroupState)(nil)).Elem()
 }
 
+// DashboardGroupExists checks whether an existing DashboardGroup resource with the given ID exists.
+func DashboardGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DashboardGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/dashboardGroup:DashboardGroup", id, state, "", opts...)
+}
+
 type dashboardGroupArgs struct {
 	// Group name.
 	Name string `pulumi:"name"`

@@ -177,6 +177,12 @@ func (IncidentsLinearIntegrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*incidentsLinearIntegrationState)(nil)).Elem()
 }
 
+// IncidentsLinearIntegrationExists checks whether an existing IncidentsLinearIntegration resource with the given ID exists.
+func IncidentsLinearIntegrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IncidentsLinearIntegrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/incidentsLinearIntegration:IncidentsLinearIntegration", id, state, "", opts...)
+}
+
 type incidentsLinearIntegrationArgs struct {
 	// Whether to move the issue to `linearResolvedStatusId` when the incident is resolved.
 	AutomaticIssueClosure *bool `pulumi:"automaticIssueClosure"`

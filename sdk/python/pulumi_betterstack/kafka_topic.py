@@ -555,6 +555,36 @@ class KafkaTopic(pulumi.CustomResource):
         __props__.__dict__["updated_at"] = updated_at
         return KafkaTopic(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            budget_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+            cleanup_policy: pulumi.Input[Optional[Union[_builtins.str, 'KafkaTopicCleanupPolicy']]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+            kafka_id: pulumi.Input[Optional[_builtins.str]] = None,
+            max_message_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            partitions: pulumi.Input[Optional[_builtins.int]] = None,
+            replication_factor: pulumi.Input[Optional[_builtins.int]] = None,
+            retention_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+            retention_ms: pulumi.Input[Optional[_builtins.int]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["budgetBytes"] = budget_bytes
+        __props__["cleanupPolicy"] = cleanup_policy
+        __props__["createdAt"] = created_at
+        __props__["deletionProtection"] = deletion_protection
+        __props__["kafkaId"] = kafka_id
+        __props__["maxMessageBytes"] = max_message_bytes
+        __props__["name"] = name
+        __props__["partitions"] = partitions
+        __props__["replicationFactor"] = replication_factor
+        __props__["retentionBytes"] = retention_bytes
+        __props__["retentionMs"] = retention_ms
+        __props__["updatedAt"] = updated_at
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/kafkaTopic:KafkaTopic', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="budgetBytes")
     def budget_bytes(self) -> pulumi.Output[_builtins.int]:

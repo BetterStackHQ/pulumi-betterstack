@@ -647,6 +647,40 @@ class ErrorsSlackIntegration(pulumi.CustomResource):
         __props__.__dict__["team_name"] = team_name
         return ErrorsSlackIntegration(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            affected_users_threshold_count: pulumi.Input[Optional[_builtins.int]] = None,
+            ai_sre_on_mention: pulumi.Input[Optional[_builtins.bool]] = None,
+            applications: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ErrorsSlackIntegrationApplicationArgs', 'ErrorsSlackIntegrationApplicationArgsDict', 'outputs.ErrorsSlackIntegrationApplication']]]]] = None,
+            broadcast_updates: pulumi.Input[Optional[_builtins.bool]] = None,
+            integration_id: pulumi.Input[Optional[_builtins.str]] = None,
+            notifications: pulumi.Input[Optional[Union['ErrorsSlackIntegrationNotificationsArgs', 'ErrorsSlackIntegrationNotificationsArgsDict', 'outputs.ErrorsSlackIntegrationNotifications']]] = None,
+            occurrence_threshold_count: pulumi.Input[Optional[_builtins.int]] = None,
+            occurrence_threshold_interval: pulumi.Input[Optional[Union[_builtins.str, 'ErrorsSlackIntegrationOccurrenceThresholdInterval']]] = None,
+            post_updates: pulumi.Input[Optional[Union[_builtins.str, 'ErrorsSlackIntegrationPostUpdates']]] = None,
+            slack_channel_name: pulumi.Input[Optional[_builtins.str]] = None,
+            slack_team_name: pulumi.Input[Optional[_builtins.str]] = None,
+            tag_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ErrorsSlackIntegrationTagFilterArgs', 'ErrorsSlackIntegrationTagFilterArgsDict', 'outputs.ErrorsSlackIntegrationTagFilter']]]]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            team_name: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["affectedUsersThresholdCount"] = affected_users_threshold_count
+        __props__["aiSreOnMention"] = ai_sre_on_mention
+        __props__["applications"] = applications
+        __props__["broadcastUpdates"] = broadcast_updates
+        __props__["integrationId"] = integration_id
+        __props__["notifications"] = notifications
+        __props__["occurrenceThresholdCount"] = occurrence_threshold_count
+        __props__["occurrenceThresholdInterval"] = occurrence_threshold_interval
+        __props__["postUpdates"] = post_updates
+        __props__["slackChannelName"] = slack_channel_name
+        __props__["slackTeamName"] = slack_team_name
+        __props__["tagFilters"] = tag_filters
+        __props__["teamId"] = team_id
+        __props__["teamName"] = team_name
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/errorsSlackIntegration:ErrorsSlackIntegration', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="affectedUsersThresholdCount")
     def affected_users_threshold_count(self) -> pulumi.Output[_builtins.int]:

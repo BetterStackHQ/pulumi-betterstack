@@ -159,6 +159,12 @@ func (EscalationPolicyGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*escalationPolicyGroupState)(nil)).Elem()
 }
 
+// EscalationPolicyGroupExists checks whether an existing EscalationPolicyGroup resource with the given ID exists.
+func EscalationPolicyGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EscalationPolicyGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/escalationPolicyGroup:EscalationPolicyGroup", id, state, "", opts...)
+}
+
 type escalationPolicyGroupArgs struct {
 	// Group name.
 	Name string `pulumi:"name"`

@@ -683,6 +683,44 @@ class Volume(pulumi.CustomResource):
         __props__.__dict__["volume_type"] = volume_type
         return Volume(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            auto_mount: pulumi.Input[Optional[_builtins.bool]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+            device_path: pulumi.Input[Optional[_builtins.str]] = None,
+            failure_reason: pulumi.Input[Optional[_builtins.str]] = None,
+            format: pulumi.Input[Optional[Union[_builtins.str, 'VolumeFormat']]] = None,
+            lock: pulumi.Input[Optional[Union['VolumeLockArgs', 'VolumeLockArgsDict', 'outputs.VolumeLock']]] = None,
+            metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            mount_path: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            server_id: pulumi.Input[Optional[_builtins.str]] = None,
+            size_gb: pulumi.Input[Optional[_builtins.int]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            volume_type: pulumi.Input[Optional[Union[_builtins.str, 'VolumeType']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["autoMount"] = auto_mount
+        __props__["createdAt"] = created_at
+        __props__["deletionProtection"] = deletion_protection
+        __props__["devicePath"] = device_path
+        __props__["failureReason"] = failure_reason
+        __props__["format"] = format
+        __props__["lock"] = lock
+        __props__["metadata"] = metadata
+        __props__["mountPath"] = mount_path
+        __props__["name"] = name
+        __props__["serverId"] = server_id
+        __props__["sizeGb"] = size_gb
+        __props__["status"] = status
+        __props__["teamId"] = team_id
+        __props__["updatedAt"] = updated_at
+        __props__["volumeType"] = volume_type
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/volume:Volume', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="autoMount")
     def auto_mount(self) -> pulumi.Output[_builtins.bool]:

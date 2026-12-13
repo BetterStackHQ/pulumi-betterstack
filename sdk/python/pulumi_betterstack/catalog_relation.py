@@ -440,6 +440,24 @@ class CatalogRelation(pulumi.CustomResource):
         __props__.__dict__["records_count"] = records_count
         return CatalogRelation(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            attributes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['CatalogRelationAttributeArgs', 'CatalogRelationAttributeArgsDict', 'outputs.CatalogRelationAttribute']]]]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            match_mode: pulumi.Input[Optional[Union[_builtins.str, 'CatalogRelationMatchMode']]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            organization_id: pulumi.Input[Optional[_builtins.str]] = None,
+            records_count: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["attributes"] = attributes
+        __props__["description"] = description
+        __props__["matchMode"] = match_mode
+        __props__["name"] = name
+        __props__["organizationId"] = organization_id
+        __props__["recordsCount"] = records_count
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/catalogRelation:CatalogRelation', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter
     def attributes(self) -> pulumi.Output[Sequence['outputs.CatalogRelationAttribute']]:

@@ -241,6 +241,12 @@ func (ExplorationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*explorationState)(nil)).Elem()
 }
 
+// ExplorationExists checks whether an existing Exploration resource with the given ID exists.
+func ExplorationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ExplorationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/exploration:Exploration", id, state, "", opts...)
+}
+
 type explorationArgs struct {
 	// Chart settings. `chartType` is required on create. A funnel's `settings` accept `funnelUnitName`, the word the chart counts in. The chart's name comes from the exploration's name. Returned without an `id`.
 	Chart ExplorationChart `pulumi:"chart"`

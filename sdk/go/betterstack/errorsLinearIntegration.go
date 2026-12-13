@@ -221,6 +221,12 @@ func (ErrorsLinearIntegrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*errorsLinearIntegrationState)(nil)).Elem()
 }
 
+// ErrorsLinearIntegrationExists checks whether an existing ErrorsLinearIntegration resource with the given ID exists.
+func ErrorsLinearIntegrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ErrorsLinearIntegrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/errorsLinearIntegration:ErrorsLinearIntegration", id, state, "", opts...)
+}
+
 type errorsLinearIntegrationArgs struct {
 	// Total number of affected users for `notifications.affected_users_threshold`. A positive whole number. Defaults to '10'.
 	AffectedUsersThresholdCount *int `pulumi:"affectedUsersThresholdCount"`

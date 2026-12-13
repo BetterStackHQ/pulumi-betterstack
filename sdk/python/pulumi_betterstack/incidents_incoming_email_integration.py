@@ -1313,6 +1313,72 @@ class IncidentsIncomingEmailIntegration(pulumi.CustomResource):
         __props__.__dict__["updated_at"] = updated_at
         return IncidentsIncomingEmailIntegration(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            acknowledged_alert_id_field: pulumi.Input[Optional[Union['IncidentsIncomingEmailIntegrationAcknowledgedAlertIdFieldArgs', 'IncidentsIncomingEmailIntegrationAcknowledgedAlertIdFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationAcknowledgedAlertIdField']]] = None,
+            acknowledged_rule_type: pulumi.Input[Optional[Union[_builtins.str, 'IncidentsIncomingEmailIntegrationAcknowledgedRuleType']]] = None,
+            acknowledged_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentsIncomingEmailIntegrationAcknowledgedRuleArgs', 'IncidentsIncomingEmailIntegrationAcknowledgedRuleArgsDict', 'outputs.IncidentsIncomingEmailIntegrationAcknowledgedRule']]]]] = None,
+            call: pulumi.Input[Optional[_builtins.bool]] = None,
+            cause_field: pulumi.Input[Optional[Union['IncidentsIncomingEmailIntegrationCauseFieldArgs', 'IncidentsIncomingEmailIntegrationCauseFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationCauseField']]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            critical_alert: pulumi.Input[Optional[_builtins.bool]] = None,
+            email: pulumi.Input[Optional[_builtins.bool]] = None,
+            email_address: pulumi.Input[Optional[_builtins.str]] = None,
+            escalation_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+            metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['IncidentsIncomingEmailIntegrationMetadataArgs', 'IncidentsIncomingEmailIntegrationMetadataArgsDict', 'outputs.IncidentsIncomingEmailIntegrationMetadata']]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            other_acknowledged_fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgs', 'IncidentsIncomingEmailIntegrationOtherAcknowledgedFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationOtherAcknowledgedField']]]]] = None,
+            other_resolved_fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentsIncomingEmailIntegrationOtherResolvedFieldArgs', 'IncidentsIncomingEmailIntegrationOtherResolvedFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationOtherResolvedField']]]]] = None,
+            other_started_fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentsIncomingEmailIntegrationOtherStartedFieldArgs', 'IncidentsIncomingEmailIntegrationOtherStartedFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationOtherStartedField']]]]] = None,
+            paused: pulumi.Input[Optional[_builtins.bool]] = None,
+            push: pulumi.Input[Optional[_builtins.bool]] = None,
+            recovery_period: pulumi.Input[Optional[_builtins.int]] = None,
+            resolved_alert_id_field: pulumi.Input[Optional[Union['IncidentsIncomingEmailIntegrationResolvedAlertIdFieldArgs', 'IncidentsIncomingEmailIntegrationResolvedAlertIdFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationResolvedAlertIdField']]] = None,
+            resolved_rule_type: pulumi.Input[Optional[Union[_builtins.str, 'IncidentsIncomingEmailIntegrationResolvedRuleType']]] = None,
+            resolved_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentsIncomingEmailIntegrationResolvedRuleArgs', 'IncidentsIncomingEmailIntegrationResolvedRuleArgsDict', 'outputs.IncidentsIncomingEmailIntegrationResolvedRule']]]]] = None,
+            sms: pulumi.Input[Optional[_builtins.bool]] = None,
+            started_alert_id_field: pulumi.Input[Optional[Union['IncidentsIncomingEmailIntegrationStartedAlertIdFieldArgs', 'IncidentsIncomingEmailIntegrationStartedAlertIdFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationStartedAlertIdField']]] = None,
+            started_rule_type: pulumi.Input[Optional[Union[_builtins.str, 'IncidentsIncomingEmailIntegrationStartedRuleType']]] = None,
+            started_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentsIncomingEmailIntegrationStartedRuleArgs', 'IncidentsIncomingEmailIntegrationStartedRuleArgsDict', 'outputs.IncidentsIncomingEmailIntegrationStartedRule']]]]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            team_name: pulumi.Input[Optional[_builtins.str]] = None,
+            team_wait: pulumi.Input[Optional[_builtins.int]] = None,
+            title_field: pulumi.Input[Optional[Union['IncidentsIncomingEmailIntegrationTitleFieldArgs', 'IncidentsIncomingEmailIntegrationTitleFieldArgsDict', 'outputs.IncidentsIncomingEmailIntegrationTitleField']]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["acknowledgedAlertIdField"] = acknowledged_alert_id_field
+        __props__["acknowledgedRuleType"] = acknowledged_rule_type
+        __props__["acknowledgedRules"] = acknowledged_rules
+        __props__["call"] = call
+        __props__["causeField"] = cause_field
+        __props__["createdAt"] = created_at
+        __props__["criticalAlert"] = critical_alert
+        __props__["email"] = email
+        __props__["emailAddress"] = email_address
+        __props__["escalationPolicyId"] = escalation_policy_id
+        __props__["metadata"] = metadata
+        __props__["name"] = name
+        __props__["otherAcknowledgedFields"] = other_acknowledged_fields
+        __props__["otherResolvedFields"] = other_resolved_fields
+        __props__["otherStartedFields"] = other_started_fields
+        __props__["paused"] = paused
+        __props__["push"] = push
+        __props__["recoveryPeriod"] = recovery_period
+        __props__["resolvedAlertIdField"] = resolved_alert_id_field
+        __props__["resolvedRuleType"] = resolved_rule_type
+        __props__["resolvedRules"] = resolved_rules
+        __props__["sms"] = sms
+        __props__["startedAlertIdField"] = started_alert_id_field
+        __props__["startedRuleType"] = started_rule_type
+        __props__["startedRules"] = started_rules
+        __props__["teamId"] = team_id
+        __props__["teamName"] = team_name
+        __props__["teamWait"] = team_wait
+        __props__["titleField"] = title_field
+        __props__["updatedAt"] = updated_at
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/incidentsIncomingEmailIntegration:IncidentsIncomingEmailIntegration', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="acknowledgedAlertIdField")
     def acknowledged_alert_id_field(self) -> pulumi.Output[Optional['outputs.IncidentsIncomingEmailIntegrationAcknowledgedAlertIdField']]:

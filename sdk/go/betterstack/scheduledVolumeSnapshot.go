@@ -168,6 +168,12 @@ func (ScheduledVolumeSnapshotState) ElementType() reflect.Type {
 	return reflect.TypeOf((*scheduledVolumeSnapshotState)(nil)).Elem()
 }
 
+// ScheduledVolumeSnapshotExists checks whether an existing ScheduledVolumeSnapshot resource with the given ID exists.
+func ScheduledVolumeSnapshotExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ScheduledVolumeSnapshotState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/scheduledVolumeSnapshot:ScheduledVolumeSnapshot", id, state, "", opts...)
+}
+
 type scheduledVolumeSnapshotArgs struct {
 	// How often we create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency string `pulumi:"frequency"`

@@ -1706,6 +1706,92 @@ class Alert(pulumi.CustomResource):
         __props__.__dict__["variable_values"] = variable_values
         return Alert(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            additional_conditions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertAdditionalConditionArgs', 'AlertAdditionalConditionArgsDict', 'outputs.AlertAdditionalCondition']]]]] = None,
+            aggregation_interval: pulumi.Input[Optional[_builtins.int]] = None,
+            alert_type: pulumi.Input[Optional[Union[_builtins.str, 'AlertType']]] = None,
+            anomaly_sensitivity: pulumi.Input[Optional[_builtins.float]] = None,
+            anomaly_training_range_days: pulumi.Input[Optional[_builtins.int]] = None,
+            anomaly_trigger: pulumi.Input[Optional[Union[_builtins.str, 'AlertAnomalyTrigger']]] = None,
+            call: pulumi.Input[Optional[_builtins.bool]] = None,
+            chart_id: pulumi.Input[Optional[_builtins.str]] = None,
+            check_period: pulumi.Input[Optional[_builtins.int]] = None,
+            confirmation_period: pulumi.Input[Optional[_builtins.int]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            critical_alert: pulumi.Input[Optional[_builtins.bool]] = None,
+            dashboard_id: pulumi.Input[Optional[_builtins.str]] = None,
+            email: pulumi.Input[Optional[_builtins.bool]] = None,
+            escalation_target: pulumi.Input[Optional[Union['AlertEscalationTargetArgs', 'AlertEscalationTargetArgsDict', 'outputs.AlertEscalationTarget']]] = None,
+            exploration_id: pulumi.Input[Optional[_builtins.str]] = None,
+            incident_cause: pulumi.Input[Optional[_builtins.str]] = None,
+            incident_name: pulumi.Input[Optional[_builtins.str]] = None,
+            incident_per_series: pulumi.Input[Optional[_builtins.bool]] = None,
+            metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            on_missing_data: pulumi.Input[Optional[Union[_builtins.str, 'AlertOnMissingData']]] = None,
+            operator: pulumi.Input[Optional[Union[_builtins.str, 'AlertOperator']]] = None,
+            paused: pulumi.Input[Optional[_builtins.bool]] = None,
+            paused_reason: pulumi.Input[Optional[_builtins.str]] = None,
+            push: pulumi.Input[Optional[_builtins.bool]] = None,
+            query_period: pulumi.Input[Optional[_builtins.int]] = None,
+            recovery_period: pulumi.Input[Optional[_builtins.int]] = None,
+            series_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            series_names_except: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            shown_interval: pulumi.Input[Optional[_builtins.int]] = None,
+            sms: pulumi.Input[Optional[_builtins.bool]] = None,
+            source_mode: pulumi.Input[Optional[Union[_builtins.str, 'AlertSourceMode']]] = None,
+            source_platforms: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            source_variable: pulumi.Input[Optional[_builtins.str]] = None,
+            string_value: pulumi.Input[Optional[_builtins.str]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            value: pulumi.Input[Optional[_builtins.float]] = None,
+            variable_values: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertVariableValueArgs', 'AlertVariableValueArgsDict', 'outputs.AlertVariableValue']]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["additionalConditions"] = additional_conditions
+        __props__["aggregationInterval"] = aggregation_interval
+        __props__["alertType"] = alert_type
+        __props__["anomalySensitivity"] = anomaly_sensitivity
+        __props__["anomalyTrainingRangeDays"] = anomaly_training_range_days
+        __props__["anomalyTrigger"] = anomaly_trigger
+        __props__["call"] = call
+        __props__["chartId"] = chart_id
+        __props__["checkPeriod"] = check_period
+        __props__["confirmationPeriod"] = confirmation_period
+        __props__["createdAt"] = created_at
+        __props__["criticalAlert"] = critical_alert
+        __props__["dashboardId"] = dashboard_id
+        __props__["email"] = email
+        __props__["escalationTarget"] = escalation_target
+        __props__["explorationId"] = exploration_id
+        __props__["incidentCause"] = incident_cause
+        __props__["incidentName"] = incident_name
+        __props__["incidentPerSeries"] = incident_per_series
+        __props__["metadata"] = metadata
+        __props__["name"] = name
+        __props__["onMissingData"] = on_missing_data
+        __props__["operator"] = operator
+        __props__["paused"] = paused
+        __props__["pausedReason"] = paused_reason
+        __props__["push"] = push
+        __props__["queryPeriod"] = query_period
+        __props__["recoveryPeriod"] = recovery_period
+        __props__["seriesNames"] = series_names
+        __props__["seriesNamesExcept"] = series_names_except
+        __props__["shownInterval"] = shown_interval
+        __props__["sms"] = sms
+        __props__["sourceMode"] = source_mode
+        __props__["sourcePlatforms"] = source_platforms
+        __props__["sourceVariable"] = source_variable
+        __props__["stringValue"] = string_value
+        __props__["teamId"] = team_id
+        __props__["updatedAt"] = updated_at
+        __props__["value"] = value
+        __props__["variableValues"] = variable_values
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/alert:Alert', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="additionalConditions")
     def additional_conditions(self) -> pulumi.Output[Sequence['outputs.AlertAdditionalCondition']]:

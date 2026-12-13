@@ -216,6 +216,12 @@ func (SourceAwsAccountState) ElementType() reflect.Type {
 	return reflect.TypeOf((*sourceAwsAccountState)(nil)).Elem()
 }
 
+// SourceAwsAccountExists checks whether an existing SourceAwsAccount resource with the given ID exists.
+func SourceAwsAccountExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SourceAwsAccountState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/sourceAwsAccount:SourceAwsAccount", id, state, "", opts...)
+}
+
 type sourceAwsAccountArgs struct {
 	// Better Stack's own ID for an AWS account that another 'aws' source in your organization connected, to reuse that connection. Better Stack's ID differs from the 12-digit AWS account ID. At least one of `awsRoleArn` or `awsAccountId` must be configured. Better Stack never returns it, so Pulumi keeps the value you set.
 	AwsAccountId *string `pulumi:"awsAccountId"`

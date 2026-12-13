@@ -167,6 +167,12 @@ func (ReservedIpState) ElementType() reflect.Type {
 	return reflect.TypeOf((*reservedIpState)(nil)).Elem()
 }
 
+// ReservedIpExists checks whether an existing ReservedIp resource with the given ID exists.
+func ReservedIpExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ReservedIpState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/reservedIp:ReservedIp", id, state, "", opts...)
+}
+
 type reservedIpArgs struct {
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. Set it to an empty object to remove them all.
 	Metadata map[string]string `pulumi:"metadata"`

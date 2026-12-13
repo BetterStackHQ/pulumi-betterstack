@@ -198,6 +198,12 @@ func (ExtractedMetricState) ElementType() reflect.Type {
 	return reflect.TypeOf((*extractedMetricState)(nil)).Elem()
 }
 
+// ExtractedMetricExists checks whether an existing ExtractedMetric resource with the given ID exists.
+func ExtractedMetricExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ExtractedMetricState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/extractedMetric:ExtractedMetric", id, state, "", opts...)
+}
+
 type extractedMetricArgs struct {
 	// Aggregations to precompute, 'avg', 'count', 'uniq', 'max', 'min', 'sum' or 'histogram'. An empty array makes this a label rather than a metric.
 	Aggregations []string `pulumi:"aggregations"`

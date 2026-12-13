@@ -198,6 +198,12 @@ func (OtlpState) ElementType() reflect.Type {
 	return reflect.TypeOf((*otlpState)(nil)).Elem()
 }
 
+// OtlpExists checks whether an existing Otlp resource with the given ID exists.
+func OtlpExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *OtlpState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/otlp:Otlp", id, state, "", opts...)
+}
+
 type otlpArgs struct {
 	// The base URL of your OTLP receiver over HTTP, such as `https://otlp.example.com`. We add `/v1/metrics` unless the URL already ends with it. Must use 'https' and have up to 2048 characters. Can't include credentials, a query string or a fragment. An IP address in a private, loopback, link-local or multicast range is refused.
 	Endpoint string `pulumi:"endpoint"`

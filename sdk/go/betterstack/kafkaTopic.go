@@ -182,6 +182,12 @@ func (KafkaTopicState) ElementType() reflect.Type {
 	return reflect.TypeOf((*kafkaTopicState)(nil)).Elem()
 }
 
+// KafkaTopicExists checks whether an existing KafkaTopic resource with the given ID exists.
+func KafkaTopicExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *KafkaTopicState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/kafkaTopic:KafkaTopic", id, state, "", opts...)
+}
+
 type kafkaTopicArgs struct {
 	// How Kafka removes old messages. 'delete': Deletes messages older than the retention time or past the retention size. 'compact': Keeps only the latest message for each key. 'compact_delete': Keeps only the latest message for each key, and also deletes messages past retention. Kafka calls it `compact,delete`.
 	CleanupPolicy *string `pulumi:"cleanupPolicy"`

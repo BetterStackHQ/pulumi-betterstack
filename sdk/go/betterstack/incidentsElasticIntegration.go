@@ -233,6 +233,12 @@ func (IncidentsElasticIntegrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*incidentsElasticIntegrationState)(nil)).Elem()
 }
 
+// IncidentsElasticIntegrationExists checks whether an existing IncidentsElasticIntegration resource with the given ID exists.
+func IncidentsElasticIntegrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IncidentsElasticIntegrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/incidentsElasticIntegration:IncidentsElasticIntegration", id, state, "", opts...)
+}
+
 type incidentsElasticIntegrationArgs struct {
 	// Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Call *bool `pulumi:"call"`

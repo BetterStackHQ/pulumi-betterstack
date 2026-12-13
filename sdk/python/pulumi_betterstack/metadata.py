@@ -493,6 +493,26 @@ class Metadata(pulumi.CustomResource):
         __props__.__dict__["values"] = values
         return Metadata(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            key: pulumi.Input[Optional[_builtins.str]] = None,
+            mode: pulumi.Input[Optional[Union[_builtins.str, 'MetadataMode']]] = None,
+            owner_id: pulumi.Input[Optional[_builtins.str]] = None,
+            owner_type: pulumi.Input[Optional[_builtins.str]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            team_name: pulumi.Input[Optional[_builtins.str]] = None,
+            values: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MetadataValueArgs', 'MetadataValueArgsDict', 'outputs.MetadataValue']]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["key"] = key
+        __props__["mode"] = mode
+        __props__["ownerId"] = owner_id
+        __props__["ownerType"] = owner_type
+        __props__["teamId"] = team_id
+        __props__["teamName"] = team_name
+        __props__["values"] = values
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/metadata:Metadata', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter
     def key(self) -> pulumi.Output[_builtins.str]:

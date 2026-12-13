@@ -927,6 +927,52 @@ class CollectorTarget(pulumi.CustomResource):
         __props__.__dict__["username"] = username
         return CollectorTarget(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            annotations: pulumi.Input[Optional[Union['CollectorTargetAnnotationsArgs', 'CollectorTargetAnnotationsArgsDict', 'outputs.CollectorTargetAnnotations']]] = None,
+            api_key: pulumi.Input[Optional[_builtins.str]] = None,
+            collector_id: pulumi.Input[Optional[_builtins.str]] = None,
+            container: pulumi.Input[Optional[_builtins.str]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+            host: pulumi.Input[Optional[_builtins.str]] = None,
+            kind: pulumi.Input[Optional[Union[_builtins.str, 'CollectorTargetKind']]] = None,
+            listen_ip: pulumi.Input[Optional[_builtins.str]] = None,
+            password: pulumi.Input[Optional[_builtins.str]] = None,
+            port: pulumi.Input[Optional[_builtins.int]] = None,
+            scheme: pulumi.Input[Optional[Union[_builtins.str, 'CollectorTargetScheme']]] = None,
+            service: pulumi.Input[Optional[_builtins.str]] = None,
+            ssl_mode: pulumi.Input[Optional[Union[_builtins.str, 'CollectorTargetSslMode']]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            tls: pulumi.Input[Optional[Union[_builtins.str, 'CollectorTargetTls']]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            username: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["annotations"] = annotations
+        __props__["apiKey"] = api_key
+        __props__["collectorId"] = collector_id
+        __props__["container"] = container
+        __props__["createdAt"] = created_at
+        __props__["enabled"] = enabled
+        __props__["endpoint"] = endpoint
+        __props__["host"] = host
+        __props__["kind"] = kind
+        __props__["listenIp"] = listen_ip
+        __props__["password"] = password
+        __props__["port"] = port
+        __props__["scheme"] = scheme
+        __props__["service"] = service
+        __props__["sslMode"] = ssl_mode
+        __props__["status"] = status
+        __props__["teamId"] = team_id
+        __props__["tls"] = tls
+        __props__["updatedAt"] = updated_at
+        __props__["username"] = username
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/collectorTarget:CollectorTarget', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter
     def annotations(self) -> pulumi.Output['outputs.CollectorTargetAnnotations']:

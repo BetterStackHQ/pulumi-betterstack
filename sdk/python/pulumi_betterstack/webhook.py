@@ -429,6 +429,30 @@ class Webhook(pulumi.CustomResource):
         __props__.__dict__["webhook_types"] = webhook_types
         return Webhook(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            failed_deliveries: pulumi.Input[Optional[_builtins.int]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            secret: pulumi.Input[Optional[_builtins.str]] = None,
+            status: pulumi.Input[Optional[Union[_builtins.str, 'WebhookStatus']]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            url: pulumi.Input[Optional[_builtins.str]] = None,
+            webhook_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["createdAt"] = created_at
+        __props__["failedDeliveries"] = failed_deliveries
+        __props__["name"] = name
+        __props__["secret"] = secret
+        __props__["status"] = status
+        __props__["teamId"] = team_id
+        __props__["updatedAt"] = updated_at
+        __props__["url"] = url
+        __props__["webhookTypes"] = webhook_types
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/webhook:Webhook', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="createdAt")
     def created_at(self) -> pulumi.Output[_builtins.str]:

@@ -186,6 +186,12 @@ func (SeverityState) ElementType() reflect.Type {
 	return reflect.TypeOf((*severityState)(nil)).Elem()
 }
 
+// SeverityExists checks whether an existing Severity resource with the given ID exists.
+func SeverityExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SeverityState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/severity:Severity", id, state, "", opts...)
+}
+
 type severityArgs struct {
 	// Whether escalation policy steps with this severity alert people by phone call. Each person can override this in their own notification settings. Defaults to false.
 	Call *bool `pulumi:"call"`

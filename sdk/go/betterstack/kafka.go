@@ -271,6 +271,12 @@ func (KafkaState) ElementType() reflect.Type {
 	return reflect.TypeOf((*kafkaState)(nil)).Elem()
 }
 
+// KafkaExists checks whether an existing Kafka resource with the given ID exists.
+func KafkaExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *KafkaState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/kafka:Kafka", id, state, "", opts...)
+}
+
 type kafkaArgs struct {
 	// The number of brokers, '1' for development or '3' to keep the cluster running when a broker fails. Can't be changed after the cluster is created.
 	BrokerCount *int `pulumi:"brokerCount"`

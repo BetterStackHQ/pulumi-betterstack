@@ -233,6 +233,12 @@ func (IncidentsAwsCloudWatchIntegrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*incidentsAwsCloudWatchIntegrationState)(nil)).Elem()
 }
 
+// IncidentsAwsCloudWatchIntegrationExists checks whether an existing IncidentsAwsCloudWatchIntegration resource with the given ID exists.
+func IncidentsAwsCloudWatchIntegrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IncidentsAwsCloudWatchIntegrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/incidentsAwsCloudWatchIntegration:IncidentsAwsCloudWatchIntegration", id, state, "", opts...)
+}
+
 type incidentsAwsCloudWatchIntegrationArgs struct {
 	// Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Call *bool `pulumi:"call"`

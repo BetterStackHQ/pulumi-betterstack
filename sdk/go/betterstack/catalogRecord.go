@@ -241,6 +241,12 @@ func (CatalogRecordState) ElementType() reflect.Type {
 	return reflect.TypeOf((*catalogRecordState)(nil)).Elem()
 }
 
+// CatalogRecordExists checks whether an existing CatalogRecord resource with the given ID exists.
+func CatalogRecordExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CatalogRecordState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/catalogRecord:CatalogRecord", id, state, "", opts...)
+}
+
 type catalogRecordArgs struct {
 	// The record's values, one entry per attribute that has values. Each entry sets one catalog attribute, by ID or name, to one or more values. Required on create and update, and an update replaces all of them.
 	Attributes []CatalogRecordAttribute `pulumi:"attributes"`

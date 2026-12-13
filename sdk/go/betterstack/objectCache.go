@@ -254,6 +254,12 @@ func (ObjectCacheState) ElementType() reflect.Type {
 	return reflect.TypeOf((*objectCacheState)(nil)).Elem()
 }
 
+// ObjectCacheExists checks whether an existing ObjectCache resource with the given ID exists.
+func ObjectCacheExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ObjectCacheState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/objectCache:ObjectCache", id, state, "", opts...)
+}
+
 type objectCacheArgs struct {
 	// The buckets to serve, from 1 to 20. Each bucket maps a bucket name to a bucket at your storage provider, with its keys. We never return the keys.
 	Buckets []ObjectCacheBucketSummary `pulumi:"buckets"`

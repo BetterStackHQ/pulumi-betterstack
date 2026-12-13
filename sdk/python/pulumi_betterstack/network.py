@@ -351,6 +351,24 @@ class Network(pulumi.CustomResource):
         __props__.__dict__["updated_at"] = updated_at
         return Network(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            ip_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+            ip_prefix_length: pulumi.Input[Optional[_builtins.int]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["createdAt"] = created_at
+        __props__["ipPrefix"] = ip_prefix
+        __props__["ipPrefixLength"] = ip_prefix_length
+        __props__["name"] = name
+        __props__["teamId"] = team_id
+        __props__["updatedAt"] = updated_at
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/network:Network', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="createdAt")
     def created_at(self) -> pulumi.Output[_builtins.str]:

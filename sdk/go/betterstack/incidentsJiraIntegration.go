@@ -147,6 +147,12 @@ func (IncidentsJiraIntegrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*incidentsJiraIntegrationState)(nil)).Elem()
 }
 
+// IncidentsJiraIntegrationExists checks whether an existing IncidentsJiraIntegration resource with the given ID exists.
+func IncidentsJiraIntegrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IncidentsJiraIntegrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/incidentsJiraIntegration:IncidentsJiraIntegration", id, state, "", opts...)
+}
+
 type incidentsJiraIntegrationArgs struct {
 	// Whether to create a Jira issue for every incident automatically. Defaults to false.
 	AutomaticIssueCreation *bool `pulumi:"automaticIssueCreation"`

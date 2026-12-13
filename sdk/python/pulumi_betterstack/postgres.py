@@ -1079,6 +1079,74 @@ class Postgres(pulumi.CustomResource):
         __props__.__dict__["work_mem_mb"] = work_mem_mb
         return Postgres(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            available_engine_versions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            database: pulumi.Input[Optional[_builtins.str]] = None,
+            databases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+            endpoint: pulumi.Input[Optional[Union['PostgresEndpointArgs', 'PostgresEndpointArgsDict', 'outputs.PostgresEndpoint']]] = None,
+            engine_patch_version: pulumi.Input[Optional[_builtins.str]] = None,
+            engine_version: pulumi.Input[Optional[_builtins.str]] = None,
+            firewall_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            idle_in_transaction_session_timeout: pulumi.Input[Optional[_builtins.int]] = None,
+            latest_snapshot_at: pulumi.Input[Optional[_builtins.str]] = None,
+            log_min_duration_statement: pulumi.Input[Optional[_builtins.int]] = None,
+            max_connections: pulumi.Input[Optional[_builtins.int]] = None,
+            max_pooled_connections: pulumi.Input[Optional[_builtins.int]] = None,
+            members: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PostgresMemberArgs', 'PostgresMemberArgsDict', 'outputs.PostgresMember']]]]] = None,
+            metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            public_access: pulumi.Input[Optional[_builtins.bool]] = None,
+            read_only: pulumi.Input[Optional[_builtins.bool]] = None,
+            replica_count: pulumi.Input[Optional[_builtins.int]] = None,
+            statement_timeout: pulumi.Input[Optional[_builtins.int]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            status_message: pulumi.Input[Optional[_builtins.str]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            term: pulumi.Input[Optional[Union[_builtins.str, 'PostgresTerm']]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            usable_storage_gb: pulumi.Input[Optional[_builtins.int]] = None,
+            users: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PostgresUserSummaryArgs', 'PostgresUserSummaryArgsDict', 'outputs.PostgresUserSummary']]]]] = None,
+            work_mem_mb: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["availableEngineVersions"] = available_engine_versions
+        __props__["createdAt"] = created_at
+        __props__["database"] = database
+        __props__["databases"] = databases
+        __props__["deletionProtection"] = deletion_protection
+        __props__["endpoint"] = endpoint
+        __props__["enginePatchVersion"] = engine_patch_version
+        __props__["engineVersion"] = engine_version
+        __props__["firewallIds"] = firewall_ids
+        __props__["idleInTransactionSessionTimeout"] = idle_in_transaction_session_timeout
+        __props__["latestSnapshotAt"] = latest_snapshot_at
+        __props__["logMinDurationStatement"] = log_min_duration_statement
+        __props__["maxConnections"] = max_connections
+        __props__["maxPooledConnections"] = max_pooled_connections
+        __props__["members"] = members
+        __props__["metadata"] = metadata
+        __props__["name"] = name
+        __props__["networkIds"] = network_ids
+        __props__["publicAccess"] = public_access
+        __props__["readOnly"] = read_only
+        __props__["replicaCount"] = replica_count
+        __props__["statementTimeout"] = statement_timeout
+        __props__["status"] = status
+        __props__["statusMessage"] = status_message
+        __props__["teamId"] = team_id
+        __props__["term"] = term
+        __props__["type"] = type
+        __props__["updatedAt"] = updated_at
+        __props__["usableStorageGb"] = usable_storage_gb
+        __props__["users"] = users
+        __props__["workMemMb"] = work_mem_mb
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/postgres:Postgres', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="availableEngineVersions")
     def available_engine_versions(self) -> pulumi.Output[Sequence[_builtins.str]]:

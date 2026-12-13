@@ -1403,6 +1403,84 @@ class Application(pulumi.CustomResource):
         __props__.__dict__["web_events_retention"] = web_events_retention
         return Application(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            ai_prompt_template: pulumi.Input[Optional[_builtins.str]] = None,
+            application_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            code_mapping_source_root: pulumi.Input[Optional[_builtins.str]] = None,
+            code_mapping_stack_root: pulumi.Input[Optional[_builtins.str]] = None,
+            correlate_with_source_id: pulumi.Input[Optional[_builtins.str]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            custom_bucket: pulumi.Input[Optional[Union['ApplicationCustomBucketArgs', 'ApplicationCustomBucketArgsDict', 'outputs.ApplicationCustomBucket']]] = None,
+            data_region: pulumi.Input[Optional[_builtins.str]] = None,
+            deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+            dsn: pulumi.Input[Optional[_builtins.str]] = None,
+            errors_retention: pulumi.Input[Optional[_builtins.int]] = None,
+            github_repository_name: pulumi.Input[Optional[_builtins.str]] = None,
+            gitlab_repository_name: pulumi.Input[Optional[_builtins.str]] = None,
+            ingesting_host: pulumi.Input[Optional[_builtins.str]] = None,
+            ingesting_paused: pulumi.Input[Optional[_builtins.bool]] = None,
+            js_tag_configuration: pulumi.Input[Optional[Union['ApplicationJsTagConfigurationArgs', 'ApplicationJsTagConfigurationArgsDict', 'outputs.ApplicationJsTagConfiguration']]] = None,
+            js_tag_own_domain_status: pulumi.Input[Optional[_builtins.str]] = None,
+            js_tag_token: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            parent_source_id: pulumi.Input[Optional[_builtins.str]] = None,
+            platform: pulumi.Input[Optional[Union[_builtins.str, 'ApplicationPlatform']]] = None,
+            query_collections: pulumi.Input[Optional[Union['ApplicationQueryCollectionsArgs', 'ApplicationQueryCollectionsArgsDict', 'outputs.ApplicationQueryCollections']]] = None,
+            replays_retention: pulumi.Input[Optional[_builtins.int]] = None,
+            source_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            spike_protection_baseline_multiplier: pulumi.Input[Optional[_builtins.int]] = None,
+            table_name: pulumi.Input[Optional[_builtins.str]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            team_name: pulumi.Input[Optional[_builtins.str]] = None,
+            token: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            vrl_transformation_exceptions: pulumi.Input[Optional[_builtins.str]] = None,
+            vrl_transformation_logs: pulumi.Input[Optional[_builtins.str]] = None,
+            vrl_transformation_replays: pulumi.Input[Optional[_builtins.str]] = None,
+            vrl_transformation_spans: pulumi.Input[Optional[_builtins.str]] = None,
+            vrl_transformation_web_events: pulumi.Input[Optional[_builtins.str]] = None,
+            web_events_retention: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["aiPromptTemplate"] = ai_prompt_template
+        __props__["applicationGroupId"] = application_group_id
+        __props__["codeMappingSourceRoot"] = code_mapping_source_root
+        __props__["codeMappingStackRoot"] = code_mapping_stack_root
+        __props__["correlateWithSourceId"] = correlate_with_source_id
+        __props__["createdAt"] = created_at
+        __props__["customBucket"] = custom_bucket
+        __props__["dataRegion"] = data_region
+        __props__["deletionProtection"] = deletion_protection
+        __props__["dsn"] = dsn
+        __props__["errorsRetention"] = errors_retention
+        __props__["githubRepositoryName"] = github_repository_name
+        __props__["gitlabRepositoryName"] = gitlab_repository_name
+        __props__["ingestingHost"] = ingesting_host
+        __props__["ingestingPaused"] = ingesting_paused
+        __props__["jsTagConfiguration"] = js_tag_configuration
+        __props__["jsTagOwnDomainStatus"] = js_tag_own_domain_status
+        __props__["jsTagToken"] = js_tag_token
+        __props__["name"] = name
+        __props__["parentSourceId"] = parent_source_id
+        __props__["platform"] = platform
+        __props__["queryCollections"] = query_collections
+        __props__["replaysRetention"] = replays_retention
+        __props__["sourceTypes"] = source_types
+        __props__["spikeProtectionBaselineMultiplier"] = spike_protection_baseline_multiplier
+        __props__["tableName"] = table_name
+        __props__["teamId"] = team_id
+        __props__["teamName"] = team_name
+        __props__["token"] = token
+        __props__["updatedAt"] = updated_at
+        __props__["vrlTransformationExceptions"] = vrl_transformation_exceptions
+        __props__["vrlTransformationLogs"] = vrl_transformation_logs
+        __props__["vrlTransformationReplays"] = vrl_transformation_replays
+        __props__["vrlTransformationSpans"] = vrl_transformation_spans
+        __props__["vrlTransformationWebEvents"] = vrl_transformation_web_events
+        __props__["webEventsRetention"] = web_events_retention
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/application:Application', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="aiPromptTemplate")
     def ai_prompt_template(self) -> pulumi.Output[_builtins.str]:

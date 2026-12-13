@@ -928,6 +928,68 @@ class Kafka(pulumi.CustomResource):
         __props__.__dict__["users"] = users
         return Kafka(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            available_engine_versions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            broker_count: pulumi.Input[Optional[_builtins.int]] = None,
+            brokers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['KafkaBrokerArgs', 'KafkaBrokerArgsDict', 'outputs.KafkaBroker']]]]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+            endpoint: pulumi.Input[Optional[Union['KafkaEndpointArgs', 'KafkaEndpointArgsDict', 'outputs.KafkaEndpoint']]] = None,
+            engine_patch_version: pulumi.Input[Optional[_builtins.str]] = None,
+            engine_version: pulumi.Input[Optional[_builtins.str]] = None,
+            firewall_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            max_partitions: pulumi.Input[Optional[_builtins.int]] = None,
+            metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            min_insync_replicas: pulumi.Input[Optional[_builtins.int]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            partition_count: pulumi.Input[Optional[_builtins.int]] = None,
+            public_access: pulumi.Input[Optional[_builtins.bool]] = None,
+            replication_factor: pulumi.Input[Optional[_builtins.int]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            status_message: pulumi.Input[Optional[_builtins.str]] = None,
+            storage_budget_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+            storage_budget_used_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            term: pulumi.Input[Optional[Union[_builtins.str, 'KafkaTerm']]] = None,
+            topics: pulumi.Input[Optional[Sequence[pulumi.Input[Union['KafkaTopicSummaryArgs', 'KafkaTopicSummaryArgsDict', 'outputs.KafkaTopicSummary']]]]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            usable_storage_gb: pulumi.Input[Optional[_builtins.int]] = None,
+            users: pulumi.Input[Optional[Sequence[pulumi.Input[Union['KafkaUserSummaryArgs', 'KafkaUserSummaryArgsDict', 'outputs.KafkaUserSummary']]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["availableEngineVersions"] = available_engine_versions
+        __props__["brokerCount"] = broker_count
+        __props__["brokers"] = brokers
+        __props__["createdAt"] = created_at
+        __props__["deletionProtection"] = deletion_protection
+        __props__["endpoint"] = endpoint
+        __props__["enginePatchVersion"] = engine_patch_version
+        __props__["engineVersion"] = engine_version
+        __props__["firewallIds"] = firewall_ids
+        __props__["maxPartitions"] = max_partitions
+        __props__["metadata"] = metadata
+        __props__["minInsyncReplicas"] = min_insync_replicas
+        __props__["name"] = name
+        __props__["networkIds"] = network_ids
+        __props__["partitionCount"] = partition_count
+        __props__["publicAccess"] = public_access
+        __props__["replicationFactor"] = replication_factor
+        __props__["status"] = status
+        __props__["statusMessage"] = status_message
+        __props__["storageBudgetBytes"] = storage_budget_bytes
+        __props__["storageBudgetUsedBytes"] = storage_budget_used_bytes
+        __props__["teamId"] = team_id
+        __props__["term"] = term
+        __props__["topics"] = topics
+        __props__["type"] = type
+        __props__["updatedAt"] = updated_at
+        __props__["usableStorageGb"] = usable_storage_gb
+        __props__["users"] = users
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/kafka:Kafka', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="availableEngineVersions")
     def available_engine_versions(self) -> pulumi.Output[Sequence[_builtins.str]]:

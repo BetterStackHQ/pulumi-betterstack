@@ -571,6 +571,40 @@ class Otlp(pulumi.CustomResource):
         __props__.__dict__["updated_at"] = updated_at
         return Otlp(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+            header_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            last_delivered_at: pulumi.Input[Optional[_builtins.str]] = None,
+            last_error: pulumi.Input[Optional[_builtins.str]] = None,
+            last_error_at: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            paused_reason: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            status: pulumi.Input[Optional[Union[_builtins.str, 'OtlpStatus']]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            temporality: pulumi.Input[Optional[Union[_builtins.str, 'OtlpTemporality']]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["createdAt"] = created_at
+        __props__["endpoint"] = endpoint
+        __props__["headerNames"] = header_names
+        __props__["headers"] = headers
+        __props__["lastDeliveredAt"] = last_delivered_at
+        __props__["lastError"] = last_error
+        __props__["lastErrorAt"] = last_error_at
+        __props__["name"] = name
+        __props__["pausedReason"] = paused_reason
+        __props__["resourceTypes"] = resource_types
+        __props__["status"] = status
+        __props__["teamId"] = team_id
+        __props__["temporality"] = temporality
+        __props__["updatedAt"] = updated_at
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/otlp:Otlp', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="createdAt")
     def created_at(self) -> pulumi.Output[_builtins.str]:

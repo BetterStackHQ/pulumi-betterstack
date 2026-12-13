@@ -371,6 +371,24 @@ class IncidentsSplunkOnCallIntegration(pulumi.CustomResource):
         __props__.__dict__["url"] = url
         return IncidentsSplunkOnCallIntegration(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            notify_alongside_primary_responder: pulumi.Input[Optional[_builtins.bool]] = None,
+            paused: pulumi.Input[Optional[_builtins.bool]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            team_name: pulumi.Input[Optional[_builtins.str]] = None,
+            url: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["name"] = name
+        __props__["notifyAlongsidePrimaryResponder"] = notify_alongside_primary_responder
+        __props__["paused"] = paused
+        __props__["teamId"] = team_id
+        __props__["teamName"] = team_name
+        __props__["url"] = url
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/incidentsSplunkOnCallIntegration:IncidentsSplunkOnCallIntegration', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Output[Optional[_builtins.str]]:

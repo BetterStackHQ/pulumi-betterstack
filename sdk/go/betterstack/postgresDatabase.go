@@ -136,6 +136,12 @@ func (PostgresDatabaseState) ElementType() reflect.Type {
 	return reflect.TypeOf((*postgresDatabaseState)(nil)).Elem()
 }
 
+// PostgresDatabaseExists checks whether an existing PostgresDatabase resource with the given ID exists.
+func PostgresDatabaseExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PostgresDatabaseState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/postgresDatabase:PostgresDatabase", id, state, "", opts...)
+}
+
 type postgresDatabaseArgs struct {
 	// Whether destroying or replacing this postgres database is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`

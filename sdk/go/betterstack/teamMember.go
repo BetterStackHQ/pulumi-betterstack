@@ -220,6 +220,12 @@ func (TeamMemberState) ElementType() reflect.Type {
 	return reflect.TypeOf((*teamMemberState)(nil)).Elem()
 }
 
+// TeamMemberExists checks whether an existing TeamMember resource with the given ID exists.
+func TeamMemberExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TeamMemberState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/teamMember:TeamMember", id, state, "", opts...)
+}
+
 type teamMemberArgs struct {
 	// Whether destroying or replacing this team member is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`

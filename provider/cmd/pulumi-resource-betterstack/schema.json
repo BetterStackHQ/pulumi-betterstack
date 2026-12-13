@@ -1,5 +1,5 @@
 {
-    "version": "3.0.0",
+    "version": "3.1.0",
     "name": "betterstack",
     "displayName": "Better Stack",
     "description": "A Pulumi package for managing Cloud, errors, incidents and telemetry resources in Better Stack.",
@@ -1404,11 +1404,11 @@
                 },
                 "sourceVariable": {
                     "type": "string",
-                    "description": "The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to 'source'.\n"
+                    "description": "The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source'.\n"
                 },
                 "sqlQuery": {
                     "type": "string",
-                    "description": "The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and \u003cspan pulumi-lang-nodejs=\"`funnelQuery`\" pulumi-lang-dotnet=\"`FunnelQuery`\" pulumi-lang-go=\"`funnelQuery`\" pulumi-lang-python=\"`funnel_query`\" pulumi-lang-yaml=\"`funnelQuery`\" pulumi-lang-java=\"`funnelQuery`\" pulumi-lang-hcl=\"`funnel_query`\"\u003e`funnelQuery`\u003c/span\u003e queries.\n"
+                    "description": "The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and \u003cspan pulumi-lang-nodejs=\"`funnelQuery`\" pulumi-lang-dotnet=\"`FunnelQuery`\" pulumi-lang-go=\"`funnelQuery`\" pulumi-lang-python=\"`funnel_query`\" pulumi-lang-yaml=\"`funnelQuery`\" pulumi-lang-java=\"`funnelQuery`\" pulumi-lang-hcl=\"`funnel_query`\"\u003e`funnelQuery`\u003c/span\u003e queries. The sources it names are returned by source ID and type, such as `{{source:123:logs}}`.\n"
                 },
                 "staticText": {
                     "type": "string",
@@ -4149,11 +4149,11 @@
                 },
                 "sourceVariable": {
                     "type": "string",
-                    "description": "The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to 'source' on create.\n"
+                    "description": "The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source' on create.\n"
                 },
                 "sqlQuery": {
                     "type": "string",
-                    "description": "The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and \u003cspan pulumi-lang-nodejs=\"`funnelQuery`\" pulumi-lang-dotnet=\"`FunnelQuery`\" pulumi-lang-go=\"`funnelQuery`\" pulumi-lang-python=\"`funnel_query`\" pulumi-lang-yaml=\"`funnelQuery`\" pulumi-lang-java=\"`funnelQuery`\" pulumi-lang-hcl=\"`funnel_query`\"\u003e`funnelQuery`\u003c/span\u003e queries, and omitted when not set. Read-only except for 'sql_expression'.\n"
+                    "description": "The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and \u003cspan pulumi-lang-nodejs=\"`funnelQuery`\" pulumi-lang-dotnet=\"`FunnelQuery`\" pulumi-lang-go=\"`funnelQuery`\" pulumi-lang-python=\"`funnel_query`\" pulumi-lang-yaml=\"`funnelQuery`\" pulumi-lang-java=\"`funnelQuery`\" pulumi-lang-hcl=\"`funnel_query`\"\u003e`funnelQuery`\u003c/span\u003e queries, and omitted when not set. Read-only except for 'sql_expression'. The sources it names are returned by source ID and type, such as `{{source:123:logs}}`.\n"
                 },
                 "staticText": {
                     "type": "string",
@@ -12324,11 +12324,11 @@
                 },
                 "sourceVariable": {
                     "type": "string",
-                    "description": "The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to 'source'.\n"
+                    "description": "The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source'.\n"
                 },
                 "sqlQuery": {
                     "type": "string",
-                    "description": "The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and \u003cspan pulumi-lang-nodejs=\"`funnelQuery`\" pulumi-lang-dotnet=\"`FunnelQuery`\" pulumi-lang-go=\"`funnelQuery`\" pulumi-lang-python=\"`funnel_query`\" pulumi-lang-yaml=\"`funnelQuery`\" pulumi-lang-java=\"`funnelQuery`\" pulumi-lang-hcl=\"`funnel_query`\"\u003e`funnelQuery`\u003c/span\u003e queries.\n"
+                    "description": "The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and \u003cspan pulumi-lang-nodejs=\"`funnelQuery`\" pulumi-lang-dotnet=\"`FunnelQuery`\" pulumi-lang-go=\"`funnelQuery`\" pulumi-lang-python=\"`funnel_query`\" pulumi-lang-yaml=\"`funnelQuery`\" pulumi-lang-java=\"`funnelQuery`\" pulumi-lang-hcl=\"`funnel_query`\"\u003e`funnelQuery`\u003c/span\u003e queries. The sources it names are returned by source ID and type, such as `{{source:123:logs}}`.\n"
                 },
                 "staticText": {
                     "type": "string",
@@ -15137,11 +15137,11 @@
                 },
                 "sourceVariable": {
                     "type": "string",
-                    "description": "The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to 'source' on create.\n"
+                    "description": "The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source' on create.\n"
                 },
                 "sqlQuery": {
                     "type": "string",
-                    "description": "The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and \u003cspan pulumi-lang-nodejs=\"`funnelQuery`\" pulumi-lang-dotnet=\"`FunnelQuery`\" pulumi-lang-go=\"`funnelQuery`\" pulumi-lang-python=\"`funnel_query`\" pulumi-lang-yaml=\"`funnelQuery`\" pulumi-lang-java=\"`funnelQuery`\" pulumi-lang-hcl=\"`funnel_query`\"\u003e`funnelQuery`\u003c/span\u003e queries, and omitted when not set. Read-only except for 'sql_expression'.\n"
+                    "description": "The SQL the query runs. Present for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and \u003cspan pulumi-lang-nodejs=\"`funnelQuery`\" pulumi-lang-dotnet=\"`FunnelQuery`\" pulumi-lang-go=\"`funnelQuery`\" pulumi-lang-python=\"`funnel_query`\" pulumi-lang-yaml=\"`funnelQuery`\" pulumi-lang-java=\"`funnelQuery`\" pulumi-lang-hcl=\"`funnel_query`\"\u003e`funnelQuery`\u003c/span\u003e queries, and omitted when not set. Read-only except for 'sql_expression'. The sources it names are returned by source ID and type, such as `{{source:123:logs}}`.\n"
                 },
                 "staticText": {
                     "type": "string",

@@ -160,6 +160,12 @@ func (ScheduledSnapshotState) ElementType() reflect.Type {
 	return reflect.TypeOf((*scheduledSnapshotState)(nil)).Elem()
 }
 
+// ScheduledSnapshotExists checks whether an existing ScheduledSnapshot resource with the given ID exists.
+func ScheduledSnapshotExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ScheduledSnapshotState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/scheduledSnapshot:ScheduledSnapshot", id, state, "", opts...)
+}
+
 type scheduledSnapshotArgs struct {
 	// How often we create a snapshot. A monthly schedule runs on the same day each month. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency string `pulumi:"frequency"`

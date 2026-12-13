@@ -168,6 +168,12 @@ func (IncidentsSplunkOnCallIntegrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*incidentsSplunkOnCallIntegrationState)(nil)).Elem()
 }
 
+// IncidentsSplunkOnCallIntegrationExists checks whether an existing IncidentsSplunkOnCallIntegration resource with the given ID exists.
+func IncidentsSplunkOnCallIntegrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IncidentsSplunkOnCallIntegrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/incidentsSplunkOnCallIntegration:IncidentsSplunkOnCallIntegration", id, state, "", opts...)
+}
+
 type incidentsSplunkOnCallIntegrationArgs struct {
 	// Integration name.
 	Name *string `pulumi:"name"`

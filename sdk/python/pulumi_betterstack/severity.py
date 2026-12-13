@@ -509,6 +509,30 @@ class Severity(pulumi.CustomResource):
         __props__.__dict__["team_name"] = team_name
         return Severity(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            call: pulumi.Input[Optional[_builtins.bool]] = None,
+            critical_alert: pulumi.Input[Optional[_builtins.bool]] = None,
+            email: pulumi.Input[Optional[_builtins.bool]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            push: pulumi.Input[Optional[_builtins.bool]] = None,
+            severity_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            sms: pulumi.Input[Optional[_builtins.bool]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            team_name: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["call"] = call
+        __props__["criticalAlert"] = critical_alert
+        __props__["email"] = email
+        __props__["name"] = name
+        __props__["push"] = push
+        __props__["severityGroupId"] = severity_group_id
+        __props__["sms"] = sms
+        __props__["teamId"] = team_id
+        __props__["teamName"] = team_name
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/severity:Severity', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter
     def call(self) -> pulumi.Output[_builtins.bool]:

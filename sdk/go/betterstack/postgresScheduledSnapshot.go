@@ -144,6 +144,12 @@ func (PostgresScheduledSnapshotState) ElementType() reflect.Type {
 	return reflect.TypeOf((*postgresScheduledSnapshotState)(nil)).Elem()
 }
 
+// PostgresScheduledSnapshotExists checks whether an existing PostgresScheduledSnapshot resource with the given ID exists.
+func PostgresScheduledSnapshotExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PostgresScheduledSnapshotState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/postgresScheduledSnapshot:PostgresScheduledSnapshot", id, state, "", opts...)
+}
+
 type postgresScheduledSnapshotArgs struct {
 	// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency string `pulumi:"frequency"`

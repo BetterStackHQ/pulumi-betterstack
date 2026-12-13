@@ -154,6 +154,12 @@ func (StatusPageGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*statusPageGroupState)(nil)).Elem()
 }
 
+// StatusPageGroupExists checks whether an existing StatusPageGroup resource with the given ID exists.
+func StatusPageGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *StatusPageGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/statusPageGroup:StatusPageGroup", id, state, "", opts...)
+}
+
 type statusPageGroupArgs struct {
 	// Group name.
 	Name string `pulumi:"name"`

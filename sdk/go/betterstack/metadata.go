@@ -231,6 +231,12 @@ func (MetadataState) ElementType() reflect.Type {
 	return reflect.TypeOf((*metadataState)(nil)).Elem()
 }
 
+// MetadataExists checks whether an existing Metadata resource with the given ID exists.
+func MetadataExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *MetadataState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/metadata:Metadata", id, state, "", opts...)
+}
+
 type metadataArgs struct {
 	// Metadata key. Renaming it keeps the entry's ID and values.
 	Key string `pulumi:"key"`

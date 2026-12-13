@@ -188,6 +188,12 @@ func (CatalogRelationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*catalogRelationState)(nil)).Elem()
 }
 
+// CatalogRelationExists checks whether an existing CatalogRelation resource with the given ID exists.
+func CatalogRelationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CatalogRelationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/catalogRelation:CatalogRelation", id, state, "", opts...)
+}
+
 type catalogRelationArgs struct {
 	// The relation's attributes, in the order the web app shows them as columns. List primary attributes first, since primary attributes always come before the others. Required on create, and at least one must be primary. An update that sends `attributes` replaces all of them, and any attribute you leave out is removed, along with its values in every record. Leave `attributes` out of an update to keep the attributes as they are. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
 	Attributes []CatalogRelationAttribute `pulumi:"attributes"`

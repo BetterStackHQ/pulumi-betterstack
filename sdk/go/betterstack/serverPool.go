@@ -221,6 +221,12 @@ func (ServerPoolState) ElementType() reflect.Type {
 	return reflect.TypeOf((*serverPoolState)(nil)).Elem()
 }
 
+// ServerPoolExists checks whether an existing ServerPool resource with the given ID exists.
+func ServerPoolExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ServerPoolState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/serverPool:ServerPool", id, state, "", opts...)
+}
+
 type serverPoolArgs struct {
 	// What every spare server gets when it boots, such as `sshKeys`, firewalls, private networks and tags. When you claim a server and add nothing to these, the server is ready as soon as the request returns.
 	Defaults *ServerPoolDefaults `pulumi:"defaults"`

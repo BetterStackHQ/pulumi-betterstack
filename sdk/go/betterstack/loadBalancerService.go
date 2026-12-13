@@ -206,6 +206,12 @@ func (LoadBalancerServiceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*loadBalancerServiceState)(nil)).Elem()
 }
 
+// LoadBalancerServiceExists checks whether an existing LoadBalancerService resource with the given ID exists.
+func LoadBalancerServiceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LoadBalancerServiceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/loadBalancerService:LoadBalancerService", id, state, "", opts...)
+}
+
 type loadBalancerServiceArgs struct {
 	// The IDs of the certificates the service presents. Get them via [List certificates](https://betterstack.com/docs/cloud/api/certificates/list-certificates/). Each certificate must be in the load balancer's team. An 'https' service requires at least one certificate. An update replaces the whole list.
 	CertificateIds []string `pulumi:"certificateIds"`

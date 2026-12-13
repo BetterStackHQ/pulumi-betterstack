@@ -701,6 +701,40 @@ class Exploration(pulumi.CustomResource):
         __props__.__dict__["variables"] = variables
         return Exploration(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            chart: pulumi.Input[Optional[Union['ExplorationChartArgs', 'ExplorationChartArgsDict', 'outputs.ExplorationChart']]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            date_range_from: pulumi.Input[Optional[_builtins.str]] = None,
+            date_range_to: pulumi.Input[Optional[_builtins.str]] = None,
+            exploration_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            product: pulumi.Input[Optional[Union[_builtins.str, 'ExplorationProduct']]] = None,
+            queries: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ExplorationQueryArgs', 'ExplorationQueryArgsDict', 'outputs.ExplorationQuery']]]]] = None,
+            source_id: pulumi.Input[Optional[_builtins.str]] = None,
+            source_type: pulumi.Input[Optional[Union[_builtins.str, 'ExplorationSourceType']]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            team_name: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            variables: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ExplorationVariableArgs', 'ExplorationVariableArgsDict', 'outputs.ExplorationVariable']]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["chart"] = chart
+        __props__["createdAt"] = created_at
+        __props__["dateRangeFrom"] = date_range_from
+        __props__["dateRangeTo"] = date_range_to
+        __props__["explorationGroupId"] = exploration_group_id
+        __props__["name"] = name
+        __props__["product"] = product
+        __props__["queries"] = queries
+        __props__["sourceId"] = source_id
+        __props__["sourceType"] = source_type
+        __props__["teamId"] = team_id
+        __props__["teamName"] = team_name
+        __props__["updatedAt"] = updated_at
+        __props__["variables"] = variables
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/exploration:Exploration', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter
     def chart(self) -> pulumi.Output['outputs.ExplorationChart']:

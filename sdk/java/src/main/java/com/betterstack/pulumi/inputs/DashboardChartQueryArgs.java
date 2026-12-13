@@ -192,14 +192,14 @@ public final class DashboardChartQueryArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The sources the query reads, as a &#39;source&#39; variable&#39;s name such as &#39;source&#39;, or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source&#39;s metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An &#39;sql_expression&#39; query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to &#39;source&#39;.
+     * The sources the query reads, as a &#39;source&#39; variable&#39;s name such as &#39;source&#39;, or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source&#39;s metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An &#39;sql_expression&#39; query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to &#39;source&#39;.
      * 
      */
     @Import(name="sourceVariable")
     private @Nullable Output<String> sourceVariable;
 
     /**
-     * @return The sources the query reads, as a &#39;source&#39; variable&#39;s name such as &#39;source&#39;, or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source&#39;s metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An &#39;sql_expression&#39; query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to &#39;source&#39;.
+     * @return The sources the query reads, as a &#39;source&#39; variable&#39;s name such as &#39;source&#39;, or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source&#39;s metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An &#39;sql_expression&#39; query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to &#39;source&#39;.
      * 
      */
     public Optional<Output<String>> sourceVariable() {
@@ -207,14 +207,14 @@ public final class DashboardChartQueryArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The SQL the query runs. Returned for &#39;sql_expression&#39;, &#39;pql_expression&#39;, &#39;query_builder&#39;, &#39;tail_query_builder&#39; and `funnelQuery` queries.
+     * The SQL the query runs. Returned for &#39;sql_expression&#39;, &#39;pql_expression&#39;, &#39;query_builder&#39;, &#39;tail_query_builder&#39; and `funnelQuery` queries. The sources it names are returned by source ID and type, such as `{{source:123:logs}}`.
      * 
      */
     @Import(name="sqlQuery")
     private @Nullable Output<String> sqlQuery;
 
     /**
-     * @return The SQL the query runs. Returned for &#39;sql_expression&#39;, &#39;pql_expression&#39;, &#39;query_builder&#39;, &#39;tail_query_builder&#39; and `funnelQuery` queries.
+     * @return The SQL the query runs. Returned for &#39;sql_expression&#39;, &#39;pql_expression&#39;, &#39;query_builder&#39;, &#39;tail_query_builder&#39; and `funnelQuery` queries. The sources it names are returned by source ID and type, such as `{{source:123:logs}}`.
      * 
      */
     public Optional<Output<String>> sqlQuery() {
@@ -629,7 +629,7 @@ public final class DashboardChartQueryArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param sourceVariable The sources the query reads, as a &#39;source&#39; variable&#39;s name such as &#39;source&#39;, or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source&#39;s metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An &#39;sql_expression&#39; query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to &#39;source&#39;.
+         * @param sourceVariable The sources the query reads, as a &#39;source&#39; variable&#39;s name such as &#39;source&#39;, or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source&#39;s metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An &#39;sql_expression&#39; query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to &#39;source&#39;.
          * 
          * @return builder
          * 
@@ -640,7 +640,7 @@ public final class DashboardChartQueryArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param sourceVariable The sources the query reads, as a &#39;source&#39; variable&#39;s name such as &#39;source&#39;, or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source&#39;s metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An &#39;sql_expression&#39; query reads the source its `FROM` names instead, such as `{{source:123:exceptions}}`. Defaults to &#39;source&#39;.
+         * @param sourceVariable The sources the query reads, as a &#39;source&#39; variable&#39;s name such as &#39;source&#39;, or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source&#39;s metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An &#39;sql_expression&#39; query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to &#39;source&#39;.
          * 
          * @return builder
          * 
@@ -650,7 +650,7 @@ public final class DashboardChartQueryArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param sqlQuery The SQL the query runs. Returned for &#39;sql_expression&#39;, &#39;pql_expression&#39;, &#39;query_builder&#39;, &#39;tail_query_builder&#39; and `funnelQuery` queries.
+         * @param sqlQuery The SQL the query runs. Returned for &#39;sql_expression&#39;, &#39;pql_expression&#39;, &#39;query_builder&#39;, &#39;tail_query_builder&#39; and `funnelQuery` queries. The sources it names are returned by source ID and type, such as `{{source:123:logs}}`.
          * 
          * @return builder
          * 
@@ -661,7 +661,7 @@ public final class DashboardChartQueryArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param sqlQuery The SQL the query runs. Returned for &#39;sql_expression&#39;, &#39;pql_expression&#39;, &#39;query_builder&#39;, &#39;tail_query_builder&#39; and `funnelQuery` queries.
+         * @param sqlQuery The SQL the query runs. Returned for &#39;sql_expression&#39;, &#39;pql_expression&#39;, &#39;query_builder&#39;, &#39;tail_query_builder&#39; and `funnelQuery` queries. The sources it names are returned by source ID and type, such as `{{source:123:logs}}`.
          * 
          * @return builder
          * 

@@ -144,6 +144,12 @@ func (ClickHouseScheduledSnapshotState) ElementType() reflect.Type {
 	return reflect.TypeOf((*clickHouseScheduledSnapshotState)(nil)).Elem()
 }
 
+// ClickHouseScheduledSnapshotExists checks whether an existing ClickHouseScheduledSnapshot resource with the given ID exists.
+func ClickHouseScheduledSnapshotExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ClickHouseScheduledSnapshotState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/clickHouseScheduledSnapshot:ClickHouseScheduledSnapshot", id, state, "", opts...)
+}
+
 type clickHouseScheduledSnapshotArgs struct {
 	// The ID of the ClickHouse instance the schedule belongs to. Changing it replaces the resource.
 	ClickhouseId string `pulumi:"clickhouseId"`

@@ -382,6 +382,12 @@ func (CollectorState) ElementType() reflect.Type {
 	return reflect.TypeOf((*collectorState)(nil)).Elem()
 }
 
+// CollectorExists checks whether an existing Collector resource with the given ID exists.
+func CollectorExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CollectorState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/collector:Collector", id, state, "", opts...)
+}
+
 type collectorArgs struct {
 	// Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
 	BlockedMetrics []string `pulumi:"blockedMetrics"`

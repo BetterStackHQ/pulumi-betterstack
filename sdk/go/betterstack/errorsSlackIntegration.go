@@ -185,6 +185,12 @@ func (ErrorsSlackIntegrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*errorsSlackIntegrationState)(nil)).Elem()
 }
 
+// ErrorsSlackIntegrationExists checks whether an existing ErrorsSlackIntegration resource with the given ID exists.
+func ErrorsSlackIntegrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ErrorsSlackIntegrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/errorsSlackIntegration:ErrorsSlackIntegration", id, state, "", opts...)
+}
+
 type errorsSlackIntegrationArgs struct {
 	// Total number of affected users for `notifications.affected_users_threshold`. A positive whole number. Defaults to '10'.
 	AffectedUsersThresholdCount *int `pulumi:"affectedUsersThresholdCount"`

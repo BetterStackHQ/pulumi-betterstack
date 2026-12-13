@@ -371,6 +371,12 @@ func (IncidentsAmazonSnsIntegrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*incidentsAmazonSnsIntegrationState)(nil)).Elem()
 }
 
+// IncidentsAmazonSnsIntegrationExists checks whether an existing IncidentsAmazonSnsIntegration resource with the given ID exists.
+func IncidentsAmazonSnsIntegrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IncidentsAmazonSnsIntegrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/incidentsAmazonSnsIntegration:IncidentsAmazonSnsIntegration", id, state, "", opts...)
+}
+
 type incidentsAmazonSnsIntegrationArgs struct {
 	// How to extract the alert ID from a notification that acknowledges an incident, with the same keys as `causeField`. Required when `acknowledgedRuleType` isn't 'unused'.
 	AcknowledgedAlertIdField *IncidentsAmazonSnsIntegrationAcknowledgedAlertIdField `pulumi:"acknowledgedAlertIdField"`

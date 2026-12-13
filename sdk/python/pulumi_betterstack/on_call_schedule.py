@@ -451,6 +451,32 @@ class OnCallSchedule(pulumi.CustomResource):
         __props__.__dict__["web_url"] = web_url
         return OnCallSchedule(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            default_schedule: pulumi.Input[Optional[_builtins.bool]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            on_call_users: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OnCallScheduleOnCallUserArgs', 'OnCallScheduleOnCallUserArgsDict', 'outputs.OnCallScheduleOnCallUser']]]]] = None,
+            shifts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OnCallScheduleShiftArgs', 'OnCallScheduleShiftArgsDict', 'outputs.OnCallScheduleShift']]]]] = None,
+            slack_group_handle: pulumi.Input[Optional[_builtins.str]] = None,
+            slack_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OnCallScheduleSlackGroupArgs', 'OnCallScheduleSlackGroupArgsDict', 'outputs.OnCallScheduleSlackGroup']]]]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            team_name: pulumi.Input[Optional[_builtins.str]] = None,
+            use_existing_slack_group: pulumi.Input[Optional[_builtins.bool]] = None,
+            web_url: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["defaultSchedule"] = default_schedule
+        __props__["name"] = name
+        __props__["onCallUsers"] = on_call_users
+        __props__["shifts"] = shifts
+        __props__["slackGroupHandle"] = slack_group_handle
+        __props__["slackGroups"] = slack_groups
+        __props__["teamId"] = team_id
+        __props__["teamName"] = team_name
+        __props__["useExistingSlackGroup"] = use_existing_slack_group
+        __props__["webUrl"] = web_url
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/onCallSchedule:OnCallSchedule', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="defaultSchedule")
     def default_schedule(self) -> pulumi.Output[_builtins.bool]:

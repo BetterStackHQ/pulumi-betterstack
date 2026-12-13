@@ -1373,6 +1373,84 @@ class Source(pulumi.CustomResource):
         __props__.__dict__["vrl_transformation_spans"] = vrl_transformation_spans
         return Source(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            blocked_metrics: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            cluster: pulumi.Input[Optional[_builtins.str]] = None,
+            collector_id: pulumi.Input[Optional[_builtins.str]] = None,
+            connected_source_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            custom_bucket: pulumi.Input[Optional[Union['SourceCustomBucketArgs', 'SourceCustomBucketArgsDict', 'outputs.SourceCustomBucket']]] = None,
+            data_region: pulumi.Input[Optional[_builtins.str]] = None,
+            deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+            gcp_metrics_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SourceGcpMetricsFilterArgs', 'SourceGcpMetricsFilterArgsDict', 'outputs.SourceGcpMetricsFilter']]]]] = None,
+            ingesting_host: pulumi.Input[Optional[_builtins.str]] = None,
+            ingesting_paused: pulumi.Input[Optional[_builtins.bool]] = None,
+            installation_guide_url: pulumi.Input[Optional[_builtins.str]] = None,
+            live_tail_pattern: pulumi.Input[Optional[_builtins.str]] = None,
+            live_tail_pattern_spans: pulumi.Input[Optional[_builtins.str]] = None,
+            logs_retention: pulumi.Input[Optional[_builtins.int]] = None,
+            metrics_retention: pulumi.Input[Optional[_builtins.int]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            parent_source_id: pulumi.Input[Optional[_builtins.str]] = None,
+            platform: pulumi.Input[Optional[Union[_builtins.str, 'SourcePlatform']]] = None,
+            query_collections: pulumi.Input[Optional[Union['SourceQueryCollectionsArgs', 'SourceQueryCollectionsArgsDict', 'outputs.SourceQueryCollections']]] = None,
+            scrape_frequency_secs: pulumi.Input[Optional[_builtins.int]] = None,
+            scrape_request_basic_auth_password: pulumi.Input[Optional[_builtins.str]] = None,
+            scrape_request_basic_auth_user: pulumi.Input[Optional[_builtins.str]] = None,
+            scrape_request_headers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SourceScrapeRequestHeaderArgs', 'SourceScrapeRequestHeaderArgsDict', 'outputs.SourceScrapeRequestHeader']]]]] = None,
+            scrape_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            service_fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SourceServiceFieldArgs', 'SourceServiceFieldArgsDict', 'outputs.SourceServiceField']]]]] = None,
+            skip_ssl_verify: pulumi.Input[Optional[_builtins.bool]] = None,
+            source_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            source_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            table_name: pulumi.Input[Optional[_builtins.str]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            team_name: pulumi.Input[Optional[_builtins.str]] = None,
+            token: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            vrl_transformation_logs: pulumi.Input[Optional[_builtins.str]] = None,
+            vrl_transformation_spans: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["blockedMetrics"] = blocked_metrics
+        __props__["cluster"] = cluster
+        __props__["collectorId"] = collector_id
+        __props__["connectedSourceIds"] = connected_source_ids
+        __props__["createdAt"] = created_at
+        __props__["customBucket"] = custom_bucket
+        __props__["dataRegion"] = data_region
+        __props__["deletionProtection"] = deletion_protection
+        __props__["gcpMetricsFilters"] = gcp_metrics_filters
+        __props__["ingestingHost"] = ingesting_host
+        __props__["ingestingPaused"] = ingesting_paused
+        __props__["installationGuideUrl"] = installation_guide_url
+        __props__["liveTailPattern"] = live_tail_pattern
+        __props__["liveTailPatternSpans"] = live_tail_pattern_spans
+        __props__["logsRetention"] = logs_retention
+        __props__["metricsRetention"] = metrics_retention
+        __props__["name"] = name
+        __props__["parentSourceId"] = parent_source_id
+        __props__["platform"] = platform
+        __props__["queryCollections"] = query_collections
+        __props__["scrapeFrequencySecs"] = scrape_frequency_secs
+        __props__["scrapeRequestBasicAuthPassword"] = scrape_request_basic_auth_password
+        __props__["scrapeRequestBasicAuthUser"] = scrape_request_basic_auth_user
+        __props__["scrapeRequestHeaders"] = scrape_request_headers
+        __props__["scrapeUrls"] = scrape_urls
+        __props__["serviceFields"] = service_fields
+        __props__["skipSslVerify"] = skip_ssl_verify
+        __props__["sourceGroupId"] = source_group_id
+        __props__["sourceTypes"] = source_types
+        __props__["tableName"] = table_name
+        __props__["teamId"] = team_id
+        __props__["teamName"] = team_name
+        __props__["token"] = token
+        __props__["updatedAt"] = updated_at
+        __props__["vrlTransformationLogs"] = vrl_transformation_logs
+        __props__["vrlTransformationSpans"] = vrl_transformation_spans
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/source:Source', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="blockedMetrics")
     def blocked_metrics(self) -> pulumi.Output[Sequence[_builtins.str]]:

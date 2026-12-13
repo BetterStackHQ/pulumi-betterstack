@@ -176,6 +176,12 @@ func (IncidentsOutgoingPagerDutyIntegrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*incidentsOutgoingPagerDutyIntegrationState)(nil)).Elem()
 }
 
+// IncidentsOutgoingPagerDutyIntegrationExists checks whether an existing IncidentsOutgoingPagerDutyIntegration resource with the given ID exists.
+func IncidentsOutgoingPagerDutyIntegrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IncidentsOutgoingPagerDutyIntegrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/incidentsOutgoingPagerDutyIntegration:IncidentsOutgoingPagerDutyIntegration", id, state, "", opts...)
+}
+
 type incidentsOutgoingPagerDutyIntegrationArgs struct {
 	// PagerDuty integration key, also called the routing key.
 	Key string `pulumi:"key"`

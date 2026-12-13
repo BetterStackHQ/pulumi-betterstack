@@ -525,6 +525,12 @@ func (MonitorState) ElementType() reflect.Type {
 	return reflect.TypeOf((*monitorState)(nil)).Elem()
 }
 
+// MonitorExists checks whether an existing Monitor resource with the given ID exists.
+func MonitorExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *MonitorState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/monitor:Monitor", id, state, "", opts...)
+}
+
 type monitorArgs struct {
 	// HTTP basic-auth password. Not returned after it's saved. Better Stack never returns it, so Pulumi keeps the value you set.
 	AuthPassword *string `pulumi:"authPassword"`

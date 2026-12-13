@@ -785,6 +785,56 @@ class KubernetesCluster(pulumi.CustomResource):
         __props__.__dict__["version"] = version
         return KubernetesCluster(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            api_allowed_cidrs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            available_versions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+            endpoint: pulumi.Input[Optional[Union['KubernetesClusterEndpointArgs', 'KubernetesClusterEndpointArgsDict', 'outputs.KubernetesClusterEndpoint']]] = None,
+            firewall_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            kubeconfig_rotated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            latest_snapshot_at: pulumi.Input[Optional[_builtins.str]] = None,
+            metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            node_pools: pulumi.Input[Optional[Sequence[pulumi.Input[Union['KubernetesClusterNodePoolArgs', 'KubernetesClusterNodePoolArgsDict', 'outputs.KubernetesClusterNodePool']]]]] = None,
+            nodes_ready: pulumi.Input[Optional[_builtins.int]] = None,
+            nodes_total: pulumi.Input[Optional[_builtins.int]] = None,
+            patch_version: pulumi.Input[Optional[_builtins.str]] = None,
+            pod_cidr: pulumi.Input[Optional[_builtins.str]] = None,
+            service_cidr: pulumi.Input[Optional[_builtins.str]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            status_message: pulumi.Input[Optional[_builtins.str]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            version: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["apiAllowedCidrs"] = api_allowed_cidrs
+        __props__["availableVersions"] = available_versions
+        __props__["createdAt"] = created_at
+        __props__["deletionProtection"] = deletion_protection
+        __props__["endpoint"] = endpoint
+        __props__["firewallIds"] = firewall_ids
+        __props__["kubeconfigRotatedAt"] = kubeconfig_rotated_at
+        __props__["latestSnapshotAt"] = latest_snapshot_at
+        __props__["metadata"] = metadata
+        __props__["name"] = name
+        __props__["networkIds"] = network_ids
+        __props__["nodePools"] = node_pools
+        __props__["nodesReady"] = nodes_ready
+        __props__["nodesTotal"] = nodes_total
+        __props__["patchVersion"] = patch_version
+        __props__["podCidr"] = pod_cidr
+        __props__["serviceCidr"] = service_cidr
+        __props__["status"] = status
+        __props__["statusMessage"] = status_message
+        __props__["teamId"] = team_id
+        __props__["updatedAt"] = updated_at
+        __props__["version"] = version
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/kubernetesCluster:KubernetesCluster', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="apiAllowedCidrs")
     def api_allowed_cidrs(self) -> pulumi.Output[Sequence[_builtins.str]]:

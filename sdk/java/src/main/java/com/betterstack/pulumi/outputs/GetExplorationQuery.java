@@ -77,12 +77,12 @@ public final class GetExplorationQuery {
      */
     private String queryType;
     /**
-     * @return The sources the query reads, as a &#39;source&#39; variable&#39;s name such as &#39;source&#39;, or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source&#39;s events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to &#39;source&#39; on create.
+     * @return The sources the query reads, as a &#39;source&#39; variable&#39;s name such as &#39;source&#39;, or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source&#39;s events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An &#39;sql_expression&#39; query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to &#39;source&#39; on create.
      * 
      */
     private String sourceVariable;
     /**
-     * @return The SQL the query runs. Present for &#39;sql_expression&#39;, &#39;pql_expression&#39;, &#39;query_builder&#39;, &#39;tail_query_builder&#39; and `funnelQuery` queries, and omitted when not set. Read-only except for &#39;sql_expression&#39;.
+     * @return The SQL the query runs. Present for &#39;sql_expression&#39;, &#39;pql_expression&#39;, &#39;query_builder&#39;, &#39;tail_query_builder&#39; and `funnelQuery` queries, and omitted when not set. Read-only except for &#39;sql_expression&#39;. The sources it names are returned by source ID and type, such as `{{source:123:logs}}`.
      * 
      */
     private String sqlQuery;
@@ -191,14 +191,14 @@ public final class GetExplorationQuery {
         return this.queryType;
     }
     /**
-     * @return The sources the query reads, as a &#39;source&#39; variable&#39;s name such as &#39;source&#39;, or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source&#39;s events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. Defaults to &#39;source&#39; on create.
+     * @return The sources the query reads, as a &#39;source&#39; variable&#39;s name such as &#39;source&#39;, or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source&#39;s events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An &#39;sql_expression&#39; query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to &#39;source&#39; on create.
      * 
      */
     public String sourceVariable() {
         return this.sourceVariable;
     }
     /**
-     * @return The SQL the query runs. Present for &#39;sql_expression&#39;, &#39;pql_expression&#39;, &#39;query_builder&#39;, &#39;tail_query_builder&#39; and `funnelQuery` queries, and omitted when not set. Read-only except for &#39;sql_expression&#39;.
+     * @return The SQL the query runs. Present for &#39;sql_expression&#39;, &#39;pql_expression&#39;, &#39;query_builder&#39;, &#39;tail_query_builder&#39; and `funnelQuery` queries, and omitted when not set. Read-only except for &#39;sql_expression&#39;. The sources it names are returned by source ID and type, such as `{{source:123:logs}}`.
      * 
      */
     public String sqlQuery() {

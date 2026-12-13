@@ -642,6 +642,38 @@ class IncidentsLinearIntegration(pulumi.CustomResource):
         __props__.__dict__["team_name"] = team_name
         return IncidentsLinearIntegration(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            automatic_issue_closure: pulumi.Input[Optional[_builtins.bool]] = None,
+            automatic_issue_creation: pulumi.Input[Optional[_builtins.bool]] = None,
+            integration_id: pulumi.Input[Optional[_builtins.str]] = None,
+            linear_assignee_id: pulumi.Input[Optional[_builtins.str]] = None,
+            linear_labels: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IncidentsLinearIntegrationLinearLabelArgs', 'IncidentsLinearIntegrationLinearLabelArgsDict', 'outputs.IncidentsLinearIntegrationLinearLabel']]]]] = None,
+            linear_priority: pulumi.Input[Optional[Union[_builtins.str, 'IncidentsLinearIntegrationLinearPriority']]] = None,
+            linear_project_id: pulumi.Input[Optional[_builtins.str]] = None,
+            linear_resolved_status_id: pulumi.Input[Optional[_builtins.str]] = None,
+            linear_status_id: pulumi.Input[Optional[_builtins.str]] = None,
+            linear_team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            team_name: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["automaticIssueClosure"] = automatic_issue_closure
+        __props__["automaticIssueCreation"] = automatic_issue_creation
+        __props__["integrationId"] = integration_id
+        __props__["linearAssigneeId"] = linear_assignee_id
+        __props__["linearLabels"] = linear_labels
+        __props__["linearPriority"] = linear_priority
+        __props__["linearProjectId"] = linear_project_id
+        __props__["linearResolvedStatusId"] = linear_resolved_status_id
+        __props__["linearStatusId"] = linear_status_id
+        __props__["linearTeamId"] = linear_team_id
+        __props__["name"] = name
+        __props__["teamId"] = team_id
+        __props__["teamName"] = team_name
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/incidentsLinearIntegration:IncidentsLinearIntegration', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="automaticIssueClosure")
     def automatic_issue_closure(self) -> pulumi.Output[_builtins.bool]:

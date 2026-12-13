@@ -948,6 +948,60 @@ class ObjectCache(pulumi.CustomResource):
         __props__.__dict__["usable_cache_gb"] = usable_cache_gb
         return ObjectCache(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            buckets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ObjectCacheBucketSummaryArgs', 'ObjectCacheBucketSummaryArgsDict', 'outputs.ObjectCacheBucketSummary']]]]] = None,
+            cache_ttl_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+            cache_used_gb: pulumi.Input[Optional[_builtins.float]] = None,
+            config_applied_at: pulumi.Input[Optional[_builtins.str]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            endpoints: pulumi.Input[Optional[Union['ObjectCacheEndpointsArgs', 'ObjectCacheEndpointsArgsDict', 'outputs.ObjectCacheEndpoints']]] = None,
+            eviction_policy: pulumi.Input[Optional[Union[_builtins.str, 'ObjectCacheEvictionPolicy']]] = None,
+            firewall_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            fsync: pulumi.Input[Optional[_builtins.bool]] = None,
+            listing_cache_ttl_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+            max_capacity_gb: pulumi.Input[Optional[_builtins.int]] = None,
+            metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            public_access: pulumi.Input[Optional[_builtins.bool]] = None,
+            public_ipv4: pulumi.Input[Optional[_builtins.bool]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            status_message: pulumi.Input[Optional[_builtins.str]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            term: pulumi.Input[Optional[Union[_builtins.str, 'ObjectCacheTerm']]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            usable_cache_gb: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["buckets"] = buckets
+        __props__["cacheTtlSeconds"] = cache_ttl_seconds
+        __props__["cacheUsedGb"] = cache_used_gb
+        __props__["configAppliedAt"] = config_applied_at
+        __props__["createdAt"] = created_at
+        __props__["endpoints"] = endpoints
+        __props__["evictionPolicy"] = eviction_policy
+        __props__["firewallIds"] = firewall_ids
+        __props__["fsync"] = fsync
+        __props__["listingCacheTtlSeconds"] = listing_cache_ttl_seconds
+        __props__["maxCapacityGb"] = max_capacity_gb
+        __props__["metadata"] = metadata
+        __props__["name"] = name
+        __props__["networkIds"] = network_ids
+        __props__["placementGroupId"] = placement_group_id
+        __props__["publicAccess"] = public_access
+        __props__["publicIpv4"] = public_ipv4
+        __props__["status"] = status
+        __props__["statusMessage"] = status_message
+        __props__["teamId"] = team_id
+        __props__["term"] = term
+        __props__["type"] = type
+        __props__["updatedAt"] = updated_at
+        __props__["usableCacheGb"] = usable_cache_gb
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/objectCache:ObjectCache', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter
     def buckets(self) -> pulumi.Output[Sequence['outputs.ObjectCacheBucketSummary']]:

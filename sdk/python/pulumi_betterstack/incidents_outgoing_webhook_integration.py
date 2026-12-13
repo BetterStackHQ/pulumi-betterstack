@@ -822,6 +822,42 @@ class IncidentsOutgoingWebhookIntegration(pulumi.CustomResource):
         __props__.__dict__["url"] = url
         return IncidentsOutgoingWebhookIntegration(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            custom_webhook_template: pulumi.Input[Optional[Union['IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateArgs', 'IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateArgsDict', 'outputs.IncidentsOutgoingWebhookIntegrationCustomWebhookTemplate']]] = None,
+            custom_webhook_template_attributes: pulumi.Input[Optional[Union['IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesArgs', 'IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesArgsDict', 'outputs.IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes']]] = None,
+            metadata_api_version: pulumi.Input[Optional[Union[_builtins.str, 'IncidentsOutgoingWebhookIntegrationMetadataApiVersion']]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            notify_alongside_primary_responder: pulumi.Input[Optional[_builtins.bool]] = None,
+            on_incident_acknowledged: pulumi.Input[Optional[_builtins.bool]] = None,
+            on_incident_comment: pulumi.Input[Optional[_builtins.bool]] = None,
+            on_incident_reopened: pulumi.Input[Optional[_builtins.bool]] = None,
+            on_incident_resolved: pulumi.Input[Optional[_builtins.bool]] = None,
+            on_incident_started: pulumi.Input[Optional[_builtins.bool]] = None,
+            paused: pulumi.Input[Optional[_builtins.bool]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            team_name: pulumi.Input[Optional[_builtins.str]] = None,
+            trigger_type: pulumi.Input[Optional[Union[_builtins.str, 'IncidentsOutgoingWebhookIntegrationTriggerType']]] = None,
+            url: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["customWebhookTemplate"] = custom_webhook_template
+        __props__["customWebhookTemplateAttributes"] = custom_webhook_template_attributes
+        __props__["metadataApiVersion"] = metadata_api_version
+        __props__["name"] = name
+        __props__["notifyAlongsidePrimaryResponder"] = notify_alongside_primary_responder
+        __props__["onIncidentAcknowledged"] = on_incident_acknowledged
+        __props__["onIncidentComment"] = on_incident_comment
+        __props__["onIncidentReopened"] = on_incident_reopened
+        __props__["onIncidentResolved"] = on_incident_resolved
+        __props__["onIncidentStarted"] = on_incident_started
+        __props__["paused"] = paused
+        __props__["teamId"] = team_id
+        __props__["teamName"] = team_name
+        __props__["triggerType"] = trigger_type
+        __props__["url"] = url
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/incidentsOutgoingWebhookIntegration:IncidentsOutgoingWebhookIntegration', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="customWebhookTemplate")
     def custom_webhook_template(self) -> pulumi.Output['outputs.IncidentsOutgoingWebhookIntegrationCustomWebhookTemplate']:

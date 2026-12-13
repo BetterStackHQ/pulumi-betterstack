@@ -144,6 +144,12 @@ func (ValkeyScheduledSnapshotState) ElementType() reflect.Type {
 	return reflect.TypeOf((*valkeyScheduledSnapshotState)(nil)).Elem()
 }
 
+// ValkeyScheduledSnapshotExists checks whether an existing ValkeyScheduledSnapshot resource with the given ID exists.
+func ValkeyScheduledSnapshotExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ValkeyScheduledSnapshotState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/valkeyScheduledSnapshot:ValkeyScheduledSnapshot", id, state, "", opts...)
+}
+
 type valkeyScheduledSnapshotArgs struct {
 	// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency string `pulumi:"frequency"`

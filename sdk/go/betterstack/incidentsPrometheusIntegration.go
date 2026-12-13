@@ -233,6 +233,12 @@ func (IncidentsPrometheusIntegrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*incidentsPrometheusIntegrationState)(nil)).Elem()
 }
 
+// IncidentsPrometheusIntegrationExists checks whether an existing IncidentsPrometheusIntegration resource with the given ID exists.
+func IncidentsPrometheusIntegrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IncidentsPrometheusIntegrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/incidentsPrometheusIntegration:IncidentsPrometheusIntegration", id, state, "", opts...)
+}
+
 type incidentsPrometheusIntegrationArgs struct {
 	// Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Call *bool `pulumi:"call"`

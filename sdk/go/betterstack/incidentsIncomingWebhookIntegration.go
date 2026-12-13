@@ -359,6 +359,12 @@ func (IncidentsIncomingWebhookIntegrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*incidentsIncomingWebhookIntegrationState)(nil)).Elem()
 }
 
+// IncidentsIncomingWebhookIntegrationExists checks whether an existing IncidentsIncomingWebhookIntegration resource with the given ID exists.
+func IncidentsIncomingWebhookIntegrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IncidentsIncomingWebhookIntegrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/incidentsIncomingWebhookIntegration:IncidentsIncomingWebhookIntegration", id, state, "", opts...)
+}
+
 type incidentsIncomingWebhookIntegrationArgs struct {
 	// How to extract the alert ID from a request that acknowledges an incident, with the same keys as `causeField`. Required when `acknowledgedRuleType` isn't 'unused'.
 	AcknowledgedAlertIdField *IncidentsIncomingWebhookIntegrationAcknowledgedAlertIdField `pulumi:"acknowledgedAlertIdField"`

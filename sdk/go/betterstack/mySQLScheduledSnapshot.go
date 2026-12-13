@@ -144,6 +144,12 @@ func (MySQLScheduledSnapshotState) ElementType() reflect.Type {
 	return reflect.TypeOf((*mySQLScheduledSnapshotState)(nil)).Elem()
 }
 
+// MySQLScheduledSnapshotExists checks whether an existing MySQLScheduledSnapshot resource with the given ID exists.
+func MySQLScheduledSnapshotExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *MySQLScheduledSnapshotState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/mySQLScheduledSnapshot:MySQLScheduledSnapshot", id, state, "", opts...)
+}
+
 type mySQLScheduledSnapshotArgs struct {
 	// How often we create a snapshot. A 'monthly' schedule follows calendar months. Valid values: 'hourly', 'daily', 'weekly', 'monthly'.
 	Frequency string `pulumi:"frequency"`

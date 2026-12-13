@@ -499,6 +499,34 @@ class KubernetesNodePool(pulumi.CustomResource):
         __props__.__dict__["taints"] = taints
         return KubernetesNodePool(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            kubernetes_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            node_count: pulumi.Input[Optional[_builtins.int]] = None,
+            nodes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['KubernetesNodePoolNodeArgs', 'KubernetesNodePoolNodeArgsDict', 'outputs.KubernetesNodePoolNode']]]]] = None,
+            nodes_ready: pulumi.Input[Optional[_builtins.int]] = None,
+            scaling: pulumi.Input[Optional[Union['KubernetesNodePoolScalingArgs', 'KubernetesNodePoolScalingArgsDict', 'outputs.KubernetesNodePoolScaling']]] = None,
+            server_type: pulumi.Input[Optional[_builtins.str]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            status_message: pulumi.Input[Optional[_builtins.str]] = None,
+            taints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['KubernetesNodePoolTaintArgs', 'KubernetesNodePoolTaintArgsDict', 'outputs.KubernetesNodePoolTaint']]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["kubernetesClusterId"] = kubernetes_cluster_id
+        __props__["labels"] = labels
+        __props__["name"] = name
+        __props__["nodeCount"] = node_count
+        __props__["nodes"] = nodes
+        __props__["nodesReady"] = nodes_ready
+        __props__["scaling"] = scaling
+        __props__["serverType"] = server_type
+        __props__["status"] = status
+        __props__["statusMessage"] = status_message
+        __props__["taints"] = taints
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/kubernetesNodePool:KubernetesNodePool', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="kubernetesClusterId")
     def kubernetes_cluster_id(self) -> pulumi.Output[_builtins.str]:

@@ -741,6 +741,42 @@ class Team(pulumi.CustomResource):
         __props__.__dict__["updated_at"] = updated_at
         return Team(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+            incident_grouping_metadata_scope: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            incident_grouping_period: pulumi.Input[Optional[_builtins.int]] = None,
+            logo_remote_url: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            notify_about_all_incidents_in_a_group: pulumi.Input[Optional[_builtins.bool]] = None,
+            on_call_reminder_email: pulumi.Input[Optional[_builtins.bool]] = None,
+            on_call_reminder_lead_time: pulumi.Input[Optional[_builtins.int]] = None,
+            on_call_reminder_push: pulumi.Input[Optional[_builtins.bool]] = None,
+            on_call_reminder_sms: pulumi.Input[Optional[_builtins.bool]] = None,
+            opened_emails_tracking_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            organization_id: pulumi.Input[Optional[_builtins.str]] = None,
+            reporting_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["createdAt"] = created_at
+        __props__["deletionProtection"] = deletion_protection
+        __props__["incidentGroupingMetadataScope"] = incident_grouping_metadata_scope
+        __props__["incidentGroupingPeriod"] = incident_grouping_period
+        __props__["logoRemoteUrl"] = logo_remote_url
+        __props__["name"] = name
+        __props__["notifyAboutAllIncidentsInAGroup"] = notify_about_all_incidents_in_a_group
+        __props__["onCallReminderEmail"] = on_call_reminder_email
+        __props__["onCallReminderLeadTime"] = on_call_reminder_lead_time
+        __props__["onCallReminderPush"] = on_call_reminder_push
+        __props__["onCallReminderSms"] = on_call_reminder_sms
+        __props__["openedEmailsTrackingEnabled"] = opened_emails_tracking_enabled
+        __props__["organizationId"] = organization_id
+        __props__["reportingEnabled"] = reporting_enabled
+        __props__["updatedAt"] = updated_at
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/team:Team', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="createdAt")
     def created_at(self) -> pulumi.Output[_builtins.str]:

@@ -232,6 +232,12 @@ func (IncidentsOutgoingEmailIntegrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*incidentsOutgoingEmailIntegrationState)(nil)).Elem()
 }
 
+// IncidentsOutgoingEmailIntegrationExists checks whether an existing IncidentsOutgoingEmailIntegration resource with the given ID exists.
+func IncidentsOutgoingEmailIntegrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IncidentsOutgoingEmailIntegrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/incidentsOutgoingEmailIntegration:IncidentsOutgoingEmailIntegration", id, state, "", opts...)
+}
+
 type incidentsOutgoingEmailIntegrationArgs struct {
 	// The integration's name, shown in the dashboard.
 	Name *string `pulumi:"name"`

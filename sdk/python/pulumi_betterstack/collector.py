@@ -1330,6 +1330,76 @@ class Collector(pulumi.CustomResource):
         __props__.__dict__["user_vector_config"] = user_vector_config
         return Collector(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            annotations: pulumi.Input[Optional[Union['CollectorAnnotationsArgs', 'CollectorAnnotationsArgsDict', 'outputs.CollectorAnnotations']]] = None,
+            blocked_metrics: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            collector_logs_transformation: pulumi.Input[Optional[_builtins.str]] = None,
+            collector_metrics_transformation: pulumi.Input[Optional[_builtins.str]] = None,
+            collector_traces_transformation: pulumi.Input[Optional[_builtins.str]] = None,
+            configuration: pulumi.Input[Optional[Union['CollectorConfigurationArgs', 'CollectorConfigurationArgsDict', 'outputs.CollectorConfiguration']]] = None,
+            connected_source_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            custom_bucket: pulumi.Input[Optional[Union['CollectorCustomBucketArgs', 'CollectorCustomBucketArgsDict', 'outputs.CollectorCustomBucket']]] = None,
+            data_region: pulumi.Input[Optional[_builtins.str]] = None,
+            deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+            ingesting_paused: pulumi.Input[Optional[_builtins.bool]] = None,
+            ingestion_logs_transformation: pulumi.Input[Optional[_builtins.str]] = None,
+            ingestion_traces_transformation: pulumi.Input[Optional[_builtins.str]] = None,
+            installation_guide_url: pulumi.Input[Optional[_builtins.str]] = None,
+            live_tail_pattern: pulumi.Input[Optional[_builtins.str]] = None,
+            live_tail_pattern_spans: pulumi.Input[Optional[_builtins.str]] = None,
+            logs_retention: pulumi.Input[Optional[_builtins.int]] = None,
+            metrics_retention: pulumi.Input[Optional[_builtins.int]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            note: pulumi.Input[Optional[_builtins.str]] = None,
+            pinged_at: pulumi.Input[Optional[_builtins.str]] = None,
+            platform: pulumi.Input[Optional[Union[_builtins.str, 'CollectorPlatform']]] = None,
+            secret: pulumi.Input[Optional[_builtins.str]] = None,
+            service_fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['CollectorServiceFieldArgs', 'CollectorServiceFieldArgsDict', 'outputs.CollectorServiceField']]]]] = None,
+            source_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            source_id: pulumi.Input[Optional[_builtins.str]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            team_name: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            user_vector_config: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["annotations"] = annotations
+        __props__["blockedMetrics"] = blocked_metrics
+        __props__["collectorLogsTransformation"] = collector_logs_transformation
+        __props__["collectorMetricsTransformation"] = collector_metrics_transformation
+        __props__["collectorTracesTransformation"] = collector_traces_transformation
+        __props__["configuration"] = configuration
+        __props__["connectedSourceIds"] = connected_source_ids
+        __props__["createdAt"] = created_at
+        __props__["customBucket"] = custom_bucket
+        __props__["dataRegion"] = data_region
+        __props__["deletionProtection"] = deletion_protection
+        __props__["ingestingPaused"] = ingesting_paused
+        __props__["ingestionLogsTransformation"] = ingestion_logs_transformation
+        __props__["ingestionTracesTransformation"] = ingestion_traces_transformation
+        __props__["installationGuideUrl"] = installation_guide_url
+        __props__["liveTailPattern"] = live_tail_pattern
+        __props__["liveTailPatternSpans"] = live_tail_pattern_spans
+        __props__["logsRetention"] = logs_retention
+        __props__["metricsRetention"] = metrics_retention
+        __props__["name"] = name
+        __props__["note"] = note
+        __props__["pingedAt"] = pinged_at
+        __props__["platform"] = platform
+        __props__["secret"] = secret
+        __props__["serviceFields"] = service_fields
+        __props__["sourceGroupId"] = source_group_id
+        __props__["sourceId"] = source_id
+        __props__["status"] = status
+        __props__["teamId"] = team_id
+        __props__["teamName"] = team_name
+        __props__["updatedAt"] = updated_at
+        __props__["userVectorConfig"] = user_vector_config
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/collector:Collector', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter
     def annotations(self) -> pulumi.Output['outputs.CollectorAnnotations']:

@@ -239,6 +239,12 @@ func (IncidentsDatadogIntegrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*incidentsDatadogIntegrationState)(nil)).Elem()
 }
 
+// IncidentsDatadogIntegrationExists checks whether an existing IncidentsDatadogIntegration resource with the given ID exists.
+func IncidentsDatadogIntegrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IncidentsDatadogIntegrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/incidentsDatadogIntegration:IncidentsDatadogIntegration", id, state, "", opts...)
+}
+
 type incidentsDatadogIntegrationArgs struct {
 	// Which Datadog alert levels open incidents. Defaults to 'alert'. 'alert': Opens an incident for alerts only. 'alert_and_warn': Opens an incident for alerts and warnings.
 	AlertingRule *string `pulumi:"alertingRule"`

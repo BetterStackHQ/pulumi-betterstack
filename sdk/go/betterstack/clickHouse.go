@@ -235,6 +235,12 @@ func (ClickHouseState) ElementType() reflect.Type {
 	return reflect.TypeOf((*clickHouseState)(nil)).Elem()
 }
 
+// ClickHouseExists checks whether an existing ClickHouse resource with the given ID exists.
+func ClickHouseExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ClickHouseState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/clickHouse:ClickHouse", id, state, "", opts...)
+}
+
 type clickHouseArgs struct {
 	// Whether destroying or replacing this clickhouse is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`

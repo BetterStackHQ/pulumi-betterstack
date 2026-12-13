@@ -287,6 +287,12 @@ func (OnCallRotationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*onCallRotationState)(nil)).Elem()
 }
 
+// OnCallRotationExists checks whether an existing OnCallRotation resource with the given ID exists.
+func OnCallRotationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *OnCallRotationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/onCallRotation:OnCallRotation", id, state, "", opts...)
+}
+
 type onCallRotationArgs struct {
 	// The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Pulumi keeps the value you set.
 	ApplyFrom *string `pulumi:"applyFrom"`

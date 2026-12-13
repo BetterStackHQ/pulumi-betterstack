@@ -337,6 +337,24 @@ class KafkaUser(pulumi.CustomResource):
         __props__.__dict__["username"] = username
         return KafkaUser(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            default_user: pulumi.Input[Optional[_builtins.bool]] = None,
+            kafka_id: pulumi.Input[Optional[_builtins.str]] = None,
+            privileges: pulumi.Input[Optional[Sequence[pulumi.Input[Union['KafkaUserPrivilegeArgs', 'KafkaUserPrivilegeArgsDict', 'outputs.KafkaUserPrivilege']]]]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            username: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["createdAt"] = created_at
+        __props__["defaultUser"] = default_user
+        __props__["kafkaId"] = kafka_id
+        __props__["privileges"] = privileges
+        __props__["updatedAt"] = updated_at
+        __props__["username"] = username
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/kafkaUser:KafkaUser', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="createdAt")
     def created_at(self) -> pulumi.Output[_builtins.str]:

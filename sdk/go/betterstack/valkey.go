@@ -239,6 +239,12 @@ func (ValkeyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*valkeyState)(nil)).Elem()
 }
 
+// ValkeyExists checks whether an existing Valkey resource with the given ID exists.
+func ValkeyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ValkeyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/valkey:Valkey", id, state, "", opts...)
+}
+
 type valkeyArgs struct {
 	// Whether destroying or replacing this valkey is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`

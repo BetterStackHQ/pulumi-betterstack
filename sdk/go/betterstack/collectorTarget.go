@@ -321,6 +321,12 @@ func (CollectorTargetState) ElementType() reflect.Type {
 	return reflect.TypeOf((*collectorTargetState)(nil)).Elem()
 }
 
+// CollectorTargetExists checks whether an existing CollectorTarget resource with the given ID exists.
+func CollectorTargetExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CollectorTargetState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/collectorTarget:CollectorTarget", id, state, "", opts...)
+}
+
 type collectorTargetArgs struct {
 	// API key for 'elasticsearch' targets. Better Stack never returns it, so Pulumi keeps the value you set.
 	ApiKey *string `pulumi:"apiKey"`

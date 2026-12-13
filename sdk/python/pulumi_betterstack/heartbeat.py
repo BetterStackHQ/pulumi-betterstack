@@ -1210,6 +1210,68 @@ class Heartbeat(pulumi.CustomResource):
         __props__.__dict__["web_url"] = web_url
         return Heartbeat(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            call: pulumi.Input[Optional[_builtins.bool]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            critical_alert: pulumi.Input[Optional[_builtins.bool]] = None,
+            deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+            email: pulumi.Input[Optional[_builtins.bool]] = None,
+            escalation_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+            grace: pulumi.Input[Optional[_builtins.int]] = None,
+            heartbeat_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            maintenance_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            maintenance_from: pulumi.Input[Optional[_builtins.str]] = None,
+            maintenance_timezone: pulumi.Input[Optional[_builtins.str]] = None,
+            maintenance_to: pulumi.Input[Optional[_builtins.str]] = None,
+            metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['HeartbeatMetadataArgs', 'HeartbeatMetadataArgsDict', 'outputs.HeartbeatMetadata']]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            paused: pulumi.Input[Optional[_builtins.bool]] = None,
+            paused_at: pulumi.Input[Optional[_builtins.str]] = None,
+            period: pulumi.Input[Optional[_builtins.int]] = None,
+            push: pulumi.Input[Optional[_builtins.bool]] = None,
+            server_timezone: pulumi.Input[Optional[_builtins.str]] = None,
+            sms: pulumi.Input[Optional[_builtins.bool]] = None,
+            sort_index: pulumi.Input[Optional[_builtins.int]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            team_name: pulumi.Input[Optional[_builtins.str]] = None,
+            team_wait: pulumi.Input[Optional[_builtins.int]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            url: pulumi.Input[Optional[_builtins.str]] = None,
+            web_url: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["call"] = call
+        __props__["createdAt"] = created_at
+        __props__["criticalAlert"] = critical_alert
+        __props__["deletionProtection"] = deletion_protection
+        __props__["email"] = email
+        __props__["escalationPolicyId"] = escalation_policy_id
+        __props__["grace"] = grace
+        __props__["heartbeatGroupId"] = heartbeat_group_id
+        __props__["maintenanceDays"] = maintenance_days
+        __props__["maintenanceFrom"] = maintenance_from
+        __props__["maintenanceTimezone"] = maintenance_timezone
+        __props__["maintenanceTo"] = maintenance_to
+        __props__["metadata"] = metadata
+        __props__["name"] = name
+        __props__["paused"] = paused
+        __props__["pausedAt"] = paused_at
+        __props__["period"] = period
+        __props__["push"] = push
+        __props__["serverTimezone"] = server_timezone
+        __props__["sms"] = sms
+        __props__["sortIndex"] = sort_index
+        __props__["status"] = status
+        __props__["teamId"] = team_id
+        __props__["teamName"] = team_name
+        __props__["teamWait"] = team_wait
+        __props__["updatedAt"] = updated_at
+        __props__["url"] = url
+        __props__["webUrl"] = web_url
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/heartbeat:Heartbeat', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter
     def call(self) -> pulumi.Output[_builtins.bool]:

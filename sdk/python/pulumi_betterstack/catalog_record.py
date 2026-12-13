@@ -398,6 +398,16 @@ class CatalogRecord(pulumi.CustomResource):
         __props__.__dict__["catalog_relation_id"] = catalog_relation_id
         return CatalogRecord(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            attributes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['CatalogRecordAttributeArgs', 'CatalogRecordAttributeArgsDict', 'outputs.CatalogRecordAttribute']]]]] = None,
+            catalog_relation_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["attributes"] = attributes
+        __props__["catalogRelationId"] = catalog_relation_id
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/catalogRecord:CatalogRecord', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter
     def attributes(self) -> pulumi.Output[Sequence['outputs.CatalogRecordAttribute']]:

@@ -179,6 +179,12 @@ func (DashboardSectionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dashboardSectionState)(nil)).Elem()
 }
 
+// DashboardSectionExists checks whether an existing DashboardSection resource with the given ID exists.
+func DashboardSectionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DashboardSectionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/dashboardSection:DashboardSection", id, state, "", opts...)
+}
+
 type dashboardSectionArgs struct {
 	// Whether the section starts collapsed. Defaults to false.
 	Collapsed *bool `pulumi:"collapsed"`

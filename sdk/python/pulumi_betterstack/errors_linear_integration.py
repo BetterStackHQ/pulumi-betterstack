@@ -919,6 +919,52 @@ class ErrorsLinearIntegration(pulumi.CustomResource):
         __props__.__dict__["team_name"] = team_name
         return ErrorsLinearIntegration(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            affected_users_threshold_count: pulumi.Input[Optional[_builtins.int]] = None,
+            applications: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ErrorsLinearIntegrationApplicationArgs', 'ErrorsLinearIntegrationApplicationArgsDict', 'outputs.ErrorsLinearIntegrationApplication']]]]] = None,
+            auto_reopen: pulumi.Input[Optional[_builtins.bool]] = None,
+            auto_resolve: pulumi.Input[Optional[_builtins.bool]] = None,
+            integration_id: pulumi.Input[Optional[_builtins.str]] = None,
+            linear_assignee_id: pulumi.Input[Optional[_builtins.str]] = None,
+            linear_label_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            linear_priority: pulumi.Input[Optional[Union[_builtins.str, 'ErrorsLinearIntegrationLinearPriority']]] = None,
+            linear_project_id: pulumi.Input[Optional[_builtins.str]] = None,
+            linear_resolved_status_id: pulumi.Input[Optional[_builtins.str]] = None,
+            linear_status_id: pulumi.Input[Optional[_builtins.str]] = None,
+            linear_team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            notifications: pulumi.Input[Optional[Union['ErrorsLinearIntegrationNotificationsArgs', 'ErrorsLinearIntegrationNotificationsArgsDict', 'outputs.ErrorsLinearIntegrationNotifications']]] = None,
+            occurrence_threshold_count: pulumi.Input[Optional[_builtins.int]] = None,
+            occurrence_threshold_interval: pulumi.Input[Optional[Union[_builtins.str, 'ErrorsLinearIntegrationOccurrenceThresholdInterval']]] = None,
+            sync_comments: pulumi.Input[Optional[_builtins.bool]] = None,
+            tag_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ErrorsLinearIntegrationTagFilterArgs', 'ErrorsLinearIntegrationTagFilterArgsDict', 'outputs.ErrorsLinearIntegrationTagFilter']]]]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            team_name: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["affectedUsersThresholdCount"] = affected_users_threshold_count
+        __props__["applications"] = applications
+        __props__["autoReopen"] = auto_reopen
+        __props__["autoResolve"] = auto_resolve
+        __props__["integrationId"] = integration_id
+        __props__["linearAssigneeId"] = linear_assignee_id
+        __props__["linearLabelIds"] = linear_label_ids
+        __props__["linearPriority"] = linear_priority
+        __props__["linearProjectId"] = linear_project_id
+        __props__["linearResolvedStatusId"] = linear_resolved_status_id
+        __props__["linearStatusId"] = linear_status_id
+        __props__["linearTeamId"] = linear_team_id
+        __props__["name"] = name
+        __props__["notifications"] = notifications
+        __props__["occurrenceThresholdCount"] = occurrence_threshold_count
+        __props__["occurrenceThresholdInterval"] = occurrence_threshold_interval
+        __props__["syncComments"] = sync_comments
+        __props__["tagFilters"] = tag_filters
+        __props__["teamId"] = team_id
+        __props__["teamName"] = team_name
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/errorsLinearIntegration:ErrorsLinearIntegration', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="affectedUsersThresholdCount")
     def affected_users_threshold_count(self) -> pulumi.Output[_builtins.int]:

@@ -798,6 +798,50 @@ class ServerPool(pulumi.CustomResource):
         __props__.__dict__["warming"] = warming
         return ServerPool(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            available: pulumi.Input[Optional[_builtins.int]] = None,
+            claims_total: pulumi.Input[Optional[_builtins.int]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            defaults: pulumi.Input[Optional[Union['ServerPoolDefaultsArgs', 'ServerPoolDefaultsArgsDict', 'outputs.ServerPoolDefaults']]] = None,
+            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            growth_multiplier: pulumi.Input[Optional[_builtins.float]] = None,
+            idle_minutes: pulumi.Input[Optional[_builtins.int]] = None,
+            image: pulumi.Input[Optional[_builtins.str]] = None,
+            max_size: pulumi.Input[Optional[_builtins.int]] = None,
+            min_size: pulumi.Input[Optional[_builtins.int]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            public_ipv4: pulumi.Input[Optional[_builtins.bool]] = None,
+            server_type: pulumi.Input[Optional[_builtins.str]] = None,
+            shrink_multiplier: pulumi.Input[Optional[_builtins.float]] = None,
+            snapshot_id: pulumi.Input[Optional[_builtins.str]] = None,
+            target_size: pulumi.Input[Optional[_builtins.int]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            warming: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["available"] = available
+        __props__["claimsTotal"] = claims_total
+        __props__["createdAt"] = created_at
+        __props__["defaults"] = defaults
+        __props__["enabled"] = enabled
+        __props__["growthMultiplier"] = growth_multiplier
+        __props__["idleMinutes"] = idle_minutes
+        __props__["image"] = image
+        __props__["maxSize"] = max_size
+        __props__["minSize"] = min_size
+        __props__["name"] = name
+        __props__["publicIpv4"] = public_ipv4
+        __props__["serverType"] = server_type
+        __props__["shrinkMultiplier"] = shrink_multiplier
+        __props__["snapshotId"] = snapshot_id
+        __props__["targetSize"] = target_size
+        __props__["teamId"] = team_id
+        __props__["updatedAt"] = updated_at
+        __props__["warming"] = warming
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/serverPool:ServerPool', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter
     def available(self) -> pulumi.Output[_builtins.int]:

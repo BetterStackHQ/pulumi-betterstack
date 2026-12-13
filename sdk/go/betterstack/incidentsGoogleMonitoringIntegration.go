@@ -233,6 +233,12 @@ func (IncidentsGoogleMonitoringIntegrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*incidentsGoogleMonitoringIntegrationState)(nil)).Elem()
 }
 
+// IncidentsGoogleMonitoringIntegrationExists checks whether an existing IncidentsGoogleMonitoringIntegration resource with the given ID exists.
+func IncidentsGoogleMonitoringIntegrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IncidentsGoogleMonitoringIntegrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/incidentsGoogleMonitoringIntegration:IncidentsGoogleMonitoringIntegration", id, state, "", opts...)
+}
+
 type incidentsGoogleMonitoringIntegrationArgs struct {
 	// Whether to call the on-call person. Ignored while an escalation policy is set. Defaults to false.
 	Call *bool `pulumi:"call"`

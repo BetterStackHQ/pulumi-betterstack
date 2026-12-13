@@ -403,6 +403,24 @@ class SourceGcpProject(pulumi.CustomResource):
         __props__.__dict__["team_id"] = team_id
         return SourceGcpProject(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            gcp_account_id: pulumi.Input[Optional[_builtins.str]] = None,
+            gcp_log_filter: pulumi.Input[Optional[_builtins.str]] = None,
+            gcp_project_id: pulumi.Input[Optional[_builtins.str]] = None,
+            gcp_project_number: pulumi.Input[Optional[_builtins.str]] = None,
+            source_id: pulumi.Input[Optional[_builtins.str]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["gcpAccountId"] = gcp_account_id
+        __props__["gcpLogFilter"] = gcp_log_filter
+        __props__["gcpProjectId"] = gcp_project_id
+        __props__["gcpProjectNumber"] = gcp_project_number
+        __props__["sourceId"] = source_id
+        __props__["teamId"] = team_id
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/sourceGcpProject:SourceGcpProject', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="gcpAccountId")
     def gcp_account_id(self) -> pulumi.Output[_builtins.str]:

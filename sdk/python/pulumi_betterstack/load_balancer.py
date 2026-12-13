@@ -643,6 +643,46 @@ class LoadBalancer(pulumi.CustomResource):
         __props__.__dict__["updated_at"] = updated_at
         return LoadBalancer(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            algorithm: pulumi.Input[Optional[Union[_builtins.str, 'LoadBalancerAlgorithm']]] = None,
+            config_applied_at: pulumi.Input[Optional[_builtins.str]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            firewall_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            network_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            private_ips: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LoadBalancerPrivateIpArgs', 'LoadBalancerPrivateIpArgsDict', 'outputs.LoadBalancerPrivateIp']]]]] = None,
+            public_ips: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LoadBalancerPublicIpArgs', 'LoadBalancerPublicIpArgsDict', 'outputs.LoadBalancerPublicIp']]]]] = None,
+            services: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LoadBalancerServiceSummaryArgs', 'LoadBalancerServiceSummaryArgsDict', 'outputs.LoadBalancerServiceSummary']]]]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            status_message: pulumi.Input[Optional[_builtins.str]] = None,
+            targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LoadBalancerTargetSummaryArgs', 'LoadBalancerTargetSummaryArgsDict', 'outputs.LoadBalancerTargetSummary']]]]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            term: pulumi.Input[Optional[Union[_builtins.str, 'LoadBalancerTerm']]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["algorithm"] = algorithm
+        __props__["configAppliedAt"] = config_applied_at
+        __props__["createdAt"] = created_at
+        __props__["firewallIds"] = firewall_ids
+        __props__["metadata"] = metadata
+        __props__["name"] = name
+        __props__["networkIds"] = network_ids
+        __props__["privateIps"] = private_ips
+        __props__["publicIps"] = public_ips
+        __props__["services"] = services
+        __props__["status"] = status
+        __props__["statusMessage"] = status_message
+        __props__["targets"] = targets
+        __props__["teamId"] = team_id
+        __props__["term"] = term
+        __props__["type"] = type
+        __props__["updatedAt"] = updated_at
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/loadBalancer:LoadBalancer', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter
     def algorithm(self) -> pulumi.Output[_builtins.str]:

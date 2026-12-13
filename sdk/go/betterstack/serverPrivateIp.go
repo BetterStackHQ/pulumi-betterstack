@@ -164,6 +164,12 @@ func (ServerPrivateIpState) ElementType() reflect.Type {
 	return reflect.TypeOf((*serverPrivateIpState)(nil)).Elem()
 }
 
+// ServerPrivateIpExists checks whether an existing ServerPrivateIp resource with the given ID exists.
+func ServerPrivateIpExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ServerPrivateIpState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/serverPrivateIp:ServerPrivateIp", id, state, "", opts...)
+}
+
 type serverPrivateIpArgs struct {
 	// The private IP address. Must be in the network's IP range. Leave it out to get the next free address.
 	IpAddress *string `pulumi:"ipAddress"`

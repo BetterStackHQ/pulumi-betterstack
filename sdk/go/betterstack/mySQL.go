@@ -263,6 +263,12 @@ func (MySQLState) ElementType() reflect.Type {
 	return reflect.TypeOf((*mySQLState)(nil)).Elem()
 }
 
+// MySQLExists checks whether an existing MySQL resource with the given ID exists.
+func MySQLExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *MySQLState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("betterstack:index/mySQL:MySQL", id, state, "", opts...)
+}
+
 type mySQLArgs struct {
 	// The default time zone. Accepts `SYSTEM`, `UTC`, an offset from `-13:59` to `+14:00`, or an IANA time zone name such as `Europe/Prague`. Defaults to `UTC`.
 	DefaultTimeZone *string `pulumi:"defaultTimeZone"`

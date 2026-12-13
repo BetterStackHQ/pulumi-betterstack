@@ -765,6 +765,38 @@ class DashboardChart(pulumi.CustomResource):
         __props__.__dict__["y"] = y
         return DashboardChart(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            chart_type: pulumi.Input[Optional[Union[_builtins.str, 'DashboardChartChartType']]] = None,
+            dashboard_id: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            explanation: pulumi.Input[Optional[_builtins.str]] = None,
+            explore_link_url: pulumi.Input[Optional[_builtins.str]] = None,
+            h: pulumi.Input[Optional[_builtins.int]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            queries: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DashboardChartQueryArgs', 'DashboardChartQueryArgsDict', 'outputs.DashboardChartQuery']]]]] = None,
+            settings: pulumi.Input[Optional[Union['DashboardChartSettingsArgs', 'DashboardChartSettingsArgsDict', 'outputs.DashboardChartSettings']]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            w: pulumi.Input[Optional[_builtins.int]] = None,
+            x: pulumi.Input[Optional[_builtins.int]] = None,
+            y: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["chartType"] = chart_type
+        __props__["dashboardId"] = dashboard_id
+        __props__["description"] = description
+        __props__["explanation"] = explanation
+        __props__["exploreLinkUrl"] = explore_link_url
+        __props__["h"] = h
+        __props__["name"] = name
+        __props__["queries"] = queries
+        __props__["settings"] = settings
+        __props__["teamId"] = team_id
+        __props__["w"] = w
+        __props__["x"] = x
+        __props__["y"] = y
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/dashboardChart:DashboardChart', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="chartType")
     def chart_type(self) -> pulumi.Output[_builtins.str]:

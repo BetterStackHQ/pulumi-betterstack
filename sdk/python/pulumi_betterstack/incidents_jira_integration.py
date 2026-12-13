@@ -444,6 +444,28 @@ class IncidentsJiraIntegration(pulumi.CustomResource):
         __props__.__dict__["team_name"] = team_name
         return IncidentsJiraIntegration(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            automatic_issue_creation: pulumi.Input[Optional[_builtins.bool]] = None,
+            integration_id: pulumi.Input[Optional[_builtins.str]] = None,
+            jira_fields: Optional[Any] = None,
+            jira_issue_type_id: pulumi.Input[Optional[_builtins.str]] = None,
+            jira_project_key: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            team_name: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["automaticIssueCreation"] = automatic_issue_creation
+        __props__["integrationId"] = integration_id
+        __props__["jiraFields"] = jira_fields
+        __props__["jiraIssueTypeId"] = jira_issue_type_id
+        __props__["jiraProjectKey"] = jira_project_key
+        __props__["name"] = name
+        __props__["teamId"] = team_id
+        __props__["teamName"] = team_name
+        return pulumi.runtime.exists_resource(None, 'betterstack:index/incidentsJiraIntegration:IncidentsJiraIntegration', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="automaticIssueCreation")
     def automatic_issue_creation(self) -> pulumi.Output[_builtins.bool]:
