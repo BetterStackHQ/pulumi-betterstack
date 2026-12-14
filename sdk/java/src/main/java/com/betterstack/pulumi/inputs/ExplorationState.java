@@ -143,14 +143,14 @@ public final class ExplorationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * ID of the source the exploration reads, which becomes its &#39;source&#39; variable. Send either `sourceId` or a &#39;source&#39; variable, not both. A funnel needs a source in one of them. On update, `sourceId` replaces only the &#39;source&#39; variable, and the exploration keeps its ID, alerts and other variables. When you also send `variables`, `sourceId` becomes the &#39;source&#39; variable in that list. Better Stack never returns it, so Pulumi keeps the value you set.
+     * ID of the source the exploration reads. On create, `sourceId` becomes the exploration&#39;s &#39;source&#39; variable. Send either `sourceId` or a &#39;source&#39; variable, not both. A funnel needs a source in one of them. On update, `sourceId` switches the variable the first query gets its source from, such as &#39;source&#39; or &#39;logs&#39;. The variable keeps its name and ID, and the exploration keeps its alerts and other variables. When you also send `variables`, the switched variable joins that list under its name, so `variables` can&#39;t also hold a variable with that name or named &#39;source&#39;. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Import(name="sourceId")
     private @Nullable Output<String> sourceId;
 
     /**
-     * @return ID of the source the exploration reads, which becomes its &#39;source&#39; variable. Send either `sourceId` or a &#39;source&#39; variable, not both. A funnel needs a source in one of them. On update, `sourceId` replaces only the &#39;source&#39; variable, and the exploration keeps its ID, alerts and other variables. When you also send `variables`, `sourceId` becomes the &#39;source&#39; variable in that list. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return ID of the source the exploration reads. On create, `sourceId` becomes the exploration&#39;s &#39;source&#39; variable. Send either `sourceId` or a &#39;source&#39; variable, not both. A funnel needs a source in one of them. On update, `sourceId` switches the variable the first query gets its source from, such as &#39;source&#39; or &#39;logs&#39;. The variable keeps its name and ID, and the exploration keeps its alerts and other variables. When you also send `variables`, the switched variable joins that list under its name, so `variables` can&#39;t also hold a variable with that name or named &#39;source&#39;. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Optional<Output<String>> sourceId() {
@@ -468,7 +468,7 @@ public final class ExplorationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceId ID of the source the exploration reads, which becomes its &#39;source&#39; variable. Send either `sourceId` or a &#39;source&#39; variable, not both. A funnel needs a source in one of them. On update, `sourceId` replaces only the &#39;source&#39; variable, and the exploration keeps its ID, alerts and other variables. When you also send `variables`, `sourceId` becomes the &#39;source&#39; variable in that list. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param sourceId ID of the source the exploration reads. On create, `sourceId` becomes the exploration&#39;s &#39;source&#39; variable. Send either `sourceId` or a &#39;source&#39; variable, not both. A funnel needs a source in one of them. On update, `sourceId` switches the variable the first query gets its source from, such as &#39;source&#39; or &#39;logs&#39;. The variable keeps its name and ID, and the exploration keeps its alerts and other variables. When you also send `variables`, the switched variable joins that list under its name, so `variables` can&#39;t also hold a variable with that name or named &#39;source&#39;. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -479,7 +479,7 @@ public final class ExplorationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceId ID of the source the exploration reads, which becomes its &#39;source&#39; variable. Send either `sourceId` or a &#39;source&#39; variable, not both. A funnel needs a source in one of them. On update, `sourceId` replaces only the &#39;source&#39; variable, and the exploration keeps its ID, alerts and other variables. When you also send `variables`, `sourceId` becomes the &#39;source&#39; variable in that list. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param sourceId ID of the source the exploration reads. On create, `sourceId` becomes the exploration&#39;s &#39;source&#39; variable. Send either `sourceId` or a &#39;source&#39; variable, not both. A funnel needs a source in one of them. On update, `sourceId` switches the variable the first query gets its source from, such as &#39;source&#39; or &#39;logs&#39;. The variable keeps its name and ID, and the exploration keeps its alerts and other variables. When you also send `variables`, the switched variable joins that list under its name, so `variables` can&#39;t also hold a variable with that name or named &#39;source&#39;. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 

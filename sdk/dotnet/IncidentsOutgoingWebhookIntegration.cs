@@ -136,7 +136,7 @@ namespace Pulumi.BetterStack
         public Output<Outputs.IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes> CustomWebhookTemplateAttributes { get; private set; } = null!;
 
         /// <summary>
-        /// How metadata, and team and user IDs, render in the URL, in `BodyTemplate` and in the body sent without a template. Defaults to 'v3'. 'v2': Renders `$METADATA.&lt;key&gt;` as the key's last plain-text value. 'v3': Renders `$METADATA.&lt;key&gt;` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.&lt;key&gt;.values` list each value with its type. 'v4': Renders metadata as 'v3' does, with team and user IDs you can send to the API. A team is 't123' and a user is 'u123' in `$TEAM_ID`, metadata values, and a comment's author and mentions, also in the body sent without a template.
+        /// How metadata, and team and user IDs, render in the URL, in `BodyTemplate` and in the body sent without a template. Leave it out to start a new webhook on 'v4'. On update, leaving it out keeps the webhook's version. 'v2': Renders `$METADATA.&lt;key&gt;` as the key's last plain-text value. 'v3': Renders `$METADATA.&lt;key&gt;` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.&lt;key&gt;.values` list each value with its type. 'v4': Renders metadata as 'v3' does, with team and user IDs you can send to the API. A team is 't123' and a user is 'u123' in `$TEAM_ID`, metadata values, and a comment's author and mentions, also in the body sent without a template.
         /// </summary>
         [Output("metadataApiVersion")]
         public Output<string> MetadataApiVersion { get; private set; } = null!;
@@ -267,7 +267,7 @@ namespace Pulumi.BetterStack
         public Input<Inputs.IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesArgs>? CustomWebhookTemplateAttributes { get; set; }
 
         /// <summary>
-        /// How metadata, and team and user IDs, render in the URL, in `BodyTemplate` and in the body sent without a template. Defaults to 'v3'. 'v2': Renders `$METADATA.&lt;key&gt;` as the key's last plain-text value. 'v3': Renders `$METADATA.&lt;key&gt;` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.&lt;key&gt;.values` list each value with its type. 'v4': Renders metadata as 'v3' does, with team and user IDs you can send to the API. A team is 't123' and a user is 'u123' in `$TEAM_ID`, metadata values, and a comment's author and mentions, also in the body sent without a template.
+        /// How metadata, and team and user IDs, render in the URL, in `BodyTemplate` and in the body sent without a template. Leave it out to start a new webhook on 'v4'. On update, leaving it out keeps the webhook's version. 'v2': Renders `$METADATA.&lt;key&gt;` as the key's last plain-text value. 'v3': Renders `$METADATA.&lt;key&gt;` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.&lt;key&gt;.values` list each value with its type. 'v4': Renders metadata as 'v3' does, with team and user IDs you can send to the API. A team is 't123' and a user is 'u123' in `$TEAM_ID`, metadata values, and a comment's author and mentions, also in the body sent without a template.
         /// </summary>
         [Input("metadataApiVersion")]
         public InputUnion<string, Pulumi.BetterStack.IncidentsOutgoingWebhookIntegrationMetadataApiVersion>? MetadataApiVersion { get; set; }
@@ -359,7 +359,7 @@ namespace Pulumi.BetterStack
         public Input<Inputs.IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesGetArgs>? CustomWebhookTemplateAttributes { get; set; }
 
         /// <summary>
-        /// How metadata, and team and user IDs, render in the URL, in `BodyTemplate` and in the body sent without a template. Defaults to 'v3'. 'v2': Renders `$METADATA.&lt;key&gt;` as the key's last plain-text value. 'v3': Renders `$METADATA.&lt;key&gt;` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.&lt;key&gt;.values` list each value with its type. 'v4': Renders metadata as 'v3' does, with team and user IDs you can send to the API. A team is 't123' and a user is 'u123' in `$TEAM_ID`, metadata values, and a comment's author and mentions, also in the body sent without a template.
+        /// How metadata, and team and user IDs, render in the URL, in `BodyTemplate` and in the body sent without a template. Leave it out to start a new webhook on 'v4'. On update, leaving it out keeps the webhook's version. 'v2': Renders `$METADATA.&lt;key&gt;` as the key's last plain-text value. 'v3': Renders `$METADATA.&lt;key&gt;` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.&lt;key&gt;.values` list each value with its type. 'v4': Renders metadata as 'v3' does, with team and user IDs you can send to the API. A team is 't123' and a user is 'u123' in `$TEAM_ID`, metadata values, and a comment's author and mentions, also in the body sent without a template.
         /// </summary>
         [Input("metadataApiVersion")]
         public InputUnion<string, Pulumi.BetterStack.IncidentsOutgoingWebhookIntegrationMetadataApiVersion>? MetadataApiVersion { get; set; }

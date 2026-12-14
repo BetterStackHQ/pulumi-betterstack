@@ -207,14 +207,14 @@ public class IncidentsOutgoingWebhookIntegration extends com.pulumi.resources.Cu
         return this.customWebhookTemplateAttributes;
     }
     /**
-     * How metadata, and team and user IDs, render in the URL, in `bodyTemplate` and in the body sent without a template. Defaults to &#39;v3&#39;. &#39;v2&#39;: Renders `$METADATA.&lt;key&gt;` as the key&#39;s last plain-text value. &#39;v3&#39;: Renders `$METADATA.&lt;key&gt;` as all the key&#39;s values joined by commas. `$METADATA_ARRAY` and `$METADATA.&lt;key&gt;.values` list each value with its type. &#39;v4&#39;: Renders metadata as &#39;v3&#39; does, with team and user IDs you can send to the API. A team is &#39;t123&#39; and a user is &#39;u123&#39; in `$TEAM_ID`, metadata values, and a comment&#39;s author and mentions, also in the body sent without a template.
+     * How metadata, and team and user IDs, render in the URL, in `bodyTemplate` and in the body sent without a template. Leave it out to start a new webhook on &#39;v4&#39;. On update, leaving it out keeps the webhook&#39;s version. &#39;v2&#39;: Renders `$METADATA.&lt;key&gt;` as the key&#39;s last plain-text value. &#39;v3&#39;: Renders `$METADATA.&lt;key&gt;` as all the key&#39;s values joined by commas. `$METADATA_ARRAY` and `$METADATA.&lt;key&gt;.values` list each value with its type. &#39;v4&#39;: Renders metadata as &#39;v3&#39; does, with team and user IDs you can send to the API. A team is &#39;t123&#39; and a user is &#39;u123&#39; in `$TEAM_ID`, metadata values, and a comment&#39;s author and mentions, also in the body sent without a template.
      * 
      */
     @Export(name="metadataApiVersion", refs={String.class}, tree="[0]")
     private Output<String> metadataApiVersion;
 
     /**
-     * @return How metadata, and team and user IDs, render in the URL, in `bodyTemplate` and in the body sent without a template. Defaults to &#39;v3&#39;. &#39;v2&#39;: Renders `$METADATA.&lt;key&gt;` as the key&#39;s last plain-text value. &#39;v3&#39;: Renders `$METADATA.&lt;key&gt;` as all the key&#39;s values joined by commas. `$METADATA_ARRAY` and `$METADATA.&lt;key&gt;.values` list each value with its type. &#39;v4&#39;: Renders metadata as &#39;v3&#39; does, with team and user IDs you can send to the API. A team is &#39;t123&#39; and a user is &#39;u123&#39; in `$TEAM_ID`, metadata values, and a comment&#39;s author and mentions, also in the body sent without a template.
+     * @return How metadata, and team and user IDs, render in the URL, in `bodyTemplate` and in the body sent without a template. Leave it out to start a new webhook on &#39;v4&#39;. On update, leaving it out keeps the webhook&#39;s version. &#39;v2&#39;: Renders `$METADATA.&lt;key&gt;` as the key&#39;s last plain-text value. &#39;v3&#39;: Renders `$METADATA.&lt;key&gt;` as all the key&#39;s values joined by commas. `$METADATA_ARRAY` and `$METADATA.&lt;key&gt;.values` list each value with its type. &#39;v4&#39;: Renders metadata as &#39;v3&#39; does, with team and user IDs you can send to the API. A team is &#39;t123&#39; and a user is &#39;u123&#39; in `$TEAM_ID`, metadata values, and a comment&#39;s author and mentions, also in the body sent without a template.
      * 
      */
     public Output<String> metadataApiVersion() {

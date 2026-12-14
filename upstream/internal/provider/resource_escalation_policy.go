@@ -520,7 +520,9 @@ func (r *EscalationPolicyResource) Create(ctx context.Context, req resource.Crea
 	var plan EscalationPolicyModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request EscalationPolicyModel
-	resp.Diagnostics.Append(configWithPlannedUnknowns(ctx, req.Config, req.Plan, nullValue(req.Plan.Raw.Type()), &request)...)
+	requested := req.Config
+	requested.Raw = withRequiredFromPlan(requested.Raw, req.Plan.Raw, escalationPolicyRequiredWhen...)
+	resp.Diagnostics.Append(configWithPlannedUnknowns(ctx, requested, req.Plan, nullValue(req.Plan.Raw.Type()), &request)...)
 	request.RepeatCount = plan.RepeatCount // its schema default travels when unset, so removing the line resets it
 	request.RepeatDelay = plan.RepeatDelay // its schema default travels when unset, so removing the line resets it
 	if resp.Diagnostics.HasError() {
@@ -650,7 +652,9 @@ func (r *EscalationPolicyResource) Update(ctx context.Context, req resource.Upda
 	var plan EscalationPolicyModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request EscalationPolicyModel
-	resp.Diagnostics.Append(configWithPlannedUnknowns(ctx, req.Config, req.Plan, req.State.Raw, &request)...)
+	requested := req.Config
+	requested.Raw = withRequiredFromPlan(requested.Raw, req.Plan.Raw, escalationPolicyRequiredWhen...)
+	resp.Diagnostics.Append(configWithPlannedUnknowns(ctx, requested, req.Plan, req.State.Raw, &request)...)
 	var state EscalationPolicyModel
 	resp.Diagnostics.Append(req.State.Get(ctx, &state)...)
 	if resp.Diagnostics.HasError() {
@@ -692,6 +696,9 @@ func (r *EscalationPolicyResource) Delete(ctx context.Context, req resource.Dele
 	}
 }
 
+// List item fields the API requires while a sibling holds one of some values (required_when).
+var escalationPolicyRequiredWhen = []requiredWhen{{List: "steps", Field: "action_type", Sibling: "type", Values: []string{"time_branching", "metadata_branching"}, Allowed: []string{"escalate_to_policy", "resolve_incident", "remove_incident", "do_not_escalate"}}}
+
 // Attributes whose removal from the configuration keeps the server's value (no default, no null).
 var escalationPolicyKeptOnRemoval = []string{"steps"}
 
@@ -699,6 +706,7 @@ func (r *EscalationPolicyResource) ModifyPlan(ctx context.Context, req resource.
 	// Deferred, so it sees the plan the steps below leave.
 	defer planNoChangeForZoneNames(ctx, req, resp, "steps")
 	refuseUnnamedTeam(ctx, req, resp, r.client, "escalation policy")
+	planRequiredWhen(ctx, req, resp, escalationPolicyRequiredWhen...)
 	warnKeptOnRemoval(ctx, "betterstack_escalation_policy", req, resp, escalationPolicyKeptOnRemoval)
 }
 

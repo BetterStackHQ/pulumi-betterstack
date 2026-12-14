@@ -142,7 +142,7 @@ func TestRepresentativeBindingsMatchLiteralContracts(t *testing.T) {
 	}{
 		{
 			name: "uptime monitor", binding: monitorBinding,
-			createPath: "/api/v5/monitors", readPath: "/api/v5/monitors/{id}",
+			createPath: "/api/v6/monitors", readPath: "/api/v6/monitors/{id}",
 			envelope: envelope{
 				ItemPath: []string{"data"}, ListPath: []string{"data"}, AttributesPath: []string{"attributes"},
 				IDPath: []string{"id"}, TypePath: []string{"type"}, RequestPath: []string{},

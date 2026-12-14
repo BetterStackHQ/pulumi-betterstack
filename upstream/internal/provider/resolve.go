@@ -9,6 +9,7 @@ import (
 	"math/big"
 	"reflect"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -1242,6 +1243,228 @@ func planNoChangeForZoneNames(ctx context.Context, req resource.ModifyPlanReques
 	if err == nil && settled.Equal(req.State.Raw) {
 		resp.Plan.Raw = req.State.Raw
 	}
+}
+
+// requiredWhen is a field of a list's items that the API requires while a sibling of the item holds
+// one of Values (an escalation policy step's action_type on a branching step). Allowed are the
+// values the field takes, for the message that asks for it.
+type requiredWhen struct {
+	List    string
+	Field   string
+	Sibling string
+	Values  []string
+	Allowed []string
+}
+
+// planRequiredWhen plans a required field the configuration leaves out from the stored item at the
+// same position, so a configuration written while the API still filled the field in (an imported
+// object, one moved from a legacy provider) keeps applying and sends the stored value. The stored item
+// must hold every value the configured item sets (a zone under either of its names). Anything else
+// (a new item, or one reordered, inserted or removed before it) is refused naming the item, as the
+// API would refuse the write: matching by content across positions would let an added near-copy
+// take an old item's value.
+func planRequiredWhen(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse, rules ...requiredWhen) {
+	if resp.Diagnostics.HasError() || resp.Plan.Raw.IsNull() || !req.Config.Raw.IsKnown() {
+		return
+	}
+	// An unchanged object sends nothing.
+	if !req.State.Raw.IsNull() && resp.Plan.Raw.Equal(req.State.Raw) {
+		return
+	}
+	for _, rule := range rules {
+		at := tftypes.NewAttributePath().WithAttributeName(rule.List)
+		configured, planned := elementsAt(req.Config.Raw, at), elementsAt(resp.Plan.Raw, at)
+		if configured == nil || len(configured) != len(planned) {
+			continue
+		}
+		var stored []tftypes.Value
+		if !req.State.Raw.IsNull() {
+			stored = elementsAt(req.State.Raw, at)
+		}
+		changed := false
+		items := append([]tftypes.Value{}, planned...)
+		for index, item := range configured {
+			var fields map[string]tftypes.Value
+			if !item.IsKnown() || item.IsNull() || item.As(&fields) != nil {
+				continue
+			}
+			value, sibling := fields[rule.Field], fields[rule.Sibling]
+			var kind string
+			if !value.IsKnown() || !value.IsNull() || !sibling.IsKnown() || sibling.IsNull() || sibling.As(&kind) != nil || !slices.Contains(rule.Values, kind) {
+				continue
+			}
+			kept, found := storedValueAt(item, index, stored, rule.Field)
+			if !found {
+				p := path.Root(rule.List).AtListIndex(index).AtName(rule.Field)
+				// No closing period: Pulumi's bridge appends its own sentence after the message.
+				resp.Diagnostics.AddAttributeError(p, "Missing required argument",
+					fmt.Sprintf("%s is required when %s is %s. Set it to %s", p, rule.Sibling, kind, orList(rule.Allowed)))
+				continue
+			}
+			var plannedFields map[string]tftypes.Value
+			if items[index].As(&plannedFields) != nil || plannedFields == nil {
+				continue
+			}
+			plannedFields[rule.Field] = kept
+			items[index] = tftypes.NewValue(items[index].Type(), plannedFields)
+			changed = true
+		}
+		if !changed || resp.Diagnostics.HasError() {
+			continue
+		}
+		list := tftypes.NewValue(elementsType(resp.Plan.Raw, at), items)
+		updated, err := tftypes.Transform(resp.Plan.Raw, func(p *tftypes.AttributePath, v tftypes.Value) (tftypes.Value, error) {
+			if p.Equal(at) {
+				return list, nil
+			}
+			return v, nil
+		})
+		if err == nil {
+			resp.Plan.Raw = updated
+		}
+	}
+}
+
+// withRequiredFromPlan gives the request each required field planRequiredWhen planned from state,
+// which the configuration leaves out and the request would otherwise leave out too.
+func withRequiredFromPlan(config, plan tftypes.Value, rules ...requiredWhen) tftypes.Value {
+	for _, rule := range rules {
+		at := tftypes.NewAttributePath().WithAttributeName(rule.List)
+		configured, planned := elementsAt(config, at), elementsAt(plan, at)
+		if configured == nil || len(configured) != len(planned) {
+			continue
+		}
+		items := append([]tftypes.Value{}, configured...)
+		changed := false
+		for index, item := range configured {
+			var fields, plannedFields map[string]tftypes.Value
+			if !item.IsKnown() || item.IsNull() || item.As(&fields) != nil || planned[index].As(&plannedFields) != nil || plannedFields == nil {
+				continue
+			}
+			var kind string
+			sibling := fields[rule.Sibling]
+			if !sibling.IsKnown() || sibling.IsNull() || sibling.As(&kind) != nil || !slices.Contains(rule.Values, kind) {
+				continue
+			}
+			if value, kept := fields[rule.Field], plannedFields[rule.Field]; value.IsKnown() && value.IsNull() && kept.IsKnown() && !kept.IsNull() {
+				fields[rule.Field] = kept
+				items[index] = tftypes.NewValue(item.Type(), fields)
+				changed = true
+			}
+		}
+		if !changed {
+			continue
+		}
+		list := tftypes.NewValue(elementsType(config, at), items)
+		if updated, err := tftypes.Transform(config, func(p *tftypes.AttributePath, v tftypes.Value) (tftypes.Value, error) {
+			if p.Equal(at) {
+				return list, nil
+			}
+			return v, nil
+		}); err == nil {
+			config = updated
+		}
+	}
+	return config
+}
+
+// storedValueAt is the field's value on the stored item at index, when that item holds every value
+// the configured one sets.
+func storedValueAt(configured tftypes.Value, index int, stored []tftypes.Value, field string) (tftypes.Value, bool) {
+	if index >= len(stored) || !storedHolds(configured, stored[index], field) {
+		return tftypes.Value{}, false
+	}
+	var fields map[string]tftypes.Value
+	if stored[index].As(&fields) != nil {
+		return tftypes.Value{}, false
+	}
+	value := fields[field]
+	return value, value.IsKnown() && !value.IsNull()
+}
+
+// storedHolds is true when stored holds every value configured sets, skipping the named
+// top-level field: a value the configuration leaves out matches anything, and one it doesn't know
+// yet matches nothing.
+func storedHolds(configured, stored tftypes.Value, skip string) bool {
+	if !configured.IsKnown() {
+		return false
+	}
+	if configured.IsNull() {
+		return true
+	}
+	if !stored.IsKnown() || stored.IsNull() {
+		return false
+	}
+	switch configured.Type().(type) {
+	case tftypes.Object:
+		var c, s map[string]tftypes.Value
+		if configured.As(&c) != nil || stored.As(&s) != nil {
+			return false
+		}
+		for name, value := range c {
+			if name == skip {
+				continue
+			}
+			if !storedHolds(value, s[name], "") {
+				return false
+			}
+		}
+		return true
+	case tftypes.List, tftypes.Tuple, tftypes.Set:
+		var c, s []tftypes.Value
+		if configured.As(&c) != nil || stored.As(&s) != nil || len(c) != len(s) {
+			return false
+		}
+		for index := range c {
+			if !storedHolds(c[index], s[index], "") {
+				return false
+			}
+		}
+		return true
+	case tftypes.Map:
+		var c, s map[string]tftypes.Value
+		if configured.As(&c) != nil || stored.As(&s) != nil || len(c) != len(s) {
+			return false
+		}
+		for key, value := range c {
+			if !storedHolds(value, s[key], "") {
+				return false
+			}
+		}
+		return true
+	}
+	if configured.Equal(stored) {
+		return true
+	}
+	var a, b string
+	return configured.Type().Is(tftypes.String) && configured.As(&a) == nil && stored.As(&b) == nil && sameSpelledValue(a, b)
+}
+
+// elementsAt is the known list at a top-level attribute path, or nil.
+func elementsAt(v tftypes.Value, at *tftypes.AttributePath) []tftypes.Value {
+	found, _, err := tftypes.WalkAttributePath(v, at)
+	if err != nil {
+		return nil
+	}
+	list, ok := found.(tftypes.Value)
+	var items []tftypes.Value
+	if !ok || !list.IsKnown() || list.IsNull() || list.As(&items) != nil {
+		return nil
+	}
+	return items
+}
+
+func elementsType(v tftypes.Value, at *tftypes.AttributePath) tftypes.Type {
+	found, _, _ := tftypes.WalkAttributePath(v, at)
+	return found.(tftypes.Value).Type()
+}
+
+// orList joins values as a sentence lists them: a, b or c.
+func orList(values []string) string {
+	if len(values) < 2 {
+		return strings.Join(values, "")
+	}
+	return strings.Join(values[:len(values)-1], ", ") + " or " + values[len(values)-1]
 }
 
 // respelled is true when a string in the configuration, at any depth (a zone in an escalation

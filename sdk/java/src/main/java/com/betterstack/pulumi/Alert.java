@@ -126,14 +126,14 @@ public class Alert extends com.pulumi.resources.CustomResource {
         return this.additionalConditions;
     }
     /**
-     * The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to &#39;query_period&#39;, then `checkPeriod`, then 60.
+     * The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to &#39;query_period&#39;, then `checkPeriod`, then 60. Can&#39;t be longer than `queryPeriod`. Tail and table charts and &#39;anomaly_rrcf&#39; alerts accept any `aggregationInterval`. An update that sends only `aggregationInterval` raises a shorter `queryPeriod` to match.
      * 
      */
     @Export(name="aggregationInterval", refs={Integer.class}, tree="[0]")
     private Output<Integer> aggregationInterval;
 
     /**
-     * @return The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to &#39;query_period&#39;, then `checkPeriod`, then 60.
+     * @return The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to &#39;query_period&#39;, then `checkPeriod`, then 60. Can&#39;t be longer than `queryPeriod`. Tail and table charts and &#39;anomaly_rrcf&#39; alerts accept any `aggregationInterval`. An update that sends only `aggregationInterval` raises a shorter `queryPeriod` to match.
      * 
      */
     public Output<Integer> aggregationInterval() {
@@ -224,14 +224,14 @@ public class Alert extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.chartId);
     }
     /**
-     * How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
+     * How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
      * 
      */
     @Export(name="checkPeriod", refs={Integer.class}, tree="[0]")
     private Output<Integer> checkPeriod;
 
     /**
-     * @return How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
+     * @return How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
      * 
      */
     public Output<Integer> checkPeriod() {
@@ -476,14 +476,14 @@ public class Alert extends com.pulumi.resources.CustomResource {
         return this.push;
     }
     /**
-     * The time window of data each check looks at, in seconds. Defaults to &#39;aggregation_interval&#39;, then `checkPeriod`, then 60.
+     * The time window of data each check looks at, in seconds. Defaults to &#39;aggregation_interval&#39;, then `checkPeriod`, then 60. An update that sends only `queryPeriod` lowers a longer `aggregationInterval` to match.
      * 
      */
     @Export(name="queryPeriod", refs={Integer.class}, tree="[0]")
     private Output<Integer> queryPeriod;
 
     /**
-     * @return The time window of data each check looks at, in seconds. Defaults to &#39;aggregation_interval&#39;, then `checkPeriod`, then 60.
+     * @return The time window of data each check looks at, in seconds. Defaults to &#39;aggregation_interval&#39;, then `checkPeriod`, then 60. An update that sends only `queryPeriod` lowers a longer `aggregationInterval` to match.
      * 
      */
     public Output<Integer> queryPeriod() {

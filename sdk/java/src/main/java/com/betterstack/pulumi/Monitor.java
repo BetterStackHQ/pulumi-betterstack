@@ -726,14 +726,14 @@ public class Monitor extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.requestBody);
     }
     /**
-     * Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+     * Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
      * 
      */
     @Export(name="requestHeaders", refs={List.class,MonitorRequestHeader.class}, tree="[0,1]")
     private Output<List<MonitorRequestHeader>> requestHeaders;
 
     /**
-     * @return Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+     * @return Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
      * 
      */
     public Output<List<MonitorRequestHeader>> requestHeaders() {

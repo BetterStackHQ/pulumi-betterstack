@@ -90,7 +90,7 @@ namespace Pulumi.BetterStack
         public Output<ImmutableArray<Outputs.AlertAdditionalCondition>> AdditionalConditions { get; private set; } = null!;
 
         /// <summary>
-        /// The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `CheckPeriod`, then 60.
+        /// The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `CheckPeriod`, then 60. Can't be longer than `QueryPeriod`. Tail and table charts and 'anomaly_rrcf' alerts accept any `AggregationInterval`. An update that sends only `AggregationInterval` raises a shorter `QueryPeriod` to match.
         /// </summary>
         [Output("aggregationInterval")]
         public Output<int> AggregationInterval { get; private set; } = null!;
@@ -132,7 +132,7 @@ namespace Pulumi.BetterStack
         public Output<string?> ChartId { get; private set; } = null!;
 
         /// <summary>
-        /// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `CheckPeriod` without `QueryPeriod` or `AggregationInterval` sets both of them to the same value. A create that leaves it out checks every `AggregationInterval`, or on a tail chart at an interval that grows with `QueryPeriod`.
+        /// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. A create that leaves it out checks every `AggregationInterval`, or on a tail chart at an interval that grows with `QueryPeriod`.
         /// </summary>
         [Output("checkPeriod")]
         public Output<int> CheckPeriod { get; private set; } = null!;
@@ -240,7 +240,7 @@ namespace Pulumi.BetterStack
         public Output<bool> Push { get; private set; } = null!;
 
         /// <summary>
-        /// The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `CheckPeriod`, then 60.
+        /// The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `CheckPeriod`, then 60. An update that sends only `QueryPeriod` lowers a longer `AggregationInterval` to match.
         /// </summary>
         [Output("queryPeriod")]
         public Output<int> QueryPeriod { get; private set; } = null!;
@@ -383,7 +383,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `CheckPeriod`, then 60.
+        /// The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `CheckPeriod`, then 60. Can't be longer than `QueryPeriod`. Tail and table charts and 'anomaly_rrcf' alerts accept any `AggregationInterval`. An update that sends only `AggregationInterval` raises a shorter `QueryPeriod` to match.
         /// </summary>
         [Input("aggregationInterval")]
         public Input<int>? AggregationInterval { get; set; }
@@ -425,7 +425,7 @@ namespace Pulumi.BetterStack
         public Input<string>? ChartId { get; set; }
 
         /// <summary>
-        /// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `CheckPeriod` without `QueryPeriod` or `AggregationInterval` sets both of them to the same value. A create that leaves it out checks every `AggregationInterval`, or on a tail chart at an interval that grows with `QueryPeriod`.
+        /// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. A create that leaves it out checks every `AggregationInterval`, or on a tail chart at an interval that grows with `QueryPeriod`.
         /// </summary>
         [Input("checkPeriod")]
         public Input<int>? CheckPeriod { get; set; }
@@ -527,7 +527,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? Push { get; set; }
 
         /// <summary>
-        /// The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `CheckPeriod`, then 60.
+        /// The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `CheckPeriod`, then 60. An update that sends only `QueryPeriod` lowers a longer `AggregationInterval` to match.
         /// </summary>
         [Input("queryPeriod")]
         public Input<int>? QueryPeriod { get; set; }
@@ -649,7 +649,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `CheckPeriod`, then 60.
+        /// The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `CheckPeriod`, then 60. Can't be longer than `QueryPeriod`. Tail and table charts and 'anomaly_rrcf' alerts accept any `AggregationInterval`. An update that sends only `AggregationInterval` raises a shorter `QueryPeriod` to match.
         /// </summary>
         [Input("aggregationInterval")]
         public Input<int>? AggregationInterval { get; set; }
@@ -691,7 +691,7 @@ namespace Pulumi.BetterStack
         public Input<string>? ChartId { get; set; }
 
         /// <summary>
-        /// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `CheckPeriod` without `QueryPeriod` or `AggregationInterval` sets both of them to the same value. A create that leaves it out checks every `AggregationInterval`, or on a tail chart at an interval that grows with `QueryPeriod`.
+        /// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. A create that leaves it out checks every `AggregationInterval`, or on a tail chart at an interval that grows with `QueryPeriod`.
         /// </summary>
         [Input("checkPeriod")]
         public Input<int>? CheckPeriod { get; set; }
@@ -805,7 +805,7 @@ namespace Pulumi.BetterStack
         public Input<bool>? Push { get; set; }
 
         /// <summary>
-        /// The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `CheckPeriod`, then 60.
+        /// The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `CheckPeriod`, then 60. An update that sends only `QueryPeriod` lowers a longer `AggregationInterval` to match.
         /// </summary>
         [Input("queryPeriod")]
         public Input<int>? QueryPeriod { get; set; }

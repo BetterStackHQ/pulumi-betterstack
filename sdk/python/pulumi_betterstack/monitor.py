@@ -103,7 +103,7 @@ class MonitorArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regions: Regions to check from, as any combination of 'us', 'eu', 'as' and 'au'. When none are set, we check from all regions. Responses then list all of them.
         :param pulumi.Input[_builtins.bool] remember_cookies: Whether we keep cookies when redirecting. Defaults to true.
         :param pulumi.Input[_builtins.str] request_body: The body of the request. A 'dns' monitor requires it. Set it to the domain to query. A 'udp' monitor sends it as its content. Must be empty for 'get', 'head' and 'options' requests.
-        :param pulumi.Input[Sequence[pulumi.Input['MonitorRequestHeaderArgs']]] request_headers: Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+        :param pulumi.Input[Sequence[pulumi.Input['MonitorRequestHeaderArgs']]] request_headers: Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
         :param pulumi.Input[_builtins.int] request_timeout: How long a check waits before it times out. The unit and accepted values depend on `monitor_type`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': in seconds, accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': in milliseconds, accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': in seconds, accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
         :param pulumi.Input[_builtins.str] required_keyword: The keyword to look for. Required for 'keyword', 'keyword_absence' and 'udp' monitors.
         :param pulumi.Input[_builtins.str] scenario_name: The name of a 'playwright' monitor's scenario. Required for 'playwright' monitors, and returned only for them. At least one of `url` or `scenario_name` must be configured.
@@ -615,7 +615,7 @@ class MonitorArgs:
     @pulumi.getter(name="requestHeaders")
     def request_headers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['MonitorRequestHeaderArgs']]]]:
         """
-        Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+        Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
         """
         return pulumi.get(self, "request_headers")
 
@@ -832,7 +832,7 @@ class _MonitorState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regions: Regions to check from, as any combination of 'us', 'eu', 'as' and 'au'. When none are set, we check from all regions. Responses then list all of them.
         :param pulumi.Input[_builtins.bool] remember_cookies: Whether we keep cookies when redirecting. Defaults to true.
         :param pulumi.Input[_builtins.str] request_body: The body of the request. A 'dns' monitor requires it. Set it to the domain to query. A 'udp' monitor sends it as its content. Must be empty for 'get', 'head' and 'options' requests.
-        :param pulumi.Input[Sequence[pulumi.Input['MonitorRequestHeaderArgs']]] request_headers: Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+        :param pulumi.Input[Sequence[pulumi.Input['MonitorRequestHeaderArgs']]] request_headers: Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
         :param pulumi.Input[_builtins.int] request_timeout: How long a check waits before it times out. The unit and accepted values depend on `monitor_type`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': in seconds, accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': in milliseconds, accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': in seconds, accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
         :param pulumi.Input[_builtins.str] required_keyword: The keyword to look for. Required for 'keyword', 'keyword_absence' and 'udp' monitors.
         :param pulumi.Input[_builtins.str] scenario_name: The name of a 'playwright' monitor's scenario. Required for 'playwright' monitors, and returned only for them. At least one of `url` or `scenario_name` must be configured.
@@ -1440,7 +1440,7 @@ class _MonitorState:
     @pulumi.getter(name="requestHeaders")
     def request_headers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['MonitorRequestHeaderArgs']]]]:
         """
-        Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+        Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
         """
         return pulumi.get(self, "request_headers")
 
@@ -1779,7 +1779,7 @@ class Monitor(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regions: Regions to check from, as any combination of 'us', 'eu', 'as' and 'au'. When none are set, we check from all regions. Responses then list all of them.
         :param pulumi.Input[_builtins.bool] remember_cookies: Whether we keep cookies when redirecting. Defaults to true.
         :param pulumi.Input[_builtins.str] request_body: The body of the request. A 'dns' monitor requires it. Set it to the domain to query. A 'udp' monitor sends it as its content. Must be empty for 'get', 'head' and 'options' requests.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['MonitorRequestHeaderArgs', 'MonitorRequestHeaderArgsDict', 'outputs.MonitorRequestHeader']]]] request_headers: Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['MonitorRequestHeaderArgs', 'MonitorRequestHeaderArgsDict', 'outputs.MonitorRequestHeader']]]] request_headers: Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
         :param pulumi.Input[_builtins.int] request_timeout: How long a check waits before it times out. The unit and accepted values depend on `monitor_type`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': in seconds, accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': in milliseconds, accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': in seconds, accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
         :param pulumi.Input[_builtins.str] required_keyword: The keyword to look for. Required for 'keyword', 'keyword_absence' and 'udp' monitors.
         :param pulumi.Input[_builtins.str] scenario_name: The name of a 'playwright' monitor's scenario. Required for 'playwright' monitors, and returned only for them. At least one of `url` or `scenario_name` must be configured.
@@ -2118,7 +2118,7 @@ class Monitor(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regions: Regions to check from, as any combination of 'us', 'eu', 'as' and 'au'. When none are set, we check from all regions. Responses then list all of them.
         :param pulumi.Input[_builtins.bool] remember_cookies: Whether we keep cookies when redirecting. Defaults to true.
         :param pulumi.Input[_builtins.str] request_body: The body of the request. A 'dns' monitor requires it. Set it to the domain to query. A 'udp' monitor sends it as its content. Must be empty for 'get', 'head' and 'options' requests.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['MonitorRequestHeaderArgs', 'MonitorRequestHeaderArgsDict', 'outputs.MonitorRequestHeader']]]] request_headers: Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['MonitorRequestHeaderArgs', 'MonitorRequestHeaderArgsDict', 'outputs.MonitorRequestHeader']]]] request_headers: Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
         :param pulumi.Input[_builtins.int] request_timeout: How long a check waits before it times out. The unit and accepted values depend on `monitor_type`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': in seconds, accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': in milliseconds, accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': in seconds, accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
         :param pulumi.Input[_builtins.str] required_keyword: The keyword to look for. Required for 'keyword', 'keyword_absence' and 'udp' monitors.
         :param pulumi.Input[_builtins.str] scenario_name: The name of a 'playwright' monitor's scenario. Required for 'playwright' monitors, and returned only for them. At least one of `url` or `scenario_name` must be configured.
@@ -2631,7 +2631,7 @@ class Monitor(pulumi.CustomResource):
     @pulumi.getter(name="requestHeaders")
     def request_headers(self) -> pulumi.Output[Sequence['outputs.MonitorRequestHeader']]:
         """
-        Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+        Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
         """
         return pulumi.get(self, "request_headers")
 

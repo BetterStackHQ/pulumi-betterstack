@@ -103,7 +103,7 @@ export class Alert extends pulumi.CustomResource {
      */
     declare public readonly additionalConditions: pulumi.Output<outputs.AlertAdditionalCondition[]>;
     /**
-     * The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `checkPeriod`, then 60.
+     * The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `checkPeriod`, then 60. Can't be longer than `queryPeriod`. Tail and table charts and 'anomaly_rrcf' alerts accept any `aggregationInterval`. An update that sends only `aggregationInterval` raises a shorter `queryPeriod` to match.
      */
     declare public readonly aggregationInterval: pulumi.Output<number>;
     /**
@@ -131,7 +131,7 @@ export class Alert extends pulumi.CustomResource {
      */
     declare public readonly chartId: pulumi.Output<string | undefined>;
     /**
-     * How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
+     * How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
      */
     declare public readonly checkPeriod: pulumi.Output<number>;
     /**
@@ -203,7 +203,7 @@ export class Alert extends pulumi.CustomResource {
      */
     declare public readonly push: pulumi.Output<boolean>;
     /**
-     * The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `checkPeriod`, then 60.
+     * The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `checkPeriod`, then 60. An update that sends only `queryPeriod` lowers a longer `aggregationInterval` to match.
      */
     declare public readonly queryPeriod: pulumi.Output<number>;
     /**
@@ -375,7 +375,7 @@ export interface AlertState {
      */
     additionalConditions?: pulumi.Input<pulumi.Input<inputs.AlertAdditionalCondition>[] | undefined>;
     /**
-     * The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `checkPeriod`, then 60.
+     * The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `checkPeriod`, then 60. Can't be longer than `queryPeriod`. Tail and table charts and 'anomaly_rrcf' alerts accept any `aggregationInterval`. An update that sends only `aggregationInterval` raises a shorter `queryPeriod` to match.
      */
     aggregationInterval?: pulumi.Input<number | undefined>;
     /**
@@ -403,7 +403,7 @@ export interface AlertState {
      */
     chartId?: pulumi.Input<string | undefined>;
     /**
-     * How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
+     * How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
      */
     checkPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -475,7 +475,7 @@ export interface AlertState {
      */
     push?: pulumi.Input<boolean | undefined>;
     /**
-     * The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `checkPeriod`, then 60.
+     * The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `checkPeriod`, then 60. An update that sends only `queryPeriod` lowers a longer `aggregationInterval` to match.
      */
     queryPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -541,7 +541,7 @@ export interface AlertArgs {
      */
     additionalConditions?: pulumi.Input<pulumi.Input<inputs.AlertAdditionalCondition>[] | undefined>;
     /**
-     * The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `checkPeriod`, then 60.
+     * The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `checkPeriod`, then 60. Can't be longer than `queryPeriod`. Tail and table charts and 'anomaly_rrcf' alerts accept any `aggregationInterval`. An update that sends only `aggregationInterval` raises a shorter `queryPeriod` to match.
      */
     aggregationInterval?: pulumi.Input<number | undefined>;
     /**
@@ -569,7 +569,7 @@ export interface AlertArgs {
      */
     chartId?: pulumi.Input<string | undefined>;
     /**
-     * How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
+     * How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
      */
     checkPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -633,7 +633,7 @@ export interface AlertArgs {
      */
     push?: pulumi.Input<boolean | undefined>;
     /**
-     * The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `checkPeriod`, then 60.
+     * The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `checkPeriod`, then 60. An update that sends only `queryPeriod` lowers a longer `aggregationInterval` to match.
      */
     queryPeriod?: pulumi.Input<number | undefined>;
     /**

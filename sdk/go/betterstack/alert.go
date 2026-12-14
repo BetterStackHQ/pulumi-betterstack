@@ -99,7 +99,7 @@ type Alert struct {
 
 	// Up to 4 more conditions on top of the alert's own. A series fires only when it breaches the alert's own condition and every other condition that covers it, in the same time bucket. A condition limited to other series counts as met when any of its own series breaches it. Anomaly detection can't be an additional condition. An empty list removes them all.
 	AdditionalConditions AlertAdditionalConditionArrayOutput `pulumi:"additionalConditions"`
-	// The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `checkPeriod`, then 60.
+	// The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `checkPeriod`, then 60. Can't be longer than `queryPeriod`. Tail and table charts and 'anomaly_rrcf' alerts accept any `aggregationInterval`. An update that sends only `aggregationInterval` raises a shorter `queryPeriod` to match.
 	AggregationInterval pulumi.IntOutput `pulumi:"aggregationInterval"`
 	// Alert type. An update can change it. 'threshold': Fires when the value crosses a threshold. 'relative': Compares the value with the previous period as a percentage change. 'anomaly_rrcf': Uses machine learning anomaly detection. Table charts don't accept it.
 	AlertType pulumi.StringOutput `pulumi:"alertType"`
@@ -113,7 +113,7 @@ type Alert struct {
 	Call pulumi.BoolOutput `pulumi:"call"`
 	// Chart this alert watches, on the dashboard in `dashboardId`. null for an alert on an exploration. Can't be changed after the alert is created.
 	ChartId pulumi.StringPtrOutput `pulumi:"chartId"`
-	// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
+	// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
 	CheckPeriod pulumi.IntOutput `pulumi:"checkPeriod"`
 	// How long the condition must hold before an incident starts, in seconds, from '0' to '86400'. '0' starts it at once. Defaults to '60'.
 	ConfirmationPeriod pulumi.IntOutput `pulumi:"confirmationPeriod"`
@@ -149,7 +149,7 @@ type Alert struct {
 	PausedReason pulumi.StringOutput `pulumi:"pausedReason"`
 	// Trigger mobile push alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without push notifications, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
 	Push pulumi.BoolOutput `pulumi:"push"`
-	// The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `checkPeriod`, then 60.
+	// The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `checkPeriod`, then 60. An update that sends only `queryPeriod` lowers a longer `aggregationInterval` to match.
 	QueryPeriod pulumi.IntOutput `pulumi:"queryPeriod"`
 	// Seconds the value must stay recovered before the incident resolves on its own, or null to never resolve it automatically. Defaults to '60'. Set it to `-1` to clear it.
 	RecoveryPeriod pulumi.IntOutput `pulumi:"recoveryPeriod"`
@@ -217,7 +217,7 @@ func GetAlert(ctx *pulumi.Context,
 type alertState struct {
 	// Up to 4 more conditions on top of the alert's own. A series fires only when it breaches the alert's own condition and every other condition that covers it, in the same time bucket. A condition limited to other series counts as met when any of its own series breaches it. Anomaly detection can't be an additional condition. An empty list removes them all.
 	AdditionalConditions []AlertAdditionalCondition `pulumi:"additionalConditions"`
-	// The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `checkPeriod`, then 60.
+	// The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `checkPeriod`, then 60. Can't be longer than `queryPeriod`. Tail and table charts and 'anomaly_rrcf' alerts accept any `aggregationInterval`. An update that sends only `aggregationInterval` raises a shorter `queryPeriod` to match.
 	AggregationInterval *int `pulumi:"aggregationInterval"`
 	// Alert type. An update can change it. 'threshold': Fires when the value crosses a threshold. 'relative': Compares the value with the previous period as a percentage change. 'anomaly_rrcf': Uses machine learning anomaly detection. Table charts don't accept it.
 	AlertType *string `pulumi:"alertType"`
@@ -231,7 +231,7 @@ type alertState struct {
 	Call *bool `pulumi:"call"`
 	// Chart this alert watches, on the dashboard in `dashboardId`. null for an alert on an exploration. Can't be changed after the alert is created.
 	ChartId *string `pulumi:"chartId"`
-	// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
+	// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
 	CheckPeriod *int `pulumi:"checkPeriod"`
 	// How long the condition must hold before an incident starts, in seconds, from '0' to '86400'. '0' starts it at once. Defaults to '60'.
 	ConfirmationPeriod *int `pulumi:"confirmationPeriod"`
@@ -267,7 +267,7 @@ type alertState struct {
 	PausedReason *string `pulumi:"pausedReason"`
 	// Trigger mobile push alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without push notifications, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
 	Push *bool `pulumi:"push"`
-	// The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `checkPeriod`, then 60.
+	// The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `checkPeriod`, then 60. An update that sends only `queryPeriod` lowers a longer `aggregationInterval` to match.
 	QueryPeriod *int `pulumi:"queryPeriod"`
 	// Seconds the value must stay recovered before the incident resolves on its own, or null to never resolve it automatically. Defaults to '60'. Set it to `-1` to clear it.
 	RecoveryPeriod *int `pulumi:"recoveryPeriod"`
@@ -300,7 +300,7 @@ type alertState struct {
 type AlertState struct {
 	// Up to 4 more conditions on top of the alert's own. A series fires only when it breaches the alert's own condition and every other condition that covers it, in the same time bucket. A condition limited to other series counts as met when any of its own series breaches it. Anomaly detection can't be an additional condition. An empty list removes them all.
 	AdditionalConditions AlertAdditionalConditionArrayInput
-	// The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `checkPeriod`, then 60.
+	// The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `checkPeriod`, then 60. Can't be longer than `queryPeriod`. Tail and table charts and 'anomaly_rrcf' alerts accept any `aggregationInterval`. An update that sends only `aggregationInterval` raises a shorter `queryPeriod` to match.
 	AggregationInterval pulumi.IntPtrInput
 	// Alert type. An update can change it. 'threshold': Fires when the value crosses a threshold. 'relative': Compares the value with the previous period as a percentage change. 'anomaly_rrcf': Uses machine learning anomaly detection. Table charts don't accept it.
 	AlertType pulumi.StringPtrInput
@@ -314,7 +314,7 @@ type AlertState struct {
 	Call pulumi.BoolPtrInput
 	// Chart this alert watches, on the dashboard in `dashboardId`. null for an alert on an exploration. Can't be changed after the alert is created.
 	ChartId pulumi.StringPtrInput
-	// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
+	// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
 	CheckPeriod pulumi.IntPtrInput
 	// How long the condition must hold before an incident starts, in seconds, from '0' to '86400'. '0' starts it at once. Defaults to '60'.
 	ConfirmationPeriod pulumi.IntPtrInput
@@ -350,7 +350,7 @@ type AlertState struct {
 	PausedReason pulumi.StringPtrInput
 	// Trigger mobile push alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without push notifications, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
 	Push pulumi.BoolPtrInput
-	// The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `checkPeriod`, then 60.
+	// The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `checkPeriod`, then 60. An update that sends only `queryPeriod` lowers a longer `aggregationInterval` to match.
 	QueryPeriod pulumi.IntPtrInput
 	// Seconds the value must stay recovered before the incident resolves on its own, or null to never resolve it automatically. Defaults to '60'. Set it to `-1` to clear it.
 	RecoveryPeriod pulumi.IntPtrInput
@@ -393,7 +393,7 @@ func AlertExists(ctx *pulumi.Context,
 type alertArgs struct {
 	// Up to 4 more conditions on top of the alert's own. A series fires only when it breaches the alert's own condition and every other condition that covers it, in the same time bucket. A condition limited to other series counts as met when any of its own series breaches it. Anomaly detection can't be an additional condition. An empty list removes them all.
 	AdditionalConditions []AlertAdditionalCondition `pulumi:"additionalConditions"`
-	// The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `checkPeriod`, then 60.
+	// The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `checkPeriod`, then 60. Can't be longer than `queryPeriod`. Tail and table charts and 'anomaly_rrcf' alerts accept any `aggregationInterval`. An update that sends only `aggregationInterval` raises a shorter `queryPeriod` to match.
 	AggregationInterval *int `pulumi:"aggregationInterval"`
 	// Alert type. An update can change it. 'threshold': Fires when the value crosses a threshold. 'relative': Compares the value with the previous period as a percentage change. 'anomaly_rrcf': Uses machine learning anomaly detection. Table charts don't accept it.
 	AlertType string `pulumi:"alertType"`
@@ -407,7 +407,7 @@ type alertArgs struct {
 	Call *bool `pulumi:"call"`
 	// Chart this alert watches, on the dashboard in `dashboardId`. null for an alert on an exploration. Can't be changed after the alert is created.
 	ChartId *string `pulumi:"chartId"`
-	// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
+	// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
 	CheckPeriod *int `pulumi:"checkPeriod"`
 	// How long the condition must hold before an incident starts, in seconds, from '0' to '86400'. '0' starts it at once. Defaults to '60'.
 	ConfirmationPeriod *int `pulumi:"confirmationPeriod"`
@@ -439,7 +439,7 @@ type alertArgs struct {
 	Paused *bool `pulumi:"paused"`
 	// Trigger mobile push alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without push notifications, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
 	Push *bool `pulumi:"push"`
-	// The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `checkPeriod`, then 60.
+	// The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `checkPeriod`, then 60. An update that sends only `queryPeriod` lowers a longer `aggregationInterval` to match.
 	QueryPeriod *int `pulumi:"queryPeriod"`
 	// Seconds the value must stay recovered before the incident resolves on its own, or null to never resolve it automatically. Defaults to '60'. Set it to `-1` to clear it.
 	RecoveryPeriod *int `pulumi:"recoveryPeriod"`
@@ -471,7 +471,7 @@ type alertArgs struct {
 type AlertArgs struct {
 	// Up to 4 more conditions on top of the alert's own. A series fires only when it breaches the alert's own condition and every other condition that covers it, in the same time bucket. A condition limited to other series counts as met when any of its own series breaches it. Anomaly detection can't be an additional condition. An empty list removes them all.
 	AdditionalConditions AlertAdditionalConditionArrayInput
-	// The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `checkPeriod`, then 60.
+	// The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `checkPeriod`, then 60. Can't be longer than `queryPeriod`. Tail and table charts and 'anomaly_rrcf' alerts accept any `aggregationInterval`. An update that sends only `aggregationInterval` raises a shorter `queryPeriod` to match.
 	AggregationInterval pulumi.IntPtrInput
 	// Alert type. An update can change it. 'threshold': Fires when the value crosses a threshold. 'relative': Compares the value with the previous period as a percentage change. 'anomaly_rrcf': Uses machine learning anomaly detection. Table charts don't accept it.
 	AlertType pulumi.StringInput
@@ -485,7 +485,7 @@ type AlertArgs struct {
 	Call pulumi.BoolPtrInput
 	// Chart this alert watches, on the dashboard in `dashboardId`. null for an alert on an exploration. Can't be changed after the alert is created.
 	ChartId pulumi.StringPtrInput
-	// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
+	// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
 	CheckPeriod pulumi.IntPtrInput
 	// How long the condition must hold before an incident starts, in seconds, from '0' to '86400'. '0' starts it at once. Defaults to '60'.
 	ConfirmationPeriod pulumi.IntPtrInput
@@ -517,7 +517,7 @@ type AlertArgs struct {
 	Paused pulumi.BoolPtrInput
 	// Trigger mobile push alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without push notifications, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
 	Push pulumi.BoolPtrInput
-	// The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `checkPeriod`, then 60.
+	// The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `checkPeriod`, then 60. An update that sends only `queryPeriod` lowers a longer `aggregationInterval` to match.
 	QueryPeriod pulumi.IntPtrInput
 	// Seconds the value must stay recovered before the incident resolves on its own, or null to never resolve it automatically. Defaults to '60'. Set it to `-1` to clear it.
 	RecoveryPeriod pulumi.IntPtrInput
@@ -637,7 +637,7 @@ func (o AlertOutput) AdditionalConditions() AlertAdditionalConditionArrayOutput 
 	return o.ApplyT(func(v *Alert) AlertAdditionalConditionArrayOutput { return v.AdditionalConditions }).(AlertAdditionalConditionArrayOutput)
 }
 
-// The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `checkPeriod`, then 60.
+// The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to 'query_period', then `checkPeriod`, then 60. Can't be longer than `queryPeriod`. Tail and table charts and 'anomaly_rrcf' alerts accept any `aggregationInterval`. An update that sends only `aggregationInterval` raises a shorter `queryPeriod` to match.
 func (o AlertOutput) AggregationInterval() pulumi.IntOutput {
 	return o.ApplyT(func(v *Alert) pulumi.IntOutput { return v.AggregationInterval }).(pulumi.IntOutput)
 }
@@ -672,7 +672,7 @@ func (o AlertOutput) ChartId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Alert) pulumi.StringPtrOutput { return v.ChartId }).(pulumi.StringPtrOutput)
 }
 
-// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
+// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
 func (o AlertOutput) CheckPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v *Alert) pulumi.IntOutput { return v.CheckPeriod }).(pulumi.IntOutput)
 }
@@ -762,7 +762,7 @@ func (o AlertOutput) Push() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Alert) pulumi.BoolOutput { return v.Push }).(pulumi.BoolOutput)
 }
 
-// The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `checkPeriod`, then 60.
+// The time window of data each check looks at, in seconds. Defaults to 'aggregation_interval', then `checkPeriod`, then 60. An update that sends only `queryPeriod` lowers a longer `aggregationInterval` to match.
 func (o AlertOutput) QueryPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v *Alert) pulumi.IntOutput { return v.QueryPeriod }).(pulumi.IntOutput)
 }

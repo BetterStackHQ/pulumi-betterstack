@@ -625,14 +625,14 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+     * Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
      * 
      */
     @Import(name="requestHeaders")
     private @Nullable Output<List<MonitorRequestHeaderArgs>> requestHeaders;
 
     /**
-     * @return Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+     * @return Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
      * 
      */
     public Optional<Output<List<MonitorRequestHeaderArgs>>> requestHeaders() {
@@ -1822,7 +1822,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param requestHeaders Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+         * @param requestHeaders Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
          * 
          * @return builder
          * 
@@ -1833,7 +1833,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param requestHeaders Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+         * @param requestHeaders Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
          * 
          * @return builder
          * 
@@ -1843,7 +1843,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param requestHeaders Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+         * @param requestHeaders Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
          * 
          * @return builder
          * 

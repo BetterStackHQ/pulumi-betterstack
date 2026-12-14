@@ -45,14 +45,14 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to &#39;query_period&#39;, then `checkPeriod`, then 60.
+     * The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to &#39;query_period&#39;, then `checkPeriod`, then 60. Can&#39;t be longer than `queryPeriod`. Tail and table charts and &#39;anomaly_rrcf&#39; alerts accept any `aggregationInterval`. An update that sends only `aggregationInterval` raises a shorter `queryPeriod` to match.
      * 
      */
     @Import(name="aggregationInterval")
     private @Nullable Output<Integer> aggregationInterval;
 
     /**
-     * @return The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to &#39;query_period&#39;, then `checkPeriod`, then 60.
+     * @return The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to &#39;query_period&#39;, then `checkPeriod`, then 60. Can&#39;t be longer than `queryPeriod`. Tail and table charts and &#39;anomaly_rrcf&#39; alerts accept any `aggregationInterval`. An update that sends only `aggregationInterval` raises a shorter `queryPeriod` to match.
      * 
      */
     public Optional<Output<Integer>> aggregationInterval() {
@@ -150,14 +150,14 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
+     * How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
      * 
      */
     @Import(name="checkPeriod")
     private @Nullable Output<Integer> checkPeriod;
 
     /**
-     * @return How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
+     * @return How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
      * 
      */
     public Optional<Output<Integer>> checkPeriod() {
@@ -420,14 +420,14 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time window of data each check looks at, in seconds. Defaults to &#39;aggregation_interval&#39;, then `checkPeriod`, then 60.
+     * The time window of data each check looks at, in seconds. Defaults to &#39;aggregation_interval&#39;, then `checkPeriod`, then 60. An update that sends only `queryPeriod` lowers a longer `aggregationInterval` to match.
      * 
      */
     @Import(name="queryPeriod")
     private @Nullable Output<Integer> queryPeriod;
 
     /**
-     * @return The time window of data each check looks at, in seconds. Defaults to &#39;aggregation_interval&#39;, then `checkPeriod`, then 60.
+     * @return The time window of data each check looks at, in seconds. Defaults to &#39;aggregation_interval&#39;, then `checkPeriod`, then 60. An update that sends only `queryPeriod` lowers a longer `aggregationInterval` to match.
      * 
      */
     public Optional<Output<Integer>> queryPeriod() {
@@ -724,7 +724,7 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aggregationInterval The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to &#39;query_period&#39;, then `checkPeriod`, then 60.
+         * @param aggregationInterval The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to &#39;query_period&#39;, then `checkPeriod`, then 60. Can&#39;t be longer than `queryPeriod`. Tail and table charts and &#39;anomaly_rrcf&#39; alerts accept any `aggregationInterval`. An update that sends only `aggregationInterval` raises a shorter `queryPeriod` to match.
          * 
          * @return builder
          * 
@@ -735,7 +735,7 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aggregationInterval The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to &#39;query_period&#39;, then `checkPeriod`, then 60.
+         * @param aggregationInterval The size of the buckets the data is aggregated into before each bucket is evaluated, in seconds. Defaults to &#39;query_period&#39;, then `checkPeriod`, then 60. Can&#39;t be longer than `queryPeriod`. Tail and table charts and &#39;anomaly_rrcf&#39; alerts accept any `aggregationInterval`. An update that sends only `aggregationInterval` raises a shorter `queryPeriod` to match.
          * 
          * @return builder
          * 
@@ -911,7 +911,7 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param checkPeriod How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
+         * @param checkPeriod How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
          * 
          * @return builder
          * 
@@ -922,7 +922,7 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param checkPeriod How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. An update that sends `checkPeriod` without `queryPeriod` or `aggregationInterval` sets both of them to the same value. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
+         * @param checkPeriod How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
          * 
          * @return builder
          * 
@@ -1329,7 +1329,7 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param queryPeriod The time window of data each check looks at, in seconds. Defaults to &#39;aggregation_interval&#39;, then `checkPeriod`, then 60.
+         * @param queryPeriod The time window of data each check looks at, in seconds. Defaults to &#39;aggregation_interval&#39;, then `checkPeriod`, then 60. An update that sends only `queryPeriod` lowers a longer `aggregationInterval` to match.
          * 
          * @return builder
          * 
@@ -1340,7 +1340,7 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param queryPeriod The time window of data each check looks at, in seconds. Defaults to &#39;aggregation_interval&#39;, then `checkPeriod`, then 60.
+         * @param queryPeriod The time window of data each check looks at, in seconds. Defaults to &#39;aggregation_interval&#39;, then `checkPeriod`, then 60. An update that sends only `queryPeriod` lowers a longer `aggregationInterval` to match.
          * 
          * @return builder
          * 

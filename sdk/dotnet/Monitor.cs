@@ -378,7 +378,7 @@ namespace Pulumi.BetterStack
         public Output<string?> RequestBody { get; private set; } = null!;
 
         /// <summary>
-        /// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+        /// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
         /// </summary>
         [Output("requestHeaders")]
         public Output<ImmutableArray<Outputs.MonitorRequestHeader>> RequestHeaders { get; private set; } = null!;
@@ -776,7 +776,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.MonitorRequestHeaderArgs>? _requestHeaders;
 
         /// <summary>
-        /// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+        /// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
         /// </summary>
         public InputList<Inputs.MonitorRequestHeaderArgs> RequestHeaders
         {
@@ -1144,7 +1144,7 @@ namespace Pulumi.BetterStack
         private InputList<Inputs.MonitorRequestHeaderGetArgs>? _requestHeaders;
 
         /// <summary>
-        /// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+        /// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
         /// </summary>
         public InputList<Inputs.MonitorRequestHeaderGetArgs> RequestHeaders
         {

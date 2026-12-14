@@ -298,7 +298,7 @@ export class Monitor extends pulumi.CustomResource {
      */
     declare public readonly requestBody: pulumi.Output<string | undefined>;
     /**
-     * Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+     * Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
      */
     declare public readonly requestHeaders: pulumi.Output<outputs.MonitorRequestHeader[]>;
     /**
@@ -650,7 +650,7 @@ export interface MonitorState {
      */
     requestBody?: pulumi.Input<string | undefined>;
     /**
-     * Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+     * Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
      */
     requestHeaders?: pulumi.Input<pulumi.Input<inputs.MonitorRequestHeader>[] | undefined>;
     /**
@@ -848,7 +848,7 @@ export interface MonitorArgs {
      */
     requestBody?: pulumi.Input<string | undefined>;
     /**
-     * Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+     * Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
      */
     requestHeaders?: pulumi.Input<pulumi.Input<inputs.MonitorRequestHeader>[] | undefined>;
     /**

@@ -99,7 +99,7 @@ At least one of `url` or `scenario_name` must be configured. The provider valida
 - `required_keyword` (String) The keyword to look for. Required for `keyword`, `keyword_absence` and `udp` monitors.
 - `http_method` (String) The HTTP method of the request. Accepts `get`, `head`, `post`, `put`, `patch` or `options`. Responses return the method in lowercase. `head` can't be used with `keyword` or `keyword_absence` monitors. Defaults to `get`.
 - `request_body` (String) The body of the request. A `dns` monitor requires it. Set it to the domain to query. A `udp` monitor sends it as its content. Must be empty for `get`, `head` and `options` requests.
-- `request_headers` (Attributes List, Computed) Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. (see [below for nested schema](#nestedatt--request_headers))
+- `request_headers` (Attributes List, Computed) Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it. (see [below for nested schema](#nestedatt--request_headers))
 - `expected_status_codes` (List of Number) HTTP status codes from `100` to `599` that count as up. A `3xx` code needs `follow_redirects` set to `false`. Required for `expected_status_code` monitors. Defaults to `[]`.
 - `follow_redirects` (Boolean) Whether we follow HTTP redirects. Defaults to `true`.
 - `remember_cookies` (Boolean) Whether we keep cookies when redirecting. Defaults to `true`.

@@ -225,7 +225,7 @@ type Monitor struct {
 	RememberCookies pulumi.BoolOutput `pulumi:"rememberCookies"`
 	// The body of the request. A 'dns' monitor requires it. Set it to the domain to query. A 'udp' monitor sends it as its content. Must be empty for 'get', 'head' and 'options' requests.
 	RequestBody pulumi.StringPtrOutput `pulumi:"requestBody"`
-	// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+	// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
 	RequestHeaders MonitorRequestHeaderArrayOutput `pulumi:"requestHeaders"`
 	// How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': in seconds, accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': in milliseconds, accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': in seconds, accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
 	RequestTimeout pulumi.IntOutput `pulumi:"requestTimeout"`
@@ -380,7 +380,7 @@ type monitorState struct {
 	RememberCookies *bool `pulumi:"rememberCookies"`
 	// The body of the request. A 'dns' monitor requires it. Set it to the domain to query. A 'udp' monitor sends it as its content. Must be empty for 'get', 'head' and 'options' requests.
 	RequestBody *string `pulumi:"requestBody"`
-	// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+	// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
 	RequestHeaders []MonitorRequestHeader `pulumi:"requestHeaders"`
 	// How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': in seconds, accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': in milliseconds, accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': in seconds, accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
 	RequestTimeout *int `pulumi:"requestTimeout"`
@@ -491,7 +491,7 @@ type MonitorState struct {
 	RememberCookies pulumi.BoolPtrInput
 	// The body of the request. A 'dns' monitor requires it. Set it to the domain to query. A 'udp' monitor sends it as its content. Must be empty for 'get', 'head' and 'options' requests.
 	RequestBody pulumi.StringPtrInput
-	// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+	// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
 	RequestHeaders MonitorRequestHeaderArrayInput
 	// How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': in seconds, accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': in milliseconds, accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': in seconds, accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
 	RequestTimeout pulumi.IntPtrInput
@@ -600,7 +600,7 @@ type monitorArgs struct {
 	RememberCookies *bool `pulumi:"rememberCookies"`
 	// The body of the request. A 'dns' monitor requires it. Set it to the domain to query. A 'udp' monitor sends it as its content. Must be empty for 'get', 'head' and 'options' requests.
 	RequestBody *string `pulumi:"requestBody"`
-	// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+	// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
 	RequestHeaders []MonitorRequestHeader `pulumi:"requestHeaders"`
 	// How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': in seconds, accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': in milliseconds, accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': in seconds, accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
 	RequestTimeout *int `pulumi:"requestTimeout"`
@@ -692,7 +692,7 @@ type MonitorArgs struct {
 	RememberCookies pulumi.BoolPtrInput
 	// The body of the request. A 'dns' monitor requires it. Set it to the domain to query. A 'udp' monitor sends it as its content. Must be empty for 'get', 'head' and 'options' requests.
 	RequestBody pulumi.StringPtrInput
-	// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+	// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
 	RequestHeaders MonitorRequestHeaderArrayInput
 	// How long a check waits before it times out. The unit and accepted values depend on `monitorType`. `status`, 'expected_status_code', 'keyword' and 'keyword_absence': in seconds, accepts '2', '3', '5', '10', '15', '30', '45', '60', '90', '120' or '180' and defaults to '30'. 'ping', 'tcp', 'udp', 'smtp', 'pop', 'imap' and 'dns': in milliseconds, accepts '500', '1000', '2000', '3000' or '5000' and defaults to '5000'. 'playwright': in seconds, accepts '15', '30', '45', '60', '120', '180', '240', '300', '360', '480', '600' or '900' and defaults to '30'.
 	RequestTimeout pulumi.IntPtrInput
@@ -1001,7 +1001,7 @@ func (o MonitorOutput) RequestBody() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.StringPtrOutput { return v.RequestBody }).(pulumi.StringPtrOutput)
 }
 
-// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all.
+// Custom request headers, as a list of `{name, value}` objects. A list replaces all headers, and an empty list removes them all. Leave a header out to remove it.
 func (o MonitorOutput) RequestHeaders() MonitorRequestHeaderArrayOutput {
 	return o.ApplyT(func(v *Monitor) MonitorRequestHeaderArrayOutput { return v.RequestHeaders }).(MonitorRequestHeaderArrayOutput)
 }

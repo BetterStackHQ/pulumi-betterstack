@@ -246,10 +246,10 @@ func TestAccServerFilledFieldReadsBackAfterUpdate(t *testing.T) {
 		mu.Lock()
 		defer mu.Unlock()
 		switch {
-		case r.Method == http.MethodPost && r.URL.Path == "/api/v5/alerts":
+		case r.Method == http.MethodPost && r.URL.Path == "/api/v6/alerts":
 			attrs = map[string]interface{}{}
 			fallthrough
-		case r.Method == http.MethodPatch && r.URL.Path == "/api/v5/alerts/51":
+		case r.Method == http.MethodPatch && r.URL.Path == "/api/v6/alerts/51":
 			var body map[string]interface{}
 			if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 				http.Error(w, "invalid body", http.StatusBadRequest)
@@ -264,8 +264,8 @@ func TestAccServerFilledFieldReadsBackAfterUpdate(t *testing.T) {
 					attrs["shown_interval"] = 10800
 				}
 			}
-		case r.Method == http.MethodGet && r.URL.Path == "/api/v5/alerts/51":
-		case r.Method == http.MethodDelete && r.URL.Path == "/api/v5/alerts/51":
+		case r.Method == http.MethodGet && r.URL.Path == "/api/v6/alerts/51":
+		case r.Method == http.MethodDelete && r.URL.Path == "/api/v6/alerts/51":
 			w.WriteHeader(http.StatusNoContent)
 			return
 		default:
