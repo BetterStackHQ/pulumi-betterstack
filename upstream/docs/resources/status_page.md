@@ -83,8 +83,8 @@ resource "betterstack_status_page" "services" {
 - `min_incident_length` (Number) Shortest incident the page shows, in seconds. `0` shows every incident. Must be less than a year. Defaults to `0`.
 - `subscribable` (Boolean) Whether visitors can subscribe to updates. Defaults to `false`.
 - `hide_from_search_engines` (Boolean) Whether to hide the page from search engines with a `noindex` tag. Defaults to `false`.
-- `password_enabled` (Boolean, Computed) Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
-- `password` (String, Sensitive) Password visitors enter to view the page. Never returned. Setting a password also turns on `password_enabled`, unless `password_enabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Terraform keeps the value you set.
+- `password_enabled` (Boolean, Computed) Whether visitors need a password to view the page. Off unless you turn it on or set `password`. Turning it on needs a password, sent in `password` or saved earlier.
+- `password` (String, Sensitive) The password visitors enter to view the page. Never returned. Sending a password turns on `password_enabled`, unless the same request sends `password_enabled`. An empty password removes the password and turns off `password_enabled`. An empty password sent with `password_enabled` set to `true` is refused. Better Stack never returns it, so Terraform keeps the value you set.
 - `require_sso` (Boolean) Whether visitors must sign in with SSO to view the page. Needs SSO set up for your organization, and can't be on together with `password_enabled`. Defaults to `false`.
 - `published` (Boolean) Whether the page is published and publicly visible. An unpublished page is a draft. Publishing a draft fails when the organization already has as many published status pages as its plan allows. Defaults to `true`.
 - `history` (Number) Number of days of history the page shows, from 7 to 365. Defaults to `90`.

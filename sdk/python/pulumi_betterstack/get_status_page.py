@@ -405,7 +405,7 @@ class GetStatusPageResult:
     @pulumi.getter
     def password(self) -> _builtins.str:
         """
-        Password visitors enter to view the page. Never returned. Setting a password also turns on `password_enabled`, unless `password_enabled` is set too. An empty password removes the password and turns protection off.
+        The password visitors enter to view the page. Never returned. Sending a password turns on `password_enabled`, unless the same request sends `password_enabled`. An empty password removes the password and turns off `password_enabled`. An empty password sent with `password_enabled` set to true is refused.
         """
         return pulumi.get(self, "password")
 

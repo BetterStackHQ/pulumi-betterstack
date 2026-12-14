@@ -781,7 +781,7 @@ export interface DashboardChartQuery {
      */
     queryType: string;
     /**
-     * The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source'.
+     * The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one is saved as 'metrics', or as the source's event type when the source has no metrics or the query is a 'tail_query'. On a dashboard, every query except a 'tail_query' or 'tail_query_builder' reads each source's metrics, whatever type its entry names. For example, `{{source:123:spans}}` in an 'sql_expression' reads source 123's metrics, and a source with no metrics returns no data. A 'tail_query' or 'tail_query_builder' reads the types its entries name when every entry is 'spans', 'exceptions', 'events' or 'web_events', and logs otherwise. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source'.
      */
     sourceVariable: string;
     /**
@@ -4081,7 +4081,7 @@ export interface GetDashboardChartQuery {
      */
     queryType: string;
     /**
-     * The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source'.
+     * The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one is saved as 'metrics', or as the source's event type when the source has no metrics or the query is a 'tail_query'. On a dashboard, every query except a 'tail_query' or 'tail_query_builder' reads each source's metrics, whatever type its entry names. For example, `{{source:123:spans}}` in an 'sql_expression' reads source 123's metrics, and a source with no metrics returns no data. A 'tail_query' or 'tail_query_builder' reads the types its entries name when every entry is 'spans', 'exceptions', 'events' or 'web_events', and logs otherwise. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source'.
      */
     sourceVariable: string;
     /**
@@ -7846,7 +7846,7 @@ export interface GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttr
      */
     httpMethod: string;
     /**
-     * ID of the template saved on the integration.
+     * The ID of the template saved on the integration. You can leave it out, since an update always changes the saved template. Any other ID is refused.
      */
     id: string;
 }
@@ -11304,7 +11304,7 @@ export interface IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttribu
      */
     httpMethod: string;
     /**
-     * ID of the template saved on the integration.
+     * The ID of the template saved on the integration. You can leave it out, since an update always changes the saved template. Any other ID is refused.
      */
     id: string;
 }

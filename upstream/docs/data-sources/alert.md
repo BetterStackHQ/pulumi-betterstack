@@ -61,7 +61,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `series_names` (List of String) The series the alert is limited to. An empty list means every series. Can't be combined with `series_names_except`.
 - `series_names_except` (List of String) The series the alert ignores while it watches every other series. Can't be combined with `series_names`, so it's empty when `series_names` is used.
 - `source_variable` (String) The sources the alert runs on, as `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`, or `null` when none is set. The answer always names the type. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. With the `source_variable` and `platforms_single_source` modes, the value must start with `source:`.
-  - On a dashboard chart: An ID sent without a type reads the source's metrics when it has any, otherwise its events.
+  - On a dashboard chart: An ID sent without a type reads the source's metrics, or on a `tail_chart` its events.
   - On an exploration: An ID sent without a type reads the source's events.
 - `source_mode` (String) How the alert picks its sources.
   - `source_variable`: Runs on the sources in `source_variable`.

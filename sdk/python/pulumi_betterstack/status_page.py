@@ -91,8 +91,8 @@ class StatusPageArgs:
         :param pulumi.Input[_builtins.int] min_incident_length: Shortest incident the page shows, in seconds. '0' shows every incident. Must be less than a year. Defaults to '0'.
         :param pulumi.Input[Sequence[pulumi.Input['StatusPageNavigationLinkArgs']]] navigation_links: Up to four links in the page's navigation, each with `text` and `href`. Only the 'v2' design shows them. An empty list removes them all.
         :param pulumi.Input[_builtins.str] organization_id: The ID of the organization the page belongs to, such as '123'. Get the ID from `organization_id` in [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Required on create when you sign in with OAuth and can access more than one organization.
-        :param pulumi.Input[_builtins.str] password: Password visitors enter to view the page. Never returned. Setting a password also turns on `password_enabled`, unless `password_enabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.bool] password_enabled: Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
+        :param pulumi.Input[_builtins.str] password: The password visitors enter to view the page. Never returned. Sending a password turns on `password_enabled`, unless the same request sends `password_enabled`. An empty password removes the password and turns off `password_enabled`. An empty password sent with `password_enabled` set to true is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.bool] password_enabled: Whether visitors need a password to view the page. Off unless you turn it on or set `password`. Turning it on needs a password, sent in `password` or saved earlier.
         :param pulumi.Input[_builtins.bool] published: Whether the page is published and publicly visible. An unpublished page is a draft. Publishing a draft fails when the organization already has as many published status pages as its plan allows. Defaults to true.
         :param pulumi.Input[_builtins.bool] require_sso: Whether visitors must sign in with SSO to view the page. Needs SSO set up for your organization, and can't be on together with `password_enabled`. Defaults to false.
         :param pulumi.Input[Sequence[pulumi.Input['StatusPageSectionArgs']]] sections: The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
@@ -516,7 +516,7 @@ class StatusPageArgs:
     @pulumi.getter
     def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Password visitors enter to view the page. Never returned. Setting a password also turns on `password_enabled`, unless `password_enabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
+        The password visitors enter to view the page. Never returned. Sending a password turns on `password_enabled`, unless the same request sends `password_enabled`. An empty password removes the password and turns off `password_enabled`. An empty password sent with `password_enabled` set to true is refused. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "password")
 
@@ -528,7 +528,7 @@ class StatusPageArgs:
     @pulumi.getter(name="passwordEnabled")
     def password_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
+        Whether visitors need a password to view the page. Off unless you turn it on or set `password`. Turning it on needs a password, sent in `password` or saved earlier.
         """
         return pulumi.get(self, "password_enabled")
 
@@ -711,8 +711,8 @@ class _StatusPageState:
         :param pulumi.Input[_builtins.int] min_incident_length: Shortest incident the page shows, in seconds. '0' shows every incident. Must be less than a year. Defaults to '0'.
         :param pulumi.Input[Sequence[pulumi.Input['StatusPageNavigationLinkArgs']]] navigation_links: Up to four links in the page's navigation, each with `text` and `href`. Only the 'v2' design shows them. An empty list removes them all.
         :param pulumi.Input[_builtins.str] organization_id: The ID of the organization the page belongs to, such as '123'. Get the ID from `organization_id` in [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Required on create when you sign in with OAuth and can access more than one organization.
-        :param pulumi.Input[_builtins.str] password: Password visitors enter to view the page. Never returned. Setting a password also turns on `password_enabled`, unless `password_enabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.bool] password_enabled: Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
+        :param pulumi.Input[_builtins.str] password: The password visitors enter to view the page. Never returned. Sending a password turns on `password_enabled`, unless the same request sends `password_enabled`. An empty password removes the password and turns off `password_enabled`. An empty password sent with `password_enabled` set to true is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.bool] password_enabled: Whether visitors need a password to view the page. Off unless you turn it on or set `password`. Turning it on needs a password, sent in `password` or saved earlier.
         :param pulumi.Input[_builtins.str] public_url: The address visitors open the page at.
         :param pulumi.Input[_builtins.bool] published: Whether the page is published and publicly visible. An unpublished page is a draft. Publishing a draft fails when the organization already has as many published status pages as its plan allows. Defaults to true.
         :param pulumi.Input[_builtins.bool] require_sso: Whether visitors must sign in with SSO to view the page. Needs SSO set up for your organization, and can't be on together with `password_enabled`. Defaults to false.
@@ -1165,7 +1165,7 @@ class _StatusPageState:
     @pulumi.getter
     def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Password visitors enter to view the page. Never returned. Setting a password also turns on `password_enabled`, unless `password_enabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
+        The password visitors enter to view the page. Never returned. Sending a password turns on `password_enabled`, unless the same request sends `password_enabled`. An empty password removes the password and turns off `password_enabled`. An empty password sent with `password_enabled` set to true is refused. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "password")
 
@@ -1177,7 +1177,7 @@ class _StatusPageState:
     @pulumi.getter(name="passwordEnabled")
     def password_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
+        Whether visitors need a password to view the page. Off unless you turn it on or set `password`. Turning it on needs a password, sent in `password` or saved earlier.
         """
         return pulumi.get(self, "password_enabled")
 
@@ -1479,8 +1479,8 @@ class StatusPage(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] min_incident_length: Shortest incident the page shows, in seconds. '0' shows every incident. Must be less than a year. Defaults to '0'.
         :param pulumi.Input[Sequence[pulumi.Input[Union['StatusPageNavigationLinkArgs', 'StatusPageNavigationLinkArgsDict', 'outputs.StatusPageNavigationLink']]]] navigation_links: Up to four links in the page's navigation, each with `text` and `href`. Only the 'v2' design shows them. An empty list removes them all.
         :param pulumi.Input[_builtins.str] organization_id: The ID of the organization the page belongs to, such as '123'. Get the ID from `organization_id` in [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Required on create when you sign in with OAuth and can access more than one organization.
-        :param pulumi.Input[_builtins.str] password: Password visitors enter to view the page. Never returned. Setting a password also turns on `password_enabled`, unless `password_enabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.bool] password_enabled: Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
+        :param pulumi.Input[_builtins.str] password: The password visitors enter to view the page. Never returned. Sending a password turns on `password_enabled`, unless the same request sends `password_enabled`. An empty password removes the password and turns off `password_enabled`. An empty password sent with `password_enabled` set to true is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.bool] password_enabled: Whether visitors need a password to view the page. Off unless you turn it on or set `password`. Turning it on needs a password, sent in `password` or saved earlier.
         :param pulumi.Input[_builtins.bool] published: Whether the page is published and publicly visible. An unpublished page is a draft. Publishing a draft fails when the organization already has as many published status pages as its plan allows. Defaults to true.
         :param pulumi.Input[_builtins.bool] require_sso: Whether visitors must sign in with SSO to view the page. Needs SSO set up for your organization, and can't be on together with `password_enabled`. Defaults to false.
         :param pulumi.Input[Sequence[pulumi.Input[Union['StatusPageSectionArgs', 'StatusPageSectionArgsDict', 'outputs.StatusPageSection']]]] sections: The page's sections and their resources, in display order. Only an update accepts it. Sending it replaces the whole structure, and sections and resources are matched by `id`. A section or resource without an `id` is created, and one you leave out is removed from the page. Removing a resource doesn't change the monitor or other resource it shows. An attribute you leave out of a resource keeps its value. Leave `sections` out to keep the structure as it is. In Pulumi, an item without an id keeps the id of the existing item with the same `name`, so a reorder or a move updates it in place. An item that matches none keeps the id of the existing item at its position when no other item took that one, so a rename updates it in place too.
@@ -1776,8 +1776,8 @@ class StatusPage(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] min_incident_length: Shortest incident the page shows, in seconds. '0' shows every incident. Must be less than a year. Defaults to '0'.
         :param pulumi.Input[Sequence[pulumi.Input[Union['StatusPageNavigationLinkArgs', 'StatusPageNavigationLinkArgsDict', 'outputs.StatusPageNavigationLink']]]] navigation_links: Up to four links in the page's navigation, each with `text` and `href`. Only the 'v2' design shows them. An empty list removes them all.
         :param pulumi.Input[_builtins.str] organization_id: The ID of the organization the page belongs to, such as '123'. Get the ID from `organization_id` in [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Required on create when you sign in with OAuth and can access more than one organization.
-        :param pulumi.Input[_builtins.str] password: Password visitors enter to view the page. Never returned. Setting a password also turns on `password_enabled`, unless `password_enabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.bool] password_enabled: Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
+        :param pulumi.Input[_builtins.str] password: The password visitors enter to view the page. Never returned. Sending a password turns on `password_enabled`, unless the same request sends `password_enabled`. An empty password removes the password and turns off `password_enabled`. An empty password sent with `password_enabled` set to true is refused. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[_builtins.bool] password_enabled: Whether visitors need a password to view the page. Off unless you turn it on or set `password`. Turning it on needs a password, sent in `password` or saved earlier.
         :param pulumi.Input[_builtins.str] public_url: The address visitors open the page at.
         :param pulumi.Input[_builtins.bool] published: Whether the page is published and publicly visible. An unpublished page is a draft. Publishing a draft fails when the organization already has as many published status pages as its plan allows. Defaults to true.
         :param pulumi.Input[_builtins.bool] require_sso: Whether visitors must sign in with SSO to view the page. Needs SSO set up for your organization, and can't be on together with `password_enabled`. Defaults to false.
@@ -2168,7 +2168,7 @@ class StatusPage(pulumi.CustomResource):
     @pulumi.getter
     def password(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Password visitors enter to view the page. Never returned. Setting a password also turns on `password_enabled`, unless `password_enabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
+        The password visitors enter to view the page. Never returned. Sending a password turns on `password_enabled`, unless the same request sends `password_enabled`. An empty password removes the password and turns off `password_enabled`. An empty password sent with `password_enabled` set to true is refused. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "password")
 
@@ -2176,7 +2176,7 @@ class StatusPage(pulumi.CustomResource):
     @pulumi.getter(name="passwordEnabled")
     def password_enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
+        Whether visitors need a password to view the page. Off unless you turn it on or set `password`. Turning it on needs a password, sent in `password` or saved earlier.
         """
         return pulumi.get(self, "password_enabled")
 

@@ -93,14 +93,14 @@ public final class IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttri
     }
 
     /**
-     * ID of the template saved on the integration.
+     * The ID of the template saved on the integration. You can leave it out, since an update always changes the saved template. Any other ID is refused.
      * 
      */
     @Import(name="id")
     private @Nullable Output<String> id;
 
     /**
-     * @return ID of the template saved on the integration.
+     * @return The ID of the template saved on the integration. You can leave it out, since an update always changes the saved template. Any other ID is refused.
      * 
      */
     public Optional<Output<String>> id() {
@@ -252,7 +252,7 @@ public final class IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttri
         }
 
         /**
-         * @param id ID of the template saved on the integration.
+         * @param id The ID of the template saved on the integration. You can leave it out, since an update always changes the saved template. Any other ID is refused.
          * 
          * @return builder
          * 
@@ -263,7 +263,7 @@ public final class IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttri
         }
 
         /**
-         * @param id ID of the template saved on the integration.
+         * @param id The ID of the template saved on the integration. You can leave it out, since an update always changes the saved template. Any other ID is refused.
          * 
          * @return builder
          * 

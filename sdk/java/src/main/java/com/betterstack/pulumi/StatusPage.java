@@ -557,28 +557,28 @@ public class StatusPage extends com.pulumi.resources.CustomResource {
         return this.organizationId;
     }
     /**
-     * Password visitors enter to view the page. Never returned. Setting a password also turns on `passwordEnabled`, unless `passwordEnabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The password visitors enter to view the page. Never returned. Sending a password turns on `passwordEnabled`, unless the same request sends `passwordEnabled`. An empty password removes the password and turns off `passwordEnabled`. An empty password sent with `passwordEnabled` set to true is refused. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Export(name="password", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> password;
 
     /**
-     * @return Password visitors enter to view the page. Never returned. Setting a password also turns on `passwordEnabled`, unless `passwordEnabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return The password visitors enter to view the page. Never returned. Sending a password turns on `passwordEnabled`, unless the same request sends `passwordEnabled`. An empty password removes the password and turns off `passwordEnabled`. An empty password sent with `passwordEnabled` set to true is refused. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Output<Optional<String>> password() {
         return Codegen.optional(this.password);
     }
     /**
-     * Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
+     * Whether visitors need a password to view the page. Off unless you turn it on or set `password`. Turning it on needs a password, sent in `password` or saved earlier.
      * 
      */
     @Export(name="passwordEnabled", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> passwordEnabled;
 
     /**
-     * @return Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
+     * @return Whether visitors need a password to view the page. Off unless you turn it on or set `password`. Turning it on needs a password, sent in `password` or saved earlier.
      * 
      */
     public Output<Boolean> passwordEnabled() {

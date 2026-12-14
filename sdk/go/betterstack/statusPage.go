@@ -192,9 +192,9 @@ type StatusPage struct {
 	NavigationLinks StatusPageNavigationLinkArrayOutput `pulumi:"navigationLinks"`
 	// The ID of the organization the page belongs to, such as '123'. Get the ID from `organizationId` in [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Required on create when you sign in with OAuth and can access more than one organization.
 	OrganizationId pulumi.StringOutput `pulumi:"organizationId"`
-	// Password visitors enter to view the page. Never returned. Setting a password also turns on `passwordEnabled`, unless `passwordEnabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The password visitors enter to view the page. Never returned. Sending a password turns on `passwordEnabled`, unless the same request sends `passwordEnabled`. An empty password removes the password and turns off `passwordEnabled`. An empty password sent with `passwordEnabled` set to true is refused. Better Stack never returns it, so Pulumi keeps the value you set.
 	Password pulumi.StringPtrOutput `pulumi:"password"`
-	// Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
+	// Whether visitors need a password to view the page. Off unless you turn it on or set `password`. Turning it on needs a password, sent in `password` or saved earlier.
 	PasswordEnabled pulumi.BoolOutput `pulumi:"passwordEnabled"`
 	// The address visitors open the page at.
 	PublicUrl pulumi.StringOutput `pulumi:"publicUrl"`
@@ -326,9 +326,9 @@ type statusPageState struct {
 	NavigationLinks []StatusPageNavigationLink `pulumi:"navigationLinks"`
 	// The ID of the organization the page belongs to, such as '123'. Get the ID from `organizationId` in [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Required on create when you sign in with OAuth and can access more than one organization.
 	OrganizationId *string `pulumi:"organizationId"`
-	// Password visitors enter to view the page. Never returned. Setting a password also turns on `passwordEnabled`, unless `passwordEnabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The password visitors enter to view the page. Never returned. Sending a password turns on `passwordEnabled`, unless the same request sends `passwordEnabled`. An empty password removes the password and turns off `passwordEnabled`. An empty password sent with `passwordEnabled` set to true is refused. Better Stack never returns it, so Pulumi keeps the value you set.
 	Password *string `pulumi:"password"`
-	// Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
+	// Whether visitors need a password to view the page. Off unless you turn it on or set `password`. Turning it on needs a password, sent in `password` or saved earlier.
 	PasswordEnabled *bool `pulumi:"passwordEnabled"`
 	// The address visitors open the page at.
 	PublicUrl *string `pulumi:"publicUrl"`
@@ -415,9 +415,9 @@ type StatusPageState struct {
 	NavigationLinks StatusPageNavigationLinkArrayInput
 	// The ID of the organization the page belongs to, such as '123'. Get the ID from `organizationId` in [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Required on create when you sign in with OAuth and can access more than one organization.
 	OrganizationId pulumi.StringPtrInput
-	// Password visitors enter to view the page. Never returned. Setting a password also turns on `passwordEnabled`, unless `passwordEnabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The password visitors enter to view the page. Never returned. Sending a password turns on `passwordEnabled`, unless the same request sends `passwordEnabled`. An empty password removes the password and turns off `passwordEnabled`. An empty password sent with `passwordEnabled` set to true is refused. Better Stack never returns it, so Pulumi keeps the value you set.
 	Password pulumi.StringPtrInput
-	// Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
+	// Whether visitors need a password to view the page. Off unless you turn it on or set `password`. Turning it on needs a password, sent in `password` or saved earlier.
 	PasswordEnabled pulumi.BoolPtrInput
 	// The address visitors open the page at.
 	PublicUrl pulumi.StringPtrInput
@@ -508,9 +508,9 @@ type statusPageArgs struct {
 	NavigationLinks []StatusPageNavigationLink `pulumi:"navigationLinks"`
 	// The ID of the organization the page belongs to, such as '123'. Get the ID from `organizationId` in [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Required on create when you sign in with OAuth and can access more than one organization.
 	OrganizationId *string `pulumi:"organizationId"`
-	// Password visitors enter to view the page. Never returned. Setting a password also turns on `passwordEnabled`, unless `passwordEnabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The password visitors enter to view the page. Never returned. Sending a password turns on `passwordEnabled`, unless the same request sends `passwordEnabled`. An empty password removes the password and turns off `passwordEnabled`. An empty password sent with `passwordEnabled` set to true is refused. Better Stack never returns it, so Pulumi keeps the value you set.
 	Password *string `pulumi:"password"`
-	// Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
+	// Whether visitors need a password to view the page. Off unless you turn it on or set `password`. Turning it on needs a password, sent in `password` or saved earlier.
 	PasswordEnabled *bool `pulumi:"passwordEnabled"`
 	// Whether the page is published and publicly visible. An unpublished page is a draft. Publishing a draft fails when the organization already has as many published status pages as its plan allows. Defaults to true.
 	Published *bool `pulumi:"published"`
@@ -588,9 +588,9 @@ type StatusPageArgs struct {
 	NavigationLinks StatusPageNavigationLinkArrayInput
 	// The ID of the organization the page belongs to, such as '123'. Get the ID from `organizationId` in [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Required on create when you sign in with OAuth and can access more than one organization.
 	OrganizationId pulumi.StringPtrInput
-	// Password visitors enter to view the page. Never returned. Setting a password also turns on `passwordEnabled`, unless `passwordEnabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
+	// The password visitors enter to view the page. Never returned. Sending a password turns on `passwordEnabled`, unless the same request sends `passwordEnabled`. An empty password removes the password and turns off `passwordEnabled`. An empty password sent with `passwordEnabled` set to true is refused. Better Stack never returns it, so Pulumi keeps the value you set.
 	Password pulumi.StringPtrInput
-	// Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
+	// Whether visitors need a password to view the page. Off unless you turn it on or set `password`. Turning it on needs a password, sent in `password` or saved earlier.
 	PasswordEnabled pulumi.BoolPtrInput
 	// Whether the page is published and publicly visible. An unpublished page is a draft. Publishing a draft fails when the organization already has as many published status pages as its plan allows. Defaults to true.
 	Published pulumi.BoolPtrInput
@@ -846,12 +846,12 @@ func (o StatusPageOutput) OrganizationId() pulumi.StringOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.StringOutput { return v.OrganizationId }).(pulumi.StringOutput)
 }
 
-// Password visitors enter to view the page. Never returned. Setting a password also turns on `passwordEnabled`, unless `passwordEnabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
+// The password visitors enter to view the page. Never returned. Sending a password turns on `passwordEnabled`, unless the same request sends `passwordEnabled`. An empty password removes the password and turns off `passwordEnabled`. An empty password sent with `passwordEnabled` set to true is refused. Better Stack never returns it, so Pulumi keeps the value you set.
 func (o StatusPageOutput) Password() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.StringPtrOutput { return v.Password }).(pulumi.StringPtrOutput)
 }
 
-// Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
+// Whether visitors need a password to view the page. Off unless you turn it on or set `password`. Turning it on needs a password, sent in `password` or saved earlier.
 func (o StatusPageOutput) PasswordEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.BoolOutput { return v.PasswordEnabled }).(pulumi.BoolOutput)
 }

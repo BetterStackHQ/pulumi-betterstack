@@ -39,7 +39,7 @@ public final class IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttri
      */
     private @Nullable String httpMethod;
     /**
-     * @return ID of the template saved on the integration.
+     * @return The ID of the template saved on the integration. You can leave it out, since an update always changes the saved template. Any other ID is refused.
      * 
      */
     private @Nullable String id;
@@ -81,7 +81,7 @@ public final class IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttri
         return Optional.ofNullable(this.httpMethod);
     }
     /**
-     * @return ID of the template saved on the integration.
+     * @return The ID of the template saved on the integration. You can leave it out, since an update always changes the saved template. Any other ID is refused.
      * 
      */
     public Optional<String> id() {

@@ -171,8 +171,8 @@ func TestRepresentativeBindingsMatchLiteralContracts(t *testing.T) {
 		},
 		{
 			name: "flat status page", binding: statusPageBinding,
-			createPath: "/api/v7/status-pages",
-			readPath:   "/api/v7/status-pages/{id}",
+			createPath: "/api/v8/status-pages",
+			readPath:   "/api/v8/status-pages/{id}",
 			envelope: envelope{
 				ItemPath: []string{"data"}, ListPath: []string{"data"}, AttributesPath: []string{"attributes"},
 				IDPath: []string{"id"}, TypePath: []string{"type"}, RequestPath: []string{},

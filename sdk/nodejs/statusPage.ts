@@ -242,11 +242,11 @@ export class StatusPage extends pulumi.CustomResource {
      */
     declare public readonly organizationId: pulumi.Output<string>;
     /**
-     * Password visitors enter to view the page. Never returned. Setting a password also turns on `passwordEnabled`, unless `passwordEnabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The password visitors enter to view the page. Never returned. Sending a password turns on `passwordEnabled`, unless the same request sends `passwordEnabled`. An empty password removes the password and turns off `passwordEnabled`. An empty password sent with `passwordEnabled` set to true is refused. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     declare public readonly password: pulumi.Output<string | undefined>;
     /**
-     * Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
+     * Whether visitors need a password to view the page. Off unless you turn it on or set `password`. Turning it on needs a password, sent in `password` or saved earlier.
      */
     declare public readonly passwordEnabled: pulumi.Output<boolean>;
     /**
@@ -537,11 +537,11 @@ export interface StatusPageState {
      */
     organizationId?: pulumi.Input<string | undefined>;
     /**
-     * Password visitors enter to view the page. Never returned. Setting a password also turns on `passwordEnabled`, unless `passwordEnabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The password visitors enter to view the page. Never returned. Sending a password turns on `passwordEnabled`, unless the same request sends `passwordEnabled`. An empty password removes the password and turns off `passwordEnabled`. An empty password sent with `passwordEnabled` set to true is refused. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     password?: pulumi.Input<string | undefined>;
     /**
-     * Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
+     * Whether visitors need a password to view the page. Off unless you turn it on or set `password`. Turning it on needs a password, sent in `password` or saved earlier.
      */
     passwordEnabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -703,11 +703,11 @@ export interface StatusPageArgs {
      */
     organizationId?: pulumi.Input<string | undefined>;
     /**
-     * Password visitors enter to view the page. Never returned. Setting a password also turns on `passwordEnabled`, unless `passwordEnabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The password visitors enter to view the page. Never returned. Sending a password turns on `passwordEnabled`, unless the same request sends `passwordEnabled`. An empty password removes the password and turns off `passwordEnabled`. An empty password sent with `passwordEnabled` set to true is refused. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     password?: pulumi.Input<string | undefined>;
     /**
-     * Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
+     * Whether visitors need a password to view the page. Off unless you turn it on or set `password`. Turning it on needs a password, sent in `password` or saved earlier.
      */
     passwordEnabled?: pulumi.Input<boolean | undefined>;
     /**

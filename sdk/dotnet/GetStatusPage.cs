@@ -238,7 +238,7 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly string OrganizationId;
         /// <summary>
-        /// Password visitors enter to view the page. Never returned. Setting a password also turns on `PasswordEnabled`, unless `PasswordEnabled` is set too. An empty password removes the password and turns protection off.
+        /// The password visitors enter to view the page. Never returned. Sending a password turns on `PasswordEnabled`, unless the same request sends `PasswordEnabled`. An empty password removes the password and turns off `PasswordEnabled`. An empty password sent with `PasswordEnabled` set to true is refused.
         /// </summary>
         public readonly string Password;
         /// <summary>

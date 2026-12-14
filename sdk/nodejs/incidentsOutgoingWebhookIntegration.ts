@@ -139,7 +139,7 @@ export class IncidentsOutgoingWebhookIntegration extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly customWebhookTemplate: pulumi.Output<outputs.IncidentsOutgoingWebhookIntegrationCustomWebhookTemplate>;
     /**
-     * Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call schedule's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
+     * Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call schedule's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`. On update, the template fields you send change and the others stay as saved. Change headers by name with 'set_headers' and 'remove_headers'. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     declare public readonly customWebhookTemplateAttributes: pulumi.Output<outputs.IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes>;
     /**
@@ -261,7 +261,7 @@ export interface IncidentsOutgoingWebhookIntegrationState {
      */
     customWebhookTemplate?: pulumi.Input<inputs.IncidentsOutgoingWebhookIntegrationCustomWebhookTemplate | undefined>;
     /**
-     * Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call schedule's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
+     * Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call schedule's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`. On update, the template fields you send change and the others stay as saved. Change headers by name with 'set_headers' and 'remove_headers'. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     customWebhookTemplateAttributes?: pulumi.Input<inputs.IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes | undefined>;
     /**
@@ -323,7 +323,7 @@ export interface IncidentsOutgoingWebhookIntegrationState {
  */
 export interface IncidentsOutgoingWebhookIntegrationArgs {
     /**
-     * Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call schedule's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`. Better Stack never returns it, so Pulumi keeps the value you set.
+     * Custom request method, headers, body and basic authentication. Without a custom template, an 'incident_change' or 'monitor_change' webhook sends the incident or monitor under 'data', with what happened in 'event', such as 'started' or 'created'. Without a custom template, an 'on_call_change' webhook sends the on-call schedule's 'message', 'emails', 'on_holiday_emails', 'change', 'calendar_id', 'calendar_name' and 'primary_calendar' under 'data'. Returned as `customWebhookTemplate`. On update, the template fields you send change and the others stay as saved. Change headers by name with 'set_headers' and 'remove_headers'. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     customWebhookTemplateAttributes?: pulumi.Input<inputs.IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes | undefined>;
     /**

@@ -116,7 +116,7 @@ type LookupStatusPageResult struct {
 	NavigationLinks []GetStatusPageNavigationLink `pulumi:"navigationLinks"`
 	// The ID of the organization the page belongs to, such as '123'. Get the ID from `organizationId` in [List teams](https://betterstack.com/docs/uptime/api/teams/list/).
 	OrganizationId string `pulumi:"organizationId"`
-	// Password visitors enter to view the page. Never returned. Setting a password also turns on `passwordEnabled`, unless `passwordEnabled` is set too. An empty password removes the password and turns protection off.
+	// The password visitors enter to view the page. Never returned. Sending a password turns on `passwordEnabled`, unless the same request sends `passwordEnabled`. An empty password removes the password and turns off `passwordEnabled`. An empty password sent with `passwordEnabled` set to true is refused.
 	Password string `pulumi:"password"`
 	// Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
 	PasswordEnabled bool `pulumi:"passwordEnabled"`
@@ -326,7 +326,7 @@ func (o LookupStatusPageResultOutput) OrganizationId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStatusPageResult) string { return v.OrganizationId }).(pulumi.StringOutput)
 }
 
-// Password visitors enter to view the page. Never returned. Setting a password also turns on `passwordEnabled`, unless `passwordEnabled` is set too. An empty password removes the password and turns protection off.
+// The password visitors enter to view the page. Never returned. Sending a password turns on `passwordEnabled`, unless the same request sends `passwordEnabled`. An empty password removes the password and turns off `passwordEnabled`. An empty password sent with `passwordEnabled` set to true is refused.
 func (o LookupStatusPageResultOutput) Password() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStatusPageResult) string { return v.Password }).(pulumi.StringOutput)
 }

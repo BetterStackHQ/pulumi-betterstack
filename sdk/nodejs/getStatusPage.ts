@@ -163,7 +163,7 @@ export interface GetStatusPageResult {
      */
     readonly organizationId: string;
     /**
-     * Password visitors enter to view the page. Never returned. Setting a password also turns on `passwordEnabled`, unless `passwordEnabled` is set too. An empty password removes the password and turns protection off.
+     * The password visitors enter to view the page. Never returned. Sending a password turns on `passwordEnabled`, unless the same request sends `passwordEnabled`. An empty password removes the password and turns off `passwordEnabled`. An empty password sent with `passwordEnabled` set to true is refused.
      */
     readonly password: string;
     /**

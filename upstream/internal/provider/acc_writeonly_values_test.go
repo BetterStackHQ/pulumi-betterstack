@@ -165,18 +165,18 @@ func TestAccStatusPagePasswordAloneTurnsProtectionOn(t *testing.T) {
 			return true
 		}
 		switch {
-		case r.Method == http.MethodPost && r.URL.Path == "/api/v7/status-pages":
+		case r.Method == http.MethodPost && r.URL.Path == "/api/v8/status-pages":
 			if !write() {
 				return
 			}
 			w.Header().Set("Content-Type", "application/json")
 			w.WriteHeader(http.StatusCreated)
-		case r.Method == http.MethodPatch && r.URL.Path == "/api/v7/status-pages/9":
+		case r.Method == http.MethodPatch && r.URL.Path == "/api/v8/status-pages/9":
 			if !write() {
 				return
 			}
-		case r.Method == http.MethodGet && r.URL.Path == "/api/v7/status-pages/9":
-		case r.Method == http.MethodDelete && r.URL.Path == "/api/v7/status-pages/9":
+		case r.Method == http.MethodGet && r.URL.Path == "/api/v8/status-pages/9":
+		case r.Method == http.MethodDelete && r.URL.Path == "/api/v8/status-pages/9":
 			w.WriteHeader(http.StatusNoContent)
 			return
 		default:
@@ -264,13 +264,13 @@ func TestAccStatusPagePasswordAddedLaterTurnsProtectionOn(t *testing.T) {
 			}
 		}
 		switch {
-		case r.Method == http.MethodPost && r.URL.Path == "/api/v7/status-pages":
+		case r.Method == http.MethodPost && r.URL.Path == "/api/v8/status-pages":
 			w.Header().Set("Content-Type", "application/json")
 			w.WriteHeader(http.StatusCreated)
-		case r.URL.Path == "/api/v7/status-pages/9" && r.Method == http.MethodDelete:
+		case r.URL.Path == "/api/v8/status-pages/9" && r.Method == http.MethodDelete:
 			w.WriteHeader(http.StatusNoContent)
 			return
-		case r.URL.Path == "/api/v7/status-pages/9":
+		case r.URL.Path == "/api/v8/status-pages/9":
 		default:
 			http.Error(w, "unexpected status page route "+r.Method+" "+r.URL.Path, http.StatusNotFound)
 			return

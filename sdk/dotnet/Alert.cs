@@ -288,7 +288,7 @@ namespace Pulumi.BetterStack
         public Output<ImmutableArray<string>> SourcePlatforms { get; private set; } = null!;
 
         /// <summary>
-        /// The sources the alert runs on, as `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`, or null when none is set. The answer always names the type. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. With the `SourceVariable` and 'platforms_single_source' modes, the value must start with `source:`. On a dashboard chart: An ID sent without a type reads the source's metrics when it has any, otherwise its events. On an exploration: An ID sent without a type reads the source's events.
+        /// The sources the alert runs on, as `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`, or null when none is set. The answer always names the type. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. With the `SourceVariable` and 'platforms_single_source' modes, the value must start with `source:`. On a dashboard chart: An ID sent without a type reads the source's metrics, or on a 'tail_chart' its events. On an exploration: An ID sent without a type reads the source's events.
         /// </summary>
         [Output("sourceVariable")]
         public Output<string> SourceVariable { get; private set; } = null!;
@@ -593,7 +593,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The sources the alert runs on, as `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`, or null when none is set. The answer always names the type. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. With the `SourceVariable` and 'platforms_single_source' modes, the value must start with `source:`. On a dashboard chart: An ID sent without a type reads the source's metrics when it has any, otherwise its events. On an exploration: An ID sent without a type reads the source's events.
+        /// The sources the alert runs on, as `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`, or null when none is set. The answer always names the type. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. With the `SourceVariable` and 'platforms_single_source' modes, the value must start with `source:`. On a dashboard chart: An ID sent without a type reads the source's metrics, or on a 'tail_chart' its events. On an exploration: An ID sent without a type reads the source's events.
         /// </summary>
         [Input("sourceVariable")]
         public Input<string>? SourceVariable { get; set; }
@@ -871,7 +871,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// The sources the alert runs on, as `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`, or null when none is set. The answer always names the type. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. With the `SourceVariable` and 'platforms_single_source' modes, the value must start with `source:`. On a dashboard chart: An ID sent without a type reads the source's metrics when it has any, otherwise its events. On an exploration: An ID sent without a type reads the source's events.
+        /// The sources the alert runs on, as `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`, or null when none is set. The answer always names the type. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. With the `SourceVariable` and 'platforms_single_source' modes, the value must start with `source:`. On a dashboard chart: An ID sent without a type reads the source's metrics, or on a 'tail_chart' its events. On an exploration: An ID sent without a type reads the source's events.
         /// </summary>
         [Input("sourceVariable")]
         public Input<string>? SourceVariable { get; set; }

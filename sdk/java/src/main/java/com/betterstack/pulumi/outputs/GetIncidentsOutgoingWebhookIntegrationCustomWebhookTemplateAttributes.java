@@ -38,7 +38,7 @@ public final class GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAt
      */
     private String httpMethod;
     /**
-     * @return ID of the template saved on the integration.
+     * @return The ID of the template saved on the integration. You can leave it out, since an update always changes the saved template. Any other ID is refused.
      * 
      */
     private String id;
@@ -80,7 +80,7 @@ public final class GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAt
         return this.httpMethod;
     }
     /**
-     * @return ID of the template saved on the integration.
+     * @return The ID of the template saved on the integration. You can leave it out, since an update always changes the saved template. Any other ID is refused.
      * 
      */
     public String id() {

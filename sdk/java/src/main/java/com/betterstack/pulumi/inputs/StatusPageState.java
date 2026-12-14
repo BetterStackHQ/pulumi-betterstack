@@ -460,14 +460,14 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Password visitors enter to view the page. Never returned. Setting a password also turns on `passwordEnabled`, unless `passwordEnabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
+     * The password visitors enter to view the page. Never returned. Sending a password turns on `passwordEnabled`, unless the same request sends `passwordEnabled`. An empty password removes the password and turns off `passwordEnabled`. An empty password sent with `passwordEnabled` set to true is refused. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     @Import(name="password")
     private @Nullable Output<String> password;
 
     /**
-     * @return Password visitors enter to view the page. Never returned. Setting a password also turns on `passwordEnabled`, unless `passwordEnabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
+     * @return The password visitors enter to view the page. Never returned. Sending a password turns on `passwordEnabled`, unless the same request sends `passwordEnabled`. An empty password removes the password and turns off `passwordEnabled`. An empty password sent with `passwordEnabled` set to true is refused. Better Stack never returns it, so Pulumi keeps the value you set.
      * 
      */
     public Optional<Output<String>> password() {
@@ -475,14 +475,14 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
+     * Whether visitors need a password to view the page. Off unless you turn it on or set `password`. Turning it on needs a password, sent in `password` or saved earlier.
      * 
      */
     @Import(name="passwordEnabled")
     private @Nullable Output<Boolean> passwordEnabled;
 
     /**
-     * @return Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
+     * @return Whether visitors need a password to view the page. Off unless you turn it on or set `password`. Turning it on needs a password, sent in `password` or saved earlier.
      * 
      */
     public Optional<Output<Boolean>> passwordEnabled() {
@@ -1405,7 +1405,7 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param password Password visitors enter to view the page. Never returned. Setting a password also turns on `passwordEnabled`, unless `passwordEnabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param password The password visitors enter to view the page. Never returned. Sending a password turns on `passwordEnabled`, unless the same request sends `passwordEnabled`. An empty password removes the password and turns off `passwordEnabled`. An empty password sent with `passwordEnabled` set to true is refused. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -1416,7 +1416,7 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param password Password visitors enter to view the page. Never returned. Setting a password also turns on `passwordEnabled`, unless `passwordEnabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
+         * @param password The password visitors enter to view the page. Never returned. Sending a password turns on `passwordEnabled`, unless the same request sends `passwordEnabled`. An empty password removes the password and turns off `passwordEnabled`. An empty password sent with `passwordEnabled` set to true is refused. Better Stack never returns it, so Pulumi keeps the value you set.
          * 
          * @return builder
          * 
@@ -1426,7 +1426,7 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param passwordEnabled Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
+         * @param passwordEnabled Whether visitors need a password to view the page. Off unless you turn it on or set `password`. Turning it on needs a password, sent in `password` or saved earlier.
          * 
          * @return builder
          * 
@@ -1437,7 +1437,7 @@ public final class StatusPageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param passwordEnabled Whether visitors need a password to view the page. Off unless you turn it on or set `password`.
+         * @param passwordEnabled Whether visitors need a password to view the page. Off unless you turn it on or set `password`. Turning it on needs a password, sent in `password` or saved earlier.
          * 
          * @return builder
          * 

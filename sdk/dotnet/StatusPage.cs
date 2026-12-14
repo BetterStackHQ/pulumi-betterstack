@@ -298,13 +298,13 @@ namespace Pulumi.BetterStack
         public Output<string> OrganizationId { get; private set; } = null!;
 
         /// <summary>
-        /// Password visitors enter to view the page. Never returned. Setting a password also turns on `PasswordEnabled`, unless `PasswordEnabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// The password visitors enter to view the page. Never returned. Sending a password turns on `PasswordEnabled`, unless the same request sends `PasswordEnabled`. An empty password removes the password and turns off `PasswordEnabled`. An empty password sent with `PasswordEnabled` set to true is refused. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         [Output("password")]
         public Output<string?> Password { get; private set; } = null!;
 
         /// <summary>
-        /// Whether visitors need a password to view the page. Off unless you turn it on or set `Password`.
+        /// Whether visitors need a password to view the page. Off unless you turn it on or set `Password`. Turning it on needs a password, sent in `Password` or saved earlier.
         /// </summary>
         [Output("passwordEnabled")]
         public Output<bool> PasswordEnabled { get; private set; } = null!;
@@ -604,7 +604,7 @@ namespace Pulumi.BetterStack
         private Input<string>? _password;
 
         /// <summary>
-        /// Password visitors enter to view the page. Never returned. Setting a password also turns on `PasswordEnabled`, unless `PasswordEnabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// The password visitors enter to view the page. Never returned. Sending a password turns on `PasswordEnabled`, unless the same request sends `PasswordEnabled`. An empty password removes the password and turns off `PasswordEnabled`. An empty password sent with `PasswordEnabled` set to true is refused. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         public Input<string>? Password
         {
@@ -617,7 +617,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Whether visitors need a password to view the page. Off unless you turn it on or set `Password`.
+        /// Whether visitors need a password to view the page. Off unless you turn it on or set `Password`. Turning it on needs a password, sent in `Password` or saved earlier.
         /// </summary>
         [Input("passwordEnabled")]
         public Input<bool>? PasswordEnabled { get; set; }
@@ -886,7 +886,7 @@ namespace Pulumi.BetterStack
         private Input<string>? _password;
 
         /// <summary>
-        /// Password visitors enter to view the page. Never returned. Setting a password also turns on `PasswordEnabled`, unless `PasswordEnabled` is set too. An empty password removes the password and turns protection off. Better Stack never returns it, so Pulumi keeps the value you set.
+        /// The password visitors enter to view the page. Never returned. Sending a password turns on `PasswordEnabled`, unless the same request sends `PasswordEnabled`. An empty password removes the password and turns off `PasswordEnabled`. An empty password sent with `PasswordEnabled` set to true is refused. Better Stack never returns it, so Pulumi keeps the value you set.
         /// </summary>
         public Input<string>? Password
         {
@@ -899,7 +899,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Whether visitors need a password to view the page. Off unless you turn it on or set `Password`.
+        /// Whether visitors need a password to view the page. Off unless you turn it on or set `Password`. Turning it on needs a password, sent in `Password` or saved earlier.
         /// </summary>
         [Input("passwordEnabled")]
         public Input<bool>? PasswordEnabled { get; set; }

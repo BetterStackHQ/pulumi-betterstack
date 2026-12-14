@@ -120,28 +120,58 @@ func flattenIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes(c
 	if v, ok := stringFromAPI(raw["id"]); ok {
 		m.Id = types.StringValue(v)
 	}
-	if v, ok := stringFromAPI(raw["http_method"]); ok {
-		m.HttpMethod = types.StringValue(v)
-	}
-	if raw, ok := raw["headers_template"].([]interface{}); ok {
-		items := make([]types.Object, 0, len(raw))
-		for _, e := range raw {
-			if mp, ok := e.(map[string]interface{}); ok {
-				prior := types.ObjectNull(incidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesHeadersTemplateAttrTypes())
-				items = append(items, flattenIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesHeadersTemplate(ctx, prior, mp))
+	if rawValue, exists := raw["http_method"]; exists {
+		if rawValue == nil {
+			m.HttpMethod = types.StringNull()
+		} else {
+			if v, ok := stringFromAPI(raw["http_method"]); ok {
+				m.HttpMethod = types.StringValue(v)
 			}
 		}
-		lv, _ := types.ListValueFrom(ctx, types.ObjectType{AttrTypes: incidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesHeadersTemplateAttrTypes()}, items)
-		m.HeadersTemplate = lv
 	}
-	if v, ok := stringFromAPI(raw["body_template"]); ok {
-		m.BodyTemplate = types.StringValue(v)
+	if rawValue, exists := raw["headers_template"]; exists {
+		if rawValue == nil {
+			m.HeadersTemplate = types.ListNull(types.ObjectType{AttrTypes: incidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesHeadersTemplateAttrTypes()})
+		} else {
+			if raw, ok := raw["headers_template"].([]interface{}); ok {
+				items := make([]types.Object, 0, len(raw))
+				for _, e := range raw {
+					if mp, ok := e.(map[string]interface{}); ok {
+						prior := types.ObjectNull(incidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesHeadersTemplateAttrTypes())
+						items = append(items, flattenIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesHeadersTemplate(ctx, prior, mp))
+					}
+				}
+				lv, _ := types.ListValueFrom(ctx, types.ObjectType{AttrTypes: incidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesHeadersTemplateAttrTypes()}, items)
+				m.HeadersTemplate = lv
+			}
+		}
 	}
-	if v, ok := stringFromAPI(raw["auth_username"]); ok {
-		m.AuthUsername = types.StringValue(v)
+	if rawValue, exists := raw["body_template"]; exists {
+		if rawValue == nil {
+			m.BodyTemplate = types.StringNull()
+		} else {
+			if v, ok := stringFromAPI(raw["body_template"]); ok {
+				m.BodyTemplate = types.StringValue(v)
+			}
+		}
 	}
-	if v, ok := stringFromAPI(raw["auth_password"]); ok {
-		m.AuthPassword = types.StringValue(v)
+	if rawValue, exists := raw["auth_username"]; exists {
+		if rawValue == nil {
+			m.AuthUsername = types.StringNull()
+		} else {
+			if v, ok := stringFromAPI(raw["auth_username"]); ok {
+				m.AuthUsername = types.StringValue(v)
+			}
+		}
+	}
+	if rawValue, exists := raw["auth_password"]; exists {
+		if rawValue == nil {
+			m.AuthPassword = types.StringNull()
+		} else {
+			if v, ok := stringFromAPI(raw["auth_password"]); ok {
+				m.AuthPassword = types.StringValue(v)
+			}
+		}
 	}
 	obj, _ := types.ObjectValueFrom(ctx, incidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesAttrTypes(), m)
 	return obj
@@ -341,7 +371,7 @@ func (r *IncidentsOutgoingWebhookIntegrationResource) Schema(ctx context.Context
 		Attributes: map[string]schema.Attribute{
 			"id":                                 schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"custom_webhook_template":            schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"http_method": schema.StringAttribute{Computed: true, Description: "The HTTP method of the request, post by default. A GET request is sent without a body.", MarkdownDescription: "The HTTP method of the request, `post` by default. A GET request is sent without a body."}, "headers_template": schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"name": schema.StringAttribute{Computed: true, Description: "The header's name, such as Content-Type.", MarkdownDescription: "The header's name, such as `Content-Type`."}, "value": schema.StringAttribute{Computed: true, Description: "The header's value, sent as written.", Sensitive: true}}}, Description: "Custom request headers, as a list of objects with name and value. Header values are sent as written, without template variables.", MarkdownDescription: "Custom request headers, as a list of objects with `name` and `value`. Header values are sent as written, without template variables."}, "body_template": schema.StringAttribute{Computed: true, Description: "Request body template, as text. Can use the metadata variables (https://betterstack.com/docs/uptime/webhooks/#metadata-variables).", MarkdownDescription: "Request body template, as text. Can use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables)."}, "auth_username": schema.StringAttribute{Computed: true, Description: "The username for basic authentication.", Sensitive: true}}, Description: "The saved request template, returned under included. null when the webhook has no custom template.", MarkdownDescription: "The saved request template, returned under `included`. `null` when the webhook has no custom template."},
-			"custom_webhook_template_attributes": schema.SingleNestedAttribute{Optional: true, Computed: true, Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Optional: true, Computed: true, Description: "ID of the template saved on the integration."}, "http_method": schema.StringAttribute{Optional: true, Computed: true, Description: "The HTTP method of the request, post by default. A GET request is sent without a body.", MarkdownDescription: "The HTTP method of the request, `post` by default. A GET request is sent without a body.", Validators: []validator.String{stringvalidator.OneOf("head", "get", "post", "put", "patch", "options")}}, "headers_template": schema.ListNestedAttribute{Optional: true, Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"name": schema.StringAttribute{Optional: true, Computed: true, Description: "The header's name, such as Content-Type.", MarkdownDescription: "The header's name, such as `Content-Type`."}, "value": schema.StringAttribute{Optional: true, Computed: true, Description: "The header's value, sent as written."}}}, Description: "Custom request headers, as a list of objects with name and value. Header values are sent as written, without template variables.", MarkdownDescription: "Custom request headers, as a list of objects with `name` and `value`. Header values are sent as written, without template variables."}, "body_template": schema.StringAttribute{Optional: true, Computed: true, Description: "Request body template, as text or as a JSON object. Reads return it as text. An incident_change template can use $INCIDENT_ID, $INCIDENT_URL, $NAME, $STATUS, $CAUSE, $URL, $HTTP_METHOD, $MONITOR_ID, $RESOURCE_ID, $RESOURCE_TYPE, $TEAM_ID, $TEAM_NAME, $INCIDENT_GROUP_ID, $REQUESTER, $STARTED_AT, $ACKNOWLEDGED_AT, $ACKNOWLEDGED_BY, $RESOLVED_AT, $RESOLVED_BY, $RESPONSE_URL, $RESPONSE_CONTENT, $RESPONSE_OPTIONS, $SCREENSHOT_URL, $INTEGRATION_IMAGE_URL, $REGIONS, $ESCALATION_POLICY_ID, $CALL, $SMS, $EMAIL, $PUSH, $CRITICAL_ALERT, $INTEGRATION_ALERT_ID, $PLAYWRIGHT_SUMMARY, $COMMENT_ID, $COMMENT_CONTENT, $COMMENT_CREATED_AT, $COMMENT_AUTHOR_NAME and $COMMENT_AUTHOR_EMAIL. A monitor_change template can use $MONITOR_ID, $PRONOUNCEABLE_NAME, $URL, $MONITOR_TYPE, $STATUS, $MONITOR_GROUP_ID, $ESCALATION_POLICY_ID, $EXPIRATION_ESCALATION_POLICY_ID, $LAST_CHECKED_AT, $REQUIRED_KEYWORD, $VERIFY_SSL, $CHECK_FREQUENCY, $CALL, $SMS, $EMAIL, $PUSH, $CRITICAL_ALERT, $TEAM_WAIT, $HTTP_METHOD, $REQUEST_TIMEOUT, $RECOVERY_PERIOD, $REQUEST_BODY, $PAUSED_AT, $SSL_EXPIRATION, $DOMAIN_EXPIRATION, $REGIONS and $PORT. An on_call_change template can use $MESSAGE, $EMAILS, $EMAILS_JSON_ARRAY, $ON_HOLIDAY_EMAILS, $ON_HOLIDAY_EMAILS_JSON_ARRAY, $CHANGE, $ON_CALL_CALENDAR_ID, $ON_CALL_CALENDAR_NAME and $DEFAULT_ON_CALL_CALENDAR. Incident and monitor templates can also use the metadata variables (https://betterstack.com/docs/uptime/webhooks/#metadata-variables). A time such as $STARTED_AT renders like 2026-07-01 12:00:00 UTC, and the same name ending in _ISO8601 renders it in ISO 8601. A variable that holds a list, such as $REGIONS or $EMAILS_JSON_ARRAY, renders as JSON, so put it in the template without quotes.", MarkdownDescription: "Request body template, as text or as a JSON object. Reads return it as text. An `incident_change` template can use `$INCIDENT_ID`, `$INCIDENT_URL`, `$NAME`, `$STATUS`, `$CAUSE`, `$URL`, `$HTTP_METHOD`, `$MONITOR_ID`, `$RESOURCE_ID`, `$RESOURCE_TYPE`, `$TEAM_ID`, `$TEAM_NAME`, `$INCIDENT_GROUP_ID`, `$REQUESTER`, `$STARTED_AT`, `$ACKNOWLEDGED_AT`, `$ACKNOWLEDGED_BY`, `$RESOLVED_AT`, `$RESOLVED_BY`, `$RESPONSE_URL`, `$RESPONSE_CONTENT`, `$RESPONSE_OPTIONS`, `$SCREENSHOT_URL`, `$INTEGRATION_IMAGE_URL`, `$REGIONS`, `$ESCALATION_POLICY_ID`, `$CALL`, `$SMS`, `$EMAIL`, `$PUSH`, `$CRITICAL_ALERT`, `$INTEGRATION_ALERT_ID`, `$PLAYWRIGHT_SUMMARY`, `$COMMENT_ID`, `$COMMENT_CONTENT`, `$COMMENT_CREATED_AT`, `$COMMENT_AUTHOR_NAME` and `$COMMENT_AUTHOR_EMAIL`. A `monitor_change` template can use `$MONITOR_ID`, `$PRONOUNCEABLE_NAME`, `$URL`, `$MONITOR_TYPE`, `$STATUS`, `$MONITOR_GROUP_ID`, `$ESCALATION_POLICY_ID`, `$EXPIRATION_ESCALATION_POLICY_ID`, `$LAST_CHECKED_AT`, `$REQUIRED_KEYWORD`, `$VERIFY_SSL`, `$CHECK_FREQUENCY`, `$CALL`, `$SMS`, `$EMAIL`, `$PUSH`, `$CRITICAL_ALERT`, `$TEAM_WAIT`, `$HTTP_METHOD`, `$REQUEST_TIMEOUT`, `$RECOVERY_PERIOD`, `$REQUEST_BODY`, `$PAUSED_AT`, `$SSL_EXPIRATION`, `$DOMAIN_EXPIRATION`, `$REGIONS` and `$PORT`. An `on_call_change` template can use `$MESSAGE`, `$EMAILS`, `$EMAILS_JSON_ARRAY`, `$ON_HOLIDAY_EMAILS`, `$ON_HOLIDAY_EMAILS_JSON_ARRAY`, `$CHANGE`, `$ON_CALL_CALENDAR_ID`, `$ON_CALL_CALENDAR_NAME` and `$DEFAULT_ON_CALL_CALENDAR`. Incident and monitor templates can also use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables). A time such as `$STARTED_AT` renders like `2026-07-01 12:00:00 UTC`, and the same name ending in `_ISO8601` renders it in ISO 8601. A variable that holds a list, such as `$REGIONS` or `$EMAILS_JSON_ARRAY`, renders as JSON, so put it in the template without quotes."}, "auth_username": schema.StringAttribute{Optional: true, Computed: true, Description: "The username for basic authentication. Set both username and password, or neither.", Sensitive: true}, "auth_password": schema.StringAttribute{Optional: true, Computed: true, Description: "The password for basic authentication. Set both username and password, or neither.", Sensitive: true}}, Description: "Custom request method, headers, body and basic authentication. Without a custom template, an incident_change or monitor_change webhook sends the incident or monitor under data, with what happened in event, such as started or created. Without a custom template, an on_call_change webhook sends the on-call schedule's message, emails, on_holiday_emails, change, calendar_id, calendar_name and primary_calendar under data. Returned as custom_webhook_template.", MarkdownDescription: "Custom request method, headers, body and basic authentication. Without a custom template, an `incident_change` or `monitor_change` webhook sends the incident or monitor under `data`, with what happened in `event`, such as `started` or `created`. Without a custom template, an `on_call_change` webhook sends the on-call schedule's `message`, `emails`, `on_holiday_emails`, `change`, `calendar_id`, `calendar_name` and `primary_calendar` under `data`. Returned as `custom_webhook_template`.", PlanModifiers: []planmodifier.Object{objectplanmodifier.UseStateForUnknown(), configuredPartsOnly{parts: []string{"http_method", "headers_template", "body_template", "auth_username", "auth_password"}, skipImported: true}}},
+			"custom_webhook_template_attributes": schema.SingleNestedAttribute{Optional: true, Computed: true, Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the template saved on the integration. You can leave it out, since an update always changes the saved template. Any other ID is refused."}, "http_method": schema.StringAttribute{Optional: true, Computed: true, Description: "The HTTP method of the request, post by default. A GET request is sent without a body.", MarkdownDescription: "The HTTP method of the request, `post` by default. A GET request is sent without a body.", Validators: []validator.String{stringvalidator.OneOf("head", "get", "post", "put", "patch", "options")}}, "headers_template": schema.ListNestedAttribute{Optional: true, Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"name": schema.StringAttribute{Optional: true, Computed: true, Description: "The header's name, such as Content-Type.", MarkdownDescription: "The header's name, such as `Content-Type`."}, "value": schema.StringAttribute{Optional: true, Computed: true, Description: "The header's value, sent as written."}}}, Description: "Custom request headers, as a list of objects with name and value. Header values are sent as written, without template variables.", MarkdownDescription: "Custom request headers, as a list of objects with `name` and `value`. Header values are sent as written, without template variables."}, "body_template": schema.StringAttribute{Optional: true, Computed: true, Description: "Request body template, as text or as a JSON object. Reads return it as text. An incident_change template can use $INCIDENT_ID, $INCIDENT_URL, $NAME, $STATUS, $CAUSE, $URL, $HTTP_METHOD, $MONITOR_ID, $RESOURCE_ID, $RESOURCE_TYPE, $TEAM_ID, $TEAM_NAME, $INCIDENT_GROUP_ID, $REQUESTER, $STARTED_AT, $ACKNOWLEDGED_AT, $ACKNOWLEDGED_BY, $RESOLVED_AT, $RESOLVED_BY, $RESPONSE_URL, $RESPONSE_CONTENT, $RESPONSE_OPTIONS, $SCREENSHOT_URL, $INTEGRATION_IMAGE_URL, $REGIONS, $ESCALATION_POLICY_ID, $CALL, $SMS, $EMAIL, $PUSH, $CRITICAL_ALERT, $INTEGRATION_ALERT_ID, $PLAYWRIGHT_SUMMARY, $COMMENT_ID, $COMMENT_CONTENT, $COMMENT_CREATED_AT, $COMMENT_AUTHOR_NAME and $COMMENT_AUTHOR_EMAIL. A monitor_change template can use $MONITOR_ID, $PRONOUNCEABLE_NAME, $URL, $MONITOR_TYPE, $STATUS, $MONITOR_GROUP_ID, $ESCALATION_POLICY_ID, $EXPIRATION_ESCALATION_POLICY_ID, $LAST_CHECKED_AT, $REQUIRED_KEYWORD, $VERIFY_SSL, $CHECK_FREQUENCY, $CALL, $SMS, $EMAIL, $PUSH, $CRITICAL_ALERT, $TEAM_WAIT, $HTTP_METHOD, $REQUEST_TIMEOUT, $RECOVERY_PERIOD, $REQUEST_BODY, $PAUSED_AT, $SSL_EXPIRATION, $DOMAIN_EXPIRATION, $REGIONS and $PORT. An on_call_change template can use $MESSAGE, $EMAILS, $EMAILS_JSON_ARRAY, $ON_HOLIDAY_EMAILS, $ON_HOLIDAY_EMAILS_JSON_ARRAY, $CHANGE, $ON_CALL_CALENDAR_ID, $ON_CALL_CALENDAR_NAME and $DEFAULT_ON_CALL_CALENDAR. Incident and monitor templates can also use the metadata variables (https://betterstack.com/docs/uptime/webhooks/#metadata-variables). A time such as $STARTED_AT renders like 2026-07-01 12:00:00 UTC, and the same name ending in _ISO8601 renders it in ISO 8601. A variable that holds a list, such as $REGIONS or $EMAILS_JSON_ARRAY, renders as JSON, so put it in the template without quotes.", MarkdownDescription: "Request body template, as text or as a JSON object. Reads return it as text. An `incident_change` template can use `$INCIDENT_ID`, `$INCIDENT_URL`, `$NAME`, `$STATUS`, `$CAUSE`, `$URL`, `$HTTP_METHOD`, `$MONITOR_ID`, `$RESOURCE_ID`, `$RESOURCE_TYPE`, `$TEAM_ID`, `$TEAM_NAME`, `$INCIDENT_GROUP_ID`, `$REQUESTER`, `$STARTED_AT`, `$ACKNOWLEDGED_AT`, `$ACKNOWLEDGED_BY`, `$RESOLVED_AT`, `$RESOLVED_BY`, `$RESPONSE_URL`, `$RESPONSE_CONTENT`, `$RESPONSE_OPTIONS`, `$SCREENSHOT_URL`, `$INTEGRATION_IMAGE_URL`, `$REGIONS`, `$ESCALATION_POLICY_ID`, `$CALL`, `$SMS`, `$EMAIL`, `$PUSH`, `$CRITICAL_ALERT`, `$INTEGRATION_ALERT_ID`, `$PLAYWRIGHT_SUMMARY`, `$COMMENT_ID`, `$COMMENT_CONTENT`, `$COMMENT_CREATED_AT`, `$COMMENT_AUTHOR_NAME` and `$COMMENT_AUTHOR_EMAIL`. A `monitor_change` template can use `$MONITOR_ID`, `$PRONOUNCEABLE_NAME`, `$URL`, `$MONITOR_TYPE`, `$STATUS`, `$MONITOR_GROUP_ID`, `$ESCALATION_POLICY_ID`, `$EXPIRATION_ESCALATION_POLICY_ID`, `$LAST_CHECKED_AT`, `$REQUIRED_KEYWORD`, `$VERIFY_SSL`, `$CHECK_FREQUENCY`, `$CALL`, `$SMS`, `$EMAIL`, `$PUSH`, `$CRITICAL_ALERT`, `$TEAM_WAIT`, `$HTTP_METHOD`, `$REQUEST_TIMEOUT`, `$RECOVERY_PERIOD`, `$REQUEST_BODY`, `$PAUSED_AT`, `$SSL_EXPIRATION`, `$DOMAIN_EXPIRATION`, `$REGIONS` and `$PORT`. An `on_call_change` template can use `$MESSAGE`, `$EMAILS`, `$EMAILS_JSON_ARRAY`, `$ON_HOLIDAY_EMAILS`, `$ON_HOLIDAY_EMAILS_JSON_ARRAY`, `$CHANGE`, `$ON_CALL_CALENDAR_ID`, `$ON_CALL_CALENDAR_NAME` and `$DEFAULT_ON_CALL_CALENDAR`. Incident and monitor templates can also use the [metadata variables](https://betterstack.com/docs/uptime/webhooks/#metadata-variables). A time such as `$STARTED_AT` renders like `2026-07-01 12:00:00 UTC`, and the same name ending in `_ISO8601` renders it in ISO 8601. A variable that holds a list, such as `$REGIONS` or `$EMAILS_JSON_ARRAY`, renders as JSON, so put it in the template without quotes."}, "auth_username": schema.StringAttribute{Optional: true, Computed: true, Description: "The username for basic authentication. Set both username and password, or neither.", Sensitive: true}, "auth_password": schema.StringAttribute{Optional: true, Computed: true, Description: "The password for basic authentication. Set both username and password, or neither.", Sensitive: true}}, Description: "Custom request method, headers, body and basic authentication. Without a custom template, an incident_change or monitor_change webhook sends the incident or monitor under data, with what happened in event, such as started or created. Without a custom template, an on_call_change webhook sends the on-call schedule's message, emails, on_holiday_emails, change, calendar_id, calendar_name and primary_calendar under data. Returned as custom_webhook_template. On update, the template fields you send change and the others stay as saved. Change headers by name with set_headers and remove_headers.", MarkdownDescription: "Custom request method, headers, body and basic authentication. Without a custom template, an `incident_change` or `monitor_change` webhook sends the incident or monitor under `data`, with what happened in `event`, such as `started` or `created`. Without a custom template, an `on_call_change` webhook sends the on-call schedule's `message`, `emails`, `on_holiday_emails`, `change`, `calendar_id`, `calendar_name` and `primary_calendar` under `data`. Returned as `custom_webhook_template`. On update, the template fields you send change and the others stay as saved. Change headers by name with `set_headers` and `remove_headers`.", PlanModifiers: []planmodifier.Object{objectplanmodifier.UseStateForUnknown(), configuredPartsOnly{parts: []string{"http_method", "headers_template", "body_template", "auth_username", "auth_password"}, skipImported: true}}},
 			"metadata_api_version":               schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString("v3"), Description: "How metadata, and team and user IDs, render in the URL, in body_template and in the body sent without a template.\n\n- v2: Renders $METADATA.<key> as the key's last plain-text value.\n- v3: Renders $METADATA.<key> as all the key's values joined by commas. $METADATA_ARRAY and $METADATA.<key>.values list each value with its type.\n- v4: Renders metadata as v3 does, with team and user IDs you can send to the API. A team is t123 and a user is u123 in $TEAM_ID, metadata values, and a comment's author and mentions, also in the body sent without a template.", MarkdownDescription: "How metadata, and team and user IDs, render in the URL, in `body_template` and in the body sent without a template.\n\n- `v2`: Renders `$METADATA.<key>` as the key's last plain-text value.\n- `v3`: Renders `$METADATA.<key>` as all the key's values joined by commas. `$METADATA_ARRAY` and `$METADATA.<key>.values` list each value with its type.\n- `v4`: Renders metadata as `v3` does, with team and user IDs you can send to the API. A team is `t123` and a user is `u123` in `$TEAM_ID`, metadata values, and a comment's author and mentions, also in the body sent without a template.", Validators: []validator.String{stringvalidator.OneOf("v2", "v3", "v4")}},
 			"name":                               schema.StringAttribute{Optional: true, Description: "The integration's name, shown in the dashboard."},
 			"notify_alongside_primary_responder": schema.BoolAttribute{Optional: true, Computed: true, Description: "Whether to send the webhook when the on-call person is alerted about an incident without an escalation policy. Only for an incident_change webhook.", MarkdownDescription: "Whether to send the webhook when the on-call person is alerted about an incident without an escalation policy. Only for an `incident_change` webhook.", Validators: []validator.Bool{appliesWhenConfigBool{When: []siblingCond{{Path: "trigger_type", Values: []string{"incident_change"}}}}}, PlanModifiers: []planmodifier.Bool{appliesWhenPlanBool{When: []siblingCond{{Path: "trigger_type", Values: []string{"incident_change"}}}, Default: types.BoolValue(true)}}},
@@ -460,7 +490,7 @@ func (r *IncidentsOutgoingWebhookIntegrationResource) updateBody(ctx context.Con
 
 func (r *IncidentsOutgoingWebhookIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating incidents_outgoing_webhook_integration")
-	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsOutgoingWebhookIntegrationKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsOutgoingWebhookIntegrationRemembered, &resp.Diagnostics)
 	var plan IncidentsOutgoingWebhookIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request IncidentsOutgoingWebhookIntegrationModel
@@ -636,7 +666,7 @@ func (r *IncidentsOutgoingWebhookIntegrationResource) mergeResponse(ctx context.
 func (r *IncidentsOutgoingWebhookIntegrationResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating incidents_outgoing_webhook_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
-	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsOutgoingWebhookIntegrationKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsOutgoingWebhookIntegrationRemembered, &resp.Diagnostics)
 	var plan IncidentsOutgoingWebhookIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request IncidentsOutgoingWebhookIntegrationModel
@@ -681,7 +711,15 @@ func (r *IncidentsOutgoingWebhookIntegrationResource) Update(ctx context.Context
 	ctx = inStateTeam(ctx, state.TeamId.ValueString()) // team_id changes replace, so it is the plan's too
 	vars := map[string]string{}
 	vars["id"] = plan.Id.ValueString()
-	out, err := r.client.Update(ctx, incidentsOutgoingWebhookIntegrationBinding, vars, r.updateBody(ctx, request, plan, state))
+	body := r.updateBody(ctx, request, plan, state)
+	var config IncidentsOutgoingWebhookIntegrationModel
+	resp.Diagnostics.Append(req.Config.Get(ctx, &config)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	// A part the configuration takes out is sent as null, so the API removes it whether it replaces the object or merges into it.
+	sendRemovedParts(body, []string{"custom_webhook_template_attributes"}, objectAt(plan.CustomWebhookTemplateAttributes), objectAt(config.CustomWebhookTemplateAttributes), objectAt(state.CustomWebhookTemplateAttributes), nil)
+	out, err := r.client.Update(ctx, incidentsOutgoingWebhookIntegrationBinding, vars, body)
 	if err != nil {
 		addAPIError(&resp.Diagnostics, "updating incidents_outgoing_webhook_integration", err, req.Plan.Raw.Type())
 		return
@@ -710,6 +748,11 @@ func (r *IncidentsOutgoingWebhookIntegrationResource) Delete(ctx context.Context
 
 // Attributes whose removal from the configuration keeps the server's value (no default, no null).
 var incidentsOutgoingWebhookIntegrationKeptOnRemoval = []string{"custom_webhook_template_attributes", "paused"}
+
+// Attributes the last apply configured, which rememberConfigured records: the kept-on-removal ones,
+// those the API sets by itself that removing clears (keepFilledString), and the roots of objects
+// whose parts the app also writes (configuredPartsOnly's kept).
+var incidentsOutgoingWebhookIntegrationRemembered = []string{"custom_webhook_template_attributes", "paused"}
 
 func (r *IncidentsOutgoingWebhookIntegrationResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
 	refuseUnnamedTeam(ctx, req, resp, r.client, "incidents outgoing webhook integration")

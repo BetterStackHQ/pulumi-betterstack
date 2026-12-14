@@ -34,7 +34,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string HttpMethod;
         /// <summary>
-        /// ID of the template saved on the integration.
+        /// The ID of the template saved on the integration. You can leave it out, since an update always changes the saved template. Any other ID is refused.
         /// </summary>
         public readonly string Id;
 

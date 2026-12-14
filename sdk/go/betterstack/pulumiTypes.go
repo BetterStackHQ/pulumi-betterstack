@@ -5999,7 +5999,7 @@ type DashboardChartQuery struct {
 	PqlQuery *string `pulumi:"pqlQuery"`
 	// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
 	QueryType *string `pulumi:"queryType"`
-	// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source'.
+	// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one is saved as 'metrics', or as the source's event type when the source has no metrics or the query is a 'tail_query'. On a dashboard, every query except a 'tail_query' or 'tail_query_builder' reads each source's metrics, whatever type its entry names. For example, `{{source:123:spans}}` in an 'sql_expression' reads source 123's metrics, and a source with no metrics returns no data. A 'tail_query' or 'tail_query_builder' reads the types its entries name when every entry is 'spans', 'exceptions', 'events' or 'web_events', and logs otherwise. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source'.
 	SourceVariable *string `pulumi:"sourceVariable"`
 	// The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries. The sources it names are returned by source ID and type, such as `{{source:123:logs}}`.
 	SqlQuery *string `pulumi:"sqlQuery"`
@@ -6049,7 +6049,7 @@ type DashboardChartQueryArgs struct {
 	PqlQuery pulumi.StringPtrInput `pulumi:"pqlQuery"`
 	// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
 	QueryType pulumi.StringPtrInput `pulumi:"queryType"`
-	// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source'.
+	// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one is saved as 'metrics', or as the source's event type when the source has no metrics or the query is a 'tail_query'. On a dashboard, every query except a 'tail_query' or 'tail_query_builder' reads each source's metrics, whatever type its entry names. For example, `{{source:123:spans}}` in an 'sql_expression' reads source 123's metrics, and a source with no metrics returns no data. A 'tail_query' or 'tail_query_builder' reads the types its entries name when every entry is 'spans', 'exceptions', 'events' or 'web_events', and logs otherwise. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source'.
 	SourceVariable pulumi.StringPtrInput `pulumi:"sourceVariable"`
 	// The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries. The sources it names are returned by source ID and type, such as `{{source:123:logs}}`.
 	SqlQuery pulumi.StringPtrInput `pulumi:"sqlQuery"`
@@ -6171,7 +6171,7 @@ func (o DashboardChartQueryOutput) QueryType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DashboardChartQuery) *string { return v.QueryType }).(pulumi.StringPtrOutput)
 }
 
-// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source'.
+// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one is saved as 'metrics', or as the source's event type when the source has no metrics or the query is a 'tail_query'. On a dashboard, every query except a 'tail_query' or 'tail_query_builder' reads each source's metrics, whatever type its entry names. For example, `{{source:123:spans}}` in an 'sql_expression' reads source 123's metrics, and a source with no metrics returns no data. A 'tail_query' or 'tail_query_builder' reads the types its entries name when every entry is 'spans', 'exceptions', 'events' or 'web_events', and logs otherwise. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source'.
 func (o DashboardChartQueryOutput) SourceVariable() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DashboardChartQuery) *string { return v.SourceVariable }).(pulumi.StringPtrOutput)
 }
@@ -27219,7 +27219,7 @@ type IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes struct {
 	HeadersTemplate []IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesHeadersTemplate `pulumi:"headersTemplate"`
 	// The HTTP method of the request, 'post' by default. A GET request is sent without a body. Valid values: 'head', 'get', 'post', 'put', 'patch', 'options'.
 	HttpMethod *string `pulumi:"httpMethod"`
-	// ID of the template saved on the integration.
+	// The ID of the template saved on the integration. You can leave it out, since an update always changes the saved template. Any other ID is refused.
 	Id *string `pulumi:"id"`
 }
 
@@ -27245,7 +27245,7 @@ type IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesArgs stru
 	HeadersTemplate IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesHeadersTemplateArrayInput `pulumi:"headersTemplate"`
 	// The HTTP method of the request, 'post' by default. A GET request is sent without a body. Valid values: 'head', 'get', 'post', 'put', 'patch', 'options'.
 	HttpMethod pulumi.StringPtrInput `pulumi:"httpMethod"`
-	// ID of the template saved on the integration.
+	// The ID of the template saved on the integration. You can leave it out, since an update always changes the saved template. Any other ID is refused.
 	Id pulumi.StringPtrInput `pulumi:"id"`
 }
 
@@ -27361,7 +27361,7 @@ func (o IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesOutput
 	}).(pulumi.StringPtrOutput)
 }
 
-// ID of the template saved on the integration.
+// The ID of the template saved on the integration. You can leave it out, since an update always changes the saved template. Any other ID is refused.
 func (o IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
@@ -27440,7 +27440,7 @@ func (o IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesPtrOut
 	}).(pulumi.StringPtrOutput)
 }
 
-// ID of the template saved on the integration.
+// The ID of the template saved on the integration. You can leave it out, since an update always changes the saved template. Any other ID is refused.
 func (o IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesPtrOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes) *string {
 		if v == nil {
@@ -42782,7 +42782,7 @@ type GetDashboardChartQuery struct {
 	PqlQuery string `pulumi:"pqlQuery"`
 	// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
 	QueryType string `pulumi:"queryType"`
-	// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source'.
+	// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one is saved as 'metrics', or as the source's event type when the source has no metrics or the query is a 'tail_query'. On a dashboard, every query except a 'tail_query' or 'tail_query_builder' reads each source's metrics, whatever type its entry names. For example, `{{source:123:spans}}` in an 'sql_expression' reads source 123's metrics, and a source with no metrics returns no data. A 'tail_query' or 'tail_query_builder' reads the types its entries name when every entry is 'spans', 'exceptions', 'events' or 'web_events', and logs otherwise. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source'.
 	SourceVariable string `pulumi:"sourceVariable"`
 	// The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries. The sources it names are returned by source ID and type, such as `{{source:123:logs}}`.
 	SqlQuery string `pulumi:"sqlQuery"`
@@ -42832,7 +42832,7 @@ type GetDashboardChartQueryArgs struct {
 	PqlQuery pulumi.StringInput `pulumi:"pqlQuery"`
 	// The query's type. You can write 'sql_expression', 'tail_query' and `staticText` queries. Queries built in the web app's editor can also be 'pql_expression', 'query_builder', 'tail_query_builder', `funnelQuery`, 'promql_query', 'promql_v2_query' or 'promql_via_llm', and can't be written.
 	QueryType pulumi.StringInput `pulumi:"queryType"`
-	// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source'.
+	// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one is saved as 'metrics', or as the source's event type when the source has no metrics or the query is a 'tail_query'. On a dashboard, every query except a 'tail_query' or 'tail_query_builder' reads each source's metrics, whatever type its entry names. For example, `{{source:123:spans}}` in an 'sql_expression' reads source 123's metrics, and a source with no metrics returns no data. A 'tail_query' or 'tail_query_builder' reads the types its entries name when every entry is 'spans', 'exceptions', 'events' or 'web_events', and logs otherwise. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source'.
 	SourceVariable pulumi.StringInput `pulumi:"sourceVariable"`
 	// The SQL the query runs. Returned for 'sql_expression', 'pql_expression', 'query_builder', 'tail_query_builder' and `funnelQuery` queries. The sources it names are returned by source ID and type, such as `{{source:123:logs}}`.
 	SqlQuery pulumi.StringInput `pulumi:"sqlQuery"`
@@ -42954,7 +42954,7 @@ func (o GetDashboardChartQueryOutput) QueryType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDashboardChartQuery) string { return v.QueryType }).(pulumi.StringOutput)
 }
 
-// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one reads the source's metrics when it has any, otherwise its events. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. An 'sql_expression' query reads the source its `FROM` names, such as `{{source:123:exceptions}}`. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source'.
+// The sources the query reads, as a 'source' variable's name such as 'source', or `source:` followed by comma-separated source IDs from [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/), each with the data it reads, such as `source:123:logs` or `source:123:spans`. The answer always names the type. An ID sent without one is saved as 'metrics', or as the source's event type when the source has no metrics or the query is a 'tail_query'. On a dashboard, every query except a 'tail_query' or 'tail_query_builder' reads each source's metrics, whatever type its entry names. For example, `{{source:123:spans}}` in an 'sql_expression' reads source 123's metrics, and a source with no metrics returns no data. A 'tail_query' or 'tail_query_builder' reads the types its entries name when every entry is 'spans', 'exceptions', 'events' or 'web_events', and logs otherwise. Put services in parentheses after the entry, such as `source:123:logs(api)`. An entry whose source was removed is returned as it was saved. When its `FROM` reads `{{source}}` and sources are sent here, its SQL is rewritten to read them. Defaults to 'source'.
 func (o GetDashboardChartQueryOutput) SourceVariable() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDashboardChartQuery) string { return v.SourceVariable }).(pulumi.StringOutput)
 }
@@ -59058,7 +59058,7 @@ type GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes struc
 	HeadersTemplate []GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesHeadersTemplate `pulumi:"headersTemplate"`
 	// The HTTP method of the request, 'post' by default. A GET request is sent without a body. Valid values: 'head', 'get', 'post', 'put', 'patch', 'options'.
 	HttpMethod string `pulumi:"httpMethod"`
-	// ID of the template saved on the integration.
+	// The ID of the template saved on the integration. You can leave it out, since an update always changes the saved template. Any other ID is refused.
 	Id string `pulumi:"id"`
 }
 
@@ -59084,7 +59084,7 @@ type GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesArgs s
 	HeadersTemplate GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesHeadersTemplateArrayInput `pulumi:"headersTemplate"`
 	// The HTTP method of the request, 'post' by default. A GET request is sent without a body. Valid values: 'head', 'get', 'post', 'put', 'patch', 'options'.
 	HttpMethod pulumi.StringInput `pulumi:"httpMethod"`
-	// ID of the template saved on the integration.
+	// The ID of the template saved on the integration. You can leave it out, since an update always changes the saved template. Any other ID is refused.
 	Id pulumi.StringInput `pulumi:"id"`
 }
 
@@ -59149,7 +59149,7 @@ func (o GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesOut
 	}).(pulumi.StringOutput)
 }
 
-// ID of the template saved on the integration.
+// The ID of the template saved on the integration. You can leave it out, since an update always changes the saved template. Any other ID is refused.
 func (o GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributes) string { return v.Id }).(pulumi.StringOutput)
 }
