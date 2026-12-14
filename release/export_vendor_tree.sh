@@ -21,6 +21,9 @@ rm -rf "$dest/upstream" && mkdir -p "$dest/upstream"
 tar -C "$root/generated/terraform" --exclude=./preview --exclude='./internal/provider/preview_*.go' \
   --exclude='./pkg/shim/preview_*.go' -cf - . | tar -C "$dest/upstream" -xf -
 cp "$root/generated/terraform/LICENSE" "$dest/LICENSE"
+# The Go SDK is a module of its own (sdk/go/vX.Y.Z), so it carries the license too.
+cp "$root/generated/terraform/LICENSE" "$dest/sdk/go/LICENSE"
+grep -q '^THIRD-PARTY SOFTWARE NOTICES$' "$dest/THIRD_PARTY_NOTICES"
 cp "$here/release/README.vendor.md" "$dest/README.md"
 
 # Point the module and tfgen's docs lookup at upstream/ instead of the unified-api layout.

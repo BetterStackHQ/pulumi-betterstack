@@ -33,7 +33,7 @@ builds:
 archives:
   - formats: ["zip"]
     name_template: "terraform-provider-betterstack_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
-    files: [LICENSE]
+    files: [LICENSE, THIRD_PARTY_NOTICES]
 checksum:
   extra_files:
     - glob: terraform-registry-manifest.json

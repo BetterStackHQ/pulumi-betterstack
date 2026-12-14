@@ -107,7 +107,8 @@ jobs:
               go build -C provider -ldflags "-X github.com/betterstackhq/pulumi-betterstack/provider.Version=${VERSION}" \
               -o "../${dir}/pulumi-resource-${PROVIDER}$([ "${target%-*}" = windows ] && echo .exe)" \
               "./cmd/pulumi-resource-${PROVIDER}"
-            cp LICENSE README.md "$dir/"
+            # THIRD_PARTY_NOTICES: the notices the licenses of the plugin's dependencies require (unified-api's bin/third_party_notices.rb).
+            cp LICENSE README.md THIRD_PARTY_NOTICES "$dir/"
             tar -czf "${dir}.tar.gz" -C "$dir" .
           done
           (cd dist && sha256sum ./*.tar.gz > "pulumi-${PROVIDER}_${VERSION}_checksums.txt")

@@ -39,6 +39,8 @@ module ProviderPackage
     raise "protocol-6 registry manifest required" unless manifest == { "version" => 1, "metadata" => { "protocol_versions" => ["6.0"] } }
     raise "Apache-2.0 license required" unless File.read("LICENSE").include?("Apache License\n                           Version 2.0, January 2004")
     raise "pending license cannot be exported" if File.exist?("LICENSE-PENDING.md")
+    # The licenses of the provider's dependencies require their notices to ship with every archive.
+    raise "THIRD_PARTY_NOTICES required" unless File.read("THIRD_PARTY_NOTICES").start_with?("THIRD-PARTY SOFTWARE NOTICES\n")
     migration = JSON.parse(File.read("migration-manifest.json"))
     minimum = migration.fetch("minimum_provider_version")
     raise "invalid minimum provider version" unless minimum.match?(/\A(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\z/)
@@ -135,8 +137,10 @@ module ProviderPackage
       next unless name.end_with?(".zip")
       binary = "#{NAME}_v0.0.0-snapshot#{name.include?('_windows_') ? '.exe' : ''}"
       members = capture("unzip", "-Z1", artifact, env: env).lines.map(&:strip).sort
-      raise "unexpected archive contents: #{name}" unless members == ["LICENSE", binary].sort
-      raise "archive license differs: #{name}" unless capture("unzip", "-p", artifact, "LICENSE", env: env) == File.read("LICENSE")
+      raise "unexpected archive contents: #{name}" unless members == ["LICENSE", "THIRD_PARTY_NOTICES", binary].sort
+      %w[LICENSE THIRD_PARTY_NOTICES].each do |file|
+        raise "archive #{file} differs: #{name}" unless capture("unzip", "-p", artifact, file, env: env) == File.read(file)
+      end
     end
     status = capture("gpg", "--batch", "--status-fd", "1", "--verify", "#{checksums.first}.sig", checksums.first, env: env)
     # VALIDSIG names the signing (sub)key first and the primary key last.
