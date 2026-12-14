@@ -7886,9 +7886,9 @@ class EscalationPolicyStep(dict):
                  wait_until_timezone: Optional[_builtins.str] = None):
         """
         :param _builtins.str type: The step type. 'escalation': Notifies people or integrations. 'time_branching': Acts when the incident happens in a time window, and otherwise continues with the next step. 'metadata_branching': Acts when the incident's metadata matches a value, and otherwise continues with the next step. 'instructions': Posts instructions into the incident timeline. 'resolve_remove': Resolves or removes the incident.
-        :param _builtins.str action_type: What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalation_policy_id` or `policy_metadata_key`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalation_policy_id` or `policy_metadata_key` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
+        :param _builtins.str action_type: What the step does. On 'time_branching' and 'metadata_branching' steps, the action applies when the incident matches. Required on 'time_branching', 'metadata_branching' and 'resolve_remove' steps. A 'resolve_remove' step accepts only resolving or removing the incident. 'escalate_to_policy': Runs the escalation policy in `escalation_policy_id` or `policy_metadata_key` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
         :param Sequence[_builtins.str] days: The days on which the time window applies, out of 'mon', 'tue', 'wed', 'thu', 'fri', 'sat' and 'sun'. Used on 'time_branching' steps and defaults to every day.
-        :param _builtins.str escalation_policy_id: The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policy_metadata_key`.
+        :param _builtins.str escalation_policy_id: The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policy_metadata_key`. Required when `action_type` is 'escalate_to_policy' and `policy_metadata_key` isn't set.
         :param _builtins.str instructions_comment: The instructions posted as a comment into the incident timeline. Supports Markdown, checkboxes like `- [ ] Step 1`, and values from the incident's metadata as `{key}`, such as `{server_region}`. Required on 'instructions' steps.
         :param _builtins.bool instructions_reminder_enabled: Whether to post a reminder periodically until every checkbox in the instructions is checked. Defaults to false.
         :param _builtins.int instructions_reminder_interval_hours: How often the reminder is posted, in hours, on 'instructions' steps with `instructions_reminder_enabled` on. At least '1', and '4' by default.
@@ -7955,7 +7955,7 @@ class EscalationPolicyStep(dict):
     @pulumi.getter(name="actionType")
     def action_type(self) -> Optional[_builtins.str]:
         """
-        What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalation_policy_id` or `policy_metadata_key`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalation_policy_id` or `policy_metadata_key` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
+        What the step does. On 'time_branching' and 'metadata_branching' steps, the action applies when the incident matches. Required on 'time_branching', 'metadata_branching' and 'resolve_remove' steps. A 'resolve_remove' step accepts only resolving or removing the incident. 'escalate_to_policy': Runs the escalation policy in `escalation_policy_id` or `policy_metadata_key` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
         """
         return pulumi.get(self, "action_type")
 
@@ -7971,7 +7971,7 @@ class EscalationPolicyStep(dict):
     @pulumi.getter(name="escalationPolicyId")
     def escalation_policy_id(self) -> Optional[_builtins.str]:
         """
-        The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policy_metadata_key`.
+        The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policy_metadata_key`. Required when `action_type` is 'escalate_to_policy' and `policy_metadata_key` isn't set.
         """
         return pulumi.get(self, "escalation_policy_id")
 
@@ -19680,7 +19680,7 @@ class OnCallScheduleOnCallUser(dict):
         :param _builtins.str first_name: The person's first name, or null when it isn't set.
         :param _builtins.str id: The person's ID as 'u123'.
         :param _builtins.str last_name: The person's last name, or null when it isn't set.
-        :param Sequence[_builtins.str] phone_numbers: The person's phone numbers, such as `+420737123456`, sorted.
+        :param Sequence[_builtins.str] phone_numbers: The person's phone numbers, such as `+14155550142`, sorted.
         """
         if email is not None:
             pulumi.set(__self__, "email", email)
@@ -19729,7 +19729,7 @@ class OnCallScheduleOnCallUser(dict):
     @pulumi.getter(name="phoneNumbers")
     def phone_numbers(self) -> Optional[Sequence[_builtins.str]]:
         """
-        The person's phone numbers, such as `+420737123456`, sorted.
+        The person's phone numbers, such as `+14155550142`, sorted.
         """
         return pulumi.get(self, "phone_numbers")
 
@@ -27987,9 +27987,9 @@ class GetEscalationPolicyStepResult(dict):
                  wait_until_time: _builtins.str,
                  wait_until_timezone: _builtins.str):
         """
-        :param _builtins.str action_type: What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalation_policy_id` or `policy_metadata_key`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalation_policy_id` or `policy_metadata_key` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
+        :param _builtins.str action_type: What the step does. On 'time_branching' and 'metadata_branching' steps, the action applies when the incident matches. Required on 'time_branching', 'metadata_branching' and 'resolve_remove' steps. A 'resolve_remove' step accepts only resolving or removing the incident. 'escalate_to_policy': Runs the escalation policy in `escalation_policy_id` or `policy_metadata_key` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
         :param Sequence[_builtins.str] days: The days on which the time window applies, out of 'mon', 'tue', 'wed', 'thu', 'fri', 'sat' and 'sun'. Used on 'time_branching' steps and defaults to every day.
-        :param _builtins.str escalation_policy_id: The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policy_metadata_key`.
+        :param _builtins.str escalation_policy_id: The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policy_metadata_key`. Required when `action_type` is 'escalate_to_policy' and `policy_metadata_key` isn't set.
         :param _builtins.str instructions_comment: The instructions posted as a comment into the incident timeline. Supports Markdown, checkboxes like `- [ ] Step 1`, and values from the incident's metadata as `{key}`, such as `{server_region}`. Required on 'instructions' steps.
         :param _builtins.bool instructions_reminder_enabled: Whether to post a reminder periodically until every checkbox in the instructions is checked. Defaults to false.
         :param _builtins.int instructions_reminder_interval_hours: How often the reminder is posted, in hours, on 'instructions' steps with `instructions_reminder_enabled` on. At least '1', and '4' by default.
@@ -28031,7 +28031,7 @@ class GetEscalationPolicyStepResult(dict):
     @pulumi.getter(name="actionType")
     def action_type(self) -> _builtins.str:
         """
-        What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalation_policy_id` or `policy_metadata_key`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalation_policy_id` or `policy_metadata_key` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
+        What the step does. On 'time_branching' and 'metadata_branching' steps, the action applies when the incident matches. Required on 'time_branching', 'metadata_branching' and 'resolve_remove' steps. A 'resolve_remove' step accepts only resolving or removing the incident. 'escalate_to_policy': Runs the escalation policy in `escalation_policy_id` or `policy_metadata_key` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
         """
         return pulumi.get(self, "action_type")
 
@@ -28047,7 +28047,7 @@ class GetEscalationPolicyStepResult(dict):
     @pulumi.getter(name="escalationPolicyId")
     def escalation_policy_id(self) -> _builtins.str:
         """
-        The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policy_metadata_key`.
+        The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policy_metadata_key`. Required when `action_type` is 'escalate_to_policy' and `policy_metadata_key` isn't set.
         """
         return pulumi.get(self, "escalation_policy_id")
 
@@ -37049,7 +37049,7 @@ class GetOnCallScheduleOnCallUserResult(dict):
         :param _builtins.str first_name: The person's first name, or null when it isn't set.
         :param _builtins.str id: The person's ID as 'u123'.
         :param _builtins.str last_name: The person's last name, or null when it isn't set.
-        :param Sequence[_builtins.str] phone_numbers: The person's phone numbers, such as `+420737123456`, sorted.
+        :param Sequence[_builtins.str] phone_numbers: The person's phone numbers, such as `+14155550142`, sorted.
         """
         pulumi.set(__self__, "email", email)
         pulumi.set(__self__, "first_name", first_name)
@@ -37093,7 +37093,7 @@ class GetOnCallScheduleOnCallUserResult(dict):
     @pulumi.getter(name="phoneNumbers")
     def phone_numbers(self) -> Sequence[_builtins.str]:
         """
-        The person's phone numbers, such as `+420737123456`, sorted.
+        The person's phone numbers, such as `+14155550142`, sorted.
         """
         return pulumi.get(self, "phone_numbers")
 

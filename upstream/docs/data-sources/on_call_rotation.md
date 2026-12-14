@@ -34,7 +34,7 @@ data "betterstack_on_call_rotation" "example" {
 - `rotation_interval` (String) Unit for `rotation_length`. Valid values: `hour`, `day`, `week`.
 - `start_rotations_at` (String (RFC 3339)) When the rotation schedule starts.
 - `end_rotations_at` (String (RFC 3339)) When the rotation schedule ends.
-- `timezone` (String) Time zone for `working_hours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `working_hours` defaults to UTC.
+- `timezone` (String) Time zone for `working_hours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. `null` when the rotation uses the schedule's time zone. The time zone in use is returned as `effective_timezone`.
 - `effective_timezone` (String) The time zone `working_hours` are read in, as an IANA name such as `Europe/Prague`.
 - `apply_from` (String (RFC 3339)) The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now.
 - `apply_from_timezone` (String) Time zone for `apply_from`. Ignored when `apply_from` has a UTC offset.

@@ -40,7 +40,7 @@ namespace Pulumi.BetterStack.Inputs
         private InputList<string>? _phoneNumbers;
 
         /// <summary>
-        /// The person's phone numbers, such as `+420737123456`, sorted.
+        /// The person's phone numbers, such as `+14155550142`, sorted.
         /// </summary>
         public InputList<string> PhoneNumbers
         {

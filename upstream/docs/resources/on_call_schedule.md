@@ -90,7 +90,7 @@ Optional:
 - `first_name` (String) The person's first name, or `null` when it isn't set.
 - `last_name` (String) The person's last name, or `null` when it isn't set.
 - `email` (String) The person's e-mail address.
-- `phone_numbers` (List of String) The person's phone numbers, such as `+420737123456`, sorted.
+- `phone_numbers` (List of String) The person's phone numbers, such as `+14155550142`, sorted.
 
 <a id="nestedatt--shifts"></a>
 ### Nested Schema for `shifts`

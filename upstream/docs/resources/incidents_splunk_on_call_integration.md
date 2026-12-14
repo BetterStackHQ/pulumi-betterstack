@@ -18,7 +18,7 @@ A Splunk On-Call integration sends your incidents to Splunk On-Call, formerly Vi
 ```terraform
 resource "betterstack_incidents_splunk_on_call_integration" "forward_every_incident" {
   name = "Production alerts"
-  url  = "https://alert.victorops.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/production"
+  url  = "https://alert.victorops.example.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/production"
 }
 ```
 
@@ -27,7 +27,7 @@ resource "betterstack_incidents_splunk_on_call_integration" "forward_every_incid
 ```terraform
 resource "betterstack_incidents_splunk_on_call_integration" "only_when_a_policy_notifies_it" {
   name                               = "Database escalations"
-  url                                = "https://alert.victorops.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/database"
+  url                                = "https://alert.victorops.example.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/database"
   notify_alongside_primary_responder = false
 }
 ```

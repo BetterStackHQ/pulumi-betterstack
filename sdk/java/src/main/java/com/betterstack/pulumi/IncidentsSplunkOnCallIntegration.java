@@ -47,7 +47,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var forwardEveryIncident = new IncidentsSplunkOnCallIntegration("forwardEveryIncident", IncidentsSplunkOnCallIntegrationArgs.builder()
  *             .name("Production alerts")
- *             .url("https://alert.victorops.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/production")
+ *             .url("https://alert.victorops.example.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/production")
  *             .build());
  * 
  *     }
@@ -81,7 +81,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var onlyWhenAPolicyNotifiesIt = new IncidentsSplunkOnCallIntegration("onlyWhenAPolicyNotifiesIt", IncidentsSplunkOnCallIntegrationArgs.builder()
  *             .name("Database escalations")
- *             .url("https://alert.victorops.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/database")
+ *             .url("https://alert.victorops.example.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/database")
  *             .notifyAlongsidePrimaryResponder(false)
  *             .build());
  * 

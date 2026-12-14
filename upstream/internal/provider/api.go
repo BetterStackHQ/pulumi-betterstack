@@ -1145,6 +1145,10 @@ func (c *Client) call(ctx context.Context, b *apiBinding, ep *endpoint, vars map
 	var out map[string]interface{}
 	if ep.ListResponse {
 		items := e.decodeList(doc, b.IDKey, b.Relationships)
+		// A list read by a natural key (?email=) is the list filtered to it: no row is no object.
+		if len(items) == 0 && ep.KeyField != "" {
+			return nil, http.StatusNotFound, nil
+		}
 		if len(items) != 1 {
 			return nil, status, fmt.Errorf("expected exactly one response object, received %d", len(items))
 		}

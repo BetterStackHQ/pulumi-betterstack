@@ -13,7 +13,7 @@ namespace Pulumi.BetterStack.Inputs
     public sealed class EscalationPolicyStepArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `EscalationPolicyId` or `PolicyMetadataKey`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `EscalationPolicyId` or `PolicyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
+        /// What the step does. On 'time_branching' and 'metadata_branching' steps, the action applies when the incident matches. Required on 'time_branching', 'metadata_branching' and 'resolve_remove' steps. A 'resolve_remove' step accepts only resolving or removing the incident. 'escalate_to_policy': Runs the escalation policy in `EscalationPolicyId` or `PolicyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
         /// </summary>
         [Input("actionType")]
         public Input<string>? ActionType { get; set; }
@@ -31,7 +31,7 @@ namespace Pulumi.BetterStack.Inputs
         }
 
         /// <summary>
-        /// The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `PolicyMetadataKey`.
+        /// The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `PolicyMetadataKey`. Required when `ActionType` is 'escalate_to_policy' and `PolicyMetadataKey` isn't set.
         /// </summary>
         [Input("escalationPolicyId")]
         public Input<string>? EscalationPolicyId { get; set; }

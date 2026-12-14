@@ -419,10 +419,10 @@ class IncidentsOutgoingEmailIntegration(pulumi.CustomResource):
             name="Client distribution list",
             recipients=[
                 {
-                    "email": "noc@client.com",
+                    "email": "noc@example.com",
                 },
                 {
-                    "email": "ops@client.com",
+                    "email": "ops@example.com",
                 },
             ],
             on_incident_started=True,
@@ -508,10 +508,10 @@ class IncidentsOutgoingEmailIntegration(pulumi.CustomResource):
             name="Client distribution list",
             recipients=[
                 {
-                    "email": "noc@client.com",
+                    "email": "noc@example.com",
                 },
                 {
-                    "email": "ops@client.com",
+                    "email": "ops@example.com",
                 },
             ],
             on_incident_started=True,

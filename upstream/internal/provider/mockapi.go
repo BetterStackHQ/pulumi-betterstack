@@ -479,6 +479,12 @@ func (m *MockAPI) handle(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 		id = m.findByAttribute(key, field, value)
+		if id == "" && route.slot == "read" && route.ep.ListResponse {
+			// A list read by its key is the list filtered to it: nobody with the key is an empty list.
+			w.Header().Set("Content-Type", "application/json")
+			_ = json.NewEncoder(w).Encode(wrapPath(b.Envelope.ListPath, []interface{}{}))
+			return
+		}
 		if id == "" {
 			http.Error(w, `{"errors":"Resource with the provided ID was not found."}`, http.StatusNotFound)
 			return

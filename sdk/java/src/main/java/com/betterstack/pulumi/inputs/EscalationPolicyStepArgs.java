@@ -22,14 +22,14 @@ public final class EscalationPolicyStepArgs extends com.pulumi.resources.Resourc
     public static final EscalationPolicyStepArgs Empty = new EscalationPolicyStepArgs();
 
     /**
-     * What the step does. Required on &#39;resolve_remove&#39; steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. &#39;escalate_to_policy&#39;: Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. &#39;resolve_incident&#39;: Resolves the incident and stops this policy. &#39;remove_incident&#39;: Removes the incident for good and stops this policy. &#39;do_not_escalate&#39;: Stops this policy.
+     * What the step does. On &#39;time_branching&#39; and &#39;metadata_branching&#39; steps, the action applies when the incident matches. Required on &#39;time_branching&#39;, &#39;metadata_branching&#39; and &#39;resolve_remove&#39; steps. A &#39;resolve_remove&#39; step accepts only resolving or removing the incident. &#39;escalate_to_policy&#39;: Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. &#39;resolve_incident&#39;: Resolves the incident and stops this policy. &#39;remove_incident&#39;: Removes the incident for good and stops this policy. &#39;do_not_escalate&#39;: Stops this policy.
      * 
      */
     @Import(name="actionType")
     private @Nullable Output<String> actionType;
 
     /**
-     * @return What the step does. Required on &#39;resolve_remove&#39; steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. &#39;escalate_to_policy&#39;: Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. &#39;resolve_incident&#39;: Resolves the incident and stops this policy. &#39;remove_incident&#39;: Removes the incident for good and stops this policy. &#39;do_not_escalate&#39;: Stops this policy.
+     * @return What the step does. On &#39;time_branching&#39; and &#39;metadata_branching&#39; steps, the action applies when the incident matches. Required on &#39;time_branching&#39;, &#39;metadata_branching&#39; and &#39;resolve_remove&#39; steps. A &#39;resolve_remove&#39; step accepts only resolving or removing the incident. &#39;escalate_to_policy&#39;: Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. &#39;resolve_incident&#39;: Resolves the incident and stops this policy. &#39;remove_incident&#39;: Removes the incident for good and stops this policy. &#39;do_not_escalate&#39;: Stops this policy.
      * 
      */
     public Optional<Output<String>> actionType() {
@@ -52,14 +52,14 @@ public final class EscalationPolicyStepArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The ID of another escalation policy in your organization to run when the incident matches. Used on &#39;time_branching&#39; and &#39;metadata_branching&#39; steps. Can&#39;t be combined with `policyMetadataKey`.
+     * The ID of another escalation policy in your organization to run when the incident matches. Used on &#39;time_branching&#39; and &#39;metadata_branching&#39; steps. Can&#39;t be combined with `policyMetadataKey`. Required when `actionType` is &#39;escalate_to_policy&#39; and `policyMetadataKey` isn&#39;t set.
      * 
      */
     @Import(name="escalationPolicyId")
     private @Nullable Output<String> escalationPolicyId;
 
     /**
-     * @return The ID of another escalation policy in your organization to run when the incident matches. Used on &#39;time_branching&#39; and &#39;metadata_branching&#39; steps. Can&#39;t be combined with `policyMetadataKey`.
+     * @return The ID of another escalation policy in your organization to run when the incident matches. Used on &#39;time_branching&#39; and &#39;metadata_branching&#39; steps. Can&#39;t be combined with `policyMetadataKey`. Required when `actionType` is &#39;escalate_to_policy&#39; and `policyMetadataKey` isn&#39;t set.
      * 
      */
     public Optional<Output<String>> escalationPolicyId() {
@@ -349,7 +349,7 @@ public final class EscalationPolicyStepArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param actionType What the step does. Required on &#39;resolve_remove&#39; steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. &#39;escalate_to_policy&#39;: Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. &#39;resolve_incident&#39;: Resolves the incident and stops this policy. &#39;remove_incident&#39;: Removes the incident for good and stops this policy. &#39;do_not_escalate&#39;: Stops this policy.
+         * @param actionType What the step does. On &#39;time_branching&#39; and &#39;metadata_branching&#39; steps, the action applies when the incident matches. Required on &#39;time_branching&#39;, &#39;metadata_branching&#39; and &#39;resolve_remove&#39; steps. A &#39;resolve_remove&#39; step accepts only resolving or removing the incident. &#39;escalate_to_policy&#39;: Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. &#39;resolve_incident&#39;: Resolves the incident and stops this policy. &#39;remove_incident&#39;: Removes the incident for good and stops this policy. &#39;do_not_escalate&#39;: Stops this policy.
          * 
          * @return builder
          * 
@@ -360,7 +360,7 @@ public final class EscalationPolicyStepArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param actionType What the step does. Required on &#39;resolve_remove&#39; steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. &#39;escalate_to_policy&#39;: Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. &#39;resolve_incident&#39;: Resolves the incident and stops this policy. &#39;remove_incident&#39;: Removes the incident for good and stops this policy. &#39;do_not_escalate&#39;: Stops this policy.
+         * @param actionType What the step does. On &#39;time_branching&#39; and &#39;metadata_branching&#39; steps, the action applies when the incident matches. Required on &#39;time_branching&#39;, &#39;metadata_branching&#39; and &#39;resolve_remove&#39; steps. A &#39;resolve_remove&#39; step accepts only resolving or removing the incident. &#39;escalate_to_policy&#39;: Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. &#39;resolve_incident&#39;: Resolves the incident and stops this policy. &#39;remove_incident&#39;: Removes the incident for good and stops this policy. &#39;do_not_escalate&#39;: Stops this policy.
          * 
          * @return builder
          * 
@@ -401,7 +401,7 @@ public final class EscalationPolicyStepArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param escalationPolicyId The ID of another escalation policy in your organization to run when the incident matches. Used on &#39;time_branching&#39; and &#39;metadata_branching&#39; steps. Can&#39;t be combined with `policyMetadataKey`.
+         * @param escalationPolicyId The ID of another escalation policy in your organization to run when the incident matches. Used on &#39;time_branching&#39; and &#39;metadata_branching&#39; steps. Can&#39;t be combined with `policyMetadataKey`. Required when `actionType` is &#39;escalate_to_policy&#39; and `policyMetadataKey` isn&#39;t set.
          * 
          * @return builder
          * 
@@ -412,7 +412,7 @@ public final class EscalationPolicyStepArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param escalationPolicyId The ID of another escalation policy in your organization to run when the incident matches. Used on &#39;time_branching&#39; and &#39;metadata_branching&#39; steps. Can&#39;t be combined with `policyMetadataKey`.
+         * @param escalationPolicyId The ID of another escalation policy in your organization to run when the incident matches. Used on &#39;time_branching&#39; and &#39;metadata_branching&#39; steps. Can&#39;t be combined with `policyMetadataKey`. Required when `actionType` is &#39;escalate_to_policy&#39; and `policyMetadataKey` isn&#39;t set.
          * 
          * @return builder
          * 

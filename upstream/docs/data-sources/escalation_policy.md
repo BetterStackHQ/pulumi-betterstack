@@ -63,12 +63,12 @@ Read-Only:
 - `time_to` (String) End of the time window, in `HH:MM` format. Required on `time_branching` steps.
 - `metadata_key` (String) The incident metadata key the step checks. Required on `metadata_branching` steps.
 - `metadata_values` (Attributes List) The metadata values that match, at least one. Required on `metadata_branching` steps. Each is `{type: "String", value}`, `{type: "no_value"}` or a catalog item reference. `no_value` matches when the key is missing or blank. (see [below for nested schema](#nestedatt--steps--metadata_values))
-- `action_type` (String) What the step does. Required on `resolve_remove` steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalation_policy_id` or `policy_metadata_key`, and to stopping otherwise.
+- `action_type` (String) What the step does. On `time_branching` and `metadata_branching` steps, the action applies when the incident matches. Required on `time_branching`, `metadata_branching` and `resolve_remove` steps. A `resolve_remove` step accepts only resolving or removing the incident.
   - `escalate_to_policy`: Runs the escalation policy in `escalation_policy_id` or `policy_metadata_key` and stops this policy.
   - `resolve_incident`: Resolves the incident and stops this policy.
   - `remove_incident`: Removes the incident for good and stops this policy.
   - `do_not_escalate`: Stops this policy.
-- `escalation_policy_id` (String) The ID of another escalation policy in your organization to run when the incident matches. Used on `time_branching` and `metadata_branching` steps. Can't be combined with `policy_metadata_key`.
+- `escalation_policy_id` (String) The ID of another escalation policy in your organization to run when the incident matches. Used on `time_branching` and `metadata_branching` steps. Can't be combined with `policy_metadata_key`. Required when `action_type` is `escalate_to_policy` and `policy_metadata_key` isn't set.
 - `policy_metadata_key` (String) A key in the incident's metadata that holds the escalation policy to run when the incident matches, instead of `escalation_policy_id`. Used on `time_branching` and `metadata_branching` steps. If the key is missing or holds no policy, the policy stops.
 - `instructions_comment` (String) The instructions posted as a comment into the incident timeline. Supports Markdown, checkboxes like `- [ ] Step 1`, and values from the incident's metadata as `{key}`, such as `{server_region}`. Required on `instructions` steps.
 - `instructions_reminder_enabled` (Boolean) Whether to post a reminder periodically until every checkbox in the instructions is checked. Defaults to `false`.

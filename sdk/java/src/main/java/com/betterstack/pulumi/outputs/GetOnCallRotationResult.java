@@ -59,7 +59,7 @@ public final class GetOnCallRotationResult {
      */
     private String teamId;
     /**
-     * @return Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `workingHours` defaults to UTC.
+     * @return Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. null when the rotation uses the schedule&#39;s time zone. The time zone in use is returned as `effectiveTimezone`.
      * 
      */
     private String timezone;
@@ -139,7 +139,7 @@ public final class GetOnCallRotationResult {
         return this.teamId;
     }
     /**
-     * @return Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `workingHours` defaults to UTC.
+     * @return Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. null when the rotation uses the schedule&#39;s time zone. The time zone in use is returned as `effectiveTimezone`.
      * 
      */
     public String timezone() {

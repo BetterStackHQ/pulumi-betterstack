@@ -16,7 +16,7 @@ Sends e-mails about your incidents to addresses outside Better Stack, such as a 
 ```terraform
 resource "betterstack_incidents_outgoing_email_integration" "custom_subject" {
   name                 = "Client distribution list"
-  recipients           = [{ email = "noc@client.com" }, { email = "ops@client.com" }]
+  recipients           = [{ email = "noc@example.com" }, { email = "ops@example.com" }]
   on_incident_started  = true
   on_incident_resolved = true
   templates            = [{ incident_stage = "started", subject = "Incident: $NAME" }]

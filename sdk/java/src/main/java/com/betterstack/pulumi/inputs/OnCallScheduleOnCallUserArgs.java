@@ -77,14 +77,14 @@ public final class OnCallScheduleOnCallUserArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * The person&#39;s phone numbers, such as `+420737123456`, sorted.
+     * The person&#39;s phone numbers, such as `+14155550142`, sorted.
      * 
      */
     @Import(name="phoneNumbers")
     private @Nullable Output<List<String>> phoneNumbers;
 
     /**
-     * @return The person&#39;s phone numbers, such as `+420737123456`, sorted.
+     * @return The person&#39;s phone numbers, such as `+14155550142`, sorted.
      * 
      */
     public Optional<Output<List<String>>> phoneNumbers() {
@@ -204,7 +204,7 @@ public final class OnCallScheduleOnCallUserArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param phoneNumbers The person&#39;s phone numbers, such as `+420737123456`, sorted.
+         * @param phoneNumbers The person&#39;s phone numbers, such as `+14155550142`, sorted.
          * 
          * @return builder
          * 
@@ -215,7 +215,7 @@ public final class OnCallScheduleOnCallUserArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param phoneNumbers The person&#39;s phone numbers, such as `+420737123456`, sorted.
+         * @param phoneNumbers The person&#39;s phone numbers, such as `+14155550142`, sorted.
          * 
          * @return builder
          * 
@@ -225,7 +225,7 @@ public final class OnCallScheduleOnCallUserArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param phoneNumbers The person&#39;s phone numbers, such as `+420737123456`, sorted.
+         * @param phoneNumbers The person&#39;s phone numbers, such as `+14155550142`, sorted.
          * 
          * @return builder
          * 

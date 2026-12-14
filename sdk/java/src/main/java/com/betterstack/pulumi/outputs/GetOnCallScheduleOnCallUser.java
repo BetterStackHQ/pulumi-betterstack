@@ -32,7 +32,7 @@ public final class GetOnCallScheduleOnCallUser {
      */
     private String lastName;
     /**
-     * @return The person&#39;s phone numbers, such as `+420737123456`, sorted.
+     * @return The person&#39;s phone numbers, such as `+14155550142`, sorted.
      * 
      */
     private List<String> phoneNumbers;
@@ -67,7 +67,7 @@ public final class GetOnCallScheduleOnCallUser {
         return this.lastName;
     }
     /**
-     * @return The person&#39;s phone numbers, such as `+420737123456`, sorted.
+     * @return The person&#39;s phone numbers, such as `+14155550142`, sorted.
      * 
      */
     public List<String> phoneNumbers() {

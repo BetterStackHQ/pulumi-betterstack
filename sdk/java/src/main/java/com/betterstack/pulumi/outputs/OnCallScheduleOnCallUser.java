@@ -33,7 +33,7 @@ public final class OnCallScheduleOnCallUser {
      */
     private @Nullable String lastName;
     /**
-     * @return The person&#39;s phone numbers, such as `+420737123456`, sorted.
+     * @return The person&#39;s phone numbers, such as `+14155550142`, sorted.
      * 
      */
     private @Nullable List<String> phoneNumbers;
@@ -68,7 +68,7 @@ public final class OnCallScheduleOnCallUser {
         return Optional.ofNullable(this.lastName);
     }
     /**
-     * @return The person&#39;s phone numbers, such as `+420737123456`, sorted.
+     * @return The person&#39;s phone numbers, such as `+14155550142`, sorted.
      * 
      */
     public List<String> phoneNumbers() {

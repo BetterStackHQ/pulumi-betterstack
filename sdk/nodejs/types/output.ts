@@ -2079,7 +2079,7 @@ export interface ErrorsSlackIntegrationTagFilter {
 
 export interface EscalationPolicyStep {
     /**
-     * What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
+     * What the step does. On 'time_branching' and 'metadata_branching' steps, the action applies when the incident matches. Required on 'time_branching', 'metadata_branching' and 'resolve_remove' steps. A 'resolve_remove' step accepts only resolving or removing the incident. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
      */
     actionType: string;
     /**
@@ -2087,7 +2087,7 @@ export interface EscalationPolicyStep {
      */
     days: string[];
     /**
-     * The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policyMetadataKey`.
+     * The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policyMetadataKey`. Required when `actionType` is 'escalate_to_policy' and `policyMetadataKey` isn't set.
      */
     escalationPolicyId: string;
     /**
@@ -5394,7 +5394,7 @@ export interface GetErrorsSlackIntegrationTagFilter {
 
 export interface GetEscalationPolicyStep {
     /**
-     * What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
+     * What the step does. On 'time_branching' and 'metadata_branching' steps, the action applies when the incident matches. Required on 'time_branching', 'metadata_branching' and 'resolve_remove' steps. A 'resolve_remove' step accepts only resolving or removing the incident. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
      */
     actionType: string;
     /**
@@ -5402,7 +5402,7 @@ export interface GetEscalationPolicyStep {
      */
     days: string[];
     /**
-     * The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policyMetadataKey`.
+     * The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policyMetadataKey`. Required when `actionType` is 'escalate_to_policy' and `policyMetadataKey` isn't set.
      */
     escalationPolicyId: string;
     /**
@@ -8685,7 +8685,7 @@ export interface GetOnCallScheduleOnCallUser {
      */
     lastName: string;
     /**
-     * The person's phone numbers, such as `+420737123456`, sorted.
+     * The person's phone numbers, such as `+14155550142`, sorted.
      */
     phoneNumbers: string[];
 }
@@ -12078,7 +12078,7 @@ export interface OnCallScheduleOnCallUser {
      */
     lastName: string;
     /**
-     * The person's phone numbers, such as `+420737123456`, sorted.
+     * The person's phone numbers, such as `+14155550142`, sorted.
      */
     phoneNumbers: string[];
 }

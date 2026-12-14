@@ -1,7 +1,10 @@
 package provider
 
 import (
+	"context"
 	"fmt"
+	"net/http"
+	"net/http/httptest"
 	"regexp"
 	"strings"
 	"testing"
@@ -69,7 +72,7 @@ func requestsWith(mock *MockAPI, prefix string) []string {
 
 // roleChanges returns the role changes by e-mail so far, and fails unless the last one sent this body.
 func roleChanges(mock *MockAPI, body string) ([]string, error) {
-	got := requestsWith(mock, "POST /api/v3/team-members/alice@example.com/change-role")
+	got := requestsWith(mock, "POST /api/v4/team-members/alice@example.com/change-role")
 	if sent := strings.TrimSpace(string(mock.LastRequestBody("team_member"))); len(got) > 0 && sent != body {
 		return got, fmt.Errorf("expected the role change to send %s, sent %s", body, sent)
 	}
@@ -78,7 +81,7 @@ func roleChanges(mock *MockAPI, body string) ([]string, error) {
 
 func noRequestByID(mock *MockAPI) error {
 	for _, request := range mock.Requests() {
-		if regexp.MustCompile(`/api/v3/team-members/u?[0-9]+`).MatchString(request) {
+		if regexp.MustCompile(`/api/v4/team-members/u?[0-9]+`).MatchString(request) {
 			return fmt.Errorf("a request addressed a team member by id: %s", request)
 		}
 	}
@@ -147,7 +150,7 @@ func TestAccTeamMemberAcceptedMemberChangesRoleInPlace(t *testing.T) {
 		},
 		CheckDestroy: func(*terraform.State) error {
 			deletes := requestsWith(mock, "DELETE ")
-			if len(deletes) != 1 || deletes[0] != "DELETE /api/v3/team-members?email=alice%40example.com" {
+			if len(deletes) != 1 || deletes[0] != "DELETE /api/v4/team-members?email=alice%40example.com" {
 				return fmt.Errorf("expected one delete by e-mail, got %v", deletes)
 			}
 			return noRequestByID(mock)
@@ -177,7 +180,7 @@ func TestAccTeamMemberInvitationRoleChangesInPlace(t *testing.T) {
 						if got, err := roleChanges(mock, `{"role":"member"}`); err != nil || len(got) != 1 {
 							return fmt.Errorf("expected one role change by e-mail, got %v: %v", mock.Requests(), err)
 						}
-						if got := requestsWith(mock, "POST /api/v3/team-members"); len(got) != 2 {
+						if got := requestsWith(mock, "POST /api/v4/team-members"); len(got) != 2 {
 							return fmt.Errorf("expected the invitation and the role change only, got %v", got)
 						}
 						if got := requestsWith(mock, "DELETE "); len(got) != 0 {
@@ -278,7 +281,7 @@ func TestAccTeamMemberRefusesRoleAndRoleIDThatDisagree(t *testing.T) {
 			{
 				PreConfig: func() {
 					acceptInvitation(t, mock)
-					mock.FailRequest("POST", "/api/v3/team-members/alice@example.com/change-role", 422, `{"errors":"`+"`role` and `role_id` refer to different roles. Provide only one."+`"}`)
+					mock.FailRequest("POST", "/api/v4/team-members/alice@example.com/change-role", 422, `{"errors":"`+"`role` and `role_id` refer to different roles. Provide only one."+`"}`)
 				},
 				Config:      both("member", "201"),
 				ExpectError: regexp.MustCompile(`role. and .role_id. refer to different roles`),
@@ -356,5 +359,76 @@ func TestAccTeamMemberDeletionProtectionAloneSendsNothing(t *testing.T) {
 				},
 			})
 		})
+	}
+}
+
+// The read by e-mail is the team members list filtered to that address: one row is the member, and
+// no row means nobody on the team has it any more, so the next plan invites them again. The data
+// source reads the same way.
+func TestAccTeamMemberReadsByEmailFromTheFilteredList(t *testing.T) {
+	mock := teamMemberMock(t)
+	if err := mock.SeedRecord("team_member", map[string]string{}, "7", map[string]interface{}{"email": "bob@example.com", "role": "member", "role_id": "202", "first_name": "Bob"}); err != nil {
+		t.Fatal(err)
+	}
+	lookup := providerConfig(mock.URL()) + "data \"betterstack_team_member\" \"bob\" {\n id = \"BOB@example.com\"\n}\n"
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: testProviderFactories,
+		Steps: []resource.TestStep{
+			{Config: teamMemberConfig(mock.URL(), "responder", false)},
+			{
+				Config: teamMemberConfig(mock.URL(), "responder", false),
+				Check: func(*terraform.State) error {
+					if got := requestsWith(mock, "GET /api/v4/team-members?email=alice%40example.com"); len(got) == 0 {
+						return fmt.Errorf("expected a read by e-mail on the list, got %v", mock.Requests())
+					}
+					return nil
+				},
+			},
+			{
+				PreConfig: func() {
+					if mock.SetFields("team_member", "email", "alice@example.com", map[string]interface{}{"email": "someone.else@example.com"}) != 1 {
+						t.Fatal("no team member to take away")
+					}
+				},
+				Config:             teamMemberConfig(mock.URL(), "responder", false),
+				PlanOnly:           true,
+				ExpectNonEmptyPlan: true,
+			},
+			{
+				Config: lookup,
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr("data.betterstack_team_member.bob", "first_name", "Bob"),
+					resource.TestCheckResourceAttr("data.betterstack_team_member.bob", "role_id", "202"),
+				),
+			},
+		},
+	})
+}
+
+// The read by e-mail goes to the list, which answers the usual paginated page: data is an array of the
+// one member or invitation with that address, or empty when nobody on the team has it. The binding
+// reads that shape, not a single object, so a lookup by e-mail finds the member, and no row is no member.
+func TestTeamMemberReadByEmailTakesTheListShape(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodGet || r.URL.Path != "/api/v4/team-members" {
+			t.Errorf("unexpected request %s %s", r.Method, r.URL.Path)
+		}
+		page := `"pagination":{"first":"x","last":"x","prev":null,"next":null}`
+		if r.URL.Query().Get("email") == "alice@example.com" {
+			fmt.Fprint(w, `{"data":[{"id":"u101","type":"team_member","attributes":{"email":"alice@example.com","first_name":"Alice","role":"responder","role_id":"201","team_id":"t123"}}],`+page+`}`)
+			return
+		}
+		fmt.Fprint(w, `{"data":[],`+page+`}`)
+	}))
+	defer srv.Close()
+	b := *teamMemberBinding
+	b.BaseURL = srv.URL
+	c := NewClient("token", srv.URL, map[string]string{"team_id": "t123"}, "test")
+	out, found, err := c.Get(context.Background(), &b, map[string]string{"email": "alice@example.com"})
+	if err != nil || !found || out["first_name"] != "Alice" || out["role_id"] != "201" {
+		t.Fatalf("expected Alice from the filtered list, got %#v found=%v err=%v", out, found, err)
+	}
+	if out, found, err := c.Get(context.Background(), &b, map[string]string{"email": "nobody@example.com"}); err != nil || found {
+		t.Fatalf("expected no member from an empty list, got %#v found=%v err=%v", out, found, err)
 	}
 }

@@ -45,7 +45,7 @@ class OnCallRotationArgs:
         :param pulumi.Input[_builtins.str] apply_from_timezone: Time zone for `apply_from`. Ignored when `apply_from` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] end_rotations_at: When the rotation schedule ends. Must be after `start_rotations_at`. Shifts after it are removed. Leave it out to keep the rotation running.
         :param pulumi.Input[_builtins.str] team_id: Team of the rotation's on-call schedule, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
-        :param pulumi.Input[_builtins.str] timezone: Time zone for `working_hours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `working_hours` defaults to UTC. Leave it out to keep the previous time zone.
+        :param pulumi.Input[_builtins.str] timezone: Time zone for `working_hours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. null when the rotation uses the schedule's time zone. The time zone in use is returned as `effective_timezone`. Leave it out to keep the previous time zone.
         :param pulumi.Input[Sequence[pulumi.Input['OnCallRotationWorkingHourArgs']]] working_hours: The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `working_hours`, or with an empty list, the rotation pages around the clock.
         """
         pulumi.set(__self__, "rotation_interval", rotation_interval)
@@ -178,7 +178,7 @@ class OnCallRotationArgs:
     @pulumi.getter
     def timezone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Time zone for `working_hours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `working_hours` defaults to UTC. Leave it out to keep the previous time zone.
+        Time zone for `working_hours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. null when the rotation uses the schedule's time zone. The time zone in use is returned as `effective_timezone`. Leave it out to keep the previous time zone.
         """
         return pulumi.get(self, "timezone")
 
@@ -226,7 +226,7 @@ class _OnCallRotationState:
         :param pulumi.Input[_builtins.str] schedule_id: Existing object identity. Changing it replaces this resource.
         :param pulumi.Input[_builtins.str] start_rotations_at: When the rotation schedule starts.
         :param pulumi.Input[_builtins.str] team_id: Team of the rotation's on-call schedule, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
-        :param pulumi.Input[_builtins.str] timezone: Time zone for `working_hours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `working_hours` defaults to UTC. Leave it out to keep the previous time zone.
+        :param pulumi.Input[_builtins.str] timezone: Time zone for `working_hours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. null when the rotation uses the schedule's time zone. The time zone in use is returned as `effective_timezone`. Leave it out to keep the previous time zone.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] users: E-mail addresses of users in the rotation, in shift order. Each must be a responder in the schedule's team.
         :param pulumi.Input[Sequence[pulumi.Input['OnCallRotationWorkingHourArgs']]] working_hours: The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `working_hours`, or with an empty list, the rotation pages around the clock.
         """
@@ -367,7 +367,7 @@ class _OnCallRotationState:
     @pulumi.getter
     def timezone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Time zone for `working_hours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `working_hours` defaults to UTC. Leave it out to keep the previous time zone.
+        Time zone for `working_hours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. null when the rotation uses the schedule's time zone. The time zone in use is returned as `effective_timezone`. Leave it out to keep the previous time zone.
         """
         return pulumi.get(self, "timezone")
 
@@ -527,7 +527,7 @@ class OnCallRotation(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] schedule_id: Existing object identity. Changing it replaces this resource.
         :param pulumi.Input[_builtins.str] start_rotations_at: When the rotation schedule starts.
         :param pulumi.Input[_builtins.str] team_id: Team of the rotation's on-call schedule, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
-        :param pulumi.Input[_builtins.str] timezone: Time zone for `working_hours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `working_hours` defaults to UTC. Leave it out to keep the previous time zone.
+        :param pulumi.Input[_builtins.str] timezone: Time zone for `working_hours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. null when the rotation uses the schedule's time zone. The time zone in use is returned as `effective_timezone`. Leave it out to keep the previous time zone.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] users: E-mail addresses of users in the rotation, in shift order. Each must be a responder in the schedule's team.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OnCallRotationWorkingHourArgs', 'OnCallRotationWorkingHourArgsDict', 'outputs.OnCallRotationWorkingHour']]]] working_hours: The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `working_hours`, or with an empty list, the rotation pages around the clock.
         """
@@ -731,7 +731,7 @@ class OnCallRotation(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] schedule_id: Existing object identity. Changing it replaces this resource.
         :param pulumi.Input[_builtins.str] start_rotations_at: When the rotation schedule starts.
         :param pulumi.Input[_builtins.str] team_id: Team of the rotation's on-call schedule, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
-        :param pulumi.Input[_builtins.str] timezone: Time zone for `working_hours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `working_hours` defaults to UTC. Leave it out to keep the previous time zone.
+        :param pulumi.Input[_builtins.str] timezone: Time zone for `working_hours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. null when the rotation uses the schedule's time zone. The time zone in use is returned as `effective_timezone`. Leave it out to keep the previous time zone.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] users: E-mail addresses of users in the rotation, in shift order. Each must be a responder in the schedule's team.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OnCallRotationWorkingHourArgs', 'OnCallRotationWorkingHourArgsDict', 'outputs.OnCallRotationWorkingHour']]]] working_hours: The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `working_hours`, or with an empty list, the rotation pages around the clock.
         """
@@ -859,7 +859,7 @@ class OnCallRotation(pulumi.CustomResource):
     @pulumi.getter
     def timezone(self) -> pulumi.Output[_builtins.str]:
         """
-        Time zone for `working_hours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `working_hours` defaults to UTC. Leave it out to keep the previous time zone.
+        Time zone for `working_hours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. null when the rotation uses the schedule's time zone. The time zone in use is returned as `effective_timezone`. Leave it out to keep the previous time zone.
         """
         return pulumi.get(self, "timezone")
 

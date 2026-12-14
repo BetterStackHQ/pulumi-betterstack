@@ -76,7 +76,7 @@ type LookupOnCallRotationResult struct {
 	StartRotationsAt string `pulumi:"startRotationsAt"`
 	// Team of the rotation's on-call schedule, such as 't123'. Defaults to the provider's `teamId`. Set it to look the object up in another team.
 	TeamId string `pulumi:"teamId"`
-	// Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `workingHours` defaults to UTC.
+	// Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. null when the rotation uses the schedule's time zone. The time zone in use is returned as `effectiveTimezone`.
 	Timezone string `pulumi:"timezone"`
 	// E-mail addresses of users in the rotation, in shift order. Each must be a responder in the schedule's team.
 	Users []string `pulumi:"users"`
@@ -161,7 +161,7 @@ func (o LookupOnCallRotationResultOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupOnCallRotationResult) string { return v.TeamId }).(pulumi.StringOutput)
 }
 
-// Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `workingHours` defaults to UTC.
+// Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. null when the rotation uses the schedule's time zone. The time zone in use is returned as `effectiveTimezone`.
 func (o LookupOnCallRotationResultOutput) Timezone() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupOnCallRotationResult) string { return v.Timezone }).(pulumi.StringOutput)
 }

@@ -84,7 +84,7 @@ export interface GetOnCallRotationResult {
      */
     readonly teamId: string;
     /**
-     * Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `workingHours` defaults to UTC.
+     * Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. null when the rotation uses the schedule's time zone. The time zone in use is returned as `effectiveTimezone`.
      */
     readonly timezone: string;
     /**

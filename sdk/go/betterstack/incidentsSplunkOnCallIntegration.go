@@ -32,7 +32,7 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.NewIncidentsSplunkOnCallIntegration(ctx, "forward_every_incident", &betterstack.IncidentsSplunkOnCallIntegrationArgs{
 //				Name: pulumi.String("Production alerts"),
-//				Url:  pulumi.String("https://alert.victorops.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/production"),
+//				Url:  pulumi.String("https://alert.victorops.example.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/production"),
 //			})
 //			if err != nil {
 //				return err
@@ -59,7 +59,7 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := betterstack.NewIncidentsSplunkOnCallIntegration(ctx, "only_when_a_policy_notifies_it", &betterstack.IncidentsSplunkOnCallIntegrationArgs{
 //				Name:                            pulumi.String("Database escalations"),
-//				Url:                             pulumi.String("https://alert.victorops.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/database"),
+//				Url:                             pulumi.String("https://alert.victorops.example.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/database"),
 //				NotifyAlongsidePrimaryResponder: pulumi.Bool(false),
 //			})
 //			if err != nil {

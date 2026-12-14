@@ -53,10 +53,10 @@ import javax.annotation.Nullable;
  *             .name("Client distribution list")
  *             .recipients(            
  *                 IncidentsOutgoingEmailIntegrationRecipientArgs.builder()
- *                     .email("noc}{@literal @}{@code client.com")
+ *                     .email("noc}{@literal @}{@code example.com")
  *                     .build(),
  *                 IncidentsOutgoingEmailIntegrationRecipientArgs.builder()
- *                     .email("ops}{@literal @}{@code client.com")
+ *                     .email("ops}{@literal @}{@code example.com")
  *                     .build())
  *             .onIncidentStarted(true)
  *             .onIncidentResolved(true)

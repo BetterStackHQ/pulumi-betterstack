@@ -34,10 +34,10 @@ import (
 //				Name: pulumi.String("Client distribution list"),
 //				Recipients: betterstack.IncidentsOutgoingEmailIntegrationRecipientArray{
 //					&betterstack.IncidentsOutgoingEmailIntegrationRecipientArgs{
-//						Email: pulumi.String("noc@client.com"),
+//						Email: pulumi.String("noc@example.com"),
 //					},
 //					&betterstack.IncidentsOutgoingEmailIntegrationRecipientArgs{
-//						Email: pulumi.String("ops@client.com"),
+//						Email: pulumi.String("ops@example.com"),
 //					},
 //				},
 //				OnIncidentStarted:  pulumi.Bool(true),

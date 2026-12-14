@@ -31,11 +31,11 @@ namespace Pulumi.BetterStack
     ///         {
     ///             new BetterStack.Inputs.IncidentsOutgoingEmailIntegrationRecipientArgs
     ///             {
-    ///                 Email = "noc@client.com",
+    ///                 Email = "noc@example.com",
     ///             },
     ///             new BetterStack.Inputs.IncidentsOutgoingEmailIntegrationRecipientArgs
     ///             {
-    ///                 Email = "ops@client.com",
+    ///                 Email = "ops@example.com",
     ///             },
     ///         },
     ///         OnIncidentStarted = true,

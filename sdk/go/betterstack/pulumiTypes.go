@@ -13300,11 +13300,11 @@ func (o ErrorsSlackIntegrationTagFilterArrayOutput) Index(i pulumi.IntInput) Err
 }
 
 type EscalationPolicyStep struct {
-	// What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
+	// What the step does. On 'time_branching' and 'metadata_branching' steps, the action applies when the incident matches. Required on 'time_branching', 'metadata_branching' and 'resolve_remove' steps. A 'resolve_remove' step accepts only resolving or removing the incident. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
 	ActionType *string `pulumi:"actionType"`
 	// The days on which the time window applies, out of 'mon', 'tue', 'wed', 'thu', 'fri', 'sat' and 'sun'. Used on 'time_branching' steps and defaults to every day.
 	Days []string `pulumi:"days"`
-	// The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policyMetadataKey`.
+	// The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policyMetadataKey`. Required when `actionType` is 'escalate_to_policy' and `policyMetadataKey` isn't set.
 	EscalationPolicyId *string `pulumi:"escalationPolicyId"`
 	// The instructions posted as a comment into the incident timeline. Supports Markdown, checkboxes like `- [ ] Step 1`, and values from the incident's metadata as `{key}`, such as `{server_region}`. Required on 'instructions' steps.
 	InstructionsComment *string `pulumi:"instructionsComment"`
@@ -13352,11 +13352,11 @@ type EscalationPolicyStepInput interface {
 }
 
 type EscalationPolicyStepArgs struct {
-	// What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
+	// What the step does. On 'time_branching' and 'metadata_branching' steps, the action applies when the incident matches. Required on 'time_branching', 'metadata_branching' and 'resolve_remove' steps. A 'resolve_remove' step accepts only resolving or removing the incident. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
 	ActionType pulumi.StringPtrInput `pulumi:"actionType"`
 	// The days on which the time window applies, out of 'mon', 'tue', 'wed', 'thu', 'fri', 'sat' and 'sun'. Used on 'time_branching' steps and defaults to every day.
 	Days pulumi.StringArrayInput `pulumi:"days"`
-	// The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policyMetadataKey`.
+	// The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policyMetadataKey`. Required when `actionType` is 'escalate_to_policy' and `policyMetadataKey` isn't set.
 	EscalationPolicyId pulumi.StringPtrInput `pulumi:"escalationPolicyId"`
 	// The instructions posted as a comment into the incident timeline. Supports Markdown, checkboxes like `- [ ] Step 1`, and values from the incident's metadata as `{key}`, such as `{server_region}`. Required on 'instructions' steps.
 	InstructionsComment pulumi.StringPtrInput `pulumi:"instructionsComment"`
@@ -13443,7 +13443,7 @@ func (o EscalationPolicyStepOutput) ToEscalationPolicyStepOutputWithContext(ctx 
 	return o
 }
 
-// What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
+// What the step does. On 'time_branching' and 'metadata_branching' steps, the action applies when the incident matches. Required on 'time_branching', 'metadata_branching' and 'resolve_remove' steps. A 'resolve_remove' step accepts only resolving or removing the incident. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
 func (o EscalationPolicyStepOutput) ActionType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EscalationPolicyStep) *string { return v.ActionType }).(pulumi.StringPtrOutput)
 }
@@ -13453,7 +13453,7 @@ func (o EscalationPolicyStepOutput) Days() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v EscalationPolicyStep) []string { return v.Days }).(pulumi.StringArrayOutput)
 }
 
-// The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policyMetadataKey`.
+// The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policyMetadataKey`. Required when `actionType` is 'escalate_to_policy' and `policyMetadataKey` isn't set.
 func (o EscalationPolicyStepOutput) EscalationPolicyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EscalationPolicyStep) *string { return v.EscalationPolicyId }).(pulumi.StringPtrOutput)
 }
@@ -33451,7 +33451,7 @@ type OnCallScheduleOnCallUser struct {
 	Id *string `pulumi:"id"`
 	// The person's last name, or null when it isn't set.
 	LastName *string `pulumi:"lastName"`
-	// The person's phone numbers, such as `+420737123456`, sorted.
+	// The person's phone numbers, such as `+14155550142`, sorted.
 	PhoneNumbers []string `pulumi:"phoneNumbers"`
 }
 
@@ -33475,7 +33475,7 @@ type OnCallScheduleOnCallUserArgs struct {
 	Id pulumi.StringPtrInput `pulumi:"id"`
 	// The person's last name, or null when it isn't set.
 	LastName pulumi.StringPtrInput `pulumi:"lastName"`
-	// The person's phone numbers, such as `+420737123456`, sorted.
+	// The person's phone numbers, such as `+14155550142`, sorted.
 	PhoneNumbers pulumi.StringArrayInput `pulumi:"phoneNumbers"`
 }
 
@@ -33550,7 +33550,7 @@ func (o OnCallScheduleOnCallUserOutput) LastName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OnCallScheduleOnCallUser) *string { return v.LastName }).(pulumi.StringPtrOutput)
 }
 
-// The person's phone numbers, such as `+420737123456`, sorted.
+// The person's phone numbers, such as `+14155550142`, sorted.
 func (o OnCallScheduleOnCallUserOutput) PhoneNumbers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v OnCallScheduleOnCallUser) []string { return v.PhoneNumbers }).(pulumi.StringArrayOutput)
 }
@@ -48638,11 +48638,11 @@ func (o GetErrorsSlackIntegrationTagFilterArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetEscalationPolicyStep struct {
-	// What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
+	// What the step does. On 'time_branching' and 'metadata_branching' steps, the action applies when the incident matches. Required on 'time_branching', 'metadata_branching' and 'resolve_remove' steps. A 'resolve_remove' step accepts only resolving or removing the incident. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
 	ActionType string `pulumi:"actionType"`
 	// The days on which the time window applies, out of 'mon', 'tue', 'wed', 'thu', 'fri', 'sat' and 'sun'. Used on 'time_branching' steps and defaults to every day.
 	Days []string `pulumi:"days"`
-	// The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policyMetadataKey`.
+	// The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policyMetadataKey`. Required when `actionType` is 'escalate_to_policy' and `policyMetadataKey` isn't set.
 	EscalationPolicyId string `pulumi:"escalationPolicyId"`
 	// The instructions posted as a comment into the incident timeline. Supports Markdown, checkboxes like `- [ ] Step 1`, and values from the incident's metadata as `{key}`, such as `{server_region}`. Required on 'instructions' steps.
 	InstructionsComment string `pulumi:"instructionsComment"`
@@ -48690,11 +48690,11 @@ type GetEscalationPolicyStepInput interface {
 }
 
 type GetEscalationPolicyStepArgs struct {
-	// What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
+	// What the step does. On 'time_branching' and 'metadata_branching' steps, the action applies when the incident matches. Required on 'time_branching', 'metadata_branching' and 'resolve_remove' steps. A 'resolve_remove' step accepts only resolving or removing the incident. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
 	ActionType pulumi.StringInput `pulumi:"actionType"`
 	// The days on which the time window applies, out of 'mon', 'tue', 'wed', 'thu', 'fri', 'sat' and 'sun'. Used on 'time_branching' steps and defaults to every day.
 	Days pulumi.StringArrayInput `pulumi:"days"`
-	// The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policyMetadataKey`.
+	// The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policyMetadataKey`. Required when `actionType` is 'escalate_to_policy' and `policyMetadataKey` isn't set.
 	EscalationPolicyId pulumi.StringInput `pulumi:"escalationPolicyId"`
 	// The instructions posted as a comment into the incident timeline. Supports Markdown, checkboxes like `- [ ] Step 1`, and values from the incident's metadata as `{key}`, such as `{server_region}`. Required on 'instructions' steps.
 	InstructionsComment pulumi.StringInput `pulumi:"instructionsComment"`
@@ -48781,7 +48781,7 @@ func (o GetEscalationPolicyStepOutput) ToGetEscalationPolicyStepOutputWithContex
 	return o
 }
 
-// What the step does. Required on 'resolve_remove' steps, which accept only resolving or removing. On branching steps, the action applies when the incident matches. Defaults to running another policy when you set `escalationPolicyId` or `policyMetadataKey`, and to stopping otherwise. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
+// What the step does. On 'time_branching' and 'metadata_branching' steps, the action applies when the incident matches. Required on 'time_branching', 'metadata_branching' and 'resolve_remove' steps. A 'resolve_remove' step accepts only resolving or removing the incident. 'escalate_to_policy': Runs the escalation policy in `escalationPolicyId` or `policyMetadataKey` and stops this policy. 'resolve_incident': Resolves the incident and stops this policy. 'remove_incident': Removes the incident for good and stops this policy. 'do_not_escalate': Stops this policy.
 func (o GetEscalationPolicyStepOutput) ActionType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEscalationPolicyStep) string { return v.ActionType }).(pulumi.StringOutput)
 }
@@ -48791,7 +48791,7 @@ func (o GetEscalationPolicyStepOutput) Days() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEscalationPolicyStep) []string { return v.Days }).(pulumi.StringArrayOutput)
 }
 
-// The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policyMetadataKey`.
+// The ID of another escalation policy in your organization to run when the incident matches. Used on 'time_branching' and 'metadata_branching' steps. Can't be combined with `policyMetadataKey`. Required when `actionType` is 'escalate_to_policy' and `policyMetadataKey` isn't set.
 func (o GetEscalationPolicyStepOutput) EscalationPolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEscalationPolicyStep) string { return v.EscalationPolicyId }).(pulumi.StringOutput)
 }
@@ -64374,7 +64374,7 @@ type GetOnCallScheduleOnCallUser struct {
 	Id string `pulumi:"id"`
 	// The person's last name, or null when it isn't set.
 	LastName string `pulumi:"lastName"`
-	// The person's phone numbers, such as `+420737123456`, sorted.
+	// The person's phone numbers, such as `+14155550142`, sorted.
 	PhoneNumbers []string `pulumi:"phoneNumbers"`
 }
 
@@ -64398,7 +64398,7 @@ type GetOnCallScheduleOnCallUserArgs struct {
 	Id pulumi.StringInput `pulumi:"id"`
 	// The person's last name, or null when it isn't set.
 	LastName pulumi.StringInput `pulumi:"lastName"`
-	// The person's phone numbers, such as `+420737123456`, sorted.
+	// The person's phone numbers, such as `+14155550142`, sorted.
 	PhoneNumbers pulumi.StringArrayInput `pulumi:"phoneNumbers"`
 }
 
@@ -64473,7 +64473,7 @@ func (o GetOnCallScheduleOnCallUserOutput) LastName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOnCallScheduleOnCallUser) string { return v.LastName }).(pulumi.StringOutput)
 }
 
-// The person's phone numbers, such as `+420737123456`, sorted.
+// The person's phone numbers, such as `+14155550142`, sorted.
 func (o GetOnCallScheduleOnCallUserOutput) PhoneNumbers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetOnCallScheduleOnCallUser) []string { return v.PhoneNumbers }).(pulumi.StringArrayOutput)
 }

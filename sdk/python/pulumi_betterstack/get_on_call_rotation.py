@@ -141,7 +141,7 @@ class GetOnCallRotationResult:
     @pulumi.getter
     def timezone(self) -> _builtins.str:
         """
-        Time zone for `working_hours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `working_hours` defaults to UTC.
+        Time zone for `working_hours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. null when the rotation uses the schedule's time zone. The time zone in use is returned as `effective_timezone`.
         """
         return pulumi.get(self, "timezone")
 

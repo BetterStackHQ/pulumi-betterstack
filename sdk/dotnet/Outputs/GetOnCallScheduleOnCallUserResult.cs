@@ -30,7 +30,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string LastName;
         /// <summary>
-        /// The person's phone numbers, such as `+420737123456`, sorted.
+        /// The person's phone numbers, such as `+14155550142`, sorted.
         /// </summary>
         public readonly ImmutableArray<string> PhoneNumbers;
 

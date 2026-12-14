@@ -27,7 +27,7 @@ namespace Pulumi.BetterStack
     ///     var forwardEveryIncident = new BetterStack.IncidentsSplunkOnCallIntegration("forward_every_incident", new()
     ///     {
     ///         Name = "Production alerts",
-    ///         Url = "https://alert.victorops.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/production",
+    ///         Url = "https://alert.victorops.example.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/production",
     ///     });
     /// 
     /// });
@@ -46,7 +46,7 @@ namespace Pulumi.BetterStack
     ///     var onlyWhenAPolicyNotifiesIt = new BetterStack.IncidentsSplunkOnCallIntegration("only_when_a_policy_notifies_it", new()
     ///     {
     ///         Name = "Database escalations",
-    ///         Url = "https://alert.victorops.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/database",
+    ///         Url = "https://alert.victorops.example.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/database",
     ///         NotifyAlongsidePrimaryResponder = false,
     ///     });
     /// 

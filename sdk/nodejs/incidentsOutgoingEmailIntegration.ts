@@ -22,10 +22,10 @@ import * as utilities from "./utilities";
  *     name: "Client distribution list",
  *     recipients: [
  *         {
- *             email: "noc@client.com",
+ *             email: "noc@example.com",
  *         },
  *         {
- *             email: "ops@client.com",
+ *             email: "ops@example.com",
  *         },
  *     ],
  *     onIncidentStarted: true,

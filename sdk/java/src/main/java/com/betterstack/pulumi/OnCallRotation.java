@@ -310,14 +310,14 @@ public class OnCallRotation extends com.pulumi.resources.CustomResource {
         return this.teamId;
     }
     /**
-     * Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
+     * Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. null when the rotation uses the schedule&#39;s time zone. The time zone in use is returned as `effectiveTimezone`. Leave it out to keep the previous time zone.
      * 
      */
     @Export(name="timezone", refs={String.class}, tree="[0]")
     private Output<String> timezone;
 
     /**
-     * @return Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. A new rotation with `workingHours` defaults to UTC. Leave it out to keep the previous time zone.
+     * @return Time zone for `workingHours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. null when the rotation uses the schedule&#39;s time zone. The time zone in use is returned as `effectiveTimezone`. Leave it out to keep the previous time zone.
      * 
      */
     public Output<String> timezone() {

@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  *
  * const forwardEveryIncident = new betterstack.IncidentsSplunkOnCallIntegration("forward_every_incident", {
  *     name: "Production alerts",
- *     url: "https://alert.victorops.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/production",
+ *     url: "https://alert.victorops.example.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/production",
  * });
  * ```
  *
@@ -29,7 +29,7 @@ import * as utilities from "./utilities";
  *
  * const onlyWhenAPolicyNotifiesIt = new betterstack.IncidentsSplunkOnCallIntegration("only_when_a_policy_notifies_it", {
  *     name: "Database escalations",
- *     url: "https://alert.victorops.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/database",
+ *     url: "https://alert.victorops.example.com/integrations/generic/20131114/alert/3f1e6a2b-8c4d-4e5f-9a0b-1c2d3e4f5a6b/database",
  *     notifyAlongsidePrimaryResponder: false,
  * });
  * ```
