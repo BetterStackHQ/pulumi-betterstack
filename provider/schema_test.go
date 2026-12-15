@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/betterstackhq/terraform-provider-betterstack/v2/pkg/shim"
+	"github.com/betterstackhq/terraform-provider-betterstack/v3/pkg/shim"
 	pftfbridge "github.com/pulumi/pulumi-terraform-bridge/v3/pkg/pf/tfbridge"
 )
 

@@ -1,4 +1,4 @@
-module github.com/betterstackhq/pulumi-betterstack/sdk/go/v2
+module github.com/betterstackhq/pulumi-betterstack/sdk/go/v3
 
 go 1.26.6
 

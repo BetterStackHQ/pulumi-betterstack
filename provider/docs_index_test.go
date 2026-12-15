@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/betterstackhq/terraform-provider-betterstack/v2/pkg/apitest"
+	"github.com/betterstackhq/terraform-provider-betterstack/v3/pkg/apitest"
 )
 
 // The Registry overview page's (docs/_index.md) uptime monitoring example is the complete program
