@@ -173,6 +173,8 @@ type Alert struct {
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// When the alert was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
+	// Link to this alert in the Better Stack web app, on its chart's editor.
+	Url pulumi.StringOutput `pulumi:"url"`
 	// The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for 'anomaly_rrcf' alerts.
 	Value pulumi.Float64PtrOutput `pulumi:"value"`
 	// Values this alert sets for the template variables of its dashboard or exploration. Each `name` must be a variable defined there. Source variables aren't accepted, so use `sourceMode` and `sourceVariable` instead.
@@ -291,6 +293,8 @@ type alertState struct {
 	TeamId *string `pulumi:"teamId"`
 	// When the alert was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
+	// Link to this alert in the Better Stack web app, on its chart's editor.
+	Url *string `pulumi:"url"`
 	// The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for 'anomaly_rrcf' alerts.
 	Value *float64 `pulumi:"value"`
 	// Values this alert sets for the template variables of its dashboard or exploration. Each `name` must be a variable defined there. Source variables aren't accepted, so use `sourceMode` and `sourceVariable` instead.
@@ -374,6 +378,8 @@ type AlertState struct {
 	TeamId pulumi.StringPtrInput
 	// When the alert was last updated.
 	UpdatedAt pulumi.StringPtrInput
+	// Link to this alert in the Better Stack web app, on its chart's editor.
+	Url pulumi.StringPtrInput
 	// The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for 'anomaly_rrcf' alerts.
 	Value pulumi.Float64PtrInput
 	// Values this alert sets for the template variables of its dashboard or exploration. Each `name` must be a variable defined there. Source variables aren't accepted, so use `sourceMode` and `sourceVariable` instead.
@@ -820,6 +826,11 @@ func (o AlertOutput) TeamId() pulumi.StringOutput {
 // When the alert was last updated.
 func (o AlertOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *Alert) pulumi.StringOutput { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+// Link to this alert in the Better Stack web app, on its chart's editor.
+func (o AlertOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v *Alert) pulumi.StringOutput { return v.Url }).(pulumi.StringOutput)
 }
 
 // The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for 'anomaly_rrcf' alerts.

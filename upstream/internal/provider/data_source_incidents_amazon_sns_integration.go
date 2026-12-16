@@ -131,7 +131,7 @@ func (d *IncidentsAmazonSnsIntegrationDataSource) Read(ctx context.Context, req 
 			return
 		}
 		records, err := d.client.List(ctx, incidentsAmazonSnsIntegrationBinding, vars, q)
-		if err != nil {
+		if err != nil && err != errListShrinking {
 			addAPIError(&resp.Diagnostics, "reading incidents_amazon_sns_integration", err, req.Config.Raw.Type())
 			return
 		}
@@ -154,6 +154,10 @@ func (d *IncidentsAmazonSnsIntegrationDataSource) Read(ctx context.Context, req 
 			if ok {
 				matches = append(matches, rec)
 			}
+		}
+		if len(matches) == 0 && err != nil {
+			addAPIError(&resp.Diagnostics, "reading incidents_amazon_sns_integration", err, req.Config.Raw.Type())
+			return
 		}
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("incidents_amazon_sns_integration not found", "no incidents_amazon_sns_integration matched the lookup attributes")

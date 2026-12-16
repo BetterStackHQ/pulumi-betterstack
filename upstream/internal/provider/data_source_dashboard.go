@@ -158,7 +158,7 @@ func (d *DashboardDataSource) Read(ctx context.Context, req datasource.ReadReque
 			return
 		}
 		records, err := d.client.List(ctx, dashboardBinding, vars, q)
-		if err != nil {
+		if err != nil && err != errListShrinking {
 			addAPIError(&resp.Diagnostics, "reading dashboard", err, req.Config.Raw.Type())
 			return
 		}
@@ -181,6 +181,10 @@ func (d *DashboardDataSource) Read(ctx context.Context, req datasource.ReadReque
 			if ok {
 				matches = append(matches, rec)
 			}
+		}
+		if len(matches) == 0 && err != nil {
+			addAPIError(&resp.Diagnostics, "reading dashboard", err, req.Config.Raw.Type())
+			return
 		}
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("dashboard not found", "no dashboard matched the lookup attributes")

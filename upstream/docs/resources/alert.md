@@ -125,6 +125,7 @@ Configure exactly one of these: `dashboard_id` with `chart_id`, or `exploration_
 - `paused_reason` (String) Why the alert is paused. `Manually paused` for an alert paused by hand, or a sentence that says why Better Stack paused it. `null` when the alert isn't paused.
 - `created_at` (String (RFC 3339)) When the alert was created.
 - `updated_at` (String (RFC 3339)) When the alert was last updated.
+- `url` (String) Link to this alert in the Better Stack web app, on its chart's editor.
 
 <a id="nestedatt--escalation_target"></a>
 ### Nested Schema for `escalation_target`

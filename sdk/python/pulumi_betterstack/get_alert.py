@@ -27,7 +27,7 @@ class GetAlertResult:
     """
     A collection of values returned by getAlert.
     """
-    def __init__(__self__, additional_conditions=None, aggregation_interval=None, alert_type=None, anomaly_sensitivity=None, anomaly_training_range_days=None, anomaly_trigger=None, call=None, chart_id=None, check_period=None, confirmation_period=None, created_at=None, critical_alert=None, dashboard_id=None, email=None, escalation_target=None, exploration_id=None, id=None, incident_cause=None, incident_name=None, incident_per_series=None, metadata=None, name=None, on_missing_data=None, operator=None, paused=None, paused_reason=None, push=None, query_period=None, recovery_period=None, series_names=None, series_names_except=None, shown_interval=None, sms=None, source_mode=None, source_platforms=None, source_variable=None, string_value=None, team_id=None, updated_at=None, value=None, variable_values=None):
+    def __init__(__self__, additional_conditions=None, aggregation_interval=None, alert_type=None, anomaly_sensitivity=None, anomaly_training_range_days=None, anomaly_trigger=None, call=None, chart_id=None, check_period=None, confirmation_period=None, created_at=None, critical_alert=None, dashboard_id=None, email=None, escalation_target=None, exploration_id=None, id=None, incident_cause=None, incident_name=None, incident_per_series=None, metadata=None, name=None, on_missing_data=None, operator=None, paused=None, paused_reason=None, push=None, query_period=None, recovery_period=None, series_names=None, series_names_except=None, shown_interval=None, sms=None, source_mode=None, source_platforms=None, source_variable=None, string_value=None, team_id=None, updated_at=None, url=None, value=None, variable_values=None):
         if additional_conditions and not isinstance(additional_conditions, list):
             raise TypeError("Expected argument 'additional_conditions' to be a list")
         pulumi.set(__self__, "additional_conditions", additional_conditions)
@@ -145,6 +145,9 @@ class GetAlertResult:
         if updated_at and not isinstance(updated_at, str):
             raise TypeError("Expected argument 'updated_at' to be a str")
         pulumi.set(__self__, "updated_at", updated_at)
+        if url and not isinstance(url, str):
+            raise TypeError("Expected argument 'url' to be a str")
+        pulumi.set(__self__, "url", url)
         if value and not isinstance(value, float):
             raise TypeError("Expected argument 'value' to be a float")
         pulumi.set(__self__, "value", value)
@@ -349,6 +352,11 @@ class GetAlertResult:
 
     @_builtins.property
     @pulumi.getter
+    def url(self) -> _builtins.str:
+        return pulumi.get(self, "url")
+
+    @_builtins.property
+    @pulumi.getter
     def value(self) -> _builtins.float:
         return pulumi.get(self, "value")
 
@@ -403,6 +411,7 @@ class AwaitableGetAlertResult(GetAlertResult):
             string_value=self.string_value,
             team_id=self.team_id,
             updated_at=self.updated_at,
+            url=self.url,
             value=self.value,
             variable_values=self.variable_values)
 
@@ -478,6 +487,7 @@ def get_alert(chart_id: Optional[_builtins.str] = None,
         string_value=pulumi.get(__ret__, 'string_value'),
         team_id=pulumi.get(__ret__, 'team_id'),
         updated_at=pulumi.get(__ret__, 'updated_at'),
+        url=pulumi.get(__ret__, 'url'),
         value=pulumi.get(__ret__, 'value'),
         variable_values=pulumi.get(__ret__, 'variable_values'))
 def get_alert_output(chart_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
@@ -550,5 +560,6 @@ def get_alert_output(chart_id: pulumi.Input[Optional[Optional[_builtins.str]]] =
         string_value=pulumi.get(__response__, 'string_value'),
         team_id=pulumi.get(__response__, 'team_id'),
         updated_at=pulumi.get(__response__, 'updated_at'),
+        url=pulumi.get(__response__, 'url'),
         value=pulumi.get(__response__, 'value'),
         variable_values=pulumi.get(__response__, 'variable_values')))

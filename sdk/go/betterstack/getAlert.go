@@ -101,6 +101,7 @@ type LookupAlertResult struct {
 	StringValue              string                        `pulumi:"stringValue"`
 	TeamId                   string                        `pulumi:"teamId"`
 	UpdatedAt                string                        `pulumi:"updatedAt"`
+	Url                      string                        `pulumi:"url"`
 	Value                    float64                       `pulumi:"value"`
 	VariableValues           []GetAlertVariableValue       `pulumi:"variableValues"`
 }
@@ -293,6 +294,10 @@ func (o LookupAlertResultOutput) TeamId() pulumi.StringOutput {
 
 func (o LookupAlertResultOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAlertResult) string { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+func (o LookupAlertResultOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupAlertResult) string { return v.Url }).(pulumi.StringOutput)
 }
 
 func (o LookupAlertResultOutput) Value() pulumi.Float64Output {

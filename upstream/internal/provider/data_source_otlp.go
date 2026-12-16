@@ -109,7 +109,7 @@ func (d *OtlpDataSource) Read(ctx context.Context, req datasource.ReadRequest, r
 			return
 		}
 		records, err := d.client.List(ctx, otlpBinding, vars, q)
-		if err != nil {
+		if err != nil && err != errListShrinking {
 			addAPIError(&resp.Diagnostics, "reading otlp", err, req.Config.Raw.Type())
 			return
 		}
@@ -132,6 +132,10 @@ func (d *OtlpDataSource) Read(ctx context.Context, req datasource.ReadRequest, r
 			if ok {
 				matches = append(matches, rec)
 			}
+		}
+		if len(matches) == 0 && err != nil {
+			addAPIError(&resp.Diagnostics, "reading otlp", err, req.Config.Raw.Type())
+			return
 		}
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("otlp not found", "no otlp matched the lookup attributes")

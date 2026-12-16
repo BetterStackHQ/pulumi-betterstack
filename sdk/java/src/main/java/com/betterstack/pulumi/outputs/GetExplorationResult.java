@@ -28,6 +28,7 @@ public final class GetExplorationResult {
     private String teamId;
     private String teamName;
     private String updatedAt;
+    private String url;
     private List<GetExplorationVariable> variables;
 
     private GetExplorationResult() {}
@@ -73,6 +74,9 @@ public final class GetExplorationResult {
     public String updatedAt() {
         return this.updatedAt;
     }
+    public String url() {
+        return this.url;
+    }
     public List<GetExplorationVariable> variables() {
         return this.variables;
     }
@@ -100,6 +104,7 @@ public final class GetExplorationResult {
         private String teamId;
         private String teamName;
         private String updatedAt;
+        private String url;
         private List<GetExplorationVariable> variables;
         public Builder() {}
         public Builder(GetExplorationResult defaults) {
@@ -118,6 +123,7 @@ public final class GetExplorationResult {
     	      this.teamId = defaults.teamId;
     	      this.teamName = defaults.teamName;
     	      this.updatedAt = defaults.updatedAt;
+    	      this.url = defaults.url;
     	      this.variables = defaults.variables;
         }
 
@@ -237,6 +243,14 @@ public final class GetExplorationResult {
             return this;
         }
         @CustomType.Setter
+        public Builder url(String url) {
+            if (url == null) {
+              throw new MissingRequiredPropertyException("GetExplorationResult", "url");
+            }
+            this.url = url;
+            return this;
+        }
+        @CustomType.Setter
         public Builder variables(List<GetExplorationVariable> variables) {
             if (variables == null) {
               throw new MissingRequiredPropertyException("GetExplorationResult", "variables");
@@ -263,6 +277,7 @@ public final class GetExplorationResult {
             _resultValue.teamId = teamId;
             _resultValue.teamName = teamName;
             _resultValue.updatedAt = updatedAt;
+            _resultValue.url = url;
             _resultValue.variables = variables;
             return _resultValue;
         }

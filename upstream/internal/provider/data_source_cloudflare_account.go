@@ -146,7 +146,7 @@ func (d *CloudflareAccountDataSource) Read(ctx context.Context, req datasource.R
 			return
 		}
 		records, err := d.client.List(ctx, cloudflareAccountBinding, vars, q)
-		if err != nil {
+		if err != nil && err != errListShrinking {
 			addAPIError(&resp.Diagnostics, "reading cloudflare_account", err, req.Config.Raw.Type())
 			return
 		}
@@ -169,6 +169,10 @@ func (d *CloudflareAccountDataSource) Read(ctx context.Context, req datasource.R
 			if ok {
 				matches = append(matches, rec)
 			}
+		}
+		if len(matches) == 0 && err != nil {
+			addAPIError(&resp.Diagnostics, "reading cloudflare_account", err, req.Config.Raw.Type())
+			return
 		}
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("cloudflare_account not found", "no cloudflare_account matched the lookup attributes")

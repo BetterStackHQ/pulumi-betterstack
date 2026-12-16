@@ -64,6 +64,7 @@ export interface GetExplorationResult {
     readonly teamId: string;
     readonly teamName: string;
     readonly updatedAt: string;
+    readonly url: string;
     readonly variables: outputs.GetExplorationVariable[];
 }
 /**

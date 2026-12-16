@@ -45,6 +45,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `source_type` (String) The data the exploration reads from the `source_id` source. Accepted only with `source_id`. When left out, a funnel reads the first of web events, logs and spans that the source has, and any other chart the first of logs, spans, metrics and web events. A funnel can't read metrics. Valid values: `web_events`, `logs`, `spans`, `metrics`.
 - `created_at` (String (RFC 3339)) When the exploration was created.
 - `updated_at` (String (RFC 3339)) When the exploration was last updated.
+- `url` (String) Link to this exploration's page in the Better Stack web app.
 - `team_name` (String) Name of the team that owns the exploration.
 
 <a id="nestedatt--chart"></a>

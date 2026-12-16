@@ -101,7 +101,7 @@ func (d *DashboardGroupDataSource) Read(ctx context.Context, req datasource.Read
 			return
 		}
 		records, err := d.client.List(ctx, dashboardGroupBinding, vars, q)
-		if err != nil {
+		if err != nil && err != errListShrinking {
 			addAPIError(&resp.Diagnostics, "reading dashboard_group", err, req.Config.Raw.Type())
 			return
 		}
@@ -124,6 +124,10 @@ func (d *DashboardGroupDataSource) Read(ctx context.Context, req datasource.Read
 			if ok {
 				matches = append(matches, rec)
 			}
+		}
+		if len(matches) == 0 && err != nil {
+			addAPIError(&resp.Diagnostics, "reading dashboard_group", err, req.Config.Raw.Type())
+			return
 		}
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("dashboard_group not found", "no dashboard_group matched the lookup attributes")

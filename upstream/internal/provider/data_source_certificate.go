@@ -146,7 +146,7 @@ func (d *CertificateDataSource) Read(ctx context.Context, req datasource.ReadReq
 			return
 		}
 		records, err := d.client.List(ctx, certificateBinding, vars, q)
-		if err != nil {
+		if err != nil && err != errListShrinking {
 			addAPIError(&resp.Diagnostics, "reading certificate", err, req.Config.Raw.Type())
 			return
 		}
@@ -169,6 +169,10 @@ func (d *CertificateDataSource) Read(ctx context.Context, req datasource.ReadReq
 			if ok {
 				matches = append(matches, rec)
 			}
+		}
+		if len(matches) == 0 && err != nil {
+			addAPIError(&resp.Diagnostics, "reading certificate", err, req.Config.Raw.Type())
+			return
 		}
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("certificate not found", "no certificate matched the lookup attributes")

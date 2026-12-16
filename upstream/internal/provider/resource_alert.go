@@ -79,6 +79,7 @@ type AlertModel struct {
 	StringValue              types.String  `tfsdk:"string_value"`
 	TeamId                   types.String  `tfsdk:"team_id"`
 	UpdatedAt                types.String  `tfsdk:"updated_at"`
+	Url                      types.String  `tfsdk:"url"`
 	Value                    types.Float64 `tfsdk:"value"`
 	VariableValues           types.List    `tfsdk:"variable_values"`
 }
@@ -368,6 +369,7 @@ func (r *AlertResource) Schema(ctx context.Context, req resource.SchemaRequest, 
 			"string_value":                schema.StringAttribute{Optional: true, Description: "The exact text a threshold alert compares, instead of value, with equal or not_equal only. When it's set, value isn't needed and is null. Returned for threshold alerts only.", MarkdownDescription: "The exact text a `threshold` alert compares, instead of `value`, with `equal` or `not_equal` only. When it's set, `value` isn't needed and is `null`. Returned for threshold alerts only."},
 			"team_id":                     schema.StringAttribute{Optional: true, Computed: true, Description: "Team that owns the alert's dashboard or exploration, such as t123. Defaults to the provider's team_id. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.", MarkdownDescription: "Team that owns the alert's dashboard or exploration, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_alert"}}},
 			"updated_at":                  schema.StringAttribute{Computed: true, Description: "When the alert was last updated."},
+			"url":                         schema.StringAttribute{Computed: true, Description: "Link to this alert in the Better Stack web app, on its chart's editor."},
 			"value":                       schema.Float64Attribute{Optional: true, Description: "The threshold for threshold alerts, or the percentage change for relative alerts. 0 is a valid value. null when the alert compares string_value. Creating a threshold or relative alert needs value or string_value. Left out for anomaly_rrcf alerts.", MarkdownDescription: "The threshold for `threshold` alerts, or the percentage change for `relative` alerts. `0` is a valid value. `null` when the alert compares `string_value`. Creating a threshold or relative alert needs `value` or `string_value`. Left out for `anomaly_rrcf` alerts."},
 			"variable_values":             schema.ListNestedAttribute{Optional: true, Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"name": schema.StringAttribute{Optional: true, Computed: true, Description: "The name of a variable on the alert's dashboard or exploration."}, "selected_label": schema.StringAttribute{Optional: true, Computed: true, Description: "For a select_predefined_sql variable, the label of the filter the alert uses.", MarkdownDescription: "For a `select_predefined_sql` variable, the label of the filter the alert uses."}, "values": schema.ListAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "The values the alert uses for the variable, as strings."}}}, Description: "Values this alert sets for the template variables of its dashboard or exploration. Each name must be a variable defined there. Source variables aren't accepted, so use source_mode and source_variable instead.", MarkdownDescription: "Values this alert sets for the template variables of its dashboard or exploration. Each `name` must be a variable defined there. Source variables aren't accepted, so use `source_mode` and `source_variable` instead.", PlanModifiers: []planmodifier.List{listplanmodifier.UseStateForUnknown()}},
 		},
@@ -1031,6 +1033,9 @@ func populateAlert(ctx context.Context, m *AlertModel, attrs map[string]interfac
 	}
 	if v, ok := stringFromAPI(attrs["updated_at"]); ok {
 		m.UpdatedAt = datetimeValue(m.UpdatedAt, v)
+	}
+	if v, ok := stringFromAPI(attrs["url"]); ok {
+		m.Url = types.StringValue(v)
 	}
 	if rawValue, exists := attrs["metadata"]; exists {
 		if rawValue == nil {

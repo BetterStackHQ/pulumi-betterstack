@@ -659,6 +659,7 @@ class _AlertState:
                  string_value: pulumi.Input[Optional[_builtins.str]] = None,
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
                  value: pulumi.Input[Optional[_builtins.float]] = None,
                  variable_values: pulumi.Input[Optional[Sequence[pulumi.Input['AlertVariableValueArgs']]]] = None):
         """
@@ -702,6 +703,7 @@ class _AlertState:
         :param pulumi.Input[_builtins.str] string_value: The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and is null. Returned for threshold alerts only.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the alert's dashboard or exploration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] updated_at: When the alert was last updated.
+        :param pulumi.Input[_builtins.str] url: Link to this alert in the Better Stack web app, on its chart's editor.
         :param pulumi.Input[_builtins.float] value: The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `string_value`. Creating a threshold or relative alert needs `value` or `string_value`. Left out for 'anomaly_rrcf' alerts.
         :param pulumi.Input[Sequence[pulumi.Input['AlertVariableValueArgs']]] variable_values: Values this alert sets for the template variables of its dashboard or exploration. Each `name` must be a variable defined there. Source variables aren't accepted, so use `source_mode` and `source_variable` instead.
         """
@@ -781,6 +783,8 @@ class _AlertState:
             pulumi.set(__self__, "team_id", team_id)
         if updated_at is not None:
             pulumi.set(__self__, "updated_at", updated_at)
+        if url is not None:
+            pulumi.set(__self__, "url", url)
         if value is not None:
             pulumi.set(__self__, "value", value)
         if variable_values is not None:
@@ -1244,6 +1248,18 @@ class _AlertState:
 
     @_builtins.property
     @pulumi.getter
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Link to this alert in the Better Stack web app, on its chart's editor.
+        """
+        return pulumi.get(self, "url")
+
+    @url.setter
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "url", value)
+
+    @_builtins.property
+    @pulumi.getter
     def value(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
         The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `string_value`. Creating a threshold or relative alert needs `value` or `string_value`. Left out for 'anomaly_rrcf' alerts.
@@ -1562,6 +1578,7 @@ class Alert(pulumi.CustomResource):
             __props__.__dict__["created_at"] = None
             __props__.__dict__["paused_reason"] = None
             __props__.__dict__["updated_at"] = None
+            __props__.__dict__["url"] = None
         super(Alert, __self__).__init__(
             'betterstack:index/alert:Alert',
             resource_name,
@@ -1610,6 +1627,7 @@ class Alert(pulumi.CustomResource):
             string_value: pulumi.Input[Optional[_builtins.str]] = None,
             team_id: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            url: pulumi.Input[Optional[_builtins.str]] = None,
             value: pulumi.Input[Optional[_builtins.float]] = None,
             variable_values: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertVariableValueArgs', 'AlertVariableValueArgsDict', 'outputs.AlertVariableValue']]]]] = None) -> 'Alert':
         """
@@ -1657,6 +1675,7 @@ class Alert(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] string_value: The exact text a 'threshold' alert compares, instead of `value`, with 'equal' or 'not_equal' only. When it's set, `value` isn't needed and is null. Returned for threshold alerts only.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the alert's dashboard or exploration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] updated_at: When the alert was last updated.
+        :param pulumi.Input[_builtins.str] url: Link to this alert in the Better Stack web app, on its chart's editor.
         :param pulumi.Input[_builtins.float] value: The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `string_value`. Creating a threshold or relative alert needs `value` or `string_value`. Left out for 'anomaly_rrcf' alerts.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AlertVariableValueArgs', 'AlertVariableValueArgsDict', 'outputs.AlertVariableValue']]]] variable_values: Values this alert sets for the template variables of its dashboard or exploration. Each `name` must be a variable defined there. Source variables aren't accepted, so use `source_mode` and `source_variable` instead.
         """
@@ -1702,6 +1721,7 @@ class Alert(pulumi.CustomResource):
         __props__.__dict__["string_value"] = string_value
         __props__.__dict__["team_id"] = team_id
         __props__.__dict__["updated_at"] = updated_at
+        __props__.__dict__["url"] = url
         __props__.__dict__["value"] = value
         __props__.__dict__["variable_values"] = variable_values
         return Alert(resource_name, opts=opts, __props__=__props__)
@@ -1747,6 +1767,7 @@ class Alert(pulumi.CustomResource):
             string_value: pulumi.Input[Optional[_builtins.str]] = None,
             team_id: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            url: pulumi.Input[Optional[_builtins.str]] = None,
             value: pulumi.Input[Optional[_builtins.float]] = None,
             variable_values: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AlertVariableValueArgs', 'AlertVariableValueArgsDict', 'outputs.AlertVariableValue']]]]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
@@ -1788,6 +1809,7 @@ class Alert(pulumi.CustomResource):
         __props__["stringValue"] = string_value
         __props__["teamId"] = team_id
         __props__["updatedAt"] = updated_at
+        __props__["url"] = url
         __props__["value"] = value
         __props__["variableValues"] = variable_values
         return pulumi.runtime.exists_resource(None, 'betterstack:index/alert:Alert', id, __props__, opts or pulumi.ResourceOptions())
@@ -2095,6 +2117,14 @@ class Alert(pulumi.CustomResource):
         When the alert was last updated.
         """
         return pulumi.get(self, "updated_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> pulumi.Output[_builtins.str]:
+        """
+        Link to this alert in the Better Stack web app, on its chart's editor.
+        """
+        return pulumi.get(self, "url")
 
     @_builtins.property
     @pulumi.getter

@@ -129,7 +129,7 @@ func (d *IncidentsIncomingWebhookIntegrationDataSource) Read(ctx context.Context
 			return
 		}
 		records, err := d.client.List(ctx, incidentsIncomingWebhookIntegrationBinding, vars, q)
-		if err != nil {
+		if err != nil && err != errListShrinking {
 			addAPIError(&resp.Diagnostics, "reading incidents_incoming_webhook_integration", err, req.Config.Raw.Type())
 			return
 		}
@@ -152,6 +152,10 @@ func (d *IncidentsIncomingWebhookIntegrationDataSource) Read(ctx context.Context
 			if ok {
 				matches = append(matches, rec)
 			}
+		}
+		if len(matches) == 0 && err != nil {
+			addAPIError(&resp.Diagnostics, "reading incidents_incoming_webhook_integration", err, req.Config.Raw.Type())
+			return
 		}
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("incidents_incoming_webhook_integration not found", "no incidents_incoming_webhook_integration matched the lookup attributes")

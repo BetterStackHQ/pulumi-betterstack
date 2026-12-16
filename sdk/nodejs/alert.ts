@@ -251,6 +251,10 @@ export class Alert extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
     /**
+     * Link to this alert in the Better Stack web app, on its chart's editor.
+     */
+    declare public /*out*/ readonly url: pulumi.Output<string>;
+    /**
      * The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for 'anomaly_rrcf' alerts.
      */
     declare public readonly value: pulumi.Output<number | undefined>;
@@ -310,6 +314,7 @@ export class Alert extends pulumi.CustomResource {
             resourceInputs["stringValue"] = state?.stringValue;
             resourceInputs["teamId"] = state?.teamId;
             resourceInputs["updatedAt"] = state?.updatedAt;
+            resourceInputs["url"] = state?.url;
             resourceInputs["value"] = state?.value;
             resourceInputs["variableValues"] = state?.variableValues;
         } else {
@@ -360,6 +365,7 @@ export class Alert extends pulumi.CustomResource {
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["pausedReason"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
+            resourceInputs["url"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Alert.__pulumiType, name, resourceInputs, opts);
@@ -522,6 +528,10 @@ export interface AlertState {
      * When the alert was last updated.
      */
     updatedAt?: pulumi.Input<string | undefined>;
+    /**
+     * Link to this alert in the Better Stack web app, on its chart's editor.
+     */
+    url?: pulumi.Input<string | undefined>;
     /**
      * The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for 'anomaly_rrcf' alerts.
      */

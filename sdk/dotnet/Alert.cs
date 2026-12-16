@@ -312,6 +312,12 @@ namespace Pulumi.BetterStack
         public Output<string> UpdatedAt { get; private set; } = null!;
 
         /// <summary>
+        /// Link to this alert in the Better Stack web app, on its chart's editor.
+        /// </summary>
+        [Output("url")]
+        public Output<string> Url { get; private set; } = null!;
+
+        /// <summary>
         /// The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `StringValue`. Creating a threshold or relative alert needs `Value` or `StringValue`. Left out for 'anomaly_rrcf' alerts.
         /// </summary>
         [Output("value")]
@@ -893,6 +899,12 @@ namespace Pulumi.BetterStack
         /// </summary>
         [Input("updatedAt")]
         public Input<string>? UpdatedAt { get; set; }
+
+        /// <summary>
+        /// Link to this alert in the Better Stack web app, on its chart's editor.
+        /// </summary>
+        [Input("url")]
+        public Input<string>? Url { get; set; }
 
         /// <summary>
         /// The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `StringValue`. Creating a threshold or relative alert needs `Value` or `StringValue`. Left out for 'anomaly_rrcf' alerts.

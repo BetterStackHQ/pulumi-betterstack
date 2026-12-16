@@ -1,5 +1,5 @@
 {
-    "version": "3.1.6",
+    "version": "3.1.7",
     "name": "betterstack",
     "displayName": "Better Stack",
     "description": "A Pulumi package for managing Cloud, errors, incidents and telemetry resources in Better Stack.",
@@ -23780,6 +23780,10 @@
                     "type": "string",
                     "description": "When the alert was last updated.\n"
                 },
+                "url": {
+                    "type": "string",
+                    "description": "Link to this alert in the Better Stack web app, on its chart's editor.\n"
+                },
                 "value": {
                     "type": "number",
                     "description": "The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares \u003cspan pulumi-lang-nodejs=\"`stringValue`\" pulumi-lang-dotnet=\"`StringValue`\" pulumi-lang-go=\"`stringValue`\" pulumi-lang-python=\"`string_value`\" pulumi-lang-yaml=\"`stringValue`\" pulumi-lang-java=\"`stringValue`\" pulumi-lang-hcl=\"`string_value`\"\u003e`stringValue`\u003c/span\u003e. Creating a threshold or relative alert needs \u003cspan pulumi-lang-nodejs=\"`value`\" pulumi-lang-dotnet=\"`Value`\" pulumi-lang-go=\"`value`\" pulumi-lang-python=\"`value`\" pulumi-lang-yaml=\"`value`\" pulumi-lang-java=\"`value`\" pulumi-lang-hcl=\"`value`\"\u003e`value`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`stringValue`\" pulumi-lang-dotnet=\"`StringValue`\" pulumi-lang-go=\"`stringValue`\" pulumi-lang-python=\"`string_value`\" pulumi-lang-yaml=\"`stringValue`\" pulumi-lang-java=\"`stringValue`\" pulumi-lang-hcl=\"`string_value`\"\u003e`stringValue`\u003c/span\u003e. Left out for 'anomaly_rrcf' alerts.\n"
@@ -23824,6 +23828,7 @@
                 "sourceVariable",
                 "teamId",
                 "updatedAt",
+                "url",
                 "variableValues"
             ],
             "inputProperties": {
@@ -24263,6 +24268,10 @@
                     "updatedAt": {
                         "type": "string",
                         "description": "When the alert was last updated.\n"
+                    },
+                    "url": {
+                        "type": "string",
+                        "description": "Link to this alert in the Better Stack web app, on its chart's editor.\n"
                     },
                     "value": {
                         "type": "number",
@@ -28730,6 +28739,10 @@
                     "type": "string",
                     "description": "When the exploration was last updated.\n"
                 },
+                "url": {
+                    "type": "string",
+                    "description": "Link to this exploration's page in the Better Stack web app.\n"
+                },
                 "variables": {
                     "type": "array",
                     "items": {
@@ -28751,6 +28764,7 @@
                 "teamId",
                 "teamName",
                 "updatedAt",
+                "url",
                 "variables"
             ],
             "inputProperties": {
@@ -28903,6 +28917,10 @@
                     "updatedAt": {
                         "type": "string",
                         "description": "When the exploration was last updated.\n"
+                    },
+                    "url": {
+                        "type": "string",
+                        "description": "Link to this exploration's page in the Better Stack web app.\n"
                     },
                     "variables": {
                         "type": "array",
@@ -43709,6 +43727,9 @@
                     "updatedAt": {
                         "type": "string"
                     },
+                    "url": {
+                        "type": "string"
+                    },
                     "value": {
                         "type": "number"
                     },
@@ -43759,6 +43780,7 @@
                     "stringValue",
                     "teamId",
                     "updatedAt",
+                    "url",
                     "value",
                     "variableValues"
                 ],
@@ -46130,6 +46152,9 @@
                     "updatedAt": {
                         "type": "string"
                     },
+                    "url": {
+                        "type": "string"
+                    },
                     "variables": {
                         "items": {
                             "$ref": "#/types/betterstack:index/getExplorationVariable:getExplorationVariable"
@@ -46152,6 +46177,7 @@
                     "teamId",
                     "teamName",
                     "updatedAt",
+                    "url",
                     "variables"
                 ],
                 "type": "object"

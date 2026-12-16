@@ -27,7 +27,7 @@ class GetExplorationResult:
     """
     A collection of values returned by getExploration.
     """
-    def __init__(__self__, chart=None, created_at=None, date_range_from=None, date_range_to=None, exploration_group_id=None, id=None, name=None, product=None, queries=None, source_id=None, source_type=None, team_id=None, team_name=None, updated_at=None, variables=None):
+    def __init__(__self__, chart=None, created_at=None, date_range_from=None, date_range_to=None, exploration_group_id=None, id=None, name=None, product=None, queries=None, source_id=None, source_type=None, team_id=None, team_name=None, updated_at=None, url=None, variables=None):
         if chart and not isinstance(chart, dict):
             raise TypeError("Expected argument 'chart' to be a dict")
         pulumi.set(__self__, "chart", chart)
@@ -70,6 +70,9 @@ class GetExplorationResult:
         if updated_at and not isinstance(updated_at, str):
             raise TypeError("Expected argument 'updated_at' to be a str")
         pulumi.set(__self__, "updated_at", updated_at)
+        if url and not isinstance(url, str):
+            raise TypeError("Expected argument 'url' to be a str")
+        pulumi.set(__self__, "url", url)
         if variables and not isinstance(variables, list):
             raise TypeError("Expected argument 'variables' to be a list")
         pulumi.set(__self__, "variables", variables)
@@ -146,6 +149,11 @@ class GetExplorationResult:
 
     @_builtins.property
     @pulumi.getter
+    def url(self) -> _builtins.str:
+        return pulumi.get(self, "url")
+
+    @_builtins.property
+    @pulumi.getter
     def variables(self) -> Sequence['outputs.GetExplorationVariableResult']:
         return pulumi.get(self, "variables")
 
@@ -170,6 +178,7 @@ class AwaitableGetExplorationResult(GetExplorationResult):
             team_id=self.team_id,
             team_name=self.team_name,
             updated_at=self.updated_at,
+            url=self.url,
             variables=self.variables)
 
 
@@ -217,6 +226,7 @@ def get_exploration(exploration_group_id: Optional[_builtins.str] = None,
         team_id=pulumi.get(__ret__, 'team_id'),
         team_name=pulumi.get(__ret__, 'team_name'),
         updated_at=pulumi.get(__ret__, 'updated_at'),
+        url=pulumi.get(__ret__, 'url'),
         variables=pulumi.get(__ret__, 'variables'))
 def get_exploration_output(exploration_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                            id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
@@ -261,4 +271,5 @@ def get_exploration_output(exploration_group_id: pulumi.Input[Optional[Optional[
         team_id=pulumi.get(__response__, 'team_id'),
         team_name=pulumi.get(__response__, 'team_name'),
         updated_at=pulumi.get(__response__, 'updated_at'),
+        url=pulumi.get(__response__, 'url'),
         variables=pulumi.get(__response__, 'variables')))

@@ -548,9 +548,9 @@ func (m *MockAPI) handle(w http.ResponseWriter, r *http.Request) {
 		}
 		doc := wrapPath(b.Envelope.ListPath, records)
 		if b.Pagination.Via == "increment" {
-			setPath(doc, b.Pagination.Path, total)
+			setPath(doc, b.Pagination.Total, total)
 		}
-		if len(b.Pagination.Path) > 0 && b.Pagination.Via != "increment" {
+		if len(b.Pagination.Path) > 0 {
 			setPath(doc, b.Pagination.Path, nil)
 		}
 		w.Header().Set("Content-Type", "application/json")

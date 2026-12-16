@@ -105,7 +105,7 @@ func (d *ExtractedMetricDataSource) Read(ctx context.Context, req datasource.Rea
 			return
 		}
 		records, err := d.client.List(ctx, extractedMetricBinding, vars, q)
-		if err != nil {
+		if err != nil && err != errListShrinking {
 			addAPIError(&resp.Diagnostics, "reading extracted_metric", err, req.Config.Raw.Type())
 			return
 		}
@@ -128,6 +128,10 @@ func (d *ExtractedMetricDataSource) Read(ctx context.Context, req datasource.Rea
 			if ok {
 				matches = append(matches, rec)
 			}
+		}
+		if len(matches) == 0 && err != nil {
+			addAPIError(&resp.Diagnostics, "reading extracted_metric", err, req.Config.Raw.Type())
+			return
 		}
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("extracted_metric not found", "no extracted_metric matched the lookup attributes")

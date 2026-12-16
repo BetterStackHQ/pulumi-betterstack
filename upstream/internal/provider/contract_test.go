@@ -3,6 +3,7 @@ package provider
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"reflect"
@@ -71,6 +72,66 @@ func TestExtractedMetricDataSourceKeepsGroupQueryScopeWhenResultBelongsToSibling
 	}
 	if result.Id.ValueString() != "17" || result.SourceId.ValueString() != "scope" || result.SqlExpression.ValueString() != "count()" {
 		t.Fatal("group-scoped lookup lost its configured scope or resolved the wrong expression")
+	}
+}
+
+// A lookup by name whose list shrinks between its pages finds the record on the next read, and never
+// reports one it may have missed as not found.
+func TestLookupByNameInAListThatShrinksBetweenPages(t *testing.T) {
+	ctx := context.Background()
+	for name, tc := range map[string]struct {
+		deletions int
+		lookup    string
+		fails     string
+	}{
+		"shrinks once":                          {1, "wanted", ""},
+		"shrinks on every read, name found":     {9, "kept", ""},
+		"shrinks on every read, name missed":    {9, "wanted", errListShrinking.Error()},
+		"doesn't shrink, name that isn't there": {0, "absent", "no application matched the lookup attributes"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			total, deletions := 20, tc.deletions
+			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+				record := func(id, name string) string { return `{"id":"` + id + `","attributes":{"name":"` + name + `"}}` }
+				switch {
+				case strings.HasSuffix(req.URL.Path, "/1"):
+					w.Write([]byte(`{"data":` + record("1", "kept") + `}`))
+				case strings.HasSuffix(req.URL.Path, "/2"):
+					w.Write([]byte(`{"data":` + record("2", "wanted") + `}`))
+				case req.URL.Query().Get("page") == "":
+					fmt.Fprintf(w, `{"data":[%s],"pagination":{"next":"?page=2","total_count":%d}}`, record("1", "kept"), total)
+				case deletions > 0:
+					deletions--
+					total--
+					fmt.Fprintf(w, `{"data":[],"pagination":{"next":null,"total_count":%d}}`, total)
+				default:
+					fmt.Fprintf(w, `{"data":[%s],"pagination":{"next":null,"total_count":%d}}`, record("2", "wanted"), total)
+				}
+			}))
+			defer srv.Close()
+			d := &ApplicationDataSource{client: testClient(srv.URL)}
+			var schemaResponse datasource.SchemaResponse
+			d.Schema(ctx, datasource.SchemaRequest{}, &schemaResponse)
+			config := valueFromAPI(schemaResponse.Schema.Type().TerraformType(ctx), map[string]interface{}{"name": tc.lookup})
+			response := datasource.ReadResponse{State: tfsdk.State{Schema: schemaResponse.Schema}}
+			d.Read(ctx, datasource.ReadRequest{Config: tfsdk.Config{Schema: schemaResponse.Schema, Raw: config}}, &response)
+			if tc.fails != "" {
+				if errs := response.Diagnostics.Errors(); len(errs) != 1 || errs[0].Detail() != tc.fails {
+					t.Fatalf("want the error %q, got %v", tc.fails, errs)
+				}
+				return
+			}
+			if response.Diagnostics.HasError() {
+				t.Fatal(response.Diagnostics)
+			}
+			var result ApplicationModel
+			if diagnostics := response.State.Get(ctx, &result); diagnostics.HasError() {
+				t.Fatal(diagnostics)
+			}
+			if result.Name.ValueString() != tc.lookup {
+				t.Fatalf("found %q, want %q", result.Name.ValueString(), tc.lookup)
+			}
+		})
 	}
 }
 

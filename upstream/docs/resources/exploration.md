@@ -70,6 +70,7 @@ resource "betterstack_exploration" "grouped_errors" {
 - `id` (String) The ID of this exploration.
 - `created_at` (String (RFC 3339)) When the exploration was created.
 - `updated_at` (String (RFC 3339)) When the exploration was last updated.
+- `url` (String) Link to this exploration's page in the Better Stack web app.
 - `team_name` (String) Name of the team that owns the exploration.
 
 <a id="nestedatt--chart"></a>

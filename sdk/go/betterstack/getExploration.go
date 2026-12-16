@@ -75,6 +75,7 @@ type LookupExplorationResult struct {
 	TeamId             string                   `pulumi:"teamId"`
 	TeamName           string                   `pulumi:"teamName"`
 	UpdatedAt          string                   `pulumi:"updatedAt"`
+	Url                string                   `pulumi:"url"`
 	Variables          []GetExplorationVariable `pulumi:"variables"`
 }
 
@@ -165,6 +166,10 @@ func (o LookupExplorationResultOutput) TeamName() pulumi.StringOutput {
 
 func (o LookupExplorationResultOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupExplorationResult) string { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+func (o LookupExplorationResultOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupExplorationResult) string { return v.Url }).(pulumi.StringOutput)
 }
 
 func (o LookupExplorationResultOutput) Variables() GetExplorationVariableArrayOutput {

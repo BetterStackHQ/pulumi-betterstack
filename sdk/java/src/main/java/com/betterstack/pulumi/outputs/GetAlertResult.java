@@ -57,6 +57,7 @@ public final class GetAlertResult {
     private String stringValue;
     private String teamId;
     private String updatedAt;
+    private String url;
     private Double value;
     private List<GetAlertVariableValue> variableValues;
 
@@ -178,6 +179,9 @@ public final class GetAlertResult {
     public String updatedAt() {
         return this.updatedAt;
     }
+    public String url() {
+        return this.url;
+    }
     public Double value() {
         return this.value;
     }
@@ -233,6 +237,7 @@ public final class GetAlertResult {
         private String stringValue;
         private String teamId;
         private String updatedAt;
+        private String url;
         private Double value;
         private List<GetAlertVariableValue> variableValues;
         public Builder() {}
@@ -277,6 +282,7 @@ public final class GetAlertResult {
     	      this.stringValue = defaults.stringValue;
     	      this.teamId = defaults.teamId;
     	      this.updatedAt = defaults.updatedAt;
+    	      this.url = defaults.url;
     	      this.value = defaults.value;
     	      this.variableValues = defaults.variableValues;
         }
@@ -606,6 +612,14 @@ public final class GetAlertResult {
             return this;
         }
         @CustomType.Setter
+        public Builder url(String url) {
+            if (url == null) {
+              throw new MissingRequiredPropertyException("GetAlertResult", "url");
+            }
+            this.url = url;
+            return this;
+        }
+        @CustomType.Setter
         public Builder value(Double value) {
             if (value == null) {
               throw new MissingRequiredPropertyException("GetAlertResult", "value");
@@ -665,6 +679,7 @@ public final class GetAlertResult {
             _resultValue.stringValue = stringValue;
             _resultValue.teamId = teamId;
             _resultValue.updatedAt = updatedAt;
+            _resultValue.url = url;
             _resultValue.value = value;
             _resultValue.variableValues = variableValues;
             return _resultValue;

@@ -132,7 +132,7 @@ func (d *ApplicationDataSource) Read(ctx context.Context, req datasource.ReadReq
 			return
 		}
 		records, err := d.client.List(ctx, applicationBinding, vars, q)
-		if err != nil {
+		if err != nil && err != errListShrinking {
 			addAPIError(&resp.Diagnostics, "reading application", err, req.Config.Raw.Type())
 			return
 		}
@@ -155,6 +155,10 @@ func (d *ApplicationDataSource) Read(ctx context.Context, req datasource.ReadReq
 			if ok {
 				matches = append(matches, rec)
 			}
+		}
+		if len(matches) == 0 && err != nil {
+			addAPIError(&resp.Diagnostics, "reading application", err, req.Config.Raw.Type())
+			return
 		}
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("application not found", "no application matched the lookup attributes")

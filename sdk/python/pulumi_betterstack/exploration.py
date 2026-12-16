@@ -217,6 +217,7 @@ class _ExplorationState:
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  team_name: pulumi.Input[Optional[_builtins.str]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
                  variables: pulumi.Input[Optional[Sequence[pulumi.Input['ExplorationVariableArgs']]]] = None):
         """
         Input properties used for looking up and filtering Exploration resources.
@@ -234,6 +235,7 @@ class _ExplorationState:
         :param pulumi.Input[_builtins.str] team_id: Team that owns the exploration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the exploration.
         :param pulumi.Input[_builtins.str] updated_at: When the exploration was last updated.
+        :param pulumi.Input[_builtins.str] url: Link to this exploration's page in the Better Stack web app.
         :param pulumi.Input[Sequence[pulumi.Input['ExplorationVariableArgs']]] variables: Template variables, which the queries use by name. See [Query variables](https://betterstack.com/docs/logs/dashboards/variables/). An update replaces all variables, so a variable you leave out is removed, except the built-in 'time', 'start_time', 'end_time' and 'source' variables, which always exist. For a variable that already exists, any of `default_values`, `sql_definition` and `structured_value` you leave out keeps its value, unless `variable_type` changes, which clears them. `allow_multiple_values` you leave out keeps its value too. A variable sent without `values` gets empty `values`, except a 'source' variable, which keeps its sources when you leave out both `values` and `structured_value`. `sql_definition` applies only to 'select_with_sql' variables. `allow_multiple_values` is saved only for 'select_value' and 'select_with_sql' variables. A 'select_with_sql' variable whose `sql_definition` is new or changed gets the first option its SQL returns. An ISO 8601 date in a 'date' or 'datetime' variable is saved in `values` as a Unix timestamp in microseconds. A new or changed `sql_definition` or filter `sql` runs against the selected source, and the change is refused when the query fails. A 'source' variable's values are the IDs of your sources. In a 'rum' exploration, pick each source as its web events, `<table_name>:web_events`. A funnel reads one source, picked in its 'source' variable or in `source_id`. A funnel's 'source' variable that picks one source by ID reads the source as `source_id` does.
         """
         if chart is not None:
@@ -262,6 +264,8 @@ class _ExplorationState:
             pulumi.set(__self__, "team_name", team_name)
         if updated_at is not None:
             pulumi.set(__self__, "updated_at", updated_at)
+        if url is not None:
+            pulumi.set(__self__, "url", url)
         if variables is not None:
             pulumi.set(__self__, "variables", variables)
 
@@ -420,6 +424,18 @@ class _ExplorationState:
     @updated_at.setter
     def updated_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "updated_at", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Link to this exploration's page in the Better Stack web app.
+        """
+        return pulumi.get(self, "url")
+
+    @url.setter
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
@@ -635,6 +651,7 @@ class Exploration(pulumi.CustomResource):
             __props__.__dict__["created_at"] = None
             __props__.__dict__["team_name"] = None
             __props__.__dict__["updated_at"] = None
+            __props__.__dict__["url"] = None
         super(Exploration, __self__).__init__(
             'betterstack:index/exploration:Exploration',
             resource_name,
@@ -658,6 +675,7 @@ class Exploration(pulumi.CustomResource):
             team_id: pulumi.Input[Optional[_builtins.str]] = None,
             team_name: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            url: pulumi.Input[Optional[_builtins.str]] = None,
             variables: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ExplorationVariableArgs', 'ExplorationVariableArgsDict', 'outputs.ExplorationVariable']]]]] = None) -> 'Exploration':
         """
         Get an existing Exploration resource's state with the given name, id, and optional extra
@@ -679,6 +697,7 @@ class Exploration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] team_id: Team that owns the exploration, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the exploration.
         :param pulumi.Input[_builtins.str] updated_at: When the exploration was last updated.
+        :param pulumi.Input[_builtins.str] url: Link to this exploration's page in the Better Stack web app.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ExplorationVariableArgs', 'ExplorationVariableArgsDict', 'outputs.ExplorationVariable']]]] variables: Template variables, which the queries use by name. See [Query variables](https://betterstack.com/docs/logs/dashboards/variables/). An update replaces all variables, so a variable you leave out is removed, except the built-in 'time', 'start_time', 'end_time' and 'source' variables, which always exist. For a variable that already exists, any of `default_values`, `sql_definition` and `structured_value` you leave out keeps its value, unless `variable_type` changes, which clears them. `allow_multiple_values` you leave out keeps its value too. A variable sent without `values` gets empty `values`, except a 'source' variable, which keeps its sources when you leave out both `values` and `structured_value`. `sql_definition` applies only to 'select_with_sql' variables. `allow_multiple_values` is saved only for 'select_value' and 'select_with_sql' variables. A 'select_with_sql' variable whose `sql_definition` is new or changed gets the first option its SQL returns. An ISO 8601 date in a 'date' or 'datetime' variable is saved in `values` as a Unix timestamp in microseconds. A new or changed `sql_definition` or filter `sql` runs against the selected source, and the change is refused when the query fails. A 'source' variable's values are the IDs of your sources. In a 'rum' exploration, pick each source as its web events, `<table_name>:web_events`. A funnel reads one source, picked in its 'source' variable or in `source_id`. A funnel's 'source' variable that picks one source by ID reads the source as `source_id` does.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -698,6 +717,7 @@ class Exploration(pulumi.CustomResource):
         __props__.__dict__["team_id"] = team_id
         __props__.__dict__["team_name"] = team_name
         __props__.__dict__["updated_at"] = updated_at
+        __props__.__dict__["url"] = url
         __props__.__dict__["variables"] = variables
         return Exploration(resource_name, opts=opts, __props__=__props__)
 
@@ -717,6 +737,7 @@ class Exploration(pulumi.CustomResource):
             team_id: pulumi.Input[Optional[_builtins.str]] = None,
             team_name: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            url: pulumi.Input[Optional[_builtins.str]] = None,
             variables: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ExplorationVariableArgs', 'ExplorationVariableArgsDict', 'outputs.ExplorationVariable']]]]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["chart"] = chart
@@ -732,6 +753,7 @@ class Exploration(pulumi.CustomResource):
         __props__["teamId"] = team_id
         __props__["teamName"] = team_name
         __props__["updatedAt"] = updated_at
+        __props__["url"] = url
         __props__["variables"] = variables
         return pulumi.runtime.exists_resource(None, 'betterstack:index/exploration:Exploration', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -838,6 +860,14 @@ class Exploration(pulumi.CustomResource):
         When the exploration was last updated.
         """
         return pulumi.get(self, "updated_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> pulumi.Output[_builtins.str]:
+        """
+        Link to this exploration's page in the Better Stack web app.
+        """
+        return pulumi.get(self, "url")
 
     @_builtins.property
     @pulumi.getter

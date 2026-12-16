@@ -150,7 +150,7 @@ func (d *DashboardTemplateDataSource) Read(ctx context.Context, req datasource.R
 			return
 		}
 		records, err := d.client.List(ctx, dashboardTemplateBinding, vars, q)
-		if err != nil {
+		if err != nil && err != errListShrinking {
 			addAPIError(&resp.Diagnostics, "reading dashboard_template", err, req.Config.Raw.Type())
 			return
 		}
@@ -173,6 +173,10 @@ func (d *DashboardTemplateDataSource) Read(ctx context.Context, req datasource.R
 			if ok {
 				matches = append(matches, rec)
 			}
+		}
+		if len(matches) == 0 && err != nil {
+			addAPIError(&resp.Diagnostics, "reading dashboard_template", err, req.Config.Raw.Type())
+			return
 		}
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("dashboard_template not found", "no dashboard_template matched the lookup attributes")

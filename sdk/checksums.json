@@ -1,10 +1,10 @@
 {
-  "schema_sha256": "1f66029edfcfbc0df9bf901cfbac2384bc3c275d18f585aedf1ace8b4fdf371f",
+  "schema_sha256": "f7d5fd146c04db3597ffa0d7b6f4ad35179c1e1bd38ec4d26b2f3f5dcc1c6352",
   "sdk_sha256": {
-    "go": "7ea38d73e418c63998ebef1c3e8a440ac5165b18135cfefa5d6b5446ebc50969",
-    "nodejs": "0ff57abe49afef80c4cf024ea47e64ee303ebfd6454ac8fc224b5bc9e0f82052",
-    "python": "d606cdaf0bd604a2aab343746535af889edaa5b330834c97552821f2a54d56d6",
-    "dotnet": "242eac4da3ac7101f89228d03b2398b00e56252c46a3f067a64e98440aa11692",
-    "java": "db8d8f0760f0e1b8a57b0a253802c2a854d1b3c8739ff83a89bbe6da774a8a35"
+    "go": "fcd44ef826a701c6f92e53fb4cd482b0d997828f7655eded8a24f0942dbc84d2",
+    "nodejs": "e82070be5978723140b93fe97ba6cc73d21d9a9e46c5e48486c97eb918715df6",
+    "python": "22c717b579239b01677b6a3d7f625aff8e41619286bd86ae3c1cdb932a44a63c",
+    "dotnet": "7f06af8fc550e345d1af4dd33cddfacb63827e7d428d4bac24dcf96c4b2da7d1",
+    "java": "ce4cad7beb9e98a20eabb734ce26a5e4f8e7951fabfaaddd08f1c61ba1160282"
   }
 }

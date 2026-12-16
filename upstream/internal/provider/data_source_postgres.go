@@ -144,7 +144,7 @@ func (d *PostgresDataSource) Read(ctx context.Context, req datasource.ReadReques
 			return
 		}
 		records, err := d.client.List(ctx, postgresBinding, vars, q)
-		if err != nil {
+		if err != nil && err != errListShrinking {
 			addAPIError(&resp.Diagnostics, "reading postgres", err, req.Config.Raw.Type())
 			return
 		}
@@ -171,6 +171,10 @@ func (d *PostgresDataSource) Read(ctx context.Context, req datasource.ReadReques
 			if ok {
 				matches = append(matches, rec)
 			}
+		}
+		if len(matches) == 0 && err != nil {
+			addAPIError(&resp.Diagnostics, "reading postgres", err, req.Config.Raw.Type())
+			return
 		}
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("postgres not found", "no postgres matched the lookup attributes")

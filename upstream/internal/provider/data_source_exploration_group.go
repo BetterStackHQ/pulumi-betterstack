@@ -101,7 +101,7 @@ func (d *ExplorationGroupDataSource) Read(ctx context.Context, req datasource.Re
 			return
 		}
 		records, err := d.client.List(ctx, explorationGroupBinding, vars, q)
-		if err != nil {
+		if err != nil && err != errListShrinking {
 			addAPIError(&resp.Diagnostics, "reading exploration_group", err, req.Config.Raw.Type())
 			return
 		}
@@ -124,6 +124,10 @@ func (d *ExplorationGroupDataSource) Read(ctx context.Context, req datasource.Re
 			if ok {
 				matches = append(matches, rec)
 			}
+		}
+		if len(matches) == 0 && err != nil {
+			addAPIError(&resp.Diagnostics, "reading exploration_group", err, req.Config.Raw.Type())
+			return
 		}
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("exploration_group not found", "no exploration_group matched the lookup attributes")

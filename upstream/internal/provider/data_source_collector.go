@@ -128,7 +128,7 @@ func (d *CollectorDataSource) Read(ctx context.Context, req datasource.ReadReque
 			return
 		}
 		records, err := d.client.List(ctx, collectorBinding, vars, q)
-		if err != nil {
+		if err != nil && err != errListShrinking {
 			addAPIError(&resp.Diagnostics, "reading collector", err, req.Config.Raw.Type())
 			return
 		}
@@ -151,6 +151,10 @@ func (d *CollectorDataSource) Read(ctx context.Context, req datasource.ReadReque
 			if ok {
 				matches = append(matches, rec)
 			}
+		}
+		if len(matches) == 0 && err != nil {
+			addAPIError(&resp.Diagnostics, "reading collector", err, req.Config.Raw.Type())
+			return
 		}
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("collector not found", "no collector matched the lookup attributes")

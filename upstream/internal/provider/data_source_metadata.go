@@ -139,7 +139,7 @@ func (d *MetadataDataSource) Read(ctx context.Context, req datasource.ReadReques
 			return
 		}
 		records, err := d.client.List(ctx, metadataBinding, vars, q)
-		if err != nil {
+		if err != nil && err != errListShrinking {
 			addAPIError(&resp.Diagnostics, "reading metadata", err, req.Config.Raw.Type())
 			return
 		}
@@ -162,6 +162,10 @@ func (d *MetadataDataSource) Read(ctx context.Context, req datasource.ReadReques
 			if ok {
 				matches = append(matches, rec)
 			}
+		}
+		if len(matches) == 0 && err != nil {
+			addAPIError(&resp.Diagnostics, "reading metadata", err, req.Config.Raw.Type())
+			return
 		}
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("metadata not found", "no metadata matched the lookup attributes")

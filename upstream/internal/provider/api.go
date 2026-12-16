@@ -72,8 +72,10 @@ type pagination struct {
 	Via   string
 	Path  []string
 	Param string
-	// Numbered pages ("increment"): Path is where a page says how many records the whole list holds,
-	// Size the query parameter for how many to answer, and Max the most it answers.
+	// Total is where a page says how many records the whole list holds, if it does.
+	Total []string
+	// Numbered pages ("increment") also need Size, the query parameter for how many to answer, and
+	// Max, the most it answers.
 	Size string
 	Max  int
 }
@@ -1364,10 +1366,34 @@ func (c *Client) Query(ctx context.Context, b *apiBinding, filters []string) (ma
 // next URL, or a cursor echoed back as a request param) and merging the pages.
 // degrade: a style this client does not implement yields the first page only, rather than a
 // silently truncated result that pretends to be complete.
+//
+// Numbered pages are cut from the list as it is at each request: a record deleted between two of them
+// moves the first record of the next page onto the page already read, so the pages miss a record that
+// exists. The total the API sends with each page shows it, so a list that got shorter while it was read
+// is read again. One that shrinks on every read comes back with errListShrinking: what it holds is
+// real, but a record missing from it may still exist. A delete and a create between the same two pages
+// leave the total as it was and go unnoticed: a page number gives nothing else to compare.
 func (c *Client) List(ctx context.Context, b *apiBinding, vars map[string]string, query url.Values) ([]map[string]interface{}, error) {
 	if b.List == nil {
 		return nil, fmt.Errorf("%s: the API describes no list endpoint", b.Resource)
 	}
+	for attempt := 1; ; attempt++ {
+		records, shrank, err := c.listPages(ctx, b, vars, query)
+		if err != nil || !shrank {
+			return records, err
+		}
+		if attempt == listAttempts {
+			return records, errListShrinking
+		}
+	}
+}
+
+const listAttempts = 3
+
+var errListShrinking = errors.New("the list changed while it was being read, so a record may have been missed. Try again in a moment")
+
+// listPages reads every page once, and reports whether the list got shorter between two of them.
+func (c *Client) listPages(ctx context.Context, b *apiBinding, vars map[string]string, query url.Values) ([]map[string]interface{}, bool, error) {
 	if b.Pagination.Via == "increment" {
 		paged := url.Values{}
 		for k, v := range query {
@@ -1380,14 +1406,15 @@ func (c *Client) List(ctx context.Context, b *apiBinding, vars map[string]string
 	reqURL := c.requestURL(ctx, b, b.List, vars, query)
 	var out []map[string]interface{}
 	read := 0
+	shrank, lastTotal := false, float64(0)
 	for page := 0; page < 100; page++ {
 		raw, _, err := c.do(ctx, b, b.List.Method, reqURL, nil)
 		if err != nil {
-			return nil, err
+			return nil, false, err
 		}
 		var doc interface{}
 		if err := decodeNumbers(raw, &doc); err != nil {
-			return nil, fmt.Errorf("GET %s: decoding response: %w", reqURL, err)
+			return nil, false, fmt.Errorf("GET %s: decoding response: %w", reqURL, err)
 		}
 		e := b.Envelope
 		if b.List.Envelope != nil {
@@ -1395,24 +1422,28 @@ func (c *Client) List(ctx context.Context, b *apiBinding, vars map[string]string
 		}
 		rows, ok := digPath(doc, e.ListPath).([]interface{})
 		if !ok {
-			return nil, errors.New("expected a list response")
+			return nil, false, errors.New("expected a list response")
 		}
 		read += len(rows)
+		if total, known := waitNumber(digPath(doc, b.Pagination.Total)); known {
+			shrank = shrank || total < lastTotal
+			lastTotal = total
+		}
 		out = append(out, e.decodeList(doc, b.IDKey, b.Relationships)...)
 		if b.Pagination.Via == "increment" {
-			total, known := waitNumber(digPath(doc, b.Pagination.Path))
+			total, known := waitNumber(digPath(doc, b.Pagination.Total))
 			if !known {
-				return nil, fmt.Errorf("GET %s: the response doesn't say how many there are; refusing incomplete results", reqURL)
+				return nil, false, fmt.Errorf("GET %s: the response doesn't say how many there are; refusing incomplete results", reqURL)
 			}
 			if float64(read) >= total {
-				return out, nil
+				return out, shrank, nil
 			}
 			if len(rows) == 0 {
-				return nil, fmt.Errorf("GET %s: read %d of %v; refusing incomplete results", reqURL, read, total)
+				return nil, false, fmt.Errorf("GET %s: read %d of %v; refusing incomplete results", reqURL, read, total)
 			}
 			next, err := url.Parse(reqURL)
 			if err != nil {
-				return nil, err
+				return nil, false, err
 			}
 			q := next.Query()
 			q.Set(b.Pagination.Param, strconv.Itoa(page+2))
@@ -1422,14 +1453,14 @@ func (c *Client) List(ctx context.Context, b *apiBinding, vars map[string]string
 		}
 		next, ok, err := nextPageURL(b, doc, reqURL, c.baseURL(b))
 		if err != nil {
-			return nil, err
+			return nil, false, err
 		}
 		if !ok {
-			return out, nil
+			return out, shrank, nil
 		}
 		reqURL = next
 	}
-	return nil, errors.New("pagination exceeded 100 pages; refusing incomplete results")
+	return nil, false, errors.New("pagination exceeded 100 pages; refusing incomplete results")
 }
 
 func nextPageURL(b *apiBinding, doc interface{}, current, endpointBase string) (string, bool, error) {
@@ -1511,7 +1542,8 @@ func normalizedOrigin(u *url.URL) (string, error) {
 // narrowed by filters) and match the id client-side.
 func (c *Client) FindInList(ctx context.Context, b *apiBinding, vars map[string]string, id string, query url.Values) (map[string]interface{}, bool, error) {
 	records, err := c.List(ctx, b, vars, query)
-	if err != nil {
+	shrinking := errors.Is(err, errListShrinking)
+	if err != nil && !shrinking {
 		return nil, false, err
 	}
 	for _, rec := range records {
@@ -1536,6 +1568,10 @@ func (c *Client) FindInList(ctx context.Context, b *apiBinding, vars map[string]
 		if match != nil {
 			return match, true, nil
 		}
+	}
+	if shrinking {
+		// Not found would drop an object that may still exist from the state.
+		return nil, false, err
 	}
 	return nil, false, nil
 }

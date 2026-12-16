@@ -93,6 +93,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `critical_alert` (Boolean) Trigger critical push alerts that bypass silent mode. Left out of responses when the alert routes to an escalation policy. Sending `true` is refused on a plan without critical alerts, unless the alert already has them on. Defaults to `false` on create. An alert that routes to an escalation policy doesn't use it.
 - `created_at` (String (RFC 3339)) When the alert was created.
 - `updated_at` (String (RFC 3339)) When the alert was last updated.
+- `url` (String) Link to this alert in the Better Stack web app, on its chart's editor.
 - `metadata` (Map of List of String) Custom incident metadata, where each key you choose holds a list of strings. The metadata is added to the alert's incidents. An update replaces all the metadata.
 
 <a id="nestedatt--escalation_target"></a>

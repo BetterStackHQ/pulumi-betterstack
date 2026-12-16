@@ -117,7 +117,7 @@ func (d *OnCallScheduleDataSource) Read(ctx context.Context, req datasource.Read
 			return
 		}
 		records, err := d.client.List(ctx, onCallScheduleBinding, vars, q)
-		if err != nil {
+		if err != nil && err != errListShrinking {
 			addAPIError(&resp.Diagnostics, "reading on_call_schedule", err, req.Config.Raw.Type())
 			return
 		}
@@ -140,6 +140,10 @@ func (d *OnCallScheduleDataSource) Read(ctx context.Context, req datasource.Read
 			if ok {
 				matches = append(matches, rec)
 			}
+		}
+		if len(matches) == 0 && err != nil {
+			addAPIError(&resp.Diagnostics, "reading on_call_schedule", err, req.Config.Raw.Type())
+			return
 		}
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("on_call_schedule not found", "no on_call_schedule matched the lookup attributes")

@@ -644,6 +644,20 @@ public class Alert extends com.pulumi.resources.CustomResource {
         return this.updatedAt;
     }
     /**
+     * Link to this alert in the Better Stack web app, on its chart&#39;s editor.
+     * 
+     */
+    @Export(name="url", refs={String.class}, tree="[0]")
+    private Output<String> url;
+
+    /**
+     * @return Link to this alert in the Better Stack web app, on its chart&#39;s editor.
+     * 
+     */
+    public Output<String> url() {
+        return this.url;
+    }
+    /**
      * The threshold for &#39;threshold&#39; alerts, or the percentage change for &#39;relative&#39; alerts. &#39;0&#39; is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for &#39;anomaly_rrcf&#39; alerts.
      * 
      */

@@ -210,7 +210,7 @@ func (d *ErrorsGithubIntegrationDataSource) Read(ctx context.Context, req dataso
 			return
 		}
 		records, err := d.client.List(ctx, errorsGithubIntegrationBinding, vars, q)
-		if err != nil {
+		if err != nil && err != errListShrinking {
 			addAPIError(&resp.Diagnostics, "reading errors_github_integration", err, req.Config.Raw.Type())
 			return
 		}
@@ -233,6 +233,10 @@ func (d *ErrorsGithubIntegrationDataSource) Read(ctx context.Context, req dataso
 			if ok {
 				matches = append(matches, rec)
 			}
+		}
+		if len(matches) == 0 && err != nil {
+			addAPIError(&resp.Diagnostics, "reading errors_github_integration", err, req.Config.Raw.Type())
+			return
 		}
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("errors_github_integration not found", "no errors_github_integration matched the lookup attributes")

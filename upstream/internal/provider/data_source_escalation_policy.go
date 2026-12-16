@@ -105,7 +105,7 @@ func (d *EscalationPolicyDataSource) Read(ctx context.Context, req datasource.Re
 			return
 		}
 		records, err := d.client.List(ctx, escalationPolicyBinding, vars, q)
-		if err != nil {
+		if err != nil && err != errListShrinking {
 			addAPIError(&resp.Diagnostics, "reading escalation_policy", err, req.Config.Raw.Type())
 			return
 		}
@@ -128,6 +128,10 @@ func (d *EscalationPolicyDataSource) Read(ctx context.Context, req datasource.Re
 			if ok {
 				matches = append(matches, rec)
 			}
+		}
+		if len(matches) == 0 && err != nil {
+			addAPIError(&resp.Diagnostics, "reading escalation_policy", err, req.Config.Raw.Type())
+			return
 		}
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("escalation_policy not found", "no escalation_policy matched the lookup attributes")

@@ -218,6 +218,21 @@ public final class ExplorationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Link to this exploration&#39;s page in the Better Stack web app.
+     * 
+     */
+    @Import(name="url")
+    private @Nullable Output<String> url;
+
+    /**
+     * @return Link to this exploration&#39;s page in the Better Stack web app.
+     * 
+     */
+    public Optional<Output<String>> url() {
+        return Optional.ofNullable(this.url);
+    }
+
+    /**
      * Template variables, which the queries use by name. See [Query variables](https://betterstack.com/docs/logs/dashboards/variables/). An update replaces all variables, so a variable you leave out is removed, except the built-in &#39;time&#39;, &#39;start_time&#39;, &#39;end_time&#39; and &#39;source&#39; variables, which always exist. For a variable that already exists, any of `defaultValues`, `sqlDefinition` and `structuredValue` you leave out keeps its value, unless `variableType` changes, which clears them. `allowMultipleValues` you leave out keeps its value too. A variable sent without `values` gets empty `values`, except a &#39;source&#39; variable, which keeps its sources when you leave out both `values` and `structuredValue`. `sqlDefinition` applies only to &#39;select_with_sql&#39; variables. `allowMultipleValues` is saved only for &#39;select_value&#39; and &#39;select_with_sql&#39; variables. A &#39;select_with_sql&#39; variable whose `sqlDefinition` is new or changed gets the first option its SQL returns. An ISO 8601 date in a &#39;date&#39; or &#39;datetime&#39; variable is saved in `values` as a Unix timestamp in microseconds. A new or changed `sqlDefinition` or filter `sql` runs against the selected source, and the change is refused when the query fails. A &#39;source&#39; variable&#39;s values are the IDs of your sources. In a &#39;rum&#39; exploration, pick each source as its web events, `&lt;table_name&gt;:web_events`. A funnel reads one source, picked in its &#39;source&#39; variable or in `sourceId`. A funnel&#39;s &#39;source&#39; variable that picks one source by ID reads the source as `sourceId` does.
      * 
      */
@@ -248,6 +263,7 @@ public final class ExplorationState extends com.pulumi.resources.ResourceArgs {
         this.teamId = $.teamId;
         this.teamName = $.teamName;
         this.updatedAt = $.updatedAt;
+        this.url = $.url;
         this.variables = $.variables;
     }
 
@@ -590,6 +606,27 @@ public final class ExplorationState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder updatedAt(String updatedAt) {
             return updatedAt(Output.of(updatedAt));
+        }
+
+        /**
+         * @param url Link to this exploration&#39;s page in the Better Stack web app.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder url(@Nullable Output<String> url) {
+            $.url = url;
+            return this;
+        }
+
+        /**
+         * @param url Link to this exploration&#39;s page in the Better Stack web app.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder url(String url) {
+            return url(Output.of(url));
         }
 
         /**

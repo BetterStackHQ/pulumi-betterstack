@@ -130,7 +130,7 @@ func (d *LoadBalancerDataSource) Read(ctx context.Context, req datasource.ReadRe
 			return
 		}
 		records, err := d.client.List(ctx, loadBalancerBinding, vars, q)
-		if err != nil {
+		if err != nil && err != errListShrinking {
 			addAPIError(&resp.Diagnostics, "reading load_balancer", err, req.Config.Raw.Type())
 			return
 		}
@@ -157,6 +157,10 @@ func (d *LoadBalancerDataSource) Read(ctx context.Context, req datasource.ReadRe
 			if ok {
 				matches = append(matches, rec)
 			}
+		}
+		if len(matches) == 0 && err != nil {
+			addAPIError(&resp.Diagnostics, "reading load_balancer", err, req.Config.Raw.Type())
+			return
 		}
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("load_balancer not found", "no load_balancer matched the lookup attributes")

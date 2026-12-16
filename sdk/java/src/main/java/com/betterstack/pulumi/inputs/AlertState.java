@@ -600,6 +600,21 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Link to this alert in the Better Stack web app, on its chart&#39;s editor.
+     * 
+     */
+    @Import(name="url")
+    private @Nullable Output<String> url;
+
+    /**
+     * @return Link to this alert in the Better Stack web app, on its chart&#39;s editor.
+     * 
+     */
+    public Optional<Output<String>> url() {
+        return Optional.ofNullable(this.url);
+    }
+
+    /**
      * The threshold for &#39;threshold&#39; alerts, or the percentage change for &#39;relative&#39; alerts. &#39;0&#39; is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for &#39;anomaly_rrcf&#39; alerts.
      * 
      */
@@ -670,6 +685,7 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         this.stringValue = $.stringValue;
         this.teamId = $.teamId;
         this.updatedAt = $.updatedAt;
+        this.url = $.url;
         this.value = $.value;
         this.variableValues = $.variableValues;
     }
@@ -1628,6 +1644,27 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder updatedAt(String updatedAt) {
             return updatedAt(Output.of(updatedAt));
+        }
+
+        /**
+         * @param url Link to this alert in the Better Stack web app, on its chart&#39;s editor.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder url(@Nullable Output<String> url) {
+            $.url = url;
+            return this;
+        }
+
+        /**
+         * @param url Link to this alert in the Better Stack web app, on its chart&#39;s editor.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder url(String url) {
+            return url(Output.of(url));
         }
 
         /**

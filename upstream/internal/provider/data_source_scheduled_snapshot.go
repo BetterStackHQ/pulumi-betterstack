@@ -100,7 +100,7 @@ func (d *ScheduledSnapshotDataSource) Read(ctx context.Context, req datasource.R
 			return
 		}
 		records, err := d.client.List(ctx, scheduledSnapshotBinding, vars, q)
-		if err != nil {
+		if err != nil && err != errListShrinking {
 			addAPIError(&resp.Diagnostics, "reading scheduled_snapshot", err, req.Config.Raw.Type())
 			return
 		}
@@ -123,6 +123,10 @@ func (d *ScheduledSnapshotDataSource) Read(ctx context.Context, req datasource.R
 			if ok {
 				matches = append(matches, rec)
 			}
+		}
+		if len(matches) == 0 && err != nil {
+			addAPIError(&resp.Diagnostics, "reading scheduled_snapshot", err, req.Config.Raw.Type())
+			return
 		}
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("scheduled_snapshot not found", "no scheduled_snapshot matched the lookup attributes")

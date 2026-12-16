@@ -137,7 +137,7 @@ func (d *ObjectCacheDataSource) Read(ctx context.Context, req datasource.ReadReq
 			return
 		}
 		records, err := d.client.List(ctx, objectCacheBinding, vars, q)
-		if err != nil {
+		if err != nil && err != errListShrinking {
 			addAPIError(&resp.Diagnostics, "reading object_cache", err, req.Config.Raw.Type())
 			return
 		}
@@ -164,6 +164,10 @@ func (d *ObjectCacheDataSource) Read(ctx context.Context, req datasource.ReadReq
 			if ok {
 				matches = append(matches, rec)
 			}
+		}
+		if len(matches) == 0 && err != nil {
+			addAPIError(&resp.Diagnostics, "reading object_cache", err, req.Config.Raw.Type())
+			return
 		}
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("object_cache not found", "no object_cache matched the lookup attributes")

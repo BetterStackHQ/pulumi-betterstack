@@ -186,6 +186,7 @@ namespace Pulumi.BetterStack
         public readonly string StringValue;
         public readonly string TeamId;
         public readonly string UpdatedAt;
+        public readonly string Url;
         public readonly double Value;
         public readonly ImmutableArray<Outputs.GetAlertVariableValueResult> VariableValues;
 
@@ -269,6 +270,8 @@ namespace Pulumi.BetterStack
 
             string updatedAt,
 
+            string url,
+
             double value,
 
             ImmutableArray<Outputs.GetAlertVariableValueResult> variableValues)
@@ -312,6 +315,7 @@ namespace Pulumi.BetterStack
             StringValue = stringValue;
             TeamId = teamId;
             UpdatedAt = updatedAt;
+            Url = url;
             Value = value;
             VariableValues = variableValues;
         }

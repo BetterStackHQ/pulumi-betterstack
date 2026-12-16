@@ -135,7 +135,7 @@ func (d *ClickhouseDataSource) Read(ctx context.Context, req datasource.ReadRequ
 			return
 		}
 		records, err := d.client.List(ctx, clickhouseBinding, vars, q)
-		if err != nil {
+		if err != nil && err != errListShrinking {
 			addAPIError(&resp.Diagnostics, "reading clickhouse", err, req.Config.Raw.Type())
 			return
 		}
@@ -162,6 +162,10 @@ func (d *ClickhouseDataSource) Read(ctx context.Context, req datasource.ReadRequ
 			if ok {
 				matches = append(matches, rec)
 			}
+		}
+		if len(matches) == 0 && err != nil {
+			addAPIError(&resp.Diagnostics, "reading clickhouse", err, req.Config.Raw.Type())
+			return
 		}
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("clickhouse not found", "no clickhouse matched the lookup attributes")

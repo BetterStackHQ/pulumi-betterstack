@@ -155,6 +155,7 @@ namespace Pulumi.BetterStack
         public readonly string TeamId;
         public readonly string TeamName;
         public readonly string UpdatedAt;
+        public readonly string Url;
         public readonly ImmutableArray<Outputs.GetExplorationVariableResult> Variables;
 
         [OutputConstructor]
@@ -187,6 +188,8 @@ namespace Pulumi.BetterStack
 
             string updatedAt,
 
+            string url,
+
             ImmutableArray<Outputs.GetExplorationVariableResult> variables)
         {
             Chart = chart;
@@ -203,6 +206,7 @@ namespace Pulumi.BetterStack
             TeamId = teamId;
             TeamName = teamName;
             UpdatedAt = updatedAt;
+            Url = url;
             Variables = variables;
         }
     }

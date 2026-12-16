@@ -102,7 +102,7 @@ func (d *SourceGroupDataSource) Read(ctx context.Context, req datasource.ReadReq
 			return
 		}
 		records, err := d.client.List(ctx, sourceGroupBinding, vars, q)
-		if err != nil {
+		if err != nil && err != errListShrinking {
 			addAPIError(&resp.Diagnostics, "reading source_group", err, req.Config.Raw.Type())
 			return
 		}
@@ -125,6 +125,10 @@ func (d *SourceGroupDataSource) Read(ctx context.Context, req datasource.ReadReq
 			if ok {
 				matches = append(matches, rec)
 			}
+		}
+		if len(matches) == 0 && err != nil {
+			addAPIError(&resp.Diagnostics, "reading source_group", err, req.Config.Raw.Type())
+			return
 		}
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("source_group not found", "no source_group matched the lookup attributes")

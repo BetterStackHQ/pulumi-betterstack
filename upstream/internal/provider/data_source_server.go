@@ -163,7 +163,7 @@ func (d *ServerDataSource) Read(ctx context.Context, req datasource.ReadRequest,
 			return
 		}
 		records, err := d.client.List(ctx, serverBinding, vars, q)
-		if err != nil {
+		if err != nil && err != errListShrinking {
 			addAPIError(&resp.Diagnostics, "reading server", err, req.Config.Raw.Type())
 			return
 		}
@@ -190,6 +190,10 @@ func (d *ServerDataSource) Read(ctx context.Context, req datasource.ReadRequest,
 			if ok {
 				matches = append(matches, rec)
 			}
+		}
+		if len(matches) == 0 && err != nil {
+			addAPIError(&resp.Diagnostics, "reading server", err, req.Config.Raw.Type())
+			return
 		}
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("server not found", "no server matched the lookup attributes")

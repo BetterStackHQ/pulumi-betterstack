@@ -118,7 +118,7 @@ func (d *RoleDataSource) Read(ctx context.Context, req datasource.ReadRequest, r
 			return
 		}
 		records, err := d.client.List(ctx, roleBinding, vars, q)
-		if err != nil {
+		if err != nil && err != errListShrinking {
 			addAPIError(&resp.Diagnostics, "reading role", err, req.Config.Raw.Type())
 			return
 		}
@@ -141,6 +141,10 @@ func (d *RoleDataSource) Read(ctx context.Context, req datasource.ReadRequest, r
 			if ok {
 				matches = append(matches, rec)
 			}
+		}
+		if len(matches) == 0 && err != nil {
+			addAPIError(&resp.Diagnostics, "reading role", err, req.Config.Raw.Type())
+			return
 		}
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("role not found", "no role matched the lookup attributes")

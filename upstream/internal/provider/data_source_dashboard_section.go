@@ -104,7 +104,7 @@ func (d *DashboardSectionDataSource) Read(ctx context.Context, req datasource.Re
 			return
 		}
 		records, err := d.client.List(ctx, dashboardSectionBinding, vars, q)
-		if err != nil {
+		if err != nil && err != errListShrinking {
 			addAPIError(&resp.Diagnostics, "reading dashboard_section", err, req.Config.Raw.Type())
 			return
 		}
@@ -127,6 +127,10 @@ func (d *DashboardSectionDataSource) Read(ctx context.Context, req datasource.Re
 			if ok {
 				matches = append(matches, rec)
 			}
+		}
+		if len(matches) == 0 && err != nil {
+			addAPIError(&resp.Diagnostics, "reading dashboard_section", err, req.Config.Raw.Type())
+			return
 		}
 		if len(matches) == 0 {
 			resp.Diagnostics.AddError("dashboard_section not found", "no dashboard_section matched the lookup attributes")

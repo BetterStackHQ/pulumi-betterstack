@@ -467,7 +467,7 @@ func TestListReadsNumberedPagesToTheTotal(t *testing.T) {
 			}))
 			defer srv.Close()
 			b := testBinding(srv.URL, flatWrites)
-			b.Pagination = pagination{Via: "increment", Path: []string{"meta", "total"}, Param: "page", Size: "per_page", Max: 1000}
+			b.Pagination = pagination{Via: "increment", Param: "page", Total: []string{"meta", "total"}, Size: "per_page", Max: 1000}
 			records, err := testClient(srv.URL).List(context.Background(), b, map[string]string{}, url.Values{"name": {"a"}})
 			if tc.fails != "" {
 				if err == nil || !strings.Contains(err.Error(), tc.fails) {
@@ -481,6 +481,56 @@ func TestListReadsNumberedPagesToTheTotal(t *testing.T) {
 			for i, request := range asked {
 				if want := fmt.Sprintf("%d/1000/a", i+1); request != want {
 					t.Fatalf("request %d asked %s, want %s", i, request, want)
+				}
+			}
+		})
+	}
+}
+
+// A record deleted between two pages moves the next page's first record onto the page already read. The
+// list is read again, so a lookup doesn't report a record that exists as not found.
+func TestListReadsAgainWhenARecordIsDeletedBetweenPages(t *testing.T) {
+	for name, tc := range map[string]struct {
+		deletions, requests int
+		fails               bool
+	}{
+		"nothing deleted":           {0, 2, false},
+		"one deleted":               {1, 4, false},
+		"one deleted on every read": {9, 6, true},
+	} {
+		t.Run(name, func(t *testing.T) {
+			ids := []string{"1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "wanted"}
+			deletions, requests := tc.deletions, 0
+			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				requests++
+				if r.URL.Query().Get("page") == "" {
+					rows := make([]string, 0, len(ids))
+					for _, id := range ids[:len(ids)-1] {
+						rows = append(rows, `{"id":"`+id+`"}`)
+					}
+					fmt.Fprintf(w, `{"data":[%s],"pagination":{"next":"?page=2","total_count":%d}}`, strings.Join(rows, ","), len(ids))
+					return
+				}
+				if deletions > 0 {
+					deletions--
+					ids = ids[1:]
+					fmt.Fprintf(w, `{"data":[],"pagination":{"next":null,"total_count":%d}}`, len(ids))
+					return
+				}
+				fmt.Fprintf(w, `{"data":[{"id":"%s"}],"pagination":{"next":null,"total_count":%d}}`, ids[len(ids)-1], len(ids))
+			}))
+			defer srv.Close()
+			b := testBinding(srv.URL, flatWrites)
+			b.Pagination.Total = []string{"pagination", "total_count"}
+			_, found, err := testClient(srv.URL).FindInList(context.Background(), b, map[string]string{}, "wanted", nil)
+			if requests != tc.requests || found == tc.fails || errors.Is(err, errListShrinking) != tc.fails {
+				t.Fatalf("found %v in %d requests with error %v, want it in %d, or an error: %v", found, requests, err, tc.requests, tc.fails)
+			}
+			if tc.fails {
+				// A record the pages do hold is found, however often the list shrank.
+				deletions = 9
+				if _, found, err := testClient(srv.URL).FindInList(context.Background(), b, map[string]string{}, "11", nil); !found || err != nil {
+					t.Fatalf("a listed record should be found, got %v %v", found, err)
 				}
 			}
 		})

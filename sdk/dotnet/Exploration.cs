@@ -174,6 +174,12 @@ namespace Pulumi.BetterStack
         public Output<string> UpdatedAt { get; private set; } = null!;
 
         /// <summary>
+        /// Link to this exploration's page in the Better Stack web app.
+        /// </summary>
+        [Output("url")]
+        public Output<string> Url { get; private set; } = null!;
+
+        /// <summary>
         /// Template variables, which the queries use by name. See [Query variables](https://betterstack.com/docs/logs/dashboards/variables/). An update replaces all variables, so a variable you leave out is removed, except the built-in 'time', 'start_time', 'end_time' and 'source' variables, which always exist. For a variable that already exists, any of `DefaultValues`, `SqlDefinition` and `StructuredValue` you leave out keeps its value, unless `VariableType` changes, which clears them. `AllowMultipleValues` you leave out keeps its value too. A variable sent without `Values` gets empty `Values`, except a 'source' variable, which keeps its sources when you leave out both `Values` and `StructuredValue`. `SqlDefinition` applies only to 'select_with_sql' variables. `AllowMultipleValues` is saved only for 'select_value' and 'select_with_sql' variables. A 'select_with_sql' variable whose `SqlDefinition` is new or changed gets the first option its SQL returns. An ISO 8601 date in a 'date' or 'datetime' variable is saved in `Values` as a Unix timestamp in microseconds. A new or changed `SqlDefinition` or filter `Sql` runs against the selected source, and the change is refused when the query fails. A 'source' variable's values are the IDs of your sources. In a 'rum' exploration, pick each source as its web events, `&lt;table_name&gt;:web_events`. A funnel reads one source, picked in its 'source' variable or in `SourceId`. A funnel's 'source' variable that picks one source by ID reads the source as `SourceId` does.
         /// </summary>
         [Output("variables")]
@@ -395,6 +401,12 @@ namespace Pulumi.BetterStack
         /// </summary>
         [Input("updatedAt")]
         public Input<string>? UpdatedAt { get; set; }
+
+        /// <summary>
+        /// Link to this exploration's page in the Better Stack web app.
+        /// </summary>
+        [Input("url")]
+        public Input<string>? Url { get; set; }
 
         [Input("variables")]
         private InputList<Inputs.ExplorationVariableGetArgs>? _variables;

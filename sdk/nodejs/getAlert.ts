@@ -91,6 +91,7 @@ export interface GetAlertResult {
     readonly stringValue: string;
     readonly teamId: string;
     readonly updatedAt: string;
+    readonly url: string;
     readonly value: number;
     readonly variableValues: outputs.GetAlertVariableValue[];
 }
