@@ -134,7 +134,7 @@ type Server struct {
 	SshKeys pulumi.StringArrayOutput `pulumi:"sshKeys"`
 	// The server's current status. After you start, stop or change the server, get it again until the change has finished. 'starting': The server is booting. 'running': The server is running. 'stopping': The server is shutting down. 'stopped': The server is stopped. 'pooled': The server is waiting in a server pool. The server is running and billed, and nobody has claimed it yet. 'snapshotting': We're creating a snapshot of the server. 'migrating': We're moving the server to another host. 'rescuing': The server is in rescue mode. 'restoring': We're restoring the server from a snapshot. 'rescaling': We're changing the server's type. 'destroyed': The server is destroyed. 'terminating': We're ending a spot server. 'terminated': We've ended a spot server.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
+	// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflareRecords`. Cloudflare connects to the server over HTTP on port 80, so redirecting this name to HTTPS on the server causes a redirect loop. An update adds or removes the subdomain. Defaults to true.
 	Subdomain pulumi.BoolOutput `pulumi:"subdomain"`
 	// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
@@ -249,7 +249,7 @@ type serverState struct {
 	SshKeys []string `pulumi:"sshKeys"`
 	// The server's current status. After you start, stop or change the server, get it again until the change has finished. 'starting': The server is booting. 'running': The server is running. 'stopping': The server is shutting down. 'stopped': The server is stopped. 'pooled': The server is waiting in a server pool. The server is running and billed, and nobody has claimed it yet. 'snapshotting': We're creating a snapshot of the server. 'migrating': We're moving the server to another host. 'rescuing': The server is in rescue mode. 'restoring': We're restoring the server from a snapshot. 'rescaling': We're changing the server's type. 'destroyed': The server is destroyed. 'terminating': We're ending a spot server. 'terminated': We've ended a spot server.
 	Status *string `pulumi:"status"`
-	// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
+	// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflareRecords`. Cloudflare connects to the server over HTTP on port 80, so redirecting this name to HTTPS on the server causes a redirect loop. An update adds or removes the subdomain. Defaults to true.
 	Subdomain *bool `pulumi:"subdomain"`
 	// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId *string `pulumi:"teamId"`
@@ -316,7 +316,7 @@ type ServerState struct {
 	SshKeys pulumi.StringArrayInput
 	// The server's current status. After you start, stop or change the server, get it again until the change has finished. 'starting': The server is booting. 'running': The server is running. 'stopping': The server is shutting down. 'stopped': The server is stopped. 'pooled': The server is waiting in a server pool. The server is running and billed, and nobody has claimed it yet. 'snapshotting': We're creating a snapshot of the server. 'migrating': We're moving the server to another host. 'rescuing': The server is in rescue mode. 'restoring': We're restoring the server from a snapshot. 'rescaling': We're changing the server's type. 'destroyed': The server is destroyed. 'terminating': We're ending a spot server. 'terminated': We've ended a spot server.
 	Status pulumi.StringPtrInput
-	// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
+	// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflareRecords`. Cloudflare connects to the server over HTTP on port 80, so redirecting this name to HTTPS on the server causes a redirect loop. An update adds or removes the subdomain. Defaults to true.
 	Subdomain pulumi.BoolPtrInput
 	// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId pulumi.StringPtrInput
@@ -371,7 +371,7 @@ type serverArgs struct {
 	ServerType string `pulumi:"serverType"`
 	// The 'slug' of each of the server's SSH keys. We add them to the server at its first boot.
 	SshKeys []string `pulumi:"sshKeys"`
-	// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
+	// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflareRecords`. Cloudflare connects to the server over HTTP on port 80, so redirecting this name to HTTPS on the server causes a redirect loop. An update adds or removes the subdomain. Defaults to true.
 	Subdomain *bool `pulumi:"subdomain"`
 	// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId *string `pulumi:"teamId"`
@@ -415,7 +415,7 @@ type ServerArgs struct {
 	ServerType pulumi.StringInput
 	// The 'slug' of each of the server's SSH keys. We add them to the server at its first boot.
 	SshKeys pulumi.StringArrayInput
-	// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
+	// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflareRecords`. Cloudflare connects to the server over HTTP on port 80, so redirecting this name to HTTPS on the server causes a redirect loop. An update adds or removes the subdomain. Defaults to true.
 	Subdomain pulumi.BoolPtrInput
 	// The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `teamId`. Required when the provider has none.
 	TeamId pulumi.StringPtrInput
@@ -644,7 +644,7 @@ func (o ServerOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Server) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
+// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflareRecords`. Cloudflare connects to the server over HTTP on port 80, so redirecting this name to HTTPS on the server causes a redirect loop. An update adds or removes the subdomain. Defaults to true.
 func (o ServerOutput) Subdomain() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Server) pulumi.BoolOutput { return v.Subdomain }).(pulumi.BoolOutput)
 }

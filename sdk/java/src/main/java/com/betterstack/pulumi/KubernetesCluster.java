@@ -6,6 +6,7 @@ package com.betterstack.pulumi;
 import com.betterstack.pulumi.KubernetesClusterArgs;
 import com.betterstack.pulumi.Utilities;
 import com.betterstack.pulumi.inputs.KubernetesClusterState;
+import com.betterstack.pulumi.outputs.KubernetesClusterAutoscaler;
 import com.betterstack.pulumi.outputs.KubernetesClusterEndpoint;
 import com.betterstack.pulumi.outputs.KubernetesClusterNodePool;
 import com.pulumi.core.Output;
@@ -84,6 +85,20 @@ public class KubernetesCluster extends com.pulumi.resources.CustomResource {
      */
     public Output<List<String>> apiAllowedCidrs() {
         return this.apiAllowedCidrs;
+    }
+    /**
+     * The state of autoscaling for the cluster. To turn autoscaling on, set `autoscale`, `minNodes` and `maxNodes` on a node pool.
+     * 
+     */
+    @Export(name="autoscaler", refs={KubernetesClusterAutoscaler.class}, tree="[0]")
+    private Output<KubernetesClusterAutoscaler> autoscaler;
+
+    /**
+     * @return The state of autoscaling for the cluster. To turn autoscaling on, set `autoscale`, `minNodes` and `maxNodes` on a node pool.
+     * 
+     */
+    public Output<KubernetesClusterAutoscaler> autoscaler() {
+        return this.autoscaler;
     }
     /**
      * The versions you can upgrade the cluster to now. Holds the next minor version once we offer it.

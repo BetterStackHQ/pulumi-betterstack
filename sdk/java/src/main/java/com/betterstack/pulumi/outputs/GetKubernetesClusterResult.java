@@ -3,6 +3,7 @@
 
 package com.betterstack.pulumi.outputs;
 
+import com.betterstack.pulumi.outputs.GetKubernetesClusterAutoscaler;
 import com.betterstack.pulumi.outputs.GetKubernetesClusterEndpoint;
 import com.betterstack.pulumi.outputs.GetKubernetesClusterNodePool;
 import com.pulumi.core.annotations.CustomType;
@@ -17,6 +18,7 @@ import java.util.Objects;
 @CustomType
 public final class GetKubernetesClusterResult {
     private List<String> apiAllowedCidrs;
+    private GetKubernetesClusterAutoscaler autoscaler;
     private List<String> availableVersions;
     private String createdAt;
     private Boolean deletionProtection;
@@ -43,6 +45,9 @@ public final class GetKubernetesClusterResult {
     private GetKubernetesClusterResult() {}
     public List<String> apiAllowedCidrs() {
         return this.apiAllowedCidrs;
+    }
+    public GetKubernetesClusterAutoscaler autoscaler() {
+        return this.autoscaler;
     }
     public List<String> availableVersions() {
         return this.availableVersions;
@@ -121,6 +126,7 @@ public final class GetKubernetesClusterResult {
     @CustomType.Builder
     public static final class Builder {
         private List<String> apiAllowedCidrs;
+        private GetKubernetesClusterAutoscaler autoscaler;
         private List<String> availableVersions;
         private String createdAt;
         private Boolean deletionProtection;
@@ -147,6 +153,7 @@ public final class GetKubernetesClusterResult {
         public Builder(GetKubernetesClusterResult defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.apiAllowedCidrs = defaults.apiAllowedCidrs;
+    	      this.autoscaler = defaults.autoscaler;
     	      this.availableVersions = defaults.availableVersions;
     	      this.createdAt = defaults.createdAt;
     	      this.deletionProtection = defaults.deletionProtection;
@@ -181,6 +188,14 @@ public final class GetKubernetesClusterResult {
         }
         public Builder apiAllowedCidrs(String... apiAllowedCidrs) {
             return apiAllowedCidrs(List.of(apiAllowedCidrs));
+        }
+        @CustomType.Setter
+        public Builder autoscaler(GetKubernetesClusterAutoscaler autoscaler) {
+            if (autoscaler == null) {
+              throw new MissingRequiredPropertyException("GetKubernetesClusterResult", "autoscaler");
+            }
+            this.autoscaler = autoscaler;
+            return this;
         }
         @CustomType.Setter
         public Builder availableVersions(List<String> availableVersions) {
@@ -373,6 +388,7 @@ public final class GetKubernetesClusterResult {
         public GetKubernetesClusterResult build() {
             final var _resultValue = new GetKubernetesClusterResult();
             _resultValue.apiAllowedCidrs = apiAllowedCidrs;
+            _resultValue.autoscaler = autoscaler;
             _resultValue.availableVersions = availableVersions;
             _resultValue.createdAt = createdAt;
             _resultValue.deletionProtection = deletionProtection;

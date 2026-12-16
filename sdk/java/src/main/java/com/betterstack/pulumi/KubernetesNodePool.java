@@ -13,10 +13,12 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
@@ -66,7 +68,7 @@ import javax.annotation.Nullable;
  * 
  * This object lives under a parent collection, so its parent is part of its address.
  * 
- * &gt; Workers are servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them.
+ * &gt; Workers are servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them. Each started hour of a worker is billed in full. On an autoscaled node pool, a worker the cluster doesn&#39;t need is removed near the end of an hour you already pay for.
  * 
  * ## Import
  * 
@@ -79,6 +81,20 @@ import javax.annotation.Nullable;
  */
 @ResourceType(type="betterstack:index/kubernetesNodePool:KubernetesNodePool")
 public class KubernetesNodePool extends com.pulumi.resources.CustomResource {
+    /**
+     * Whether the cluster changes the node pool&#39;s size for you, between `minNodes` and `maxNodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn&#39;t need. Defaults to false.
+     * 
+     */
+    @Export(name="autoscale", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> autoscale;
+
+    /**
+     * @return Whether the cluster changes the node pool&#39;s size for you, between `minNodes` and `maxNodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn&#39;t need. Defaults to false.
+     * 
+     */
+    public Output<Boolean> autoscale() {
+        return this.autoscale;
+    }
     /**
      * The ID of the Kubernetes cluster. Changing it replaces the resource.
      * 
@@ -108,6 +124,34 @@ public class KubernetesNodePool extends com.pulumi.resources.CustomResource {
         return this.labels;
     }
     /**
+     * The most workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it. Workers are billed as servers, so `maxNodes` limits what the node pool can cost. Accepts &#39;1&#39; to &#39;100&#39;. Required while `autoscale` is true. An autoscaled node pool counts as `maxNodes` workers toward the cluster&#39;s limit of 100.
+     * 
+     */
+    @Export(name="maxNodes", refs={Integer.class}, tree="[0]")
+    private Output</* @Nullable */ Integer> maxNodes;
+
+    /**
+     * @return The most workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it. Workers are billed as servers, so `maxNodes` limits what the node pool can cost. Accepts &#39;1&#39; to &#39;100&#39;. Required while `autoscale` is true. An autoscaled node pool counts as `maxNodes` workers toward the cluster&#39;s limit of 100.
+     * 
+     */
+    public Output<Optional<Integer>> maxNodes() {
+        return Codegen.optional(this.maxNodes);
+    }
+    /**
+     * The fewest workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it. Accepts &#39;0&#39; to `maxNodes`. Required while `autoscale` is true.
+     * 
+     */
+    @Export(name="minNodes", refs={Integer.class}, tree="[0]")
+    private Output</* @Nullable */ Integer> minNodes;
+
+    /**
+     * @return The fewest workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it. Accepts &#39;0&#39; to `maxNodes`. Required while `autoscale` is true.
+     * 
+     */
+    public Output<Optional<Integer>> minNodes() {
+        return Codegen.optional(this.minNodes);
+    }
+    /**
      * The node pool&#39;s name, unique among the cluster&#39;s node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
      * 
      */
@@ -122,14 +166,14 @@ public class KubernetesNodePool extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to &#39;1&#39;.
+     * How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `nodeCount` between `minNodes` and `maxNodes`. Defaults to &#39;1&#39;.
      * 
      */
     @Export(name="nodeCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> nodeCount;
 
     /**
-     * @return How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to &#39;1&#39;.
+     * @return How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `nodeCount` between `minNodes` and `maxNodes`. Defaults to &#39;1&#39;.
      * 
      */
     public Output<Integer> nodeCount() {

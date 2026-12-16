@@ -106,10 +106,13 @@ type apiBinding struct {
 	Resource string
 	TypeName string
 	IDKey    string
-	BaseURL  string
-	Auth     authScheme
-	Selector *tenantSelector
-	Envelope envelope
+	// IDPrefixes are the prefixes an id carries before its number when the API changes the prefix
+	// with the object's kind (an extracted metric's m- or g-): the number alone names the object.
+	IDPrefixes []string
+	BaseURL    string
+	Auth       authScheme
+	Selector   *tenantSelector
+	Envelope   envelope
 	// Fields the schema declares as sideloaded; nothing else is lifted out of a relationship map.
 	Relationships []string
 	Pagination    pagination
@@ -1516,7 +1519,35 @@ func (c *Client) FindInList(ctx context.Context, b *apiBinding, vars map[string]
 			return rec, true, nil
 		}
 	}
+	// An id whose prefix changed outside Terraform still names the same object by its number, when
+	// exactly one object has that number: two are an error, never a guess or a create.
+	if number, ok := idNumber(id, b.IDPrefixes); ok {
+		var match map[string]interface{}
+		for _, rec := range records {
+			if recID, found := rec[b.IDKey]; found {
+				if n, ok := idNumber(stringifyScalar(recID), b.IDPrefixes); ok && n == number {
+					if match != nil {
+						return nil, false, fmt.Errorf("%s matches more than one object by its number: import the object again by the ID the API lists now", id)
+					}
+					match = rec
+				}
+			}
+		}
+		if match != nil {
+			return match, true, nil
+		}
+	}
 	return nil, false, nil
+}
+
+// idNumber is the number after one of prefixes, or false when id has none of them.
+func idNumber(id string, prefixes []string) (string, bool) {
+	for _, p := range prefixes {
+		if n, ok := strings.CutPrefix(id, p); ok && n != "" && strings.Trim(n, "0123456789") == "" {
+			return n, true
+		}
+	}
+	return "", false
 }
 
 // idFromResponse extracts the created object's id, guarding against responses without one.

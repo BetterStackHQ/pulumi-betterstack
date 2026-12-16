@@ -7,6 +7,7 @@ import com.betterstack.pulumi.outputs.KubernetesClusterNodePoolNode;
 import com.betterstack.pulumi.outputs.KubernetesClusterNodePoolScaling;
 import com.betterstack.pulumi.outputs.KubernetesClusterNodePoolTaint;
 import com.pulumi.core.annotations.CustomType;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
@@ -17,6 +18,11 @@ import javax.annotation.Nullable;
 @CustomType
 public final class KubernetesClusterNodePool {
     /**
+     * @return Whether the cluster changes the node pool&#39;s size for you, between `minNodes` and `maxNodes`.
+     * 
+     */
+    private @Nullable Boolean autoscale;
+    /**
      * @return The node pool&#39;s ID, a UUID.
      * 
      */
@@ -26,6 +32,16 @@ public final class KubernetesClusterNodePool {
      * 
      */
     private @Nullable String labels;
+    /**
+     * @return The most workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it.
+     * 
+     */
+    private @Nullable Integer maxNodes;
+    /**
+     * @return The fewest workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it.
+     * 
+     */
+    private @Nullable Integer minNodes;
     /**
      * @return The node pool&#39;s name.
      * 
@@ -74,6 +90,13 @@ public final class KubernetesClusterNodePool {
 
     private KubernetesClusterNodePool() {}
     /**
+     * @return Whether the cluster changes the node pool&#39;s size for you, between `minNodes` and `maxNodes`.
+     * 
+     */
+    public Optional<Boolean> autoscale() {
+        return Optional.ofNullable(this.autoscale);
+    }
+    /**
      * @return The node pool&#39;s ID, a UUID.
      * 
      */
@@ -86,6 +109,20 @@ public final class KubernetesClusterNodePool {
      */
     public Optional<String> labels() {
         return Optional.ofNullable(this.labels);
+    }
+    /**
+     * @return The most workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it.
+     * 
+     */
+    public Optional<Integer> maxNodes() {
+        return Optional.ofNullable(this.maxNodes);
+    }
+    /**
+     * @return The fewest workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it.
+     * 
+     */
+    public Optional<Integer> minNodes() {
+        return Optional.ofNullable(this.minNodes);
     }
     /**
      * @return The node pool&#39;s name.
@@ -160,8 +197,11 @@ public final class KubernetesClusterNodePool {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable Boolean autoscale;
         private @Nullable String id;
         private @Nullable String labels;
+        private @Nullable Integer maxNodes;
+        private @Nullable Integer minNodes;
         private @Nullable String name;
         private @Nullable Integer nodeCount;
         private @Nullable List<KubernetesClusterNodePoolNode> nodes;
@@ -174,8 +214,11 @@ public final class KubernetesClusterNodePool {
         public Builder() {}
         public Builder(KubernetesClusterNodePool defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.autoscale = defaults.autoscale;
     	      this.id = defaults.id;
     	      this.labels = defaults.labels;
+    	      this.maxNodes = defaults.maxNodes;
+    	      this.minNodes = defaults.minNodes;
     	      this.name = defaults.name;
     	      this.nodeCount = defaults.nodeCount;
     	      this.nodes = defaults.nodes;
@@ -188,6 +231,12 @@ public final class KubernetesClusterNodePool {
         }
 
         @CustomType.Setter
+        public Builder autoscale(@Nullable Boolean autoscale) {
+
+            this.autoscale = autoscale;
+            return this;
+        }
+        @CustomType.Setter
         public Builder id(@Nullable String id) {
 
             this.id = id;
@@ -197,6 +246,18 @@ public final class KubernetesClusterNodePool {
         public Builder labels(@Nullable String labels) {
 
             this.labels = labels;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder maxNodes(@Nullable Integer maxNodes) {
+
+            this.maxNodes = maxNodes;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder minNodes(@Nullable Integer minNodes) {
+
+            this.minNodes = minNodes;
             return this;
         }
         @CustomType.Setter
@@ -261,8 +322,11 @@ public final class KubernetesClusterNodePool {
         }
         public KubernetesClusterNodePool build() {
             final var _resultValue = new KubernetesClusterNodePool();
+            _resultValue.autoscale = autoscale;
             _resultValue.id = id;
             _resultValue.labels = labels;
+            _resultValue.maxNodes = maxNodes;
+            _resultValue.minNodes = minNodes;
             _resultValue.name = name;
             _resultValue.nodeCount = nodeCount;
             _resultValue.nodes = nodes;

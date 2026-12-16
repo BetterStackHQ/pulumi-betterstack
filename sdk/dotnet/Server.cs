@@ -230,7 +230,7 @@ namespace Pulumi.BetterStack
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `CloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
+        /// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `CloudflareRecords`. Cloudflare connects to the server over HTTP on port 80, so redirecting this name to HTTPS on the server causes a redirect loop. An update adds or removes the subdomain. Defaults to true.
         /// </summary>
         [Output("subdomain")]
         public Output<bool> Subdomain { get; private set; } = null!;
@@ -437,7 +437,7 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
-        /// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `CloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
+        /// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `CloudflareRecords`. Cloudflare connects to the server over HTTP on port 80, so redirecting this name to HTTPS on the server causes a redirect loop. An update adds or removes the subdomain. Defaults to true.
         /// </summary>
         [Input("subdomain")]
         public Input<bool>? Subdomain { get; set; }
@@ -689,7 +689,7 @@ namespace Pulumi.BetterStack
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `CloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
+        /// Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `CloudflareRecords`. Cloudflare connects to the server over HTTP on port 80, so redirecting this name to HTTPS on the server causes a redirect loop. An update adds or removes the subdomain. Defaults to true.
         /// </summary>
         [Input("subdomain")]
         public Input<bool>? Subdomain { get; set; }

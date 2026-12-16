@@ -1564,7 +1564,7 @@ export interface DashboardChartSettings {
      */
     sampling?: pulumi.Input<number | undefined>;
     /**
-     * Color of each series, keyed by its `seriesName`, as a hex color such as `#22c55e`.
+     * Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `seriesName`, as a hex color such as `#22c55e`.
      */
     seriesColors?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
@@ -2367,7 +2367,7 @@ export interface ExplorationChartSettings {
      */
     sampling?: pulumi.Input<number | undefined>;
     /**
-     * Color of each series, keyed by its `seriesName`, as a hex color such as `#22c55e`.
+     * Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `seriesName`, as a hex color such as `#22c55e`.
      */
     seriesColors?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
@@ -4645,6 +4645,17 @@ export interface KafkaUserSummaryPrivilege {
     topicPattern?: pulumi.Input<string | undefined>;
 }
 
+export interface KubernetesClusterAutoscaler {
+    /**
+     * When autoscaling last worked, or null when it hasn't worked yet.
+     */
+    lastSeenAt?: pulumi.Input<string | undefined>;
+    /**
+     * What autoscaling is doing for the cluster. 'off': No node pool of the cluster has `autoscale` on. 'active': The cluster adds and removes workers in each node pool that has `autoscale` on. 'paused': Autoscaling is on hold while we create, upgrade, update or restore the cluster, or while we have a lock on one of its servers. Each node pool keeps its size. 'unavailable': Autoscaling stopped working, and we're repairing it. Each node pool keeps its size.
+     */
+    status?: pulumi.Input<string | undefined>;
+}
+
 export interface KubernetesClusterEndpoint {
     /**
      * The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs.
@@ -4662,6 +4673,10 @@ export interface KubernetesClusterEndpoint {
 
 export interface KubernetesClusterNodePool {
     /**
+     * Whether the cluster changes the node pool's size for you, between `minNodes` and `maxNodes`.
+     */
+    autoscale?: pulumi.Input<boolean | undefined>;
+    /**
      * The node pool's ID, a UUID.
      */
     id?: pulumi.Input<string | undefined>;
@@ -4669,6 +4684,14 @@ export interface KubernetesClusterNodePool {
      * The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().
      */
     labels?: pulumi.Input<string | undefined>;
+    /**
+     * The most workers the node pool can have while `autoscale` is true, or null when you haven't set it.
+     */
+    maxNodes?: pulumi.Input<number | undefined>;
+    /**
+     * The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it.
+     */
+    minNodes?: pulumi.Input<number | undefined>;
     /**
      * The node pool's name.
      */
@@ -4770,7 +4793,7 @@ export interface KubernetesClusterNodePoolTaint {
 
 export interface KubernetesNodePoolNode {
     /**
-     * The worker's ID. Use it to recycle the worker.
+     * The worker's ID. Use it to recycle or remove the worker.
      */
     id?: pulumi.Input<string | undefined>;
     /**
@@ -5772,7 +5795,7 @@ export interface StatusPageSectionResource {
      */
     id?: pulumi.Input<string | undefined>;
     /**
-     * When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
+     * Which incidents, past and open, mark this resource degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every incident of the resource marks it degraded. 'incident_matching_metadata': An incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
      */
     markAsDegradedFor?: pulumi.Input<string | undefined>;
     /**
@@ -5780,7 +5803,7 @@ export interface StatusPageSectionResource {
      */
     markAsDegradedMetadataRule?: pulumi.Input<inputs.StatusPageSectionResourceMarkAsDegradedMetadataRule | undefined>;
     /**
-     * When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
+     * Which incidents, past and open, mark this resource down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every incident of the resource marks it down. 'incident_matching_metadata': An incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
      */
     markAsDownFor?: pulumi.Input<string | undefined>;
     /**

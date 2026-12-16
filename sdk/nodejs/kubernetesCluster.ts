@@ -78,6 +78,10 @@ export class KubernetesCluster extends pulumi.CustomResource {
      */
     declare public readonly apiAllowedCidrs: pulumi.Output<string[]>;
     /**
+     * The state of autoscaling for the cluster. To turn autoscaling on, set `autoscale`, `minNodes` and `maxNodes` on a node pool.
+     */
+    declare public /*out*/ readonly autoscaler: pulumi.Output<outputs.KubernetesClusterAutoscaler>;
+    /**
      * The versions you can upgrade the cluster to now. Holds the next minor version once we offer it.
      */
     declare public /*out*/ readonly availableVersions: pulumi.Output<string[]>;
@@ -176,6 +180,7 @@ export class KubernetesCluster extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as KubernetesClusterState | undefined;
             resourceInputs["apiAllowedCidrs"] = state?.apiAllowedCidrs;
+            resourceInputs["autoscaler"] = state?.autoscaler;
             resourceInputs["availableVersions"] = state?.availableVersions;
             resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["deletionProtection"] = state?.deletionProtection;
@@ -212,6 +217,7 @@ export class KubernetesCluster extends pulumi.CustomResource {
             resourceInputs["serviceCidr"] = args?.serviceCidr;
             resourceInputs["teamId"] = args?.teamId;
             resourceInputs["version"] = args?.version;
+            resourceInputs["autoscaler"] = undefined /*out*/;
             resourceInputs["availableVersions"] = undefined /*out*/;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["endpoint"] = undefined /*out*/;
@@ -238,6 +244,10 @@ export interface KubernetesClusterState {
      * The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs. Responses show the current ranges under `endpoint`. Defaults to `["0.0.0.0/0", "::/0"]`. Better Stack never returns it, so Pulumi keeps the value you set.
      */
     apiAllowedCidrs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The state of autoscaling for the cluster. To turn autoscaling on, set `autoscale`, `minNodes` and `maxNodes` on a node pool.
+     */
+    autoscaler?: pulumi.Input<inputs.KubernetesClusterAutoscaler | undefined>;
     /**
      * The versions you can upgrade the cluster to now. Holds the next minor version once we offer it.
      */

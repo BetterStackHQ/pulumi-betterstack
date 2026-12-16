@@ -403,6 +403,47 @@ func TestListFollowsTheDeclaredPagination(t *testing.T) {
 	}
 }
 
+// An id whose prefix the API changed with the object's kind (an extracted metric's m- and g-) still
+// finds the object by its number, and an exact match wins over a number match.
+func TestFindInListMatchesAnIDByItsNumberWhenItsPrefixChanged(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Write([]byte(`{"data":[{"id":"m-7","attributes":{"name":"a"}},{"id":"g-8","attributes":{"name":"b"}},{"id":"m-8","attributes":{"name":"c"}}],"pagination":{"next":null}}`))
+	}))
+	defer srv.Close()
+	b := testBinding(srv.URL, flatWrites)
+	find := func(b *apiBinding, id string) (string, bool) {
+		rec, found, err := testClient(srv.URL).FindInList(context.Background(), b, map[string]string{}, id, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		name, _ := rec["name"].(string)
+		return name, found
+	}
+	if _, found := find(b, "g-7"); found {
+		t.Fatal("a binding without IDPrefixes matched g-7 to m-7")
+	}
+	b.IDPrefixes = []string{"m-", "g-"}
+	if name, found := find(b, "g-7"); !found || name != "a" {
+		t.Fatalf("g-7 should find m-7, got %q %v", name, found)
+	}
+	if name, found := find(b, "g-8"); !found || name != "b" {
+		t.Fatalf("g-8 should find g-8 itself, got %q %v", name, found)
+	}
+	for _, id := range []string{"g-9", "7", "x-7", "g-", "g-7a"} {
+		if _, found := find(b, id); found {
+			t.Fatalf("%s matched", id)
+		}
+	}
+	// A number two listed objects share is an error, never a pick.
+	if _, _, err := testClient(srv.URL).FindInList(context.Background(), b, map[string]string{}, "x-8", nil); err != nil {
+		t.Fatalf("an id without a known prefix is not a number match: %v", err)
+	}
+	b.IDPrefixes = []string{"m-", "g-", "x-"}
+	if _, found, err := testClient(srv.URL).FindInList(context.Background(), b, map[string]string{}, "x-8", nil); err == nil || found {
+		t.Fatalf("x-8 matches g-8 and m-8 and must be an error, got found=%v err=%v", found, err)
+	}
+}
+
 // Numbered pages: the provider asks for the most per page, reads until it has the total, whatever
 // page size the API answers with, and refuses a list it can't know is whole.
 func TestListReadsNumberedPagesToTheTotal(t *testing.T) {

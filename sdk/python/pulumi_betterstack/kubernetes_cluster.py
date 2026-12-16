@@ -190,6 +190,7 @@ class KubernetesClusterArgs:
 class _KubernetesClusterState:
     def __init__(__self__, *,
                  api_allowed_cidrs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 autoscaler: pulumi.Input[Optional['KubernetesClusterAutoscalerArgs']] = None,
                  available_versions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -215,6 +216,7 @@ class _KubernetesClusterState:
         Input properties used for looking up and filtering KubernetesCluster resources.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] api_allowed_cidrs: The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs. Responses show the current ranges under `endpoint`. Defaults to `["0.0.0.0/0", "::/0"]`. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input['KubernetesClusterAutoscalerArgs'] autoscaler: The state of autoscaling for the cluster. To turn autoscaling on, set `autoscale`, `min_nodes` and `max_nodes` on a node pool.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] available_versions: The versions you can upgrade the cluster to now. Holds the next minor version once we offer it.
         :param pulumi.Input[_builtins.str] created_at: When the cluster was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this kubernetes cluster is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
@@ -239,6 +241,8 @@ class _KubernetesClusterState:
         """
         if api_allowed_cidrs is not None:
             pulumi.set(__self__, "api_allowed_cidrs", api_allowed_cidrs)
+        if autoscaler is not None:
+            pulumi.set(__self__, "autoscaler", autoscaler)
         if available_versions is not None:
             pulumi.set(__self__, "available_versions", available_versions)
         if created_at is not None:
@@ -293,6 +297,18 @@ class _KubernetesClusterState:
     @api_allowed_cidrs.setter
     def api_allowed_cidrs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "api_allowed_cidrs", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def autoscaler(self) -> pulumi.Input[Optional['KubernetesClusterAutoscalerArgs']]:
+        """
+        The state of autoscaling for the cluster. To turn autoscaling on, set `autoscale`, `min_nodes` and `max_nodes` on a node pool.
+        """
+        return pulumi.get(self, "autoscaler")
+
+    @autoscaler.setter
+    def autoscaler(self, value: pulumi.Input[Optional['KubernetesClusterAutoscalerArgs']]):
+        pulumi.set(self, "autoscaler", value)
 
     @_builtins.property
     @pulumi.getter(name="availableVersions")
@@ -683,6 +699,7 @@ class KubernetesCluster(pulumi.CustomResource):
             __props__.__dict__["service_cidr"] = service_cidr
             __props__.__dict__["team_id"] = team_id
             __props__.__dict__["version"] = version
+            __props__.__dict__["autoscaler"] = None
             __props__.__dict__["available_versions"] = None
             __props__.__dict__["created_at"] = None
             __props__.__dict__["endpoint"] = None
@@ -706,6 +723,7 @@ class KubernetesCluster(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             api_allowed_cidrs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            autoscaler: pulumi.Input[Optional[Union['KubernetesClusterAutoscalerArgs', 'KubernetesClusterAutoscalerArgsDict', 'outputs.KubernetesClusterAutoscaler']]] = None,
             available_versions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -735,6 +753,7 @@ class KubernetesCluster(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] api_allowed_cidrs: The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs. Responses show the current ranges under `endpoint`. Defaults to `["0.0.0.0/0", "::/0"]`. Better Stack never returns it, so Pulumi keeps the value you set.
+        :param pulumi.Input[Union['KubernetesClusterAutoscalerArgs', 'KubernetesClusterAutoscalerArgsDict', 'outputs.KubernetesClusterAutoscaler']] autoscaler: The state of autoscaling for the cluster. To turn autoscaling on, set `autoscale`, `min_nodes` and `max_nodes` on a node pool.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] available_versions: The versions you can upgrade the cluster to now. Holds the next minor version once we offer it.
         :param pulumi.Input[_builtins.str] created_at: When the cluster was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this kubernetes cluster is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
@@ -762,6 +781,7 @@ class KubernetesCluster(pulumi.CustomResource):
         __props__ = _KubernetesClusterState.__new__(_KubernetesClusterState)
 
         __props__.__dict__["api_allowed_cidrs"] = api_allowed_cidrs
+        __props__.__dict__["autoscaler"] = autoscaler
         __props__.__dict__["available_versions"] = available_versions
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["deletion_protection"] = deletion_protection
@@ -789,6 +809,7 @@ class KubernetesCluster(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             api_allowed_cidrs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            autoscaler: pulumi.Input[Optional[Union['KubernetesClusterAutoscalerArgs', 'KubernetesClusterAutoscalerArgsDict', 'outputs.KubernetesClusterAutoscaler']]] = None,
             available_versions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             deletion_protection: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -812,6 +833,7 @@ class KubernetesCluster(pulumi.CustomResource):
             version: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["apiAllowedCidrs"] = api_allowed_cidrs
+        __props__["autoscaler"] = autoscaler
         __props__["availableVersions"] = available_versions
         __props__["createdAt"] = created_at
         __props__["deletionProtection"] = deletion_protection
@@ -842,6 +864,14 @@ class KubernetesCluster(pulumi.CustomResource):
         The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs. Responses show the current ranges under `endpoint`. Defaults to `["0.0.0.0/0", "::/0"]`. Better Stack never returns it, so Pulumi keeps the value you set.
         """
         return pulumi.get(self, "api_allowed_cidrs")
+
+    @_builtins.property
+    @pulumi.getter
+    def autoscaler(self) -> pulumi.Output['outputs.KubernetesClusterAutoscaler']:
+        """
+        The state of autoscaling for the cluster. To turn autoscaling on, set `autoscale`, `min_nodes` and `max_nodes` on a node pool.
+        """
+        return pulumi.get(self, "autoscaler")
 
     @_builtins.property
     @pulumi.getter(name="availableVersions")

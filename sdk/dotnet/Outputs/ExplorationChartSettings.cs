@@ -162,7 +162,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly int? Sampling;
         /// <summary>
-        /// Color of each series, keyed by its `SeriesName`, as a hex color such as `#22c55e`.
+        /// Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `SeriesName`, as a hex color such as `#22c55e`.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? SeriesColors;
         /// <summary>

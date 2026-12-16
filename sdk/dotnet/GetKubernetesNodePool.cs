@@ -133,6 +133,10 @@ namespace Pulumi.BetterStack
     public sealed class GetKubernetesNodePoolResult
     {
         /// <summary>
+        /// Whether the cluster changes the node pool's size for you, between `MinNodes` and `MaxNodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need.
+        /// </summary>
+        public readonly bool Autoscale;
+        /// <summary>
         /// The node pool's ID, a UUID.
         /// </summary>
         public readonly string Id;
@@ -145,11 +149,19 @@ namespace Pulumi.BetterStack
         /// </summary>
         public readonly ImmutableDictionary<string, string> Labels;
         /// <summary>
+        /// The most workers the node pool can have while `Autoscale` is true, or null when you haven't set it. Workers are billed as servers, so `MaxNodes` limits what the node pool can cost.
+        /// </summary>
+        public readonly int MaxNodes;
+        /// <summary>
+        /// The fewest workers the node pool can have while `Autoscale` is true, or null when you haven't set it.
+        /// </summary>
+        public readonly int MinNodes;
+        /// <summary>
         /// The node pool's name, unique among the cluster's node pools.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `Nodes` lists the workers the node pool has now.
+        /// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `Nodes` lists the workers the node pool has now. While `Autoscale` is true, the cluster changes `NodeCount` between `MinNodes` and `MaxNodes`.
         /// </summary>
         public readonly int NodeCount;
         /// <summary>
@@ -183,11 +195,17 @@ namespace Pulumi.BetterStack
 
         [OutputConstructor]
         private GetKubernetesNodePoolResult(
+            bool autoscale,
+
             string id,
 
             string kubernetesClusterId,
 
             ImmutableDictionary<string, string> labels,
+
+            int maxNodes,
+
+            int minNodes,
 
             string name,
 
@@ -207,9 +225,12 @@ namespace Pulumi.BetterStack
 
             ImmutableArray<Outputs.GetKubernetesNodePoolTaintResult> taints)
         {
+            Autoscale = autoscale;
             Id = id;
             KubernetesClusterId = kubernetesClusterId;
             Labels = labels;
+            MaxNodes = maxNodes;
+            MinNodes = minNodes;
             Name = name;
             NodeCount = nodeCount;
             Nodes = nodes;

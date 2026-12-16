@@ -463,14 +463,14 @@ public class Server extends com.pulumi.resources.CustomResource {
         return this.status;
     }
     /**
-     * Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain&#39;s records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
+     * Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain&#39;s records are in `cloudflareRecords`. Cloudflare connects to the server over HTTP on port 80, so redirecting this name to HTTPS on the server causes a redirect loop. An update adds or removes the subdomain. Defaults to true.
      * 
      */
     @Export(name="subdomain", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> subdomain;
 
     /**
-     * @return Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain&#39;s records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
+     * @return Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain&#39;s records are in `cloudflareRecords`. Cloudflare connects to the server over HTTP on port 80, so redirecting this name to HTTPS on the server causes a redirect loop. An update adds or removes the subdomain. Defaults to true.
      * 
      */
     public Output<Boolean> subdomain() {

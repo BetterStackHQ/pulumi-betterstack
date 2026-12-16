@@ -334,7 +334,7 @@ Read-Only:
 - `stacking` (String) How series are stacked. Usually `dont_stack`, `stack` or `stack_to_100`.
 - `orientation` (String) Direction of the bars on a bar chart. Usually `vertical` or `horizontal`.
 - `legend` (String) Where the legend is shown. Usually `hidden`, `shown_below`, `shown_below_with_statistics` or `shown_right`.
-- `series_colors` (Map of String) Color of each series, keyed by its `series_name`, as a hex color such as `#22c55e`.
+- `series_colors` (Map of String) Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `series_name`, as a hex color such as `#22c55e`.
 - `series_order` (List of String) Order the series are shown in, by name.
 - `show_previous_period` (Boolean) Whether a line chart also shows the previous period.
 - `color_mode` (String) How a number chart colors its value. Usually `auto`, `high_green`, `high_red` or `specific_words`.

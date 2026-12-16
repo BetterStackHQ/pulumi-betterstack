@@ -130,6 +130,7 @@ namespace Pulumi.BetterStack
     public sealed class GetKubernetesClusterResult
     {
         public readonly ImmutableArray<string> ApiAllowedCidrs;
+        public readonly Outputs.GetKubernetesClusterAutoscalerResult Autoscaler;
         public readonly ImmutableArray<string> AvailableVersions;
         public readonly string CreatedAt;
         public readonly bool DeletionProtection;
@@ -156,6 +157,8 @@ namespace Pulumi.BetterStack
         [OutputConstructor]
         private GetKubernetesClusterResult(
             ImmutableArray<string> apiAllowedCidrs,
+
+            Outputs.GetKubernetesClusterAutoscalerResult autoscaler,
 
             ImmutableArray<string> availableVersions,
 
@@ -202,6 +205,7 @@ namespace Pulumi.BetterStack
             string version)
         {
             ApiAllowedCidrs = apiAllowedCidrs;
+            Autoscaler = autoscaler;
             AvailableVersions = availableVersions;
             CreatedAt = createdAt;
             DeletionProtection = deletionProtection;

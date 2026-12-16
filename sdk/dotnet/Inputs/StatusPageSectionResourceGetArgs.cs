@@ -37,7 +37,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<string>? Id { get; set; }
 
         /// <summary>
-        /// When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `MarkAsDegradedMetadataRule`.
+        /// Which incidents, past and open, mark this resource degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every incident of the resource marks it degraded. 'incident_matching_metadata': An incident marks the resource degraded when its metadata matches `MarkAsDegradedMetadataRule`.
         /// </summary>
         [Input("markAsDegradedFor")]
         public Input<string>? MarkAsDegradedFor { get; set; }
@@ -49,7 +49,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<Inputs.StatusPageSectionResourceMarkAsDegradedMetadataRuleGetArgs>? MarkAsDegradedMetadataRule { get; set; }
 
         /// <summary>
-        /// When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `MarkAsDownMetadataRule`.
+        /// Which incidents, past and open, mark this resource down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every incident of the resource marks it down. 'incident_matching_metadata': An incident marks the resource down when its metadata matches `MarkAsDownMetadataRule`.
         /// </summary>
         [Input("markAsDownFor")]
         public Input<string>? MarkAsDownFor { get; set; }

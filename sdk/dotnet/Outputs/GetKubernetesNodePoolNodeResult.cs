@@ -14,7 +14,7 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class GetKubernetesNodePoolNodeResult
     {
         /// <summary>
-        /// The worker's ID. Use it to recycle the worker.
+        /// The worker's ID. Use it to recycle or remove the worker.
         /// </summary>
         public readonly string Id;
         /// <summary>

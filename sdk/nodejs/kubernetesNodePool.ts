@@ -29,7 +29,7 @@ import * as utilities from "./utilities";
  *
  * This object lives under a parent collection, so its parent is part of its address.
  *
- * > Workers are servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them.
+ * > Workers are servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them. Each started hour of a worker is billed in full. On an autoscaled node pool, a worker the cluster doesn't need is removed near the end of an hour you already pay for.
  *
  * ## Import
  *
@@ -79,6 +79,10 @@ export class KubernetesNodePool extends pulumi.CustomResource {
     }
 
     /**
+     * Whether the cluster changes the node pool's size for you, between `minNodes` and `maxNodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need. Defaults to false.
+     */
+    declare public readonly autoscale: pulumi.Output<boolean>;
+    /**
      * The ID of the Kubernetes cluster. Changing it replaces the resource.
      */
     declare public readonly kubernetesClusterId: pulumi.Output<string>;
@@ -87,11 +91,19 @@ export class KubernetesNodePool extends pulumi.CustomResource {
      */
     declare public readonly labels: pulumi.Output<{[key: string]: string}>;
     /**
+     * The most workers the node pool can have while `autoscale` is true, or null when you haven't set it. Workers are billed as servers, so `maxNodes` limits what the node pool can cost. Accepts '1' to '100'. Required while `autoscale` is true. An autoscaled node pool counts as `maxNodes` workers toward the cluster's limit of 100.
+     */
+    declare public readonly maxNodes: pulumi.Output<number | undefined>;
+    /**
+     * The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it. Accepts '0' to `maxNodes`. Required while `autoscale` is true.
+     */
+    declare public readonly minNodes: pulumi.Output<number | undefined>;
+    /**
      * The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
+     * How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `nodeCount` between `minNodes` and `maxNodes`. Defaults to '1'.
      */
     declare public readonly nodeCount: pulumi.Output<number>;
     /**
@@ -136,8 +148,11 @@ export class KubernetesNodePool extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as KubernetesNodePoolState | undefined;
+            resourceInputs["autoscale"] = state?.autoscale;
             resourceInputs["kubernetesClusterId"] = state?.kubernetesClusterId;
             resourceInputs["labels"] = state?.labels;
+            resourceInputs["maxNodes"] = state?.maxNodes;
+            resourceInputs["minNodes"] = state?.minNodes;
             resourceInputs["name"] = state?.name;
             resourceInputs["nodeCount"] = state?.nodeCount;
             resourceInputs["nodes"] = state?.nodes;
@@ -158,8 +173,11 @@ export class KubernetesNodePool extends pulumi.CustomResource {
             if (args?.serverType === undefined && !opts.urn) {
                 throw new Error("Missing required property 'serverType'");
             }
+            resourceInputs["autoscale"] = args?.autoscale;
             resourceInputs["kubernetesClusterId"] = args?.kubernetesClusterId;
             resourceInputs["labels"] = args?.labels;
+            resourceInputs["maxNodes"] = args?.maxNodes;
+            resourceInputs["minNodes"] = args?.minNodes;
             resourceInputs["name"] = args?.name;
             resourceInputs["nodeCount"] = args?.nodeCount;
             resourceInputs["serverType"] = args?.serverType;
@@ -180,6 +198,10 @@ export class KubernetesNodePool extends pulumi.CustomResource {
  */
 export interface KubernetesNodePoolState {
     /**
+     * Whether the cluster changes the node pool's size for you, between `minNodes` and `maxNodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need. Defaults to false.
+     */
+    autoscale?: pulumi.Input<boolean | undefined>;
+    /**
      * The ID of the Kubernetes cluster. Changing it replaces the resource.
      */
     kubernetesClusterId?: pulumi.Input<string | undefined>;
@@ -188,11 +210,19 @@ export interface KubernetesNodePoolState {
      */
     labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
+     * The most workers the node pool can have while `autoscale` is true, or null when you haven't set it. Workers are billed as servers, so `maxNodes` limits what the node pool can cost. Accepts '1' to '100'. Required while `autoscale` is true. An autoscaled node pool counts as `maxNodes` workers toward the cluster's limit of 100.
+     */
+    maxNodes?: pulumi.Input<number | undefined>;
+    /**
+     * The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it. Accepts '0' to `maxNodes`. Required while `autoscale` is true.
+     */
+    minNodes?: pulumi.Input<number | undefined>;
+    /**
      * The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
+     * How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `nodeCount` between `minNodes` and `maxNodes`. Defaults to '1'.
      */
     nodeCount?: pulumi.Input<number | undefined>;
     /**
@@ -230,6 +260,10 @@ export interface KubernetesNodePoolState {
  */
 export interface KubernetesNodePoolArgs {
     /**
+     * Whether the cluster changes the node pool's size for you, between `minNodes` and `maxNodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need. Defaults to false.
+     */
+    autoscale?: pulumi.Input<boolean | undefined>;
+    /**
      * The ID of the Kubernetes cluster. Changing it replaces the resource.
      */
     kubernetesClusterId: pulumi.Input<string>;
@@ -238,11 +272,19 @@ export interface KubernetesNodePoolArgs {
      */
     labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
+     * The most workers the node pool can have while `autoscale` is true, or null when you haven't set it. Workers are billed as servers, so `maxNodes` limits what the node pool can cost. Accepts '1' to '100'. Required while `autoscale` is true. An autoscaled node pool counts as `maxNodes` workers toward the cluster's limit of 100.
+     */
+    maxNodes?: pulumi.Input<number | undefined>;
+    /**
+     * The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it. Accepts '0' to `maxNodes`. Required while `autoscale` is true.
+     */
+    minNodes?: pulumi.Input<number | undefined>;
+    /**
      * The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
      */
     name: pulumi.Input<string>;
     /**
-     * How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
+     * How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `nodeCount` between `minNodes` and `maxNodes`. Defaults to '1'.
      */
     nodeCount?: pulumi.Input<number | undefined>;
     /**

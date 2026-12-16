@@ -57,6 +57,8 @@ type KubernetesCluster struct {
 
 	// The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs. Responses show the current ranges under `endpoint`. Defaults to `["0.0.0.0/0", "::/0"]`. Better Stack never returns it, so Pulumi keeps the value you set.
 	ApiAllowedCidrs pulumi.StringArrayOutput `pulumi:"apiAllowedCidrs"`
+	// The state of autoscaling for the cluster. To turn autoscaling on, set `autoscale`, `minNodes` and `maxNodes` on a node pool.
+	Autoscaler KubernetesClusterAutoscalerOutput `pulumi:"autoscaler"`
 	// The versions you can upgrade the cluster to now. Holds the next minor version once we offer it.
 	AvailableVersions pulumi.StringArrayOutput `pulumi:"availableVersions"`
 	// When the cluster was created.
@@ -136,6 +138,8 @@ func GetKubernetesCluster(ctx *pulumi.Context,
 type kubernetesClusterState struct {
 	// The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs. Responses show the current ranges under `endpoint`. Defaults to `["0.0.0.0/0", "::/0"]`. Better Stack never returns it, so Pulumi keeps the value you set.
 	ApiAllowedCidrs []string `pulumi:"apiAllowedCidrs"`
+	// The state of autoscaling for the cluster. To turn autoscaling on, set `autoscale`, `minNodes` and `maxNodes` on a node pool.
+	Autoscaler *KubernetesClusterAutoscaler `pulumi:"autoscaler"`
 	// The versions you can upgrade the cluster to now. Holds the next minor version once we offer it.
 	AvailableVersions []string `pulumi:"availableVersions"`
 	// When the cluster was created.
@@ -183,6 +187,8 @@ type kubernetesClusterState struct {
 type KubernetesClusterState struct {
 	// The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs. Responses show the current ranges under `endpoint`. Defaults to `["0.0.0.0/0", "::/0"]`. Better Stack never returns it, so Pulumi keeps the value you set.
 	ApiAllowedCidrs pulumi.StringArrayInput
+	// The state of autoscaling for the cluster. To turn autoscaling on, set `autoscale`, `minNodes` and `maxNodes` on a node pool.
+	Autoscaler KubernetesClusterAutoscalerPtrInput
 	// The versions you can upgrade the cluster to now. Holds the next minor version once we offer it.
 	AvailableVersions pulumi.StringArrayInput
 	// When the cluster was created.
@@ -374,6 +380,11 @@ func (o KubernetesClusterOutput) ToKubernetesClusterOutputWithContext(ctx contex
 // The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs. Responses show the current ranges under `endpoint`. Defaults to `["0.0.0.0/0", "::/0"]`. Better Stack never returns it, so Pulumi keeps the value you set.
 func (o KubernetesClusterOutput) ApiAllowedCidrs() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringArrayOutput { return v.ApiAllowedCidrs }).(pulumi.StringArrayOutput)
+}
+
+// The state of autoscaling for the cluster. To turn autoscaling on, set `autoscale`, `minNodes` and `maxNodes` on a node pool.
+func (o KubernetesClusterOutput) Autoscaler() KubernetesClusterAutoscalerOutput {
+	return o.ApplyT(func(v *KubernetesCluster) KubernetesClusterAutoscalerOutput { return v.Autoscaler }).(KubernetesClusterAutoscalerOutput)
 }
 
 // The versions you can upgrade the cluster to now. Holds the next minor version once we offer it.

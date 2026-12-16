@@ -205,7 +205,7 @@ public final class GetExplorationChartSettings {
      */
     private Integer sampling;
     /**
-     * @return Color of each series, keyed by its `seriesName`, as a hex color such as `#22c55e`.
+     * @return Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `seriesName`, as a hex color such as `#22c55e`.
      * 
      */
     private Map<String,String> seriesColors;
@@ -581,7 +581,7 @@ public final class GetExplorationChartSettings {
         return this.sampling;
     }
     /**
-     * @return Color of each series, keyed by its `seriesName`, as a hex color such as `#22c55e`.
+     * @return Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `seriesName`, as a hex color such as `#22c55e`.
      * 
      */
     public Map<String,String> seriesColors() {

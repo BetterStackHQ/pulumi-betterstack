@@ -24,7 +24,10 @@ class KubernetesNodePoolArgs:
                  kubernetes_cluster_id: pulumi.Input[_builtins.str],
                  name: pulumi.Input[_builtins.str],
                  server_type: pulumi.Input[_builtins.str],
+                 autoscale: pulumi.Input[Optional[_builtins.bool]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 max_nodes: pulumi.Input[Optional[_builtins.int]] = None,
+                 min_nodes: pulumi.Input[Optional[_builtins.int]] = None,
                  node_count: pulumi.Input[Optional[_builtins.int]] = None,
                  taints: pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesNodePoolTaintArgs']]]] = None):
         """
@@ -33,15 +36,24 @@ class KubernetesNodePoolArgs:
         :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the Kubernetes cluster. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] name: The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
         :param pulumi.Input[_builtins.str] server_type: The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
+        :param pulumi.Input[_builtins.bool] autoscale: Whether the cluster changes the node pool's size for you, between `min_nodes` and `max_nodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need. Defaults to false.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
-        :param pulumi.Input[_builtins.int] node_count: How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
+        :param pulumi.Input[_builtins.int] max_nodes: The most workers the node pool can have while `autoscale` is true, or null when you haven't set it. Workers are billed as servers, so `max_nodes` limits what the node pool can cost. Accepts '1' to '100'. Required while `autoscale` is true. An autoscaled node pool counts as `max_nodes` workers toward the cluster's limit of 100.
+        :param pulumi.Input[_builtins.int] min_nodes: The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it. Accepts '0' to `max_nodes`. Required while `autoscale` is true.
+        :param pulumi.Input[_builtins.int] node_count: How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `node_count` between `min_nodes` and `max_nodes`. Defaults to '1'.
         :param pulumi.Input[Sequence[pulumi.Input['KubernetesNodePoolTaintArgs']]] taints: The Kubernetes taints of the workers, or an empty list when there are none.
         """
         pulumi.set(__self__, "kubernetes_cluster_id", kubernetes_cluster_id)
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "server_type", server_type)
+        if autoscale is not None:
+            pulumi.set(__self__, "autoscale", autoscale)
         if labels is not None:
             pulumi.set(__self__, "labels", labels)
+        if max_nodes is not None:
+            pulumi.set(__self__, "max_nodes", max_nodes)
+        if min_nodes is not None:
+            pulumi.set(__self__, "min_nodes", min_nodes)
         if node_count is not None:
             pulumi.set(__self__, "node_count", node_count)
         if taints is not None:
@@ -85,6 +97,18 @@ class KubernetesNodePoolArgs:
 
     @_builtins.property
     @pulumi.getter
+    def autoscale(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the cluster changes the node pool's size for you, between `min_nodes` and `max_nodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need. Defaults to false.
+        """
+        return pulumi.get(self, "autoscale")
+
+    @autoscale.setter
+    def autoscale(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "autoscale", value)
+
+    @_builtins.property
+    @pulumi.getter
     def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
@@ -96,10 +120,34 @@ class KubernetesNodePoolArgs:
         pulumi.set(self, "labels", value)
 
     @_builtins.property
+    @pulumi.getter(name="maxNodes")
+    def max_nodes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The most workers the node pool can have while `autoscale` is true, or null when you haven't set it. Workers are billed as servers, so `max_nodes` limits what the node pool can cost. Accepts '1' to '100'. Required while `autoscale` is true. An autoscaled node pool counts as `max_nodes` workers toward the cluster's limit of 100.
+        """
+        return pulumi.get(self, "max_nodes")
+
+    @max_nodes.setter
+    def max_nodes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_nodes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="minNodes")
+    def min_nodes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it. Accepts '0' to `max_nodes`. Required while `autoscale` is true.
+        """
+        return pulumi.get(self, "min_nodes")
+
+    @min_nodes.setter
+    def min_nodes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "min_nodes", value)
+
+    @_builtins.property
     @pulumi.getter(name="nodeCount")
     def node_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
+        How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `node_count` between `min_nodes` and `max_nodes`. Defaults to '1'.
         """
         return pulumi.get(self, "node_count")
 
@@ -123,8 +171,11 @@ class KubernetesNodePoolArgs:
 @pulumi.input_type
 class _KubernetesNodePoolState:
     def __init__(__self__, *,
+                 autoscale: pulumi.Input[Optional[_builtins.bool]] = None,
                  kubernetes_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 max_nodes: pulumi.Input[Optional[_builtins.int]] = None,
+                 min_nodes: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  node_count: pulumi.Input[Optional[_builtins.int]] = None,
                  nodes: pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesNodePoolNodeArgs']]]] = None,
@@ -137,10 +188,13 @@ class _KubernetesNodePoolState:
         """
         Input properties used for looking up and filtering KubernetesNodePool resources.
 
+        :param pulumi.Input[_builtins.bool] autoscale: Whether the cluster changes the node pool's size for you, between `min_nodes` and `max_nodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need. Defaults to false.
         :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the Kubernetes cluster. Changing it replaces the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
+        :param pulumi.Input[_builtins.int] max_nodes: The most workers the node pool can have while `autoscale` is true, or null when you haven't set it. Workers are billed as servers, so `max_nodes` limits what the node pool can cost. Accepts '1' to '100'. Required while `autoscale` is true. An autoscaled node pool counts as `max_nodes` workers toward the cluster's limit of 100.
+        :param pulumi.Input[_builtins.int] min_nodes: The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it. Accepts '0' to `max_nodes`. Required while `autoscale` is true.
         :param pulumi.Input[_builtins.str] name: The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
-        :param pulumi.Input[_builtins.int] node_count: How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
+        :param pulumi.Input[_builtins.int] node_count: How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `node_count` between `min_nodes` and `max_nodes`. Defaults to '1'.
         :param pulumi.Input[Sequence[pulumi.Input['KubernetesNodePoolNodeArgs']]] nodes: The node pool's workers. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
         :param pulumi.Input[_builtins.int] nodes_ready: How many workers of the node pool are 'ready'.
         :param pulumi.Input['KubernetesNodePoolScalingArgs'] scaling: How a change of size is going while `status` is `scaling`, or null otherwise.
@@ -149,10 +203,16 @@ class _KubernetesNodePoolState:
         :param pulumi.Input[_builtins.str] status_message: Why the node pool has fewer workers than `node_count`, such as a quota limit, no capacity for the server type in the zone, or a server we couldn't create. null again once the node pool reaches `node_count`.
         :param pulumi.Input[Sequence[pulumi.Input['KubernetesNodePoolTaintArgs']]] taints: The Kubernetes taints of the workers, or an empty list when there are none.
         """
+        if autoscale is not None:
+            pulumi.set(__self__, "autoscale", autoscale)
         if kubernetes_cluster_id is not None:
             pulumi.set(__self__, "kubernetes_cluster_id", kubernetes_cluster_id)
         if labels is not None:
             pulumi.set(__self__, "labels", labels)
+        if max_nodes is not None:
+            pulumi.set(__self__, "max_nodes", max_nodes)
+        if min_nodes is not None:
+            pulumi.set(__self__, "min_nodes", min_nodes)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if node_count is not None:
@@ -171,6 +231,18 @@ class _KubernetesNodePoolState:
             pulumi.set(__self__, "status_message", status_message)
         if taints is not None:
             pulumi.set(__self__, "taints", taints)
+
+    @_builtins.property
+    @pulumi.getter
+    def autoscale(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the cluster changes the node pool's size for you, between `min_nodes` and `max_nodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need. Defaults to false.
+        """
+        return pulumi.get(self, "autoscale")
+
+    @autoscale.setter
+    def autoscale(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "autoscale", value)
 
     @_builtins.property
     @pulumi.getter(name="kubernetesClusterId")
@@ -197,6 +269,30 @@ class _KubernetesNodePoolState:
         pulumi.set(self, "labels", value)
 
     @_builtins.property
+    @pulumi.getter(name="maxNodes")
+    def max_nodes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The most workers the node pool can have while `autoscale` is true, or null when you haven't set it. Workers are billed as servers, so `max_nodes` limits what the node pool can cost. Accepts '1' to '100'. Required while `autoscale` is true. An autoscaled node pool counts as `max_nodes` workers toward the cluster's limit of 100.
+        """
+        return pulumi.get(self, "max_nodes")
+
+    @max_nodes.setter
+    def max_nodes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_nodes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="minNodes")
+    def min_nodes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it. Accepts '0' to `max_nodes`. Required while `autoscale` is true.
+        """
+        return pulumi.get(self, "min_nodes")
+
+    @min_nodes.setter
+    def min_nodes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "min_nodes", value)
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -212,7 +308,7 @@ class _KubernetesNodePoolState:
     @pulumi.getter(name="nodeCount")
     def node_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
+        How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `node_count` between `min_nodes` and `max_nodes`. Defaults to '1'.
         """
         return pulumi.get(self, "node_count")
 
@@ -311,8 +407,11 @@ class KubernetesNodePool(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 autoscale: pulumi.Input[Optional[_builtins.bool]] = None,
                  kubernetes_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 max_nodes: pulumi.Input[Optional[_builtins.int]] = None,
+                 min_nodes: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  node_count: pulumi.Input[Optional[_builtins.int]] = None,
                  server_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -338,7 +437,7 @@ class KubernetesNodePool(pulumi.CustomResource):
 
         This object lives under a parent collection, so its parent is part of its address.
 
-        > Workers are servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them.
+        > Workers are servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them. Each started hour of a worker is billed in full. On an autoscaled node pool, a worker the cluster doesn't need is removed near the end of an hour you already pay for.
 
         ## Import
 
@@ -351,10 +450,13 @@ class KubernetesNodePool(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.bool] autoscale: Whether the cluster changes the node pool's size for you, between `min_nodes` and `max_nodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need. Defaults to false.
         :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the Kubernetes cluster. Changing it replaces the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
+        :param pulumi.Input[_builtins.int] max_nodes: The most workers the node pool can have while `autoscale` is true, or null when you haven't set it. Workers are billed as servers, so `max_nodes` limits what the node pool can cost. Accepts '1' to '100'. Required while `autoscale` is true. An autoscaled node pool counts as `max_nodes` workers toward the cluster's limit of 100.
+        :param pulumi.Input[_builtins.int] min_nodes: The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it. Accepts '0' to `max_nodes`. Required while `autoscale` is true.
         :param pulumi.Input[_builtins.str] name: The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
-        :param pulumi.Input[_builtins.int] node_count: How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
+        :param pulumi.Input[_builtins.int] node_count: How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `node_count` between `min_nodes` and `max_nodes`. Defaults to '1'.
         :param pulumi.Input[_builtins.str] server_type: The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
         :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesNodePoolTaintArgs', 'KubernetesNodePoolTaintArgsDict', 'outputs.KubernetesNodePoolTaint']]]] taints: The Kubernetes taints of the workers, or an empty list when there are none.
         """
@@ -384,7 +486,7 @@ class KubernetesNodePool(pulumi.CustomResource):
 
         This object lives under a parent collection, so its parent is part of its address.
 
-        > Workers are servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them.
+        > Workers are servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them. Each started hour of a worker is billed in full. On an autoscaled node pool, a worker the cluster doesn't need is removed near the end of an hour you already pay for.
 
         ## Import
 
@@ -410,8 +512,11 @@ class KubernetesNodePool(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 autoscale: pulumi.Input[Optional[_builtins.bool]] = None,
                  kubernetes_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 max_nodes: pulumi.Input[Optional[_builtins.int]] = None,
+                 min_nodes: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  node_count: pulumi.Input[Optional[_builtins.int]] = None,
                  server_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -425,10 +530,13 @@ class KubernetesNodePool(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = KubernetesNodePoolArgs.__new__(KubernetesNodePoolArgs)
 
+            __props__.__dict__["autoscale"] = autoscale
             if kubernetes_cluster_id is None and not opts.urn:
                 raise TypeError("Missing required property 'kubernetes_cluster_id'")
             __props__.__dict__["kubernetes_cluster_id"] = kubernetes_cluster_id
             __props__.__dict__["labels"] = labels
+            __props__.__dict__["max_nodes"] = max_nodes
+            __props__.__dict__["min_nodes"] = min_nodes
             if name is None and not opts.urn:
                 raise TypeError("Missing required property 'name'")
             __props__.__dict__["name"] = name
@@ -452,8 +560,11 @@ class KubernetesNodePool(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            autoscale: pulumi.Input[Optional[_builtins.bool]] = None,
             kubernetes_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
             labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            max_nodes: pulumi.Input[Optional[_builtins.int]] = None,
+            min_nodes: pulumi.Input[Optional[_builtins.int]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             node_count: pulumi.Input[Optional[_builtins.int]] = None,
             nodes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['KubernetesNodePoolNodeArgs', 'KubernetesNodePoolNodeArgsDict', 'outputs.KubernetesNodePoolNode']]]]] = None,
@@ -470,10 +581,13 @@ class KubernetesNodePool(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.bool] autoscale: Whether the cluster changes the node pool's size for you, between `min_nodes` and `max_nodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need. Defaults to false.
         :param pulumi.Input[_builtins.str] kubernetes_cluster_id: The ID of the Kubernetes cluster. Changing it replaces the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
+        :param pulumi.Input[_builtins.int] max_nodes: The most workers the node pool can have while `autoscale` is true, or null when you haven't set it. Workers are billed as servers, so `max_nodes` limits what the node pool can cost. Accepts '1' to '100'. Required while `autoscale` is true. An autoscaled node pool counts as `max_nodes` workers toward the cluster's limit of 100.
+        :param pulumi.Input[_builtins.int] min_nodes: The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it. Accepts '0' to `max_nodes`. Required while `autoscale` is true.
         :param pulumi.Input[_builtins.str] name: The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
-        :param pulumi.Input[_builtins.int] node_count: How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
+        :param pulumi.Input[_builtins.int] node_count: How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `node_count` between `min_nodes` and `max_nodes`. Defaults to '1'.
         :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesNodePoolNodeArgs', 'KubernetesNodePoolNodeArgsDict', 'outputs.KubernetesNodePoolNode']]]] nodes: The node pool's workers. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
         :param pulumi.Input[_builtins.int] nodes_ready: How many workers of the node pool are 'ready'.
         :param pulumi.Input[Union['KubernetesNodePoolScalingArgs', 'KubernetesNodePoolScalingArgsDict', 'outputs.KubernetesNodePoolScaling']] scaling: How a change of size is going while `status` is `scaling`, or null otherwise.
@@ -486,8 +600,11 @@ class KubernetesNodePool(pulumi.CustomResource):
 
         __props__ = _KubernetesNodePoolState.__new__(_KubernetesNodePoolState)
 
+        __props__.__dict__["autoscale"] = autoscale
         __props__.__dict__["kubernetes_cluster_id"] = kubernetes_cluster_id
         __props__.__dict__["labels"] = labels
+        __props__.__dict__["max_nodes"] = max_nodes
+        __props__.__dict__["min_nodes"] = min_nodes
         __props__.__dict__["name"] = name
         __props__.__dict__["node_count"] = node_count
         __props__.__dict__["nodes"] = nodes
@@ -502,8 +619,11 @@ class KubernetesNodePool(pulumi.CustomResource):
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            autoscale: pulumi.Input[Optional[_builtins.bool]] = None,
             kubernetes_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
             labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            max_nodes: pulumi.Input[Optional[_builtins.int]] = None,
+            min_nodes: pulumi.Input[Optional[_builtins.int]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             node_count: pulumi.Input[Optional[_builtins.int]] = None,
             nodes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['KubernetesNodePoolNodeArgs', 'KubernetesNodePoolNodeArgsDict', 'outputs.KubernetesNodePoolNode']]]]] = None,
@@ -514,8 +634,11 @@ class KubernetesNodePool(pulumi.CustomResource):
             status_message: pulumi.Input[Optional[_builtins.str]] = None,
             taints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['KubernetesNodePoolTaintArgs', 'KubernetesNodePoolTaintArgsDict', 'outputs.KubernetesNodePoolTaint']]]]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["autoscale"] = autoscale
         __props__["kubernetesClusterId"] = kubernetes_cluster_id
         __props__["labels"] = labels
+        __props__["maxNodes"] = max_nodes
+        __props__["minNodes"] = min_nodes
         __props__["name"] = name
         __props__["nodeCount"] = node_count
         __props__["nodes"] = nodes
@@ -526,6 +649,14 @@ class KubernetesNodePool(pulumi.CustomResource):
         __props__["statusMessage"] = status_message
         __props__["taints"] = taints
         return pulumi.runtime.exists_resource(None, 'betterstack:index/kubernetesNodePool:KubernetesNodePool', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter
+    def autoscale(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Whether the cluster changes the node pool's size for you, between `min_nodes` and `max_nodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need. Defaults to false.
+        """
+        return pulumi.get(self, "autoscale")
 
     @_builtins.property
     @pulumi.getter(name="kubernetesClusterId")
@@ -544,6 +675,22 @@ class KubernetesNodePool(pulumi.CustomResource):
         return pulumi.get(self, "labels")
 
     @_builtins.property
+    @pulumi.getter(name="maxNodes")
+    def max_nodes(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        The most workers the node pool can have while `autoscale` is true, or null when you haven't set it. Workers are billed as servers, so `max_nodes` limits what the node pool can cost. Accepts '1' to '100'. Required while `autoscale` is true. An autoscaled node pool counts as `max_nodes` workers toward the cluster's limit of 100.
+        """
+        return pulumi.get(self, "max_nodes")
+
+    @_builtins.property
+    @pulumi.getter(name="minNodes")
+    def min_nodes(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it. Accepts '0' to `max_nodes`. Required while `autoscale` is true.
+        """
+        return pulumi.get(self, "min_nodes")
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
@@ -555,7 +702,7 @@ class KubernetesNodePool(pulumi.CustomResource):
     @pulumi.getter(name="nodeCount")
     def node_count(self) -> pulumi.Output[_builtins.int]:
         """
-        How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
+        How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `node_count` between `min_nodes` and `max_nodes`. Defaults to '1'.
         """
         return pulumi.get(self, "node_count")
 

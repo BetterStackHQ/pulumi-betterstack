@@ -14,6 +14,10 @@ namespace Pulumi.BetterStack.Outputs
     public sealed class GetKubernetesClusterNodePoolResult
     {
         /// <summary>
+        /// Whether the cluster changes the node pool's size for you, between `MinNodes` and `MaxNodes`.
+        /// </summary>
+        public readonly bool Autoscale;
+        /// <summary>
         /// The node pool's ID, a UUID.
         /// </summary>
         public readonly string Id;
@@ -21,6 +25,14 @@ namespace Pulumi.BetterStack.Outputs
         /// The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().
         /// </summary>
         public readonly string Labels;
+        /// <summary>
+        /// The most workers the node pool can have while `Autoscale` is true, or null when you haven't set it.
+        /// </summary>
+        public readonly int MaxNodes;
+        /// <summary>
+        /// The fewest workers the node pool can have while `Autoscale` is true, or null when you haven't set it.
+        /// </summary>
+        public readonly int MinNodes;
         /// <summary>
         /// The node pool's name.
         /// </summary>
@@ -60,9 +72,15 @@ namespace Pulumi.BetterStack.Outputs
 
         [OutputConstructor]
         private GetKubernetesClusterNodePoolResult(
+            bool autoscale,
+
             string id,
 
             string labels,
+
+            int maxNodes,
+
+            int minNodes,
 
             string name,
 
@@ -82,8 +100,11 @@ namespace Pulumi.BetterStack.Outputs
 
             ImmutableArray<Outputs.GetKubernetesClusterNodePoolTaintResult> taints)
         {
+            Autoscale = autoscale;
             Id = id;
             Labels = labels;
+            MaxNodes = maxNodes;
+            MinNodes = minNodes;
             Name = name;
             NodeCount = nodeCount;
             Nodes = nodes;

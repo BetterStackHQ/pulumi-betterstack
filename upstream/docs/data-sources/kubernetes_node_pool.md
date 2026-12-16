@@ -37,7 +37,10 @@ data "betterstack_kubernetes_node_pool" "example" {
 - `id` (String) The node pool's ID, a UUID.
 - `name` (String) The node pool's name, unique among the cluster's node pools.
 - `server_type` (String) The server type of the workers.
-- `node_count` (Number) How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now.
+- `node_count` (Number) How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is `true`, the cluster changes `node_count` between `min_nodes` and `max_nodes`.
+- `autoscale` (Boolean) Whether the cluster changes the node pool's size for you, between `min_nodes` and `max_nodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need.
+- `min_nodes` (Number) The fewest workers the node pool can have while `autoscale` is `true`, or `null` when you haven't set it.
+- `max_nodes` (Number) The most workers the node pool can have while `autoscale` is `true`, or `null` when you haven't set it. Workers are billed as servers, so `max_nodes` limits what the node pool can cost.
 - `labels` (Map of String) The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
 - `taints` (Attributes List) The Kubernetes taints of the workers, or an empty list when there are none. (see [below for nested schema](#nestedatt--taints))
 - `status` (String) The node pool's state. The node pool is ready when the cluster is `running` and every worker of the node pool is `ready`.
@@ -74,7 +77,7 @@ Read-Only:
 
 Read-Only:
 
-- `id` (String) The worker's ID. Use it to recycle the worker.
+- `id` (String) The worker's ID. Use it to recycle or remove the worker.
 - `name` (String) The worker's name in Kubernetes.
 - `server_id` (String) The ID of the server that runs the worker, or `null` while the worker is `queued`.
 - `status` (String) The worker's state.

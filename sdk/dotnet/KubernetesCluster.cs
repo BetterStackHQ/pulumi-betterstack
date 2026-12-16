@@ -53,6 +53,12 @@ namespace Pulumi.BetterStack
         public Output<ImmutableArray<string>> ApiAllowedCidrs { get; private set; } = null!;
 
         /// <summary>
+        /// The state of autoscaling for the cluster. To turn autoscaling on, set `Autoscale`, `MinNodes` and `MaxNodes` on a node pool.
+        /// </summary>
+        [Output("autoscaler")]
+        public Output<Outputs.KubernetesClusterAutoscaler> Autoscaler { get; private set; } = null!;
+
+        /// <summary>
         /// The versions you can upgrade the cluster to now. Holds the next minor version once we offer it.
         /// </summary>
         [Output("availableVersions")]
@@ -328,6 +334,12 @@ namespace Pulumi.BetterStack
             get => _apiAllowedCidrs ?? (_apiAllowedCidrs = new InputList<string>());
             set => _apiAllowedCidrs = value;
         }
+
+        /// <summary>
+        /// The state of autoscaling for the cluster. To turn autoscaling on, set `Autoscale`, `MinNodes` and `MaxNodes` on a node pool.
+        /// </summary>
+        [Input("autoscaler")]
+        public Input<Inputs.KubernetesClusterAutoscalerGetArgs>? Autoscaler { get; set; }
 
         [Input("availableVersions")]
         private InputList<string>? _availableVersions;

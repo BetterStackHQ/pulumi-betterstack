@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetKubernetesNodePoolNode {
     /**
-     * @return The worker&#39;s ID. Use it to recycle the worker.
+     * @return The worker&#39;s ID. Use it to recycle or remove the worker.
      * 
      */
     private String id;
@@ -43,7 +43,7 @@ public final class GetKubernetesNodePoolNode {
 
     private GetKubernetesNodePoolNode() {}
     /**
-     * @return The worker&#39;s ID. Use it to recycle the worker.
+     * @return The worker&#39;s ID. Use it to recycle or remove the worker.
      * 
      */
     public String id() {

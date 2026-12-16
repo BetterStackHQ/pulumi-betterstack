@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class KubernetesNodePoolNode {
     /**
-     * @return The worker&#39;s ID. Use it to recycle the worker.
+     * @return The worker&#39;s ID. Use it to recycle or remove the worker.
      * 
      */
     private @Nullable String id;
@@ -44,7 +44,7 @@ public final class KubernetesNodePoolNode {
 
     private KubernetesNodePoolNode() {}
     /**
-     * @return The worker&#39;s ID. Use it to recycle the worker.
+     * @return The worker&#39;s ID. Use it to recycle or remove the worker.
      * 
      */
     public Optional<String> id() {

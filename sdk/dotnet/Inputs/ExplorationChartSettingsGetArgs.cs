@@ -286,7 +286,7 @@ namespace Pulumi.BetterStack.Inputs
         private InputMap<string>? _seriesColors;
 
         /// <summary>
-        /// Color of each series, keyed by its `SeriesName`, as a hex color such as `#22c55e`.
+        /// Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `SeriesName`, as a hex color such as `#22c55e`.
         /// </summary>
         public InputMap<string> SeriesColors
         {

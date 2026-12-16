@@ -1074,6 +1074,37 @@ func (refuseTeamMove) PlanModifyString(_ context.Context, req planmodifier.Strin
 		fmt.Sprintf("This resource is in team %s, and the configuration sets %s to %s. Set it to %q, or remove it.", req.StateValue.ValueString(), req.Path, req.ConfigValue.ValueString(), req.StateValue.ValueString()))
 }
 
+// idChangesWith plans the id as known after apply when one of the named attributes changes: the API
+// gives the object another id for it (an extracted metric's m- or g- follows its aggregations), and
+// the update stores the id it answers with.
+type idChangesWith []string
+
+func (idChangesWith) Description(context.Context) string {
+	return "The ID changes when one of these attributes changes."
+}
+
+func (m idChangesWith) MarkdownDescription(ctx context.Context) string { return m.Description(ctx) }
+
+func (m idChangesWith) PlanModifyString(ctx context.Context, req planmodifier.StringRequest, resp *planmodifier.StringResponse) {
+	if req.State.Raw.IsNull() || req.Plan.Raw.IsNull() {
+		return
+	}
+	for _, name := range m {
+		at := tftypes.NewAttributePath().WithAttributeName(name)
+		planned, _, errPlan := tftypes.WalkAttributePath(req.Plan.Raw, at)
+		stored, _, errState := tftypes.WalkAttributePath(req.State.Raw, at)
+		if errPlan != nil || errState != nil {
+			continue
+		}
+		p, okP := planned.(tftypes.Value)
+		s, okS := stored.(tftypes.Value)
+		if okP && okS && !p.Equal(s) {
+			resp.PlanValue = types.StringUnknown()
+			return
+		}
+	}
+}
+
 // keepFilledString and keepFilledInt64 plan an attribute the API sets by itself, which a plain
 // optional attribute would plan null on the next apply, its update sending that null and undoing
 // the value. With fillers (a dashboard's group, set by the resource_group_name it was created with),

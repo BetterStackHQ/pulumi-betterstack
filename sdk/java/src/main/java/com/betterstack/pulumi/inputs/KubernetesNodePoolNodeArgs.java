@@ -16,14 +16,14 @@ public final class KubernetesNodePoolNodeArgs extends com.pulumi.resources.Resou
     public static final KubernetesNodePoolNodeArgs Empty = new KubernetesNodePoolNodeArgs();
 
     /**
-     * The worker&#39;s ID. Use it to recycle the worker.
+     * The worker&#39;s ID. Use it to recycle or remove the worker.
      * 
      */
     @Import(name="id")
     private @Nullable Output<String> id;
 
     /**
-     * @return The worker&#39;s ID. Use it to recycle the worker.
+     * @return The worker&#39;s ID. Use it to recycle or remove the worker.
      * 
      */
     public Optional<Output<String>> id() {
@@ -135,7 +135,7 @@ public final class KubernetesNodePoolNodeArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param id The worker&#39;s ID. Use it to recycle the worker.
+         * @param id The worker&#39;s ID. Use it to recycle or remove the worker.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class KubernetesNodePoolNodeArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param id The worker&#39;s ID. Use it to recycle the worker.
+         * @param id The worker&#39;s ID. Use it to recycle or remove the worker.
          * 
          * @return builder
          * 

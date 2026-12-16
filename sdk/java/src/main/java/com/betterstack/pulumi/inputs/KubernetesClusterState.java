@@ -3,6 +3,7 @@
 
 package com.betterstack.pulumi.inputs;
 
+import com.betterstack.pulumi.inputs.KubernetesClusterAutoscalerArgs;
 import com.betterstack.pulumi.inputs.KubernetesClusterEndpointArgs;
 import com.betterstack.pulumi.inputs.KubernetesClusterNodePoolArgs;
 import com.pulumi.core.Output;
@@ -34,6 +35,21 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
      */
     public Optional<Output<List<String>>> apiAllowedCidrs() {
         return Optional.ofNullable(this.apiAllowedCidrs);
+    }
+
+    /**
+     * The state of autoscaling for the cluster. To turn autoscaling on, set `autoscale`, `minNodes` and `maxNodes` on a node pool.
+     * 
+     */
+    @Import(name="autoscaler")
+    private @Nullable Output<KubernetesClusterAutoscalerArgs> autoscaler;
+
+    /**
+     * @return The state of autoscaling for the cluster. To turn autoscaling on, set `autoscale`, `minNodes` and `maxNodes` on a node pool.
+     * 
+     */
+    public Optional<Output<KubernetesClusterAutoscalerArgs>> autoscaler() {
+        return Optional.ofNullable(this.autoscaler);
     }
 
     /**
@@ -355,6 +371,7 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
 
     private KubernetesClusterState(KubernetesClusterState $) {
         this.apiAllowedCidrs = $.apiAllowedCidrs;
+        this.autoscaler = $.autoscaler;
         this.availableVersions = $.availableVersions;
         this.createdAt = $.createdAt;
         this.deletionProtection = $.deletionProtection;
@@ -425,6 +442,27 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
          */
         public Builder apiAllowedCidrs(String... apiAllowedCidrs) {
             return apiAllowedCidrs(List.of(apiAllowedCidrs));
+        }
+
+        /**
+         * @param autoscaler The state of autoscaling for the cluster. To turn autoscaling on, set `autoscale`, `minNodes` and `maxNodes` on a node pool.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder autoscaler(@Nullable Output<KubernetesClusterAutoscalerArgs> autoscaler) {
+            $.autoscaler = autoscaler;
+            return this;
+        }
+
+        /**
+         * @param autoscaler The state of autoscaling for the cluster. To turn autoscaling on, set `autoscale`, `minNodes` and `maxNodes` on a node pool.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder autoscaler(KubernetesClusterAutoscalerArgs autoscaler) {
+            return autoscaler(Output.of(autoscaler));
         }
 
         /**

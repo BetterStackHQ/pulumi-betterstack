@@ -174,6 +174,7 @@ __all__ = [
     'KafkaUserPrivilege',
     'KafkaUserSummary',
     'KafkaUserSummaryPrivilege',
+    'KubernetesClusterAutoscaler',
     'KubernetesClusterEndpoint',
     'KubernetesClusterNodePool',
     'KubernetesClusterNodePoolNode',
@@ -403,6 +404,7 @@ __all__ = [
     'GetKafkaUserPrivilegeResult',
     'GetKafkaUserSummaryResult',
     'GetKafkaUserSummaryPrivilegeResult',
+    'GetKubernetesClusterAutoscalerResult',
     'GetKubernetesClusterEndpointResult',
     'GetKubernetesClusterNodePoolResult',
     'GetKubernetesClusterNodePoolNodeResult',
@@ -5717,7 +5719,7 @@ class DashboardChartSettings(dict):
         :param _builtins.str published_format: Format a published chart is served in, 'json' by default.
         :param Mapping[str, _builtins.str] row_templates: Live tail row format of each source, by source ID.
         :param _builtins.int sampling: Percentage of data the chart samples.
-        :param Mapping[str, _builtins.str] series_colors: Color of each series, keyed by its `series_name`, as a hex color such as `#22c55e`.
+        :param Mapping[str, _builtins.str] series_colors: Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `series_name`, as a hex color such as `#22c55e`.
         :param _builtins.str series_column: Column that splits the data into series. On a heatmap it's the Y axis column.
         :param _builtins.bool series_custom_unit: Whether `series_unit` is your own suffix.
         :param Sequence[_builtins.str] series_order: Order the series are shown in, by name.
@@ -6162,7 +6164,7 @@ class DashboardChartSettings(dict):
     @pulumi.getter(name="seriesColors")
     def series_colors(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Color of each series, keyed by its `series_name`, as a hex color such as `#22c55e`.
+        Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `series_name`, as a hex color such as `#22c55e`.
         """
         return pulumi.get(self, "series_colors")
 
@@ -8535,7 +8537,7 @@ class ExplorationChartSettings(dict):
         :param _builtins.str published_format: Format a published chart is served in, 'json' by default.
         :param Mapping[str, _builtins.str] row_templates: Live tail row format of each source, by source ID.
         :param _builtins.int sampling: Percentage of data the chart samples.
-        :param Mapping[str, _builtins.str] series_colors: Color of each series, keyed by its `series_name`, as a hex color such as `#22c55e`.
+        :param Mapping[str, _builtins.str] series_colors: Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `series_name`, as a hex color such as `#22c55e`.
         :param _builtins.str series_column: Column that splits the data into series. On a heatmap it's the Y axis column.
         :param _builtins.bool series_custom_unit: Whether `series_unit` is your own suffix.
         :param Sequence[_builtins.str] series_order: Order the series are shown in, by name.
@@ -8980,7 +8982,7 @@ class ExplorationChartSettings(dict):
     @pulumi.getter(name="seriesColors")
     def series_colors(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Color of each series, keyed by its `series_name`, as a hex color such as `#22c55e`.
+        Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `series_name`, as a hex color such as `#22c55e`.
         """
         return pulumi.get(self, "series_colors")
 
@@ -17264,6 +17266,54 @@ class KafkaUserSummaryPrivilege(dict):
 
 
 @pulumi.output_type
+class KubernetesClusterAutoscaler(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "lastSeenAt":
+            suggest = "last_seen_at"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in KubernetesClusterAutoscaler. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        KubernetesClusterAutoscaler.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        KubernetesClusterAutoscaler.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 last_seen_at: Optional[_builtins.str] = None,
+                 status: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str last_seen_at: When autoscaling last worked, or null when it hasn't worked yet.
+        :param _builtins.str status: What autoscaling is doing for the cluster. 'off': No node pool of the cluster has `autoscale` on. 'active': The cluster adds and removes workers in each node pool that has `autoscale` on. 'paused': Autoscaling is on hold while we create, upgrade, update or restore the cluster, or while we have a lock on one of its servers. Each node pool keeps its size. 'unavailable': Autoscaling stopped working, and we're repairing it. Each node pool keeps its size.
+        """
+        if last_seen_at is not None:
+            pulumi.set(__self__, "last_seen_at", last_seen_at)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter(name="lastSeenAt")
+    def last_seen_at(self) -> Optional[_builtins.str]:
+        """
+        When autoscaling last worked, or null when it hasn't worked yet.
+        """
+        return pulumi.get(self, "last_seen_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.str]:
+        """
+        What autoscaling is doing for the cluster. 'off': No node pool of the cluster has `autoscale` on. 'active': The cluster adds and removes workers in each node pool that has `autoscale` on. 'paused': Autoscaling is on hold while we create, upgrade, update or restore the cluster, or while we have a lock on one of its servers. Each node pool keeps its size. 'unavailable': Autoscaling stopped working, and we're repairing it. Each node pool keeps its size.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
 class KubernetesClusterEndpoint(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -17328,7 +17378,11 @@ class KubernetesClusterNodePool(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "nodeCount":
+        if key == "maxNodes":
+            suggest = "max_nodes"
+        elif key == "minNodes":
+            suggest = "min_nodes"
+        elif key == "nodeCount":
             suggest = "node_count"
         elif key == "nodesReady":
             suggest = "nodes_ready"
@@ -17349,8 +17403,11 @@ class KubernetesClusterNodePool(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 autoscale: Optional[_builtins.bool] = None,
                  id: Optional[_builtins.str] = None,
                  labels: Optional[_builtins.str] = None,
+                 max_nodes: Optional[_builtins.int] = None,
+                 min_nodes: Optional[_builtins.int] = None,
                  name: Optional[_builtins.str] = None,
                  node_count: Optional[_builtins.int] = None,
                  nodes: Optional[Sequence['outputs.KubernetesClusterNodePoolNode']] = None,
@@ -17361,8 +17418,11 @@ class KubernetesClusterNodePool(dict):
                  status_message: Optional[_builtins.str] = None,
                  taints: Optional[Sequence['outputs.KubernetesClusterNodePoolTaint']] = None):
         """
+        :param _builtins.bool autoscale: Whether the cluster changes the node pool's size for you, between `min_nodes` and `max_nodes`.
         :param _builtins.str id: The node pool's ID, a UUID.
         :param _builtins.str labels: The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().
+        :param _builtins.int max_nodes: The most workers the node pool can have while `autoscale` is true, or null when you haven't set it.
+        :param _builtins.int min_nodes: The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it.
         :param _builtins.str name: The node pool's name.
         :param _builtins.int node_count: How many workers the node pool should have.
         :param Sequence['KubernetesClusterNodePoolNodeArgs'] nodes: The node pool's workers.
@@ -17373,10 +17433,16 @@ class KubernetesClusterNodePool(dict):
         :param _builtins.str status_message: Why the node pool has fewer workers than `node_count`, or null.
         :param Sequence['KubernetesClusterNodePoolTaintArgs'] taints: The Kubernetes taints of the workers.
         """
+        if autoscale is not None:
+            pulumi.set(__self__, "autoscale", autoscale)
         if id is not None:
             pulumi.set(__self__, "id", id)
         if labels is not None:
             pulumi.set(__self__, "labels", labels)
+        if max_nodes is not None:
+            pulumi.set(__self__, "max_nodes", max_nodes)
+        if min_nodes is not None:
+            pulumi.set(__self__, "min_nodes", min_nodes)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if node_count is not None:
@@ -17398,6 +17464,14 @@ class KubernetesClusterNodePool(dict):
 
     @_builtins.property
     @pulumi.getter
+    def autoscale(self) -> Optional[_builtins.bool]:
+        """
+        Whether the cluster changes the node pool's size for you, between `min_nodes` and `max_nodes`.
+        """
+        return pulumi.get(self, "autoscale")
+
+    @_builtins.property
+    @pulumi.getter
     def id(self) -> Optional[_builtins.str]:
         """
         The node pool's ID, a UUID.
@@ -17411,6 +17485,22 @@ class KubernetesClusterNodePool(dict):
         The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().
         """
         return pulumi.get(self, "labels")
+
+    @_builtins.property
+    @pulumi.getter(name="maxNodes")
+    def max_nodes(self) -> Optional[_builtins.int]:
+        """
+        The most workers the node pool can have while `autoscale` is true, or null when you haven't set it.
+        """
+        return pulumi.get(self, "max_nodes")
+
+    @_builtins.property
+    @pulumi.getter(name="minNodes")
+    def min_nodes(self) -> Optional[_builtins.int]:
+        """
+        The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it.
+        """
+        return pulumi.get(self, "min_nodes")
 
     @_builtins.property
     @pulumi.getter
@@ -17731,7 +17821,7 @@ class KubernetesNodePoolNode(dict):
                  status: Optional[_builtins.str] = None,
                  version: Optional[_builtins.str] = None):
         """
-        :param _builtins.str id: The worker's ID. Use it to recycle the worker.
+        :param _builtins.str id: The worker's ID. Use it to recycle or remove the worker.
         :param _builtins.str last_seen_at: When we last saw the worker ready.
         :param _builtins.str name: The worker's name in Kubernetes.
         :param _builtins.str server_id: The ID of the server that runs the worker, or null while the worker is 'queued'.
@@ -17755,7 +17845,7 @@ class KubernetesNodePoolNode(dict):
     @pulumi.getter
     def id(self) -> Optional[_builtins.str]:
         """
-        The worker's ID. Use it to recycle the worker.
+        The worker's ID. Use it to recycle or remove the worker.
         """
         return pulumi.get(self, "id")
 
@@ -21451,9 +21541,9 @@ class StatusPageSectionResource(dict):
         :param _builtins.str chart_id: For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. null for every other type.
         :param _builtins.str explanation: Text shown to visitors in a tooltip next to the resource.
         :param _builtins.str id: The resource's ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
-        :param _builtins.str mark_as_degraded_for: When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `mark_as_degraded_metadata_rule`.
+        :param _builtins.str mark_as_degraded_for: Which incidents, past and open, mark this resource degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every incident of the resource marks it degraded. 'incident_matching_metadata': An incident marks the resource degraded when its metadata matches `mark_as_degraded_metadata_rule`.
         :param 'StatusPageSectionResourceMarkAsDegradedMetadataRuleArgs' mark_as_degraded_metadata_rule: Metadata rule used when `mark_as_degraded_for` is 'incident_matching_metadata', in the shape of `mark_as_down_metadata_rule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
-        :param _builtins.str mark_as_down_for: When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `mark_as_down_metadata_rule`.
+        :param _builtins.str mark_as_down_for: Which incidents, past and open, mark this resource down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every incident of the resource marks it down. 'incident_matching_metadata': An incident marks the resource down when its metadata matches `mark_as_down_metadata_rule`.
         :param 'StatusPageSectionResourceMarkAsDownMetadataRuleArgs' mark_as_down_metadata_rule: Metadata rule used when `mark_as_down_for` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
         :param _builtins.str public_name: Name shown publicly. Required for a new resource.
         :param _builtins.str resource_id: ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. A `LogsChart` resource shows the chart in `chart_id` instead, and a `CatalogReference` resource the value in `catalog_reference`. `resource_id` is null for both. A `resource_id` sent for either is refused.
@@ -21521,7 +21611,7 @@ class StatusPageSectionResource(dict):
     @pulumi.getter(name="markAsDegradedFor")
     def mark_as_degraded_for(self) -> Optional[_builtins.str]:
         """
-        When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `mark_as_degraded_metadata_rule`.
+        Which incidents, past and open, mark this resource degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every incident of the resource marks it degraded. 'incident_matching_metadata': An incident marks the resource degraded when its metadata matches `mark_as_degraded_metadata_rule`.
         """
         return pulumi.get(self, "mark_as_degraded_for")
 
@@ -21537,7 +21627,7 @@ class StatusPageSectionResource(dict):
     @pulumi.getter(name="markAsDownFor")
     def mark_as_down_for(self) -> Optional[_builtins.str]:
         """
-        When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `mark_as_down_metadata_rule`.
+        Which incidents, past and open, mark this resource down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every incident of the resource marks it down. 'incident_matching_metadata': An incident marks the resource down when its metadata matches `mark_as_down_metadata_rule`.
         """
         return pulumi.get(self, "mark_as_down_for")
 
@@ -26233,7 +26323,7 @@ class GetDashboardChartSettingsResult(dict):
         :param _builtins.str published_format: Format a published chart is served in, 'json' by default.
         :param Mapping[str, _builtins.str] row_templates: Live tail row format of each source, by source ID.
         :param _builtins.int sampling: Percentage of data the chart samples.
-        :param Mapping[str, _builtins.str] series_colors: Color of each series, keyed by its `series_name`, as a hex color such as `#22c55e`.
+        :param Mapping[str, _builtins.str] series_colors: Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `series_name`, as a hex color such as `#22c55e`.
         :param _builtins.str series_column: Column that splits the data into series. On a heatmap it's the Y axis column.
         :param _builtins.bool series_custom_unit: Whether `series_unit` is your own suffix.
         :param Sequence[_builtins.str] series_order: Order the series are shown in, by name.
@@ -26618,7 +26708,7 @@ class GetDashboardChartSettingsResult(dict):
     @pulumi.getter(name="seriesColors")
     def series_colors(self) -> Mapping[str, _builtins.str]:
         """
-        Color of each series, keyed by its `series_name`, as a hex color such as `#22c55e`.
+        Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `series_name`, as a hex color such as `#22c55e`.
         """
         return pulumi.get(self, "series_colors")
 
@@ -28445,7 +28535,7 @@ class GetExplorationChartSettingsResult(dict):
         :param _builtins.str published_format: Format a published chart is served in, 'json' by default.
         :param Mapping[str, _builtins.str] row_templates: Live tail row format of each source, by source ID.
         :param _builtins.int sampling: Percentage of data the chart samples.
-        :param Mapping[str, _builtins.str] series_colors: Color of each series, keyed by its `series_name`, as a hex color such as `#22c55e`.
+        :param Mapping[str, _builtins.str] series_colors: Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `series_name`, as a hex color such as `#22c55e`.
         :param _builtins.str series_column: Column that splits the data into series. On a heatmap it's the Y axis column.
         :param _builtins.bool series_custom_unit: Whether `series_unit` is your own suffix.
         :param Sequence[_builtins.str] series_order: Order the series are shown in, by name.
@@ -28830,7 +28920,7 @@ class GetExplorationChartSettingsResult(dict):
     @pulumi.getter(name="seriesColors")
     def series_colors(self) -> Mapping[str, _builtins.str]:
         """
-        Color of each series, keyed by its `series_name`, as a hex color such as `#22c55e`.
+        Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `series_name`, as a hex color such as `#22c55e`.
         """
         return pulumi.get(self, "series_colors")
 
@@ -35266,6 +35356,35 @@ class GetKafkaUserSummaryPrivilegeResult(dict):
 
 
 @pulumi.output_type
+class GetKubernetesClusterAutoscalerResult(dict):
+    def __init__(__self__, *,
+                 last_seen_at: _builtins.str,
+                 status: _builtins.str):
+        """
+        :param _builtins.str last_seen_at: When autoscaling last worked, or null when it hasn't worked yet.
+        :param _builtins.str status: What autoscaling is doing for the cluster. 'off': No node pool of the cluster has `autoscale` on. 'active': The cluster adds and removes workers in each node pool that has `autoscale` on. 'paused': Autoscaling is on hold while we create, upgrade, update or restore the cluster, or while we have a lock on one of its servers. Each node pool keeps its size. 'unavailable': Autoscaling stopped working, and we're repairing it. Each node pool keeps its size.
+        """
+        pulumi.set(__self__, "last_seen_at", last_seen_at)
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter(name="lastSeenAt")
+    def last_seen_at(self) -> _builtins.str:
+        """
+        When autoscaling last worked, or null when it hasn't worked yet.
+        """
+        return pulumi.get(self, "last_seen_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        What autoscaling is doing for the cluster. 'off': No node pool of the cluster has `autoscale` on. 'active': The cluster adds and removes workers in each node pool that has `autoscale` on. 'paused': Autoscaling is on hold while we create, upgrade, update or restore the cluster, or while we have a lock on one of its servers. Each node pool keeps its size. 'unavailable': Autoscaling stopped working, and we're repairing it. Each node pool keeps its size.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
 class GetKubernetesClusterEndpointResult(dict):
     def __init__(__self__, *,
                  api_allowed_cidrs: Sequence[_builtins.str],
@@ -35308,8 +35427,11 @@ class GetKubernetesClusterEndpointResult(dict):
 @pulumi.output_type
 class GetKubernetesClusterNodePoolResult(dict):
     def __init__(__self__, *,
+                 autoscale: _builtins.bool,
                  id: _builtins.str,
                  labels: _builtins.str,
+                 max_nodes: _builtins.int,
+                 min_nodes: _builtins.int,
                  name: _builtins.str,
                  node_count: _builtins.int,
                  nodes: Sequence['outputs.GetKubernetesClusterNodePoolNodeResult'],
@@ -35320,8 +35442,11 @@ class GetKubernetesClusterNodePoolResult(dict):
                  status_message: _builtins.str,
                  taints: Sequence['outputs.GetKubernetesClusterNodePoolTaintResult']):
         """
+        :param _builtins.bool autoscale: Whether the cluster changes the node pool's size for you, between `min_nodes` and `max_nodes`.
         :param _builtins.str id: The node pool's ID, a UUID.
         :param _builtins.str labels: The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().
+        :param _builtins.int max_nodes: The most workers the node pool can have while `autoscale` is true, or null when you haven't set it.
+        :param _builtins.int min_nodes: The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it.
         :param _builtins.str name: The node pool's name.
         :param _builtins.int node_count: How many workers the node pool should have.
         :param Sequence['GetKubernetesClusterNodePoolNodeArgs'] nodes: The node pool's workers.
@@ -35332,8 +35457,11 @@ class GetKubernetesClusterNodePoolResult(dict):
         :param _builtins.str status_message: Why the node pool has fewer workers than `node_count`, or null.
         :param Sequence['GetKubernetesClusterNodePoolTaintArgs'] taints: The Kubernetes taints of the workers.
         """
+        pulumi.set(__self__, "autoscale", autoscale)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "labels", labels)
+        pulumi.set(__self__, "max_nodes", max_nodes)
+        pulumi.set(__self__, "min_nodes", min_nodes)
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "node_count", node_count)
         pulumi.set(__self__, "nodes", nodes)
@@ -35343,6 +35471,14 @@ class GetKubernetesClusterNodePoolResult(dict):
         pulumi.set(__self__, "status", status)
         pulumi.set(__self__, "status_message", status_message)
         pulumi.set(__self__, "taints", taints)
+
+    @_builtins.property
+    @pulumi.getter
+    def autoscale(self) -> _builtins.bool:
+        """
+        Whether the cluster changes the node pool's size for you, between `min_nodes` and `max_nodes`.
+        """
+        return pulumi.get(self, "autoscale")
 
     @_builtins.property
     @pulumi.getter
@@ -35359,6 +35495,22 @@ class GetKubernetesClusterNodePoolResult(dict):
         The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().
         """
         return pulumi.get(self, "labels")
+
+    @_builtins.property
+    @pulumi.getter(name="maxNodes")
+    def max_nodes(self) -> _builtins.int:
+        """
+        The most workers the node pool can have while `autoscale` is true, or null when you haven't set it.
+        """
+        return pulumi.get(self, "max_nodes")
+
+    @_builtins.property
+    @pulumi.getter(name="minNodes")
+    def min_nodes(self) -> _builtins.int:
+        """
+        The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it.
+        """
+        return pulumi.get(self, "min_nodes")
 
     @_builtins.property
     @pulumi.getter
@@ -35607,7 +35759,7 @@ class GetKubernetesNodePoolNodeResult(dict):
                  status: _builtins.str,
                  version: _builtins.str):
         """
-        :param _builtins.str id: The worker's ID. Use it to recycle the worker.
+        :param _builtins.str id: The worker's ID. Use it to recycle or remove the worker.
         :param _builtins.str last_seen_at: When we last saw the worker ready.
         :param _builtins.str name: The worker's name in Kubernetes.
         :param _builtins.str server_id: The ID of the server that runs the worker, or null while the worker is 'queued'.
@@ -35625,7 +35777,7 @@ class GetKubernetesNodePoolNodeResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The worker's ID. Use it to recycle the worker.
+        The worker's ID. Use it to recycle or remove the worker.
         """
         return pulumi.get(self, "id")
 
@@ -40166,9 +40318,9 @@ class GetStatusPageSectionResourceResult(dict):
         :param _builtins.str chart_id: For a `LogsChart` resource, the ID of the dashboard chart it shows, as on a status page resource. The chart must be on one of your organization's dashboards. null for every other type.
         :param _builtins.str explanation: Text shown to visitors in a tooltip next to the resource.
         :param _builtins.str id: The resource's ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
-        :param _builtins.str mark_as_degraded_for: When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `mark_as_degraded_metadata_rule`.
+        :param _builtins.str mark_as_degraded_for: Which incidents, past and open, mark this resource degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every incident of the resource marks it degraded. 'incident_matching_metadata': An incident marks the resource degraded when its metadata matches `mark_as_degraded_metadata_rule`.
         :param 'GetStatusPageSectionResourceMarkAsDegradedMetadataRuleArgs' mark_as_degraded_metadata_rule: Metadata rule used when `mark_as_degraded_for` is 'incident_matching_metadata', in the shape of `mark_as_down_metadata_rule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
-        :param _builtins.str mark_as_down_for: When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `mark_as_down_metadata_rule`.
+        :param _builtins.str mark_as_down_for: Which incidents, past and open, mark this resource down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every incident of the resource marks it down. 'incident_matching_metadata': An incident marks the resource down when its metadata matches `mark_as_down_metadata_rule`.
         :param 'GetStatusPageSectionResourceMarkAsDownMetadataRuleArgs' mark_as_down_metadata_rule: Metadata rule used when `mark_as_down_for` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
         :param _builtins.str public_name: Name shown publicly. Required for a new resource.
         :param _builtins.str resource_id: ID of the underlying monitor, heartbeat, group or other record. Required for a new resource. A `ManuallyTrackedItem` doesn't need it, since we create the item for you. A `LogsChart` resource shows the chart in `chart_id` instead, and a `CatalogReference` resource the value in `catalog_reference`. `resource_id` is null for both. A `resource_id` sent for either is refused.
@@ -40224,7 +40376,7 @@ class GetStatusPageSectionResourceResult(dict):
     @pulumi.getter(name="markAsDegradedFor")
     def mark_as_degraded_for(self) -> _builtins.str:
         """
-        When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `mark_as_degraded_metadata_rule`.
+        Which incidents, past and open, mark this resource degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every incident of the resource marks it degraded. 'incident_matching_metadata': An incident marks the resource degraded when its metadata matches `mark_as_degraded_metadata_rule`.
         """
         return pulumi.get(self, "mark_as_degraded_for")
 
@@ -40240,7 +40392,7 @@ class GetStatusPageSectionResourceResult(dict):
     @pulumi.getter(name="markAsDownFor")
     def mark_as_down_for(self) -> _builtins.str:
         """
-        When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `mark_as_down_metadata_rule`.
+        Which incidents, past and open, mark this resource down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every incident of the resource marks it down. 'incident_matching_metadata': An incident marks the resource down when its metadata matches `mark_as_down_metadata_rule`.
         """
         return pulumi.get(self, "mark_as_down_for")
 

@@ -8,6 +8,7 @@ import com.betterstack.pulumi.outputs.GetKubernetesClusterNodePoolScaling;
 import com.betterstack.pulumi.outputs.GetKubernetesClusterNodePoolTaint;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
@@ -15,6 +16,11 @@ import java.util.Objects;
 
 @CustomType
 public final class GetKubernetesClusterNodePool {
+    /**
+     * @return Whether the cluster changes the node pool&#39;s size for you, between `minNodes` and `maxNodes`.
+     * 
+     */
+    private Boolean autoscale;
     /**
      * @return The node pool&#39;s ID, a UUID.
      * 
@@ -25,6 +31,16 @@ public final class GetKubernetesClusterNodePool {
      * 
      */
     private String labels;
+    /**
+     * @return The most workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it.
+     * 
+     */
+    private Integer maxNodes;
+    /**
+     * @return The fewest workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it.
+     * 
+     */
+    private Integer minNodes;
     /**
      * @return The node pool&#39;s name.
      * 
@@ -73,6 +89,13 @@ public final class GetKubernetesClusterNodePool {
 
     private GetKubernetesClusterNodePool() {}
     /**
+     * @return Whether the cluster changes the node pool&#39;s size for you, between `minNodes` and `maxNodes`.
+     * 
+     */
+    public Boolean autoscale() {
+        return this.autoscale;
+    }
+    /**
      * @return The node pool&#39;s ID, a UUID.
      * 
      */
@@ -85,6 +108,20 @@ public final class GetKubernetesClusterNodePool {
      */
     public String labels() {
         return this.labels;
+    }
+    /**
+     * @return The most workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it.
+     * 
+     */
+    public Integer maxNodes() {
+        return this.maxNodes;
+    }
+    /**
+     * @return The fewest workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it.
+     * 
+     */
+    public Integer minNodes() {
+        return this.minNodes;
     }
     /**
      * @return The node pool&#39;s name.
@@ -159,8 +196,11 @@ public final class GetKubernetesClusterNodePool {
     }
     @CustomType.Builder
     public static final class Builder {
+        private Boolean autoscale;
         private String id;
         private String labels;
+        private Integer maxNodes;
+        private Integer minNodes;
         private String name;
         private Integer nodeCount;
         private List<GetKubernetesClusterNodePoolNode> nodes;
@@ -173,8 +213,11 @@ public final class GetKubernetesClusterNodePool {
         public Builder() {}
         public Builder(GetKubernetesClusterNodePool defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.autoscale = defaults.autoscale;
     	      this.id = defaults.id;
     	      this.labels = defaults.labels;
+    	      this.maxNodes = defaults.maxNodes;
+    	      this.minNodes = defaults.minNodes;
     	      this.name = defaults.name;
     	      this.nodeCount = defaults.nodeCount;
     	      this.nodes = defaults.nodes;
@@ -186,6 +229,14 @@ public final class GetKubernetesClusterNodePool {
     	      this.taints = defaults.taints;
         }
 
+        @CustomType.Setter
+        public Builder autoscale(Boolean autoscale) {
+            if (autoscale == null) {
+              throw new MissingRequiredPropertyException("GetKubernetesClusterNodePool", "autoscale");
+            }
+            this.autoscale = autoscale;
+            return this;
+        }
         @CustomType.Setter
         public Builder id(String id) {
             if (id == null) {
@@ -200,6 +251,22 @@ public final class GetKubernetesClusterNodePool {
               throw new MissingRequiredPropertyException("GetKubernetesClusterNodePool", "labels");
             }
             this.labels = labels;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder maxNodes(Integer maxNodes) {
+            if (maxNodes == null) {
+              throw new MissingRequiredPropertyException("GetKubernetesClusterNodePool", "maxNodes");
+            }
+            this.maxNodes = maxNodes;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder minNodes(Integer minNodes) {
+            if (minNodes == null) {
+              throw new MissingRequiredPropertyException("GetKubernetesClusterNodePool", "minNodes");
+            }
+            this.minNodes = minNodes;
             return this;
         }
         @CustomType.Setter
@@ -282,8 +349,11 @@ public final class GetKubernetesClusterNodePool {
         }
         public GetKubernetesClusterNodePool build() {
             final var _resultValue = new GetKubernetesClusterNodePool();
+            _resultValue.autoscale = autoscale;
             _resultValue.id = id;
             _resultValue.labels = labels;
+            _resultValue.maxNodes = maxNodes;
+            _resultValue.minNodes = minNodes;
             _resultValue.name = name;
             _resultValue.nodeCount = nodeCount;
             _resultValue.nodes = nodes;

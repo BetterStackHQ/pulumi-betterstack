@@ -38,6 +38,7 @@ func NewKubernetesClusterResource() resource.Resource {
 type KubernetesClusterModel struct {
 	Id                  types.String `tfsdk:"id"`
 	ApiAllowedCidrs     types.List   `tfsdk:"api_allowed_cidrs"`
+	Autoscaler          types.Object `tfsdk:"autoscaler"`
 	AvailableVersions   types.List   `tfsdk:"available_versions"`
 	CreatedAt           types.String `tfsdk:"created_at"`
 	DeletionProtection  types.Bool   `tfsdk:"deletion_protection"`
@@ -138,6 +139,9 @@ type KubernetesClusterNodePoolsModel struct {
 	Name          types.String `tfsdk:"name"`
 	ServerType    types.String `tfsdk:"server_type"`
 	NodeCount     types.Int64  `tfsdk:"node_count"`
+	Autoscale     types.Bool   `tfsdk:"autoscale"`
+	MinNodes      types.Int64  `tfsdk:"min_nodes"`
+	MaxNodes      types.Int64  `tfsdk:"max_nodes"`
 	Labels        types.String `tfsdk:"labels"`
 	Taints        types.List   `tfsdk:"taints"`
 	Status        types.String `tfsdk:"status"`
@@ -153,6 +157,9 @@ func kubernetesClusterNodePoolsAttrTypes() map[string]attr.Type {
 		"name":           types.StringType,
 		"server_type":    types.StringType,
 		"node_count":     types.Int64Type,
+		"autoscale":      types.BoolType,
+		"min_nodes":      types.Int64Type,
+		"max_nodes":      types.Int64Type,
 		"labels":         types.StringType,
 		"taints":         types.ListType{ElemType: types.ObjectType{AttrTypes: kubernetesClusterNodePoolsTaintsAttrTypes()}},
 		"status":         types.StringType,
@@ -182,6 +189,15 @@ func expandKubernetesClusterNodePools(ctx context.Context, o types.Object) map[s
 	}
 	if !m.NodeCount.IsNull() && !m.NodeCount.IsUnknown() {
 		out["node_count"] = m.NodeCount.ValueInt64()
+	}
+	if !m.Autoscale.IsNull() && !m.Autoscale.IsUnknown() {
+		out["autoscale"] = m.Autoscale.ValueBool()
+	}
+	if !m.MinNodes.IsNull() && !m.MinNodes.IsUnknown() {
+		out["min_nodes"] = m.MinNodes.ValueInt64()
+	}
+	if !m.MaxNodes.IsNull() && !m.MaxNodes.IsUnknown() {
+		out["max_nodes"] = m.MaxNodes.ValueInt64()
 	}
 	if !m.Labels.IsNull() && !m.Labels.IsUnknown() {
 		dec := json.NewDecoder(strings.NewReader(m.Labels.ValueString()))
@@ -248,6 +264,27 @@ func flattenKubernetesClusterNodePools(ctx context.Context, prior types.Object, 
 	}
 	if v, ok := int64FromAPI(raw["node_count"]); ok {
 		m.NodeCount = types.Int64Value(v)
+	}
+	if v, ok := boolFromAPI(raw["autoscale"]); ok {
+		m.Autoscale = types.BoolValue(v)
+	}
+	if rawValue, exists := raw["min_nodes"]; exists {
+		if rawValue == nil {
+			m.MinNodes = types.Int64Null()
+		} else {
+			if v, ok := int64FromAPI(raw["min_nodes"]); ok {
+				m.MinNodes = types.Int64Value(v)
+			}
+		}
+	}
+	if rawValue, exists := raw["max_nodes"]; exists {
+		if rawValue == nil {
+			m.MaxNodes = types.Int64Null()
+		} else {
+			if v, ok := int64FromAPI(raw["max_nodes"]); ok {
+				m.MaxNodes = types.Int64Value(v)
+			}
+		}
 	}
 	if raw, ok := raw["labels"]; ok && raw != nil {
 		if s, ok := jsonStringFromAPI(raw); ok && !(!m.Labels.IsNull() && !m.Labels.IsUnknown() && sameJSON(m.Labels.ValueString(), s)) {
@@ -545,6 +582,58 @@ func flattenKubernetesClusterNodePoolsNodes(ctx context.Context, prior types.Obj
 	return obj
 }
 
+type KubernetesClusterAutoscalerModel struct {
+	Status     types.String `tfsdk:"status"`
+	LastSeenAt types.String `tfsdk:"last_seen_at"`
+}
+
+func kubernetesClusterAutoscalerAttrTypes() map[string]attr.Type {
+	return map[string]attr.Type{
+		"status":       types.StringType,
+		"last_seen_at": types.StringType,
+	}
+}
+
+// expandKubernetesClusterAutoscaler marshals a nested KubernetesClusterAutoscaler object into its request map.
+func expandKubernetesClusterAutoscaler(ctx context.Context, o types.Object) map[string]interface{} {
+	if o.IsNull() || o.IsUnknown() {
+		return nil
+	}
+	var m KubernetesClusterAutoscalerModel
+	o.As(ctx, &m, basetypes.ObjectAsOptions{})
+	out := map[string]interface{}{}
+	if !m.Status.IsNull() && !m.Status.IsUnknown() {
+		out["status"] = m.Status.ValueString()
+	}
+	if !m.LastSeenAt.IsNull() && !m.LastSeenAt.IsUnknown() {
+		out["last_seen_at"] = m.LastSeenAt.ValueString()
+	}
+	return out
+}
+
+// flattenKubernetesClusterAutoscaler refreshes a typed KubernetesClusterAutoscaler object from a response map,
+// merging into the prior value so write-only sub-keys (e.g. secrets) survive a refresh.
+func flattenKubernetesClusterAutoscaler(ctx context.Context, prior types.Object, raw map[string]interface{}) types.Object {
+	var m KubernetesClusterAutoscalerModel
+	if !prior.IsNull() && !prior.IsUnknown() {
+		prior.As(ctx, &m, basetypes.ObjectAsOptions{})
+	}
+	if v, ok := stringFromAPI(raw["status"]); ok {
+		m.Status = types.StringValue(v)
+	}
+	if rawValue, exists := raw["last_seen_at"]; exists {
+		if rawValue == nil {
+			m.LastSeenAt = types.StringNull()
+		} else {
+			if v, ok := stringFromAPI(raw["last_seen_at"]); ok {
+				m.LastSeenAt = datetimeValue(m.LastSeenAt, v)
+			}
+		}
+	}
+	obj, _ := types.ObjectValueFrom(ctx, kubernetesClusterAutoscalerAttrTypes(), m)
+	return obj
+}
+
 func (r *KubernetesClusterResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
 	resp.TypeName = req.ProviderTypeName + "_kubernetes_cluster"
 }
@@ -563,6 +652,7 @@ func (r *KubernetesClusterResource) Schema(ctx context.Context, req resource.Sch
 		Attributes: map[string]schema.Attribute{
 			"id":                    schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"api_allowed_cidrs":     schema.ListAttribute{Optional: true, Computed: true, Default: listdefault.StaticValue(types.ListValueMust(types.StringType, []attr.Value{types.StringValue("0.0.0.0/0"), types.StringValue("::/0")})), ElementType: types.StringType, Description: "The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs. Responses show the current ranges under endpoint.", MarkdownDescription: "The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs. Responses show the current ranges under `endpoint`."},
+			"autoscaler":            schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"status": schema.StringAttribute{Computed: true, Description: "What autoscaling is doing for the cluster.\n\n- off: No node pool of the cluster has autoscale on.\n- active: The cluster adds and removes workers in each node pool that has autoscale on.\n- paused: Autoscaling is on hold while we create, upgrade, update or restore the cluster, or while we have a lock on one of its servers. Each node pool keeps its size.\n- unavailable: Autoscaling stopped working, and we're repairing it. Each node pool keeps its size.", MarkdownDescription: "What autoscaling is doing for the cluster.\n\n- `off`: No node pool of the cluster has `autoscale` on.\n- `active`: The cluster adds and removes workers in each node pool that has `autoscale` on.\n- `paused`: Autoscaling is on hold while we create, upgrade, update or restore the cluster, or while we have a lock on one of its servers. Each node pool keeps its size.\n- `unavailable`: Autoscaling stopped working, and we're repairing it. Each node pool keeps its size."}, "last_seen_at": schema.StringAttribute{Computed: true, Description: "When autoscaling last worked, or null when it hasn't worked yet.", MarkdownDescription: "When autoscaling last worked, or `null` when it hasn't worked yet."}}, Description: "The state of autoscaling for the cluster. To turn autoscaling on, set autoscale, min_nodes and max_nodes on a node pool.", MarkdownDescription: "The state of autoscaling for the cluster. To turn autoscaling on, set `autoscale`, `min_nodes` and `max_nodes` on a node pool."},
 			"available_versions":    schema.ListAttribute{Computed: true, ElementType: types.StringType, Description: "The versions you can upgrade the cluster to now. Holds the next minor version once we offer it."},
 			"created_at":            schema.StringAttribute{Computed: true, Description: "When the cluster was created.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"deletion_protection":   schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true), Description: "Whether destroying or replacing this kubernetes cluster is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.", MarkdownDescription: "Whether destroying or replacing this kubernetes cluster is refused. Defaults to `true`. Set it to `false` and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack."},
@@ -573,7 +663,7 @@ func (r *KubernetesClusterResource) Schema(ctx context.Context, req resource.Sch
 			"metadata":              schema.MapAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys kubernetes-cluster, kubernetes-node-pool and kubernetes-service-uid are reserved for Better Stack and can't be set.", MarkdownDescription: "Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.", PlanModifiers: []planmodifier.Map{mapplanmodifier.UseStateForUnknown()}},
 			"name":                  schema.StringAttribute{Required: true, Description: "The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't failed or destroyed.", MarkdownDescription: "The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't `failed` or `destroyed`."},
 			"network_ids":           schema.SetAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.", PlanModifiers: []planmodifier.Set{setplanmodifier.UseStateForUnknown()}},
-			"node_pools":            schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true, Description: "The node pool's ID, a UUID."}, "name": schema.StringAttribute{Computed: true, Description: "The node pool's name."}, "server_type": schema.StringAttribute{Computed: true, Description: "The server type of the workers."}, "node_count": schema.Int64Attribute{Computed: true, Description: "How many workers the node pool should have."}, "labels": schema.StringAttribute{Computed: true, Description: "The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode()."}, "taints": schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"key": schema.StringAttribute{Computed: true, Description: "The taint's key."}, "value": schema.StringAttribute{Computed: true, Description: "The taint's value, or null when the taint has none.", MarkdownDescription: "The taint's value, or `null` when the taint has none."}, "effect": schema.StringAttribute{Computed: true, Description: "What the taint does to pods that don't tolerate it, as in Kubernetes."}}}, Description: "The Kubernetes taints of the workers."}, "status": schema.StringAttribute{Computed: true, Description: "The node pool's state. A node pool that's active can still have workers that aren't ready.", MarkdownDescription: "The node pool's state. A node pool that's `active` can still have workers that aren't ready."}, "status_message": schema.StringAttribute{Computed: true, Description: "Why the node pool has fewer workers than node_count, or null.", MarkdownDescription: "Why the node pool has fewer workers than `node_count`, or `null`."}, "nodes_ready": schema.Int64Attribute{Computed: true, Description: "How many workers of the node pool are ready.", MarkdownDescription: "How many workers of the node pool are `ready`."}, "scaling": schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"from": schema.Int64Attribute{Computed: true, Description: "The number of workers before the change."}, "to": schema.Int64Attribute{Computed: true, Description: "The node_count to reach.", MarkdownDescription: "The `node_count` to reach."}, "started_at": schema.StringAttribute{Computed: true, Description: "When the change started."}, "estimated_ready_at": schema.StringAttribute{Computed: true, Description: "When we expect the change to be done."}}, Description: "How a change of size is going while the node pool is scaling, or null otherwise.", MarkdownDescription: "How a change of size is going while the node pool is `scaling`, or `null` otherwise."}, "nodes": schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true, Description: "The worker's ID."}, "name": schema.StringAttribute{Computed: true, Description: "The worker's name in Kubernetes."}, "server_id": schema.StringAttribute{Computed: true, Description: "The ID of the server that runs the worker, or null while the worker is queued.", MarkdownDescription: "The ID of the server that runs the worker, or `null` while the worker is `queued`."}, "status": schema.StringAttribute{Computed: true, Description: "The worker's state."}, "version": schema.StringAttribute{Computed: true, Description: "The Kubernetes version the worker reports."}, "last_seen_at": schema.StringAttribute{Computed: true, Description: "When we last saw the worker ready."}}}, Description: "The node pool's workers."}}}, Description: "The cluster's node pools, each with its workers. Deleted node pools aren't listed."},
+			"node_pools":            schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true, Description: "The node pool's ID, a UUID."}, "name": schema.StringAttribute{Computed: true, Description: "The node pool's name."}, "server_type": schema.StringAttribute{Computed: true, Description: "The server type of the workers."}, "node_count": schema.Int64Attribute{Computed: true, Description: "How many workers the node pool should have."}, "autoscale": schema.BoolAttribute{Computed: true, Description: "Whether the cluster changes the node pool's size for you, between min_nodes and max_nodes.", MarkdownDescription: "Whether the cluster changes the node pool's size for you, between `min_nodes` and `max_nodes`."}, "min_nodes": schema.Int64Attribute{Computed: true, Description: "The fewest workers the node pool can have while autoscale is true, or null when you haven't set it.", MarkdownDescription: "The fewest workers the node pool can have while `autoscale` is `true`, or `null` when you haven't set it."}, "max_nodes": schema.Int64Attribute{Computed: true, Description: "The most workers the node pool can have while autoscale is true, or null when you haven't set it.", MarkdownDescription: "The most workers the node pool can have while `autoscale` is `true`, or `null` when you haven't set it."}, "labels": schema.StringAttribute{Computed: true, Description: "The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode()."}, "taints": schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"key": schema.StringAttribute{Computed: true, Description: "The taint's key."}, "value": schema.StringAttribute{Computed: true, Description: "The taint's value, or null when the taint has none.", MarkdownDescription: "The taint's value, or `null` when the taint has none."}, "effect": schema.StringAttribute{Computed: true, Description: "What the taint does to pods that don't tolerate it, as in Kubernetes."}}}, Description: "The Kubernetes taints of the workers."}, "status": schema.StringAttribute{Computed: true, Description: "The node pool's state. A node pool that's active can still have workers that aren't ready.", MarkdownDescription: "The node pool's state. A node pool that's `active` can still have workers that aren't ready."}, "status_message": schema.StringAttribute{Computed: true, Description: "Why the node pool has fewer workers than node_count, or null.", MarkdownDescription: "Why the node pool has fewer workers than `node_count`, or `null`."}, "nodes_ready": schema.Int64Attribute{Computed: true, Description: "How many workers of the node pool are ready.", MarkdownDescription: "How many workers of the node pool are `ready`."}, "scaling": schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"from": schema.Int64Attribute{Computed: true, Description: "The number of workers before the change."}, "to": schema.Int64Attribute{Computed: true, Description: "The node_count to reach.", MarkdownDescription: "The `node_count` to reach."}, "started_at": schema.StringAttribute{Computed: true, Description: "When the change started."}, "estimated_ready_at": schema.StringAttribute{Computed: true, Description: "When we expect the change to be done."}}, Description: "How a change of size is going while the node pool is scaling, or null otherwise.", MarkdownDescription: "How a change of size is going while the node pool is `scaling`, or `null` otherwise."}, "nodes": schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true, Description: "The worker's ID."}, "name": schema.StringAttribute{Computed: true, Description: "The worker's name in Kubernetes."}, "server_id": schema.StringAttribute{Computed: true, Description: "The ID of the server that runs the worker, or null while the worker is queued.", MarkdownDescription: "The ID of the server that runs the worker, or `null` while the worker is `queued`."}, "status": schema.StringAttribute{Computed: true, Description: "The worker's state."}, "version": schema.StringAttribute{Computed: true, Description: "The Kubernetes version the worker reports."}, "last_seen_at": schema.StringAttribute{Computed: true, Description: "When we last saw the worker ready."}}}, Description: "The node pool's workers."}}}, Description: "The cluster's node pools, each with its workers. Deleted node pools aren't listed."},
 			"nodes_ready":           schema.Int64Attribute{Computed: true, Description: "How many workers were ready when we last checked."},
 			"nodes_total":           schema.Int64Attribute{Computed: true, Description: "How many workers the cluster has now. Each node pool's node_count says how many it should have.", MarkdownDescription: "How many workers the cluster has now. Each node pool's `node_count` says how many it should have."},
 			"patch_version":         schema.StringAttribute{Computed: true, Description: "The exact Kubernetes build we installed for version, such as v1.37.2+k3s1.", MarkdownDescription: "The exact Kubernetes build we installed for `version`, such as `v1.37.2+k3s1`."},
@@ -809,6 +899,9 @@ func populateKubernetesCluster(ctx context.Context, m *KubernetesClusterModel, a
 		}
 		lv, _ := types.ListValueFrom(ctx, types.ObjectType{AttrTypes: kubernetesClusterNodePoolsAttrTypes()}, items)
 		m.NodePools = lv
+	}
+	if raw, ok := attrs["autoscaler"].(map[string]interface{}); ok {
+		m.Autoscaler = flattenKubernetesClusterAutoscaler(ctx, m.Autoscaler, raw)
 	}
 	if raw, ok := attrs["network_ids"].([]interface{}); ok {
 		vals := make([]string, 0, len(raw))

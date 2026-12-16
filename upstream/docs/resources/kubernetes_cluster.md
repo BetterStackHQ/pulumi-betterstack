@@ -61,6 +61,7 @@ resource "betterstack_kubernetes_cluster" "example" {
 - `nodes_ready` (Number) How many workers were ready when we last checked.
 - `nodes_total` (Number) How many workers the cluster has now. Each node pool's `node_count` says how many it should have.
 - `node_pools` (Attributes List) The cluster's node pools, each with its workers. Deleted node pools aren't listed. (see [below for nested schema](#nestedatt--node_pools))
+- `autoscaler` (Attributes) The state of autoscaling for the cluster. To turn autoscaling on, set `autoscale`, `min_nodes` and `max_nodes` on a node pool. (see [below for nested schema](#nestedatt--autoscaler))
 - `kubeconfig_rotated_at` (String (RFC 3339)) When the admin credentials of the kubeconfig were first issued or last rotated, or `null` before they're issued.
 - `latest_snapshot_at` (String (RFC 3339)) When the newest `available` snapshot of the control plane was created, or `null` when there is none.
 - `created_at` (String (RFC 3339)) When the cluster was created.
@@ -84,6 +85,9 @@ Optional:
 - `name` (String) The node pool's name.
 - `server_type` (String) The server type of the workers.
 - `node_count` (Number) How many workers the node pool should have.
+- `autoscale` (Boolean) Whether the cluster changes the node pool's size for you, between `min_nodes` and `max_nodes`.
+- `min_nodes` (Number) The fewest workers the node pool can have while `autoscale` is `true`, or `null` when you haven't set it.
+- `max_nodes` (Number) The most workers the node pool can have while `autoscale` is `true`, or `null` when you haven't set it.
 - `labels` (String) The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().
 - `taints` (Attributes List) The Kubernetes taints of the workers. (see [below for nested schema](#nestedatt--node_pools--taints))
 - `status` (String) The node pool's state. A node pool that's `active` can still have workers that aren't ready. Valid values: `active`, `scaling`, `deleting`, `destroyed`.
@@ -125,6 +129,18 @@ Optional:
 - `status` (String) The worker's state. Valid values: `queued`, `provisioning`, `joining`, `ready`, `not_ready`, `draining`, `replacing`, `destroyed`.
 - `version` (String) The Kubernetes version the worker reports.
 - `last_seen_at` (String (RFC 3339)) When we last saw the worker ready.
+
+<a id="nestedatt--autoscaler"></a>
+### Nested Schema for `autoscaler`
+
+Optional:
+
+- `status` (String) What autoscaling is doing for the cluster.
+  - `off`: No node pool of the cluster has `autoscale` on.
+  - `active`: The cluster adds and removes workers in each node pool that has `autoscale` on.
+  - `paused`: Autoscaling is on hold while we create, upgrade, update or restore the cluster, or while we have a lock on one of its servers. Each node pool keeps its size.
+  - `unavailable`: Autoscaling stopped working, and we're repairing it. Each node pool keeps its size.
+- `last_seen_at` (String (RFC 3339)) When autoscaling last worked, or `null` when it hasn't worked yet.
 
 -> The cluster's workers show up in your server list, but the cluster manages them. Change how many workers there are via [Update a Kubernetes node pool](https://betterstack.com/docs/cloud/api/kubernetes-node-pools/update-kubernetes-node-pool/), and replace a worker via [Replace a Kubernetes worker](https://betterstack.com/docs/cloud/api/kubernetes-node-pools/recycle-kubernetes-node-pool/). Each node pool uses one server type. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/).
 

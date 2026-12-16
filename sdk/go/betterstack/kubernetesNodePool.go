@@ -51,7 +51,7 @@ import (
 //
 // This object lives under a parent collection, so its parent is part of its address.
 //
-// > Workers are servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them.
+// > Workers are servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them. Each started hour of a worker is billed in full. On an autoscaled node pool, a worker the cluster doesn't need is removed near the end of an hour you already pay for.
 //
 // ## Import
 //
@@ -63,13 +63,19 @@ import (
 type KubernetesNodePool struct {
 	pulumi.CustomResourceState
 
+	// Whether the cluster changes the node pool's size for you, between `minNodes` and `maxNodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need. Defaults to false.
+	Autoscale pulumi.BoolOutput `pulumi:"autoscale"`
 	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId pulumi.StringOutput `pulumi:"kubernetesClusterId"`
 	// The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
 	Labels pulumi.StringMapOutput `pulumi:"labels"`
+	// The most workers the node pool can have while `autoscale` is true, or null when you haven't set it. Workers are billed as servers, so `maxNodes` limits what the node pool can cost. Accepts '1' to '100'. Required while `autoscale` is true. An autoscaled node pool counts as `maxNodes` workers toward the cluster's limit of 100.
+	MaxNodes pulumi.IntPtrOutput `pulumi:"maxNodes"`
+	// The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it. Accepts '0' to `maxNodes`. Required while `autoscale` is true.
+	MinNodes pulumi.IntPtrOutput `pulumi:"minNodes"`
 	// The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
+	// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `nodeCount` between `minNodes` and `maxNodes`. Defaults to '1'.
 	NodeCount pulumi.IntOutput `pulumi:"nodeCount"`
 	// The node pool's workers. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
 	Nodes KubernetesNodePoolNodeArrayOutput `pulumi:"nodes"`
@@ -126,13 +132,19 @@ func GetKubernetesNodePool(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering KubernetesNodePool resources.
 type kubernetesNodePoolState struct {
+	// Whether the cluster changes the node pool's size for you, between `minNodes` and `maxNodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need. Defaults to false.
+	Autoscale *bool `pulumi:"autoscale"`
 	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId *string `pulumi:"kubernetesClusterId"`
 	// The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
 	Labels map[string]string `pulumi:"labels"`
+	// The most workers the node pool can have while `autoscale` is true, or null when you haven't set it. Workers are billed as servers, so `maxNodes` limits what the node pool can cost. Accepts '1' to '100'. Required while `autoscale` is true. An autoscaled node pool counts as `maxNodes` workers toward the cluster's limit of 100.
+	MaxNodes *int `pulumi:"maxNodes"`
+	// The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it. Accepts '0' to `maxNodes`. Required while `autoscale` is true.
+	MinNodes *int `pulumi:"minNodes"`
 	// The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
 	Name *string `pulumi:"name"`
-	// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
+	// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `nodeCount` between `minNodes` and `maxNodes`. Defaults to '1'.
 	NodeCount *int `pulumi:"nodeCount"`
 	// The node pool's workers. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
 	Nodes []KubernetesNodePoolNode `pulumi:"nodes"`
@@ -151,13 +163,19 @@ type kubernetesNodePoolState struct {
 }
 
 type KubernetesNodePoolState struct {
+	// Whether the cluster changes the node pool's size for you, between `minNodes` and `maxNodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need. Defaults to false.
+	Autoscale pulumi.BoolPtrInput
 	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId pulumi.StringPtrInput
 	// The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
 	Labels pulumi.StringMapInput
+	// The most workers the node pool can have while `autoscale` is true, or null when you haven't set it. Workers are billed as servers, so `maxNodes` limits what the node pool can cost. Accepts '1' to '100'. Required while `autoscale` is true. An autoscaled node pool counts as `maxNodes` workers toward the cluster's limit of 100.
+	MaxNodes pulumi.IntPtrInput
+	// The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it. Accepts '0' to `maxNodes`. Required while `autoscale` is true.
+	MinNodes pulumi.IntPtrInput
 	// The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
 	Name pulumi.StringPtrInput
-	// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
+	// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `nodeCount` between `minNodes` and `maxNodes`. Defaults to '1'.
 	NodeCount pulumi.IntPtrInput
 	// The node pool's workers. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
 	Nodes KubernetesNodePoolNodeArrayInput
@@ -186,13 +204,19 @@ func KubernetesNodePoolExists(ctx *pulumi.Context,
 }
 
 type kubernetesNodePoolArgs struct {
+	// Whether the cluster changes the node pool's size for you, between `minNodes` and `maxNodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need. Defaults to false.
+	Autoscale *bool `pulumi:"autoscale"`
 	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId string `pulumi:"kubernetesClusterId"`
 	// The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
 	Labels map[string]string `pulumi:"labels"`
+	// The most workers the node pool can have while `autoscale` is true, or null when you haven't set it. Workers are billed as servers, so `maxNodes` limits what the node pool can cost. Accepts '1' to '100'. Required while `autoscale` is true. An autoscaled node pool counts as `maxNodes` workers toward the cluster's limit of 100.
+	MaxNodes *int `pulumi:"maxNodes"`
+	// The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it. Accepts '0' to `maxNodes`. Required while `autoscale` is true.
+	MinNodes *int `pulumi:"minNodes"`
 	// The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
 	Name string `pulumi:"name"`
-	// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
+	// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `nodeCount` between `minNodes` and `maxNodes`. Defaults to '1'.
 	NodeCount *int `pulumi:"nodeCount"`
 	// The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
 	ServerType string `pulumi:"serverType"`
@@ -202,13 +226,19 @@ type kubernetesNodePoolArgs struct {
 
 // The set of arguments for constructing a KubernetesNodePool resource.
 type KubernetesNodePoolArgs struct {
+	// Whether the cluster changes the node pool's size for you, between `minNodes` and `maxNodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need. Defaults to false.
+	Autoscale pulumi.BoolPtrInput
 	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId pulumi.StringInput
 	// The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
 	Labels pulumi.StringMapInput
+	// The most workers the node pool can have while `autoscale` is true, or null when you haven't set it. Workers are billed as servers, so `maxNodes` limits what the node pool can cost. Accepts '1' to '100'. Required while `autoscale` is true. An autoscaled node pool counts as `maxNodes` workers toward the cluster's limit of 100.
+	MaxNodes pulumi.IntPtrInput
+	// The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it. Accepts '0' to `maxNodes`. Required while `autoscale` is true.
+	MinNodes pulumi.IntPtrInput
 	// The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
 	Name pulumi.StringInput
-	// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
+	// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `nodeCount` between `minNodes` and `maxNodes`. Defaults to '1'.
 	NodeCount pulumi.IntPtrInput
 	// The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.
 	ServerType pulumi.StringInput
@@ -303,6 +333,11 @@ func (o KubernetesNodePoolOutput) ToKubernetesNodePoolOutputWithContext(ctx cont
 	return o
 }
 
+// Whether the cluster changes the node pool's size for you, between `minNodes` and `maxNodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need. Defaults to false.
+func (o KubernetesNodePoolOutput) Autoscale() pulumi.BoolOutput {
+	return o.ApplyT(func(v *KubernetesNodePool) pulumi.BoolOutput { return v.Autoscale }).(pulumi.BoolOutput)
+}
+
 // The ID of the Kubernetes cluster. Changing it replaces the resource.
 func (o KubernetesNodePoolOutput) KubernetesClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesNodePool) pulumi.StringOutput { return v.KubernetesClusterId }).(pulumi.StringOutput)
@@ -313,12 +348,22 @@ func (o KubernetesNodePoolOutput) Labels() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *KubernetesNodePool) pulumi.StringMapOutput { return v.Labels }).(pulumi.StringMapOutput)
 }
 
+// The most workers the node pool can have while `autoscale` is true, or null when you haven't set it. Workers are billed as servers, so `maxNodes` limits what the node pool can cost. Accepts '1' to '100'. Required while `autoscale` is true. An autoscaled node pool counts as `maxNodes` workers toward the cluster's limit of 100.
+func (o KubernetesNodePoolOutput) MaxNodes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *KubernetesNodePool) pulumi.IntPtrOutput { return v.MaxNodes }).(pulumi.IntPtrOutput)
+}
+
+// The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it. Accepts '0' to `maxNodes`. Required while `autoscale` is true.
+func (o KubernetesNodePoolOutput) MinNodes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *KubernetesNodePool) pulumi.IntPtrOutput { return v.MinNodes }).(pulumi.IntPtrOutput)
+}
+
 // The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
 func (o KubernetesNodePoolOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesNodePool) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to '1'.
+// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `nodeCount` between `minNodes` and `maxNodes`. Defaults to '1'.
 func (o KubernetesNodePoolOutput) NodeCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *KubernetesNodePool) pulumi.IntOutput { return v.NodeCount }).(pulumi.IntOutput)
 }

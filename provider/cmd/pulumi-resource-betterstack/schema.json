@@ -1,5 +1,5 @@
 {
-    "version": "3.1.5",
+    "version": "3.1.6",
     "name": "betterstack",
     "displayName": "Better Stack",
     "description": "A Pulumi package for managing Cloud, errors, incidents and telemetry resources in Better Stack.",
@@ -2490,7 +2490,7 @@
                     "additionalProperties": {
                         "type": "string"
                     },
-                    "description": "Color of each series, keyed by its \u003cspan pulumi-lang-nodejs=\"`seriesName`\" pulumi-lang-dotnet=\"`SeriesName`\" pulumi-lang-go=\"`seriesName`\" pulumi-lang-python=\"`series_name`\" pulumi-lang-yaml=\"`seriesName`\" pulumi-lang-java=\"`seriesName`\" pulumi-lang-hcl=\"`series_name`\"\u003e`seriesName`\u003c/span\u003e, as a hex color such as `#22c55e`.\n"
+                    "description": "Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its \u003cspan pulumi-lang-nodejs=\"`seriesName`\" pulumi-lang-dotnet=\"`SeriesName`\" pulumi-lang-go=\"`seriesName`\" pulumi-lang-python=\"`series_name`\" pulumi-lang-yaml=\"`seriesName`\" pulumi-lang-java=\"`seriesName`\" pulumi-lang-hcl=\"`series_name`\"\u003e`seriesName`\u003c/span\u003e, as a hex color such as `#22c55e`.\n"
                 },
                 "seriesColumn": {
                     "type": "string",
@@ -3815,7 +3815,7 @@
                     "additionalProperties": {
                         "type": "string"
                     },
-                    "description": "Color of each series, keyed by its \u003cspan pulumi-lang-nodejs=\"`seriesName`\" pulumi-lang-dotnet=\"`SeriesName`\" pulumi-lang-go=\"`seriesName`\" pulumi-lang-python=\"`series_name`\" pulumi-lang-yaml=\"`seriesName`\" pulumi-lang-java=\"`seriesName`\" pulumi-lang-hcl=\"`series_name`\"\u003e`seriesName`\u003c/span\u003e, as a hex color such as `#22c55e`.\n"
+                    "description": "Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its \u003cspan pulumi-lang-nodejs=\"`seriesName`\" pulumi-lang-dotnet=\"`SeriesName`\" pulumi-lang-go=\"`seriesName`\" pulumi-lang-python=\"`series_name`\" pulumi-lang-yaml=\"`seriesName`\" pulumi-lang-java=\"`seriesName`\" pulumi-lang-hcl=\"`series_name`\"\u003e`seriesName`\u003c/span\u003e, as a hex color such as `#22c55e`.\n"
                 },
                 "seriesColumn": {
                     "type": "string",
@@ -7639,6 +7639,27 @@
                 }
             }
         },
+        "betterstack:index/KubernetesClusterAutoscaler:KubernetesClusterAutoscaler": {
+            "properties": {
+                "lastSeenAt": {
+                    "type": "string",
+                    "description": "When autoscaling last worked, or null when it hasn't worked yet.\n"
+                },
+                "status": {
+                    "type": "string",
+                    "description": "What autoscaling is doing for the cluster. 'off': No node pool of the cluster has \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e on. 'active': The cluster adds and removes workers in each node pool that has \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e on. 'paused': Autoscaling is on hold while we create, upgrade, update or restore the cluster, or while we have a lock on one of its servers. Each node pool keeps its size. 'unavailable': Autoscaling stopped working, and we're repairing it. Each node pool keeps its size.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "lastSeenAt",
+                        "status"
+                    ]
+                }
+            }
+        },
         "betterstack:index/KubernetesClusterEndpoint:KubernetesClusterEndpoint": {
             "properties": {
                 "apiAllowedCidrs": {
@@ -7670,6 +7691,10 @@
         },
         "betterstack:index/KubernetesClusterNodePool:KubernetesClusterNodePool": {
             "properties": {
+                "autoscale": {
+                    "type": "boolean",
+                    "description": "Whether the cluster changes the node pool's size for you, between \u003cspan pulumi-lang-nodejs=\"`minNodes`\" pulumi-lang-dotnet=\"`MinNodes`\" pulumi-lang-go=\"`minNodes`\" pulumi-lang-python=\"`min_nodes`\" pulumi-lang-yaml=\"`minNodes`\" pulumi-lang-java=\"`minNodes`\" pulumi-lang-hcl=\"`min_nodes`\"\u003e`minNodes`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`maxNodes`\" pulumi-lang-dotnet=\"`MaxNodes`\" pulumi-lang-go=\"`maxNodes`\" pulumi-lang-python=\"`max_nodes`\" pulumi-lang-yaml=\"`maxNodes`\" pulumi-lang-java=\"`maxNodes`\" pulumi-lang-hcl=\"`max_nodes`\"\u003e`maxNodes`\u003c/span\u003e.\n"
+                },
                 "id": {
                     "type": "string",
                     "description": "The node pool's ID, a UUID.\n"
@@ -7677,6 +7702,14 @@
                 "labels": {
                     "type": "string",
                     "description": "The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().\n"
+                },
+                "maxNodes": {
+                    "type": "integer",
+                    "description": "The most workers the node pool can have while \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e is true, or null when you haven't set it.\n"
+                },
+                "minNodes": {
+                    "type": "integer",
+                    "description": "The fewest workers the node pool can have while \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e is true, or null when you haven't set it.\n"
                 },
                 "name": {
                     "type": "string",
@@ -7725,8 +7758,11 @@
             "language": {
                 "nodejs": {
                     "requiredOutputs": [
+                        "autoscale",
                         "id",
                         "labels",
+                        "maxNodes",
+                        "minNodes",
                         "name",
                         "nodeCount",
                         "nodes",
@@ -7842,7 +7878,7 @@
             "properties": {
                 "id": {
                     "type": "string",
-                    "description": "The worker's ID. Use it to recycle the worker.\n"
+                    "description": "The worker's ID. Use it to recycle or remove the worker.\n"
                 },
                 "lastSeenAt": {
                     "type": "string",
@@ -9571,7 +9607,7 @@
                 },
                 "markAsDegradedFor": {
                     "type": "string",
-                    "description": "When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches \u003cspan pulumi-lang-nodejs=\"`markAsDegradedMetadataRule`\" pulumi-lang-dotnet=\"`MarkAsDegradedMetadataRule`\" pulumi-lang-go=\"`markAsDegradedMetadataRule`\" pulumi-lang-python=\"`mark_as_degraded_metadata_rule`\" pulumi-lang-yaml=\"`markAsDegradedMetadataRule`\" pulumi-lang-java=\"`markAsDegradedMetadataRule`\" pulumi-lang-hcl=\"`mark_as_degraded_metadata_rule`\"\u003e`markAsDegradedMetadataRule`\u003c/span\u003e.\n"
+                    "description": "Which incidents, past and open, mark this resource degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every incident of the resource marks it degraded. 'incident_matching_metadata': An incident marks the resource degraded when its metadata matches \u003cspan pulumi-lang-nodejs=\"`markAsDegradedMetadataRule`\" pulumi-lang-dotnet=\"`MarkAsDegradedMetadataRule`\" pulumi-lang-go=\"`markAsDegradedMetadataRule`\" pulumi-lang-python=\"`mark_as_degraded_metadata_rule`\" pulumi-lang-yaml=\"`markAsDegradedMetadataRule`\" pulumi-lang-java=\"`markAsDegradedMetadataRule`\" pulumi-lang-hcl=\"`mark_as_degraded_metadata_rule`\"\u003e`markAsDegradedMetadataRule`\u003c/span\u003e.\n"
                 },
                 "markAsDegradedMetadataRule": {
                     "$ref": "#/types/betterstack:index/StatusPageSectionResourceMarkAsDegradedMetadataRule:StatusPageSectionResourceMarkAsDegradedMetadataRule",
@@ -9579,7 +9615,7 @@
                 },
                 "markAsDownFor": {
                     "type": "string",
-                    "description": "When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches \u003cspan pulumi-lang-nodejs=\"`markAsDownMetadataRule`\" pulumi-lang-dotnet=\"`MarkAsDownMetadataRule`\" pulumi-lang-go=\"`markAsDownMetadataRule`\" pulumi-lang-python=\"`mark_as_down_metadata_rule`\" pulumi-lang-yaml=\"`markAsDownMetadataRule`\" pulumi-lang-java=\"`markAsDownMetadataRule`\" pulumi-lang-hcl=\"`mark_as_down_metadata_rule`\"\u003e`markAsDownMetadataRule`\u003c/span\u003e.\n"
+                    "description": "Which incidents, past and open, mark this resource down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every incident of the resource marks it down. 'incident_matching_metadata': An incident marks the resource down when its metadata matches \u003cspan pulumi-lang-nodejs=\"`markAsDownMetadataRule`\" pulumi-lang-dotnet=\"`MarkAsDownMetadataRule`\" pulumi-lang-go=\"`markAsDownMetadataRule`\" pulumi-lang-python=\"`mark_as_down_metadata_rule`\" pulumi-lang-yaml=\"`markAsDownMetadataRule`\" pulumi-lang-java=\"`markAsDownMetadataRule`\" pulumi-lang-hcl=\"`mark_as_down_metadata_rule`\"\u003e`markAsDownMetadataRule`\u003c/span\u003e.\n"
                 },
                 "markAsDownMetadataRule": {
                     "$ref": "#/types/betterstack:index/StatusPageSectionResourceMarkAsDownMetadataRule:StatusPageSectionResourceMarkAsDownMetadataRule",
@@ -13423,7 +13459,7 @@
                     "additionalProperties": {
                         "type": "string"
                     },
-                    "description": "Color of each series, keyed by its \u003cspan pulumi-lang-nodejs=\"`seriesName`\" pulumi-lang-dotnet=\"`SeriesName`\" pulumi-lang-go=\"`seriesName`\" pulumi-lang-python=\"`series_name`\" pulumi-lang-yaml=\"`seriesName`\" pulumi-lang-java=\"`seriesName`\" pulumi-lang-hcl=\"`series_name`\"\u003e`seriesName`\u003c/span\u003e, as a hex color such as `#22c55e`.\n"
+                    "description": "Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its \u003cspan pulumi-lang-nodejs=\"`seriesName`\" pulumi-lang-dotnet=\"`SeriesName`\" pulumi-lang-go=\"`seriesName`\" pulumi-lang-python=\"`series_name`\" pulumi-lang-yaml=\"`seriesName`\" pulumi-lang-java=\"`seriesName`\" pulumi-lang-hcl=\"`series_name`\"\u003e`seriesName`\u003c/span\u003e, as a hex color such as `#22c55e`.\n"
                 },
                 "seriesColumn": {
                     "type": "string",
@@ -14798,7 +14834,7 @@
                     "additionalProperties": {
                         "type": "string"
                     },
-                    "description": "Color of each series, keyed by its \u003cspan pulumi-lang-nodejs=\"`seriesName`\" pulumi-lang-dotnet=\"`SeriesName`\" pulumi-lang-go=\"`seriesName`\" pulumi-lang-python=\"`series_name`\" pulumi-lang-yaml=\"`seriesName`\" pulumi-lang-java=\"`seriesName`\" pulumi-lang-hcl=\"`series_name`\"\u003e`seriesName`\u003c/span\u003e, as a hex color such as `#22c55e`.\n"
+                    "description": "Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its \u003cspan pulumi-lang-nodejs=\"`seriesName`\" pulumi-lang-dotnet=\"`SeriesName`\" pulumi-lang-go=\"`seriesName`\" pulumi-lang-python=\"`series_name`\" pulumi-lang-yaml=\"`seriesName`\" pulumi-lang-java=\"`seriesName`\" pulumi-lang-hcl=\"`series_name`\"\u003e`seriesName`\u003c/span\u003e, as a hex color such as `#22c55e`.\n"
                 },
                 "seriesColumn": {
                     "type": "string",
@@ -18671,6 +18707,28 @@
                 }
             }
         },
+        "betterstack:index/getKubernetesClusterAutoscaler:getKubernetesClusterAutoscaler": {
+            "properties": {
+                "lastSeenAt": {
+                    "type": "string",
+                    "description": "When autoscaling last worked, or null when it hasn't worked yet.\n"
+                },
+                "status": {
+                    "type": "string",
+                    "description": "What autoscaling is doing for the cluster. 'off': No node pool of the cluster has \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e on. 'active': The cluster adds and removes workers in each node pool that has \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e on. 'paused': Autoscaling is on hold while we create, upgrade, update or restore the cluster, or while we have a lock on one of its servers. Each node pool keeps its size. 'unavailable': Autoscaling stopped working, and we're repairing it. Each node pool keeps its size.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "lastSeenAt",
+                "status"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
         "betterstack:index/getKubernetesClusterEndpoint:getKubernetesClusterEndpoint": {
             "properties": {
                 "apiAllowedCidrs": {
@@ -18703,6 +18761,10 @@
         },
         "betterstack:index/getKubernetesClusterNodePool:getKubernetesClusterNodePool": {
             "properties": {
+                "autoscale": {
+                    "type": "boolean",
+                    "description": "Whether the cluster changes the node pool's size for you, between \u003cspan pulumi-lang-nodejs=\"`minNodes`\" pulumi-lang-dotnet=\"`MinNodes`\" pulumi-lang-go=\"`minNodes`\" pulumi-lang-python=\"`min_nodes`\" pulumi-lang-yaml=\"`minNodes`\" pulumi-lang-java=\"`minNodes`\" pulumi-lang-hcl=\"`min_nodes`\"\u003e`minNodes`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`maxNodes`\" pulumi-lang-dotnet=\"`MaxNodes`\" pulumi-lang-go=\"`maxNodes`\" pulumi-lang-python=\"`max_nodes`\" pulumi-lang-yaml=\"`maxNodes`\" pulumi-lang-java=\"`maxNodes`\" pulumi-lang-hcl=\"`max_nodes`\"\u003e`maxNodes`\u003c/span\u003e.\n"
+                },
                 "id": {
                     "type": "string",
                     "description": "The node pool's ID, a UUID.\n"
@@ -18710,6 +18772,14 @@
                 "labels": {
                     "type": "string",
                     "description": "The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().\n"
+                },
+                "maxNodes": {
+                    "type": "integer",
+                    "description": "The most workers the node pool can have while \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e is true, or null when you haven't set it.\n"
+                },
+                "minNodes": {
+                    "type": "integer",
+                    "description": "The fewest workers the node pool can have while \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e is true, or null when you haven't set it.\n"
                 },
                 "name": {
                     "type": "string",
@@ -18756,8 +18826,11 @@
             },
             "type": "object",
             "required": [
+                "autoscale",
                 "id",
                 "labels",
+                "maxNodes",
+                "minNodes",
                 "name",
                 "nodeCount",
                 "nodes",
@@ -18879,7 +18952,7 @@
             "properties": {
                 "id": {
                     "type": "string",
-                    "description": "The worker's ID. Use it to recycle the worker.\n"
+                    "description": "The worker's ID. Use it to recycle or remove the worker.\n"
                 },
                 "lastSeenAt": {
                     "type": "string",
@@ -21894,7 +21967,7 @@
                 },
                 "markAsDegradedFor": {
                     "type": "string",
-                    "description": "When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches \u003cspan pulumi-lang-nodejs=\"`markAsDegradedMetadataRule`\" pulumi-lang-dotnet=\"`MarkAsDegradedMetadataRule`\" pulumi-lang-go=\"`markAsDegradedMetadataRule`\" pulumi-lang-python=\"`mark_as_degraded_metadata_rule`\" pulumi-lang-yaml=\"`markAsDegradedMetadataRule`\" pulumi-lang-java=\"`markAsDegradedMetadataRule`\" pulumi-lang-hcl=\"`mark_as_degraded_metadata_rule`\"\u003e`markAsDegradedMetadataRule`\u003c/span\u003e.\n"
+                    "description": "Which incidents, past and open, mark this resource degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every incident of the resource marks it degraded. 'incident_matching_metadata': An incident marks the resource degraded when its metadata matches \u003cspan pulumi-lang-nodejs=\"`markAsDegradedMetadataRule`\" pulumi-lang-dotnet=\"`MarkAsDegradedMetadataRule`\" pulumi-lang-go=\"`markAsDegradedMetadataRule`\" pulumi-lang-python=\"`mark_as_degraded_metadata_rule`\" pulumi-lang-yaml=\"`markAsDegradedMetadataRule`\" pulumi-lang-java=\"`markAsDegradedMetadataRule`\" pulumi-lang-hcl=\"`mark_as_degraded_metadata_rule`\"\u003e`markAsDegradedMetadataRule`\u003c/span\u003e.\n"
                 },
                 "markAsDegradedMetadataRule": {
                     "$ref": "#/types/betterstack:index/getStatusPageSectionResourceMarkAsDegradedMetadataRule:getStatusPageSectionResourceMarkAsDegradedMetadataRule",
@@ -21902,7 +21975,7 @@
                 },
                 "markAsDownFor": {
                     "type": "string",
-                    "description": "When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches \u003cspan pulumi-lang-nodejs=\"`markAsDownMetadataRule`\" pulumi-lang-dotnet=\"`MarkAsDownMetadataRule`\" pulumi-lang-go=\"`markAsDownMetadataRule`\" pulumi-lang-python=\"`mark_as_down_metadata_rule`\" pulumi-lang-yaml=\"`markAsDownMetadataRule`\" pulumi-lang-java=\"`markAsDownMetadataRule`\" pulumi-lang-hcl=\"`mark_as_down_metadata_rule`\"\u003e`markAsDownMetadataRule`\u003c/span\u003e.\n"
+                    "description": "Which incidents, past and open, mark this resource down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every incident of the resource marks it down. 'incident_matching_metadata': An incident marks the resource down when its metadata matches \u003cspan pulumi-lang-nodejs=\"`markAsDownMetadataRule`\" pulumi-lang-dotnet=\"`MarkAsDownMetadataRule`\" pulumi-lang-go=\"`markAsDownMetadataRule`\" pulumi-lang-python=\"`mark_as_down_metadata_rule`\" pulumi-lang-yaml=\"`markAsDownMetadataRule`\" pulumi-lang-java=\"`markAsDownMetadataRule`\" pulumi-lang-hcl=\"`mark_as_down_metadata_rule`\"\u003e`markAsDownMetadataRule`\u003c/span\u003e.\n"
                 },
                 "markAsDownMetadataRule": {
                     "$ref": "#/types/betterstack:index/getStatusPageSectionResourceMarkAsDownMetadataRule:getStatusPageSectionResourceMarkAsDownMetadataRule",
@@ -28914,7 +28987,7 @@
             }
         },
         "betterstack:index/extractedMetric:ExtractedMetric": {
-            "description": "A rule that extracts a metric, or a label, from a source's logs using its \u003cspan pulumi-lang-nodejs=\"`sqlExpression`\" pulumi-lang-dotnet=\"`SqlExpression`\" pulumi-lang-go=\"`sqlExpression`\" pulumi-lang-python=\"`sql_expression`\" pulumi-lang-yaml=\"`sqlExpression`\" pulumi-lang-java=\"`sqlExpression`\" pulumi-lang-hcl=\"`sql_expression`\"\u003e`sqlExpression`\u003c/span\u003e.\n\n## Example Usage\n\n### Chart request durations from your logs\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as betterstack from \"@better_stack/pulumi\";\n\nconst app = new betterstack.Source(\"app\", {\n    name: \"Production app\",\n    platform: betterstack.SourcePlatform.Ubuntu,\n});\nconst duration = new betterstack.ExtractedMetric(\"duration\", {\n    sourceId: app.id,\n    name: \"duration_ms\",\n    sqlExpression: \"JSONExtract(raw, 'message_json', 'duration_ms', 'Nullable(Float64)')\",\n    aggregations: [\n        \"avg\",\n        \"histogram\",\n        \"min\",\n        \"max\",\n    ],\n});\n```\n```python\nimport pulumi\nimport pulumi_betterstack as betterstack\n\napp = betterstack.Source(\"app\",\n    name=\"Production app\",\n    platform=betterstack.SourcePlatform.UBUNTU)\nduration = betterstack.ExtractedMetric(\"duration\",\n    source_id=app.id,\n    name=\"duration_ms\",\n    sql_expression=\"JSONExtract(raw, 'message_json', 'duration_ms', 'Nullable(Float64)')\",\n    aggregations=[\n        \"avg\",\n        \"histogram\",\n        \"min\",\n        \"max\",\n    ])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing BetterStack = Pulumi.BetterStack;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var app = new BetterStack.Source(\"app\", new()\n    {\n        Name = \"Production app\",\n        Platform = BetterStack.SourcePlatform.Ubuntu,\n    });\n\n    var duration = new BetterStack.ExtractedMetric(\"duration\", new()\n    {\n        SourceId = app.Id,\n        Name = \"duration_ms\",\n        SqlExpression = \"JSONExtract(raw, 'message_json', 'duration_ms', 'Nullable(Float64)')\",\n        Aggregations = new[]\n        {\n            \"avg\",\n            \"histogram\",\n            \"min\",\n            \"max\",\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/betterstackhq/pulumi-betterstack/sdk/go/v3/betterstack\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tapp, err := betterstack.NewSource(ctx, \"app\", \u0026betterstack.SourceArgs{\n\t\t\tName:     pulumi.String(\"Production app\"),\n\t\t\tPlatform: pulumi.String(betterstack.SourcePlatformUbuntu),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = betterstack.NewExtractedMetric(ctx, \"duration\", \u0026betterstack.ExtractedMetricArgs{\n\t\t\tSourceId:      app.ID(),\n\t\t\tName:          pulumi.String(\"duration_ms\"),\n\t\t\tSqlExpression: pulumi.String(\"JSONExtract(raw, 'message_json', 'duration_ms', 'Nullable(Float64)')\"),\n\t\t\tAggregations: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"avg\"),\n\t\t\t\tpulumi.String(\"histogram\"),\n\t\t\t\tpulumi.String(\"min\"),\n\t\t\t\tpulumi.String(\"max\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    betterstack = {\n      source = \"pulumi/betterstack\"\n    }\n  }\n}\n\nresource \"betterstack_source\" \"app\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name     = \"Production app\"\n  platform = \"ubuntu\"\n}\nresource \"betterstack_extracted_metric\" \"duration\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  source_id      = betterstack_source.app.id\n  name           = \"duration_ms\"\n  sql_expression = \"JSONExtract(raw, 'message_json', 'duration_ms', 'Nullable(Float64)')\"\n  aggregations   = [\"avg\", \"histogram\", \"min\", \"max\"]\n}\n```\n```java\npackage myproject;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.betterstack.pulumi.Source;\nimport com.betterstack.pulumi.SourceArgs;\nimport com.betterstack.pulumi.ExtractedMetric;\nimport com.betterstack.pulumi.ExtractedMetricArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var app = new Source(\"app\", SourceArgs.builder()\n            .name(\"Production app\")\n            .platform(\"ubuntu\")\n            .build());\n\n        var duration = new ExtractedMetric(\"duration\", ExtractedMetricArgs.builder()\n            .sourceId(app.id())\n            .name(\"duration_ms\")\n            .sqlExpression(\"JSONExtract(raw, 'message_json', 'duration_ms', 'Nullable(Float64)')\")\n            .aggregations(            \n                \"avg\",\n                \"histogram\",\n                \"min\",\n                \"max\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  app:\n    type: betterstack:Source\n    properties:\n      name: Production app\n      platform: ubuntu\n  duration:\n    type: betterstack:ExtractedMetric\n    properties:\n      sourceId: ${app.id}\n      name: duration_ms\n      sqlExpression: JSONExtract(raw, 'message_json', 'duration_ms', 'Nullable(Float64)')\n      aggregations:\n        - avg\n        - histogram\n        - min\n        - max\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n### Extract a label to filter by\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as betterstack from \"@better_stack/pulumi\";\n\nconst app = new betterstack.Source(\"app\", {\n    name: \"Production app\",\n    platform: betterstack.SourcePlatform.Ubuntu,\n});\nconst logType = new betterstack.ExtractedMetric(\"log_type\", {\n    sourceId: app.id,\n    name: \"log_type\",\n    sqlExpression: \"JSONExtract(raw, 'message_json', 'log_type', 'Nullable(String)')\",\n});\n```\n```python\nimport pulumi\nimport pulumi_betterstack as betterstack\n\napp = betterstack.Source(\"app\",\n    name=\"Production app\",\n    platform=betterstack.SourcePlatform.UBUNTU)\nlog_type = betterstack.ExtractedMetric(\"log_type\",\n    source_id=app.id,\n    name=\"log_type\",\n    sql_expression=\"JSONExtract(raw, 'message_json', 'log_type', 'Nullable(String)')\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing BetterStack = Pulumi.BetterStack;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var app = new BetterStack.Source(\"app\", new()\n    {\n        Name = \"Production app\",\n        Platform = BetterStack.SourcePlatform.Ubuntu,\n    });\n\n    var logType = new BetterStack.ExtractedMetric(\"log_type\", new()\n    {\n        SourceId = app.Id,\n        Name = \"log_type\",\n        SqlExpression = \"JSONExtract(raw, 'message_json', 'log_type', 'Nullable(String)')\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/betterstackhq/pulumi-betterstack/sdk/go/v3/betterstack\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tapp, err := betterstack.NewSource(ctx, \"app\", \u0026betterstack.SourceArgs{\n\t\t\tName:     pulumi.String(\"Production app\"),\n\t\t\tPlatform: pulumi.String(betterstack.SourcePlatformUbuntu),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = betterstack.NewExtractedMetric(ctx, \"log_type\", \u0026betterstack.ExtractedMetricArgs{\n\t\t\tSourceId:      app.ID(),\n\t\t\tName:          pulumi.String(\"log_type\"),\n\t\t\tSqlExpression: pulumi.String(\"JSONExtract(raw, 'message_json', 'log_type', 'Nullable(String)')\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    betterstack = {\n      source = \"pulumi/betterstack\"\n    }\n  }\n}\n\nresource \"betterstack_source\" \"app\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name     = \"Production app\"\n  platform = \"ubuntu\"\n}\nresource \"betterstack_extracted_metric\" \"log_type\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  source_id      = betterstack_source.app.id\n  name           = \"log_type\"\n  sql_expression = \"JSONExtract(raw, 'message_json', 'log_type', 'Nullable(String)')\"\n}\n```\n```java\npackage myproject;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.betterstack.pulumi.Source;\nimport com.betterstack.pulumi.SourceArgs;\nimport com.betterstack.pulumi.ExtractedMetric;\nimport com.betterstack.pulumi.ExtractedMetricArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var app = new Source(\"app\", SourceArgs.builder()\n            .name(\"Production app\")\n            .platform(\"ubuntu\")\n            .build());\n\n        var logType = new ExtractedMetric(\"logType\", ExtractedMetricArgs.builder()\n            .sourceId(app.id())\n            .name(\"log_type\")\n            .sqlExpression(\"JSONExtract(raw, 'message_json', 'log_type', 'Nullable(String)')\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  app:\n    type: betterstack:Source\n    properties:\n      name: Production app\n      platform: ubuntu\n  logType:\n    type: betterstack:ExtractedMetric\n    name: log_type\n    properties:\n      sourceId: ${app.id}\n      name: log_type\n      sqlExpression: JSONExtract(raw, 'message_json', 'log_type', 'Nullable(String)')\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\nThis object lives under a parent collection, so its parent is part of its address.\n\n\u003e Metrics and labels share this resource. A rule with aggregations is a metric, and one without is a label.\n\n## Import\n\nImport an existing extracted metric by its ID as `source_id/id`. Get the ID from the matching get function, which finds it by \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e.\n\n```sh\n$ pulumi import betterstack:index/extractedMetric:ExtractedMetric example \u003csource_id\u003e/m-123\n```\n\n",
+            "description": "A rule that extracts a metric, or a label, from a source's logs using its \u003cspan pulumi-lang-nodejs=\"`sqlExpression`\" pulumi-lang-dotnet=\"`SqlExpression`\" pulumi-lang-go=\"`sqlExpression`\" pulumi-lang-python=\"`sql_expression`\" pulumi-lang-yaml=\"`sqlExpression`\" pulumi-lang-java=\"`sqlExpression`\" pulumi-lang-hcl=\"`sql_expression`\"\u003e`sqlExpression`\u003c/span\u003e.\n\n## Example Usage\n\n### Chart request durations from your logs\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as betterstack from \"@better_stack/pulumi\";\n\nconst app = new betterstack.Source(\"app\", {\n    name: \"Production app\",\n    platform: betterstack.SourcePlatform.Ubuntu,\n});\nconst duration = new betterstack.ExtractedMetric(\"duration\", {\n    sourceId: app.id,\n    name: \"duration_ms\",\n    sqlExpression: \"JSONExtract(raw, 'message_json', 'duration_ms', 'Nullable(Float64)')\",\n    aggregations: [\n        \"avg\",\n        \"histogram\",\n        \"min\",\n        \"max\",\n    ],\n});\n```\n```python\nimport pulumi\nimport pulumi_betterstack as betterstack\n\napp = betterstack.Source(\"app\",\n    name=\"Production app\",\n    platform=betterstack.SourcePlatform.UBUNTU)\nduration = betterstack.ExtractedMetric(\"duration\",\n    source_id=app.id,\n    name=\"duration_ms\",\n    sql_expression=\"JSONExtract(raw, 'message_json', 'duration_ms', 'Nullable(Float64)')\",\n    aggregations=[\n        \"avg\",\n        \"histogram\",\n        \"min\",\n        \"max\",\n    ])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing BetterStack = Pulumi.BetterStack;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var app = new BetterStack.Source(\"app\", new()\n    {\n        Name = \"Production app\",\n        Platform = BetterStack.SourcePlatform.Ubuntu,\n    });\n\n    var duration = new BetterStack.ExtractedMetric(\"duration\", new()\n    {\n        SourceId = app.Id,\n        Name = \"duration_ms\",\n        SqlExpression = \"JSONExtract(raw, 'message_json', 'duration_ms', 'Nullable(Float64)')\",\n        Aggregations = new[]\n        {\n            \"avg\",\n            \"histogram\",\n            \"min\",\n            \"max\",\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/betterstackhq/pulumi-betterstack/sdk/go/v3/betterstack\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tapp, err := betterstack.NewSource(ctx, \"app\", \u0026betterstack.SourceArgs{\n\t\t\tName:     pulumi.String(\"Production app\"),\n\t\t\tPlatform: pulumi.String(betterstack.SourcePlatformUbuntu),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = betterstack.NewExtractedMetric(ctx, \"duration\", \u0026betterstack.ExtractedMetricArgs{\n\t\t\tSourceId:      app.ID(),\n\t\t\tName:          pulumi.String(\"duration_ms\"),\n\t\t\tSqlExpression: pulumi.String(\"JSONExtract(raw, 'message_json', 'duration_ms', 'Nullable(Float64)')\"),\n\t\t\tAggregations: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"avg\"),\n\t\t\t\tpulumi.String(\"histogram\"),\n\t\t\t\tpulumi.String(\"min\"),\n\t\t\t\tpulumi.String(\"max\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    betterstack = {\n      source = \"pulumi/betterstack\"\n    }\n  }\n}\n\nresource \"betterstack_source\" \"app\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name     = \"Production app\"\n  platform = \"ubuntu\"\n}\nresource \"betterstack_extracted_metric\" \"duration\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  source_id      = betterstack_source.app.id\n  name           = \"duration_ms\"\n  sql_expression = \"JSONExtract(raw, 'message_json', 'duration_ms', 'Nullable(Float64)')\"\n  aggregations   = [\"avg\", \"histogram\", \"min\", \"max\"]\n}\n```\n```java\npackage myproject;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.betterstack.pulumi.Source;\nimport com.betterstack.pulumi.SourceArgs;\nimport com.betterstack.pulumi.ExtractedMetric;\nimport com.betterstack.pulumi.ExtractedMetricArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var app = new Source(\"app\", SourceArgs.builder()\n            .name(\"Production app\")\n            .platform(\"ubuntu\")\n            .build());\n\n        var duration = new ExtractedMetric(\"duration\", ExtractedMetricArgs.builder()\n            .sourceId(app.id())\n            .name(\"duration_ms\")\n            .sqlExpression(\"JSONExtract(raw, 'message_json', 'duration_ms', 'Nullable(Float64)')\")\n            .aggregations(            \n                \"avg\",\n                \"histogram\",\n                \"min\",\n                \"max\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  app:\n    type: betterstack:Source\n    properties:\n      name: Production app\n      platform: ubuntu\n  duration:\n    type: betterstack:ExtractedMetric\n    properties:\n      sourceId: ${app.id}\n      name: duration_ms\n      sqlExpression: JSONExtract(raw, 'message_json', 'duration_ms', 'Nullable(Float64)')\n      aggregations:\n        - avg\n        - histogram\n        - min\n        - max\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n### Extract a label to filter by\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as betterstack from \"@better_stack/pulumi\";\n\nconst app = new betterstack.Source(\"app\", {\n    name: \"Production app\",\n    platform: betterstack.SourcePlatform.Ubuntu,\n});\nconst logType = new betterstack.ExtractedMetric(\"log_type\", {\n    sourceId: app.id,\n    name: \"log_type\",\n    sqlExpression: \"JSONExtract(raw, 'message_json', 'log_type', 'Nullable(String)')\",\n});\n```\n```python\nimport pulumi\nimport pulumi_betterstack as betterstack\n\napp = betterstack.Source(\"app\",\n    name=\"Production app\",\n    platform=betterstack.SourcePlatform.UBUNTU)\nlog_type = betterstack.ExtractedMetric(\"log_type\",\n    source_id=app.id,\n    name=\"log_type\",\n    sql_expression=\"JSONExtract(raw, 'message_json', 'log_type', 'Nullable(String)')\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing BetterStack = Pulumi.BetterStack;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var app = new BetterStack.Source(\"app\", new()\n    {\n        Name = \"Production app\",\n        Platform = BetterStack.SourcePlatform.Ubuntu,\n    });\n\n    var logType = new BetterStack.ExtractedMetric(\"log_type\", new()\n    {\n        SourceId = app.Id,\n        Name = \"log_type\",\n        SqlExpression = \"JSONExtract(raw, 'message_json', 'log_type', 'Nullable(String)')\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/betterstackhq/pulumi-betterstack/sdk/go/v3/betterstack\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tapp, err := betterstack.NewSource(ctx, \"app\", \u0026betterstack.SourceArgs{\n\t\t\tName:     pulumi.String(\"Production app\"),\n\t\t\tPlatform: pulumi.String(betterstack.SourcePlatformUbuntu),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = betterstack.NewExtractedMetric(ctx, \"log_type\", \u0026betterstack.ExtractedMetricArgs{\n\t\t\tSourceId:      app.ID(),\n\t\t\tName:          pulumi.String(\"log_type\"),\n\t\t\tSqlExpression: pulumi.String(\"JSONExtract(raw, 'message_json', 'log_type', 'Nullable(String)')\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    betterstack = {\n      source = \"pulumi/betterstack\"\n    }\n  }\n}\n\nresource \"betterstack_source\" \"app\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name     = \"Production app\"\n  platform = \"ubuntu\"\n}\nresource \"betterstack_extracted_metric\" \"log_type\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  source_id      = betterstack_source.app.id\n  name           = \"log_type\"\n  sql_expression = \"JSONExtract(raw, 'message_json', 'log_type', 'Nullable(String)')\"\n}\n```\n```java\npackage myproject;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.betterstack.pulumi.Source;\nimport com.betterstack.pulumi.SourceArgs;\nimport com.betterstack.pulumi.ExtractedMetric;\nimport com.betterstack.pulumi.ExtractedMetricArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var app = new Source(\"app\", SourceArgs.builder()\n            .name(\"Production app\")\n            .platform(\"ubuntu\")\n            .build());\n\n        var logType = new ExtractedMetric(\"logType\", ExtractedMetricArgs.builder()\n            .sourceId(app.id())\n            .name(\"log_type\")\n            .sqlExpression(\"JSONExtract(raw, 'message_json', 'log_type', 'Nullable(String)')\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  app:\n    type: betterstack:Source\n    properties:\n      name: Production app\n      platform: ubuntu\n  logType:\n    type: betterstack:ExtractedMetric\n    name: log_type\n    properties:\n      sourceId: ${app.id}\n      name: log_type\n      sqlExpression: JSONExtract(raw, 'message_json', 'log_type', 'Nullable(String)')\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\nThis object lives under a parent collection, so its parent is part of its address.\n\n\u003e Metrics and labels share this resource. A rule with aggregations is a metric, and one without is a label.\n\n## Import\n\nImport an existing extracted metric by its ID as `source_id/id`. Get the ID from [List extracted metrics](https://betterstack.com/docs/logs/api/list-all-existing-metrics/). The matching get function also finds it by \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e.\n\n```sh\n$ pulumi import betterstack:index/extractedMetric:ExtractedMetric example \u003csource_id\u003e/m-123\n```\n\n",
             "properties": {
                 "aggregations": {
                     "type": "array",
@@ -34294,6 +34367,10 @@
                     },
                     "description": "The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs. Responses show the current ranges under \u003cspan pulumi-lang-nodejs=\"`endpoint`\" pulumi-lang-dotnet=\"`Endpoint`\" pulumi-lang-go=\"`endpoint`\" pulumi-lang-python=\"`endpoint`\" pulumi-lang-yaml=\"`endpoint`\" pulumi-lang-java=\"`endpoint`\" pulumi-lang-hcl=\"`endpoint`\"\u003e`endpoint`\u003c/span\u003e. Defaults to `[\"0.0.0.0/0\", \"::/0\"]`. Better Stack never returns it, so Pulumi keeps the value you set.\n"
                 },
+                "autoscaler": {
+                    "$ref": "#/types/betterstack:index/KubernetesClusterAutoscaler:KubernetesClusterAutoscaler",
+                    "description": "The state of autoscaling for the cluster. To turn autoscaling on, set \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`minNodes`\" pulumi-lang-dotnet=\"`MinNodes`\" pulumi-lang-go=\"`minNodes`\" pulumi-lang-python=\"`min_nodes`\" pulumi-lang-yaml=\"`minNodes`\" pulumi-lang-java=\"`minNodes`\" pulumi-lang-hcl=\"`min_nodes`\"\u003e`minNodes`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`maxNodes`\" pulumi-lang-dotnet=\"`MaxNodes`\" pulumi-lang-go=\"`maxNodes`\" pulumi-lang-python=\"`max_nodes`\" pulumi-lang-yaml=\"`maxNodes`\" pulumi-lang-java=\"`maxNodes`\" pulumi-lang-hcl=\"`max_nodes`\"\u003e`maxNodes`\u003c/span\u003e on a node pool.\n"
+                },
                 "availableVersions": {
                     "type": "array",
                     "items": {
@@ -34396,6 +34473,7 @@
             },
             "required": [
                 "apiAllowedCidrs",
+                "autoscaler",
                 "availableVersions",
                 "createdAt",
                 "deletionProtection",
@@ -34484,6 +34562,10 @@
                             "type": "string"
                         },
                         "description": "The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs. Responses show the current ranges under \u003cspan pulumi-lang-nodejs=\"`endpoint`\" pulumi-lang-dotnet=\"`Endpoint`\" pulumi-lang-go=\"`endpoint`\" pulumi-lang-python=\"`endpoint`\" pulumi-lang-yaml=\"`endpoint`\" pulumi-lang-java=\"`endpoint`\" pulumi-lang-hcl=\"`endpoint`\"\u003e`endpoint`\u003c/span\u003e. Defaults to `[\"0.0.0.0/0\", \"::/0\"]`. Better Stack never returns it, so Pulumi keeps the value you set.\n"
+                    },
+                    "autoscaler": {
+                        "$ref": "#/types/betterstack:index/KubernetesClusterAutoscaler:KubernetesClusterAutoscaler",
+                        "description": "The state of autoscaling for the cluster. To turn autoscaling on, set \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`minNodes`\" pulumi-lang-dotnet=\"`MinNodes`\" pulumi-lang-go=\"`minNodes`\" pulumi-lang-python=\"`min_nodes`\" pulumi-lang-yaml=\"`minNodes`\" pulumi-lang-java=\"`minNodes`\" pulumi-lang-hcl=\"`min_nodes`\"\u003e`minNodes`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`maxNodes`\" pulumi-lang-dotnet=\"`MaxNodes`\" pulumi-lang-go=\"`maxNodes`\" pulumi-lang-python=\"`max_nodes`\" pulumi-lang-yaml=\"`maxNodes`\" pulumi-lang-java=\"`maxNodes`\" pulumi-lang-hcl=\"`max_nodes`\"\u003e`maxNodes`\u003c/span\u003e on a node pool.\n"
                     },
                     "availableVersions": {
                         "type": "array",
@@ -34589,8 +34671,12 @@
             }
         },
         "betterstack:index/kubernetesNodePool:KubernetesNodePool": {
-            "description": "A group of workers in a Kubernetes cluster, all of one server type. You add, scale and remove workers through the cluster's node pools.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as betterstack from \"@better_stack/pulumi\";\n\nconst example = new betterstack.KubernetesCluster(\"example\", {\n    name: \"bookstore-k8s\",\n    teamId: \"t123\",\n});\nconst exampleKubernetesNodePool = new betterstack.KubernetesNodePool(\"example\", {\n    kubernetesClusterId: example.id,\n    name: \"workers\",\n    serverType: \"AM2\",\n});\n```\n```python\nimport pulumi\nimport pulumi_betterstack as betterstack\n\nexample = betterstack.KubernetesCluster(\"example\",\n    name=\"bookstore-k8s\",\n    team_id=\"t123\")\nexample_kubernetes_node_pool = betterstack.KubernetesNodePool(\"example\",\n    kubernetes_cluster_id=example.id,\n    name=\"workers\",\n    server_type=\"AM2\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing BetterStack = Pulumi.BetterStack;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = new BetterStack.KubernetesCluster(\"example\", new()\n    {\n        Name = \"bookstore-k8s\",\n        TeamId = \"t123\",\n    });\n\n    var exampleKubernetesNodePool = new BetterStack.KubernetesNodePool(\"example\", new()\n    {\n        KubernetesClusterId = example.Id,\n        Name = \"workers\",\n        ServerType = \"AM2\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/betterstackhq/pulumi-betterstack/sdk/go/v3/betterstack\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\texample, err := betterstack.NewKubernetesCluster(ctx, \"example\", \u0026betterstack.KubernetesClusterArgs{\n\t\t\tName:   pulumi.String(\"bookstore-k8s\"),\n\t\t\tTeamId: pulumi.String(\"t123\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = betterstack.NewKubernetesNodePool(ctx, \"example\", \u0026betterstack.KubernetesNodePoolArgs{\n\t\t\tKubernetesClusterId: example.ID(),\n\t\t\tName:                pulumi.String(\"workers\"),\n\t\t\tServerType:          pulumi.String(\"AM2\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    betterstack = {\n      source = \"pulumi/betterstack\"\n    }\n  }\n}\n\nresource \"betterstack_kubernetes_cluster\" \"example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name    = \"bookstore-k8s\"\n  team_id = \"t123\"\n}\nresource \"betterstack_kubernetes_node_pool\" \"example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  kubernetes_cluster_id = betterstack_kubernetes_cluster.example.id\n  name                  = \"workers\"\n  server_type           = \"AM2\"\n}\n```\n```java\npackage myproject;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.betterstack.pulumi.KubernetesCluster;\nimport com.betterstack.pulumi.KubernetesClusterArgs;\nimport com.betterstack.pulumi.KubernetesNodePool;\nimport com.betterstack.pulumi.KubernetesNodePoolArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var example = new KubernetesCluster(\"example\", KubernetesClusterArgs.builder()\n            .name(\"bookstore-k8s\")\n            .teamId(\"t123\")\n            .build());\n\n        var exampleKubernetesNodePool = new KubernetesNodePool(\"exampleKubernetesNodePool\", KubernetesNodePoolArgs.builder()\n            .kubernetesClusterId(example.id())\n            .name(\"workers\")\n            .serverType(\"AM2\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  example:\n    type: betterstack:KubernetesCluster\n    properties:\n      name: bookstore-k8s\n      teamId: t123\n  exampleKubernetesNodePool:\n    type: betterstack:KubernetesNodePool\n    name: example\n    properties:\n      kubernetesClusterId: ${example.id}\n      name: workers\n      serverType: AM2\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\nThis object lives under a parent collection, so its parent is part of its address.\n\n\u003e Workers are servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them.\n\n## Import\n\nImport an existing Kubernetes node pool by its ID as `kubernetes_cluster_id/id`.\n\n```sh\n$ pulumi import betterstack:index/kubernetesNodePool:KubernetesNodePool example \u003ckubernetes_cluster_id\u003e/12345\n```\n\n",
+            "description": "A group of workers in a Kubernetes cluster, all of one server type. You add, scale and remove workers through the cluster's node pools.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as betterstack from \"@better_stack/pulumi\";\n\nconst example = new betterstack.KubernetesCluster(\"example\", {\n    name: \"bookstore-k8s\",\n    teamId: \"t123\",\n});\nconst exampleKubernetesNodePool = new betterstack.KubernetesNodePool(\"example\", {\n    kubernetesClusterId: example.id,\n    name: \"workers\",\n    serverType: \"AM2\",\n});\n```\n```python\nimport pulumi\nimport pulumi_betterstack as betterstack\n\nexample = betterstack.KubernetesCluster(\"example\",\n    name=\"bookstore-k8s\",\n    team_id=\"t123\")\nexample_kubernetes_node_pool = betterstack.KubernetesNodePool(\"example\",\n    kubernetes_cluster_id=example.id,\n    name=\"workers\",\n    server_type=\"AM2\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing BetterStack = Pulumi.BetterStack;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = new BetterStack.KubernetesCluster(\"example\", new()\n    {\n        Name = \"bookstore-k8s\",\n        TeamId = \"t123\",\n    });\n\n    var exampleKubernetesNodePool = new BetterStack.KubernetesNodePool(\"example\", new()\n    {\n        KubernetesClusterId = example.Id,\n        Name = \"workers\",\n        ServerType = \"AM2\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/betterstackhq/pulumi-betterstack/sdk/go/v3/betterstack\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\texample, err := betterstack.NewKubernetesCluster(ctx, \"example\", \u0026betterstack.KubernetesClusterArgs{\n\t\t\tName:   pulumi.String(\"bookstore-k8s\"),\n\t\t\tTeamId: pulumi.String(\"t123\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = betterstack.NewKubernetesNodePool(ctx, \"example\", \u0026betterstack.KubernetesNodePoolArgs{\n\t\t\tKubernetesClusterId: example.ID(),\n\t\t\tName:                pulumi.String(\"workers\"),\n\t\t\tServerType:          pulumi.String(\"AM2\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    betterstack = {\n      source = \"pulumi/betterstack\"\n    }\n  }\n}\n\nresource \"betterstack_kubernetes_cluster\" \"example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name    = \"bookstore-k8s\"\n  team_id = \"t123\"\n}\nresource \"betterstack_kubernetes_node_pool\" \"example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  kubernetes_cluster_id = betterstack_kubernetes_cluster.example.id\n  name                  = \"workers\"\n  server_type           = \"AM2\"\n}\n```\n```java\npackage myproject;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.betterstack.pulumi.KubernetesCluster;\nimport com.betterstack.pulumi.KubernetesClusterArgs;\nimport com.betterstack.pulumi.KubernetesNodePool;\nimport com.betterstack.pulumi.KubernetesNodePoolArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var example = new KubernetesCluster(\"example\", KubernetesClusterArgs.builder()\n            .name(\"bookstore-k8s\")\n            .teamId(\"t123\")\n            .build());\n\n        var exampleKubernetesNodePool = new KubernetesNodePool(\"exampleKubernetesNodePool\", KubernetesNodePoolArgs.builder()\n            .kubernetesClusterId(example.id())\n            .name(\"workers\")\n            .serverType(\"AM2\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  example:\n    type: betterstack:KubernetesCluster\n    properties:\n      name: bookstore-k8s\n      teamId: t123\n  exampleKubernetesNodePool:\n    type: betterstack:KubernetesNodePool\n    name: example\n    properties:\n      kubernetesClusterId: ${example.id}\n      name: workers\n      serverType: AM2\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\nThis object lives under a parent collection, so its parent is part of its address.\n\n\u003e Workers are servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them. Each started hour of a worker is billed in full. On an autoscaled node pool, a worker the cluster doesn't need is removed near the end of an hour you already pay for.\n\n## Import\n\nImport an existing Kubernetes node pool by its ID as `kubernetes_cluster_id/id`.\n\n```sh\n$ pulumi import betterstack:index/kubernetesNodePool:KubernetesNodePool example \u003ckubernetes_cluster_id\u003e/12345\n```\n\n",
             "properties": {
+                "autoscale": {
+                    "type": "boolean",
+                    "description": "Whether the cluster changes the node pool's size for you, between \u003cspan pulumi-lang-nodejs=\"`minNodes`\" pulumi-lang-dotnet=\"`MinNodes`\" pulumi-lang-go=\"`minNodes`\" pulumi-lang-python=\"`min_nodes`\" pulumi-lang-yaml=\"`minNodes`\" pulumi-lang-java=\"`minNodes`\" pulumi-lang-hcl=\"`min_nodes`\"\u003e`minNodes`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`maxNodes`\" pulumi-lang-dotnet=\"`MaxNodes`\" pulumi-lang-go=\"`maxNodes`\" pulumi-lang-python=\"`max_nodes`\" pulumi-lang-yaml=\"`maxNodes`\" pulumi-lang-java=\"`maxNodes`\" pulumi-lang-hcl=\"`max_nodes`\"\u003e`maxNodes`\u003c/span\u003e. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need. Defaults to false.\n"
+                },
                 "kubernetesClusterId": {
                     "type": "string",
                     "description": "The ID of the Kubernetes cluster. Changing it replaces the resource.\n"
@@ -34602,13 +34688,21 @@
                     },
                     "description": "The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.\n"
                 },
+                "maxNodes": {
+                    "type": "integer",
+                    "description": "The most workers the node pool can have while \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e is true, or null when you haven't set it. Workers are billed as servers, so \u003cspan pulumi-lang-nodejs=\"`maxNodes`\" pulumi-lang-dotnet=\"`MaxNodes`\" pulumi-lang-go=\"`maxNodes`\" pulumi-lang-python=\"`max_nodes`\" pulumi-lang-yaml=\"`maxNodes`\" pulumi-lang-java=\"`maxNodes`\" pulumi-lang-hcl=\"`max_nodes`\"\u003e`maxNodes`\u003c/span\u003e limits what the node pool can cost. Accepts '1' to '100'. Required while \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e is true. An autoscaled node pool counts as \u003cspan pulumi-lang-nodejs=\"`maxNodes`\" pulumi-lang-dotnet=\"`MaxNodes`\" pulumi-lang-go=\"`maxNodes`\" pulumi-lang-python=\"`max_nodes`\" pulumi-lang-yaml=\"`maxNodes`\" pulumi-lang-java=\"`maxNodes`\" pulumi-lang-hcl=\"`max_nodes`\"\u003e`maxNodes`\u003c/span\u003e workers toward the cluster's limit of 100.\n"
+                },
+                "minNodes": {
+                    "type": "integer",
+                    "description": "The fewest workers the node pool can have while \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e is true, or null when you haven't set it. Accepts '0' to \u003cspan pulumi-lang-nodejs=\"`maxNodes`\" pulumi-lang-dotnet=\"`MaxNodes`\" pulumi-lang-go=\"`maxNodes`\" pulumi-lang-python=\"`max_nodes`\" pulumi-lang-yaml=\"`maxNodes`\" pulumi-lang-java=\"`maxNodes`\" pulumi-lang-hcl=\"`max_nodes`\"\u003e`maxNodes`\u003c/span\u003e. Required while \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e is true.\n"
+                },
                 "name": {
                     "type": "string",
                     "description": "The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.\n"
                 },
                 "nodeCount": {
                     "type": "integer",
-                    "description": "How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. \u003cspan pulumi-lang-nodejs=\"`nodes`\" pulumi-lang-dotnet=\"`Nodes`\" pulumi-lang-go=\"`nodes`\" pulumi-lang-python=\"`nodes`\" pulumi-lang-yaml=\"`nodes`\" pulumi-lang-java=\"`nodes`\" pulumi-lang-hcl=\"`nodes`\"\u003e`nodes`\u003c/span\u003e lists the workers the node pool has now. Defaults to '1'.\n"
+                    "description": "How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. \u003cspan pulumi-lang-nodejs=\"`nodes`\" pulumi-lang-dotnet=\"`Nodes`\" pulumi-lang-go=\"`nodes`\" pulumi-lang-python=\"`nodes`\" pulumi-lang-yaml=\"`nodes`\" pulumi-lang-java=\"`nodes`\" pulumi-lang-hcl=\"`nodes`\"\u003e`nodes`\u003c/span\u003e lists the workers the node pool has now. While \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e is true, the cluster changes \u003cspan pulumi-lang-nodejs=\"`nodeCount`\" pulumi-lang-dotnet=\"`NodeCount`\" pulumi-lang-go=\"`nodeCount`\" pulumi-lang-python=\"`node_count`\" pulumi-lang-yaml=\"`nodeCount`\" pulumi-lang-java=\"`nodeCount`\" pulumi-lang-hcl=\"`node_count`\"\u003e`nodeCount`\u003c/span\u003e between \u003cspan pulumi-lang-nodejs=\"`minNodes`\" pulumi-lang-dotnet=\"`MinNodes`\" pulumi-lang-go=\"`minNodes`\" pulumi-lang-python=\"`min_nodes`\" pulumi-lang-yaml=\"`minNodes`\" pulumi-lang-java=\"`minNodes`\" pulumi-lang-hcl=\"`min_nodes`\"\u003e`minNodes`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`maxNodes`\" pulumi-lang-dotnet=\"`MaxNodes`\" pulumi-lang-go=\"`maxNodes`\" pulumi-lang-python=\"`max_nodes`\" pulumi-lang-yaml=\"`maxNodes`\" pulumi-lang-java=\"`maxNodes`\" pulumi-lang-hcl=\"`max_nodes`\"\u003e`maxNodes`\u003c/span\u003e. Defaults to '1'.\n"
                 },
                 "nodes": {
                     "type": "array",
@@ -34646,6 +34740,7 @@
                 }
             },
             "required": [
+                "autoscale",
                 "kubernetesClusterId",
                 "labels",
                 "name",
@@ -34659,6 +34754,10 @@
                 "taints"
             ],
             "inputProperties": {
+                "autoscale": {
+                    "type": "boolean",
+                    "description": "Whether the cluster changes the node pool's size for you, between \u003cspan pulumi-lang-nodejs=\"`minNodes`\" pulumi-lang-dotnet=\"`MinNodes`\" pulumi-lang-go=\"`minNodes`\" pulumi-lang-python=\"`min_nodes`\" pulumi-lang-yaml=\"`minNodes`\" pulumi-lang-java=\"`minNodes`\" pulumi-lang-hcl=\"`min_nodes`\"\u003e`minNodes`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`maxNodes`\" pulumi-lang-dotnet=\"`MaxNodes`\" pulumi-lang-go=\"`maxNodes`\" pulumi-lang-python=\"`max_nodes`\" pulumi-lang-yaml=\"`maxNodes`\" pulumi-lang-java=\"`maxNodes`\" pulumi-lang-hcl=\"`max_nodes`\"\u003e`maxNodes`\u003c/span\u003e. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need. Defaults to false.\n"
+                },
                 "kubernetesClusterId": {
                     "type": "string",
                     "description": "The ID of the Kubernetes cluster. Changing it replaces the resource.\n"
@@ -34670,13 +34769,21 @@
                     },
                     "description": "The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.\n"
                 },
+                "maxNodes": {
+                    "type": "integer",
+                    "description": "The most workers the node pool can have while \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e is true, or null when you haven't set it. Workers are billed as servers, so \u003cspan pulumi-lang-nodejs=\"`maxNodes`\" pulumi-lang-dotnet=\"`MaxNodes`\" pulumi-lang-go=\"`maxNodes`\" pulumi-lang-python=\"`max_nodes`\" pulumi-lang-yaml=\"`maxNodes`\" pulumi-lang-java=\"`maxNodes`\" pulumi-lang-hcl=\"`max_nodes`\"\u003e`maxNodes`\u003c/span\u003e limits what the node pool can cost. Accepts '1' to '100'. Required while \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e is true. An autoscaled node pool counts as \u003cspan pulumi-lang-nodejs=\"`maxNodes`\" pulumi-lang-dotnet=\"`MaxNodes`\" pulumi-lang-go=\"`maxNodes`\" pulumi-lang-python=\"`max_nodes`\" pulumi-lang-yaml=\"`maxNodes`\" pulumi-lang-java=\"`maxNodes`\" pulumi-lang-hcl=\"`max_nodes`\"\u003e`maxNodes`\u003c/span\u003e workers toward the cluster's limit of 100.\n"
+                },
+                "minNodes": {
+                    "type": "integer",
+                    "description": "The fewest workers the node pool can have while \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e is true, or null when you haven't set it. Accepts '0' to \u003cspan pulumi-lang-nodejs=\"`maxNodes`\" pulumi-lang-dotnet=\"`MaxNodes`\" pulumi-lang-go=\"`maxNodes`\" pulumi-lang-python=\"`max_nodes`\" pulumi-lang-yaml=\"`maxNodes`\" pulumi-lang-java=\"`maxNodes`\" pulumi-lang-hcl=\"`max_nodes`\"\u003e`maxNodes`\u003c/span\u003e. Required while \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e is true.\n"
+                },
                 "name": {
                     "type": "string",
                     "description": "The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.\n"
                 },
                 "nodeCount": {
                     "type": "integer",
-                    "description": "How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. \u003cspan pulumi-lang-nodejs=\"`nodes`\" pulumi-lang-dotnet=\"`Nodes`\" pulumi-lang-go=\"`nodes`\" pulumi-lang-python=\"`nodes`\" pulumi-lang-yaml=\"`nodes`\" pulumi-lang-java=\"`nodes`\" pulumi-lang-hcl=\"`nodes`\"\u003e`nodes`\u003c/span\u003e lists the workers the node pool has now. Defaults to '1'.\n"
+                    "description": "How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. \u003cspan pulumi-lang-nodejs=\"`nodes`\" pulumi-lang-dotnet=\"`Nodes`\" pulumi-lang-go=\"`nodes`\" pulumi-lang-python=\"`nodes`\" pulumi-lang-yaml=\"`nodes`\" pulumi-lang-java=\"`nodes`\" pulumi-lang-hcl=\"`nodes`\"\u003e`nodes`\u003c/span\u003e lists the workers the node pool has now. While \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e is true, the cluster changes \u003cspan pulumi-lang-nodejs=\"`nodeCount`\" pulumi-lang-dotnet=\"`NodeCount`\" pulumi-lang-go=\"`nodeCount`\" pulumi-lang-python=\"`node_count`\" pulumi-lang-yaml=\"`nodeCount`\" pulumi-lang-java=\"`nodeCount`\" pulumi-lang-hcl=\"`node_count`\"\u003e`nodeCount`\u003c/span\u003e between \u003cspan pulumi-lang-nodejs=\"`minNodes`\" pulumi-lang-dotnet=\"`MinNodes`\" pulumi-lang-go=\"`minNodes`\" pulumi-lang-python=\"`min_nodes`\" pulumi-lang-yaml=\"`minNodes`\" pulumi-lang-java=\"`minNodes`\" pulumi-lang-hcl=\"`min_nodes`\"\u003e`minNodes`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`maxNodes`\" pulumi-lang-dotnet=\"`MaxNodes`\" pulumi-lang-go=\"`maxNodes`\" pulumi-lang-python=\"`max_nodes`\" pulumi-lang-yaml=\"`maxNodes`\" pulumi-lang-java=\"`maxNodes`\" pulumi-lang-hcl=\"`max_nodes`\"\u003e`maxNodes`\u003c/span\u003e. Defaults to '1'.\n"
                 },
                 "serverType": {
                     "type": "string",
@@ -34698,6 +34805,10 @@
             "stateInputs": {
                 "description": "Input properties used for looking up and filtering KubernetesNodePool resources.\n",
                 "properties": {
+                    "autoscale": {
+                        "type": "boolean",
+                        "description": "Whether the cluster changes the node pool's size for you, between \u003cspan pulumi-lang-nodejs=\"`minNodes`\" pulumi-lang-dotnet=\"`MinNodes`\" pulumi-lang-go=\"`minNodes`\" pulumi-lang-python=\"`min_nodes`\" pulumi-lang-yaml=\"`minNodes`\" pulumi-lang-java=\"`minNodes`\" pulumi-lang-hcl=\"`min_nodes`\"\u003e`minNodes`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`maxNodes`\" pulumi-lang-dotnet=\"`MaxNodes`\" pulumi-lang-go=\"`maxNodes`\" pulumi-lang-python=\"`max_nodes`\" pulumi-lang-yaml=\"`maxNodes`\" pulumi-lang-java=\"`maxNodes`\" pulumi-lang-hcl=\"`max_nodes`\"\u003e`maxNodes`\u003c/span\u003e. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need. Defaults to false.\n"
+                    },
                     "kubernetesClusterId": {
                         "type": "string",
                         "description": "The ID of the Kubernetes cluster. Changing it replaces the resource.\n"
@@ -34709,13 +34820,21 @@
                         },
                         "description": "The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.\n"
                     },
+                    "maxNodes": {
+                        "type": "integer",
+                        "description": "The most workers the node pool can have while \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e is true, or null when you haven't set it. Workers are billed as servers, so \u003cspan pulumi-lang-nodejs=\"`maxNodes`\" pulumi-lang-dotnet=\"`MaxNodes`\" pulumi-lang-go=\"`maxNodes`\" pulumi-lang-python=\"`max_nodes`\" pulumi-lang-yaml=\"`maxNodes`\" pulumi-lang-java=\"`maxNodes`\" pulumi-lang-hcl=\"`max_nodes`\"\u003e`maxNodes`\u003c/span\u003e limits what the node pool can cost. Accepts '1' to '100'. Required while \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e is true. An autoscaled node pool counts as \u003cspan pulumi-lang-nodejs=\"`maxNodes`\" pulumi-lang-dotnet=\"`MaxNodes`\" pulumi-lang-go=\"`maxNodes`\" pulumi-lang-python=\"`max_nodes`\" pulumi-lang-yaml=\"`maxNodes`\" pulumi-lang-java=\"`maxNodes`\" pulumi-lang-hcl=\"`max_nodes`\"\u003e`maxNodes`\u003c/span\u003e workers toward the cluster's limit of 100.\n"
+                    },
+                    "minNodes": {
+                        "type": "integer",
+                        "description": "The fewest workers the node pool can have while \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e is true, or null when you haven't set it. Accepts '0' to \u003cspan pulumi-lang-nodejs=\"`maxNodes`\" pulumi-lang-dotnet=\"`MaxNodes`\" pulumi-lang-go=\"`maxNodes`\" pulumi-lang-python=\"`max_nodes`\" pulumi-lang-yaml=\"`maxNodes`\" pulumi-lang-java=\"`maxNodes`\" pulumi-lang-hcl=\"`max_nodes`\"\u003e`maxNodes`\u003c/span\u003e. Required while \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e is true.\n"
+                    },
                     "name": {
                         "type": "string",
                         "description": "The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.\n"
                     },
                     "nodeCount": {
                         "type": "integer",
-                        "description": "How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. \u003cspan pulumi-lang-nodejs=\"`nodes`\" pulumi-lang-dotnet=\"`Nodes`\" pulumi-lang-go=\"`nodes`\" pulumi-lang-python=\"`nodes`\" pulumi-lang-yaml=\"`nodes`\" pulumi-lang-java=\"`nodes`\" pulumi-lang-hcl=\"`nodes`\"\u003e`nodes`\u003c/span\u003e lists the workers the node pool has now. Defaults to '1'.\n"
+                        "description": "How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. \u003cspan pulumi-lang-nodejs=\"`nodes`\" pulumi-lang-dotnet=\"`Nodes`\" pulumi-lang-go=\"`nodes`\" pulumi-lang-python=\"`nodes`\" pulumi-lang-yaml=\"`nodes`\" pulumi-lang-java=\"`nodes`\" pulumi-lang-hcl=\"`nodes`\"\u003e`nodes`\u003c/span\u003e lists the workers the node pool has now. While \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e is true, the cluster changes \u003cspan pulumi-lang-nodejs=\"`nodeCount`\" pulumi-lang-dotnet=\"`NodeCount`\" pulumi-lang-go=\"`nodeCount`\" pulumi-lang-python=\"`node_count`\" pulumi-lang-yaml=\"`nodeCount`\" pulumi-lang-java=\"`nodeCount`\" pulumi-lang-hcl=\"`node_count`\"\u003e`nodeCount`\u003c/span\u003e between \u003cspan pulumi-lang-nodejs=\"`minNodes`\" pulumi-lang-dotnet=\"`MinNodes`\" pulumi-lang-go=\"`minNodes`\" pulumi-lang-python=\"`min_nodes`\" pulumi-lang-yaml=\"`minNodes`\" pulumi-lang-java=\"`minNodes`\" pulumi-lang-hcl=\"`min_nodes`\"\u003e`minNodes`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`maxNodes`\" pulumi-lang-dotnet=\"`MaxNodes`\" pulumi-lang-go=\"`maxNodes`\" pulumi-lang-python=\"`max_nodes`\" pulumi-lang-yaml=\"`maxNodes`\" pulumi-lang-java=\"`maxNodes`\" pulumi-lang-hcl=\"`max_nodes`\"\u003e`maxNodes`\u003c/span\u003e. Defaults to '1'.\n"
                     },
                     "nodes": {
                         "type": "array",
@@ -39693,7 +39812,7 @@
                 },
                 "subdomain": {
                     "type": "boolean",
-                    "description": "Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in \u003cspan pulumi-lang-nodejs=\"`cloudflareRecords`\" pulumi-lang-dotnet=\"`CloudflareRecords`\" pulumi-lang-go=\"`cloudflareRecords`\" pulumi-lang-python=\"`cloudflare_records`\" pulumi-lang-yaml=\"`cloudflareRecords`\" pulumi-lang-java=\"`cloudflareRecords`\" pulumi-lang-hcl=\"`cloudflare_records`\"\u003e`cloudflareRecords`\u003c/span\u003e. An update adds or removes the subdomain. Defaults to true.\n"
+                    "description": "Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in \u003cspan pulumi-lang-nodejs=\"`cloudflareRecords`\" pulumi-lang-dotnet=\"`CloudflareRecords`\" pulumi-lang-go=\"`cloudflareRecords`\" pulumi-lang-python=\"`cloudflare_records`\" pulumi-lang-yaml=\"`cloudflareRecords`\" pulumi-lang-java=\"`cloudflareRecords`\" pulumi-lang-hcl=\"`cloudflare_records`\"\u003e`cloudflareRecords`\u003c/span\u003e. Cloudflare connects to the server over HTTP on port 80, so redirecting this name to HTTPS on the server causes a redirect loop. An update adds or removes the subdomain. Defaults to true.\n"
                 },
                 "teamId": {
                     "type": "string",
@@ -39828,7 +39947,7 @@
                 },
                 "subdomain": {
                     "type": "boolean",
-                    "description": "Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in \u003cspan pulumi-lang-nodejs=\"`cloudflareRecords`\" pulumi-lang-dotnet=\"`CloudflareRecords`\" pulumi-lang-go=\"`cloudflareRecords`\" pulumi-lang-python=\"`cloudflare_records`\" pulumi-lang-yaml=\"`cloudflareRecords`\" pulumi-lang-java=\"`cloudflareRecords`\" pulumi-lang-hcl=\"`cloudflare_records`\"\u003e`cloudflareRecords`\u003c/span\u003e. An update adds or removes the subdomain. Defaults to true.\n"
+                    "description": "Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in \u003cspan pulumi-lang-nodejs=\"`cloudflareRecords`\" pulumi-lang-dotnet=\"`CloudflareRecords`\" pulumi-lang-go=\"`cloudflareRecords`\" pulumi-lang-python=\"`cloudflare_records`\" pulumi-lang-yaml=\"`cloudflareRecords`\" pulumi-lang-java=\"`cloudflareRecords`\" pulumi-lang-hcl=\"`cloudflare_records`\"\u003e`cloudflareRecords`\u003c/span\u003e. Cloudflare connects to the server over HTTP on port 80, so redirecting this name to HTTPS on the server causes a redirect loop. An update adds or removes the subdomain. Defaults to true.\n"
                 },
                 "teamId": {
                     "type": "string",
@@ -39996,7 +40115,7 @@
                     },
                     "subdomain": {
                         "type": "boolean",
-                        "description": "Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in \u003cspan pulumi-lang-nodejs=\"`cloudflareRecords`\" pulumi-lang-dotnet=\"`CloudflareRecords`\" pulumi-lang-go=\"`cloudflareRecords`\" pulumi-lang-python=\"`cloudflare_records`\" pulumi-lang-yaml=\"`cloudflareRecords`\" pulumi-lang-java=\"`cloudflareRecords`\" pulumi-lang-hcl=\"`cloudflare_records`\"\u003e`cloudflareRecords`\u003c/span\u003e. An update adds or removes the subdomain. Defaults to true.\n"
+                        "description": "Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in \u003cspan pulumi-lang-nodejs=\"`cloudflareRecords`\" pulumi-lang-dotnet=\"`CloudflareRecords`\" pulumi-lang-go=\"`cloudflareRecords`\" pulumi-lang-python=\"`cloudflare_records`\" pulumi-lang-yaml=\"`cloudflareRecords`\" pulumi-lang-java=\"`cloudflareRecords`\" pulumi-lang-hcl=\"`cloudflare_records`\"\u003e`cloudflareRecords`\u003c/span\u003e. Cloudflare connects to the server over HTTP on port 80, so redirecting this name to HTTPS on the server causes a redirect loop. An update adds or removes the subdomain. Defaults to true.\n"
                     },
                     "teamId": {
                         "type": "string",
@@ -49078,6 +49197,9 @@
                         },
                         "type": "array"
                     },
+                    "autoscaler": {
+                        "$ref": "#/types/betterstack:index/getKubernetesClusterAutoscaler:getKubernetesClusterAutoscaler"
+                    },
                     "availableVersions": {
                         "items": {
                             "type": "string"
@@ -49162,6 +49284,7 @@
                 },
                 "required": [
                     "apiAllowedCidrs",
+                    "autoscaler",
                     "availableVersions",
                     "createdAt",
                     "deletionProtection",
@@ -49211,6 +49334,10 @@
             "outputs": {
                 "description": "A collection of values returned by getKubernetesNodePool.\n",
                 "properties": {
+                    "autoscale": {
+                        "description": "Whether the cluster changes the node pool's size for you, between \u003cspan pulumi-lang-nodejs=\"`minNodes`\" pulumi-lang-dotnet=\"`MinNodes`\" pulumi-lang-go=\"`minNodes`\" pulumi-lang-python=\"`min_nodes`\" pulumi-lang-yaml=\"`minNodes`\" pulumi-lang-java=\"`minNodes`\" pulumi-lang-hcl=\"`min_nodes`\"\u003e`minNodes`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`maxNodes`\" pulumi-lang-dotnet=\"`MaxNodes`\" pulumi-lang-go=\"`maxNodes`\" pulumi-lang-python=\"`max_nodes`\" pulumi-lang-yaml=\"`maxNodes`\" pulumi-lang-java=\"`maxNodes`\" pulumi-lang-hcl=\"`max_nodes`\"\u003e`maxNodes`\u003c/span\u003e. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need.\n",
+                        "type": "boolean"
+                    },
                     "id": {
                         "description": "The node pool's ID, a UUID.\n",
                         "type": "string"
@@ -49226,12 +49353,20 @@
                         "description": "The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.\n",
                         "type": "object"
                     },
+                    "maxNodes": {
+                        "description": "The most workers the node pool can have while \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e is true, or null when you haven't set it. Workers are billed as servers, so \u003cspan pulumi-lang-nodejs=\"`maxNodes`\" pulumi-lang-dotnet=\"`MaxNodes`\" pulumi-lang-go=\"`maxNodes`\" pulumi-lang-python=\"`max_nodes`\" pulumi-lang-yaml=\"`maxNodes`\" pulumi-lang-java=\"`maxNodes`\" pulumi-lang-hcl=\"`max_nodes`\"\u003e`maxNodes`\u003c/span\u003e limits what the node pool can cost.\n",
+                        "type": "integer"
+                    },
+                    "minNodes": {
+                        "description": "The fewest workers the node pool can have while \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e is true, or null when you haven't set it.\n",
+                        "type": "integer"
+                    },
                     "name": {
                         "description": "The node pool's name, unique among the cluster's node pools.\n",
                         "type": "string"
                     },
                     "nodeCount": {
-                        "description": "How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. \u003cspan pulumi-lang-nodejs=\"`nodes`\" pulumi-lang-dotnet=\"`Nodes`\" pulumi-lang-go=\"`nodes`\" pulumi-lang-python=\"`nodes`\" pulumi-lang-yaml=\"`nodes`\" pulumi-lang-java=\"`nodes`\" pulumi-lang-hcl=\"`nodes`\"\u003e`nodes`\u003c/span\u003e lists the workers the node pool has now.\n",
+                        "description": "How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. \u003cspan pulumi-lang-nodejs=\"`nodes`\" pulumi-lang-dotnet=\"`Nodes`\" pulumi-lang-go=\"`nodes`\" pulumi-lang-python=\"`nodes`\" pulumi-lang-yaml=\"`nodes`\" pulumi-lang-java=\"`nodes`\" pulumi-lang-hcl=\"`nodes`\"\u003e`nodes`\u003c/span\u003e lists the workers the node pool has now. While \u003cspan pulumi-lang-nodejs=\"`autoscale`\" pulumi-lang-dotnet=\"`Autoscale`\" pulumi-lang-go=\"`autoscale`\" pulumi-lang-python=\"`autoscale`\" pulumi-lang-yaml=\"`autoscale`\" pulumi-lang-java=\"`autoscale`\" pulumi-lang-hcl=\"`autoscale`\"\u003e`autoscale`\u003c/span\u003e is true, the cluster changes \u003cspan pulumi-lang-nodejs=\"`nodeCount`\" pulumi-lang-dotnet=\"`NodeCount`\" pulumi-lang-go=\"`nodeCount`\" pulumi-lang-python=\"`node_count`\" pulumi-lang-yaml=\"`nodeCount`\" pulumi-lang-java=\"`nodeCount`\" pulumi-lang-hcl=\"`node_count`\"\u003e`nodeCount`\u003c/span\u003e between \u003cspan pulumi-lang-nodejs=\"`minNodes`\" pulumi-lang-dotnet=\"`MinNodes`\" pulumi-lang-go=\"`minNodes`\" pulumi-lang-python=\"`min_nodes`\" pulumi-lang-yaml=\"`minNodes`\" pulumi-lang-java=\"`minNodes`\" pulumi-lang-hcl=\"`min_nodes`\"\u003e`minNodes`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`maxNodes`\" pulumi-lang-dotnet=\"`MaxNodes`\" pulumi-lang-go=\"`maxNodes`\" pulumi-lang-python=\"`max_nodes`\" pulumi-lang-yaml=\"`maxNodes`\" pulumi-lang-java=\"`maxNodes`\" pulumi-lang-hcl=\"`max_nodes`\"\u003e`maxNodes`\u003c/span\u003e.\n",
                         "type": "integer"
                     },
                     "nodes": {
@@ -49270,9 +49405,12 @@
                     }
                 },
                 "required": [
+                    "autoscale",
                     "id",
                     "kubernetesClusterId",
                     "labels",
+                    "maxNodes",
+                    "minNodes",
                     "name",
                     "nodeCount",
                     "nodes",

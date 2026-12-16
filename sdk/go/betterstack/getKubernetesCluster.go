@@ -60,6 +60,7 @@ type LookupKubernetesClusterArgs struct {
 // A collection of values returned by getKubernetesCluster.
 type LookupKubernetesClusterResult struct {
 	ApiAllowedCidrs     []string                       `pulumi:"apiAllowedCidrs"`
+	Autoscaler          GetKubernetesClusterAutoscaler `pulumi:"autoscaler"`
 	AvailableVersions   []string                       `pulumi:"availableVersions"`
 	CreatedAt           string                         `pulumi:"createdAt"`
 	DeletionProtection  bool                           `pulumi:"deletionProtection"`
@@ -117,6 +118,10 @@ func (o LookupKubernetesClusterResultOutput) ToLookupKubernetesClusterResultOutp
 
 func (o LookupKubernetesClusterResultOutput) ApiAllowedCidrs() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupKubernetesClusterResult) []string { return v.ApiAllowedCidrs }).(pulumi.StringArrayOutput)
+}
+
+func (o LookupKubernetesClusterResultOutput) Autoscaler() GetKubernetesClusterAutoscalerOutput {
+	return o.ApplyT(func(v LookupKubernetesClusterResult) GetKubernetesClusterAutoscaler { return v.Autoscaler }).(GetKubernetesClusterAutoscalerOutput)
 }
 
 func (o LookupKubernetesClusterResultOutput) AvailableVersions() pulumi.StringArrayOutput {

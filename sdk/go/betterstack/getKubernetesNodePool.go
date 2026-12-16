@@ -59,15 +59,21 @@ type LookupKubernetesNodePoolArgs struct {
 
 // A collection of values returned by getKubernetesNodePool.
 type LookupKubernetesNodePoolResult struct {
+	// Whether the cluster changes the node pool's size for you, between `minNodes` and `maxNodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need.
+	Autoscale bool `pulumi:"autoscale"`
 	// The node pool's ID, a UUID.
 	Id string `pulumi:"id"`
 	// The ID of the Kubernetes cluster. Changing it replaces the resource.
 	KubernetesClusterId string `pulumi:"kubernetesClusterId"`
 	// The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
 	Labels map[string]string `pulumi:"labels"`
+	// The most workers the node pool can have while `autoscale` is true, or null when you haven't set it. Workers are billed as servers, so `maxNodes` limits what the node pool can cost.
+	MaxNodes int `pulumi:"maxNodes"`
+	// The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it.
+	MinNodes int `pulumi:"minNodes"`
 	// The node pool's name, unique among the cluster's node pools.
 	Name string `pulumi:"name"`
-	// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now.
+	// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `nodeCount` between `minNodes` and `maxNodes`.
 	NodeCount int `pulumi:"nodeCount"`
 	// The node pool's workers. New workers show up at once as 'queued', then go through 'provisioning' and 'joining' to 'ready'.
 	Nodes []GetKubernetesNodePoolNode `pulumi:"nodes"`
@@ -117,6 +123,11 @@ func (o LookupKubernetesNodePoolResultOutput) ToLookupKubernetesNodePoolResultOu
 	return o
 }
 
+// Whether the cluster changes the node pool's size for you, between `minNodes` and `maxNodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need.
+func (o LookupKubernetesNodePoolResultOutput) Autoscale() pulumi.BoolOutput {
+	return o.ApplyT(func(v LookupKubernetesNodePoolResult) bool { return v.Autoscale }).(pulumi.BoolOutput)
+}
+
 // The node pool's ID, a UUID.
 func (o LookupKubernetesNodePoolResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKubernetesNodePoolResult) string { return v.Id }).(pulumi.StringOutput)
@@ -132,12 +143,22 @@ func (o LookupKubernetesNodePoolResultOutput) Labels() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupKubernetesNodePoolResult) map[string]string { return v.Labels }).(pulumi.StringMapOutput)
 }
 
+// The most workers the node pool can have while `autoscale` is true, or null when you haven't set it. Workers are billed as servers, so `maxNodes` limits what the node pool can cost.
+func (o LookupKubernetesNodePoolResultOutput) MaxNodes() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupKubernetesNodePoolResult) int { return v.MaxNodes }).(pulumi.IntOutput)
+}
+
+// The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it.
+func (o LookupKubernetesNodePoolResultOutput) MinNodes() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupKubernetesNodePoolResult) int { return v.MinNodes }).(pulumi.IntOutput)
+}
+
 // The node pool's name, unique among the cluster's node pools.
 func (o LookupKubernetesNodePoolResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKubernetesNodePoolResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now.
+// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `nodeCount` between `minNodes` and `maxNodes`.
 func (o LookupKubernetesNodePoolResultOutput) NodeCount() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupKubernetesNodePoolResult) int { return v.NodeCount }).(pulumi.IntOutput)
 }

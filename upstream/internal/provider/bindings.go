@@ -664,6 +664,7 @@ var extractedMetricBinding = &apiBinding{
 	Resource:        "extracted_metric",
 	TypeName:        "metric",
 	IDKey:           "id",
+	IDPrefixes:      []string{"m-", "g-"},
 	BaseURL:         "https://telemetry.betterstack.com",
 	Auth:            authScheme{Scheme: "bearer", Location: "header", Name: "Authorization"},
 	Selector:        &tenantSelector{In: "query", Name: "team_id"},

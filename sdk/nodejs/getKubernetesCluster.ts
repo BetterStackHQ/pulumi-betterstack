@@ -47,6 +47,7 @@ export interface GetKubernetesClusterArgs {
  */
 export interface GetKubernetesClusterResult {
     readonly apiAllowedCidrs: string[];
+    readonly autoscaler: outputs.GetKubernetesClusterAutoscaler;
     readonly availableVersions: string[];
     readonly createdAt: string;
     readonly deletionProtection: boolean;

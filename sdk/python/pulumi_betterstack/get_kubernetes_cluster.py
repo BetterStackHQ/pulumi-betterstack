@@ -27,10 +27,13 @@ class GetKubernetesClusterResult:
     """
     A collection of values returned by getKubernetesCluster.
     """
-    def __init__(__self__, api_allowed_cidrs=None, available_versions=None, created_at=None, deletion_protection=None, endpoint=None, firewall_ids=None, id=None, kubeconfig_rotated_at=None, latest_snapshot_at=None, metadata=None, name=None, network_ids=None, node_pools=None, nodes_ready=None, nodes_total=None, patch_version=None, pod_cidr=None, service_cidr=None, status=None, status_message=None, team_id=None, updated_at=None, version=None):
+    def __init__(__self__, api_allowed_cidrs=None, autoscaler=None, available_versions=None, created_at=None, deletion_protection=None, endpoint=None, firewall_ids=None, id=None, kubeconfig_rotated_at=None, latest_snapshot_at=None, metadata=None, name=None, network_ids=None, node_pools=None, nodes_ready=None, nodes_total=None, patch_version=None, pod_cidr=None, service_cidr=None, status=None, status_message=None, team_id=None, updated_at=None, version=None):
         if api_allowed_cidrs and not isinstance(api_allowed_cidrs, list):
             raise TypeError("Expected argument 'api_allowed_cidrs' to be a list")
         pulumi.set(__self__, "api_allowed_cidrs", api_allowed_cidrs)
+        if autoscaler and not isinstance(autoscaler, dict):
+            raise TypeError("Expected argument 'autoscaler' to be a dict")
+        pulumi.set(__self__, "autoscaler", autoscaler)
         if available_versions and not isinstance(available_versions, list):
             raise TypeError("Expected argument 'available_versions' to be a list")
         pulumi.set(__self__, "available_versions", available_versions)
@@ -102,6 +105,11 @@ class GetKubernetesClusterResult:
     @pulumi.getter(name="apiAllowedCidrs")
     def api_allowed_cidrs(self) -> Sequence[_builtins.str]:
         return pulumi.get(self, "api_allowed_cidrs")
+
+    @_builtins.property
+    @pulumi.getter
+    def autoscaler(self) -> 'outputs.GetKubernetesClusterAutoscalerResult':
+        return pulumi.get(self, "autoscaler")
 
     @_builtins.property
     @pulumi.getter(name="availableVersions")
@@ -221,6 +229,7 @@ class AwaitableGetKubernetesClusterResult(GetKubernetesClusterResult):
             yield self
         return GetKubernetesClusterResult(
             api_allowed_cidrs=self.api_allowed_cidrs,
+            autoscaler=self.autoscaler,
             available_versions=self.available_versions,
             created_at=self.created_at,
             deletion_protection=self.deletion_protection,
@@ -272,6 +281,7 @@ def get_kubernetes_cluster(id: Optional[_builtins.str] = None,
 
     return AwaitableGetKubernetesClusterResult(
         api_allowed_cidrs=pulumi.get(__ret__, 'api_allowed_cidrs'),
+        autoscaler=pulumi.get(__ret__, 'autoscaler'),
         available_versions=pulumi.get(__ret__, 'available_versions'),
         created_at=pulumi.get(__ret__, 'created_at'),
         deletion_protection=pulumi.get(__ret__, 'deletion_protection'),
@@ -320,6 +330,7 @@ def get_kubernetes_cluster_output(id: pulumi.Input[Optional[Optional[_builtins.s
     __ret__ = pulumi.runtime.invoke_output('betterstack:index/getKubernetesCluster:getKubernetesCluster', __args__, opts=opts, typ=GetKubernetesClusterResult)
     return __ret__.apply(lambda __response__: GetKubernetesClusterResult(
         api_allowed_cidrs=pulumi.get(__response__, 'api_allowed_cidrs'),
+        autoscaler=pulumi.get(__response__, 'autoscaler'),
         available_versions=pulumi.get(__response__, 'available_versions'),
         created_at=pulumi.get(__response__, 'created_at'),
         deletion_protection=pulumi.get(__response__, 'deletion_protection'),

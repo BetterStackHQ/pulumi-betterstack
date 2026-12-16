@@ -53,7 +53,7 @@ func (r *ExtractedMetricResource) Schema(ctx context.Context, req resource.Schem
 		Description:         "A rule that extracts a metric, or a label, from a source's logs using its sql_expression.",
 		MarkdownDescription: "A rule that extracts a metric, or a label, from a source's logs using its `sql_expression`.",
 		Attributes: map[string]schema.Attribute{
-			"id":             schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
+			"id":             schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), idChangesWith{"aggregations"}}},
 			"aggregations":   schema.ListAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "Aggregations to precompute, avg, count, uniq, max, min, sum or histogram. An empty array makes this a label rather than a metric.", MarkdownDescription: "Aggregations to precompute, `avg`, `count`, `uniq`, `max`, `min`, `sum` or `histogram`. An empty array makes this a label rather than a metric.", PlanModifiers: []planmodifier.List{listplanmodifier.UseStateForUnknown()}},
 			"build_type":     schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString("new_data"), Description: "Whether this change also applies to logs already stored.\n\n- new_data: Applies the rule to new logs only.\n- historical_logs: Also rebuilds the stored metrics from the retained logs, which is expensive.", MarkdownDescription: "Whether this change also applies to logs already stored.\n\n- `new_data`: Applies the rule to new logs only.\n- `historical_logs`: Also rebuilds the stored metrics from the retained logs, which is expensive.", Validators: []validator.String{stringvalidator.OneOf("new_data", "historical_logs")}},
 			"name":           schema.StringAttribute{Required: true, Description: "Metric or label name."},
@@ -171,6 +171,10 @@ func (r *ExtractedMetricResource) Read(ctx context.Context, req resource.ReadReq
 		return
 	}
 	populateExtractedMetric(ctx, &state, out)
+	// The API changes the id's prefix with the object's kind: state keeps the id it reads now.
+	if v, ok := stringFromAPI(out["id"]); ok {
+		state.Id = types.StringValue(v)
+	}
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
 }
 
@@ -236,6 +240,8 @@ func (r *ExtractedMetricResource) Update(ctx context.Context, req resource.Updat
 	vars := map[string]string{}
 	vars["source_id"] = plan.SourceId.ValueString()
 	vars["id"] = plan.Id.ValueString()
+	// The plan leaves the id unknown when the update gives the object another one: address it by the id in state.
+	vars["id"] = state.Id.ValueString()
 	out, err := r.client.Update(ctx, extractedMetricBinding, vars, r.body(ctx, request))
 	if err != nil {
 		addAPIError(&resp.Diagnostics, "updating extracted_metric", err, req.Plan.Raw.Type())

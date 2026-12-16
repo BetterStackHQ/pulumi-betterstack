@@ -40,7 +40,7 @@ namespace Pulumi.BetterStack
     /// 
     /// This object lives under a parent collection, so its parent is part of its address.
     /// 
-    /// &gt; Workers are servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them.
+    /// &gt; Workers are servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them. Each started hour of a worker is billed in full. On an autoscaled node pool, a worker the cluster doesn't need is removed near the end of an hour you already pay for.
     /// 
     /// ## Import
     /// 
@@ -54,6 +54,12 @@ namespace Pulumi.BetterStack
     public partial class KubernetesNodePool : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// Whether the cluster changes the node pool's size for you, between `MinNodes` and `MaxNodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need. Defaults to false.
+        /// </summary>
+        [Output("autoscale")]
+        public Output<bool> Autoscale { get; private set; } = null!;
+
+        /// <summary>
         /// The ID of the Kubernetes cluster. Changing it replaces the resource.
         /// </summary>
         [Output("kubernetesClusterId")]
@@ -66,13 +72,25 @@ namespace Pulumi.BetterStack
         public Output<ImmutableDictionary<string, string>> Labels { get; private set; } = null!;
 
         /// <summary>
+        /// The most workers the node pool can have while `Autoscale` is true, or null when you haven't set it. Workers are billed as servers, so `MaxNodes` limits what the node pool can cost. Accepts '1' to '100'. Required while `Autoscale` is true. An autoscaled node pool counts as `MaxNodes` workers toward the cluster's limit of 100.
+        /// </summary>
+        [Output("maxNodes")]
+        public Output<int?> MaxNodes { get; private set; } = null!;
+
+        /// <summary>
+        /// The fewest workers the node pool can have while `Autoscale` is true, or null when you haven't set it. Accepts '0' to `MaxNodes`. Required while `Autoscale` is true.
+        /// </summary>
+        [Output("minNodes")]
+        public Output<int?> MinNodes { get; private set; } = null!;
+
+        /// <summary>
         /// The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `Nodes` lists the workers the node pool has now. Defaults to '1'.
+        /// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `Nodes` lists the workers the node pool has now. While `Autoscale` is true, the cluster changes `NodeCount` between `MinNodes` and `MaxNodes`. Defaults to '1'.
         /// </summary>
         [Output("nodeCount")]
         public Output<int> NodeCount { get; private set; } = null!;
@@ -167,6 +185,12 @@ namespace Pulumi.BetterStack
     public sealed class KubernetesNodePoolArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Whether the cluster changes the node pool's size for you, between `MinNodes` and `MaxNodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need. Defaults to false.
+        /// </summary>
+        [Input("autoscale")]
+        public Input<bool>? Autoscale { get; set; }
+
+        /// <summary>
         /// The ID of the Kubernetes cluster. Changing it replaces the resource.
         /// </summary>
         [Input("kubernetesClusterId", required: true)]
@@ -185,13 +209,25 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
+        /// The most workers the node pool can have while `Autoscale` is true, or null when you haven't set it. Workers are billed as servers, so `MaxNodes` limits what the node pool can cost. Accepts '1' to '100'. Required while `Autoscale` is true. An autoscaled node pool counts as `MaxNodes` workers toward the cluster's limit of 100.
+        /// </summary>
+        [Input("maxNodes")]
+        public Input<int>? MaxNodes { get; set; }
+
+        /// <summary>
+        /// The fewest workers the node pool can have while `Autoscale` is true, or null when you haven't set it. Accepts '0' to `MaxNodes`. Required while `Autoscale` is true.
+        /// </summary>
+        [Input("minNodes")]
+        public Input<int>? MinNodes { get; set; }
+
+        /// <summary>
         /// The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `Nodes` lists the workers the node pool has now. Defaults to '1'.
+        /// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `Nodes` lists the workers the node pool has now. While `Autoscale` is true, the cluster changes `NodeCount` between `MinNodes` and `MaxNodes`. Defaults to '1'.
         /// </summary>
         [Input("nodeCount")]
         public Input<int>? NodeCount { get; set; }
@@ -223,6 +259,12 @@ namespace Pulumi.BetterStack
     public sealed class KubernetesNodePoolState : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Whether the cluster changes the node pool's size for you, between `MinNodes` and `MaxNodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need. Defaults to false.
+        /// </summary>
+        [Input("autoscale")]
+        public Input<bool>? Autoscale { get; set; }
+
+        /// <summary>
         /// The ID of the Kubernetes cluster. Changing it replaces the resource.
         /// </summary>
         [Input("kubernetesClusterId")]
@@ -241,13 +283,25 @@ namespace Pulumi.BetterStack
         }
 
         /// <summary>
+        /// The most workers the node pool can have while `Autoscale` is true, or null when you haven't set it. Workers are billed as servers, so `MaxNodes` limits what the node pool can cost. Accepts '1' to '100'. Required while `Autoscale` is true. An autoscaled node pool counts as `MaxNodes` workers toward the cluster's limit of 100.
+        /// </summary>
+        [Input("maxNodes")]
+        public Input<int>? MaxNodes { get; set; }
+
+        /// <summary>
+        /// The fewest workers the node pool can have while `Autoscale` is true, or null when you haven't set it. Accepts '0' to `MaxNodes`. Required while `Autoscale` is true.
+        /// </summary>
+        [Input("minNodes")]
+        public Input<int>? MinNodes { get; set; }
+
+        /// <summary>
         /// The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `Nodes` lists the workers the node pool has now. Defaults to '1'.
+        /// How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `Nodes` lists the workers the node pool has now. While `Autoscale` is true, the cluster changes `NodeCount` between `MinNodes` and `MaxNodes`. Defaults to '1'.
         /// </summary>
         [Input("nodeCount")]
         public Input<int>? NodeCount { get; set; }

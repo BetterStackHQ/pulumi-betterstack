@@ -206,7 +206,7 @@ public final class DashboardChartSettings {
      */
     private @Nullable Integer sampling;
     /**
-     * @return Color of each series, keyed by its `seriesName`, as a hex color such as `#22c55e`.
+     * @return Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `seriesName`, as a hex color such as `#22c55e`.
      * 
      */
     private @Nullable Map<String,String> seriesColors;
@@ -582,7 +582,7 @@ public final class DashboardChartSettings {
         return Optional.ofNullable(this.sampling);
     }
     /**
-     * @return Color of each series, keyed by its `seriesName`, as a hex color such as `#22c55e`.
+     * @return Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `seriesName`, as a hex color such as `#22c55e`.
      * 
      */
     public Map<String,String> seriesColors() {

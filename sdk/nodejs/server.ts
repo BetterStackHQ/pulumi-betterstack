@@ -195,7 +195,7 @@ export class Server extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
+     * Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflareRecords`. Cloudflare connects to the server over HTTP on port 80, so redirecting this name to HTTPS on the server causes a redirect loop. An update adds or removes the subdomain. Defaults to true.
      */
     declare public readonly subdomain: pulumi.Output<boolean>;
     /**
@@ -427,7 +427,7 @@ export interface ServerState {
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
+     * Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflareRecords`. Cloudflare connects to the server over HTTP on port 80, so redirecting this name to HTTPS on the server causes a redirect loop. An update adds or removes the subdomain. Defaults to true.
      */
     subdomain?: pulumi.Input<boolean | undefined>;
     /**
@@ -517,7 +517,7 @@ export interface ServerArgs {
      */
     sshKeys: pulumi.Input<pulumi.Input<string>[]>;
     /**
-     * Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflareRecords`. An update adds or removes the subdomain. Defaults to true.
+     * Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflareRecords`. Cloudflare connects to the server over HTTP on port 80, so redirecting this name to HTTPS on the server causes a redirect loop. An update adds or removes the subdomain. Defaults to true.
      */
     subdomain?: pulumi.Input<boolean | undefined>;
     /**

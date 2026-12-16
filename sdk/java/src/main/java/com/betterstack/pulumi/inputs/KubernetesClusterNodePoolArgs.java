@@ -8,6 +8,7 @@ import com.betterstack.pulumi.inputs.KubernetesClusterNodePoolScalingArgs;
 import com.betterstack.pulumi.inputs.KubernetesClusterNodePoolTaintArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
@@ -19,6 +20,21 @@ import javax.annotation.Nullable;
 public final class KubernetesClusterNodePoolArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final KubernetesClusterNodePoolArgs Empty = new KubernetesClusterNodePoolArgs();
+
+    /**
+     * Whether the cluster changes the node pool&#39;s size for you, between `minNodes` and `maxNodes`.
+     * 
+     */
+    @Import(name="autoscale")
+    private @Nullable Output<Boolean> autoscale;
+
+    /**
+     * @return Whether the cluster changes the node pool&#39;s size for you, between `minNodes` and `maxNodes`.
+     * 
+     */
+    public Optional<Output<Boolean>> autoscale() {
+        return Optional.ofNullable(this.autoscale);
+    }
 
     /**
      * The node pool&#39;s ID, a UUID.
@@ -48,6 +64,36 @@ public final class KubernetesClusterNodePoolArgs extends com.pulumi.resources.Re
      */
     public Optional<Output<String>> labels() {
         return Optional.ofNullable(this.labels);
+    }
+
+    /**
+     * The most workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it.
+     * 
+     */
+    @Import(name="maxNodes")
+    private @Nullable Output<Integer> maxNodes;
+
+    /**
+     * @return The most workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it.
+     * 
+     */
+    public Optional<Output<Integer>> maxNodes() {
+        return Optional.ofNullable(this.maxNodes);
+    }
+
+    /**
+     * The fewest workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it.
+     * 
+     */
+    @Import(name="minNodes")
+    private @Nullable Output<Integer> minNodes;
+
+    /**
+     * @return The fewest workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it.
+     * 
+     */
+    public Optional<Output<Integer>> minNodes() {
+        return Optional.ofNullable(this.minNodes);
     }
 
     /**
@@ -188,8 +234,11 @@ public final class KubernetesClusterNodePoolArgs extends com.pulumi.resources.Re
     private KubernetesClusterNodePoolArgs() {}
 
     private KubernetesClusterNodePoolArgs(KubernetesClusterNodePoolArgs $) {
+        this.autoscale = $.autoscale;
         this.id = $.id;
         this.labels = $.labels;
+        this.maxNodes = $.maxNodes;
+        this.minNodes = $.minNodes;
         this.name = $.name;
         this.nodeCount = $.nodeCount;
         this.nodes = $.nodes;
@@ -217,6 +266,27 @@ public final class KubernetesClusterNodePoolArgs extends com.pulumi.resources.Re
 
         public Builder(KubernetesClusterNodePoolArgs defaults) {
             $ = new KubernetesClusterNodePoolArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param autoscale Whether the cluster changes the node pool&#39;s size for you, between `minNodes` and `maxNodes`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder autoscale(@Nullable Output<Boolean> autoscale) {
+            $.autoscale = autoscale;
+            return this;
+        }
+
+        /**
+         * @param autoscale Whether the cluster changes the node pool&#39;s size for you, between `minNodes` and `maxNodes`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder autoscale(Boolean autoscale) {
+            return autoscale(Output.of(autoscale));
         }
 
         /**
@@ -259,6 +329,48 @@ public final class KubernetesClusterNodePoolArgs extends com.pulumi.resources.Re
          */
         public Builder labels(String labels) {
             return labels(Output.of(labels));
+        }
+
+        /**
+         * @param maxNodes The most workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder maxNodes(@Nullable Output<Integer> maxNodes) {
+            $.maxNodes = maxNodes;
+            return this;
+        }
+
+        /**
+         * @param maxNodes The most workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder maxNodes(Integer maxNodes) {
+            return maxNodes(Output.of(maxNodes));
+        }
+
+        /**
+         * @param minNodes The fewest workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder minNodes(@Nullable Output<Integer> minNodes) {
+            $.minNodes = minNodes;
+            return this;
+        }
+
+        /**
+         * @param minNodes The fewest workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder minNodes(Integer minNodes) {
+            return minNodes(Output.of(minNodes));
         }
 
         /**

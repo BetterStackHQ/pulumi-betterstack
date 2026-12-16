@@ -7,6 +7,7 @@ import com.betterstack.pulumi.inputs.KubernetesNodePoolTaintArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
@@ -19,6 +20,21 @@ import javax.annotation.Nullable;
 public final class KubernetesNodePoolArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final KubernetesNodePoolArgs Empty = new KubernetesNodePoolArgs();
+
+    /**
+     * Whether the cluster changes the node pool&#39;s size for you, between `minNodes` and `maxNodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn&#39;t need. Defaults to false.
+     * 
+     */
+    @Import(name="autoscale")
+    private @Nullable Output<Boolean> autoscale;
+
+    /**
+     * @return Whether the cluster changes the node pool&#39;s size for you, between `minNodes` and `maxNodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn&#39;t need. Defaults to false.
+     * 
+     */
+    public Optional<Output<Boolean>> autoscale() {
+        return Optional.ofNullable(this.autoscale);
+    }
 
     /**
      * The ID of the Kubernetes cluster. Changing it replaces the resource.
@@ -51,6 +67,36 @@ public final class KubernetesNodePoolArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
+     * The most workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it. Workers are billed as servers, so `maxNodes` limits what the node pool can cost. Accepts &#39;1&#39; to &#39;100&#39;. Required while `autoscale` is true. An autoscaled node pool counts as `maxNodes` workers toward the cluster&#39;s limit of 100.
+     * 
+     */
+    @Import(name="maxNodes")
+    private @Nullable Output<Integer> maxNodes;
+
+    /**
+     * @return The most workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it. Workers are billed as servers, so `maxNodes` limits what the node pool can cost. Accepts &#39;1&#39; to &#39;100&#39;. Required while `autoscale` is true. An autoscaled node pool counts as `maxNodes` workers toward the cluster&#39;s limit of 100.
+     * 
+     */
+    public Optional<Output<Integer>> maxNodes() {
+        return Optional.ofNullable(this.maxNodes);
+    }
+
+    /**
+     * The fewest workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it. Accepts &#39;0&#39; to `maxNodes`. Required while `autoscale` is true.
+     * 
+     */
+    @Import(name="minNodes")
+    private @Nullable Output<Integer> minNodes;
+
+    /**
+     * @return The fewest workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it. Accepts &#39;0&#39; to `maxNodes`. Required while `autoscale` is true.
+     * 
+     */
+    public Optional<Output<Integer>> minNodes() {
+        return Optional.ofNullable(this.minNodes);
+    }
+
+    /**
      * The node pool&#39;s name, unique among the cluster&#39;s node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
      * 
      */
@@ -66,14 +112,14 @@ public final class KubernetesNodePoolArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to &#39;1&#39;.
+     * How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `nodeCount` between `minNodes` and `maxNodes`. Defaults to &#39;1&#39;.
      * 
      */
     @Import(name="nodeCount")
     private @Nullable Output<Integer> nodeCount;
 
     /**
-     * @return How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to &#39;1&#39;.
+     * @return How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `nodeCount` between `minNodes` and `maxNodes`. Defaults to &#39;1&#39;.
      * 
      */
     public Optional<Output<Integer>> nodeCount() {
@@ -113,8 +159,11 @@ public final class KubernetesNodePoolArgs extends com.pulumi.resources.ResourceA
     private KubernetesNodePoolArgs() {}
 
     private KubernetesNodePoolArgs(KubernetesNodePoolArgs $) {
+        this.autoscale = $.autoscale;
         this.kubernetesClusterId = $.kubernetesClusterId;
         this.labels = $.labels;
+        this.maxNodes = $.maxNodes;
+        this.minNodes = $.minNodes;
         this.name = $.name;
         this.nodeCount = $.nodeCount;
         this.serverType = $.serverType;
@@ -137,6 +186,27 @@ public final class KubernetesNodePoolArgs extends com.pulumi.resources.ResourceA
 
         public Builder(KubernetesNodePoolArgs defaults) {
             $ = new KubernetesNodePoolArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param autoscale Whether the cluster changes the node pool&#39;s size for you, between `minNodes` and `maxNodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn&#39;t need. Defaults to false.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder autoscale(@Nullable Output<Boolean> autoscale) {
+            $.autoscale = autoscale;
+            return this;
+        }
+
+        /**
+         * @param autoscale Whether the cluster changes the node pool&#39;s size for you, between `minNodes` and `maxNodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn&#39;t need. Defaults to false.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder autoscale(Boolean autoscale) {
+            return autoscale(Output.of(autoscale));
         }
 
         /**
@@ -182,6 +252,48 @@ public final class KubernetesNodePoolArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
+         * @param maxNodes The most workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it. Workers are billed as servers, so `maxNodes` limits what the node pool can cost. Accepts &#39;1&#39; to &#39;100&#39;. Required while `autoscale` is true. An autoscaled node pool counts as `maxNodes` workers toward the cluster&#39;s limit of 100.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder maxNodes(@Nullable Output<Integer> maxNodes) {
+            $.maxNodes = maxNodes;
+            return this;
+        }
+
+        /**
+         * @param maxNodes The most workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it. Workers are billed as servers, so `maxNodes` limits what the node pool can cost. Accepts &#39;1&#39; to &#39;100&#39;. Required while `autoscale` is true. An autoscaled node pool counts as `maxNodes` workers toward the cluster&#39;s limit of 100.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder maxNodes(Integer maxNodes) {
+            return maxNodes(Output.of(maxNodes));
+        }
+
+        /**
+         * @param minNodes The fewest workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it. Accepts &#39;0&#39; to `maxNodes`. Required while `autoscale` is true.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder minNodes(@Nullable Output<Integer> minNodes) {
+            $.minNodes = minNodes;
+            return this;
+        }
+
+        /**
+         * @param minNodes The fewest workers the node pool can have while `autoscale` is true, or null when you haven&#39;t set it. Accepts &#39;0&#39; to `maxNodes`. Required while `autoscale` is true.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder minNodes(Integer minNodes) {
+            return minNodes(Output.of(minNodes));
+        }
+
+        /**
          * @param name The node pool&#39;s name, unique among the cluster&#39;s node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.
          * 
          * @return builder
@@ -203,7 +315,7 @@ public final class KubernetesNodePoolArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param nodeCount How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to &#39;1&#39;.
+         * @param nodeCount How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `nodeCount` between `minNodes` and `maxNodes`. Defaults to &#39;1&#39;.
          * 
          * @return builder
          * 
@@ -214,7 +326,7 @@ public final class KubernetesNodePoolArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param nodeCount How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to &#39;1&#39;.
+         * @param nodeCount How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `nodeCount` between `minNodes` and `maxNodes`. Defaults to &#39;1&#39;.
          * 
          * @return builder
          * 

@@ -13,6 +13,12 @@ namespace Pulumi.BetterStack.Inputs
     public sealed class KubernetesClusterNodePoolArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Whether the cluster changes the node pool's size for you, between `MinNodes` and `MaxNodes`.
+        /// </summary>
+        [Input("autoscale")]
+        public Input<bool>? Autoscale { get; set; }
+
+        /// <summary>
         /// The node pool's ID, a UUID.
         /// </summary>
         [Input("id")]
@@ -23,6 +29,18 @@ namespace Pulumi.BetterStack.Inputs
         /// </summary>
         [Input("labels")]
         public Input<string>? Labels { get; set; }
+
+        /// <summary>
+        /// The most workers the node pool can have while `Autoscale` is true, or null when you haven't set it.
+        /// </summary>
+        [Input("maxNodes")]
+        public Input<int>? MaxNodes { get; set; }
+
+        /// <summary>
+        /// The fewest workers the node pool can have while `Autoscale` is true, or null when you haven't set it.
+        /// </summary>
+        [Input("minNodes")]
+        public Input<int>? MinNodes { get; set; }
 
         /// <summary>
         /// The node pool's name.

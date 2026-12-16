@@ -27,7 +27,10 @@ class GetKubernetesNodePoolResult:
     """
     A collection of values returned by getKubernetesNodePool.
     """
-    def __init__(__self__, id=None, kubernetes_cluster_id=None, labels=None, name=None, node_count=None, nodes=None, nodes_ready=None, scaling=None, server_type=None, status=None, status_message=None, taints=None):
+    def __init__(__self__, autoscale=None, id=None, kubernetes_cluster_id=None, labels=None, max_nodes=None, min_nodes=None, name=None, node_count=None, nodes=None, nodes_ready=None, scaling=None, server_type=None, status=None, status_message=None, taints=None):
+        if autoscale and not isinstance(autoscale, bool):
+            raise TypeError("Expected argument 'autoscale' to be a bool")
+        pulumi.set(__self__, "autoscale", autoscale)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -37,6 +40,12 @@ class GetKubernetesNodePoolResult:
         if labels and not isinstance(labels, dict):
             raise TypeError("Expected argument 'labels' to be a dict")
         pulumi.set(__self__, "labels", labels)
+        if max_nodes and not isinstance(max_nodes, int):
+            raise TypeError("Expected argument 'max_nodes' to be a int")
+        pulumi.set(__self__, "max_nodes", max_nodes)
+        if min_nodes and not isinstance(min_nodes, int):
+            raise TypeError("Expected argument 'min_nodes' to be a int")
+        pulumi.set(__self__, "min_nodes", min_nodes)
         if name and not isinstance(name, str):
             raise TypeError("Expected argument 'name' to be a str")
         pulumi.set(__self__, "name", name)
@@ -67,6 +76,14 @@ class GetKubernetesNodePoolResult:
 
     @_builtins.property
     @pulumi.getter
+    def autoscale(self) -> _builtins.bool:
+        """
+        Whether the cluster changes the node pool's size for you, between `min_nodes` and `max_nodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need.
+        """
+        return pulumi.get(self, "autoscale")
+
+    @_builtins.property
+    @pulumi.getter
     def id(self) -> _builtins.str:
         """
         The node pool's ID, a UUID.
@@ -90,6 +107,22 @@ class GetKubernetesNodePoolResult:
         return pulumi.get(self, "labels")
 
     @_builtins.property
+    @pulumi.getter(name="maxNodes")
+    def max_nodes(self) -> _builtins.int:
+        """
+        The most workers the node pool can have while `autoscale` is true, or null when you haven't set it. Workers are billed as servers, so `max_nodes` limits what the node pool can cost.
+        """
+        return pulumi.get(self, "max_nodes")
+
+    @_builtins.property
+    @pulumi.getter(name="minNodes")
+    def min_nodes(self) -> _builtins.int:
+        """
+        The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it.
+        """
+        return pulumi.get(self, "min_nodes")
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
@@ -101,7 +134,7 @@ class GetKubernetesNodePoolResult:
     @pulumi.getter(name="nodeCount")
     def node_count(self) -> _builtins.int:
         """
-        How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now.
+        How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `node_count` between `min_nodes` and `max_nodes`.
         """
         return pulumi.get(self, "node_count")
 
@@ -168,9 +201,12 @@ class AwaitableGetKubernetesNodePoolResult(GetKubernetesNodePoolResult):
         if False:
             yield self
         return GetKubernetesNodePoolResult(
+            autoscale=self.autoscale,
             id=self.id,
             kubernetes_cluster_id=self.kubernetes_cluster_id,
             labels=self.labels,
+            max_nodes=self.max_nodes,
+            min_nodes=self.min_nodes,
             name=self.name,
             node_count=self.node_count,
             nodes=self.nodes,
@@ -209,9 +245,12 @@ def get_kubernetes_node_pool(id: Optional[_builtins.str] = None,
     __ret__ = pulumi.runtime.invoke('betterstack:index/getKubernetesNodePool:getKubernetesNodePool', __args__, opts=opts, typ=GetKubernetesNodePoolResult).value
 
     return AwaitableGetKubernetesNodePoolResult(
+        autoscale=pulumi.get(__ret__, 'autoscale'),
         id=pulumi.get(__ret__, 'id'),
         kubernetes_cluster_id=pulumi.get(__ret__, 'kubernetes_cluster_id'),
         labels=pulumi.get(__ret__, 'labels'),
+        max_nodes=pulumi.get(__ret__, 'max_nodes'),
+        min_nodes=pulumi.get(__ret__, 'min_nodes'),
         name=pulumi.get(__ret__, 'name'),
         node_count=pulumi.get(__ret__, 'node_count'),
         nodes=pulumi.get(__ret__, 'nodes'),
@@ -247,9 +286,12 @@ def get_kubernetes_node_pool_output(id: pulumi.Input[Optional[_builtins.str]] = 
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('betterstack:index/getKubernetesNodePool:getKubernetesNodePool', __args__, opts=opts, typ=GetKubernetesNodePoolResult)
     return __ret__.apply(lambda __response__: GetKubernetesNodePoolResult(
+        autoscale=pulumi.get(__response__, 'autoscale'),
         id=pulumi.get(__response__, 'id'),
         kubernetes_cluster_id=pulumi.get(__response__, 'kubernetes_cluster_id'),
         labels=pulumi.get(__response__, 'labels'),
+        max_nodes=pulumi.get(__response__, 'max_nodes'),
+        min_nodes=pulumi.get(__response__, 'min_nodes'),
         name=pulumi.get(__response__, 'name'),
         node_count=pulumi.get(__response__, 'node_count'),
         nodes=pulumi.get(__response__, 'nodes'),

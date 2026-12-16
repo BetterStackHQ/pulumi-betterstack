@@ -60,7 +60,7 @@ class ServerArgs:
         :param pulumi.Input[_builtins.str] placement_group_id: The ID of the placement group the server is in. Can't be changed after the server is created.
         :param pulumi.Input[_builtins.bool] public_ipv4: Whether the server gets a public IPv4 address. A server without one has only IPv6 and can't boot with a reserved IPv4 address. Can't be changed after the server is created. Defaults to true. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] reserved_ip_ids: The IDs of the reserved IPs the server boots with, instead of new addresses. Each one must belong to the server's team and not be assigned to a server. A reserved address the server boots with stays on it until the server is destroyed. Responses show the addresses in `ip_addresses` instead. Better Stack never returns it, so Pulumi keeps the value you set.
-        :param pulumi.Input[_builtins.bool] subdomain: Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflare_records`. An update adds or removes the subdomain. Defaults to true.
+        :param pulumi.Input[_builtins.bool] subdomain: Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflare_records`. Cloudflare connects to the server over HTTP on port 80, so redirecting this name to HTTPS on the server causes a redirect loop. An update adds or removes the subdomain. Defaults to true.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[Union[_builtins.str, 'ServerTerm']] term: The billing term. The server's public IPs and add-ons are billed on the same term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[_builtins.str] user_data: A cloud-init `#cloud-config` document or a script that runs at the first boot, at most 32 KiB. A script starts with `#!`. We don't store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
@@ -287,7 +287,7 @@ class ServerArgs:
     @pulumi.getter
     def subdomain(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflare_records`. An update adds or removes the subdomain. Defaults to true.
+        Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflare_records`. Cloudflare connects to the server over HTTP on port 80, so redirecting this name to HTTPS on the server causes a redirect loop. An update adds or removes the subdomain. Defaults to true.
         """
         return pulumi.get(self, "subdomain")
 
@@ -408,7 +408,7 @@ class _ServerState:
         :param pulumi.Input[_builtins.str] server_type: The name of the server type, such as `AM4`. The type sets the server's size. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ssh_keys: The 'slug' of each of the server's SSH keys. We add them to the server at its first boot.
         :param pulumi.Input[_builtins.str] status: The server's current status. After you start, stop or change the server, get it again until the change has finished. 'starting': The server is booting. 'running': The server is running. 'stopping': The server is shutting down. 'stopped': The server is stopped. 'pooled': The server is waiting in a server pool. The server is running and billed, and nobody has claimed it yet. 'snapshotting': We're creating a snapshot of the server. 'migrating': We're moving the server to another host. 'rescuing': The server is in rescue mode. 'restoring': We're restoring the server from a snapshot. 'rescaling': We're changing the server's type. 'destroyed': The server is destroyed. 'terminating': We're ending a spot server. 'terminated': We've ended a spot server.
-        :param pulumi.Input[_builtins.bool] subdomain: Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflare_records`. An update adds or removes the subdomain. Defaults to true.
+        :param pulumi.Input[_builtins.bool] subdomain: Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflare_records`. Cloudflare connects to the server over HTTP on port 80, so redirecting this name to HTTPS on the server causes a redirect loop. An update adds or removes the subdomain. Defaults to true.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[Union[_builtins.str, 'ServerTerm']] term: The billing term. The server's public IPs and add-ons are billed on the same term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[_builtins.str] updated_at: When the server was last updated.
@@ -796,7 +796,7 @@ class _ServerState:
     @pulumi.getter
     def subdomain(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflare_records`. An update adds or removes the subdomain. Defaults to true.
+        Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflare_records`. Cloudflare connects to the server over HTTP on port 80, so redirecting this name to HTTPS on the server causes a redirect loop. An update adds or removes the subdomain. Defaults to true.
         """
         return pulumi.get(self, "subdomain")
 
@@ -951,7 +951,7 @@ class Server(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] reserved_ip_ids: The IDs of the reserved IPs the server boots with, instead of new addresses. Each one must belong to the server's team and not be assigned to a server. A reserved address the server boots with stays on it until the server is destroyed. Responses show the addresses in `ip_addresses` instead. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.str] server_type: The name of the server type, such as `AM4`. The type sets the server's size. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ssh_keys: The 'slug' of each of the server's SSH keys. We add them to the server at its first boot.
-        :param pulumi.Input[_builtins.bool] subdomain: Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflare_records`. An update adds or removes the subdomain. Defaults to true.
+        :param pulumi.Input[_builtins.bool] subdomain: Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflare_records`. Cloudflare connects to the server over HTTP on port 80, so redirecting this name to HTTPS on the server causes a redirect loop. An update adds or removes the subdomain. Defaults to true.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[Union[_builtins.str, 'ServerTerm']] term: The billing term. The server's public IPs and add-ons are billed on the same term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[_builtins.str] user_data: A cloud-init `#cloud-config` document or a script that runs at the first boot, at most 32 KiB. A script starts with `#!`. We don't store it, and no response returns it. Better Stack never returns it, so Pulumi keeps the value you set.
@@ -1166,7 +1166,7 @@ class Server(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] server_type: The name of the server type, such as `AM4`. The type sets the server's size. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ssh_keys: The 'slug' of each of the server's SSH keys. We add them to the server at its first boot.
         :param pulumi.Input[_builtins.str] status: The server's current status. After you start, stop or change the server, get it again until the change has finished. 'starting': The server is booting. 'running': The server is running. 'stopping': The server is shutting down. 'stopped': The server is stopped. 'pooled': The server is waiting in a server pool. The server is running and billed, and nobody has claimed it yet. 'snapshotting': We're creating a snapshot of the server. 'migrating': We're moving the server to another host. 'rescuing': The server is in rescue mode. 'restoring': We're restoring the server from a snapshot. 'rescaling': We're changing the server's type. 'destroyed': The server is destroyed. 'terminating': We're ending a spot server. 'terminated': We've ended a spot server.
-        :param pulumi.Input[_builtins.bool] subdomain: Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflare_records`. An update adds or removes the subdomain. Defaults to true.
+        :param pulumi.Input[_builtins.bool] subdomain: Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflare_records`. Cloudflare connects to the server over HTTP on port 80, so redirecting this name to HTTPS on the server causes a redirect loop. An update adds or removes the subdomain. Defaults to true.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the server. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
         :param pulumi.Input[Union[_builtins.str, 'ServerTerm']] term: The billing term. The server's public IPs and add-ons are billed on the same term. A change applies at once, from 'monthly' to 'annual' or back. Defaults to 'monthly'. 'monthly': Billed each month. 'annual': Paid for a year at a time.
         :param pulumi.Input[_builtins.str] updated_at: When the server was last updated.
@@ -1493,7 +1493,7 @@ class Server(pulumi.CustomResource):
     @pulumi.getter
     def subdomain(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflare_records`. An update adds or removes the subdomain. Defaults to true.
+        Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflare_records`. Cloudflare connects to the server over HTTP on port 80, so redirecting this name to HTTPS on the server causes a redirect loop. An update adds or removes the subdomain. Defaults to true.
         """
         return pulumi.get(self, "subdomain")
 

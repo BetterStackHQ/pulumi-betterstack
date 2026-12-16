@@ -123,15 +123,15 @@ Read-Only:
   - `response_times`: Shows a history of the status and a response times chart, for a monitor or a logs chart.
   - `intraday_response_times`: Shows a detailed history of the status and a response times chart, for a monitor or a logs chart.
   - `chart_only`: Shows only the chart, for a logs chart.
-- `mark_as_down_for` (String) When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
+- `mark_as_down_for` (String) Which incidents, past and open, mark this resource down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
   - `no_incident`: No incident marks the resource down.
-  - `any_incident`: Every open incident of the resource marks it down.
-  - `incident_matching_metadata`: An open incident marks the resource down when its metadata matches `mark_as_down_metadata_rule`.
+  - `any_incident`: Every incident of the resource marks it down.
+  - `incident_matching_metadata`: An incident marks the resource down when its metadata matches `mark_as_down_metadata_rule`.
 - `mark_as_down_metadata_rule` (Attributes) Metadata rule used when `mark_as_down_for` is `incident_matching_metadata`, as on a status page resource. A user is `u123` or their e-mail, and a team is `t123`. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. (see [below for nested schema](#nestedatt--sections--resources--mark_as_down_metadata_rule))
-- `mark_as_degraded_for` (String) When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
+- `mark_as_degraded_for` (String) Which incidents, past and open, mark this resource degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
   - `no_incident`: No incident marks the resource degraded.
-  - `any_incident`: Every open incident of the resource marks it degraded.
-  - `incident_matching_metadata`: An open incident marks the resource degraded when its metadata matches `mark_as_degraded_metadata_rule`.
+  - `any_incident`: Every incident of the resource marks it degraded.
+  - `incident_matching_metadata`: An incident marks the resource degraded when its metadata matches `mark_as_degraded_metadata_rule`.
 - `mark_as_degraded_metadata_rule` (Attributes) Metadata rule used when `mark_as_degraded_for` is `incident_matching_metadata`, in the shape of `mark_as_down_metadata_rule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. (see [below for nested schema](#nestedatt--sections--resources--mark_as_degraded_metadata_rule))
 
 <a id="nestedatt--sections--resources--catalog_reference"></a>

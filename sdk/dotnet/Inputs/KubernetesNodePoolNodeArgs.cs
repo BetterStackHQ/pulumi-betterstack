@@ -13,7 +13,7 @@ namespace Pulumi.BetterStack.Inputs
     public sealed class KubernetesNodePoolNodeArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The worker's ID. Use it to recycle the worker.
+        /// The worker's ID. Use it to recycle or remove the worker.
         /// </summary>
         [Input("id")]
         public Input<string>? Id { get; set; }

@@ -43,7 +43,10 @@ This object lives under a parent collection, so its parent is part of its addres
 
 ### Optional
 
-- `node_count` (Number) How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. Defaults to `1`.
+- `node_count` (Number) How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is `true`, the cluster changes `node_count` between `min_nodes` and `max_nodes`. Defaults to `1`.
+- `autoscale` (Boolean) Whether the cluster changes the node pool's size for you, between `min_nodes` and `max_nodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need. Defaults to `false`.
+- `min_nodes` (Number) The fewest workers the node pool can have while `autoscale` is `true`, or `null` when you haven't set it. Accepts `0` to `max_nodes`. Required while `autoscale` is `true`.
+- `max_nodes` (Number) The most workers the node pool can have while `autoscale` is `true`, or `null` when you haven't set it. Workers are billed as servers, so `max_nodes` limits what the node pool can cost. Accepts `1` to `100`. Required while `autoscale` is `true`. An autoscaled node pool counts as `max_nodes` workers toward the cluster's limit of 100.
 - `labels` (Map of String, Computed) The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.
 - `taints` (Attributes List, Computed) The Kubernetes taints of the workers, or an empty list when there are none. (see [below for nested schema](#nestedatt--taints))
 
@@ -88,7 +91,7 @@ Optional:
 
 Optional:
 
-- `id` (String) The worker's ID. Use it to recycle the worker.
+- `id` (String) The worker's ID. Use it to recycle or remove the worker.
 - `name` (String) The worker's name in Kubernetes.
 - `server_id` (String) The ID of the server that runs the worker, or `null` while the worker is `queued`.
 - `status` (String) The worker's state.
@@ -103,7 +106,7 @@ Optional:
 - `version` (String) The Kubernetes version the worker reports.
 - `last_seen_at` (String (RFC 3339)) When we last saw the worker ready.
 
--> Workers are servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them.
+-> Workers are servers of a server type, and they count toward your server quotas. The cluster manages its workers, so the server endpoints refuse to change them. Each started hour of a worker is billed in full. On an autoscaled node pool, a worker the cluster doesn't need is removed near the end of an hour you already pay for.
 
 ## Import
 

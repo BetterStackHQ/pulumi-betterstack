@@ -49,6 +49,10 @@ export interface GetKubernetesNodePoolArgs {
  */
 export interface GetKubernetesNodePoolResult {
     /**
+     * Whether the cluster changes the node pool's size for you, between `minNodes` and `maxNodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need.
+     */
+    readonly autoscale: boolean;
+    /**
      * The node pool's ID, a UUID.
      */
     readonly id: string;
@@ -61,11 +65,19 @@ export interface GetKubernetesNodePoolResult {
      */
     readonly labels: {[key: string]: string};
     /**
+     * The most workers the node pool can have while `autoscale` is true, or null when you haven't set it. Workers are billed as servers, so `maxNodes` limits what the node pool can cost.
+     */
+    readonly maxNodes: number;
+    /**
+     * The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it.
+     */
+    readonly minNodes: number;
+    /**
      * The node pool's name, unique among the cluster's node pools.
      */
     readonly name: string;
     /**
-     * How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now.
+     * How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is true, the cluster changes `nodeCount` between `minNodes` and `maxNodes`.
      */
     readonly nodeCount: number;
     /**

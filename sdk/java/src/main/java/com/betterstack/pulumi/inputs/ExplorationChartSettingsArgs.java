@@ -580,14 +580,14 @@ public final class ExplorationChartSettingsArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Color of each series, keyed by its `seriesName`, as a hex color such as `#22c55e`.
+     * Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `seriesName`, as a hex color such as `#22c55e`.
      * 
      */
     @Import(name="seriesColors")
     private @Nullable Output<Map<String,String>> seriesColors;
 
     /**
-     * @return Color of each series, keyed by its `seriesName`, as a hex color such as `#22c55e`.
+     * @return Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `seriesName`, as a hex color such as `#22c55e`.
      * 
      */
     public Optional<Output<Map<String,String>>> seriesColors() {
@@ -1825,7 +1825,7 @@ public final class ExplorationChartSettingsArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param seriesColors Color of each series, keyed by its `seriesName`, as a hex color such as `#22c55e`.
+         * @param seriesColors Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `seriesName`, as a hex color such as `#22c55e`.
          * 
          * @return builder
          * 
@@ -1836,7 +1836,7 @@ public final class ExplorationChartSettingsArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param seriesColors Color of each series, keyed by its `seriesName`, as a hex color such as `#22c55e`.
+         * @param seriesColors Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `seriesName`, as a hex color such as `#22c55e`.
          * 
          * @return builder
          * 

@@ -35,7 +35,7 @@ public final class StatusPageSectionResource {
      */
     private @Nullable String id;
     /**
-     * @return When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. &#39;no_incident&#39;: No incident marks the resource degraded. &#39;any_incident&#39;: Every open incident of the resource marks it degraded. &#39;incident_matching_metadata&#39;: An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
+     * @return Which incidents, past and open, mark this resource degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. &#39;no_incident&#39;: No incident marks the resource degraded. &#39;any_incident&#39;: Every incident of the resource marks it degraded. &#39;incident_matching_metadata&#39;: An incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
      * 
      */
     private @Nullable String markAsDegradedFor;
@@ -45,7 +45,7 @@ public final class StatusPageSectionResource {
      */
     private @Nullable StatusPageSectionResourceMarkAsDegradedMetadataRule markAsDegradedMetadataRule;
     /**
-     * @return When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. &#39;no_incident&#39;: No incident marks the resource down. &#39;any_incident&#39;: Every open incident of the resource marks it down. &#39;incident_matching_metadata&#39;: An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
+     * @return Which incidents, past and open, mark this resource down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. &#39;no_incident&#39;: No incident marks the resource down. &#39;any_incident&#39;: Every incident of the resource marks it down. &#39;incident_matching_metadata&#39;: An incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
      * 
      */
     private @Nullable String markAsDownFor;
@@ -105,7 +105,7 @@ public final class StatusPageSectionResource {
         return Optional.ofNullable(this.id);
     }
     /**
-     * @return When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. &#39;no_incident&#39;: No incident marks the resource degraded. &#39;any_incident&#39;: Every open incident of the resource marks it degraded. &#39;incident_matching_metadata&#39;: An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
+     * @return Which incidents, past and open, mark this resource degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. &#39;no_incident&#39;: No incident marks the resource degraded. &#39;any_incident&#39;: Every incident of the resource marks it degraded. &#39;incident_matching_metadata&#39;: An incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
      * 
      */
     public Optional<String> markAsDegradedFor() {
@@ -119,7 +119,7 @@ public final class StatusPageSectionResource {
         return Optional.ofNullable(this.markAsDegradedMetadataRule);
     }
     /**
-     * @return When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. &#39;no_incident&#39;: No incident marks the resource down. &#39;any_incident&#39;: Every open incident of the resource marks it down. &#39;incident_matching_metadata&#39;: An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
+     * @return Which incidents, past and open, mark this resource down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. &#39;no_incident&#39;: No incident marks the resource down. &#39;any_incident&#39;: Every incident of the resource marks it down. &#39;incident_matching_metadata&#39;: An incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
      * 
      */
     public Optional<String> markAsDownFor() {

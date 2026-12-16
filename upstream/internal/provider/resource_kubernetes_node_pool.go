@@ -10,6 +10,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64default"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/listplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapplanmodifier"
@@ -38,8 +39,11 @@ func NewKubernetesNodePoolResource() resource.Resource {
 
 type KubernetesNodePoolModel struct {
 	Id                  types.String `tfsdk:"id"`
+	Autoscale           types.Bool   `tfsdk:"autoscale"`
 	KubernetesClusterId types.String `tfsdk:"kubernetes_cluster_id"`
 	Labels              types.Map    `tfsdk:"labels"`
+	MaxNodes            types.Int64  `tfsdk:"max_nodes"`
+	MinNodes            types.Int64  `tfsdk:"min_nodes"`
 	Name                types.String `tfsdk:"name"`
 	NodeCount           types.Int64  `tfsdk:"node_count"`
 	Nodes               types.List   `tfsdk:"nodes"`
@@ -292,11 +296,14 @@ func (r *KubernetesNodePoolResource) Schema(ctx context.Context, req resource.Sc
 		Version:             1,
 		Attributes: map[string]schema.Attribute{
 			"id":                    schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
+			"autoscale":             schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(false), Description: "Whether the cluster changes the node pool's size for you, between min_nodes and max_nodes. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need.", MarkdownDescription: "Whether the cluster changes the node pool's size for you, between `min_nodes` and `max_nodes`. The cluster adds a worker when a pod has no room, and removes a worker the cluster doesn't need."},
 			"kubernetes_cluster_id": schema.StringAttribute{Required: true, Description: "The ID of the Kubernetes cluster.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_kubernetes_node_pool"}}},
 			"labels":                schema.MapAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "The Kubernetes labels of the workers, as string pairs, or an empty object when there are none.", PlanModifiers: []planmodifier.Map{mapplanmodifier.UseStateForUnknown()}},
+			"max_nodes":             schema.Int64Attribute{Optional: true, Description: "The most workers the node pool can have while autoscale is true, or null when you haven't set it. Workers are billed as servers, so max_nodes limits what the node pool can cost. Accepts 1 to 100. Required while autoscale is true. An autoscaled node pool counts as max_nodes workers toward the cluster's limit of 100.", MarkdownDescription: "The most workers the node pool can have while `autoscale` is `true`, or `null` when you haven't set it. Workers are billed as servers, so `max_nodes` limits what the node pool can cost. Accepts `1` to `100`. Required while `autoscale` is `true`. An autoscaled node pool counts as `max_nodes` workers toward the cluster's limit of 100."},
+			"min_nodes":             schema.Int64Attribute{Optional: true, Description: "The fewest workers the node pool can have while autoscale is true, or null when you haven't set it. Accepts 0 to max_nodes. Required while autoscale is true.", MarkdownDescription: "The fewest workers the node pool can have while `autoscale` is `true`, or `null` when you haven't set it. Accepts `0` to `max_nodes`. Required while `autoscale` is `true`."},
 			"name":                  schema.StringAttribute{Required: true, Description: "The node pool's name, unique among the cluster's node pools. Up to 30 lowercase letters, digits and hyphens, starting and ending with a letter or digit.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_kubernetes_node_pool"}}},
-			"node_count":            schema.Int64Attribute{Optional: true, Computed: true, Default: int64default.StaticInt64(1), Description: "How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. nodes lists the workers the node pool has now.", MarkdownDescription: "How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now."},
-			"nodes":                 schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true, Description: "The worker's ID. Use it to recycle the worker."}, "name": schema.StringAttribute{Computed: true, Description: "The worker's name in Kubernetes."}, "server_id": schema.StringAttribute{Computed: true, Description: "The ID of the server that runs the worker, or null while the worker is queued.", MarkdownDescription: "The ID of the server that runs the worker, or `null` while the worker is `queued`."}, "status": schema.StringAttribute{Computed: true, Description: "The worker's state.\n\n- queued: We'll create the worker.\n- provisioning: We're creating the worker's server.\n- joining: The worker is joining the cluster.\n- ready: The worker is ready in Kubernetes.\n- not_ready: The worker joined, but Kubernetes reports it as not ready.\n- draining: We're moving pods off the worker before we remove it.\n- replacing: We're creating a new worker to replace this one.\n- destroyed: The worker is removed.", MarkdownDescription: "The worker's state.\n\n- `queued`: We'll create the worker.\n- `provisioning`: We're creating the worker's server.\n- `joining`: The worker is joining the cluster.\n- `ready`: The worker is ready in Kubernetes.\n- `not_ready`: The worker joined, but Kubernetes reports it as not ready.\n- `draining`: We're moving pods off the worker before we remove it.\n- `replacing`: We're creating a new worker to replace this one.\n- `destroyed`: The worker is removed."}, "version": schema.StringAttribute{Computed: true, Description: "The Kubernetes version the worker reports."}, "last_seen_at": schema.StringAttribute{Computed: true, Description: "When we last saw the worker ready."}}}, Description: "The node pool's workers. New workers show up at once as queued, then go through provisioning and joining to ready.", MarkdownDescription: "The node pool's workers. New workers show up at once as `queued`, then go through `provisioning` and `joining` to `ready`."},
+			"node_count":            schema.Int64Attribute{Optional: true, Computed: true, Default: int64default.StaticInt64(1), Description: "How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. nodes lists the workers the node pool has now. While autoscale is true, the cluster changes node_count between min_nodes and max_nodes.", MarkdownDescription: "How many workers the node pool should have, from 0 to 100. The node pools of a cluster can have 100 workers in total. `nodes` lists the workers the node pool has now. While `autoscale` is `true`, the cluster changes `node_count` between `min_nodes` and `max_nodes`."},
+			"nodes":                 schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true, Description: "The worker's ID. Use it to recycle or remove the worker."}, "name": schema.StringAttribute{Computed: true, Description: "The worker's name in Kubernetes."}, "server_id": schema.StringAttribute{Computed: true, Description: "The ID of the server that runs the worker, or null while the worker is queued.", MarkdownDescription: "The ID of the server that runs the worker, or `null` while the worker is `queued`."}, "status": schema.StringAttribute{Computed: true, Description: "The worker's state.\n\n- queued: We'll create the worker.\n- provisioning: We're creating the worker's server.\n- joining: The worker is joining the cluster.\n- ready: The worker is ready in Kubernetes.\n- not_ready: The worker joined, but Kubernetes reports it as not ready.\n- draining: We're moving pods off the worker before we remove it.\n- replacing: We're creating a new worker to replace this one.\n- destroyed: The worker is removed.", MarkdownDescription: "The worker's state.\n\n- `queued`: We'll create the worker.\n- `provisioning`: We're creating the worker's server.\n- `joining`: The worker is joining the cluster.\n- `ready`: The worker is ready in Kubernetes.\n- `not_ready`: The worker joined, but Kubernetes reports it as not ready.\n- `draining`: We're moving pods off the worker before we remove it.\n- `replacing`: We're creating a new worker to replace this one.\n- `destroyed`: The worker is removed."}, "version": schema.StringAttribute{Computed: true, Description: "The Kubernetes version the worker reports."}, "last_seen_at": schema.StringAttribute{Computed: true, Description: "When we last saw the worker ready."}}}, Description: "The node pool's workers. New workers show up at once as queued, then go through provisioning and joining to ready.", MarkdownDescription: "The node pool's workers. New workers show up at once as `queued`, then go through `provisioning` and `joining` to `ready`."},
 			"nodes_ready":           schema.Int64Attribute{Computed: true, Description: "How many workers of the node pool are ready.", MarkdownDescription: "How many workers of the node pool are `ready`."},
 			"scaling":               schema.SingleNestedAttribute{Computed: true, Attributes: map[string]schema.Attribute{"from": schema.Int64Attribute{Computed: true, Description: "The number of workers before the change."}, "to": schema.Int64Attribute{Computed: true, Description: "The node_count to reach.", MarkdownDescription: "The `node_count` to reach."}, "started_at": schema.StringAttribute{Computed: true, Description: "When the change started."}, "estimated_ready_at": schema.StringAttribute{Computed: true, Description: "When we expect the change to be done."}}, Description: "How a change of size is going while status is scaling, or null otherwise.", MarkdownDescription: "How a change of size is going while `status` is `scaling`, or `null` otherwise."},
 			"server_type":           schema.StringAttribute{Required: true, Description: "The server type of the workers. Get the types via List server types (https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.", MarkdownDescription: "The server type of the workers. Get the types via [List server types](https://betterstack.com/docs/cloud/api/server-types/list-server-types/). Can't be changed after the node pool is created.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_kubernetes_node_pool"}}},
@@ -328,6 +335,15 @@ func (r *KubernetesNodePoolResource) body(ctx context.Context, m KubernetesNodeP
 	if !m.NodeCount.IsNull() && !m.NodeCount.IsUnknown() {
 		body["node_count"] = m.NodeCount.ValueInt64()
 	}
+	if !m.Autoscale.IsNull() && !m.Autoscale.IsUnknown() {
+		body["autoscale"] = m.Autoscale.ValueBool()
+	}
+	if !m.MinNodes.IsNull() && !m.MinNodes.IsUnknown() {
+		body["min_nodes"] = m.MinNodes.ValueInt64()
+	}
+	if !m.MaxNodes.IsNull() && !m.MaxNodes.IsUnknown() {
+		body["max_nodes"] = m.MaxNodes.ValueInt64()
+	}
 	if !m.Labels.IsNull() && !m.Labels.IsUnknown() {
 		vals := map[string]string{}
 		m.Labels.ElementsAs(ctx, &vals, false)
@@ -351,6 +367,15 @@ func (r *KubernetesNodePoolResource) bodyForUpdate(ctx context.Context, m Kubern
 	if !m.NodeCount.IsNull() && !m.NodeCount.IsUnknown() {
 		body["node_count"] = m.NodeCount.ValueInt64()
 	}
+	if !m.Autoscale.IsNull() && !m.Autoscale.IsUnknown() {
+		body["autoscale"] = m.Autoscale.ValueBool()
+	}
+	if !m.MinNodes.IsNull() && !m.MinNodes.IsUnknown() {
+		body["min_nodes"] = m.MinNodes.ValueInt64()
+	}
+	if !m.MaxNodes.IsNull() && !m.MaxNodes.IsUnknown() {
+		body["max_nodes"] = m.MaxNodes.ValueInt64()
+	}
 	if !m.Labels.IsNull() && !m.Labels.IsUnknown() {
 		vals := map[string]string{}
 		m.Labels.ElementsAs(ctx, &vals, false)
@@ -368,6 +393,18 @@ func (r *KubernetesNodePoolResource) bodyForUpdate(ctx context.Context, m Kubern
 	return body
 }
 
+// updateBody turns removal of a previously configured nullable attribute into an explicit JSON null.
+func (r *KubernetesNodePoolResource) updateBody(ctx context.Context, config, plan, state KubernetesNodePoolModel) map[string]interface{} {
+	body := r.bodyForUpdate(ctx, config)
+	if !state.MinNodes.IsNull() && !state.MinNodes.IsUnknown() && plan.MinNodes.IsNull() {
+		body["min_nodes"] = nil
+	}
+	if !state.MaxNodes.IsNull() && !state.MaxNodes.IsUnknown() && plan.MaxNodes.IsNull() {
+		body["max_nodes"] = nil
+	}
+	return body
+}
+
 func (r *KubernetesNodePoolResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating kubernetes_node_pool")
 	defer rememberConfigured(ctx, req.Config, resp.Private, kubernetesNodePoolKeptOnRemoval, &resp.Diagnostics)
@@ -375,6 +412,7 @@ func (r *KubernetesNodePoolResource) Create(ctx context.Context, req resource.Cr
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request KubernetesNodePoolModel
 	resp.Diagnostics.Append(configWithPlannedUnknowns(ctx, req.Config, req.Plan, nullValue(req.Plan.Raw.Type()), &request)...)
+	request.Autoscale = plan.Autoscale // its schema default travels when unset, so removing the line resets it
 	request.NodeCount = plan.NodeCount // its schema default travels when unset, so removing the line resets it
 	if resp.Diagnostics.HasError() {
 		return
@@ -445,6 +483,27 @@ func populateKubernetesNodePool(ctx context.Context, m *KubernetesNodePoolModel,
 	}
 	if v, ok := int64FromAPI(attrs["node_count"]); ok {
 		m.NodeCount = types.Int64Value(v)
+	}
+	if v, ok := boolFromAPI(attrs["autoscale"]); ok {
+		m.Autoscale = types.BoolValue(v)
+	}
+	if rawValue, exists := attrs["min_nodes"]; exists {
+		if rawValue == nil {
+			m.MinNodes = types.Int64Null()
+		} else {
+			if v, ok := int64FromAPI(attrs["min_nodes"]); ok {
+				m.MinNodes = types.Int64Value(v)
+			}
+		}
+	}
+	if rawValue, exists := attrs["max_nodes"]; exists {
+		if rawValue == nil {
+			m.MaxNodes = types.Int64Null()
+		} else {
+			if v, ok := int64FromAPI(attrs["max_nodes"]); ok {
+				m.MaxNodes = types.Int64Value(v)
+			}
+		}
 	}
 	if raw, ok := attrs["labels"].(map[string]interface{}); ok {
 		vals := make(map[string]string, len(raw))
@@ -536,13 +595,16 @@ func (r *KubernetesNodePoolResource) Update(ctx context.Context, req resource.Up
 	}
 	// An unset line's default travels only when it changes the stored value (the line was just
 	// removed): resending an unchanged default can act on its own, e.g. unpause a group's members.
+	if !plan.Autoscale.Equal(state.Autoscale) {
+		request.Autoscale = plan.Autoscale
+	}
 	if !plan.NodeCount.Equal(state.NodeCount) {
 		request.NodeCount = plan.NodeCount
 	}
 	vars := map[string]string{}
 	vars["kubernetes_cluster_id"] = plan.KubernetesClusterId.ValueString()
 	vars["id"] = plan.Id.ValueString()
-	out, err := r.client.Update(ctx, kubernetesNodePoolBinding, vars, r.bodyForUpdate(ctx, request))
+	out, err := r.client.Update(ctx, kubernetesNodePoolBinding, vars, r.updateBody(ctx, request, plan, state))
 	if err != nil {
 		addAPIError(&resp.Diagnostics, "updating kubernetes_node_pool", err, req.Plan.Raw.Type())
 		return
@@ -589,4 +651,5 @@ func (r *KubernetesNodePoolResource) ImportState(ctx context.Context, req resour
 	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("kubernetes_cluster_id"), parts[0])...)
 	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("id"), parts[1])...)
 	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("node_count"), 1)...)
+	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("autoscale"), false)...)
 }

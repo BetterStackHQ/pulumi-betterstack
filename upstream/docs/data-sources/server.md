@@ -67,7 +67,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `ip_addresses` (Attributes List) The server's public addresses. Get the network interface of each via [List server public IPs](https://betterstack.com/docs/cloud/api/server-public-ips/list-server-public-ips/). (see [below for nested schema](#nestedatt--ip_addresses))
 - `private_ips` (Attributes List) The server's addresses in private networks. (see [below for nested schema](#nestedatt--private_ips))
 - `cloudflare_records` (Attributes List) The Cloudflare DNS records that point to the server. The list holds the A and AAAA records you asked for on create, and the CNAME, A and AAAA records of the server's subdomain in `onbetterstack.com`. (see [below for nested schema](#nestedatt--cloudflare_records))
-- `subdomain` (Boolean) Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflare_records`.
+- `subdomain` (Boolean) Whether the server has a free subdomain in `onbetterstack.com`, made from its name. The subdomain's records are in `cloudflare_records`. Cloudflare connects to the server over HTTP on port 80, so redirecting this name to HTTPS on the server causes a redirect loop.
 - `user_data` (String, Sensitive) A cloud-init `#cloud-config` document or a script that runs at the first boot, at most 32 KiB. A script starts with `#!`. We don't store it, and no response returns it.
 - `ddos_protection` (Boolean) Whether DDoS protection is on.
 - `ai_engineer_access` (Boolean) Whether the Better Stack AI Engineer can run commands on the server. The AI Engineer runs commands as the user `betterstack-ai-engineer` without SSH, so the commands also run when a firewall closes port 22.

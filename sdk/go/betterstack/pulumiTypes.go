@@ -8745,7 +8745,7 @@ type DashboardChartSettings struct {
 	RowTemplates map[string]string `pulumi:"rowTemplates"`
 	// Percentage of data the chart samples.
 	Sampling *int `pulumi:"sampling"`
-	// Color of each series, keyed by its `seriesName`, as a hex color such as `#22c55e`.
+	// Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `seriesName`, as a hex color such as `#22c55e`.
 	SeriesColors map[string]string `pulumi:"seriesColors"`
 	// Column that splits the data into series. On a heatmap it's the Y axis column.
 	SeriesColumn *string `pulumi:"seriesColumn"`
@@ -8879,7 +8879,7 @@ type DashboardChartSettingsArgs struct {
 	RowTemplates pulumi.StringMapInput `pulumi:"rowTemplates"`
 	// Percentage of data the chart samples.
 	Sampling pulumi.IntPtrInput `pulumi:"sampling"`
-	// Color of each series, keyed by its `seriesName`, as a hex color such as `#22c55e`.
+	// Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `seriesName`, as a hex color such as `#22c55e`.
 	SeriesColors pulumi.StringMapInput `pulumi:"seriesColors"`
 	// Column that splits the data into series. On a heatmap it's the Y axis column.
 	SeriesColumn pulumi.StringPtrInput `pulumi:"seriesColumn"`
@@ -9189,7 +9189,7 @@ func (o DashboardChartSettingsOutput) Sampling() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DashboardChartSettings) *int { return v.Sampling }).(pulumi.IntPtrOutput)
 }
 
-// Color of each series, keyed by its `seriesName`, as a hex color such as `#22c55e`.
+// Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `seriesName`, as a hex color such as `#22c55e`.
 func (o DashboardChartSettingsOutput) SeriesColors() pulumi.StringMapOutput {
 	return o.ApplyT(func(v DashboardChartSettings) map[string]string { return v.SeriesColors }).(pulumi.StringMapOutput)
 }
@@ -9700,7 +9700,7 @@ func (o DashboardChartSettingsPtrOutput) Sampling() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Color of each series, keyed by its `seriesName`, as a hex color such as `#22c55e`.
+// Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `seriesName`, as a hex color such as `#22c55e`.
 func (o DashboardChartSettingsPtrOutput) SeriesColors() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *DashboardChartSettings) map[string]string {
 		if v == nil {
@@ -14084,7 +14084,7 @@ type ExplorationChartSettings struct {
 	RowTemplates map[string]string `pulumi:"rowTemplates"`
 	// Percentage of data the chart samples.
 	Sampling *int `pulumi:"sampling"`
-	// Color of each series, keyed by its `seriesName`, as a hex color such as `#22c55e`.
+	// Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `seriesName`, as a hex color such as `#22c55e`.
 	SeriesColors map[string]string `pulumi:"seriesColors"`
 	// Column that splits the data into series. On a heatmap it's the Y axis column.
 	SeriesColumn *string `pulumi:"seriesColumn"`
@@ -14218,7 +14218,7 @@ type ExplorationChartSettingsArgs struct {
 	RowTemplates pulumi.StringMapInput `pulumi:"rowTemplates"`
 	// Percentage of data the chart samples.
 	Sampling pulumi.IntPtrInput `pulumi:"sampling"`
-	// Color of each series, keyed by its `seriesName`, as a hex color such as `#22c55e`.
+	// Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `seriesName`, as a hex color such as `#22c55e`.
 	SeriesColors pulumi.StringMapInput `pulumi:"seriesColors"`
 	// Column that splits the data into series. On a heatmap it's the Y axis column.
 	SeriesColumn pulumi.StringPtrInput `pulumi:"seriesColumn"`
@@ -14528,7 +14528,7 @@ func (o ExplorationChartSettingsOutput) Sampling() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ExplorationChartSettings) *int { return v.Sampling }).(pulumi.IntPtrOutput)
 }
 
-// Color of each series, keyed by its `seriesName`, as a hex color such as `#22c55e`.
+// Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `seriesName`, as a hex color such as `#22c55e`.
 func (o ExplorationChartSettingsOutput) SeriesColors() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ExplorationChartSettings) map[string]string { return v.SeriesColors }).(pulumi.StringMapOutput)
 }
@@ -15039,7 +15039,7 @@ func (o ExplorationChartSettingsPtrOutput) Sampling() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Color of each series, keyed by its `seriesName`, as a hex color such as `#22c55e`.
+// Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `seriesName`, as a hex color such as `#22c55e`.
 func (o ExplorationChartSettingsPtrOutput) SeriesColors() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *ExplorationChartSettings) map[string]string {
 		if v == nil {
@@ -28865,6 +28865,162 @@ func (o KafkaUserSummaryPrivilegeArrayOutput) Index(i pulumi.IntInput) KafkaUser
 	}).(KafkaUserSummaryPrivilegeOutput)
 }
 
+type KubernetesClusterAutoscaler struct {
+	// When autoscaling last worked, or null when it hasn't worked yet.
+	LastSeenAt *string `pulumi:"lastSeenAt"`
+	// What autoscaling is doing for the cluster. 'off': No node pool of the cluster has `autoscale` on. 'active': The cluster adds and removes workers in each node pool that has `autoscale` on. 'paused': Autoscaling is on hold while we create, upgrade, update or restore the cluster, or while we have a lock on one of its servers. Each node pool keeps its size. 'unavailable': Autoscaling stopped working, and we're repairing it. Each node pool keeps its size.
+	Status *string `pulumi:"status"`
+}
+
+// KubernetesClusterAutoscalerInput is an input type that accepts KubernetesClusterAutoscalerArgs and KubernetesClusterAutoscalerOutput values.
+// You can construct a concrete instance of `KubernetesClusterAutoscalerInput` via:
+//
+//	KubernetesClusterAutoscalerArgs{...}
+type KubernetesClusterAutoscalerInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterAutoscalerOutput() KubernetesClusterAutoscalerOutput
+	ToKubernetesClusterAutoscalerOutputWithContext(context.Context) KubernetesClusterAutoscalerOutput
+}
+
+type KubernetesClusterAutoscalerArgs struct {
+	// When autoscaling last worked, or null when it hasn't worked yet.
+	LastSeenAt pulumi.StringPtrInput `pulumi:"lastSeenAt"`
+	// What autoscaling is doing for the cluster. 'off': No node pool of the cluster has `autoscale` on. 'active': The cluster adds and removes workers in each node pool that has `autoscale` on. 'paused': Autoscaling is on hold while we create, upgrade, update or restore the cluster, or while we have a lock on one of its servers. Each node pool keeps its size. 'unavailable': Autoscaling stopped working, and we're repairing it. Each node pool keeps its size.
+	Status pulumi.StringPtrInput `pulumi:"status"`
+}
+
+func (KubernetesClusterAutoscalerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterAutoscaler)(nil)).Elem()
+}
+
+func (i KubernetesClusterAutoscalerArgs) ToKubernetesClusterAutoscalerOutput() KubernetesClusterAutoscalerOutput {
+	return i.ToKubernetesClusterAutoscalerOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterAutoscalerArgs) ToKubernetesClusterAutoscalerOutputWithContext(ctx context.Context) KubernetesClusterAutoscalerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterAutoscalerOutput)
+}
+
+func (i KubernetesClusterAutoscalerArgs) ToKubernetesClusterAutoscalerPtrOutput() KubernetesClusterAutoscalerPtrOutput {
+	return i.ToKubernetesClusterAutoscalerPtrOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterAutoscalerArgs) ToKubernetesClusterAutoscalerPtrOutputWithContext(ctx context.Context) KubernetesClusterAutoscalerPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterAutoscalerOutput).ToKubernetesClusterAutoscalerPtrOutputWithContext(ctx)
+}
+
+// KubernetesClusterAutoscalerPtrInput is an input type that accepts KubernetesClusterAutoscalerArgs, KubernetesClusterAutoscalerPtr and KubernetesClusterAutoscalerPtrOutput values.
+// You can construct a concrete instance of `KubernetesClusterAutoscalerPtrInput` via:
+//
+//	        KubernetesClusterAutoscalerArgs{...}
+//
+//	or:
+//
+//	        nil
+type KubernetesClusterAutoscalerPtrInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterAutoscalerPtrOutput() KubernetesClusterAutoscalerPtrOutput
+	ToKubernetesClusterAutoscalerPtrOutputWithContext(context.Context) KubernetesClusterAutoscalerPtrOutput
+}
+
+type kubernetesClusterAutoscalerPtrType KubernetesClusterAutoscalerArgs
+
+func KubernetesClusterAutoscalerPtr(v *KubernetesClusterAutoscalerArgs) KubernetesClusterAutoscalerPtrInput {
+	return (*kubernetesClusterAutoscalerPtrType)(v)
+}
+
+func (*kubernetesClusterAutoscalerPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesClusterAutoscaler)(nil)).Elem()
+}
+
+func (i *kubernetesClusterAutoscalerPtrType) ToKubernetesClusterAutoscalerPtrOutput() KubernetesClusterAutoscalerPtrOutput {
+	return i.ToKubernetesClusterAutoscalerPtrOutputWithContext(context.Background())
+}
+
+func (i *kubernetesClusterAutoscalerPtrType) ToKubernetesClusterAutoscalerPtrOutputWithContext(ctx context.Context) KubernetesClusterAutoscalerPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterAutoscalerPtrOutput)
+}
+
+type KubernetesClusterAutoscalerOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterAutoscalerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterAutoscaler)(nil)).Elem()
+}
+
+func (o KubernetesClusterAutoscalerOutput) ToKubernetesClusterAutoscalerOutput() KubernetesClusterAutoscalerOutput {
+	return o
+}
+
+func (o KubernetesClusterAutoscalerOutput) ToKubernetesClusterAutoscalerOutputWithContext(ctx context.Context) KubernetesClusterAutoscalerOutput {
+	return o
+}
+
+func (o KubernetesClusterAutoscalerOutput) ToKubernetesClusterAutoscalerPtrOutput() KubernetesClusterAutoscalerPtrOutput {
+	return o.ToKubernetesClusterAutoscalerPtrOutputWithContext(context.Background())
+}
+
+func (o KubernetesClusterAutoscalerOutput) ToKubernetesClusterAutoscalerPtrOutputWithContext(ctx context.Context) KubernetesClusterAutoscalerPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KubernetesClusterAutoscaler) *KubernetesClusterAutoscaler {
+		return &v
+	}).(KubernetesClusterAutoscalerPtrOutput)
+}
+
+// When autoscaling last worked, or null when it hasn't worked yet.
+func (o KubernetesClusterAutoscalerOutput) LastSeenAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterAutoscaler) *string { return v.LastSeenAt }).(pulumi.StringPtrOutput)
+}
+
+// What autoscaling is doing for the cluster. 'off': No node pool of the cluster has `autoscale` on. 'active': The cluster adds and removes workers in each node pool that has `autoscale` on. 'paused': Autoscaling is on hold while we create, upgrade, update or restore the cluster, or while we have a lock on one of its servers. Each node pool keeps its size. 'unavailable': Autoscaling stopped working, and we're repairing it. Each node pool keeps its size.
+func (o KubernetesClusterAutoscalerOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterAutoscaler) *string { return v.Status }).(pulumi.StringPtrOutput)
+}
+
+type KubernetesClusterAutoscalerPtrOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterAutoscalerPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesClusterAutoscaler)(nil)).Elem()
+}
+
+func (o KubernetesClusterAutoscalerPtrOutput) ToKubernetesClusterAutoscalerPtrOutput() KubernetesClusterAutoscalerPtrOutput {
+	return o
+}
+
+func (o KubernetesClusterAutoscalerPtrOutput) ToKubernetesClusterAutoscalerPtrOutputWithContext(ctx context.Context) KubernetesClusterAutoscalerPtrOutput {
+	return o
+}
+
+func (o KubernetesClusterAutoscalerPtrOutput) Elem() KubernetesClusterAutoscalerOutput {
+	return o.ApplyT(func(v *KubernetesClusterAutoscaler) KubernetesClusterAutoscaler {
+		if v != nil {
+			return *v
+		}
+		var ret KubernetesClusterAutoscaler
+		return ret
+	}).(KubernetesClusterAutoscalerOutput)
+}
+
+// When autoscaling last worked, or null when it hasn't worked yet.
+func (o KubernetesClusterAutoscalerPtrOutput) LastSeenAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterAutoscaler) *string {
+		if v == nil {
+			return nil
+		}
+		return v.LastSeenAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// What autoscaling is doing for the cluster. 'off': No node pool of the cluster has `autoscale` on. 'active': The cluster adds and removes workers in each node pool that has `autoscale` on. 'paused': Autoscaling is on hold while we create, upgrade, update or restore the cluster, or while we have a lock on one of its servers. Each node pool keeps its size. 'unavailable': Autoscaling stopped working, and we're repairing it. Each node pool keeps its size.
+func (o KubernetesClusterAutoscalerPtrOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterAutoscaler) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(pulumi.StringPtrOutput)
+}
+
 type KubernetesClusterEndpoint struct {
 	// The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs.
 	ApiAllowedCidrs []string `pulumi:"apiAllowedCidrs"`
@@ -29041,10 +29197,16 @@ func (o KubernetesClusterEndpointPtrOutput) Port() pulumi.IntPtrOutput {
 }
 
 type KubernetesClusterNodePool struct {
+	// Whether the cluster changes the node pool's size for you, between `minNodes` and `maxNodes`.
+	Autoscale *bool `pulumi:"autoscale"`
 	// The node pool's ID, a UUID.
 	Id *string `pulumi:"id"`
 	// The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().
 	Labels *string `pulumi:"labels"`
+	// The most workers the node pool can have while `autoscale` is true, or null when you haven't set it.
+	MaxNodes *int `pulumi:"maxNodes"`
+	// The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it.
+	MinNodes *int `pulumi:"minNodes"`
 	// The node pool's name.
 	Name *string `pulumi:"name"`
 	// How many workers the node pool should have.
@@ -29077,10 +29239,16 @@ type KubernetesClusterNodePoolInput interface {
 }
 
 type KubernetesClusterNodePoolArgs struct {
+	// Whether the cluster changes the node pool's size for you, between `minNodes` and `maxNodes`.
+	Autoscale pulumi.BoolPtrInput `pulumi:"autoscale"`
 	// The node pool's ID, a UUID.
 	Id pulumi.StringPtrInput `pulumi:"id"`
 	// The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().
 	Labels pulumi.StringPtrInput `pulumi:"labels"`
+	// The most workers the node pool can have while `autoscale` is true, or null when you haven't set it.
+	MaxNodes pulumi.IntPtrInput `pulumi:"maxNodes"`
+	// The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it.
+	MinNodes pulumi.IntPtrInput `pulumi:"minNodes"`
 	// The node pool's name.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// How many workers the node pool should have.
@@ -29152,6 +29320,11 @@ func (o KubernetesClusterNodePoolOutput) ToKubernetesClusterNodePoolOutputWithCo
 	return o
 }
 
+// Whether the cluster changes the node pool's size for you, between `minNodes` and `maxNodes`.
+func (o KubernetesClusterNodePoolOutput) Autoscale() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePool) *bool { return v.Autoscale }).(pulumi.BoolPtrOutput)
+}
+
 // The node pool's ID, a UUID.
 func (o KubernetesClusterNodePoolOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v KubernetesClusterNodePool) *string { return v.Id }).(pulumi.StringPtrOutput)
@@ -29160,6 +29333,16 @@ func (o KubernetesClusterNodePoolOutput) Id() pulumi.StringPtrOutput {
 // The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().
 func (o KubernetesClusterNodePoolOutput) Labels() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v KubernetesClusterNodePool) *string { return v.Labels }).(pulumi.StringPtrOutput)
+}
+
+// The most workers the node pool can have while `autoscale` is true, or null when you haven't set it.
+func (o KubernetesClusterNodePoolOutput) MaxNodes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePool) *int { return v.MaxNodes }).(pulumi.IntPtrOutput)
+}
+
+// The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it.
+func (o KubernetesClusterNodePoolOutput) MinNodes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterNodePool) *int { return v.MinNodes }).(pulumi.IntPtrOutput)
 }
 
 // The node pool's name.
@@ -29679,7 +29862,7 @@ func (o KubernetesClusterNodePoolTaintArrayOutput) Index(i pulumi.IntInput) Kube
 }
 
 type KubernetesNodePoolNode struct {
-	// The worker's ID. Use it to recycle the worker.
+	// The worker's ID. Use it to recycle or remove the worker.
 	Id *string `pulumi:"id"`
 	// When we last saw the worker ready.
 	LastSeenAt *string `pulumi:"lastSeenAt"`
@@ -29705,7 +29888,7 @@ type KubernetesNodePoolNodeInput interface {
 }
 
 type KubernetesNodePoolNodeArgs struct {
-	// The worker's ID. Use it to recycle the worker.
+	// The worker's ID. Use it to recycle or remove the worker.
 	Id pulumi.StringPtrInput `pulumi:"id"`
 	// When we last saw the worker ready.
 	LastSeenAt pulumi.StringPtrInput `pulumi:"lastSeenAt"`
@@ -29770,7 +29953,7 @@ func (o KubernetesNodePoolNodeOutput) ToKubernetesNodePoolNodeOutputWithContext(
 	return o
 }
 
-// The worker's ID. Use it to recycle the worker.
+// The worker's ID. Use it to recycle or remove the worker.
 func (o KubernetesNodePoolNodeOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v KubernetesNodePoolNode) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
@@ -37068,11 +37251,11 @@ type StatusPageSectionResource struct {
 	Explanation *string `pulumi:"explanation"`
 	// The resource's ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
 	Id *string `pulumi:"id"`
-	// When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
+	// Which incidents, past and open, mark this resource degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every incident of the resource marks it degraded. 'incident_matching_metadata': An incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
 	MarkAsDegradedFor *string `pulumi:"markAsDegradedFor"`
 	// Metadata rule used when `markAsDegradedFor` is 'incident_matching_metadata', in the shape of `markAsDownMetadataRule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
 	MarkAsDegradedMetadataRule *StatusPageSectionResourceMarkAsDegradedMetadataRule `pulumi:"markAsDegradedMetadataRule"`
-	// When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
+	// Which incidents, past and open, mark this resource down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every incident of the resource marks it down. 'incident_matching_metadata': An incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
 	MarkAsDownFor *string `pulumi:"markAsDownFor"`
 	// Metadata rule used when `markAsDownFor` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
 	MarkAsDownMetadataRule *StatusPageSectionResourceMarkAsDownMetadataRule `pulumi:"markAsDownMetadataRule"`
@@ -37106,11 +37289,11 @@ type StatusPageSectionResourceArgs struct {
 	Explanation pulumi.StringPtrInput `pulumi:"explanation"`
 	// The resource's ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
 	Id pulumi.StringPtrInput `pulumi:"id"`
-	// When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
+	// Which incidents, past and open, mark this resource degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every incident of the resource marks it degraded. 'incident_matching_metadata': An incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
 	MarkAsDegradedFor pulumi.StringPtrInput `pulumi:"markAsDegradedFor"`
 	// Metadata rule used when `markAsDegradedFor` is 'incident_matching_metadata', in the shape of `markAsDownMetadataRule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
 	MarkAsDegradedMetadataRule StatusPageSectionResourceMarkAsDegradedMetadataRulePtrInput `pulumi:"markAsDegradedMetadataRule"`
-	// When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
+	// Which incidents, past and open, mark this resource down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every incident of the resource marks it down. 'incident_matching_metadata': An incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
 	MarkAsDownFor pulumi.StringPtrInput `pulumi:"markAsDownFor"`
 	// Metadata rule used when `markAsDownFor` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
 	MarkAsDownMetadataRule StatusPageSectionResourceMarkAsDownMetadataRulePtrInput `pulumi:"markAsDownMetadataRule"`
@@ -37197,7 +37380,7 @@ func (o StatusPageSectionResourceOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatusPageSectionResource) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
+// Which incidents, past and open, mark this resource degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every incident of the resource marks it degraded. 'incident_matching_metadata': An incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
 func (o StatusPageSectionResourceOutput) MarkAsDegradedFor() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatusPageSectionResource) *string { return v.MarkAsDegradedFor }).(pulumi.StringPtrOutput)
 }
@@ -37209,7 +37392,7 @@ func (o StatusPageSectionResourceOutput) MarkAsDegradedMetadataRule() StatusPage
 	}).(StatusPageSectionResourceMarkAsDegradedMetadataRulePtrOutput)
 }
 
-// When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
+// Which incidents, past and open, mark this resource down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every incident of the resource marks it down. 'incident_matching_metadata': An incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
 func (o StatusPageSectionResourceOutput) MarkAsDownFor() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatusPageSectionResource) *string { return v.MarkAsDownFor }).(pulumi.StringPtrOutput)
 }
@@ -45330,7 +45513,7 @@ type GetDashboardChartSettings struct {
 	RowTemplates map[string]string `pulumi:"rowTemplates"`
 	// Percentage of data the chart samples.
 	Sampling int `pulumi:"sampling"`
-	// Color of each series, keyed by its `seriesName`, as a hex color such as `#22c55e`.
+	// Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `seriesName`, as a hex color such as `#22c55e`.
 	SeriesColors map[string]string `pulumi:"seriesColors"`
 	// Column that splits the data into series. On a heatmap it's the Y axis column.
 	SeriesColumn string `pulumi:"seriesColumn"`
@@ -45464,7 +45647,7 @@ type GetDashboardChartSettingsArgs struct {
 	RowTemplates pulumi.StringMapInput `pulumi:"rowTemplates"`
 	// Percentage of data the chart samples.
 	Sampling pulumi.IntInput `pulumi:"sampling"`
-	// Color of each series, keyed by its `seriesName`, as a hex color such as `#22c55e`.
+	// Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `seriesName`, as a hex color such as `#22c55e`.
 	SeriesColors pulumi.StringMapInput `pulumi:"seriesColors"`
 	// Column that splits the data into series. On a heatmap it's the Y axis column.
 	SeriesColumn pulumi.StringInput `pulumi:"seriesColumn"`
@@ -45725,7 +45908,7 @@ func (o GetDashboardChartSettingsOutput) Sampling() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDashboardChartSettings) int { return v.Sampling }).(pulumi.IntOutput)
 }
 
-// Color of each series, keyed by its `seriesName`, as a hex color such as `#22c55e`.
+// Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `seriesName`, as a hex color such as `#22c55e`.
 func (o GetDashboardChartSettingsOutput) SeriesColors() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetDashboardChartSettings) map[string]string { return v.SeriesColors }).(pulumi.StringMapOutput)
 }
@@ -49307,7 +49490,7 @@ type GetExplorationChartSettings struct {
 	RowTemplates map[string]string `pulumi:"rowTemplates"`
 	// Percentage of data the chart samples.
 	Sampling int `pulumi:"sampling"`
-	// Color of each series, keyed by its `seriesName`, as a hex color such as `#22c55e`.
+	// Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `seriesName`, as a hex color such as `#22c55e`.
 	SeriesColors map[string]string `pulumi:"seriesColors"`
 	// Column that splits the data into series. On a heatmap it's the Y axis column.
 	SeriesColumn string `pulumi:"seriesColumn"`
@@ -49441,7 +49624,7 @@ type GetExplorationChartSettingsArgs struct {
 	RowTemplates pulumi.StringMapInput `pulumi:"rowTemplates"`
 	// Percentage of data the chart samples.
 	Sampling pulumi.IntInput `pulumi:"sampling"`
-	// Color of each series, keyed by its `seriesName`, as a hex color such as `#22c55e`.
+	// Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `seriesName`, as a hex color such as `#22c55e`.
 	SeriesColors pulumi.StringMapInput `pulumi:"seriesColors"`
 	// Column that splits the data into series. On a heatmap it's the Y axis column.
 	SeriesColumn pulumi.StringInput `pulumi:"seriesColumn"`
@@ -49702,7 +49885,7 @@ func (o GetExplorationChartSettingsOutput) Sampling() pulumi.IntOutput {
 	return o.ApplyT(func(v GetExplorationChartSettings) int { return v.Sampling }).(pulumi.IntOutput)
 }
 
-// Color of each series, keyed by its `seriesName`, as a hex color such as `#22c55e`.
+// Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `seriesName`, as a hex color such as `#22c55e`.
 func (o GetExplorationChartSettingsOutput) SeriesColors() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetExplorationChartSettings) map[string]string { return v.SeriesColors }).(pulumi.StringMapOutput)
 }
@@ -60796,6 +60979,67 @@ func (o GetKafkaUserSummaryPrivilegeArrayOutput) Index(i pulumi.IntInput) GetKaf
 	}).(GetKafkaUserSummaryPrivilegeOutput)
 }
 
+type GetKubernetesClusterAutoscaler struct {
+	// When autoscaling last worked, or null when it hasn't worked yet.
+	LastSeenAt string `pulumi:"lastSeenAt"`
+	// What autoscaling is doing for the cluster. 'off': No node pool of the cluster has `autoscale` on. 'active': The cluster adds and removes workers in each node pool that has `autoscale` on. 'paused': Autoscaling is on hold while we create, upgrade, update or restore the cluster, or while we have a lock on one of its servers. Each node pool keeps its size. 'unavailable': Autoscaling stopped working, and we're repairing it. Each node pool keeps its size.
+	Status string `pulumi:"status"`
+}
+
+// GetKubernetesClusterAutoscalerInput is an input type that accepts GetKubernetesClusterAutoscalerArgs and GetKubernetesClusterAutoscalerOutput values.
+// You can construct a concrete instance of `GetKubernetesClusterAutoscalerInput` via:
+//
+//	GetKubernetesClusterAutoscalerArgs{...}
+type GetKubernetesClusterAutoscalerInput interface {
+	pulumi.Input
+
+	ToGetKubernetesClusterAutoscalerOutput() GetKubernetesClusterAutoscalerOutput
+	ToGetKubernetesClusterAutoscalerOutputWithContext(context.Context) GetKubernetesClusterAutoscalerOutput
+}
+
+type GetKubernetesClusterAutoscalerArgs struct {
+	// When autoscaling last worked, or null when it hasn't worked yet.
+	LastSeenAt pulumi.StringInput `pulumi:"lastSeenAt"`
+	// What autoscaling is doing for the cluster. 'off': No node pool of the cluster has `autoscale` on. 'active': The cluster adds and removes workers in each node pool that has `autoscale` on. 'paused': Autoscaling is on hold while we create, upgrade, update or restore the cluster, or while we have a lock on one of its servers. Each node pool keeps its size. 'unavailable': Autoscaling stopped working, and we're repairing it. Each node pool keeps its size.
+	Status pulumi.StringInput `pulumi:"status"`
+}
+
+func (GetKubernetesClusterAutoscalerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesClusterAutoscaler)(nil)).Elem()
+}
+
+func (i GetKubernetesClusterAutoscalerArgs) ToGetKubernetesClusterAutoscalerOutput() GetKubernetesClusterAutoscalerOutput {
+	return i.ToGetKubernetesClusterAutoscalerOutputWithContext(context.Background())
+}
+
+func (i GetKubernetesClusterAutoscalerArgs) ToGetKubernetesClusterAutoscalerOutputWithContext(ctx context.Context) GetKubernetesClusterAutoscalerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesClusterAutoscalerOutput)
+}
+
+type GetKubernetesClusterAutoscalerOutput struct{ *pulumi.OutputState }
+
+func (GetKubernetesClusterAutoscalerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesClusterAutoscaler)(nil)).Elem()
+}
+
+func (o GetKubernetesClusterAutoscalerOutput) ToGetKubernetesClusterAutoscalerOutput() GetKubernetesClusterAutoscalerOutput {
+	return o
+}
+
+func (o GetKubernetesClusterAutoscalerOutput) ToGetKubernetesClusterAutoscalerOutputWithContext(ctx context.Context) GetKubernetesClusterAutoscalerOutput {
+	return o
+}
+
+// When autoscaling last worked, or null when it hasn't worked yet.
+func (o GetKubernetesClusterAutoscalerOutput) LastSeenAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterAutoscaler) string { return v.LastSeenAt }).(pulumi.StringOutput)
+}
+
+// What autoscaling is doing for the cluster. 'off': No node pool of the cluster has `autoscale` on. 'active': The cluster adds and removes workers in each node pool that has `autoscale` on. 'paused': Autoscaling is on hold while we create, upgrade, update or restore the cluster, or while we have a lock on one of its servers. Each node pool keeps its size. 'unavailable': Autoscaling stopped working, and we're repairing it. Each node pool keeps its size.
+func (o GetKubernetesClusterAutoscalerOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterAutoscaler) string { return v.Status }).(pulumi.StringOutput)
+}
+
 type GetKubernetesClusterEndpoint struct {
 	// The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs.
 	ApiAllowedCidrs []string `pulumi:"apiAllowedCidrs"`
@@ -60867,10 +61111,16 @@ func (o GetKubernetesClusterEndpointOutput) Port() pulumi.IntOutput {
 }
 
 type GetKubernetesClusterNodePool struct {
+	// Whether the cluster changes the node pool's size for you, between `minNodes` and `maxNodes`.
+	Autoscale bool `pulumi:"autoscale"`
 	// The node pool's ID, a UUID.
 	Id string `pulumi:"id"`
 	// The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().
 	Labels string `pulumi:"labels"`
+	// The most workers the node pool can have while `autoscale` is true, or null when you haven't set it.
+	MaxNodes int `pulumi:"maxNodes"`
+	// The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it.
+	MinNodes int `pulumi:"minNodes"`
 	// The node pool's name.
 	Name string `pulumi:"name"`
 	// How many workers the node pool should have.
@@ -60903,10 +61153,16 @@ type GetKubernetesClusterNodePoolInput interface {
 }
 
 type GetKubernetesClusterNodePoolArgs struct {
+	// Whether the cluster changes the node pool's size for you, between `minNodes` and `maxNodes`.
+	Autoscale pulumi.BoolInput `pulumi:"autoscale"`
 	// The node pool's ID, a UUID.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().
 	Labels pulumi.StringInput `pulumi:"labels"`
+	// The most workers the node pool can have while `autoscale` is true, or null when you haven't set it.
+	MaxNodes pulumi.IntInput `pulumi:"maxNodes"`
+	// The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it.
+	MinNodes pulumi.IntInput `pulumi:"minNodes"`
 	// The node pool's name.
 	Name pulumi.StringInput `pulumi:"name"`
 	// How many workers the node pool should have.
@@ -60978,6 +61234,11 @@ func (o GetKubernetesClusterNodePoolOutput) ToGetKubernetesClusterNodePoolOutput
 	return o
 }
 
+// Whether the cluster changes the node pool's size for you, between `minNodes` and `maxNodes`.
+func (o GetKubernetesClusterNodePoolOutput) Autoscale() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePool) bool { return v.Autoscale }).(pulumi.BoolOutput)
+}
+
 // The node pool's ID, a UUID.
 func (o GetKubernetesClusterNodePoolOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKubernetesClusterNodePool) string { return v.Id }).(pulumi.StringOutput)
@@ -60986,6 +61247,16 @@ func (o GetKubernetesClusterNodePoolOutput) Id() pulumi.StringOutput {
 // The Kubernetes labels of the workers, as string pairs. Written as JSON, with jsonencode().
 func (o GetKubernetesClusterNodePoolOutput) Labels() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKubernetesClusterNodePool) string { return v.Labels }).(pulumi.StringOutput)
+}
+
+// The most workers the node pool can have while `autoscale` is true, or null when you haven't set it.
+func (o GetKubernetesClusterNodePoolOutput) MaxNodes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePool) int { return v.MaxNodes }).(pulumi.IntOutput)
+}
+
+// The fewest workers the node pool can have while `autoscale` is true, or null when you haven't set it.
+func (o GetKubernetesClusterNodePoolOutput) MinNodes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKubernetesClusterNodePool) int { return v.MinNodes }).(pulumi.IntOutput)
 }
 
 // The node pool's name.
@@ -61390,7 +61661,7 @@ func (o GetKubernetesClusterNodePoolTaintArrayOutput) Index(i pulumi.IntInput) G
 }
 
 type GetKubernetesNodePoolNode struct {
-	// The worker's ID. Use it to recycle the worker.
+	// The worker's ID. Use it to recycle or remove the worker.
 	Id string `pulumi:"id"`
 	// When we last saw the worker ready.
 	LastSeenAt string `pulumi:"lastSeenAt"`
@@ -61416,7 +61687,7 @@ type GetKubernetesNodePoolNodeInput interface {
 }
 
 type GetKubernetesNodePoolNodeArgs struct {
-	// The worker's ID. Use it to recycle the worker.
+	// The worker's ID. Use it to recycle or remove the worker.
 	Id pulumi.StringInput `pulumi:"id"`
 	// When we last saw the worker ready.
 	LastSeenAt pulumi.StringInput `pulumi:"lastSeenAt"`
@@ -61481,7 +61752,7 @@ func (o GetKubernetesNodePoolNodeOutput) ToGetKubernetesNodePoolNodeOutputWithCo
 	return o
 }
 
-// The worker's ID. Use it to recycle the worker.
+// The worker's ID. Use it to recycle or remove the worker.
 func (o GetKubernetesNodePoolNodeOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKubernetesNodePoolNode) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -70378,11 +70649,11 @@ type GetStatusPageSectionResource struct {
 	Explanation string `pulumi:"explanation"`
 	// The resource's ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
 	Id string `pulumi:"id"`
-	// When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
+	// Which incidents, past and open, mark this resource degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every incident of the resource marks it degraded. 'incident_matching_metadata': An incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
 	MarkAsDegradedFor string `pulumi:"markAsDegradedFor"`
 	// Metadata rule used when `markAsDegradedFor` is 'incident_matching_metadata', in the shape of `markAsDownMetadataRule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
 	MarkAsDegradedMetadataRule GetStatusPageSectionResourceMarkAsDegradedMetadataRule `pulumi:"markAsDegradedMetadataRule"`
-	// When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
+	// Which incidents, past and open, mark this resource down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every incident of the resource marks it down. 'incident_matching_metadata': An incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
 	MarkAsDownFor string `pulumi:"markAsDownFor"`
 	// Metadata rule used when `markAsDownFor` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
 	MarkAsDownMetadataRule GetStatusPageSectionResourceMarkAsDownMetadataRule `pulumi:"markAsDownMetadataRule"`
@@ -70416,11 +70687,11 @@ type GetStatusPageSectionResourceArgs struct {
 	Explanation pulumi.StringInput `pulumi:"explanation"`
 	// The resource's ID. Leave it out for a new resource. Send the ID to keep the resource and its subscribers, even when you move it to another section.
 	Id pulumi.StringInput `pulumi:"id"`
-	// When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
+	// Which incidents, past and open, mark this resource degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every incident of the resource marks it degraded. 'incident_matching_metadata': An incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
 	MarkAsDegradedFor pulumi.StringInput `pulumi:"markAsDegradedFor"`
 	// Metadata rule used when `markAsDegradedFor` is 'incident_matching_metadata', in the shape of `markAsDownMetadataRule`. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
 	MarkAsDegradedMetadataRule GetStatusPageSectionResourceMarkAsDegradedMetadataRuleInput `pulumi:"markAsDegradedMetadataRule"`
-	// When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
+	// Which incidents, past and open, mark this resource down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every incident of the resource marks it down. 'incident_matching_metadata': An incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
 	MarkAsDownFor pulumi.StringInput `pulumi:"markAsDownFor"`
 	// Metadata rule used when `markAsDownFor` is 'incident_matching_metadata', as on a status page resource. A user is 'u123' or their e-mail, and a team is 't123'. Get a user's ID via [List team members](https://betterstack.com/docs/uptime/api/team-members/list/), and a team's ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). The setting has no effect on a `ManuallyTrackedItem`, which has no incidents.
 	MarkAsDownMetadataRule GetStatusPageSectionResourceMarkAsDownMetadataRuleInput `pulumi:"markAsDownMetadataRule"`
@@ -70507,7 +70778,7 @@ func (o GetStatusPageSectionResourceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStatusPageSectionResource) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// When an incident marks this resource as degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every open incident of the resource marks it degraded. 'incident_matching_metadata': An open incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
+// Which incidents, past and open, mark this resource degraded. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource degraded. 'any_incident': Every incident of the resource marks it degraded. 'incident_matching_metadata': An incident marks the resource degraded when its metadata matches `markAsDegradedMetadataRule`.
 func (o GetStatusPageSectionResourceOutput) MarkAsDegradedFor() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStatusPageSectionResource) string { return v.MarkAsDegradedFor }).(pulumi.StringOutput)
 }
@@ -70519,7 +70790,7 @@ func (o GetStatusPageSectionResourceOutput) MarkAsDegradedMetadataRule() GetStat
 	}).(GetStatusPageSectionResourceMarkAsDegradedMetadataRuleOutput)
 }
 
-// When an incident marks this resource as down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every open incident of the resource marks it down. 'incident_matching_metadata': An open incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
+// Which incidents, past and open, mark this resource down. The setting has no effect on a `ManuallyTrackedItem`, which has no incidents. 'no_incident': No incident marks the resource down. 'any_incident': Every incident of the resource marks it down. 'incident_matching_metadata': An incident marks the resource down when its metadata matches `markAsDownMetadataRule`.
 func (o GetStatusPageSectionResourceOutput) MarkAsDownFor() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStatusPageSectionResource) string { return v.MarkAsDownFor }).(pulumi.StringOutput)
 }
@@ -71565,182 +71836,6 @@ func (o GetValkeyMemberArrayOutput) Index(i pulumi.IntInput) GetValkeyMemberOutp
 	}).(GetValkeyMemberOutput)
 }
 
-type GetValkeyMemberPrivateIp struct {
-	// The node's IP address in that network.
-	IpAddress string `pulumi:"ipAddress"`
-	// The ID of the private network.
-	NetworkId string `pulumi:"networkId"`
-}
-
-// GetValkeyMemberPrivateIpInput is an input type that accepts GetValkeyMemberPrivateIpArgs and GetValkeyMemberPrivateIpOutput values.
-// You can construct a concrete instance of `GetValkeyMemberPrivateIpInput` via:
-//
-//	GetValkeyMemberPrivateIpArgs{...}
-type GetValkeyMemberPrivateIpInput interface {
-	pulumi.Input
-
-	ToGetValkeyMemberPrivateIpOutput() GetValkeyMemberPrivateIpOutput
-	ToGetValkeyMemberPrivateIpOutputWithContext(context.Context) GetValkeyMemberPrivateIpOutput
-}
-
-type GetValkeyMemberPrivateIpArgs struct {
-	// The node's IP address in that network.
-	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
-	// The ID of the private network.
-	NetworkId pulumi.StringInput `pulumi:"networkId"`
-}
-
-func (GetValkeyMemberPrivateIpArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetValkeyMemberPrivateIp)(nil)).Elem()
-}
-
-func (i GetValkeyMemberPrivateIpArgs) ToGetValkeyMemberPrivateIpOutput() GetValkeyMemberPrivateIpOutput {
-	return i.ToGetValkeyMemberPrivateIpOutputWithContext(context.Background())
-}
-
-func (i GetValkeyMemberPrivateIpArgs) ToGetValkeyMemberPrivateIpOutputWithContext(ctx context.Context) GetValkeyMemberPrivateIpOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetValkeyMemberPrivateIpOutput)
-}
-
-// GetValkeyMemberPrivateIpArrayInput is an input type that accepts GetValkeyMemberPrivateIpArray and GetValkeyMemberPrivateIpArrayOutput values.
-// You can construct a concrete instance of `GetValkeyMemberPrivateIpArrayInput` via:
-//
-//	GetValkeyMemberPrivateIpArray{ GetValkeyMemberPrivateIpArgs{...} }
-type GetValkeyMemberPrivateIpArrayInput interface {
-	pulumi.Input
-
-	ToGetValkeyMemberPrivateIpArrayOutput() GetValkeyMemberPrivateIpArrayOutput
-	ToGetValkeyMemberPrivateIpArrayOutputWithContext(context.Context) GetValkeyMemberPrivateIpArrayOutput
-}
-
-type GetValkeyMemberPrivateIpArray []GetValkeyMemberPrivateIpInput
-
-func (GetValkeyMemberPrivateIpArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetValkeyMemberPrivateIp)(nil)).Elem()
-}
-
-func (i GetValkeyMemberPrivateIpArray) ToGetValkeyMemberPrivateIpArrayOutput() GetValkeyMemberPrivateIpArrayOutput {
-	return i.ToGetValkeyMemberPrivateIpArrayOutputWithContext(context.Background())
-}
-
-func (i GetValkeyMemberPrivateIpArray) ToGetValkeyMemberPrivateIpArrayOutputWithContext(ctx context.Context) GetValkeyMemberPrivateIpArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetValkeyMemberPrivateIpArrayOutput)
-}
-
-type GetValkeyMemberPrivateIpOutput struct{ *pulumi.OutputState }
-
-func (GetValkeyMemberPrivateIpOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetValkeyMemberPrivateIp)(nil)).Elem()
-}
-
-func (o GetValkeyMemberPrivateIpOutput) ToGetValkeyMemberPrivateIpOutput() GetValkeyMemberPrivateIpOutput {
-	return o
-}
-
-func (o GetValkeyMemberPrivateIpOutput) ToGetValkeyMemberPrivateIpOutputWithContext(ctx context.Context) GetValkeyMemberPrivateIpOutput {
-	return o
-}
-
-// The node's IP address in that network.
-func (o GetValkeyMemberPrivateIpOutput) IpAddress() pulumi.StringOutput {
-	return o.ApplyT(func(v GetValkeyMemberPrivateIp) string { return v.IpAddress }).(pulumi.StringOutput)
-}
-
-// The ID of the private network.
-func (o GetValkeyMemberPrivateIpOutput) NetworkId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetValkeyMemberPrivateIp) string { return v.NetworkId }).(pulumi.StringOutput)
-}
-
-type GetValkeyMemberPrivateIpArrayOutput struct{ *pulumi.OutputState }
-
-func (GetValkeyMemberPrivateIpArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetValkeyMemberPrivateIp)(nil)).Elem()
-}
-
-func (o GetValkeyMemberPrivateIpArrayOutput) ToGetValkeyMemberPrivateIpArrayOutput() GetValkeyMemberPrivateIpArrayOutput {
-	return o
-}
-
-func (o GetValkeyMemberPrivateIpArrayOutput) ToGetValkeyMemberPrivateIpArrayOutputWithContext(ctx context.Context) GetValkeyMemberPrivateIpArrayOutput {
-	return o
-}
-
-func (o GetValkeyMemberPrivateIpArrayOutput) Index(i pulumi.IntInput) GetValkeyMemberPrivateIpOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetValkeyMemberPrivateIp {
-		return vs[0].([]GetValkeyMemberPrivateIp)[vs[1].(int)]
-	}).(GetValkeyMemberPrivateIpOutput)
-}
-
-type GetVolumeLock struct {
-	// More about the lock, or null.
-	Details string `pulumi:"details"`
-	// When we locked the volume.
-	LockedAt string `pulumi:"lockedAt"`
-	// Why we locked the volume. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
-	Reason string `pulumi:"reason"`
-}
-
-// GetVolumeLockInput is an input type that accepts GetVolumeLockArgs and GetVolumeLockOutput values.
-// You can construct a concrete instance of `GetVolumeLockInput` via:
-//
-//	GetVolumeLockArgs{...}
-type GetVolumeLockInput interface {
-	pulumi.Input
-
-	ToGetVolumeLockOutput() GetVolumeLockOutput
-	ToGetVolumeLockOutputWithContext(context.Context) GetVolumeLockOutput
-}
-
-type GetVolumeLockArgs struct {
-	// More about the lock, or null.
-	Details pulumi.StringInput `pulumi:"details"`
-	// When we locked the volume.
-	LockedAt pulumi.StringInput `pulumi:"lockedAt"`
-	// Why we locked the volume. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
-	Reason pulumi.StringInput `pulumi:"reason"`
-}
-
-func (GetVolumeLockArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetVolumeLock)(nil)).Elem()
-}
-
-func (i GetVolumeLockArgs) ToGetVolumeLockOutput() GetVolumeLockOutput {
-	return i.ToGetVolumeLockOutputWithContext(context.Background())
-}
-
-func (i GetVolumeLockArgs) ToGetVolumeLockOutputWithContext(ctx context.Context) GetVolumeLockOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetVolumeLockOutput)
-}
-
-type GetVolumeLockOutput struct{ *pulumi.OutputState }
-
-func (GetVolumeLockOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetVolumeLock)(nil)).Elem()
-}
-
-func (o GetVolumeLockOutput) ToGetVolumeLockOutput() GetVolumeLockOutput {
-	return o
-}
-
-func (o GetVolumeLockOutput) ToGetVolumeLockOutputWithContext(ctx context.Context) GetVolumeLockOutput {
-	return o
-}
-
-// More about the lock, or null.
-func (o GetVolumeLockOutput) Details() pulumi.StringOutput {
-	return o.ApplyT(func(v GetVolumeLock) string { return v.Details }).(pulumi.StringOutput)
-}
-
-// When we locked the volume.
-func (o GetVolumeLockOutput) LockedAt() pulumi.StringOutput {
-	return o.ApplyT(func(v GetVolumeLock) string { return v.LockedAt }).(pulumi.StringOutput)
-}
-
-// Why we locked the volume. Valid values: 'fraud', 'non_payment', 'abuse', 'legal', 'security', 'maintenance', 'other'.
-func (o GetVolumeLockOutput) Reason() pulumi.StringOutput {
-	return o.ApplyT(func(v GetVolumeLock) string { return v.Reason }).(pulumi.StringOutput)
-}
-
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertAdditionalConditionInput)(nil)).Elem(), AlertAdditionalConditionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertAdditionalConditionArrayInput)(nil)).Elem(), AlertAdditionalConditionArray{})
@@ -72055,6 +72150,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*KafkaUserSummaryArrayInput)(nil)).Elem(), KafkaUserSummaryArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KafkaUserSummaryPrivilegeInput)(nil)).Elem(), KafkaUserSummaryPrivilegeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KafkaUserSummaryPrivilegeArrayInput)(nil)).Elem(), KafkaUserSummaryPrivilegeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterAutoscalerInput)(nil)).Elem(), KubernetesClusterAutoscalerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterAutoscalerPtrInput)(nil)).Elem(), KubernetesClusterAutoscalerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterEndpointInput)(nil)).Elem(), KubernetesClusterEndpointArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterEndpointPtrInput)(nil)).Elem(), KubernetesClusterEndpointArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterNodePoolInput)(nil)).Elem(), KubernetesClusterNodePoolArgs{})
@@ -72464,6 +72561,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKafkaUserSummaryArrayInput)(nil)).Elem(), GetKafkaUserSummaryArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKafkaUserSummaryPrivilegeInput)(nil)).Elem(), GetKafkaUserSummaryPrivilegeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKafkaUserSummaryPrivilegeArrayInput)(nil)).Elem(), GetKafkaUserSummaryPrivilegeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesClusterAutoscalerInput)(nil)).Elem(), GetKubernetesClusterAutoscalerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesClusterEndpointInput)(nil)).Elem(), GetKubernetesClusterEndpointArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesClusterNodePoolInput)(nil)).Elem(), GetKubernetesClusterNodePoolArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesClusterNodePoolArrayInput)(nil)).Elem(), GetKubernetesClusterNodePoolArray{})
@@ -72622,9 +72720,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyEndpointPublicIpArrayInput)(nil)).Elem(), GetValkeyEndpointPublicIpArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyMemberInput)(nil)).Elem(), GetValkeyMemberArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyMemberArrayInput)(nil)).Elem(), GetValkeyMemberArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyMemberPrivateIpInput)(nil)).Elem(), GetValkeyMemberPrivateIpArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyMemberPrivateIpArrayInput)(nil)).Elem(), GetValkeyMemberPrivateIpArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetVolumeLockInput)(nil)).Elem(), GetVolumeLockArgs{})
 	pulumi.RegisterOutputType(AlertAdditionalConditionOutput{})
 	pulumi.RegisterOutputType(AlertAdditionalConditionArrayOutput{})
 	pulumi.RegisterOutputType(AlertEscalationTargetOutput{})
@@ -72938,6 +73033,8 @@ func init() {
 	pulumi.RegisterOutputType(KafkaUserSummaryArrayOutput{})
 	pulumi.RegisterOutputType(KafkaUserSummaryPrivilegeOutput{})
 	pulumi.RegisterOutputType(KafkaUserSummaryPrivilegeArrayOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterAutoscalerOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterAutoscalerPtrOutput{})
 	pulumi.RegisterOutputType(KubernetesClusterEndpointOutput{})
 	pulumi.RegisterOutputType(KubernetesClusterEndpointPtrOutput{})
 	pulumi.RegisterOutputType(KubernetesClusterNodePoolOutput{})
@@ -73347,6 +73444,7 @@ func init() {
 	pulumi.RegisterOutputType(GetKafkaUserSummaryArrayOutput{})
 	pulumi.RegisterOutputType(GetKafkaUserSummaryPrivilegeOutput{})
 	pulumi.RegisterOutputType(GetKafkaUserSummaryPrivilegeArrayOutput{})
+	pulumi.RegisterOutputType(GetKubernetesClusterAutoscalerOutput{})
 	pulumi.RegisterOutputType(GetKubernetesClusterEndpointOutput{})
 	pulumi.RegisterOutputType(GetKubernetesClusterNodePoolOutput{})
 	pulumi.RegisterOutputType(GetKubernetesClusterNodePoolArrayOutput{})
@@ -73505,7 +73603,4 @@ func init() {
 	pulumi.RegisterOutputType(GetValkeyEndpointPublicIpArrayOutput{})
 	pulumi.RegisterOutputType(GetValkeyMemberOutput{})
 	pulumi.RegisterOutputType(GetValkeyMemberArrayOutput{})
-	pulumi.RegisterOutputType(GetValkeyMemberPrivateIpOutput{})
-	pulumi.RegisterOutputType(GetValkeyMemberPrivateIpArrayOutput{})
-	pulumi.RegisterOutputType(GetVolumeLockOutput{})
 }

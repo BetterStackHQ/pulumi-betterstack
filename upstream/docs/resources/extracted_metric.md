@@ -83,7 +83,7 @@ This object lives under a parent collection, so its parent is part of its addres
 
 ## Import
 
-Import an existing extracted metric by its ID as `source_id/id`. Get the ID from the [`betterstack_extracted_metric` data source](../data-sources/extracted_metric.md), which finds it by `name`.
+Import an existing extracted metric by its ID as `source_id/id`. Get the ID from [List extracted metrics](https://betterstack.com/docs/logs/api/list-all-existing-metrics/). The [`betterstack_extracted_metric` data source](../data-sources/extracted_metric.md) also finds it by `name`.
 
 With Terraform 1.5 or later, use an `import` block:
 

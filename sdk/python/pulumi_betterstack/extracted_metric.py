@@ -317,7 +317,7 @@ class ExtractedMetric(pulumi.CustomResource):
 
         ## Import
 
-        Import an existing extracted metric by its ID as `source_id/id`. Get the ID from the matching get function, which finds it by `name`.
+        Import an existing extracted metric by its ID as `source_id/id`. Get the ID from [List extracted metrics](https://betterstack.com/docs/logs/api/list-all-existing-metrics/). The matching get function also finds it by `name`.
 
         ```sh
         $ pulumi import betterstack:index/extractedMetric:ExtractedMetric example <source_id>/m-123
@@ -387,7 +387,7 @@ class ExtractedMetric(pulumi.CustomResource):
 
         ## Import
 
-        Import an existing extracted metric by its ID as `source_id/id`. Get the ID from the matching get function, which finds it by `name`.
+        Import an existing extracted metric by its ID as `source_id/id`. Get the ID from [List extracted metrics](https://betterstack.com/docs/logs/api/list-all-existing-metrics/). The matching get function also finds it by `name`.
 
         ```sh
         $ pulumi import betterstack:index/extractedMetric:ExtractedMetric example <source_id>/m-123
