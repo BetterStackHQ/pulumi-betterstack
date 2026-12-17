@@ -40,11 +40,11 @@ Set `id`, or filter attributes matching exactly one record.
 - `slack_status` (String) Whether the connected Slack account is active.
   - `active`: The connected Slack account is active.
   - `account_inactive`: Slack reports the connected account as inactive.
-- `integration_type` (String) How incidents are posted to Slack.
-  - `legacy`: Posts every incident to the connected channel, as `verbose` does. Slack users can't notify escalation policies from it.
-  - `verbose`: Posts every incident to the connected channel.
-  - `thread`: Starts a thread for each incident in the connected channel. Needs a paid plan.
-  - `channel`: Creates a new channel for each incident. Needs a paid plan.
+- `integration_type` (String) How incidents are posted to Slack. Incidents without an escalation policy are posted when `notify_alongside_primary_responder` is on, except for SSL certificate and domain expiration incidents. Incidents with an escalation policy are posted when a step of the policy notifies this Slack integration.
+  - `legacy`: Posts the incident to the connected channel, as `verbose` does. Slack users can't notify escalation policies from it.
+  - `verbose`: Posts the incident to the connected channel.
+  - `thread`: Starts a thread for the incident in the connected channel. Needs a paid plan.
+  - `channel`: Creates a new channel for the incident. Needs a paid plan.
 - `channel_display_name` (String) Display name for the channel in Better Stack. Send an empty string to clear it.
 - `channel_invitees` (Attributes List) Who is invited to incident channels. Replaces the whole list. (see [below for nested schema](#nestedatt--channel_invitees))
 - `alert_options` (Attributes List) The teams and escalation policies Slack users can alert from Slack, as under **Who can Slack users alert?** in the web app. An update replaces the whole list. An alert channel left out of a `team` entry is off. (see [below for nested schema](#nestedatt--alert_options))
