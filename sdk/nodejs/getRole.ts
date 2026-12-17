@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * A role in the organization, either a system role or a custom role built in the role editor.
+ * A role in the organization, either built-in or custom.
  *
  * > The API describes no create/delete for this object, so this function is its only Pulumi surface.
  *
@@ -48,7 +48,7 @@ export interface GetRoleResult {
     readonly role: string;
 }
 /**
- * A role in the organization, either a system role or a custom role built in the role editor.
+ * A role in the organization, either built-in or custom.
  *
  * > The API describes no create/delete for this object, so this function is its only Pulumi surface.
  *

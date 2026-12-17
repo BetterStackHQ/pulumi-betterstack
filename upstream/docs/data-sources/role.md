@@ -2,12 +2,12 @@
 page_title: "betterstack_role Data Source - terraform-provider-betterstack"
 subcategory: "Teams and account"
 description: |-
-  A role in the organization, either a system role or a custom role built in the role editor.
+  A role in the organization, either built-in or custom.
 ---
 
 # betterstack_role (Data Source)
 
-A role in the organization, either a system role or a custom role built in the role editor.
+A role in the organization, either built-in or custom.
 
 -> The API describes no create/delete for this object, so the data source is its only Terraform surface.
 
@@ -36,4 +36,4 @@ Set `id`, or filter attributes matching exactly one record.
   - `team_lead`: Can access monitors, incidents, on-call, status pages, telemetry and AI SRE, invite team members and change their roles.
   - `responder`: Can access monitors, incidents, on-call, status pages, telemetry and AI SRE, and invite team members.
   - `member`: Can access sources, Live tail, dashboards, error tracking, session replays and AI SRE, without monitors, incidents or on-call.
-  - `custom`: A role the organization made itself in the role editor.
+  - `custom`: One of your organization's own roles.

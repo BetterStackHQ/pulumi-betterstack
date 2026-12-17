@@ -68,7 +68,7 @@ def get_role(id: Optional[_builtins.str] = None,
              name: Optional[_builtins.str] = None,
              opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetRoleResult:
     """
-    A role in the organization, either a system role or a custom role built in the role editor.
+    A role in the organization, either built-in or custom.
 
     > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 
@@ -97,7 +97,7 @@ def get_role_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                     name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRoleResult]:
     """
-    A role in the organization, either a system role or a custom role built in the role editor.
+    A role in the organization, either built-in or custom.
 
     > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 

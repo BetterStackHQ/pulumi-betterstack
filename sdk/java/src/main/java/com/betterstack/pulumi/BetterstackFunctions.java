@@ -22057,7 +22057,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invokeAsync("betterstack:index/getReservedIp:getReservedIp", TypeShape.of(GetReservedIpResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A role in the organization, either a system role or a custom role built in the role editor.
+     * A role in the organization, either built-in or custom.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -22101,7 +22101,7 @@ public final class BetterstackFunctions {
         return getRole(GetRoleArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * A role in the organization, either a system role or a custom role built in the role editor.
+     * A role in the organization, either built-in or custom.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -22145,7 +22145,7 @@ public final class BetterstackFunctions {
         return getRolePlain(GetRolePlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * A role in the organization, either a system role or a custom role built in the role editor.
+     * A role in the organization, either built-in or custom.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -22189,7 +22189,7 @@ public final class BetterstackFunctions {
         return getRole(args, InvokeOptions.Empty);
     }
     /**
-     * A role in the organization, either a system role or a custom role built in the role editor.
+     * A role in the organization, either built-in or custom.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -22233,7 +22233,7 @@ public final class BetterstackFunctions {
         return getRolePlain(args, InvokeOptions.Empty);
     }
     /**
-     * A role in the organization, either a system role or a custom role built in the role editor.
+     * A role in the organization, either built-in or custom.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -22277,7 +22277,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getRole:getRole", TypeShape.of(GetRoleResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A role in the organization, either a system role or a custom role built in the role editor.
+     * A role in the organization, either built-in or custom.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 
@@ -22321,7 +22321,7 @@ public final class BetterstackFunctions {
         return Deployment.getInstance().invoke("betterstack:index/getRole:getRole", TypeShape.of(GetRoleResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A role in the organization, either a system role or a custom role built in the role editor.
+     * A role in the organization, either built-in or custom.
      * 
      * &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
      * 

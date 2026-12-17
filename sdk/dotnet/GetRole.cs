@@ -12,7 +12,7 @@ namespace Pulumi.BetterStack
     public static class GetRole
     {
         /// <summary>
-        /// A role in the organization, either a system role or a custom role built in the role editor.
+        /// A role in the organization, either built-in or custom.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -40,7 +40,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetRoleResult>("betterstack:index/getRole:getRole", args ?? new GetRoleArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A role in the organization, either a system role or a custom role built in the role editor.
+        /// A role in the organization, either built-in or custom.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 
@@ -68,7 +68,7 @@ namespace Pulumi.BetterStack
             => global::Pulumi.Deployment.Instance.Invoke<GetRoleResult>("betterstack:index/getRole:getRole", args ?? new GetRoleInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A role in the organization, either a system role or a custom role built in the role editor.
+        /// A role in the organization, either built-in or custom.
         /// 
         /// &gt; The API describes no create/delete for this object, so this function is its only Pulumi surface.
         /// 

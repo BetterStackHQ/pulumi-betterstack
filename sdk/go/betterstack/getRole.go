@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A role in the organization, either a system role or a custom role built in the role editor.
+// A role in the organization, either built-in or custom.
 //
 // > The API describes no create/delete for this object, so this function is its only Pulumi surface.
 //
