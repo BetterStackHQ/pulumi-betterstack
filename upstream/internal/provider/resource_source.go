@@ -446,7 +446,7 @@ func (r *SourceResource) Schema(ctx context.Context, req resource.SchemaRequest,
 			"table_name":                         schema.StringAttribute{Computed: true, Description: "The name you query the source's data by, such as prometheus.", MarkdownDescription: "The name you query the source's data by, such as `prometheus`.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"team_id":                            schema.StringAttribute{Optional: true, Computed: true, Description: "Team that owns the source, such as t123. Defaults to the provider's team_id. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.", MarkdownDescription: "Team that owns the source, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_source"}}},
 			"team_name":                          schema.StringAttribute{Computed: true, Description: "Name of the team that owns the source.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
-			"token":                              schema.StringAttribute{Computed: true, Description: "Ingestion token. Returned in every response.", Sensitive: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
+			"token":                              schema.StringAttribute{Computed: true, Description: "Ingestion token. null for a source another team shares with yours.", MarkdownDescription: "Ingestion token. `null` for a source another team shares with yours.", Sensitive: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"updated_at":                         schema.StringAttribute{Computed: true, Description: "When the source was last updated."},
 			"vrl_transformation_logs":            schema.StringAttribute{Optional: true, Computed: true, Description: "VRL program Better Stack runs on each log line as it's ingested. null restores the platform's default program, and \"\" is an empty program. Read more about VRL transformations (https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/).", MarkdownDescription: "VRL program Better Stack runs on each log line as it's ingested. `null` restores the platform's default program, and `\"\"` is an empty program. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/).", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), keepVRLProgram{}}},
 			"vrl_transformation_spans":           schema.StringAttribute{Optional: true, Computed: true, Description: "VRL program Better Stack runs on each span as it's ingested. null restores the platform's default program, and \"\" is an empty program. Read more about VRL transformations (https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/).", MarkdownDescription: "VRL program Better Stack runs on each span as it's ingested. `null` restores the platform's default program, and `\"\"` is an empty program. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/).", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), keepVRLProgram{}}},
@@ -929,8 +929,14 @@ func populateSource(ctx context.Context, m *SourceModel, attrs map[string]interf
 	if raw, ok := attrs["query_collections"].(map[string]interface{}); ok {
 		m.QueryCollections = flattenSourceQueryCollections(ctx, m.QueryCollections, raw)
 	}
-	if v, ok := stringFromAPI(attrs["token"]); ok {
-		m.Token = types.StringValue(v)
+	if rawValue, exists := attrs["token"]; exists {
+		if rawValue == nil {
+			m.Token = types.StringNull()
+		} else {
+			if v, ok := stringFromAPI(attrs["token"]); ok {
+				m.Token = types.StringValue(v)
+			}
+		}
 	}
 	if v, ok := stringFromAPI(attrs["table_name"]); ok {
 		m.TableName = types.StringValue(v)

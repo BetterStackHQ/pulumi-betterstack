@@ -155,7 +155,7 @@ namespace Pulumi.BetterStack
         public Output<bool> DeletionProtection { get; private set; } = null!;
 
         /// <summary>
-        /// The DSN to configure your SDK with, including `Token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        /// The DSN to configure your SDK with, including `Token` and the host to send data to. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         /// </summary>
         [Output("dsn")]
         public Output<string> Dsn { get; private set; } = null!;
@@ -203,7 +203,7 @@ namespace Pulumi.BetterStack
         public Output<string> JsTagOwnDomainStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The token of the browser tag, separate from `Token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        /// The token of the browser tag, separate from `Token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag, or for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         /// </summary>
         [Output("jsTagToken")]
         public Output<string> JsTagToken { get; private set; } = null!;
@@ -269,7 +269,7 @@ namespace Pulumi.BetterStack
         public Output<string> TeamName { get; private set; } = null!;
 
         /// <summary>
-        /// The ingestion token. `Dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        /// The ingestion token. `Dsn` already includes it. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         /// </summary>
         [Output("token")]
         public Output<string> Token { get; private set; } = null!;
@@ -579,7 +579,7 @@ namespace Pulumi.BetterStack
         private Input<string>? _dsn;
 
         /// <summary>
-        /// The DSN to configure your SDK with, including `Token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        /// The DSN to configure your SDK with, including `Token` and the host to send data to. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         /// </summary>
         public Input<string>? Dsn
         {
@@ -637,7 +637,7 @@ namespace Pulumi.BetterStack
         private Input<string>? _jsTagToken;
 
         /// <summary>
-        /// The token of the browser tag, separate from `Token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        /// The token of the browser tag, separate from `Token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag, or for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         /// </summary>
         public Input<string>? JsTagToken
         {
@@ -719,7 +719,7 @@ namespace Pulumi.BetterStack
         private Input<string>? _token;
 
         /// <summary>
-        /// The ingestion token. `Dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        /// The ingestion token. `Dsn` already includes it. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         /// </summary>
         public Input<string>? Token
         {

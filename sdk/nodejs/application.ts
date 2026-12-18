@@ -146,7 +146,7 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly deletionProtection: pulumi.Output<boolean>;
     /**
-     * The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * The DSN to configure your SDK with, including `token` and the host to send data to. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      */
     declare public /*out*/ readonly dsn: pulumi.Output<string>;
     /**
@@ -178,7 +178,7 @@ export class Application extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly jsTagOwnDomainStatus: pulumi.Output<string>;
     /**
-     * The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag, or for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      */
     declare public /*out*/ readonly jsTagToken: pulumi.Output<string>;
     /**
@@ -222,7 +222,7 @@ export class Application extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly teamName: pulumi.Output<string>;
     /**
-     * The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * The ingestion token. `dsn` already includes it. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      */
     declare public /*out*/ readonly token: pulumi.Output<string>;
     /**
@@ -396,7 +396,7 @@ export interface ApplicationState {
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * The DSN to configure your SDK with, including `token` and the host to send data to. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      */
     dsn?: pulumi.Input<string | undefined>;
     /**
@@ -428,7 +428,7 @@ export interface ApplicationState {
      */
     jsTagOwnDomainStatus?: pulumi.Input<string | undefined>;
     /**
-     * The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag, or for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      */
     jsTagToken?: pulumi.Input<string | undefined>;
     /**
@@ -472,7 +472,7 @@ export interface ApplicationState {
      */
     teamName?: pulumi.Input<string | undefined>;
     /**
-     * The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * The ingestion token. `dsn` already includes it. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      */
     token?: pulumi.Input<string | undefined>;
     /**

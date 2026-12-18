@@ -61,9 +61,9 @@ Set `id`, or filter attributes matching exactly one record.
 - `source_types` (List of String) The kinds of data the application holds, such as `exceptions`, `logs`, `metrics`, `replays`, `spans` or `web_events`, sorted by name.
 - `parent_source_id` (String) The ID of the telemetry source this application is connected to. `query_collections` names that source's collections. `null` when the application isn't connected to a source.
 - `query_collections` (Attributes) The ClickHouse database, table and collections to use when you query the application's data. (see [below for nested schema](#nestedatt--query_collections))
-- `token` (String, Sensitive) The ingestion token. `dsn` already includes it.
-- `dsn` (String, Sensitive) The DSN to configure your SDK with, including `token` and the host to send data to.
-- `js_tag_token` (String, Sensitive) The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. `null` for a platform without a browser tag.
+- `token` (String, Sensitive) The ingestion token. `dsn` already includes it. `null` for an application another team shares with yours.
+- `dsn` (String, Sensitive) The DSN to configure your SDK with, including `token` and the host to send data to. `null` for an application another team shares with yours.
+- `js_tag_token` (String, Sensitive) The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. `null` for a platform without a browser tag, or for an application another team shares with yours.
 - `table_name` (String) The application's table name, which identifies its data in SQL queries.
 - `ingesting_host` (String) Host to send data to.
 - `created_at` (String (RFC 3339)) When the application was created.

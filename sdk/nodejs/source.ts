@@ -222,7 +222,7 @@ export class Source extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly teamName: pulumi.Output<string>;
     /**
-     * Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * Ingestion token. null for a source another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      */
     declare public /*out*/ readonly token: pulumi.Output<string>;
     /**
@@ -472,7 +472,7 @@ export interface SourceState {
      */
     teamName?: pulumi.Input<string | undefined>;
     /**
-     * Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * Ingestion token. null for a source another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      */
     token?: pulumi.Input<string | undefined>;
     /**

@@ -159,7 +159,7 @@ type Source struct {
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// Name of the team that owns the source.
 	TeamName pulumi.StringOutput `pulumi:"teamName"`
-	// Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// Ingestion token. null for a source another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Token pulumi.StringOutput `pulumi:"token"`
 	// When the source was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -277,7 +277,7 @@ type sourceState struct {
 	TeamId *string `pulumi:"teamId"`
 	// Name of the team that owns the source.
 	TeamName *string `pulumi:"teamName"`
-	// Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// Ingestion token. null for a source another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Token *string `pulumi:"token"`
 	// When the source was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -352,7 +352,7 @@ type SourceState struct {
 	TeamId pulumi.StringPtrInput
 	// Name of the team that owns the source.
 	TeamName pulumi.StringPtrInput
-	// Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// Ingestion token. null for a source another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Token pulumi.StringPtrInput
 	// When the source was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -722,7 +722,7 @@ func (o SourceOutput) TeamName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringOutput { return v.TeamName }).(pulumi.StringOutput)
 }
 
-// Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+// Ingestion token. null for a source another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 func (o SourceOutput) Token() pulumi.StringOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringOutput { return v.Token }).(pulumi.StringOutput)
 }

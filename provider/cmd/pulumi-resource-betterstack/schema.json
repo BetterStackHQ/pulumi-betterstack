@@ -1,5 +1,5 @@
 {
-    "version": "3.1.14",
+    "version": "3.1.15",
     "name": "betterstack",
     "displayName": "Better Stack",
     "description": "A Pulumi package for managing Cloud, errors, incidents and telemetry resources in Better Stack.",
@@ -24346,7 +24346,7 @@
                 },
                 "dsn": {
                     "type": "string",
-                    "description": "The DSN to configure your SDK with, including \u003cspan pulumi-lang-nodejs=\"`token`\" pulumi-lang-dotnet=\"`Token`\" pulumi-lang-go=\"`token`\" pulumi-lang-python=\"`token`\" pulumi-lang-yaml=\"`token`\" pulumi-lang-java=\"`token`\" pulumi-lang-hcl=\"`token`\"\u003e`token`\u003c/span\u003e and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.\n",
+                    "description": "The DSN to configure your SDK with, including \u003cspan pulumi-lang-nodejs=\"`token`\" pulumi-lang-dotnet=\"`Token`\" pulumi-lang-go=\"`token`\" pulumi-lang-python=\"`token`\" pulumi-lang-yaml=\"`token`\" pulumi-lang-java=\"`token`\" pulumi-lang-hcl=\"`token`\"\u003e`token`\u003c/span\u003e and the host to send data to. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.\n",
                     "secret": true
                 },
                 "errorsRetention": {
@@ -24379,7 +24379,7 @@
                 },
                 "jsTagToken": {
                     "type": "string",
-                    "description": "The token of the browser tag, separate from \u003cspan pulumi-lang-nodejs=\"`token`\" pulumi-lang-dotnet=\"`Token`\" pulumi-lang-go=\"`token`\" pulumi-lang-python=\"`token`\" pulumi-lang-yaml=\"`token`\" pulumi-lang-java=\"`token`\" pulumi-lang-hcl=\"`token`\"\u003e`token`\u003c/span\u003e. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.\n",
+                    "description": "The token of the browser tag, separate from \u003cspan pulumi-lang-nodejs=\"`token`\" pulumi-lang-dotnet=\"`Token`\" pulumi-lang-go=\"`token`\" pulumi-lang-python=\"`token`\" pulumi-lang-yaml=\"`token`\" pulumi-lang-java=\"`token`\" pulumi-lang-hcl=\"`token`\"\u003e`token`\u003c/span\u003e. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag, or for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.\n",
                     "secret": true
                 },
                 "name": {
@@ -24427,7 +24427,7 @@
                 },
                 "token": {
                     "type": "string",
-                    "description": "The ingestion token. \u003cspan pulumi-lang-nodejs=\"`dsn`\" pulumi-lang-dotnet=\"`Dsn`\" pulumi-lang-go=\"`dsn`\" pulumi-lang-python=\"`dsn`\" pulumi-lang-yaml=\"`dsn`\" pulumi-lang-java=\"`dsn`\" pulumi-lang-hcl=\"`dsn`\"\u003e`dsn`\u003c/span\u003e already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.\n",
+                    "description": "The ingestion token. \u003cspan pulumi-lang-nodejs=\"`dsn`\" pulumi-lang-dotnet=\"`Dsn`\" pulumi-lang-go=\"`dsn`\" pulumi-lang-python=\"`dsn`\" pulumi-lang-yaml=\"`dsn`\" pulumi-lang-java=\"`dsn`\" pulumi-lang-hcl=\"`dsn`\"\u003e`dsn`\u003c/span\u003e already includes it. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.\n",
                     "secret": true
                 },
                 "updatedAt": {
@@ -24642,7 +24642,7 @@
                     },
                     "dsn": {
                         "type": "string",
-                        "description": "The DSN to configure your SDK with, including \u003cspan pulumi-lang-nodejs=\"`token`\" pulumi-lang-dotnet=\"`Token`\" pulumi-lang-go=\"`token`\" pulumi-lang-python=\"`token`\" pulumi-lang-yaml=\"`token`\" pulumi-lang-java=\"`token`\" pulumi-lang-hcl=\"`token`\"\u003e`token`\u003c/span\u003e and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.\n",
+                        "description": "The DSN to configure your SDK with, including \u003cspan pulumi-lang-nodejs=\"`token`\" pulumi-lang-dotnet=\"`Token`\" pulumi-lang-go=\"`token`\" pulumi-lang-python=\"`token`\" pulumi-lang-yaml=\"`token`\" pulumi-lang-java=\"`token`\" pulumi-lang-hcl=\"`token`\"\u003e`token`\u003c/span\u003e and the host to send data to. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.\n",
                         "secret": true
                     },
                     "errorsRetention": {
@@ -24675,7 +24675,7 @@
                     },
                     "jsTagToken": {
                         "type": "string",
-                        "description": "The token of the browser tag, separate from \u003cspan pulumi-lang-nodejs=\"`token`\" pulumi-lang-dotnet=\"`Token`\" pulumi-lang-go=\"`token`\" pulumi-lang-python=\"`token`\" pulumi-lang-yaml=\"`token`\" pulumi-lang-java=\"`token`\" pulumi-lang-hcl=\"`token`\"\u003e`token`\u003c/span\u003e. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.\n",
+                        "description": "The token of the browser tag, separate from \u003cspan pulumi-lang-nodejs=\"`token`\" pulumi-lang-dotnet=\"`Token`\" pulumi-lang-go=\"`token`\" pulumi-lang-python=\"`token`\" pulumi-lang-yaml=\"`token`\" pulumi-lang-java=\"`token`\" pulumi-lang-hcl=\"`token`\"\u003e`token`\u003c/span\u003e. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag, or for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.\n",
                         "secret": true
                     },
                     "name": {
@@ -24732,7 +24732,7 @@
                     },
                     "token": {
                         "type": "string",
-                        "description": "The ingestion token. \u003cspan pulumi-lang-nodejs=\"`dsn`\" pulumi-lang-dotnet=\"`Dsn`\" pulumi-lang-go=\"`dsn`\" pulumi-lang-python=\"`dsn`\" pulumi-lang-yaml=\"`dsn`\" pulumi-lang-java=\"`dsn`\" pulumi-lang-hcl=\"`dsn`\"\u003e`dsn`\u003c/span\u003e already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.\n",
+                        "description": "The ingestion token. \u003cspan pulumi-lang-nodejs=\"`dsn`\" pulumi-lang-dotnet=\"`Dsn`\" pulumi-lang-go=\"`dsn`\" pulumi-lang-python=\"`dsn`\" pulumi-lang-yaml=\"`dsn`\" pulumi-lang-java=\"`dsn`\" pulumi-lang-hcl=\"`dsn`\"\u003e`dsn`\u003c/span\u003e already includes it. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.\n",
                         "secret": true
                     },
                     "updatedAt": {
@@ -40852,7 +40852,7 @@
                 },
                 "token": {
                     "type": "string",
-                    "description": "Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.\n",
+                    "description": "Ingestion token. null for a source another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.\n",
                     "secret": true
                 },
                 "updatedAt": {
@@ -41196,7 +41196,7 @@
                     },
                     "token": {
                         "type": "string",
-                        "description": "Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.\n",
+                        "description": "Ingestion token. null for a source another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.\n",
                         "secret": true
                     },
                     "updatedAt": {

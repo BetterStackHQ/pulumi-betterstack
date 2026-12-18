@@ -159,14 +159,14 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * The DSN to configure your SDK with, including `token` and the host to send data to. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     @Import(name="dsn")
     private @Nullable Output<String> dsn;
 
     /**
-     * @return The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * @return The DSN to configure your SDK with, including `token` and the host to send data to. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     public Optional<Output<String>> dsn() {
@@ -279,14 +279,14 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag, or for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     @Import(name="jsTagToken")
     private @Nullable Output<String> jsTagToken;
 
     /**
-     * @return The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * @return The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag, or for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     public Optional<Output<String>> jsTagToken() {
@@ -444,14 +444,14 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * The ingestion token. `dsn` already includes it. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     @Import(name="token")
     private @Nullable Output<String> token;
 
     /**
-     * @return The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * @return The ingestion token. `dsn` already includes it. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     public Optional<Output<String>> token() {
@@ -812,7 +812,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dsn The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+         * @param dsn The DSN to configure your SDK with, including `token` and the host to send data to. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
          * 
          * @return builder
          * 
@@ -823,7 +823,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dsn The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+         * @param dsn The DSN to configure your SDK with, including `token` and the host to send data to. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
          * 
          * @return builder
          * 
@@ -980,7 +980,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param jsTagToken The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+         * @param jsTagToken The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag, or for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
          * 
          * @return builder
          * 
@@ -991,7 +991,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param jsTagToken The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+         * @param jsTagToken The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag, or for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
          * 
          * @return builder
          * 
@@ -1241,7 +1241,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param token The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+         * @param token The ingestion token. `dsn` already includes it. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
          * 
          * @return builder
          * 
@@ -1252,7 +1252,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param token The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+         * @param token The ingestion token. `dsn` already includes it. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
          * 
          * @return builder
          * 

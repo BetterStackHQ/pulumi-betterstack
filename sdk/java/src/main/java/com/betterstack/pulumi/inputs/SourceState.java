@@ -506,14 +506,14 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * Ingestion token. null for a source another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     @Import(name="token")
     private @Nullable Output<String> token;
 
     /**
-     * @return Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+     * @return Ingestion token. null for a source another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
      * 
      */
     public Optional<Output<String>> token() {
@@ -1387,7 +1387,7 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param token Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+         * @param token Ingestion token. null for a source another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
          * 
          * @return builder
          * 
@@ -1398,7 +1398,7 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param token Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+         * @param token Ingestion token. null for a source another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
          * 
          * @return builder
          * 

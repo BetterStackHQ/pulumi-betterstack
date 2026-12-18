@@ -461,7 +461,7 @@ class _ApplicationState:
         :param pulumi.Input['ApplicationCustomBucketArgs'] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the application uses Better Stack storage. Changing only `access_key_id` and `secret_access_key` rotates the bucket's key pair. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
         :param pulumi.Input[_builtins.str] data_region: The data region or dedicated cluster to store the application's data in. Get it via [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlate_with_source_id` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input[_builtins.str] dsn: The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        :param pulumi.Input[_builtins.str] dsn: The DSN to configure your SDK with, including `token` and the host to send data to. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         :param pulumi.Input[_builtins.int] errors_retention: Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to the longest retention your other applications use when that's longer.
         :param pulumi.Input[_builtins.str] github_repository_name: The linked GitHub repository for source-code mapping, as `owner/name`, such as `acme/web`. Connect it to your team with the [GitHub integration](https://betterstack.com/docs/errors/integrations/github/) first. Set it to an empty string to disconnect it. Can't be set together with `gitlab_repository_name`.
         :param pulumi.Input[_builtins.str] gitlab_repository_name: The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from your connected repositories. Set it to an empty string to disconnect it. Can't be set together with `github_repository_name`.
@@ -469,7 +469,7 @@ class _ApplicationState:
         :param pulumi.Input[_builtins.bool] ingesting_paused: Whether ingestion is paused for this application. Defaults to false.
         :param pulumi.Input['ApplicationJsTagConfigurationArgs'] js_tag_configuration: Settings of the JavaScript tag, as on the application's **Frontend** page. null for an application without a JavaScript tag.
         :param pulumi.Input[_builtins.str] js_tag_own_domain_status: Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. null when `js_tag_configuration` has no `own_domain`. 'checking': The CNAME record hasn't been checked yet since the subdomain last changed. 'missing': The subdomain has no CNAME record. 'invalid': The CNAME record doesn't point to `proxy.betterstack.net`. 'valid': The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
-        :param pulumi.Input[_builtins.str] js_tag_token: The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        :param pulumi.Input[_builtins.str] js_tag_token: The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag, or for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         :param pulumi.Input[_builtins.str] name: Application name.
         :param pulumi.Input[_builtins.str] parent_source_id: The ID of the telemetry source this application is connected to. `query_collections` names that source's collections. null when the application isn't connected to a source.
         :param pulumi.Input[Union[_builtins.str, 'ApplicationPlatform']] platform: The SDK or framework the application reports errors from.
@@ -480,7 +480,7 @@ class _ApplicationState:
         :param pulumi.Input[_builtins.str] table_name: The application's table name, which identifies its data in SQL queries.
         :param pulumi.Input[_builtins.str] team_id: The team that owns the application, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the application.
-        :param pulumi.Input[_builtins.str] token: The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        :param pulumi.Input[_builtins.str] token: The ingestion token. `dsn` already includes it. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         :param pulumi.Input[_builtins.str] updated_at: When the application was last updated.
         :param pulumi.Input[_builtins.str] vrl_transformation_exceptions: The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
         :param pulumi.Input[_builtins.str] vrl_transformation_logs: The VRL program applied to logs collected alongside errors, during ingestion. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/). Set it to an empty string to remove it.
@@ -674,7 +674,7 @@ class _ApplicationState:
     @pulumi.getter
     def dsn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        The DSN to configure your SDK with, including `token` and the host to send data to. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         """
         return pulumi.get(self, "dsn")
 
@@ -770,7 +770,7 @@ class _ApplicationState:
     @pulumi.getter(name="jsTagToken")
     def js_tag_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag, or for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         """
         return pulumi.get(self, "js_tag_token")
 
@@ -902,7 +902,7 @@ class _ApplicationState:
     @pulumi.getter
     def token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        The ingestion token. `dsn` already includes it. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         """
         return pulumi.get(self, "token")
 
@@ -1333,7 +1333,7 @@ class Application(pulumi.CustomResource):
         :param pulumi.Input[Union['ApplicationCustomBucketArgs', 'ApplicationCustomBucketArgsDict', 'outputs.ApplicationCustomBucket']] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the application uses Better Stack storage. Changing only `access_key_id` and `secret_access_key` rotates the bucket's key pair. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
         :param pulumi.Input[_builtins.str] data_region: The data region or dedicated cluster to store the application's data in. Get it via [List data regions](https://betterstack.com/docs/errors/api/data-regions/). An application created with `correlate_with_source_id` uses that source's region, and a different region here is refused. Omit it to use the organization's default.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input[_builtins.str] dsn: The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        :param pulumi.Input[_builtins.str] dsn: The DSN to configure your SDK with, including `token` and the host to send data to. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         :param pulumi.Input[_builtins.int] errors_retention: Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to the longest retention your other applications use when that's longer.
         :param pulumi.Input[_builtins.str] github_repository_name: The linked GitHub repository for source-code mapping, as `owner/name`, such as `acme/web`. Connect it to your team with the [GitHub integration](https://betterstack.com/docs/errors/integrations/github/) first. Set it to an empty string to disconnect it. Can't be set together with `gitlab_repository_name`.
         :param pulumi.Input[_builtins.str] gitlab_repository_name: The linked GitLab repository for source-code mapping, as `group/name`, such as `acme/web`, from your connected repositories. Set it to an empty string to disconnect it. Can't be set together with `github_repository_name`.
@@ -1341,7 +1341,7 @@ class Application(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] ingesting_paused: Whether ingestion is paused for this application. Defaults to false.
         :param pulumi.Input[Union['ApplicationJsTagConfigurationArgs', 'ApplicationJsTagConfigurationArgsDict', 'outputs.ApplicationJsTagConfiguration']] js_tag_configuration: Settings of the JavaScript tag, as on the application's **Frontend** page. null for an application without a JavaScript tag.
         :param pulumi.Input[_builtins.str] js_tag_own_domain_status: Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. null when `js_tag_configuration` has no `own_domain`. 'checking': The CNAME record hasn't been checked yet since the subdomain last changed. 'missing': The subdomain has no CNAME record. 'invalid': The CNAME record doesn't point to `proxy.betterstack.net`. 'valid': The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
-        :param pulumi.Input[_builtins.str] js_tag_token: The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        :param pulumi.Input[_builtins.str] js_tag_token: The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag, or for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         :param pulumi.Input[_builtins.str] name: Application name.
         :param pulumi.Input[_builtins.str] parent_source_id: The ID of the telemetry source this application is connected to. `query_collections` names that source's collections. null when the application isn't connected to a source.
         :param pulumi.Input[Union[_builtins.str, 'ApplicationPlatform']] platform: The SDK or framework the application reports errors from.
@@ -1352,7 +1352,7 @@ class Application(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] table_name: The application's table name, which identifies its data in SQL queries.
         :param pulumi.Input[_builtins.str] team_id: The team that owns the application, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the application.
-        :param pulumi.Input[_builtins.str] token: The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        :param pulumi.Input[_builtins.str] token: The ingestion token. `dsn` already includes it. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         :param pulumi.Input[_builtins.str] updated_at: When the application was last updated.
         :param pulumi.Input[_builtins.str] vrl_transformation_exceptions: The VRL program that groups incoming exceptions into errors. A new application starts with its platform's default grouping. Read more about [exception grouping](https://betterstack.com/docs/errors/using-the-product/exception-grouping/). Set it to an empty string to remove it.
         :param pulumi.Input[_builtins.str] vrl_transformation_logs: The VRL program applied to logs collected alongside errors, during ingestion. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/). Set it to an empty string to remove it.
@@ -1557,7 +1557,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter
     def dsn(self) -> pulumi.Output[_builtins.str]:
         """
-        The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        The DSN to configure your SDK with, including `token` and the host to send data to. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         """
         return pulumi.get(self, "dsn")
 
@@ -1621,7 +1621,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="jsTagToken")
     def js_tag_token(self) -> pulumi.Output[_builtins.str]:
         """
-        The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag, or for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         """
         return pulumi.get(self, "js_tag_token")
 
@@ -1709,7 +1709,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter
     def token(self) -> pulumi.Output[_builtins.str]:
         """
-        The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        The ingestion token. `dsn` already includes it. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         """
         return pulumi.get(self, "token")
 

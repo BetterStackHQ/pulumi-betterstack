@@ -144,7 +144,7 @@ type Application struct {
 	DataRegion pulumi.StringOutput `pulumi:"dataRegion"`
 	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
-	// The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// The DSN to configure your SDK with, including `token` and the host to send data to. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Dsn pulumi.StringOutput `pulumi:"dsn"`
 	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to the longest retention your other applications use when that's longer.
 	ErrorsRetention pulumi.IntOutput `pulumi:"errorsRetention"`
@@ -160,7 +160,7 @@ type Application struct {
 	JsTagConfiguration ApplicationJsTagConfigurationOutput `pulumi:"jsTagConfiguration"`
 	// Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. null when `jsTagConfiguration` has no `ownDomain`. 'checking': The CNAME record hasn't been checked yet since the subdomain last changed. 'missing': The subdomain has no CNAME record. 'invalid': The CNAME record doesn't point to `proxy.betterstack.net`. 'valid': The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
 	JsTagOwnDomainStatus pulumi.StringOutput `pulumi:"jsTagOwnDomainStatus"`
-	// The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag, or for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	JsTagToken pulumi.StringOutput `pulumi:"jsTagToken"`
 	// Application name.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -182,7 +182,7 @@ type Application struct {
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
 	// Name of the team that owns the application.
 	TeamName pulumi.StringOutput `pulumi:"teamName"`
-	// The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// The ingestion token. `dsn` already includes it. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Token pulumi.StringOutput `pulumi:"token"`
 	// When the application was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -260,7 +260,7 @@ type applicationState struct {
 	DataRegion *string `pulumi:"dataRegion"`
 	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// The DSN to configure your SDK with, including `token` and the host to send data to. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Dsn *string `pulumi:"dsn"`
 	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to the longest retention your other applications use when that's longer.
 	ErrorsRetention *int `pulumi:"errorsRetention"`
@@ -276,7 +276,7 @@ type applicationState struct {
 	JsTagConfiguration *ApplicationJsTagConfiguration `pulumi:"jsTagConfiguration"`
 	// Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. null when `jsTagConfiguration` has no `ownDomain`. 'checking': The CNAME record hasn't been checked yet since the subdomain last changed. 'missing': The subdomain has no CNAME record. 'invalid': The CNAME record doesn't point to `proxy.betterstack.net`. 'valid': The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
 	JsTagOwnDomainStatus *string `pulumi:"jsTagOwnDomainStatus"`
-	// The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag, or for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	JsTagToken *string `pulumi:"jsTagToken"`
 	// Application name.
 	Name *string `pulumi:"name"`
@@ -298,7 +298,7 @@ type applicationState struct {
 	TeamId *string `pulumi:"teamId"`
 	// Name of the team that owns the application.
 	TeamName *string `pulumi:"teamName"`
-	// The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// The ingestion token. `dsn` already includes it. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Token *string `pulumi:"token"`
 	// When the application was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -335,7 +335,7 @@ type ApplicationState struct {
 	DataRegion pulumi.StringPtrInput
 	// Whether destroying or replacing this application is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
-	// The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// The DSN to configure your SDK with, including `token` and the host to send data to. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Dsn pulumi.StringPtrInput
 	// Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set. Defaults to your plan's default retention, or to the longest retention your other applications use when that's longer.
 	ErrorsRetention pulumi.IntPtrInput
@@ -351,7 +351,7 @@ type ApplicationState struct {
 	JsTagConfiguration ApplicationJsTagConfigurationPtrInput
 	// Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. null when `jsTagConfiguration` has no `ownDomain`. 'checking': The CNAME record hasn't been checked yet since the subdomain last changed. 'missing': The subdomain has no CNAME record. 'invalid': The CNAME record doesn't point to `proxy.betterstack.net`. 'valid': The CNAME record points to `proxy.betterstack.net`, so the tag is served from the subdomain.
 	JsTagOwnDomainStatus pulumi.StringPtrInput
-	// The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag, or for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	JsTagToken pulumi.StringPtrInput
 	// Application name.
 	Name pulumi.StringPtrInput
@@ -373,7 +373,7 @@ type ApplicationState struct {
 	TeamId pulumi.StringPtrInput
 	// Name of the team that owns the application.
 	TeamName pulumi.StringPtrInput
-	// The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+	// The ingestion token. `dsn` already includes it. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 	Token pulumi.StringPtrInput
 	// When the application was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -636,7 +636,7 @@ func (o ApplicationOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Application) pulumi.BoolOutput { return v.DeletionProtection }).(pulumi.BoolOutput)
 }
 
-// The DSN to configure your SDK with, including `token` and the host to send data to. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+// The DSN to configure your SDK with, including `token` and the host to send data to. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 func (o ApplicationOutput) Dsn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.Dsn }).(pulumi.StringOutput)
 }
@@ -676,7 +676,7 @@ func (o ApplicationOutput) JsTagOwnDomainStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.JsTagOwnDomainStatus }).(pulumi.StringOutput)
 }
 
-// The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+// The token of the browser tag, separate from `token`. Pass it as the `?t=` value when you load the `/b.js` browser tag. null for a platform without a browser tag, or for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 func (o ApplicationOutput) JsTagToken() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.JsTagToken }).(pulumi.StringOutput)
 }
@@ -731,7 +731,7 @@ func (o ApplicationOutput) TeamName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.TeamName }).(pulumi.StringOutput)
 }
 
-// The ingestion token. `dsn` already includes it. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+// The ingestion token. `dsn` already includes it. null for an application another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
 func (o ApplicationOutput) Token() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.Token }).(pulumi.StringOutput)
 }

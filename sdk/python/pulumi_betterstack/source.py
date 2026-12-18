@@ -484,7 +484,7 @@ class _SourceState:
         :param pulumi.Input[_builtins.str] table_name: The name you query the source's data by, such as 'prometheus'.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the source, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the source.
-        :param pulumi.Input[_builtins.str] token: Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        :param pulumi.Input[_builtins.str] token: Ingestion token. null for a source another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         :param pulumi.Input[_builtins.str] updated_at: When the source was last updated.
         :param pulumi.Input[_builtins.str] vrl_transformation_logs: VRL program Better Stack runs on each log line as it's ingested. null restores the platform's default program, and `""` is an empty program. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/).
         :param pulumi.Input[_builtins.str] vrl_transformation_spans: VRL program Better Stack runs on each span as it's ingested. null restores the platform's default program, and `""` is an empty program. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/).
@@ -950,7 +950,7 @@ class _SourceState:
     @pulumi.getter
     def token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        Ingestion token. null for a source another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         """
         return pulumi.get(self, "token")
 
@@ -1326,7 +1326,7 @@ class Source(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] table_name: The name you query the source's data by, such as 'prometheus'.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the source, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the source.
-        :param pulumi.Input[_builtins.str] token: Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        :param pulumi.Input[_builtins.str] token: Ingestion token. null for a source another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         :param pulumi.Input[_builtins.str] updated_at: When the source was last updated.
         :param pulumi.Input[_builtins.str] vrl_transformation_logs: VRL program Better Stack runs on each log line as it's ingested. null restores the platform's default program, and `""` is an empty program. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/).
         :param pulumi.Input[_builtins.str] vrl_transformation_spans: VRL program Better Stack runs on each span as it's ingested. null restores the platform's default program, and `""` is an empty program. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/).
@@ -1711,7 +1711,7 @@ class Source(pulumi.CustomResource):
     @pulumi.getter
     def token(self) -> pulumi.Output[_builtins.str]:
         """
-        Ingestion token. Returned in every response. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
+        Ingestion token. null for a source another team shares with yours. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         """
         return pulumi.get(self, "token")
 

@@ -80,7 +80,7 @@ resource "betterstack_source" "otel" {
 - `collector_id` (String) The ID of the collector this source belongs to, or `null`. Get and change a collector's settings with [Get a collector](https://betterstack.com/docs/logs/api/get-a-single-collector/) and [Update a collector](https://betterstack.com/docs/logs/api/update-a-collector/).
 - `parent_source_id` (String) The source whose table this source shares, when it's connected to one. `query_collections` then names that source's collections. `null` otherwise.
 - `query_collections` (Attributes) ClickHouse names to query the source's data by. A connected source's data is in its parent's collections, and `app_filter` and `metrics_app_filter` keep only its own rows. (see [below for nested schema](#nestedatt--query_collections))
-- `token` (String, Sensitive) Ingestion token. Returned in every response. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
+- `token` (String, Sensitive) Ingestion token. `null` for a source another team shares with yours. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
 - `table_name` (String) The name you query the source's data by, such as `prometheus`.
 - `installation_guide_url` (String) Link to the installation guide for the source's platform, with the steps to send it data. `null` for a platform without a guide.
 - `ingesting_host` (String) Host to send data to. `null` for the `prometheus_scrape` and `cloudflare_prometheus_exporter` platforms, whose data Better Stack scrapes.
