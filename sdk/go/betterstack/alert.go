@@ -133,7 +133,7 @@ type Alert struct {
 	IncidentCause pulumi.StringPtrOutput `pulumi:"incidentCause"`
 	// A custom name for the incidents the alert starts, in plain text, or null when none is set. Accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
 	IncidentName pulumi.StringPtrOutput `pulumi:"incidentName"`
-	// Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
+	// Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. An alert on a table chart always starts one incident for the whole table. Defaults to false.
 	IncidentPerSeries pulumi.BoolOutput `pulumi:"incidentPerSeries"`
 	// Custom incident metadata, where each key you choose holds a list of strings. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
 	Metadata pulumi.StringArrayMapOutput `pulumi:"metadata"`
@@ -153,9 +153,9 @@ type Alert struct {
 	QueryPeriod pulumi.IntOutput `pulumi:"queryPeriod"`
 	// Seconds the value must stay recovered before the incident resolves on its own, or null to never resolve it automatically. Defaults to '60'. Set it to `-1` to clear it.
 	RecoveryPeriod pulumi.IntOutput `pulumi:"recoveryPeriod"`
-	// The series the alert is limited to. An empty list means every series. Can't be combined with `seriesNamesExcept`. Setting either one replaces both.
+	// The series the alert is limited to. An empty list means every series. Can't be combined with `seriesNamesExcept`. Setting either one replaces both. Alerts on table charts ignore `seriesNames`, so filter the rows in the chart's SQL instead.
 	SeriesNames pulumi.StringArrayOutput `pulumi:"seriesNames"`
-	// The series the alert ignores while it watches every other series. Can't be combined with `seriesNames`, so it's empty when `seriesNames` is used. Setting either one replaces both.
+	// The series the alert ignores while it watches every other series. Can't be combined with `seriesNames`, so it's empty when `seriesNames` is used. Setting either one replaces both. Alerts on table charts ignore `seriesNamesExcept`.
 	SeriesNamesExcept pulumi.StringArrayOutput `pulumi:"seriesNamesExcept"`
 	// Interval in seconds the anomaly chart shows, for 'anomaly_rrcf' alerts only. One of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
 	ShownInterval pulumi.IntOutput `pulumi:"shownInterval"`
@@ -175,7 +175,7 @@ type Alert struct {
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
 	// Link to this alert in the Better Stack web app, on its chart's editor.
 	Url pulumi.StringOutput `pulumi:"url"`
-	// The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for 'anomaly_rrcf' alerts.
+	// The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for 'anomaly_rrcf' alerts. An alert on a table chart compares the number of rows the table returns, never the values in them.
 	Value pulumi.Float64PtrOutput `pulumi:"value"`
 	// Values this alert sets for the template variables of its dashboard or exploration. Each `name` must be a variable defined there. Source variables aren't accepted, so use `sourceMode` and `sourceVariable` instead.
 	VariableValues AlertVariableValueArrayOutput `pulumi:"variableValues"`
@@ -253,7 +253,7 @@ type alertState struct {
 	IncidentCause *string `pulumi:"incidentCause"`
 	// A custom name for the incidents the alert starts, in plain text, or null when none is set. Accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
 	IncidentName *string `pulumi:"incidentName"`
-	// Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
+	// Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. An alert on a table chart always starts one incident for the whole table. Defaults to false.
 	IncidentPerSeries *bool `pulumi:"incidentPerSeries"`
 	// Custom incident metadata, where each key you choose holds a list of strings. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
 	Metadata map[string][]string `pulumi:"metadata"`
@@ -273,9 +273,9 @@ type alertState struct {
 	QueryPeriod *int `pulumi:"queryPeriod"`
 	// Seconds the value must stay recovered before the incident resolves on its own, or null to never resolve it automatically. Defaults to '60'. Set it to `-1` to clear it.
 	RecoveryPeriod *int `pulumi:"recoveryPeriod"`
-	// The series the alert is limited to. An empty list means every series. Can't be combined with `seriesNamesExcept`. Setting either one replaces both.
+	// The series the alert is limited to. An empty list means every series. Can't be combined with `seriesNamesExcept`. Setting either one replaces both. Alerts on table charts ignore `seriesNames`, so filter the rows in the chart's SQL instead.
 	SeriesNames []string `pulumi:"seriesNames"`
-	// The series the alert ignores while it watches every other series. Can't be combined with `seriesNames`, so it's empty when `seriesNames` is used. Setting either one replaces both.
+	// The series the alert ignores while it watches every other series. Can't be combined with `seriesNames`, so it's empty when `seriesNames` is used. Setting either one replaces both. Alerts on table charts ignore `seriesNamesExcept`.
 	SeriesNamesExcept []string `pulumi:"seriesNamesExcept"`
 	// Interval in seconds the anomaly chart shows, for 'anomaly_rrcf' alerts only. One of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
 	ShownInterval *int `pulumi:"shownInterval"`
@@ -295,7 +295,7 @@ type alertState struct {
 	UpdatedAt *string `pulumi:"updatedAt"`
 	// Link to this alert in the Better Stack web app, on its chart's editor.
 	Url *string `pulumi:"url"`
-	// The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for 'anomaly_rrcf' alerts.
+	// The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for 'anomaly_rrcf' alerts. An alert on a table chart compares the number of rows the table returns, never the values in them.
 	Value *float64 `pulumi:"value"`
 	// Values this alert sets for the template variables of its dashboard or exploration. Each `name` must be a variable defined there. Source variables aren't accepted, so use `sourceMode` and `sourceVariable` instead.
 	VariableValues []AlertVariableValue `pulumi:"variableValues"`
@@ -338,7 +338,7 @@ type AlertState struct {
 	IncidentCause pulumi.StringPtrInput
 	// A custom name for the incidents the alert starts, in plain text, or null when none is set. Accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
 	IncidentName pulumi.StringPtrInput
-	// Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
+	// Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. An alert on a table chart always starts one incident for the whole table. Defaults to false.
 	IncidentPerSeries pulumi.BoolPtrInput
 	// Custom incident metadata, where each key you choose holds a list of strings. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
 	Metadata pulumi.StringArrayMapInput
@@ -358,9 +358,9 @@ type AlertState struct {
 	QueryPeriod pulumi.IntPtrInput
 	// Seconds the value must stay recovered before the incident resolves on its own, or null to never resolve it automatically. Defaults to '60'. Set it to `-1` to clear it.
 	RecoveryPeriod pulumi.IntPtrInput
-	// The series the alert is limited to. An empty list means every series. Can't be combined with `seriesNamesExcept`. Setting either one replaces both.
+	// The series the alert is limited to. An empty list means every series. Can't be combined with `seriesNamesExcept`. Setting either one replaces both. Alerts on table charts ignore `seriesNames`, so filter the rows in the chart's SQL instead.
 	SeriesNames pulumi.StringArrayInput
-	// The series the alert ignores while it watches every other series. Can't be combined with `seriesNames`, so it's empty when `seriesNames` is used. Setting either one replaces both.
+	// The series the alert ignores while it watches every other series. Can't be combined with `seriesNames`, so it's empty when `seriesNames` is used. Setting either one replaces both. Alerts on table charts ignore `seriesNamesExcept`.
 	SeriesNamesExcept pulumi.StringArrayInput
 	// Interval in seconds the anomaly chart shows, for 'anomaly_rrcf' alerts only. One of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
 	ShownInterval pulumi.IntPtrInput
@@ -380,7 +380,7 @@ type AlertState struct {
 	UpdatedAt pulumi.StringPtrInput
 	// Link to this alert in the Better Stack web app, on its chart's editor.
 	Url pulumi.StringPtrInput
-	// The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for 'anomaly_rrcf' alerts.
+	// The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for 'anomaly_rrcf' alerts. An alert on a table chart compares the number of rows the table returns, never the values in them.
 	Value pulumi.Float64PtrInput
 	// Values this alert sets for the template variables of its dashboard or exploration. Each `name` must be a variable defined there. Source variables aren't accepted, so use `sourceMode` and `sourceVariable` instead.
 	VariableValues AlertVariableValueArrayInput
@@ -431,7 +431,7 @@ type alertArgs struct {
 	IncidentCause *string `pulumi:"incidentCause"`
 	// A custom name for the incidents the alert starts, in plain text, or null when none is set. Accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
 	IncidentName *string `pulumi:"incidentName"`
-	// Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
+	// Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. An alert on a table chart always starts one incident for the whole table. Defaults to false.
 	IncidentPerSeries *bool `pulumi:"incidentPerSeries"`
 	// Custom incident metadata, where each key you choose holds a list of strings. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
 	Metadata map[string][]string `pulumi:"metadata"`
@@ -449,9 +449,9 @@ type alertArgs struct {
 	QueryPeriod *int `pulumi:"queryPeriod"`
 	// Seconds the value must stay recovered before the incident resolves on its own, or null to never resolve it automatically. Defaults to '60'. Set it to `-1` to clear it.
 	RecoveryPeriod *int `pulumi:"recoveryPeriod"`
-	// The series the alert is limited to. An empty list means every series. Can't be combined with `seriesNamesExcept`. Setting either one replaces both.
+	// The series the alert is limited to. An empty list means every series. Can't be combined with `seriesNamesExcept`. Setting either one replaces both. Alerts on table charts ignore `seriesNames`, so filter the rows in the chart's SQL instead.
 	SeriesNames []string `pulumi:"seriesNames"`
-	// The series the alert ignores while it watches every other series. Can't be combined with `seriesNames`, so it's empty when `seriesNames` is used. Setting either one replaces both.
+	// The series the alert ignores while it watches every other series. Can't be combined with `seriesNames`, so it's empty when `seriesNames` is used. Setting either one replaces both. Alerts on table charts ignore `seriesNamesExcept`.
 	SeriesNamesExcept []string `pulumi:"seriesNamesExcept"`
 	// Interval in seconds the anomaly chart shows, for 'anomaly_rrcf' alerts only. One of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
 	ShownInterval *int `pulumi:"shownInterval"`
@@ -467,7 +467,7 @@ type alertArgs struct {
 	StringValue *string `pulumi:"stringValue"`
 	// Team that owns the alert's dashboard or exploration, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId *string `pulumi:"teamId"`
-	// The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for 'anomaly_rrcf' alerts.
+	// The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for 'anomaly_rrcf' alerts. An alert on a table chart compares the number of rows the table returns, never the values in them.
 	Value *float64 `pulumi:"value"`
 	// Values this alert sets for the template variables of its dashboard or exploration. Each `name` must be a variable defined there. Source variables aren't accepted, so use `sourceMode` and `sourceVariable` instead.
 	VariableValues []AlertVariableValue `pulumi:"variableValues"`
@@ -509,7 +509,7 @@ type AlertArgs struct {
 	IncidentCause pulumi.StringPtrInput
 	// A custom name for the incidents the alert starts, in plain text, or null when none is set. Accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
 	IncidentName pulumi.StringPtrInput
-	// Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
+	// Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. An alert on a table chart always starts one incident for the whole table. Defaults to false.
 	IncidentPerSeries pulumi.BoolPtrInput
 	// Custom incident metadata, where each key you choose holds a list of strings. The metadata is added to the alert's incidents. An update replaces all the metadata. An empty object clears the metadata, which then reads back as null.
 	Metadata pulumi.StringArrayMapInput
@@ -527,9 +527,9 @@ type AlertArgs struct {
 	QueryPeriod pulumi.IntPtrInput
 	// Seconds the value must stay recovered before the incident resolves on its own, or null to never resolve it automatically. Defaults to '60'. Set it to `-1` to clear it.
 	RecoveryPeriod pulumi.IntPtrInput
-	// The series the alert is limited to. An empty list means every series. Can't be combined with `seriesNamesExcept`. Setting either one replaces both.
+	// The series the alert is limited to. An empty list means every series. Can't be combined with `seriesNamesExcept`. Setting either one replaces both. Alerts on table charts ignore `seriesNames`, so filter the rows in the chart's SQL instead.
 	SeriesNames pulumi.StringArrayInput
-	// The series the alert ignores while it watches every other series. Can't be combined with `seriesNames`, so it's empty when `seriesNames` is used. Setting either one replaces both.
+	// The series the alert ignores while it watches every other series. Can't be combined with `seriesNames`, so it's empty when `seriesNames` is used. Setting either one replaces both. Alerts on table charts ignore `seriesNamesExcept`.
 	SeriesNamesExcept pulumi.StringArrayInput
 	// Interval in seconds the anomaly chart shows, for 'anomaly_rrcf' alerts only. One of 30, 60, 120, 300, 600, 1800, 3600, 7200, 10800, 21600, 43200 or 86400. Left out of the response on threshold and relative alerts. Defaults to 10800 when an anomaly alert is created.
 	ShownInterval pulumi.IntPtrInput
@@ -545,7 +545,7 @@ type AlertArgs struct {
 	StringValue pulumi.StringPtrInput
 	// Team that owns the alert's dashboard or exploration, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
 	TeamId pulumi.StringPtrInput
-	// The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for 'anomaly_rrcf' alerts.
+	// The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for 'anomaly_rrcf' alerts. An alert on a table chart compares the number of rows the table returns, never the values in them.
 	Value pulumi.Float64PtrInput
 	// Values this alert sets for the template variables of its dashboard or exploration. Each `name` must be a variable defined there. Source variables aren't accepted, so use `sourceMode` and `sourceVariable` instead.
 	VariableValues AlertVariableValueArrayInput
@@ -728,7 +728,7 @@ func (o AlertOutput) IncidentName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Alert) pulumi.StringPtrOutput { return v.IncidentName }).(pulumi.StringPtrOutput)
 }
 
-// Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
+// Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. An alert on a table chart always starts one incident for the whole table. Defaults to false.
 func (o AlertOutput) IncidentPerSeries() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Alert) pulumi.BoolOutput { return v.IncidentPerSeries }).(pulumi.BoolOutput)
 }
@@ -778,12 +778,12 @@ func (o AlertOutput) RecoveryPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v *Alert) pulumi.IntOutput { return v.RecoveryPeriod }).(pulumi.IntOutput)
 }
 
-// The series the alert is limited to. An empty list means every series. Can't be combined with `seriesNamesExcept`. Setting either one replaces both.
+// The series the alert is limited to. An empty list means every series. Can't be combined with `seriesNamesExcept`. Setting either one replaces both. Alerts on table charts ignore `seriesNames`, so filter the rows in the chart's SQL instead.
 func (o AlertOutput) SeriesNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Alert) pulumi.StringArrayOutput { return v.SeriesNames }).(pulumi.StringArrayOutput)
 }
 
-// The series the alert ignores while it watches every other series. Can't be combined with `seriesNames`, so it's empty when `seriesNames` is used. Setting either one replaces both.
+// The series the alert ignores while it watches every other series. Can't be combined with `seriesNames`, so it's empty when `seriesNames` is used. Setting either one replaces both. Alerts on table charts ignore `seriesNamesExcept`.
 func (o AlertOutput) SeriesNamesExcept() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Alert) pulumi.StringArrayOutput { return v.SeriesNamesExcept }).(pulumi.StringArrayOutput)
 }
@@ -833,7 +833,7 @@ func (o AlertOutput) Url() pulumi.StringOutput {
 	return o.ApplyT(func(v *Alert) pulumi.StringOutput { return v.Url }).(pulumi.StringOutput)
 }
 
-// The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for 'anomaly_rrcf' alerts.
+// The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for 'anomaly_rrcf' alerts. An alert on a table chart compares the number of rows the table returns, never the values in them.
 func (o AlertOutput) Value() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *Alert) pulumi.Float64PtrOutput { return v.Value }).(pulumi.Float64PtrOutput)
 }

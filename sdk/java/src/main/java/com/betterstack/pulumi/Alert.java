@@ -364,14 +364,14 @@ public class Alert extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.incidentName);
     }
     /**
-     * Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
+     * Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. An alert on a table chart always starts one incident for the whole table. Defaults to false.
      * 
      */
     @Export(name="incidentPerSeries", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> incidentPerSeries;
 
     /**
-     * @return Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
+     * @return Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. An alert on a table chart always starts one incident for the whole table. Defaults to false.
      * 
      */
     public Output<Boolean> incidentPerSeries() {
@@ -504,28 +504,28 @@ public class Alert extends com.pulumi.resources.CustomResource {
         return this.recoveryPeriod;
     }
     /**
-     * The series the alert is limited to. An empty list means every series. Can&#39;t be combined with `seriesNamesExcept`. Setting either one replaces both.
+     * The series the alert is limited to. An empty list means every series. Can&#39;t be combined with `seriesNamesExcept`. Setting either one replaces both. Alerts on table charts ignore `seriesNames`, so filter the rows in the chart&#39;s SQL instead.
      * 
      */
     @Export(name="seriesNames", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> seriesNames;
 
     /**
-     * @return The series the alert is limited to. An empty list means every series. Can&#39;t be combined with `seriesNamesExcept`. Setting either one replaces both.
+     * @return The series the alert is limited to. An empty list means every series. Can&#39;t be combined with `seriesNamesExcept`. Setting either one replaces both. Alerts on table charts ignore `seriesNames`, so filter the rows in the chart&#39;s SQL instead.
      * 
      */
     public Output<List<String>> seriesNames() {
         return this.seriesNames;
     }
     /**
-     * The series the alert ignores while it watches every other series. Can&#39;t be combined with `seriesNames`, so it&#39;s empty when `seriesNames` is used. Setting either one replaces both.
+     * The series the alert ignores while it watches every other series. Can&#39;t be combined with `seriesNames`, so it&#39;s empty when `seriesNames` is used. Setting either one replaces both. Alerts on table charts ignore `seriesNamesExcept`.
      * 
      */
     @Export(name="seriesNamesExcept", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> seriesNamesExcept;
 
     /**
-     * @return The series the alert ignores while it watches every other series. Can&#39;t be combined with `seriesNames`, so it&#39;s empty when `seriesNames` is used. Setting either one replaces both.
+     * @return The series the alert ignores while it watches every other series. Can&#39;t be combined with `seriesNames`, so it&#39;s empty when `seriesNames` is used. Setting either one replaces both. Alerts on table charts ignore `seriesNamesExcept`.
      * 
      */
     public Output<List<String>> seriesNamesExcept() {
@@ -658,14 +658,14 @@ public class Alert extends com.pulumi.resources.CustomResource {
         return this.url;
     }
     /**
-     * The threshold for &#39;threshold&#39; alerts, or the percentage change for &#39;relative&#39; alerts. &#39;0&#39; is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for &#39;anomaly_rrcf&#39; alerts.
+     * The threshold for &#39;threshold&#39; alerts, or the percentage change for &#39;relative&#39; alerts. &#39;0&#39; is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for &#39;anomaly_rrcf&#39; alerts. An alert on a table chart compares the number of rows the table returns, never the values in them.
      * 
      */
     @Export(name="value", refs={Double.class}, tree="[0]")
     private Output</* @Nullable */ Double> value;
 
     /**
-     * @return The threshold for &#39;threshold&#39; alerts, or the percentage change for &#39;relative&#39; alerts. &#39;0&#39; is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for &#39;anomaly_rrcf&#39; alerts.
+     * @return The threshold for &#39;threshold&#39; alerts, or the percentage change for &#39;relative&#39; alerts. &#39;0&#39; is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for &#39;anomaly_rrcf&#39; alerts. An alert on a table chart compares the number of rows the table returns, never the values in them.
      * 
      */
     public Output<Optional<Double>> value() {

@@ -286,14 +286,14 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
+     * Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. An alert on a table chart always starts one incident for the whole table. Defaults to false.
      * 
      */
     @Import(name="incidentPerSeries")
     private @Nullable Output<Boolean> incidentPerSeries;
 
     /**
-     * @return Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
+     * @return Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. An alert on a table chart always starts one incident for the whole table. Defaults to false.
      * 
      */
     public Optional<Output<Boolean>> incidentPerSeries() {
@@ -421,14 +421,14 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The series the alert is limited to. An empty list means every series. Can&#39;t be combined with `seriesNamesExcept`. Setting either one replaces both.
+     * The series the alert is limited to. An empty list means every series. Can&#39;t be combined with `seriesNamesExcept`. Setting either one replaces both. Alerts on table charts ignore `seriesNames`, so filter the rows in the chart&#39;s SQL instead.
      * 
      */
     @Import(name="seriesNames")
     private @Nullable Output<List<String>> seriesNames;
 
     /**
-     * @return The series the alert is limited to. An empty list means every series. Can&#39;t be combined with `seriesNamesExcept`. Setting either one replaces both.
+     * @return The series the alert is limited to. An empty list means every series. Can&#39;t be combined with `seriesNamesExcept`. Setting either one replaces both. Alerts on table charts ignore `seriesNames`, so filter the rows in the chart&#39;s SQL instead.
      * 
      */
     public Optional<Output<List<String>>> seriesNames() {
@@ -436,14 +436,14 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The series the alert ignores while it watches every other series. Can&#39;t be combined with `seriesNames`, so it&#39;s empty when `seriesNames` is used. Setting either one replaces both.
+     * The series the alert ignores while it watches every other series. Can&#39;t be combined with `seriesNames`, so it&#39;s empty when `seriesNames` is used. Setting either one replaces both. Alerts on table charts ignore `seriesNamesExcept`.
      * 
      */
     @Import(name="seriesNamesExcept")
     private @Nullable Output<List<String>> seriesNamesExcept;
 
     /**
-     * @return The series the alert ignores while it watches every other series. Can&#39;t be combined with `seriesNames`, so it&#39;s empty when `seriesNames` is used. Setting either one replaces both.
+     * @return The series the alert ignores while it watches every other series. Can&#39;t be combined with `seriesNames`, so it&#39;s empty when `seriesNames` is used. Setting either one replaces both. Alerts on table charts ignore `seriesNamesExcept`.
      * 
      */
     public Optional<Output<List<String>>> seriesNamesExcept() {
@@ -556,14 +556,14 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The threshold for &#39;threshold&#39; alerts, or the percentage change for &#39;relative&#39; alerts. &#39;0&#39; is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for &#39;anomaly_rrcf&#39; alerts.
+     * The threshold for &#39;threshold&#39; alerts, or the percentage change for &#39;relative&#39; alerts. &#39;0&#39; is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for &#39;anomaly_rrcf&#39; alerts. An alert on a table chart compares the number of rows the table returns, never the values in them.
      * 
      */
     @Import(name="value")
     private @Nullable Output<Double> value;
 
     /**
-     * @return The threshold for &#39;threshold&#39; alerts, or the percentage change for &#39;relative&#39; alerts. &#39;0&#39; is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for &#39;anomaly_rrcf&#39; alerts.
+     * @return The threshold for &#39;threshold&#39; alerts, or the percentage change for &#39;relative&#39; alerts. &#39;0&#39; is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for &#39;anomaly_rrcf&#39; alerts. An alert on a table chart compares the number of rows the table returns, never the values in them.
      * 
      */
     public Optional<Output<Double>> value() {
@@ -1053,7 +1053,7 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param incidentPerSeries Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
+         * @param incidentPerSeries Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. An alert on a table chart always starts one incident for the whole table. Defaults to false.
          * 
          * @return builder
          * 
@@ -1064,7 +1064,7 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param incidentPerSeries Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
+         * @param incidentPerSeries Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. An alert on a table chart always starts one incident for the whole table. Defaults to false.
          * 
          * @return builder
          * 
@@ -1282,7 +1282,7 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param seriesNames The series the alert is limited to. An empty list means every series. Can&#39;t be combined with `seriesNamesExcept`. Setting either one replaces both.
+         * @param seriesNames The series the alert is limited to. An empty list means every series. Can&#39;t be combined with `seriesNamesExcept`. Setting either one replaces both. Alerts on table charts ignore `seriesNames`, so filter the rows in the chart&#39;s SQL instead.
          * 
          * @return builder
          * 
@@ -1293,7 +1293,7 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param seriesNames The series the alert is limited to. An empty list means every series. Can&#39;t be combined with `seriesNamesExcept`. Setting either one replaces both.
+         * @param seriesNames The series the alert is limited to. An empty list means every series. Can&#39;t be combined with `seriesNamesExcept`. Setting either one replaces both. Alerts on table charts ignore `seriesNames`, so filter the rows in the chart&#39;s SQL instead.
          * 
          * @return builder
          * 
@@ -1303,7 +1303,7 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param seriesNames The series the alert is limited to. An empty list means every series. Can&#39;t be combined with `seriesNamesExcept`. Setting either one replaces both.
+         * @param seriesNames The series the alert is limited to. An empty list means every series. Can&#39;t be combined with `seriesNamesExcept`. Setting either one replaces both. Alerts on table charts ignore `seriesNames`, so filter the rows in the chart&#39;s SQL instead.
          * 
          * @return builder
          * 
@@ -1313,7 +1313,7 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param seriesNamesExcept The series the alert ignores while it watches every other series. Can&#39;t be combined with `seriesNames`, so it&#39;s empty when `seriesNames` is used. Setting either one replaces both.
+         * @param seriesNamesExcept The series the alert ignores while it watches every other series. Can&#39;t be combined with `seriesNames`, so it&#39;s empty when `seriesNames` is used. Setting either one replaces both. Alerts on table charts ignore `seriesNamesExcept`.
          * 
          * @return builder
          * 
@@ -1324,7 +1324,7 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param seriesNamesExcept The series the alert ignores while it watches every other series. Can&#39;t be combined with `seriesNames`, so it&#39;s empty when `seriesNames` is used. Setting either one replaces both.
+         * @param seriesNamesExcept The series the alert ignores while it watches every other series. Can&#39;t be combined with `seriesNames`, so it&#39;s empty when `seriesNames` is used. Setting either one replaces both. Alerts on table charts ignore `seriesNamesExcept`.
          * 
          * @return builder
          * 
@@ -1334,7 +1334,7 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param seriesNamesExcept The series the alert ignores while it watches every other series. Can&#39;t be combined with `seriesNames`, so it&#39;s empty when `seriesNames` is used. Setting either one replaces both.
+         * @param seriesNamesExcept The series the alert ignores while it watches every other series. Can&#39;t be combined with `seriesNames`, so it&#39;s empty when `seriesNames` is used. Setting either one replaces both. Alerts on table charts ignore `seriesNamesExcept`.
          * 
          * @return builder
          * 
@@ -1521,7 +1521,7 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param value The threshold for &#39;threshold&#39; alerts, or the percentage change for &#39;relative&#39; alerts. &#39;0&#39; is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for &#39;anomaly_rrcf&#39; alerts.
+         * @param value The threshold for &#39;threshold&#39; alerts, or the percentage change for &#39;relative&#39; alerts. &#39;0&#39; is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for &#39;anomaly_rrcf&#39; alerts. An alert on a table chart compares the number of rows the table returns, never the values in them.
          * 
          * @return builder
          * 
@@ -1532,7 +1532,7 @@ public final class AlertArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param value The threshold for &#39;threshold&#39; alerts, or the percentage change for &#39;relative&#39; alerts. &#39;0&#39; is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for &#39;anomaly_rrcf&#39; alerts.
+         * @param value The threshold for &#39;threshold&#39; alerts, or the percentage change for &#39;relative&#39; alerts. &#39;0&#39; is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for &#39;anomaly_rrcf&#39; alerts. An alert on a table chart compares the number of rows the table returns, never the values in them.
          * 
          * @return builder
          * 

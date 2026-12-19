@@ -192,7 +192,7 @@ namespace Pulumi.BetterStack
         public Output<string?> IncidentName { get; private set; } = null!;
 
         /// <summary>
-        /// Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
+        /// Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. An alert on a table chart always starts one incident for the whole table. Defaults to false.
         /// </summary>
         [Output("incidentPerSeries")]
         public Output<bool> IncidentPerSeries { get; private set; } = null!;
@@ -252,13 +252,13 @@ namespace Pulumi.BetterStack
         public Output<int> RecoveryPeriod { get; private set; } = null!;
 
         /// <summary>
-        /// The series the alert is limited to. An empty list means every series. Can't be combined with `SeriesNamesExcept`. Setting either one replaces both.
+        /// The series the alert is limited to. An empty list means every series. Can't be combined with `SeriesNamesExcept`. Setting either one replaces both. Alerts on table charts ignore `SeriesNames`, so filter the rows in the chart's SQL instead.
         /// </summary>
         [Output("seriesNames")]
         public Output<ImmutableArray<string>> SeriesNames { get; private set; } = null!;
 
         /// <summary>
-        /// The series the alert ignores while it watches every other series. Can't be combined with `SeriesNames`, so it's empty when `SeriesNames` is used. Setting either one replaces both.
+        /// The series the alert ignores while it watches every other series. Can't be combined with `SeriesNames`, so it's empty when `SeriesNames` is used. Setting either one replaces both. Alerts on table charts ignore `SeriesNamesExcept`.
         /// </summary>
         [Output("seriesNamesExcept")]
         public Output<ImmutableArray<string>> SeriesNamesExcept { get; private set; } = null!;
@@ -318,7 +318,7 @@ namespace Pulumi.BetterStack
         public Output<string> Url { get; private set; } = null!;
 
         /// <summary>
-        /// The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `StringValue`. Creating a threshold or relative alert needs `Value` or `StringValue`. Left out for 'anomaly_rrcf' alerts.
+        /// The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `StringValue`. Creating a threshold or relative alert needs `Value` or `StringValue`. Left out for 'anomaly_rrcf' alerts. An alert on a table chart compares the number of rows the table returns, never the values in them.
         /// </summary>
         [Output("value")]
         public Output<double?> Value { get; private set; } = null!;
@@ -485,7 +485,7 @@ namespace Pulumi.BetterStack
         public Input<string>? IncidentName { get; set; }
 
         /// <summary>
-        /// Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
+        /// Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. An alert on a table chart always starts one incident for the whole table. Defaults to false.
         /// </summary>
         [Input("incidentPerSeries")]
         public Input<bool>? IncidentPerSeries { get; set; }
@@ -548,7 +548,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _seriesNames;
 
         /// <summary>
-        /// The series the alert is limited to. An empty list means every series. Can't be combined with `SeriesNamesExcept`. Setting either one replaces both.
+        /// The series the alert is limited to. An empty list means every series. Can't be combined with `SeriesNamesExcept`. Setting either one replaces both. Alerts on table charts ignore `SeriesNames`, so filter the rows in the chart's SQL instead.
         /// </summary>
         public InputList<string> SeriesNames
         {
@@ -560,7 +560,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _seriesNamesExcept;
 
         /// <summary>
-        /// The series the alert ignores while it watches every other series. Can't be combined with `SeriesNames`, so it's empty when `SeriesNames` is used. Setting either one replaces both.
+        /// The series the alert ignores while it watches every other series. Can't be combined with `SeriesNames`, so it's empty when `SeriesNames` is used. Setting either one replaces both. Alerts on table charts ignore `SeriesNamesExcept`.
         /// </summary>
         public InputList<string> SeriesNamesExcept
         {
@@ -617,7 +617,7 @@ namespace Pulumi.BetterStack
         public Input<string>? TeamId { get; set; }
 
         /// <summary>
-        /// The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `StringValue`. Creating a threshold or relative alert needs `Value` or `StringValue`. Left out for 'anomaly_rrcf' alerts.
+        /// The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `StringValue`. Creating a threshold or relative alert needs `Value` or `StringValue`. Left out for 'anomaly_rrcf' alerts. An alert on a table chart compares the number of rows the table returns, never the values in them.
         /// </summary>
         [Input("value")]
         public Input<double>? Value { get; set; }
@@ -757,7 +757,7 @@ namespace Pulumi.BetterStack
         public Input<string>? IncidentName { get; set; }
 
         /// <summary>
-        /// Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
+        /// Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. An alert on a table chart always starts one incident for the whole table. Defaults to false.
         /// </summary>
         [Input("incidentPerSeries")]
         public Input<bool>? IncidentPerSeries { get; set; }
@@ -826,7 +826,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _seriesNames;
 
         /// <summary>
-        /// The series the alert is limited to. An empty list means every series. Can't be combined with `SeriesNamesExcept`. Setting either one replaces both.
+        /// The series the alert is limited to. An empty list means every series. Can't be combined with `SeriesNamesExcept`. Setting either one replaces both. Alerts on table charts ignore `SeriesNames`, so filter the rows in the chart's SQL instead.
         /// </summary>
         public InputList<string> SeriesNames
         {
@@ -838,7 +838,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _seriesNamesExcept;
 
         /// <summary>
-        /// The series the alert ignores while it watches every other series. Can't be combined with `SeriesNames`, so it's empty when `SeriesNames` is used. Setting either one replaces both.
+        /// The series the alert ignores while it watches every other series. Can't be combined with `SeriesNames`, so it's empty when `SeriesNames` is used. Setting either one replaces both. Alerts on table charts ignore `SeriesNamesExcept`.
         /// </summary>
         public InputList<string> SeriesNamesExcept
         {
@@ -907,7 +907,7 @@ namespace Pulumi.BetterStack
         public Input<string>? Url { get; set; }
 
         /// <summary>
-        /// The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `StringValue`. Creating a threshold or relative alert needs `Value` or `StringValue`. Left out for 'anomaly_rrcf' alerts.
+        /// The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `StringValue`. Creating a threshold or relative alert needs `Value` or `StringValue`. Left out for 'anomaly_rrcf' alerts. An alert on a table chart compares the number of rows the table returns, never the values in them.
         /// </summary>
         [Input("value")]
         public Input<double>? Value { get; set; }

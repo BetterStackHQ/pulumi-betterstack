@@ -1,5 +1,5 @@
 {
-    "version": "3.1.15",
+    "version": "3.1.18",
     "name": "betterstack",
     "displayName": "Better Stack",
     "description": "A Pulumi package for managing Cloud, errors, incidents and telemetry resources in Better Stack.",
@@ -23687,7 +23687,7 @@
                 },
                 "incidentPerSeries": {
                     "type": "boolean",
-                    "description": "Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.\n"
+                    "description": "Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. An alert on a table chart always starts one incident for the whole table. Defaults to false.\n"
                 },
                 "metadata": {
                     "type": "object",
@@ -23736,14 +23736,14 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "The series the alert is limited to. An empty list means every series. Can't be combined with \u003cspan pulumi-lang-nodejs=\"`seriesNamesExcept`\" pulumi-lang-dotnet=\"`SeriesNamesExcept`\" pulumi-lang-go=\"`seriesNamesExcept`\" pulumi-lang-python=\"`series_names_except`\" pulumi-lang-yaml=\"`seriesNamesExcept`\" pulumi-lang-java=\"`seriesNamesExcept`\" pulumi-lang-hcl=\"`series_names_except`\"\u003e`seriesNamesExcept`\u003c/span\u003e. Setting either one replaces both.\n"
+                    "description": "The series the alert is limited to. An empty list means every series. Can't be combined with \u003cspan pulumi-lang-nodejs=\"`seriesNamesExcept`\" pulumi-lang-dotnet=\"`SeriesNamesExcept`\" pulumi-lang-go=\"`seriesNamesExcept`\" pulumi-lang-python=\"`series_names_except`\" pulumi-lang-yaml=\"`seriesNamesExcept`\" pulumi-lang-java=\"`seriesNamesExcept`\" pulumi-lang-hcl=\"`series_names_except`\"\u003e`seriesNamesExcept`\u003c/span\u003e. Setting either one replaces both. Alerts on table charts ignore \u003cspan pulumi-lang-nodejs=\"`seriesNames`\" pulumi-lang-dotnet=\"`SeriesNames`\" pulumi-lang-go=\"`seriesNames`\" pulumi-lang-python=\"`series_names`\" pulumi-lang-yaml=\"`seriesNames`\" pulumi-lang-java=\"`seriesNames`\" pulumi-lang-hcl=\"`series_names`\"\u003e`seriesNames`\u003c/span\u003e, so filter the rows in the chart's SQL instead.\n"
                 },
                 "seriesNamesExcept": {
                     "type": "array",
                     "items": {
                         "type": "string"
                     },
-                    "description": "The series the alert ignores while it watches every other series. Can't be combined with \u003cspan pulumi-lang-nodejs=\"`seriesNames`\" pulumi-lang-dotnet=\"`SeriesNames`\" pulumi-lang-go=\"`seriesNames`\" pulumi-lang-python=\"`series_names`\" pulumi-lang-yaml=\"`seriesNames`\" pulumi-lang-java=\"`seriesNames`\" pulumi-lang-hcl=\"`series_names`\"\u003e`seriesNames`\u003c/span\u003e, so it's empty when \u003cspan pulumi-lang-nodejs=\"`seriesNames`\" pulumi-lang-dotnet=\"`SeriesNames`\" pulumi-lang-go=\"`seriesNames`\" pulumi-lang-python=\"`series_names`\" pulumi-lang-yaml=\"`seriesNames`\" pulumi-lang-java=\"`seriesNames`\" pulumi-lang-hcl=\"`series_names`\"\u003e`seriesNames`\u003c/span\u003e is used. Setting either one replaces both.\n"
+                    "description": "The series the alert ignores while it watches every other series. Can't be combined with \u003cspan pulumi-lang-nodejs=\"`seriesNames`\" pulumi-lang-dotnet=\"`SeriesNames`\" pulumi-lang-go=\"`seriesNames`\" pulumi-lang-python=\"`series_names`\" pulumi-lang-yaml=\"`seriesNames`\" pulumi-lang-java=\"`seriesNames`\" pulumi-lang-hcl=\"`series_names`\"\u003e`seriesNames`\u003c/span\u003e, so it's empty when \u003cspan pulumi-lang-nodejs=\"`seriesNames`\" pulumi-lang-dotnet=\"`SeriesNames`\" pulumi-lang-go=\"`seriesNames`\" pulumi-lang-python=\"`series_names`\" pulumi-lang-yaml=\"`seriesNames`\" pulumi-lang-java=\"`seriesNames`\" pulumi-lang-hcl=\"`series_names`\"\u003e`seriesNames`\u003c/span\u003e is used. Setting either one replaces both. Alerts on table charts ignore \u003cspan pulumi-lang-nodejs=\"`seriesNamesExcept`\" pulumi-lang-dotnet=\"`SeriesNamesExcept`\" pulumi-lang-go=\"`seriesNamesExcept`\" pulumi-lang-python=\"`series_names_except`\" pulumi-lang-yaml=\"`seriesNamesExcept`\" pulumi-lang-java=\"`seriesNamesExcept`\" pulumi-lang-hcl=\"`series_names_except`\"\u003e`seriesNamesExcept`\u003c/span\u003e.\n"
                 },
                 "shownInterval": {
                     "type": "integer",
@@ -23786,7 +23786,7 @@
                 },
                 "value": {
                     "type": "number",
-                    "description": "The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares \u003cspan pulumi-lang-nodejs=\"`stringValue`\" pulumi-lang-dotnet=\"`StringValue`\" pulumi-lang-go=\"`stringValue`\" pulumi-lang-python=\"`string_value`\" pulumi-lang-yaml=\"`stringValue`\" pulumi-lang-java=\"`stringValue`\" pulumi-lang-hcl=\"`string_value`\"\u003e`stringValue`\u003c/span\u003e. Creating a threshold or relative alert needs \u003cspan pulumi-lang-nodejs=\"`value`\" pulumi-lang-dotnet=\"`Value`\" pulumi-lang-go=\"`value`\" pulumi-lang-python=\"`value`\" pulumi-lang-yaml=\"`value`\" pulumi-lang-java=\"`value`\" pulumi-lang-hcl=\"`value`\"\u003e`value`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`stringValue`\" pulumi-lang-dotnet=\"`StringValue`\" pulumi-lang-go=\"`stringValue`\" pulumi-lang-python=\"`string_value`\" pulumi-lang-yaml=\"`stringValue`\" pulumi-lang-java=\"`stringValue`\" pulumi-lang-hcl=\"`string_value`\"\u003e`stringValue`\u003c/span\u003e. Left out for 'anomaly_rrcf' alerts.\n"
+                    "description": "The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares \u003cspan pulumi-lang-nodejs=\"`stringValue`\" pulumi-lang-dotnet=\"`StringValue`\" pulumi-lang-go=\"`stringValue`\" pulumi-lang-python=\"`string_value`\" pulumi-lang-yaml=\"`stringValue`\" pulumi-lang-java=\"`stringValue`\" pulumi-lang-hcl=\"`string_value`\"\u003e`stringValue`\u003c/span\u003e. Creating a threshold or relative alert needs \u003cspan pulumi-lang-nodejs=\"`value`\" pulumi-lang-dotnet=\"`Value`\" pulumi-lang-go=\"`value`\" pulumi-lang-python=\"`value`\" pulumi-lang-yaml=\"`value`\" pulumi-lang-java=\"`value`\" pulumi-lang-hcl=\"`value`\"\u003e`value`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`stringValue`\" pulumi-lang-dotnet=\"`StringValue`\" pulumi-lang-go=\"`stringValue`\" pulumi-lang-python=\"`string_value`\" pulumi-lang-yaml=\"`stringValue`\" pulumi-lang-java=\"`stringValue`\" pulumi-lang-hcl=\"`string_value`\"\u003e`stringValue`\u003c/span\u003e. Left out for 'anomaly_rrcf' alerts. An alert on a table chart compares the number of rows the table returns, never the values in them.\n"
                 },
                 "variableValues": {
                     "type": "array",
@@ -23923,7 +23923,7 @@
                 },
                 "incidentPerSeries": {
                     "type": "boolean",
-                    "description": "Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.\n"
+                    "description": "Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. An alert on a table chart always starts one incident for the whole table. Defaults to false.\n"
                 },
                 "metadata": {
                     "type": "object",
@@ -23986,14 +23986,14 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "The series the alert is limited to. An empty list means every series. Can't be combined with \u003cspan pulumi-lang-nodejs=\"`seriesNamesExcept`\" pulumi-lang-dotnet=\"`SeriesNamesExcept`\" pulumi-lang-go=\"`seriesNamesExcept`\" pulumi-lang-python=\"`series_names_except`\" pulumi-lang-yaml=\"`seriesNamesExcept`\" pulumi-lang-java=\"`seriesNamesExcept`\" pulumi-lang-hcl=\"`series_names_except`\"\u003e`seriesNamesExcept`\u003c/span\u003e. Setting either one replaces both.\n"
+                    "description": "The series the alert is limited to. An empty list means every series. Can't be combined with \u003cspan pulumi-lang-nodejs=\"`seriesNamesExcept`\" pulumi-lang-dotnet=\"`SeriesNamesExcept`\" pulumi-lang-go=\"`seriesNamesExcept`\" pulumi-lang-python=\"`series_names_except`\" pulumi-lang-yaml=\"`seriesNamesExcept`\" pulumi-lang-java=\"`seriesNamesExcept`\" pulumi-lang-hcl=\"`series_names_except`\"\u003e`seriesNamesExcept`\u003c/span\u003e. Setting either one replaces both. Alerts on table charts ignore \u003cspan pulumi-lang-nodejs=\"`seriesNames`\" pulumi-lang-dotnet=\"`SeriesNames`\" pulumi-lang-go=\"`seriesNames`\" pulumi-lang-python=\"`series_names`\" pulumi-lang-yaml=\"`seriesNames`\" pulumi-lang-java=\"`seriesNames`\" pulumi-lang-hcl=\"`series_names`\"\u003e`seriesNames`\u003c/span\u003e, so filter the rows in the chart's SQL instead.\n"
                 },
                 "seriesNamesExcept": {
                     "type": "array",
                     "items": {
                         "type": "string"
                     },
-                    "description": "The series the alert ignores while it watches every other series. Can't be combined with \u003cspan pulumi-lang-nodejs=\"`seriesNames`\" pulumi-lang-dotnet=\"`SeriesNames`\" pulumi-lang-go=\"`seriesNames`\" pulumi-lang-python=\"`series_names`\" pulumi-lang-yaml=\"`seriesNames`\" pulumi-lang-java=\"`seriesNames`\" pulumi-lang-hcl=\"`series_names`\"\u003e`seriesNames`\u003c/span\u003e, so it's empty when \u003cspan pulumi-lang-nodejs=\"`seriesNames`\" pulumi-lang-dotnet=\"`SeriesNames`\" pulumi-lang-go=\"`seriesNames`\" pulumi-lang-python=\"`series_names`\" pulumi-lang-yaml=\"`seriesNames`\" pulumi-lang-java=\"`seriesNames`\" pulumi-lang-hcl=\"`series_names`\"\u003e`seriesNames`\u003c/span\u003e is used. Setting either one replaces both.\n"
+                    "description": "The series the alert ignores while it watches every other series. Can't be combined with \u003cspan pulumi-lang-nodejs=\"`seriesNames`\" pulumi-lang-dotnet=\"`SeriesNames`\" pulumi-lang-go=\"`seriesNames`\" pulumi-lang-python=\"`series_names`\" pulumi-lang-yaml=\"`seriesNames`\" pulumi-lang-java=\"`seriesNames`\" pulumi-lang-hcl=\"`series_names`\"\u003e`seriesNames`\u003c/span\u003e, so it's empty when \u003cspan pulumi-lang-nodejs=\"`seriesNames`\" pulumi-lang-dotnet=\"`SeriesNames`\" pulumi-lang-go=\"`seriesNames`\" pulumi-lang-python=\"`series_names`\" pulumi-lang-yaml=\"`seriesNames`\" pulumi-lang-java=\"`seriesNames`\" pulumi-lang-hcl=\"`series_names`\"\u003e`seriesNames`\u003c/span\u003e is used. Setting either one replaces both. Alerts on table charts ignore \u003cspan pulumi-lang-nodejs=\"`seriesNamesExcept`\" pulumi-lang-dotnet=\"`SeriesNamesExcept`\" pulumi-lang-go=\"`seriesNamesExcept`\" pulumi-lang-python=\"`series_names_except`\" pulumi-lang-yaml=\"`seriesNamesExcept`\" pulumi-lang-java=\"`seriesNamesExcept`\" pulumi-lang-hcl=\"`series_names_except`\"\u003e`seriesNamesExcept`\u003c/span\u003e.\n"
                 },
                 "shownInterval": {
                     "type": "integer",
@@ -24037,7 +24037,7 @@
                 },
                 "value": {
                     "type": "number",
-                    "description": "The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares \u003cspan pulumi-lang-nodejs=\"`stringValue`\" pulumi-lang-dotnet=\"`StringValue`\" pulumi-lang-go=\"`stringValue`\" pulumi-lang-python=\"`string_value`\" pulumi-lang-yaml=\"`stringValue`\" pulumi-lang-java=\"`stringValue`\" pulumi-lang-hcl=\"`string_value`\"\u003e`stringValue`\u003c/span\u003e. Creating a threshold or relative alert needs \u003cspan pulumi-lang-nodejs=\"`value`\" pulumi-lang-dotnet=\"`Value`\" pulumi-lang-go=\"`value`\" pulumi-lang-python=\"`value`\" pulumi-lang-yaml=\"`value`\" pulumi-lang-java=\"`value`\" pulumi-lang-hcl=\"`value`\"\u003e`value`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`stringValue`\" pulumi-lang-dotnet=\"`StringValue`\" pulumi-lang-go=\"`stringValue`\" pulumi-lang-python=\"`string_value`\" pulumi-lang-yaml=\"`stringValue`\" pulumi-lang-java=\"`stringValue`\" pulumi-lang-hcl=\"`string_value`\"\u003e`stringValue`\u003c/span\u003e. Left out for 'anomaly_rrcf' alerts.\n"
+                    "description": "The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares \u003cspan pulumi-lang-nodejs=\"`stringValue`\" pulumi-lang-dotnet=\"`StringValue`\" pulumi-lang-go=\"`stringValue`\" pulumi-lang-python=\"`string_value`\" pulumi-lang-yaml=\"`stringValue`\" pulumi-lang-java=\"`stringValue`\" pulumi-lang-hcl=\"`string_value`\"\u003e`stringValue`\u003c/span\u003e. Creating a threshold or relative alert needs \u003cspan pulumi-lang-nodejs=\"`value`\" pulumi-lang-dotnet=\"`Value`\" pulumi-lang-go=\"`value`\" pulumi-lang-python=\"`value`\" pulumi-lang-yaml=\"`value`\" pulumi-lang-java=\"`value`\" pulumi-lang-hcl=\"`value`\"\u003e`value`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`stringValue`\" pulumi-lang-dotnet=\"`StringValue`\" pulumi-lang-go=\"`stringValue`\" pulumi-lang-python=\"`string_value`\" pulumi-lang-yaml=\"`stringValue`\" pulumi-lang-java=\"`stringValue`\" pulumi-lang-hcl=\"`string_value`\"\u003e`stringValue`\u003c/span\u003e. Left out for 'anomaly_rrcf' alerts. An alert on a table chart compares the number of rows the table returns, never the values in them.\n"
                 },
                 "variableValues": {
                     "type": "array",
@@ -24149,7 +24149,7 @@
                     },
                     "incidentPerSeries": {
                         "type": "boolean",
-                        "description": "Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.\n"
+                        "description": "Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. An alert on a table chart always starts one incident for the whole table. Defaults to false.\n"
                     },
                     "metadata": {
                         "type": "object",
@@ -24216,14 +24216,14 @@
                         "items": {
                             "type": "string"
                         },
-                        "description": "The series the alert is limited to. An empty list means every series. Can't be combined with \u003cspan pulumi-lang-nodejs=\"`seriesNamesExcept`\" pulumi-lang-dotnet=\"`SeriesNamesExcept`\" pulumi-lang-go=\"`seriesNamesExcept`\" pulumi-lang-python=\"`series_names_except`\" pulumi-lang-yaml=\"`seriesNamesExcept`\" pulumi-lang-java=\"`seriesNamesExcept`\" pulumi-lang-hcl=\"`series_names_except`\"\u003e`seriesNamesExcept`\u003c/span\u003e. Setting either one replaces both.\n"
+                        "description": "The series the alert is limited to. An empty list means every series. Can't be combined with \u003cspan pulumi-lang-nodejs=\"`seriesNamesExcept`\" pulumi-lang-dotnet=\"`SeriesNamesExcept`\" pulumi-lang-go=\"`seriesNamesExcept`\" pulumi-lang-python=\"`series_names_except`\" pulumi-lang-yaml=\"`seriesNamesExcept`\" pulumi-lang-java=\"`seriesNamesExcept`\" pulumi-lang-hcl=\"`series_names_except`\"\u003e`seriesNamesExcept`\u003c/span\u003e. Setting either one replaces both. Alerts on table charts ignore \u003cspan pulumi-lang-nodejs=\"`seriesNames`\" pulumi-lang-dotnet=\"`SeriesNames`\" pulumi-lang-go=\"`seriesNames`\" pulumi-lang-python=\"`series_names`\" pulumi-lang-yaml=\"`seriesNames`\" pulumi-lang-java=\"`seriesNames`\" pulumi-lang-hcl=\"`series_names`\"\u003e`seriesNames`\u003c/span\u003e, so filter the rows in the chart's SQL instead.\n"
                     },
                     "seriesNamesExcept": {
                         "type": "array",
                         "items": {
                             "type": "string"
                         },
-                        "description": "The series the alert ignores while it watches every other series. Can't be combined with \u003cspan pulumi-lang-nodejs=\"`seriesNames`\" pulumi-lang-dotnet=\"`SeriesNames`\" pulumi-lang-go=\"`seriesNames`\" pulumi-lang-python=\"`series_names`\" pulumi-lang-yaml=\"`seriesNames`\" pulumi-lang-java=\"`seriesNames`\" pulumi-lang-hcl=\"`series_names`\"\u003e`seriesNames`\u003c/span\u003e, so it's empty when \u003cspan pulumi-lang-nodejs=\"`seriesNames`\" pulumi-lang-dotnet=\"`SeriesNames`\" pulumi-lang-go=\"`seriesNames`\" pulumi-lang-python=\"`series_names`\" pulumi-lang-yaml=\"`seriesNames`\" pulumi-lang-java=\"`seriesNames`\" pulumi-lang-hcl=\"`series_names`\"\u003e`seriesNames`\u003c/span\u003e is used. Setting either one replaces both.\n"
+                        "description": "The series the alert ignores while it watches every other series. Can't be combined with \u003cspan pulumi-lang-nodejs=\"`seriesNames`\" pulumi-lang-dotnet=\"`SeriesNames`\" pulumi-lang-go=\"`seriesNames`\" pulumi-lang-python=\"`series_names`\" pulumi-lang-yaml=\"`seriesNames`\" pulumi-lang-java=\"`seriesNames`\" pulumi-lang-hcl=\"`series_names`\"\u003e`seriesNames`\u003c/span\u003e, so it's empty when \u003cspan pulumi-lang-nodejs=\"`seriesNames`\" pulumi-lang-dotnet=\"`SeriesNames`\" pulumi-lang-go=\"`seriesNames`\" pulumi-lang-python=\"`series_names`\" pulumi-lang-yaml=\"`seriesNames`\" pulumi-lang-java=\"`seriesNames`\" pulumi-lang-hcl=\"`series_names`\"\u003e`seriesNames`\u003c/span\u003e is used. Setting either one replaces both. Alerts on table charts ignore \u003cspan pulumi-lang-nodejs=\"`seriesNamesExcept`\" pulumi-lang-dotnet=\"`SeriesNamesExcept`\" pulumi-lang-go=\"`seriesNamesExcept`\" pulumi-lang-python=\"`series_names_except`\" pulumi-lang-yaml=\"`seriesNamesExcept`\" pulumi-lang-java=\"`seriesNamesExcept`\" pulumi-lang-hcl=\"`series_names_except`\"\u003e`seriesNamesExcept`\u003c/span\u003e.\n"
                     },
                     "shownInterval": {
                         "type": "integer",
@@ -24275,7 +24275,7 @@
                     },
                     "value": {
                         "type": "number",
-                        "description": "The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares \u003cspan pulumi-lang-nodejs=\"`stringValue`\" pulumi-lang-dotnet=\"`StringValue`\" pulumi-lang-go=\"`stringValue`\" pulumi-lang-python=\"`string_value`\" pulumi-lang-yaml=\"`stringValue`\" pulumi-lang-java=\"`stringValue`\" pulumi-lang-hcl=\"`string_value`\"\u003e`stringValue`\u003c/span\u003e. Creating a threshold or relative alert needs \u003cspan pulumi-lang-nodejs=\"`value`\" pulumi-lang-dotnet=\"`Value`\" pulumi-lang-go=\"`value`\" pulumi-lang-python=\"`value`\" pulumi-lang-yaml=\"`value`\" pulumi-lang-java=\"`value`\" pulumi-lang-hcl=\"`value`\"\u003e`value`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`stringValue`\" pulumi-lang-dotnet=\"`StringValue`\" pulumi-lang-go=\"`stringValue`\" pulumi-lang-python=\"`string_value`\" pulumi-lang-yaml=\"`stringValue`\" pulumi-lang-java=\"`stringValue`\" pulumi-lang-hcl=\"`string_value`\"\u003e`stringValue`\u003c/span\u003e. Left out for 'anomaly_rrcf' alerts.\n"
+                        "description": "The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares \u003cspan pulumi-lang-nodejs=\"`stringValue`\" pulumi-lang-dotnet=\"`StringValue`\" pulumi-lang-go=\"`stringValue`\" pulumi-lang-python=\"`string_value`\" pulumi-lang-yaml=\"`stringValue`\" pulumi-lang-java=\"`stringValue`\" pulumi-lang-hcl=\"`string_value`\"\u003e`stringValue`\u003c/span\u003e. Creating a threshold or relative alert needs \u003cspan pulumi-lang-nodejs=\"`value`\" pulumi-lang-dotnet=\"`Value`\" pulumi-lang-go=\"`value`\" pulumi-lang-python=\"`value`\" pulumi-lang-yaml=\"`value`\" pulumi-lang-java=\"`value`\" pulumi-lang-hcl=\"`value`\"\u003e`value`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`stringValue`\" pulumi-lang-dotnet=\"`StringValue`\" pulumi-lang-go=\"`stringValue`\" pulumi-lang-python=\"`string_value`\" pulumi-lang-yaml=\"`stringValue`\" pulumi-lang-java=\"`stringValue`\" pulumi-lang-hcl=\"`string_value`\"\u003e`stringValue`\u003c/span\u003e. Left out for 'anomaly_rrcf' alerts. An alert on a table chart compares the number of rows the table returns, never the values in them.\n"
                     },
                     "variableValues": {
                         "type": "array",

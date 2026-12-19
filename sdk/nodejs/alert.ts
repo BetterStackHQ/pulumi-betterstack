@@ -171,7 +171,7 @@ export class Alert extends pulumi.CustomResource {
      */
     declare public readonly incidentName: pulumi.Output<string | undefined>;
     /**
-     * Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
+     * Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. An alert on a table chart always starts one incident for the whole table. Defaults to false.
      */
     declare public readonly incidentPerSeries: pulumi.Output<boolean>;
     /**
@@ -211,11 +211,11 @@ export class Alert extends pulumi.CustomResource {
      */
     declare public readonly recoveryPeriod: pulumi.Output<number>;
     /**
-     * The series the alert is limited to. An empty list means every series. Can't be combined with `seriesNamesExcept`. Setting either one replaces both.
+     * The series the alert is limited to. An empty list means every series. Can't be combined with `seriesNamesExcept`. Setting either one replaces both. Alerts on table charts ignore `seriesNames`, so filter the rows in the chart's SQL instead.
      */
     declare public readonly seriesNames: pulumi.Output<string[]>;
     /**
-     * The series the alert ignores while it watches every other series. Can't be combined with `seriesNames`, so it's empty when `seriesNames` is used. Setting either one replaces both.
+     * The series the alert ignores while it watches every other series. Can't be combined with `seriesNames`, so it's empty when `seriesNames` is used. Setting either one replaces both. Alerts on table charts ignore `seriesNamesExcept`.
      */
     declare public readonly seriesNamesExcept: pulumi.Output<string[]>;
     /**
@@ -255,7 +255,7 @@ export class Alert extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly url: pulumi.Output<string>;
     /**
-     * The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for 'anomaly_rrcf' alerts.
+     * The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for 'anomaly_rrcf' alerts. An alert on a table chart compares the number of rows the table returns, never the values in them.
      */
     declare public readonly value: pulumi.Output<number | undefined>;
     /**
@@ -449,7 +449,7 @@ export interface AlertState {
      */
     incidentName?: pulumi.Input<string | undefined>;
     /**
-     * Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
+     * Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. An alert on a table chart always starts one incident for the whole table. Defaults to false.
      */
     incidentPerSeries?: pulumi.Input<boolean | undefined>;
     /**
@@ -489,11 +489,11 @@ export interface AlertState {
      */
     recoveryPeriod?: pulumi.Input<number | undefined>;
     /**
-     * The series the alert is limited to. An empty list means every series. Can't be combined with `seriesNamesExcept`. Setting either one replaces both.
+     * The series the alert is limited to. An empty list means every series. Can't be combined with `seriesNamesExcept`. Setting either one replaces both. Alerts on table charts ignore `seriesNames`, so filter the rows in the chart's SQL instead.
      */
     seriesNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The series the alert ignores while it watches every other series. Can't be combined with `seriesNames`, so it's empty when `seriesNames` is used. Setting either one replaces both.
+     * The series the alert ignores while it watches every other series. Can't be combined with `seriesNames`, so it's empty when `seriesNames` is used. Setting either one replaces both. Alerts on table charts ignore `seriesNamesExcept`.
      */
     seriesNamesExcept?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -533,7 +533,7 @@ export interface AlertState {
      */
     url?: pulumi.Input<string | undefined>;
     /**
-     * The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for 'anomaly_rrcf' alerts.
+     * The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for 'anomaly_rrcf' alerts. An alert on a table chart compares the number of rows the table returns, never the values in them.
      */
     value?: pulumi.Input<number | undefined>;
     /**
@@ -615,7 +615,7 @@ export interface AlertArgs {
      */
     incidentName?: pulumi.Input<string | undefined>;
     /**
-     * Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. Defaults to false.
+     * Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. An alert on a table chart always starts one incident for the whole table. Defaults to false.
      */
     incidentPerSeries?: pulumi.Input<boolean | undefined>;
     /**
@@ -651,11 +651,11 @@ export interface AlertArgs {
      */
     recoveryPeriod?: pulumi.Input<number | undefined>;
     /**
-     * The series the alert is limited to. An empty list means every series. Can't be combined with `seriesNamesExcept`. Setting either one replaces both.
+     * The series the alert is limited to. An empty list means every series. Can't be combined with `seriesNamesExcept`. Setting either one replaces both. Alerts on table charts ignore `seriesNames`, so filter the rows in the chart's SQL instead.
      */
     seriesNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The series the alert ignores while it watches every other series. Can't be combined with `seriesNames`, so it's empty when `seriesNames` is used. Setting either one replaces both.
+     * The series the alert ignores while it watches every other series. Can't be combined with `seriesNames`, so it's empty when `seriesNames` is used. Setting either one replaces both. Alerts on table charts ignore `seriesNamesExcept`.
      */
     seriesNamesExcept?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -687,7 +687,7 @@ export interface AlertArgs {
      */
     teamId?: pulumi.Input<string | undefined>;
     /**
-     * The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for 'anomaly_rrcf' alerts.
+     * The threshold for 'threshold' alerts, or the percentage change for 'relative' alerts. '0' is a valid value. null when the alert compares `stringValue`. Creating a threshold or relative alert needs `value` or `stringValue`. Left out for 'anomaly_rrcf' alerts. An alert on a table chart compares the number of rows the table returns, never the values in them.
      */
     value?: pulumi.Input<number | undefined>;
     /**
