@@ -113,14 +113,14 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+     * The IDs of the firewalls attached to the workers.
      * 
      */
     @Import(name="firewallIds")
     private @Nullable Output<List<String>> firewallIds;
 
     /**
-     * @return The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+     * @return The IDs of the firewalls attached to the workers.
      * 
      */
     public Optional<Output<List<String>>> firewallIds() {
@@ -188,14 +188,14 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster&#39;s team.
+     * The IDs of the private networks attached to the cluster. Must be networks of the cluster&#39;s team.
      * 
      */
     @Import(name="networkIds")
     private @Nullable Output<List<String>> networkIds;
 
     /**
-     * @return The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster&#39;s team.
+     * @return The IDs of the private networks attached to the cluster. Must be networks of the cluster&#39;s team.
      * 
      */
     public Optional<Output<List<String>>> networkIds() {
@@ -560,7 +560,7 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param firewallIds The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+         * @param firewallIds The IDs of the firewalls attached to the workers.
          * 
          * @return builder
          * 
@@ -571,7 +571,7 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param firewallIds The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+         * @param firewallIds The IDs of the firewalls attached to the workers.
          * 
          * @return builder
          * 
@@ -581,7 +581,7 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param firewallIds The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+         * @param firewallIds The IDs of the firewalls attached to the workers.
          * 
          * @return builder
          * 
@@ -675,7 +675,7 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param networkIds The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster&#39;s team.
+         * @param networkIds The IDs of the private networks attached to the cluster. Must be networks of the cluster&#39;s team.
          * 
          * @return builder
          * 
@@ -686,7 +686,7 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param networkIds The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster&#39;s team.
+         * @param networkIds The IDs of the private networks attached to the cluster. Must be networks of the cluster&#39;s team.
          * 
          * @return builder
          * 
@@ -696,7 +696,7 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param networkIds The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster&#39;s team.
+         * @param networkIds The IDs of the private networks attached to the cluster. Must be networks of the cluster&#39;s team.
          * 
          * @return builder
          * 

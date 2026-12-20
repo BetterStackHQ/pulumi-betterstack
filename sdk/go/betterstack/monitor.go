@@ -271,10 +271,14 @@ func NewMonitor(ctx *pulumi.Context,
 	if args.EnvironmentVariables != nil {
 		args.EnvironmentVariables = pulumi.ToSecret(args.EnvironmentVariables).(pulumi.StringMapInput)
 	}
+	if args.ProxyHost != nil {
+		args.ProxyHost = pulumi.ToSecret(args.ProxyHost).(pulumi.StringPtrInput)
+	}
 	secrets := pulumi.AdditionalSecretOutputs([]string{
 		"authPassword",
 		"authUsername",
 		"environmentVariables",
+		"proxyHost",
 	})
 	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)

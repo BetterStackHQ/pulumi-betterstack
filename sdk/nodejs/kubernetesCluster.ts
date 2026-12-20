@@ -98,7 +98,7 @@ export class KubernetesCluster extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly endpoint: pulumi.Output<outputs.KubernetesClusterEndpoint>;
     /**
-     * The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+     * The IDs of the firewalls attached to the workers.
      */
     declare public readonly firewallIds: pulumi.Output<string[]>;
     /**
@@ -118,7 +118,7 @@ export class KubernetesCluster extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
+     * The IDs of the private networks attached to the cluster. Must be networks of the cluster's team.
      */
     declare public readonly networkIds: pulumi.Output<string[]>;
     /**
@@ -265,7 +265,7 @@ export interface KubernetesClusterState {
      */
     endpoint?: pulumi.Input<inputs.KubernetesClusterEndpoint | undefined>;
     /**
-     * The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+     * The IDs of the firewalls attached to the workers.
      */
     firewallIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -285,7 +285,7 @@ export interface KubernetesClusterState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
+     * The IDs of the private networks attached to the cluster. Must be networks of the cluster's team.
      */
     networkIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -347,7 +347,7 @@ export interface KubernetesClusterArgs {
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+     * The IDs of the firewalls attached to the workers.
      */
     firewallIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -359,7 +359,7 @@ export interface KubernetesClusterArgs {
      */
     name: pulumi.Input<string>;
     /**
-     * The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
+     * The IDs of the private networks attached to the cluster. Must be networks of the cluster's team.
      */
     networkIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

@@ -1978,7 +1978,7 @@ class Monitor(pulumi.CustomResource):
             __props__.__dict__["playwright_script"] = playwright_script
             __props__.__dict__["port"] = port
             __props__.__dict__["pronounceable_name"] = pronounceable_name
-            __props__.__dict__["proxy_host"] = proxy_host
+            __props__.__dict__["proxy_host"] = None if proxy_host is None else pulumi.Output.secret(proxy_host)
             __props__.__dict__["proxy_port"] = proxy_port
             __props__.__dict__["push"] = push
             __props__.__dict__["recovery_period"] = recovery_period
@@ -2005,7 +2005,7 @@ class Monitor(pulumi.CustomResource):
             __props__.__dict__["team_name"] = None
             __props__.__dict__["updated_at"] = None
             __props__.__dict__["web_url"] = None
-        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["authPassword", "authUsername", "environmentVariables"])
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["authPassword", "authUsername", "environmentVariables", "proxyHost"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(Monitor, __self__).__init__(
             'betterstack:index/monitor:Monitor',

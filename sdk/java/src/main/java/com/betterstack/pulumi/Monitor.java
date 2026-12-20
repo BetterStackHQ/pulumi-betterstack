@@ -965,7 +965,8 @@ public class Monitor extends com.pulumi.resources.CustomResource {
             .additionalSecretOutputs(List.of(
                 "authPassword",
                 "authUsername",
-                "environmentVariables"
+                "environmentVariables",
+                "proxyHost"
             ))
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);

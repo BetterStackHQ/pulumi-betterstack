@@ -490,6 +490,7 @@ namespace Pulumi.BetterStack
                     "authPassword",
                     "authUsername",
                     "environmentVariables",
+                    "proxyHost",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -724,11 +725,21 @@ namespace Pulumi.BetterStack
         [Input("pronounceableName")]
         public Input<string>? PronounceableName { get; set; }
 
+        [Input("proxyHost")]
+        private Input<string>? _proxyHost;
+
         /// <summary>
         /// The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass@proxy.example.com`. Only for `Status`, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.
         /// </summary>
-        [Input("proxyHost")]
-        public Input<string>? ProxyHost { get; set; }
+        public Input<string>? ProxyHost
+        {
+            get => _proxyHost;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _proxyHost = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         /// <summary>
         /// The port of the proxy server, from '1' to '65535'. Requires `ProxyHost`.
@@ -1092,11 +1103,21 @@ namespace Pulumi.BetterStack
         [Input("pronounceableName")]
         public Input<string>? PronounceableName { get; set; }
 
+        [Input("proxyHost")]
+        private Input<string>? _proxyHost;
+
         /// <summary>
         /// The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass@proxy.example.com`. Only for `Status`, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.
         /// </summary>
-        [Input("proxyHost")]
-        public Input<string>? ProxyHost { get; set; }
+        public Input<string>? ProxyHost
+        {
+            get => _proxyHost;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _proxyHost = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         /// <summary>
         /// The port of the proxy server, from '1' to '65535'. Requires `ProxyHost`.

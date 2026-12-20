@@ -67,7 +67,7 @@ type KubernetesCluster struct {
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
 	// Where to reach the cluster's Kubernetes API, and from which IP ranges.
 	Endpoint KubernetesClusterEndpointOutput `pulumi:"endpoint"`
-	// The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+	// The IDs of the firewalls attached to the workers.
 	FirewallIds pulumi.StringArrayOutput `pulumi:"firewallIds"`
 	// When the admin credentials of the kubeconfig were first issued or last rotated, or null before they're issued.
 	KubeconfigRotatedAt pulumi.StringOutput `pulumi:"kubeconfigRotatedAt"`
@@ -77,7 +77,7 @@ type KubernetesCluster struct {
 	Metadata pulumi.StringMapOutput `pulumi:"metadata"`
 	// The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
+	// The IDs of the private networks attached to the cluster. Must be networks of the cluster's team.
 	NetworkIds pulumi.StringArrayOutput `pulumi:"networkIds"`
 	// The cluster's node pools, each with its workers. Deleted node pools aren't listed.
 	NodePools KubernetesClusterNodePoolArrayOutput `pulumi:"nodePools"`
@@ -148,7 +148,7 @@ type kubernetesClusterState struct {
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// Where to reach the cluster's Kubernetes API, and from which IP ranges.
 	Endpoint *KubernetesClusterEndpoint `pulumi:"endpoint"`
-	// The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+	// The IDs of the firewalls attached to the workers.
 	FirewallIds []string `pulumi:"firewallIds"`
 	// When the admin credentials of the kubeconfig were first issued or last rotated, or null before they're issued.
 	KubeconfigRotatedAt *string `pulumi:"kubeconfigRotatedAt"`
@@ -158,7 +158,7 @@ type kubernetesClusterState struct {
 	Metadata map[string]string `pulumi:"metadata"`
 	// The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
 	Name *string `pulumi:"name"`
-	// The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
+	// The IDs of the private networks attached to the cluster. Must be networks of the cluster's team.
 	NetworkIds []string `pulumi:"networkIds"`
 	// The cluster's node pools, each with its workers. Deleted node pools aren't listed.
 	NodePools []KubernetesClusterNodePool `pulumi:"nodePools"`
@@ -197,7 +197,7 @@ type KubernetesClusterState struct {
 	DeletionProtection pulumi.BoolPtrInput
 	// Where to reach the cluster's Kubernetes API, and from which IP ranges.
 	Endpoint KubernetesClusterEndpointPtrInput
-	// The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+	// The IDs of the firewalls attached to the workers.
 	FirewallIds pulumi.StringArrayInput
 	// When the admin credentials of the kubeconfig were first issued or last rotated, or null before they're issued.
 	KubeconfigRotatedAt pulumi.StringPtrInput
@@ -207,7 +207,7 @@ type KubernetesClusterState struct {
 	Metadata pulumi.StringMapInput
 	// The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
 	Name pulumi.StringPtrInput
-	// The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
+	// The IDs of the private networks attached to the cluster. Must be networks of the cluster's team.
 	NetworkIds pulumi.StringArrayInput
 	// The cluster's node pools, each with its workers. Deleted node pools aren't listed.
 	NodePools KubernetesClusterNodePoolArrayInput
@@ -248,13 +248,13 @@ type kubernetesClusterArgs struct {
 	ApiAllowedCidrs []string `pulumi:"apiAllowedCidrs"`
 	// Whether destroying or replacing this kubernetes cluster is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+	// The IDs of the firewalls attached to the workers.
 	FirewallIds []string `pulumi:"firewallIds"`
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
 	Metadata map[string]string `pulumi:"metadata"`
 	// The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
 	Name string `pulumi:"name"`
-	// The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
+	// The IDs of the private networks attached to the cluster. Must be networks of the cluster's team.
 	NetworkIds []string `pulumi:"networkIds"`
 	// The IPv4 range for pods. Can't overlap `serviceCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.42.0.0/16`.
 	PodCidr *string `pulumi:"podCidr"`
@@ -272,13 +272,13 @@ type KubernetesClusterArgs struct {
 	ApiAllowedCidrs pulumi.StringArrayInput
 	// Whether destroying or replacing this kubernetes cluster is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
 	DeletionProtection pulumi.BoolPtrInput
-	// The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+	// The IDs of the firewalls attached to the workers.
 	FirewallIds pulumi.StringArrayInput
 	// Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
 	Metadata pulumi.StringMapInput
 	// The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
 	Name pulumi.StringInput
-	// The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
+	// The IDs of the private networks attached to the cluster. Must be networks of the cluster's team.
 	NetworkIds pulumi.StringArrayInput
 	// The IPv4 range for pods. Can't overlap `serviceCidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.42.0.0/16`.
 	PodCidr pulumi.StringPtrInput
@@ -407,7 +407,7 @@ func (o KubernetesClusterOutput) Endpoint() KubernetesClusterEndpointOutput {
 	return o.ApplyT(func(v *KubernetesCluster) KubernetesClusterEndpointOutput { return v.Endpoint }).(KubernetesClusterEndpointOutput)
 }
 
-// The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+// The IDs of the firewalls attached to the workers.
 func (o KubernetesClusterOutput) FirewallIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringArrayOutput { return v.FirewallIds }).(pulumi.StringArrayOutput)
 }
@@ -432,7 +432,7 @@ func (o KubernetesClusterOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
+// The IDs of the private networks attached to the cluster. Must be networks of the cluster's team.
 func (o KubernetesClusterOutput) NetworkIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringArrayOutput { return v.NetworkIds }).(pulumi.StringArrayOutput)
 }

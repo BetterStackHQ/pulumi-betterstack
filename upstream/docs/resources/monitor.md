@@ -111,7 +111,7 @@ At least one of `url` or `scenario_name` must be configured. The provider valida
   - `ipv4`: Checks over IPv4 only.
   - `ipv6`: Checks over IPv6 only.
 - `port` (String) The port to check. `tcp` and `udp` accept one port. `smtp` accepts `25`, `465` or `587`, `pop` accepts `110` or `995`, and `imap` accepts `143` or `993`, with several separated by commas like `25,465,587`. Required for `tcp`, `udp`, `smtp`, `pop` and `imap` monitors.
-- `proxy_host` (String) The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass@proxy.example.com`. Only for `status`, `expected_status_code`, `keyword` and `keyword_absence` monitors.
+- `proxy_host` (String, Sensitive) The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass@proxy.example.com`. Only for `status`, `expected_status_code`, `keyword` and `keyword_absence` monitors.
 - `proxy_port` (Number) The port of the proxy server, from `1` to `65535`. Requires `proxy_host`.
 - `email` (Boolean) Whether to send an e-mail to the on-call person. Ignored while an escalation policy is set. Defaults to `true`.
 - `sms` (Boolean) Whether to send an SMS to the on-call person. Ignored while an escalation policy is set. Defaults to `false`.

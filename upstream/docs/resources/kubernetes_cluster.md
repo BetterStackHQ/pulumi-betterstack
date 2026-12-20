@@ -37,8 +37,8 @@ resource "betterstack_kubernetes_cluster" "example" {
 - `api_allowed_cidrs` (List of String) The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs. Responses show the current ranges under `endpoint`. Defaults to `["0.0.0.0/0", "::/0"]`. Better Stack never returns it, so Terraform keeps the value you set.
 - `pod_cidr` (String, Forces replacement) The IPv4 range for pods. Can't overlap `service_cidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.42.0.0/16`.
 - `service_cidr` (String, Forces replacement) The IPv4 range for Kubernetes services. Can't overlap `pod_cidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.43.0.0/16`.
-- `network_ids` (Set of String, Computed) The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
-- `firewall_ids` (Set of String, Computed) The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+- `network_ids` (Set of String, Computed) The IDs of the private networks attached to the cluster. Must be networks of the cluster's team.
+- `firewall_ids` (Set of String, Computed) The IDs of the firewalls attached to the workers.
 - `team_id` (String, Forces replacement) The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
 - `metadata` (Map of String, Computed) Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
 

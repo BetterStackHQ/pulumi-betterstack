@@ -450,7 +450,7 @@ export class Monitor extends pulumi.CustomResource {
             resourceInputs["playwrightScript"] = args?.playwrightScript;
             resourceInputs["port"] = args?.port;
             resourceInputs["pronounceableName"] = args?.pronounceableName;
-            resourceInputs["proxyHost"] = args?.proxyHost;
+            resourceInputs["proxyHost"] = args?.proxyHost ? pulumi.secret(args.proxyHost) : undefined;
             resourceInputs["proxyPort"] = args?.proxyPort;
             resourceInputs["push"] = args?.push;
             resourceInputs["recoveryPeriod"] = args?.recoveryPeriod;
@@ -479,7 +479,7 @@ export class Monitor extends pulumi.CustomResource {
             resourceInputs["webUrl"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["authPassword", "authUsername", "environmentVariables"] };
+        const secretOpts = { additionalSecretOutputs: ["authPassword", "authUsername", "environmentVariables", "proxyHost"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(Monitor.__pulumiType, name, resourceInputs, opts);
     }

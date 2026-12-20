@@ -157,14 +157,14 @@ public class KubernetesCluster extends com.pulumi.resources.CustomResource {
         return this.endpoint;
     }
     /**
-     * The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+     * The IDs of the firewalls attached to the workers.
      * 
      */
     @Export(name="firewallIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> firewallIds;
 
     /**
-     * @return The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+     * @return The IDs of the firewalls attached to the workers.
      * 
      */
     public Output<List<String>> firewallIds() {
@@ -227,14 +227,14 @@ public class KubernetesCluster extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster&#39;s team.
+     * The IDs of the private networks attached to the cluster. Must be networks of the cluster&#39;s team.
      * 
      */
     @Export(name="networkIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> networkIds;
 
     /**
-     * @return The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster&#39;s team.
+     * @return The IDs of the private networks attached to the cluster. Must be networks of the cluster&#39;s team.
      * 
      */
     public Output<List<String>> networkIds() {

@@ -37,9 +37,9 @@ class KubernetesClusterArgs:
         :param pulumi.Input[_builtins.str] name: The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] api_allowed_cidrs: The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs. Responses show the current ranges under `endpoint`. Defaults to `["0.0.0.0/0", "::/0"]`. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this kubernetes cluster is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The IDs of the firewalls attached to the workers.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to the cluster. Must be networks of the cluster's team.
         :param pulumi.Input[_builtins.str] pod_cidr: The IPv4 range for pods. Can't overlap `service_cidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.42.0.0/16`.
         :param pulumi.Input[_builtins.str] service_cidr: The IPv4 range for Kubernetes services. Can't overlap `pod_cidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.43.0.0/16`.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
@@ -105,7 +105,7 @@ class KubernetesClusterArgs:
     @pulumi.getter(name="firewallIds")
     def firewall_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+        The IDs of the firewalls attached to the workers.
         """
         return pulumi.get(self, "firewall_ids")
 
@@ -129,7 +129,7 @@ class KubernetesClusterArgs:
     @pulumi.getter(name="networkIds")
     def network_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
+        The IDs of the private networks attached to the cluster. Must be networks of the cluster's team.
         """
         return pulumi.get(self, "network_ids")
 
@@ -221,12 +221,12 @@ class _KubernetesClusterState:
         :param pulumi.Input[_builtins.str] created_at: When the cluster was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this kubernetes cluster is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input['KubernetesClusterEndpointArgs'] endpoint: Where to reach the cluster's Kubernetes API, and from which IP ranges.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The IDs of the firewalls attached to the workers.
         :param pulumi.Input[_builtins.str] kubeconfig_rotated_at: When the admin credentials of the kubeconfig were first issued or last rotated, or null before they're issued.
         :param pulumi.Input[_builtins.str] latest_snapshot_at: When the newest 'available' snapshot of the control plane was created, or null when there is none.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
         :param pulumi.Input[_builtins.str] name: The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to the cluster. Must be networks of the cluster's team.
         :param pulumi.Input[Sequence[pulumi.Input['KubernetesClusterNodePoolArgs']]] node_pools: The cluster's node pools, each with its workers. Deleted node pools aren't listed.
         :param pulumi.Input[_builtins.int] nodes_ready: How many workers were ready when we last checked.
         :param pulumi.Input[_builtins.int] nodes_total: How many workers the cluster has now. Each node pool's `node_count` says how many it should have.
@@ -362,7 +362,7 @@ class _KubernetesClusterState:
     @pulumi.getter(name="firewallIds")
     def firewall_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+        The IDs of the firewalls attached to the workers.
         """
         return pulumi.get(self, "firewall_ids")
 
@@ -422,7 +422,7 @@ class _KubernetesClusterState:
     @pulumi.getter(name="networkIds")
     def network_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
+        The IDs of the private networks attached to the cluster. Must be networks of the cluster's team.
         """
         return pulumi.get(self, "network_ids")
 
@@ -611,10 +611,10 @@ class KubernetesCluster(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] api_allowed_cidrs: The IP ranges allowed to reach the cluster's Kubernetes API, as 1 to 50 IPv4 or IPv6 CIDRs. Responses show the current ranges under `endpoint`. Defaults to `["0.0.0.0/0", "::/0"]`. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this kubernetes cluster is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The IDs of the firewalls attached to the workers.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
         :param pulumi.Input[_builtins.str] name: The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to the cluster. Must be networks of the cluster's team.
         :param pulumi.Input[_builtins.str] pod_cidr: The IPv4 range for pods. Can't overlap `service_cidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.42.0.0/16`.
         :param pulumi.Input[_builtins.str] service_cidr: The IPv4 range for Kubernetes services. Can't overlap `pod_cidr`, a network you attach, or `100.89.94.0/24`, which we use for the cluster. Defaults to `10.43.0.0/16`.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the cluster. Get the team ID via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). Defaults to the provider's `team_id`. Required when the provider has none.
@@ -758,12 +758,12 @@ class KubernetesCluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: When the cluster was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether destroying or replacing this kubernetes cluster is refused. Defaults to true. Set it to false and apply before you delete or replace it on purpose. The setting is kept in state and never sent to Better Stack.
         :param pulumi.Input[Union['KubernetesClusterEndpointArgs', 'KubernetesClusterEndpointArgsDict', 'outputs.KubernetesClusterEndpoint']] endpoint: Where to reach the cluster's Kubernetes API, and from which IP ranges.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] firewall_ids: The IDs of the firewalls attached to the workers.
         :param pulumi.Input[_builtins.str] kubeconfig_rotated_at: When the admin credentials of the kubeconfig were first issued or last rotated, or null before they're issued.
         :param pulumi.Input[_builtins.str] latest_snapshot_at: When the newest 'available' snapshot of the control plane was created, or null when there is none.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Your own tags, as string keys and values. At most 10. An update replaces every tag. The keys `kubernetes-cluster`, `kubernetes-node-pool` and `kubernetes-service-uid` are reserved for Better Stack and can't be set.
         :param pulumi.Input[_builtins.str] name: The cluster's name, up to 255 characters. Must be unique among your organization's clusters that aren't 'failed' or 'destroyed'.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_ids: The IDs of the private networks attached to the cluster. Must be networks of the cluster's team.
         :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesClusterNodePoolArgs', 'KubernetesClusterNodePoolArgsDict', 'outputs.KubernetesClusterNodePool']]]] node_pools: The cluster's node pools, each with its workers. Deleted node pools aren't listed.
         :param pulumi.Input[_builtins.int] nodes_ready: How many workers were ready when we last checked.
         :param pulumi.Input[_builtins.int] nodes_total: How many workers the cluster has now. Each node pool's `node_count` says how many it should have.
@@ -909,7 +909,7 @@ class KubernetesCluster(pulumi.CustomResource):
     @pulumi.getter(name="firewallIds")
     def firewall_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+        The IDs of the firewalls attached to the workers.
         """
         return pulumi.get(self, "firewall_ids")
 
@@ -949,7 +949,7 @@ class KubernetesCluster(pulumi.CustomResource):
     @pulumi.getter(name="networkIds")
     def network_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
+        The IDs of the private networks attached to the cluster. Must be networks of the cluster's team.
         """
         return pulumi.get(self, "network_ids")
 

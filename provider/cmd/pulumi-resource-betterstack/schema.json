@@ -1,5 +1,5 @@
 {
-    "version": "3.1.18",
+    "version": "3.1.19",
     "name": "betterstack",
     "displayName": "Better Stack",
     "description": "A Pulumi package for managing Cloud, errors, incidents and telemetry resources in Better Stack.",
@@ -34413,7 +34413,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.\n"
+                    "description": "The IDs of the firewalls attached to the workers.\n"
                 },
                 "kubeconfigRotatedAt": {
                     "type": "string",
@@ -34439,7 +34439,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.\n"
+                    "description": "The IDs of the private networks attached to the cluster. Must be networks of the cluster's team.\n"
                 },
                 "nodePools": {
                     "type": "array",
@@ -34531,7 +34531,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.\n"
+                    "description": "The IDs of the firewalls attached to the workers.\n"
                 },
                 "metadata": {
                     "type": "object",
@@ -34549,7 +34549,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.\n"
+                    "description": "The IDs of the private networks attached to the cluster. Must be networks of the cluster's team.\n"
                 },
                 "podCidr": {
                     "type": "string",
@@ -34609,7 +34609,7 @@
                         "items": {
                             "type": "string"
                         },
-                        "description": "The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.\n"
+                        "description": "The IDs of the firewalls attached to the workers.\n"
                     },
                     "kubeconfigRotatedAt": {
                         "type": "string",
@@ -34635,7 +34635,7 @@
                         "items": {
                             "type": "string"
                         },
-                        "description": "The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.\n"
+                        "description": "The IDs of the private networks attached to the cluster. Must be networks of the cluster's team.\n"
                     },
                     "nodePools": {
                         "type": "array",
@@ -35951,7 +35951,8 @@
                 },
                 "proxyHost": {
                     "type": "string",
-                    "description": "The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass@proxy.example.com`. Only for \u003cspan pulumi-lang-nodejs=\"`status`\" pulumi-lang-dotnet=\"`Status`\" pulumi-lang-go=\"`status`\" pulumi-lang-python=\"`status`\" pulumi-lang-yaml=\"`status`\" pulumi-lang-java=\"`status`\" pulumi-lang-hcl=\"`status`\"\u003e`status`\u003c/span\u003e, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.\n"
+                    "description": "The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass@proxy.example.com`. Only for \u003cspan pulumi-lang-nodejs=\"`status`\" pulumi-lang-dotnet=\"`Status`\" pulumi-lang-go=\"`status`\" pulumi-lang-python=\"`status`\" pulumi-lang-yaml=\"`status`\" pulumi-lang-java=\"`status`\" pulumi-lang-hcl=\"`status`\"\u003e`status`\u003c/span\u003e, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.\n",
+                    "secret": true
                 },
                 "proxyPort": {
                     "type": "integer",
@@ -36227,7 +36228,8 @@
                 },
                 "proxyHost": {
                     "type": "string",
-                    "description": "The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass@proxy.example.com`. Only for \u003cspan pulumi-lang-nodejs=\"`status`\" pulumi-lang-dotnet=\"`Status`\" pulumi-lang-go=\"`status`\" pulumi-lang-python=\"`status`\" pulumi-lang-yaml=\"`status`\" pulumi-lang-java=\"`status`\" pulumi-lang-hcl=\"`status`\"\u003e`status`\u003c/span\u003e, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.\n"
+                    "description": "The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass@proxy.example.com`. Only for \u003cspan pulumi-lang-nodejs=\"`status`\" pulumi-lang-dotnet=\"`Status`\" pulumi-lang-go=\"`status`\" pulumi-lang-python=\"`status`\" pulumi-lang-yaml=\"`status`\" pulumi-lang-java=\"`status`\" pulumi-lang-hcl=\"`status`\"\u003e`status`\u003c/span\u003e, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.\n",
+                    "secret": true
                 },
                 "proxyPort": {
                     "type": "integer",
@@ -36470,7 +36472,8 @@
                     },
                     "proxyHost": {
                         "type": "string",
-                        "description": "The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass@proxy.example.com`. Only for \u003cspan pulumi-lang-nodejs=\"`status`\" pulumi-lang-dotnet=\"`Status`\" pulumi-lang-go=\"`status`\" pulumi-lang-python=\"`status`\" pulumi-lang-yaml=\"`status`\" pulumi-lang-java=\"`status`\" pulumi-lang-hcl=\"`status`\"\u003e`status`\u003c/span\u003e, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.\n"
+                        "description": "The host of the proxy server we send the check through, without a protocol. Can include credentials, like `user:pass@proxy.example.com`. Only for \u003cspan pulumi-lang-nodejs=\"`status`\" pulumi-lang-dotnet=\"`Status`\" pulumi-lang-go=\"`status`\" pulumi-lang-python=\"`status`\" pulumi-lang-yaml=\"`status`\" pulumi-lang-java=\"`status`\" pulumi-lang-hcl=\"`status`\"\u003e`status`\u003c/span\u003e, 'expected_status_code', 'keyword' and 'keyword_absence' monitors.\n",
+                        "secret": true
                     },
                     "proxyPort": {
                         "type": "integer",
@@ -50132,6 +50135,7 @@
                         "type": "string"
                     },
                     "proxyHost": {
+                        "secret": true,
                         "type": "string"
                     },
                     "proxyPort": {

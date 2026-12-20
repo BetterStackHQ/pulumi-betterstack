@@ -53,8 +53,8 @@ Set `id`, or filter attributes matching exactly one record.
 - `nodes_total` (Number) How many workers the cluster has now. Each node pool's `node_count` says how many it should have.
 - `node_pools` (Attributes List) The cluster's node pools, each with its workers. Deleted node pools aren't listed. (see [below for nested schema](#nestedatt--node_pools))
 - `autoscaler` (Attributes) The state of autoscaling for the cluster. To turn autoscaling on, set `autoscale`, `min_nodes` and `max_nodes` on a node pool. (see [below for nested schema](#nestedatt--autoscaler))
-- `network_ids` (Set of String) The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers.
-- `firewall_ids` (Set of String) The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+- `network_ids` (Set of String) The IDs of the private networks attached to the cluster.
+- `firewall_ids` (Set of String) The IDs of the firewalls attached to the workers.
 - `kubeconfig_rotated_at` (String (RFC 3339)) When the admin credentials of the kubeconfig were first issued or last rotated, or `null` before they're issued.
 - `latest_snapshot_at` (String (RFC 3339)) When the newest `available` snapshot of the control plane was created, or `null` when there is none.
 - `created_at` (String (RFC 3339)) When the cluster was created.

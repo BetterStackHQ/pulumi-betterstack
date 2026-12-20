@@ -83,7 +83,7 @@ namespace Pulumi.BetterStack
         public Output<Outputs.KubernetesClusterEndpoint> Endpoint { get; private set; } = null!;
 
         /// <summary>
-        /// The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+        /// The IDs of the firewalls attached to the workers.
         /// </summary>
         [Output("firewallIds")]
         public Output<ImmutableArray<string>> FirewallIds { get; private set; } = null!;
@@ -113,7 +113,7 @@ namespace Pulumi.BetterStack
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
+        /// The IDs of the private networks attached to the cluster. Must be networks of the cluster's team.
         /// </summary>
         [Output("networkIds")]
         public Output<ImmutableArray<string>> NetworkIds { get; private set; } = null!;
@@ -253,7 +253,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _firewallIds;
 
         /// <summary>
-        /// The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+        /// The IDs of the firewalls attached to the workers.
         /// </summary>
         public InputList<string> FirewallIds
         {
@@ -283,7 +283,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _networkIds;
 
         /// <summary>
-        /// The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
+        /// The IDs of the private networks attached to the cluster. Must be networks of the cluster's team.
         /// </summary>
         public InputList<string> NetworkIds
         {
@@ -375,7 +375,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _firewallIds;
 
         /// <summary>
-        /// The IDs of the firewalls attached to the workers. The list is empty while the cluster has no workers.
+        /// The IDs of the firewalls attached to the workers.
         /// </summary>
         public InputList<string> FirewallIds
         {
@@ -417,7 +417,7 @@ namespace Pulumi.BetterStack
         private InputList<string>? _networkIds;
 
         /// <summary>
-        /// The IDs of the private networks attached to the cluster. The list is empty while the cluster has no workers. Must be networks of the cluster's team.
+        /// The IDs of the private networks attached to the cluster. Must be networks of the cluster's team.
         /// </summary>
         public InputList<string> NetworkIds
         {
