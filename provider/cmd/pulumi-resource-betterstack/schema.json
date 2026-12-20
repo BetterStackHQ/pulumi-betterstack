@@ -1,5 +1,5 @@
 {
-    "version": "3.1.19",
+    "version": "3.1.22",
     "name": "betterstack",
     "displayName": "Better Stack",
     "description": "A Pulumi package for managing Cloud, errors, incidents and telemetry resources in Better Stack.",
@@ -7312,7 +7312,8 @@
                 },
                 "value": {
                     "type": "string",
-                    "description": "The header's value, sent as written.\n"
+                    "description": "The header's value, sent as written.\n",
+                    "secret": true
                 }
             },
             "type": "object",
@@ -18259,7 +18260,8 @@
                 },
                 "value": {
                     "type": "string",
-                    "description": "The header's value, sent as written.\n"
+                    "description": "The header's value, sent as written.\n",
+                    "secret": true
                 }
             },
             "type": "object",

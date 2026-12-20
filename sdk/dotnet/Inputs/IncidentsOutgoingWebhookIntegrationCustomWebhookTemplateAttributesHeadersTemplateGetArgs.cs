@@ -18,11 +18,21 @@ namespace Pulumi.BetterStack.Inputs
         [Input("name")]
         public Input<string>? Name { get; set; }
 
+        [Input("value")]
+        private Input<string>? _value;
+
         /// <summary>
         /// The header's value, sent as written.
         /// </summary>
-        [Input("value")]
-        public Input<string>? Value { get; set; }
+        public Input<string>? Value
+        {
+            get => _value;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _value = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         public IncidentsOutgoingWebhookIntegrationCustomWebhookTemplateAttributesHeadersTemplateGetArgs()
         {
