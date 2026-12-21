@@ -4,6 +4,7 @@
 package com.betterstack.pulumi.inputs;
 
 import com.betterstack.pulumi.enums.SourcePlatform;
+import com.betterstack.pulumi.inputs.SourceAwsMetricsFilterArgs;
 import com.betterstack.pulumi.inputs.SourceCustomBucketArgs;
 import com.betterstack.pulumi.inputs.SourceGcpMetricsFilterArgs;
 import com.betterstack.pulumi.inputs.SourceQueryCollectionsArgs;
@@ -24,6 +25,21 @@ import javax.annotation.Nullable;
 public final class SourceState extends com.pulumi.resources.ResourceArgs {
 
     public static final SourceState Empty = new SourceState();
+
+    /**
+     * Which CloudWatch metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the metric&#39;s whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `include`, a metric that matches any rule is collected. With `exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the &#39;aws&#39; platform.
+     * 
+     */
+    @Import(name="awsMetricsFilters")
+    private @Nullable Output<List<SourceAwsMetricsFilterArgs>> awsMetricsFilters;
+
+    /**
+     * @return Which CloudWatch metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the metric&#39;s whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `include`, a metric that matches any rule is collected. With `exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the &#39;aws&#39; platform.
+     * 
+     */
+    public Optional<Output<List<SourceAwsMetricsFilterArgs>>> awsMetricsFilters() {
+        return Optional.ofNullable(this.awsMetricsFilters);
+    }
 
     /**
      * Metric names marked as spam, which are dropped when they&#39;re ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
@@ -568,6 +584,7 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
     private SourceState() {}
 
     private SourceState(SourceState $) {
+        this.awsMetricsFilters = $.awsMetricsFilters;
         this.blockedMetrics = $.blockedMetrics;
         this.cluster = $.cluster;
         this.collectorId = $.collectorId;
@@ -622,6 +639,37 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
 
         public Builder(SourceState defaults) {
             $ = new SourceState(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param awsMetricsFilters Which CloudWatch metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the metric&#39;s whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `include`, a metric that matches any rule is collected. With `exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the &#39;aws&#39; platform.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder awsMetricsFilters(@Nullable Output<List<SourceAwsMetricsFilterArgs>> awsMetricsFilters) {
+            $.awsMetricsFilters = awsMetricsFilters;
+            return this;
+        }
+
+        /**
+         * @param awsMetricsFilters Which CloudWatch metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the metric&#39;s whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `include`, a metric that matches any rule is collected. With `exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the &#39;aws&#39; platform.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder awsMetricsFilters(List<SourceAwsMetricsFilterArgs> awsMetricsFilters) {
+            return awsMetricsFilters(Output.of(awsMetricsFilters));
+        }
+
+        /**
+         * @param awsMetricsFilters Which CloudWatch metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the metric&#39;s whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `include`, a metric that matches any rule is collected. With `exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the &#39;aws&#39; platform.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder awsMetricsFilters(SourceAwsMetricsFilterArgs... awsMetricsFilters) {
+            return awsMetricsFilters(List.of(awsMetricsFilters));
         }
 
         /**

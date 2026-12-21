@@ -428,6 +428,8 @@ __all__ = [
     'ServerPoolDefaultsArgsDict',
     'ServerPrivateIpItemArgs',
     'ServerPrivateIpItemArgsDict',
+    'SourceAwsMetricsFilterArgs',
+    'SourceAwsMetricsFilterArgsDict',
     'SourceCustomBucketArgs',
     'SourceCustomBucketArgsDict',
     'SourceGcpMetricsFilterArgs',
@@ -27901,6 +27903,55 @@ class ServerPrivateIpItemArgs:
     @network_id.setter
     def network_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "network_id", value)
+
+
+class SourceAwsMetricsFilterArgsDict(TypedDict):
+    exclude: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A regular expression for CloudWatch metrics to leave out. Every other metric is collected.
+    """
+    include: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A regular expression for CloudWatch metrics to collect, or `*` for every metric.
+    """
+
+@pulumi.input_type
+class SourceAwsMetricsFilterArgs:
+    def __init__(__self__, *,
+                 exclude: pulumi.Input[Optional[_builtins.str]] = None,
+                 include: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] exclude: A regular expression for CloudWatch metrics to leave out. Every other metric is collected.
+        :param pulumi.Input[_builtins.str] include: A regular expression for CloudWatch metrics to collect, or `*` for every metric.
+        """
+        if exclude is not None:
+            pulumi.set(__self__, "exclude", exclude)
+        if include is not None:
+            pulumi.set(__self__, "include", include)
+
+    @_builtins.property
+    @pulumi.getter
+    def exclude(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A regular expression for CloudWatch metrics to leave out. Every other metric is collected.
+        """
+        return pulumi.get(self, "exclude")
+
+    @exclude.setter
+    def exclude(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "exclude", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def include(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A regular expression for CloudWatch metrics to collect, or `*` for every metric.
+        """
+        return pulumi.get(self, "include")
+
+    @include.setter
+    def include(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "include", value)
 
 
 class SourceCustomBucketArgsDict(TypedDict):

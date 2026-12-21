@@ -52,6 +52,7 @@ export interface GetSourceArgs {
  * A collection of values returned by getSource.
  */
 export interface GetSourceResult {
+    readonly awsMetricsFilters: outputs.GetSourceAwsMetricsFilter[];
     readonly blockedMetrics: string[];
     readonly cluster: string;
     readonly collectorId: string;

@@ -147,6 +147,7 @@ namespace Pulumi.BetterStack
     [OutputType]
     public sealed class GetSourceResult
     {
+        public readonly ImmutableArray<Outputs.GetSourceAwsMetricsFilterResult> AwsMetricsFilters;
         public readonly ImmutableArray<string> BlockedMetrics;
         public readonly string Cluster;
         public readonly string CollectorId;
@@ -187,6 +188,8 @@ namespace Pulumi.BetterStack
 
         [OutputConstructor]
         private GetSourceResult(
+            ImmutableArray<Outputs.GetSourceAwsMetricsFilterResult> awsMetricsFilters,
+
             ImmutableArray<string> blockedMetrics,
 
             string cluster,
@@ -261,6 +264,7 @@ namespace Pulumi.BetterStack
 
             string vrlTransformationSpans)
         {
+            AwsMetricsFilters = awsMetricsFilters;
             BlockedMetrics = blockedMetrics;
             Cluster = cluster;
             CollectorId = collectorId;

@@ -24,6 +24,7 @@ class SourceArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
                  platform: pulumi.Input[Union[_builtins.str, 'SourcePlatform']],
+                 aws_metrics_filters: pulumi.Input[Optional[Sequence[pulumi.Input['SourceAwsMetricsFilterArgs']]]] = None,
                  blocked_metrics: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  connected_source_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  custom_bucket: pulumi.Input[Optional['SourceCustomBucketArgs']] = None,
@@ -51,6 +52,7 @@ class SourceArgs:
 
         :param pulumi.Input[_builtins.str] name: Source name.
         :param pulumi.Input[Union[_builtins.str, 'SourcePlatform']] platform: The platform the source ingests from. For a collector, use [Create a collector](https://betterstack.com/docs/logs/api/create-a-collector/), which creates its own source. Can't be changed after the source is created.
+        :param pulumi.Input[Sequence[pulumi.Input['SourceAwsMetricsFilterArgs']]] aws_metrics_filters: Which CloudWatch metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the metric's whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `include`, a metric that matches any rule is collected. With `exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the 'aws' platform.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] blocked_metrics: Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] connected_source_ids: IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
         :param pulumi.Input['SourceCustomBucketArgs'] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `access_key_id` and `secret_access_key`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
@@ -76,6 +78,8 @@ class SourceArgs:
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "platform", platform)
+        if aws_metrics_filters is not None:
+            pulumi.set(__self__, "aws_metrics_filters", aws_metrics_filters)
         if blocked_metrics is not None:
             pulumi.set(__self__, "blocked_metrics", blocked_metrics)
         if connected_source_ids is not None:
@@ -144,6 +148,18 @@ class SourceArgs:
     @platform.setter
     def platform(self, value: pulumi.Input[Union[_builtins.str, 'SourcePlatform']]):
         pulumi.set(self, "platform", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsMetricsFilters")
+    def aws_metrics_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SourceAwsMetricsFilterArgs']]]]:
+        """
+        Which CloudWatch metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the metric's whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `include`, a metric that matches any rule is collected. With `exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the 'aws' platform.
+        """
+        return pulumi.get(self, "aws_metrics_filters")
+
+    @aws_metrics_filters.setter
+    def aws_metrics_filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['SourceAwsMetricsFilterArgs']]]]):
+        pulumi.set(self, "aws_metrics_filters", value)
 
     @_builtins.property
     @pulumi.getter(name="blockedMetrics")
@@ -413,6 +429,7 @@ class SourceArgs:
 @pulumi.input_type
 class _SourceState:
     def __init__(__self__, *,
+                 aws_metrics_filters: pulumi.Input[Optional[Sequence[pulumi.Input['SourceAwsMetricsFilterArgs']]]] = None,
                  blocked_metrics: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  cluster: pulumi.Input[Optional[_builtins.str]] = None,
                  collector_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -452,6 +469,7 @@ class _SourceState:
         """
         Input properties used for looking up and filtering Source resources.
 
+        :param pulumi.Input[Sequence[pulumi.Input['SourceAwsMetricsFilterArgs']]] aws_metrics_filters: Which CloudWatch metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the metric's whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `include`, a metric that matches any rule is collected. With `exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the 'aws' platform.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] blocked_metrics: Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
         :param pulumi.Input[_builtins.str] cluster: The cluster the source's data is stored on, by its name. To connect Grafana to this data, send it as the `cluster` of [Create a connection](https://betterstack.com/docs/logs/api/connections/create/).
         :param pulumi.Input[_builtins.str] collector_id: The ID of the collector this source belongs to, or null. Get and change a collector's settings with [Get a collector](https://betterstack.com/docs/logs/api/get-a-single-collector/) and [Update a collector](https://betterstack.com/docs/logs/api/update-a-collector/).
@@ -489,6 +507,8 @@ class _SourceState:
         :param pulumi.Input[_builtins.str] vrl_transformation_logs: VRL program Better Stack runs on each log line as it's ingested. null restores the platform's default program, and `""` is an empty program. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/).
         :param pulumi.Input[_builtins.str] vrl_transformation_spans: VRL program Better Stack runs on each span as it's ingested. null restores the platform's default program, and `""` is an empty program. Read more about [VRL transformations](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/logs-vrl/).
         """
+        if aws_metrics_filters is not None:
+            pulumi.set(__self__, "aws_metrics_filters", aws_metrics_filters)
         if blocked_metrics is not None:
             pulumi.set(__self__, "blocked_metrics", blocked_metrics)
         if cluster is not None:
@@ -561,6 +581,18 @@ class _SourceState:
             pulumi.set(__self__, "vrl_transformation_logs", vrl_transformation_logs)
         if vrl_transformation_spans is not None:
             pulumi.set(__self__, "vrl_transformation_spans", vrl_transformation_spans)
+
+    @_builtins.property
+    @pulumi.getter(name="awsMetricsFilters")
+    def aws_metrics_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SourceAwsMetricsFilterArgs']]]]:
+        """
+        Which CloudWatch metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the metric's whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `include`, a metric that matches any rule is collected. With `exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the 'aws' platform.
+        """
+        return pulumi.get(self, "aws_metrics_filters")
+
+    @aws_metrics_filters.setter
+    def aws_metrics_filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['SourceAwsMetricsFilterArgs']]]]):
+        pulumi.set(self, "aws_metrics_filters", value)
 
     @_builtins.property
     @pulumi.getter(name="blockedMetrics")
@@ -1001,6 +1033,7 @@ class Source(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 aws_metrics_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SourceAwsMetricsFilterArgs', 'SourceAwsMetricsFilterArgsDict', 'outputs.SourceAwsMetricsFilter']]]]] = None,
                  blocked_metrics: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  connected_source_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  custom_bucket: pulumi.Input[Optional[Union['SourceCustomBucketArgs', 'SourceCustomBucketArgsDict', 'outputs.SourceCustomBucket']]] = None,
@@ -1074,6 +1107,7 @@ class Source(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['SourceAwsMetricsFilterArgs', 'SourceAwsMetricsFilterArgsDict', 'outputs.SourceAwsMetricsFilter']]]] aws_metrics_filters: Which CloudWatch metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the metric's whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `include`, a metric that matches any rule is collected. With `exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the 'aws' platform.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] blocked_metrics: Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] connected_source_ids: IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
         :param pulumi.Input[Union['SourceCustomBucketArgs', 'SourceCustomBucketArgsDict', 'outputs.SourceCustomBucket']] custom_bucket: Your own S3-compatible bucket to archive data in, or null when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `access_key_id` and `secret_access_key`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource.
@@ -1166,6 +1200,7 @@ class Source(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 aws_metrics_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SourceAwsMetricsFilterArgs', 'SourceAwsMetricsFilterArgsDict', 'outputs.SourceAwsMetricsFilter']]]]] = None,
                  blocked_metrics: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  connected_source_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  custom_bucket: pulumi.Input[Optional[Union['SourceCustomBucketArgs', 'SourceCustomBucketArgsDict', 'outputs.SourceCustomBucket']]] = None,
@@ -1199,6 +1234,7 @@ class Source(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = SourceArgs.__new__(SourceArgs)
 
+            __props__.__dict__["aws_metrics_filters"] = aws_metrics_filters
             __props__.__dict__["blocked_metrics"] = blocked_metrics
             __props__.__dict__["connected_source_ids"] = connected_source_ids
             __props__.__dict__["custom_bucket"] = custom_bucket
@@ -1251,6 +1287,7 @@ class Source(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            aws_metrics_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SourceAwsMetricsFilterArgs', 'SourceAwsMetricsFilterArgsDict', 'outputs.SourceAwsMetricsFilter']]]]] = None,
             blocked_metrics: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             cluster: pulumi.Input[Optional[_builtins.str]] = None,
             collector_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1294,6 +1331,7 @@ class Source(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['SourceAwsMetricsFilterArgs', 'SourceAwsMetricsFilterArgsDict', 'outputs.SourceAwsMetricsFilter']]]] aws_metrics_filters: Which CloudWatch metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the metric's whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `include`, a metric that matches any rule is collected. With `exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the 'aws' platform.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] blocked_metrics: Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
         :param pulumi.Input[_builtins.str] cluster: The cluster the source's data is stored on, by its name. To connect Grafana to this data, send it as the `cluster` of [Create a connection](https://betterstack.com/docs/logs/api/connections/create/).
         :param pulumi.Input[_builtins.str] collector_id: The ID of the collector this source belongs to, or null. Get and change a collector's settings with [Get a collector](https://betterstack.com/docs/logs/api/get-a-single-collector/) and [Update a collector](https://betterstack.com/docs/logs/api/update-a-collector/).
@@ -1335,6 +1373,7 @@ class Source(pulumi.CustomResource):
 
         __props__ = _SourceState.__new__(_SourceState)
 
+        __props__.__dict__["aws_metrics_filters"] = aws_metrics_filters
         __props__.__dict__["blocked_metrics"] = blocked_metrics
         __props__.__dict__["cluster"] = cluster
         __props__.__dict__["collector_id"] = collector_id
@@ -1376,6 +1415,7 @@ class Source(pulumi.CustomResource):
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            aws_metrics_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SourceAwsMetricsFilterArgs', 'SourceAwsMetricsFilterArgsDict', 'outputs.SourceAwsMetricsFilter']]]]] = None,
             blocked_metrics: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             cluster: pulumi.Input[Optional[_builtins.str]] = None,
             collector_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1413,6 +1453,7 @@ class Source(pulumi.CustomResource):
             vrl_transformation_logs: pulumi.Input[Optional[_builtins.str]] = None,
             vrl_transformation_spans: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["awsMetricsFilters"] = aws_metrics_filters
         __props__["blockedMetrics"] = blocked_metrics
         __props__["cluster"] = cluster
         __props__["collectorId"] = collector_id
@@ -1450,6 +1491,14 @@ class Source(pulumi.CustomResource):
         __props__["vrlTransformationLogs"] = vrl_transformation_logs
         __props__["vrlTransformationSpans"] = vrl_transformation_spans
         return pulumi.runtime.exists_resource(None, 'betterstack:index/source:Source', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter(name="awsMetricsFilters")
+    def aws_metrics_filters(self) -> pulumi.Output[Sequence['outputs.SourceAwsMetricsFilter']]:
+        """
+        Which CloudWatch metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the metric's whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `include`, a metric that matches any rule is collected. With `exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the 'aws' platform.
+        """
+        return pulumi.get(self, "aws_metrics_filters")
 
     @_builtins.property
     @pulumi.getter(name="blockedMetrics")

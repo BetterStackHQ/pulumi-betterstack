@@ -1327,6 +1327,9 @@
                 "current": "betterstack:index/source:Source",
                 "majorVersion": 3,
                 "fields": {
+                    "aws_metrics_filters": {
+                        "maxItemsOne": false
+                    },
                     "blocked_metrics": {
                         "maxItemsOne": false
                     },
@@ -2934,6 +2937,9 @@
                 "current": "betterstack:index/getSource:getSource",
                 "majorVersion": 3,
                 "fields": {
+                    "aws_metrics_filters": {
+                        "maxItemsOne": false
+                    },
                     "blocked_metrics": {
                         "maxItemsOne": false
                     },

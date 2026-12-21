@@ -95,6 +95,8 @@ import (
 type Source struct {
 	pulumi.CustomResourceState
 
+	// Which CloudWatch metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the metric's whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `include`, a metric that matches any rule is collected. With `exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the 'aws' platform.
+	AwsMetricsFilters SourceAwsMetricsFilterArrayOutput `pulumi:"awsMetricsFilters"`
 	// Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
 	BlockedMetrics pulumi.StringArrayOutput `pulumi:"blockedMetrics"`
 	// The cluster the source's data is stored on, by its name. To connect Grafana to this data, send it as the `cluster` of [Create a connection](https://betterstack.com/docs/logs/api/connections/create/).
@@ -213,6 +215,8 @@ func GetSource(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Source resources.
 type sourceState struct {
+	// Which CloudWatch metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the metric's whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `include`, a metric that matches any rule is collected. With `exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the 'aws' platform.
+	AwsMetricsFilters []SourceAwsMetricsFilter `pulumi:"awsMetricsFilters"`
 	// Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
 	BlockedMetrics []string `pulumi:"blockedMetrics"`
 	// The cluster the source's data is stored on, by its name. To connect Grafana to this data, send it as the `cluster` of [Create a connection](https://betterstack.com/docs/logs/api/connections/create/).
@@ -288,6 +292,8 @@ type sourceState struct {
 }
 
 type SourceState struct {
+	// Which CloudWatch metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the metric's whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `include`, a metric that matches any rule is collected. With `exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the 'aws' platform.
+	AwsMetricsFilters SourceAwsMetricsFilterArrayInput
 	// Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
 	BlockedMetrics pulumi.StringArrayInput
 	// The cluster the source's data is stored on, by its name. To connect Grafana to this data, send it as the `cluster` of [Create a connection](https://betterstack.com/docs/logs/api/connections/create/).
@@ -373,6 +379,8 @@ func SourceExists(ctx *pulumi.Context,
 }
 
 type sourceArgs struct {
+	// Which CloudWatch metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the metric's whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `include`, a metric that matches any rule is collected. With `exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the 'aws' platform.
+	AwsMetricsFilters []SourceAwsMetricsFilter `pulumi:"awsMetricsFilters"`
 	// Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
 	BlockedMetrics []string `pulumi:"blockedMetrics"`
 	// IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
@@ -425,6 +433,8 @@ type sourceArgs struct {
 
 // The set of arguments for constructing a Source resource.
 type SourceArgs struct {
+	// Which CloudWatch metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the metric's whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `include`, a metric that matches any rule is collected. With `exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the 'aws' platform.
+	AwsMetricsFilters SourceAwsMetricsFilterArrayInput
 	// Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
 	BlockedMetrics pulumi.StringArrayInput
 	// IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
@@ -560,6 +570,11 @@ func (o SourceOutput) ToSourceOutput() SourceOutput {
 
 func (o SourceOutput) ToSourceOutputWithContext(ctx context.Context) SourceOutput {
 	return o
+}
+
+// Which CloudWatch metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the metric's whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `include`, a metric that matches any rule is collected. With `exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the 'aws' platform.
+func (o SourceOutput) AwsMetricsFilters() SourceAwsMetricsFilterArrayOutput {
+	return o.ApplyT(func(v *Source) SourceAwsMetricsFilterArrayOutput { return v.AwsMetricsFilters }).(SourceAwsMetricsFilterArrayOutput)
 }
 
 // Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.

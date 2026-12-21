@@ -67,6 +67,7 @@ resource "betterstack_source" "otel" {
 - `scrape_request_basic_auth_password` (String, Sensitive) Password for basic authentication on scrape requests. Not returned after it's saved. Only for the `prometheus_scrape` and `cloudflare_prometheus_exporter` platforms. Better Stack never returns it, so Terraform keeps the value you set.
 - `skip_ssl_verify` (Boolean) Whether to skip TLS certificate verification when scraping. Only for the `prometheus_scrape` and `cloudflare_prometheus_exporter` platforms. Defaults to `false`.
 - `gcp_metrics_filters` (Attributes List, Computed) Which Google Cloud metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the whole metric type, or `*` for every metric. All rules use the same key. An empty list collects no metrics, which is the default. Each GCP metric's `collected` says whether these rules collect it. Only for the `gcp` platform. (see [below for nested schema](#nestedatt--gcp_metrics_filters))
+- `aws_metrics_filters` (Attributes List, Computed) Which CloudWatch metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the metric's whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `include`, a metric that matches any rule is collected. With `exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the `aws` platform. (see [below for nested schema](#nestedatt--aws_metrics_filters))
 - `custom_bucket` (Attributes) Your own S3-compatible bucket to archive data in, or `null` when the source uses Better Stack storage. Read more about [hosting data in your own bucket](https://betterstack.com/docs/logs/host-data-in-your-own-bucket/). The bucket can't be changed after the source is created. To rotate the key pair, update only `access_key_id` and `secret_access_key`. We check the new pair against the bucket first and refuse the whole request when it fails. A bucket that several sources share is rotated for all of them. Changing `name`, `endpoint` or `keep_data_after_retention`, or adding or removing it, replaces the resource. (see [below for nested schema](#nestedatt--custom_bucket))
 - `connected_source_ids` (List of String, Computed) IDs of the sources connected to this one, so you can correlate their logs and traces. Connections go both ways. The source is connected to each listed source and to every source those are already connected to. An update removes no existing connection, and `[]` disconnects the source.
 - `service_fields` (Attributes List, Computed) Log fields that break data down by service. Each entry needs a `name_key`, and `type_key` can be `null` to skip it. An update replaces the existing list, and `[]` removes them all. (see [below for nested schema](#nestedatt--service_fields))
@@ -108,6 +109,14 @@ Optional:
 
 - `include` (String) A regular expression for metric types to collect, or `*` for every metric.
 - `exclude` (String) A regular expression for metric types to leave out. Every other metric is collected.
+
+<a id="nestedatt--aws_metrics_filters"></a>
+### Nested Schema for `aws_metrics_filters`
+
+Optional:
+
+- `include` (String) A regular expression for CloudWatch metrics to collect, or `*` for every metric.
+- `exclude` (String) A regular expression for CloudWatch metrics to leave out. Every other metric is collected.
 
 <a id="nestedatt--custom_bucket"></a>
 ### Nested Schema for `custom_bucket`

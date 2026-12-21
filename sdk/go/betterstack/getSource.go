@@ -64,6 +64,7 @@ type LookupSourceArgs struct {
 
 // A collection of values returned by getSource.
 type LookupSourceResult struct {
+	AwsMetricsFilters              []GetSourceAwsMetricsFilter    `pulumi:"awsMetricsFilters"`
 	BlockedMetrics                 []string                       `pulumi:"blockedMetrics"`
 	Cluster                        string                         `pulumi:"cluster"`
 	CollectorId                    string                         `pulumi:"collectorId"`
@@ -133,6 +134,10 @@ func (o LookupSourceResultOutput) ToLookupSourceResultOutput() LookupSourceResul
 
 func (o LookupSourceResultOutput) ToLookupSourceResultOutputWithContext(ctx context.Context) LookupSourceResultOutput {
 	return o
+}
+
+func (o LookupSourceResultOutput) AwsMetricsFilters() GetSourceAwsMetricsFilterArrayOutput {
+	return o.ApplyT(func(v LookupSourceResult) []GetSourceAwsMetricsFilter { return v.AwsMetricsFilters }).(GetSourceAwsMetricsFilterArrayOutput)
 }
 
 func (o LookupSourceResultOutput) BlockedMetrics() pulumi.StringArrayOutput {

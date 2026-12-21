@@ -223,6 +223,7 @@ __all__ = [
     'ServerLock',
     'ServerPoolDefaults',
     'ServerPrivateIpItem',
+    'SourceAwsMetricsFilter',
     'SourceCustomBucket',
     'SourceGcpMetricsFilter',
     'SourceQueryCollections',
@@ -499,6 +500,7 @@ __all__ = [
     'GetServerLockResult',
     'GetServerPoolDefaultsResult',
     'GetServerPrivateIpItemResult',
+    'GetSourceAwsMetricsFilterResult',
     'GetSourceCustomBucketResult',
     'GetSourceGcpMetricsFilterResult',
     'GetSourceQueryCollectionsResult',
@@ -21115,6 +21117,37 @@ class ServerPrivateIpItem(dict):
 
 
 @pulumi.output_type
+class SourceAwsMetricsFilter(dict):
+    def __init__(__self__, *,
+                 exclude: Optional[_builtins.str] = None,
+                 include: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str exclude: A regular expression for CloudWatch metrics to leave out. Every other metric is collected.
+        :param _builtins.str include: A regular expression for CloudWatch metrics to collect, or `*` for every metric.
+        """
+        if exclude is not None:
+            pulumi.set(__self__, "exclude", exclude)
+        if include is not None:
+            pulumi.set(__self__, "include", include)
+
+    @_builtins.property
+    @pulumi.getter
+    def exclude(self) -> Optional[_builtins.str]:
+        """
+        A regular expression for CloudWatch metrics to leave out. Every other metric is collected.
+        """
+        return pulumi.get(self, "exclude")
+
+    @_builtins.property
+    @pulumi.getter
+    def include(self) -> Optional[_builtins.str]:
+        """
+        A regular expression for CloudWatch metrics to collect, or `*` for every metric.
+        """
+        return pulumi.get(self, "include")
+
+
+@pulumi.output_type
 class SourceCustomBucket(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -40005,6 +40038,35 @@ class GetServerPrivateIpItemResult(dict):
         The ID of the network.
         """
         return pulumi.get(self, "network_id")
+
+
+@pulumi.output_type
+class GetSourceAwsMetricsFilterResult(dict):
+    def __init__(__self__, *,
+                 exclude: _builtins.str,
+                 include: _builtins.str):
+        """
+        :param _builtins.str exclude: A regular expression for CloudWatch metrics to leave out. Every other metric is collected.
+        :param _builtins.str include: A regular expression for CloudWatch metrics to collect, or `*` for every metric.
+        """
+        pulumi.set(__self__, "exclude", exclude)
+        pulumi.set(__self__, "include", include)
+
+    @_builtins.property
+    @pulumi.getter
+    def exclude(self) -> _builtins.str:
+        """
+        A regular expression for CloudWatch metrics to leave out. Every other metric is collected.
+        """
+        return pulumi.get(self, "exclude")
+
+    @_builtins.property
+    @pulumi.getter
+    def include(self) -> _builtins.str:
+        """
+        A regular expression for CloudWatch metrics to collect, or `*` for every metric.
+        """
+        return pulumi.get(self, "include")
 
 
 @pulumi.output_type

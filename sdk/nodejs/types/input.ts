@@ -5668,6 +5668,17 @@ export interface ServerPrivateIpItem {
     networkId?: pulumi.Input<string | undefined>;
 }
 
+export interface SourceAwsMetricsFilter {
+    /**
+     * A regular expression for CloudWatch metrics to leave out. Every other metric is collected.
+     */
+    exclude?: pulumi.Input<string | undefined>;
+    /**
+     * A regular expression for CloudWatch metrics to collect, or `*` for every metric.
+     */
+    include?: pulumi.Input<string | undefined>;
+}
+
 export interface SourceCustomBucket {
     /**
      * The access key ID Better Stack uses to write to the bucket.

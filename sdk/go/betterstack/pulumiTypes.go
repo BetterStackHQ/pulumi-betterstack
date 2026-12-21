@@ -36258,6 +36258,112 @@ func (o ServerPrivateIpItemArrayOutput) Index(i pulumi.IntInput) ServerPrivateIp
 	}).(ServerPrivateIpItemOutput)
 }
 
+type SourceAwsMetricsFilter struct {
+	// A regular expression for CloudWatch metrics to leave out. Every other metric is collected.
+	Exclude *string `pulumi:"exclude"`
+	// A regular expression for CloudWatch metrics to collect, or `*` for every metric.
+	Include *string `pulumi:"include"`
+}
+
+// SourceAwsMetricsFilterInput is an input type that accepts SourceAwsMetricsFilterArgs and SourceAwsMetricsFilterOutput values.
+// You can construct a concrete instance of `SourceAwsMetricsFilterInput` via:
+//
+//	SourceAwsMetricsFilterArgs{...}
+type SourceAwsMetricsFilterInput interface {
+	pulumi.Input
+
+	ToSourceAwsMetricsFilterOutput() SourceAwsMetricsFilterOutput
+	ToSourceAwsMetricsFilterOutputWithContext(context.Context) SourceAwsMetricsFilterOutput
+}
+
+type SourceAwsMetricsFilterArgs struct {
+	// A regular expression for CloudWatch metrics to leave out. Every other metric is collected.
+	Exclude pulumi.StringPtrInput `pulumi:"exclude"`
+	// A regular expression for CloudWatch metrics to collect, or `*` for every metric.
+	Include pulumi.StringPtrInput `pulumi:"include"`
+}
+
+func (SourceAwsMetricsFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SourceAwsMetricsFilter)(nil)).Elem()
+}
+
+func (i SourceAwsMetricsFilterArgs) ToSourceAwsMetricsFilterOutput() SourceAwsMetricsFilterOutput {
+	return i.ToSourceAwsMetricsFilterOutputWithContext(context.Background())
+}
+
+func (i SourceAwsMetricsFilterArgs) ToSourceAwsMetricsFilterOutputWithContext(ctx context.Context) SourceAwsMetricsFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SourceAwsMetricsFilterOutput)
+}
+
+// SourceAwsMetricsFilterArrayInput is an input type that accepts SourceAwsMetricsFilterArray and SourceAwsMetricsFilterArrayOutput values.
+// You can construct a concrete instance of `SourceAwsMetricsFilterArrayInput` via:
+//
+//	SourceAwsMetricsFilterArray{ SourceAwsMetricsFilterArgs{...} }
+type SourceAwsMetricsFilterArrayInput interface {
+	pulumi.Input
+
+	ToSourceAwsMetricsFilterArrayOutput() SourceAwsMetricsFilterArrayOutput
+	ToSourceAwsMetricsFilterArrayOutputWithContext(context.Context) SourceAwsMetricsFilterArrayOutput
+}
+
+type SourceAwsMetricsFilterArray []SourceAwsMetricsFilterInput
+
+func (SourceAwsMetricsFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SourceAwsMetricsFilter)(nil)).Elem()
+}
+
+func (i SourceAwsMetricsFilterArray) ToSourceAwsMetricsFilterArrayOutput() SourceAwsMetricsFilterArrayOutput {
+	return i.ToSourceAwsMetricsFilterArrayOutputWithContext(context.Background())
+}
+
+func (i SourceAwsMetricsFilterArray) ToSourceAwsMetricsFilterArrayOutputWithContext(ctx context.Context) SourceAwsMetricsFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SourceAwsMetricsFilterArrayOutput)
+}
+
+type SourceAwsMetricsFilterOutput struct{ *pulumi.OutputState }
+
+func (SourceAwsMetricsFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SourceAwsMetricsFilter)(nil)).Elem()
+}
+
+func (o SourceAwsMetricsFilterOutput) ToSourceAwsMetricsFilterOutput() SourceAwsMetricsFilterOutput {
+	return o
+}
+
+func (o SourceAwsMetricsFilterOutput) ToSourceAwsMetricsFilterOutputWithContext(ctx context.Context) SourceAwsMetricsFilterOutput {
+	return o
+}
+
+// A regular expression for CloudWatch metrics to leave out. Every other metric is collected.
+func (o SourceAwsMetricsFilterOutput) Exclude() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SourceAwsMetricsFilter) *string { return v.Exclude }).(pulumi.StringPtrOutput)
+}
+
+// A regular expression for CloudWatch metrics to collect, or `*` for every metric.
+func (o SourceAwsMetricsFilterOutput) Include() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SourceAwsMetricsFilter) *string { return v.Include }).(pulumi.StringPtrOutput)
+}
+
+type SourceAwsMetricsFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (SourceAwsMetricsFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SourceAwsMetricsFilter)(nil)).Elem()
+}
+
+func (o SourceAwsMetricsFilterArrayOutput) ToSourceAwsMetricsFilterArrayOutput() SourceAwsMetricsFilterArrayOutput {
+	return o
+}
+
+func (o SourceAwsMetricsFilterArrayOutput) ToSourceAwsMetricsFilterArrayOutputWithContext(ctx context.Context) SourceAwsMetricsFilterArrayOutput {
+	return o
+}
+
+func (o SourceAwsMetricsFilterArrayOutput) Index(i pulumi.IntInput) SourceAwsMetricsFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) SourceAwsMetricsFilter {
+		return vs[0].([]SourceAwsMetricsFilter)[vs[1].(int)]
+	}).(SourceAwsMetricsFilterOutput)
+}
+
 type SourceCustomBucket struct {
 	// The access key ID Better Stack uses to write to the bucket.
 	AccessKeyId *string `pulumi:"accessKeyId"`
@@ -69916,6 +70022,112 @@ func (o GetServerPrivateIpItemArrayOutput) Index(i pulumi.IntInput) GetServerPri
 	}).(GetServerPrivateIpItemOutput)
 }
 
+type GetSourceAwsMetricsFilter struct {
+	// A regular expression for CloudWatch metrics to leave out. Every other metric is collected.
+	Exclude string `pulumi:"exclude"`
+	// A regular expression for CloudWatch metrics to collect, or `*` for every metric.
+	Include string `pulumi:"include"`
+}
+
+// GetSourceAwsMetricsFilterInput is an input type that accepts GetSourceAwsMetricsFilterArgs and GetSourceAwsMetricsFilterOutput values.
+// You can construct a concrete instance of `GetSourceAwsMetricsFilterInput` via:
+//
+//	GetSourceAwsMetricsFilterArgs{...}
+type GetSourceAwsMetricsFilterInput interface {
+	pulumi.Input
+
+	ToGetSourceAwsMetricsFilterOutput() GetSourceAwsMetricsFilterOutput
+	ToGetSourceAwsMetricsFilterOutputWithContext(context.Context) GetSourceAwsMetricsFilterOutput
+}
+
+type GetSourceAwsMetricsFilterArgs struct {
+	// A regular expression for CloudWatch metrics to leave out. Every other metric is collected.
+	Exclude pulumi.StringInput `pulumi:"exclude"`
+	// A regular expression for CloudWatch metrics to collect, or `*` for every metric.
+	Include pulumi.StringInput `pulumi:"include"`
+}
+
+func (GetSourceAwsMetricsFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSourceAwsMetricsFilter)(nil)).Elem()
+}
+
+func (i GetSourceAwsMetricsFilterArgs) ToGetSourceAwsMetricsFilterOutput() GetSourceAwsMetricsFilterOutput {
+	return i.ToGetSourceAwsMetricsFilterOutputWithContext(context.Background())
+}
+
+func (i GetSourceAwsMetricsFilterArgs) ToGetSourceAwsMetricsFilterOutputWithContext(ctx context.Context) GetSourceAwsMetricsFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSourceAwsMetricsFilterOutput)
+}
+
+// GetSourceAwsMetricsFilterArrayInput is an input type that accepts GetSourceAwsMetricsFilterArray and GetSourceAwsMetricsFilterArrayOutput values.
+// You can construct a concrete instance of `GetSourceAwsMetricsFilterArrayInput` via:
+//
+//	GetSourceAwsMetricsFilterArray{ GetSourceAwsMetricsFilterArgs{...} }
+type GetSourceAwsMetricsFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetSourceAwsMetricsFilterArrayOutput() GetSourceAwsMetricsFilterArrayOutput
+	ToGetSourceAwsMetricsFilterArrayOutputWithContext(context.Context) GetSourceAwsMetricsFilterArrayOutput
+}
+
+type GetSourceAwsMetricsFilterArray []GetSourceAwsMetricsFilterInput
+
+func (GetSourceAwsMetricsFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSourceAwsMetricsFilter)(nil)).Elem()
+}
+
+func (i GetSourceAwsMetricsFilterArray) ToGetSourceAwsMetricsFilterArrayOutput() GetSourceAwsMetricsFilterArrayOutput {
+	return i.ToGetSourceAwsMetricsFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetSourceAwsMetricsFilterArray) ToGetSourceAwsMetricsFilterArrayOutputWithContext(ctx context.Context) GetSourceAwsMetricsFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSourceAwsMetricsFilterArrayOutput)
+}
+
+type GetSourceAwsMetricsFilterOutput struct{ *pulumi.OutputState }
+
+func (GetSourceAwsMetricsFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSourceAwsMetricsFilter)(nil)).Elem()
+}
+
+func (o GetSourceAwsMetricsFilterOutput) ToGetSourceAwsMetricsFilterOutput() GetSourceAwsMetricsFilterOutput {
+	return o
+}
+
+func (o GetSourceAwsMetricsFilterOutput) ToGetSourceAwsMetricsFilterOutputWithContext(ctx context.Context) GetSourceAwsMetricsFilterOutput {
+	return o
+}
+
+// A regular expression for CloudWatch metrics to leave out. Every other metric is collected.
+func (o GetSourceAwsMetricsFilterOutput) Exclude() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSourceAwsMetricsFilter) string { return v.Exclude }).(pulumi.StringOutput)
+}
+
+// A regular expression for CloudWatch metrics to collect, or `*` for every metric.
+func (o GetSourceAwsMetricsFilterOutput) Include() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSourceAwsMetricsFilter) string { return v.Include }).(pulumi.StringOutput)
+}
+
+type GetSourceAwsMetricsFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSourceAwsMetricsFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSourceAwsMetricsFilter)(nil)).Elem()
+}
+
+func (o GetSourceAwsMetricsFilterArrayOutput) ToGetSourceAwsMetricsFilterArrayOutput() GetSourceAwsMetricsFilterArrayOutput {
+	return o
+}
+
+func (o GetSourceAwsMetricsFilterArrayOutput) ToGetSourceAwsMetricsFilterArrayOutputWithContext(ctx context.Context) GetSourceAwsMetricsFilterArrayOutput {
+	return o
+}
+
+func (o GetSourceAwsMetricsFilterArrayOutput) Index(i pulumi.IntInput) GetSourceAwsMetricsFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSourceAwsMetricsFilter {
+		return vs[0].([]GetSourceAwsMetricsFilter)[vs[1].(int)]
+	}).(GetSourceAwsMetricsFilterOutput)
+}
+
 type GetSourceCustomBucket struct {
 	// The access key ID Better Stack uses to write to the bucket.
 	AccessKeyId string `pulumi:"accessKeyId"`
@@ -71588,254 +71800,6 @@ func (o GetValkeyEndpointPrivateIpArrayOutput) Index(i pulumi.IntInput) GetValke
 	}).(GetValkeyEndpointPrivateIpOutput)
 }
 
-type GetValkeyEndpointPublicIp struct {
-	// The public IP address.
-	Ip string `pulumi:"ip"`
-	// The address type, 'ipv4' or 'ipv6'.
-	Type string `pulumi:"type"`
-}
-
-// GetValkeyEndpointPublicIpInput is an input type that accepts GetValkeyEndpointPublicIpArgs and GetValkeyEndpointPublicIpOutput values.
-// You can construct a concrete instance of `GetValkeyEndpointPublicIpInput` via:
-//
-//	GetValkeyEndpointPublicIpArgs{...}
-type GetValkeyEndpointPublicIpInput interface {
-	pulumi.Input
-
-	ToGetValkeyEndpointPublicIpOutput() GetValkeyEndpointPublicIpOutput
-	ToGetValkeyEndpointPublicIpOutputWithContext(context.Context) GetValkeyEndpointPublicIpOutput
-}
-
-type GetValkeyEndpointPublicIpArgs struct {
-	// The public IP address.
-	Ip pulumi.StringInput `pulumi:"ip"`
-	// The address type, 'ipv4' or 'ipv6'.
-	Type pulumi.StringInput `pulumi:"type"`
-}
-
-func (GetValkeyEndpointPublicIpArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetValkeyEndpointPublicIp)(nil)).Elem()
-}
-
-func (i GetValkeyEndpointPublicIpArgs) ToGetValkeyEndpointPublicIpOutput() GetValkeyEndpointPublicIpOutput {
-	return i.ToGetValkeyEndpointPublicIpOutputWithContext(context.Background())
-}
-
-func (i GetValkeyEndpointPublicIpArgs) ToGetValkeyEndpointPublicIpOutputWithContext(ctx context.Context) GetValkeyEndpointPublicIpOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetValkeyEndpointPublicIpOutput)
-}
-
-// GetValkeyEndpointPublicIpArrayInput is an input type that accepts GetValkeyEndpointPublicIpArray and GetValkeyEndpointPublicIpArrayOutput values.
-// You can construct a concrete instance of `GetValkeyEndpointPublicIpArrayInput` via:
-//
-//	GetValkeyEndpointPublicIpArray{ GetValkeyEndpointPublicIpArgs{...} }
-type GetValkeyEndpointPublicIpArrayInput interface {
-	pulumi.Input
-
-	ToGetValkeyEndpointPublicIpArrayOutput() GetValkeyEndpointPublicIpArrayOutput
-	ToGetValkeyEndpointPublicIpArrayOutputWithContext(context.Context) GetValkeyEndpointPublicIpArrayOutput
-}
-
-type GetValkeyEndpointPublicIpArray []GetValkeyEndpointPublicIpInput
-
-func (GetValkeyEndpointPublicIpArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetValkeyEndpointPublicIp)(nil)).Elem()
-}
-
-func (i GetValkeyEndpointPublicIpArray) ToGetValkeyEndpointPublicIpArrayOutput() GetValkeyEndpointPublicIpArrayOutput {
-	return i.ToGetValkeyEndpointPublicIpArrayOutputWithContext(context.Background())
-}
-
-func (i GetValkeyEndpointPublicIpArray) ToGetValkeyEndpointPublicIpArrayOutputWithContext(ctx context.Context) GetValkeyEndpointPublicIpArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetValkeyEndpointPublicIpArrayOutput)
-}
-
-type GetValkeyEndpointPublicIpOutput struct{ *pulumi.OutputState }
-
-func (GetValkeyEndpointPublicIpOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetValkeyEndpointPublicIp)(nil)).Elem()
-}
-
-func (o GetValkeyEndpointPublicIpOutput) ToGetValkeyEndpointPublicIpOutput() GetValkeyEndpointPublicIpOutput {
-	return o
-}
-
-func (o GetValkeyEndpointPublicIpOutput) ToGetValkeyEndpointPublicIpOutputWithContext(ctx context.Context) GetValkeyEndpointPublicIpOutput {
-	return o
-}
-
-// The public IP address.
-func (o GetValkeyEndpointPublicIpOutput) Ip() pulumi.StringOutput {
-	return o.ApplyT(func(v GetValkeyEndpointPublicIp) string { return v.Ip }).(pulumi.StringOutput)
-}
-
-// The address type, 'ipv4' or 'ipv6'.
-func (o GetValkeyEndpointPublicIpOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v GetValkeyEndpointPublicIp) string { return v.Type }).(pulumi.StringOutput)
-}
-
-type GetValkeyEndpointPublicIpArrayOutput struct{ *pulumi.OutputState }
-
-func (GetValkeyEndpointPublicIpArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetValkeyEndpointPublicIp)(nil)).Elem()
-}
-
-func (o GetValkeyEndpointPublicIpArrayOutput) ToGetValkeyEndpointPublicIpArrayOutput() GetValkeyEndpointPublicIpArrayOutput {
-	return o
-}
-
-func (o GetValkeyEndpointPublicIpArrayOutput) ToGetValkeyEndpointPublicIpArrayOutputWithContext(ctx context.Context) GetValkeyEndpointPublicIpArrayOutput {
-	return o
-}
-
-func (o GetValkeyEndpointPublicIpArrayOutput) Index(i pulumi.IntInput) GetValkeyEndpointPublicIpOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetValkeyEndpointPublicIp {
-		return vs[0].([]GetValkeyEndpointPublicIp)[vs[1].(int)]
-	}).(GetValkeyEndpointPublicIpOutput)
-}
-
-type GetValkeyMember struct {
-	// When the node was created.
-	CreatedAt string `pulumi:"createdAt"`
-	// The node's ID.
-	Id string `pulumi:"id"`
-	// The node's addresses in the attached private networks.
-	PrivateIps []GetValkeyMemberPrivateIp `pulumi:"privateIps"`
-	// How far the replica is behind the primary, in bytes, or null for the primary.
-	ReplicationLagBytes int `pulumi:"replicationLagBytes"`
-	// The node's role. 'primary': The node accepts writes. 'replica': The node copies the primary and serves reads.
-	Role string `pulumi:"role"`
-	// The node's state. Send traffic to a node only while it's 'running'. 'provisioning': We're creating the node. 'syncing': The replica is copying the primary's data. 'running': The node serves traffic. 'down': The node doesn't respond.
-	Status string `pulumi:"status"`
-}
-
-// GetValkeyMemberInput is an input type that accepts GetValkeyMemberArgs and GetValkeyMemberOutput values.
-// You can construct a concrete instance of `GetValkeyMemberInput` via:
-//
-//	GetValkeyMemberArgs{...}
-type GetValkeyMemberInput interface {
-	pulumi.Input
-
-	ToGetValkeyMemberOutput() GetValkeyMemberOutput
-	ToGetValkeyMemberOutputWithContext(context.Context) GetValkeyMemberOutput
-}
-
-type GetValkeyMemberArgs struct {
-	// When the node was created.
-	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
-	// The node's ID.
-	Id pulumi.StringInput `pulumi:"id"`
-	// The node's addresses in the attached private networks.
-	PrivateIps GetValkeyMemberPrivateIpArrayInput `pulumi:"privateIps"`
-	// How far the replica is behind the primary, in bytes, or null for the primary.
-	ReplicationLagBytes pulumi.IntInput `pulumi:"replicationLagBytes"`
-	// The node's role. 'primary': The node accepts writes. 'replica': The node copies the primary and serves reads.
-	Role pulumi.StringInput `pulumi:"role"`
-	// The node's state. Send traffic to a node only while it's 'running'. 'provisioning': We're creating the node. 'syncing': The replica is copying the primary's data. 'running': The node serves traffic. 'down': The node doesn't respond.
-	Status pulumi.StringInput `pulumi:"status"`
-}
-
-func (GetValkeyMemberArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetValkeyMember)(nil)).Elem()
-}
-
-func (i GetValkeyMemberArgs) ToGetValkeyMemberOutput() GetValkeyMemberOutput {
-	return i.ToGetValkeyMemberOutputWithContext(context.Background())
-}
-
-func (i GetValkeyMemberArgs) ToGetValkeyMemberOutputWithContext(ctx context.Context) GetValkeyMemberOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetValkeyMemberOutput)
-}
-
-// GetValkeyMemberArrayInput is an input type that accepts GetValkeyMemberArray and GetValkeyMemberArrayOutput values.
-// You can construct a concrete instance of `GetValkeyMemberArrayInput` via:
-//
-//	GetValkeyMemberArray{ GetValkeyMemberArgs{...} }
-type GetValkeyMemberArrayInput interface {
-	pulumi.Input
-
-	ToGetValkeyMemberArrayOutput() GetValkeyMemberArrayOutput
-	ToGetValkeyMemberArrayOutputWithContext(context.Context) GetValkeyMemberArrayOutput
-}
-
-type GetValkeyMemberArray []GetValkeyMemberInput
-
-func (GetValkeyMemberArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetValkeyMember)(nil)).Elem()
-}
-
-func (i GetValkeyMemberArray) ToGetValkeyMemberArrayOutput() GetValkeyMemberArrayOutput {
-	return i.ToGetValkeyMemberArrayOutputWithContext(context.Background())
-}
-
-func (i GetValkeyMemberArray) ToGetValkeyMemberArrayOutputWithContext(ctx context.Context) GetValkeyMemberArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetValkeyMemberArrayOutput)
-}
-
-type GetValkeyMemberOutput struct{ *pulumi.OutputState }
-
-func (GetValkeyMemberOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetValkeyMember)(nil)).Elem()
-}
-
-func (o GetValkeyMemberOutput) ToGetValkeyMemberOutput() GetValkeyMemberOutput {
-	return o
-}
-
-func (o GetValkeyMemberOutput) ToGetValkeyMemberOutputWithContext(ctx context.Context) GetValkeyMemberOutput {
-	return o
-}
-
-// When the node was created.
-func (o GetValkeyMemberOutput) CreatedAt() pulumi.StringOutput {
-	return o.ApplyT(func(v GetValkeyMember) string { return v.CreatedAt }).(pulumi.StringOutput)
-}
-
-// The node's ID.
-func (o GetValkeyMemberOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetValkeyMember) string { return v.Id }).(pulumi.StringOutput)
-}
-
-// The node's addresses in the attached private networks.
-func (o GetValkeyMemberOutput) PrivateIps() GetValkeyMemberPrivateIpArrayOutput {
-	return o.ApplyT(func(v GetValkeyMember) []GetValkeyMemberPrivateIp { return v.PrivateIps }).(GetValkeyMemberPrivateIpArrayOutput)
-}
-
-// How far the replica is behind the primary, in bytes, or null for the primary.
-func (o GetValkeyMemberOutput) ReplicationLagBytes() pulumi.IntOutput {
-	return o.ApplyT(func(v GetValkeyMember) int { return v.ReplicationLagBytes }).(pulumi.IntOutput)
-}
-
-// The node's role. 'primary': The node accepts writes. 'replica': The node copies the primary and serves reads.
-func (o GetValkeyMemberOutput) Role() pulumi.StringOutput {
-	return o.ApplyT(func(v GetValkeyMember) string { return v.Role }).(pulumi.StringOutput)
-}
-
-// The node's state. Send traffic to a node only while it's 'running'. 'provisioning': We're creating the node. 'syncing': The replica is copying the primary's data. 'running': The node serves traffic. 'down': The node doesn't respond.
-func (o GetValkeyMemberOutput) Status() pulumi.StringOutput {
-	return o.ApplyT(func(v GetValkeyMember) string { return v.Status }).(pulumi.StringOutput)
-}
-
-type GetValkeyMemberArrayOutput struct{ *pulumi.OutputState }
-
-func (GetValkeyMemberArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetValkeyMember)(nil)).Elem()
-}
-
-func (o GetValkeyMemberArrayOutput) ToGetValkeyMemberArrayOutput() GetValkeyMemberArrayOutput {
-	return o
-}
-
-func (o GetValkeyMemberArrayOutput) ToGetValkeyMemberArrayOutputWithContext(ctx context.Context) GetValkeyMemberArrayOutput {
-	return o
-}
-
-func (o GetValkeyMemberArrayOutput) Index(i pulumi.IntInput) GetValkeyMemberOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetValkeyMember {
-		return vs[0].([]GetValkeyMember)[vs[1].(int)]
-	}).(GetValkeyMemberOutput)
-}
-
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertAdditionalConditionInput)(nil)).Elem(), AlertAdditionalConditionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertAdditionalConditionArrayInput)(nil)).Elem(), AlertAdditionalConditionArray{})
@@ -72248,6 +72212,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ServerPoolDefaultsPtrInput)(nil)).Elem(), ServerPoolDefaultsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServerPrivateIpItemInput)(nil)).Elem(), ServerPrivateIpItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServerPrivateIpItemArrayInput)(nil)).Elem(), ServerPrivateIpItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SourceAwsMetricsFilterInput)(nil)).Elem(), SourceAwsMetricsFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SourceAwsMetricsFilterArrayInput)(nil)).Elem(), SourceAwsMetricsFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SourceCustomBucketInput)(nil)).Elem(), SourceCustomBucketArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SourceCustomBucketPtrInput)(nil)).Elem(), SourceCustomBucketArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SourceGcpMetricsFilterInput)(nil)).Elem(), SourceGcpMetricsFilterArgs{})
@@ -72691,6 +72657,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServerPoolDefaultsInput)(nil)).Elem(), GetServerPoolDefaultsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServerPrivateIpItemInput)(nil)).Elem(), GetServerPrivateIpItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServerPrivateIpItemArrayInput)(nil)).Elem(), GetServerPrivateIpItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSourceAwsMetricsFilterInput)(nil)).Elem(), GetSourceAwsMetricsFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSourceAwsMetricsFilterArrayInput)(nil)).Elem(), GetSourceAwsMetricsFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSourceCustomBucketInput)(nil)).Elem(), GetSourceCustomBucketArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSourceGcpMetricsFilterInput)(nil)).Elem(), GetSourceGcpMetricsFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSourceGcpMetricsFilterArrayInput)(nil)).Elem(), GetSourceGcpMetricsFilterArray{})
@@ -72716,10 +72684,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyEndpointInput)(nil)).Elem(), GetValkeyEndpointArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyEndpointPrivateIpInput)(nil)).Elem(), GetValkeyEndpointPrivateIpArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyEndpointPrivateIpArrayInput)(nil)).Elem(), GetValkeyEndpointPrivateIpArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyEndpointPublicIpInput)(nil)).Elem(), GetValkeyEndpointPublicIpArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyEndpointPublicIpArrayInput)(nil)).Elem(), GetValkeyEndpointPublicIpArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyMemberInput)(nil)).Elem(), GetValkeyMemberArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyMemberArrayInput)(nil)).Elem(), GetValkeyMemberArray{})
 	pulumi.RegisterOutputType(AlertAdditionalConditionOutput{})
 	pulumi.RegisterOutputType(AlertAdditionalConditionArrayOutput{})
 	pulumi.RegisterOutputType(AlertEscalationTargetOutput{})
@@ -73131,6 +73095,8 @@ func init() {
 	pulumi.RegisterOutputType(ServerPoolDefaultsPtrOutput{})
 	pulumi.RegisterOutputType(ServerPrivateIpItemOutput{})
 	pulumi.RegisterOutputType(ServerPrivateIpItemArrayOutput{})
+	pulumi.RegisterOutputType(SourceAwsMetricsFilterOutput{})
+	pulumi.RegisterOutputType(SourceAwsMetricsFilterArrayOutput{})
 	pulumi.RegisterOutputType(SourceCustomBucketOutput{})
 	pulumi.RegisterOutputType(SourceCustomBucketPtrOutput{})
 	pulumi.RegisterOutputType(SourceGcpMetricsFilterOutput{})
@@ -73574,6 +73540,8 @@ func init() {
 	pulumi.RegisterOutputType(GetServerPoolDefaultsOutput{})
 	pulumi.RegisterOutputType(GetServerPrivateIpItemOutput{})
 	pulumi.RegisterOutputType(GetServerPrivateIpItemArrayOutput{})
+	pulumi.RegisterOutputType(GetSourceAwsMetricsFilterOutput{})
+	pulumi.RegisterOutputType(GetSourceAwsMetricsFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetSourceCustomBucketOutput{})
 	pulumi.RegisterOutputType(GetSourceGcpMetricsFilterOutput{})
 	pulumi.RegisterOutputType(GetSourceGcpMetricsFilterArrayOutput{})
@@ -73599,8 +73567,4 @@ func init() {
 	pulumi.RegisterOutputType(GetValkeyEndpointOutput{})
 	pulumi.RegisterOutputType(GetValkeyEndpointPrivateIpOutput{})
 	pulumi.RegisterOutputType(GetValkeyEndpointPrivateIpArrayOutput{})
-	pulumi.RegisterOutputType(GetValkeyEndpointPublicIpOutput{})
-	pulumi.RegisterOutputType(GetValkeyEndpointPublicIpArrayOutput{})
-	pulumi.RegisterOutputType(GetValkeyMemberOutput{})
-	pulumi.RegisterOutputType(GetValkeyMemberArrayOutput{})
 }

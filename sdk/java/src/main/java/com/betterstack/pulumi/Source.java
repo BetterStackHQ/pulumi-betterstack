@@ -6,6 +6,7 @@ package com.betterstack.pulumi;
 import com.betterstack.pulumi.SourceArgs;
 import com.betterstack.pulumi.Utilities;
 import com.betterstack.pulumi.inputs.SourceState;
+import com.betterstack.pulumi.outputs.SourceAwsMetricsFilter;
 import com.betterstack.pulumi.outputs.SourceCustomBucket;
 import com.betterstack.pulumi.outputs.SourceGcpMetricsFilter;
 import com.betterstack.pulumi.outputs.SourceQueryCollections;
@@ -121,6 +122,20 @@ import javax.annotation.Nullable;
  */
 @ResourceType(type="betterstack:index/source:Source")
 public class Source extends com.pulumi.resources.CustomResource {
+    /**
+     * Which CloudWatch metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the metric&#39;s whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `include`, a metric that matches any rule is collected. With `exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the &#39;aws&#39; platform.
+     * 
+     */
+    @Export(name="awsMetricsFilters", refs={List.class,SourceAwsMetricsFilter.class}, tree="[0,1]")
+    private Output<List<SourceAwsMetricsFilter>> awsMetricsFilters;
+
+    /**
+     * @return Which CloudWatch metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the metric&#39;s whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `include`, a metric that matches any rule is collected. With `exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the &#39;aws&#39; platform.
+     * 
+     */
+    public Output<List<SourceAwsMetricsFilter>> awsMetricsFilters() {
+        return this.awsMetricsFilters;
+    }
     /**
      * Metric names marked as spam, which are dropped when they&#39;re ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
      * 

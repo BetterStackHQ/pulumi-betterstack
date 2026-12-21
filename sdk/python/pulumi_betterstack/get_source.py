@@ -27,7 +27,10 @@ class GetSourceResult:
     """
     A collection of values returned by getSource.
     """
-    def __init__(__self__, blocked_metrics=None, cluster=None, collector_id=None, connected_source_ids=None, created_at=None, custom_bucket=None, data_region=None, deletion_protection=None, gcp_metrics_filters=None, id=None, ingesting_host=None, ingesting_paused=None, installation_guide_url=None, live_tail_pattern=None, live_tail_pattern_spans=None, logs_retention=None, metrics_retention=None, name=None, parent_source_id=None, platform=None, query_collections=None, scrape_frequency_secs=None, scrape_request_basic_auth_password=None, scrape_request_basic_auth_user=None, scrape_request_headers=None, scrape_urls=None, service_fields=None, skip_ssl_verify=None, source_group_id=None, source_types=None, table_name=None, team_id=None, team_name=None, token=None, updated_at=None, vrl_transformation_logs=None, vrl_transformation_spans=None):
+    def __init__(__self__, aws_metrics_filters=None, blocked_metrics=None, cluster=None, collector_id=None, connected_source_ids=None, created_at=None, custom_bucket=None, data_region=None, deletion_protection=None, gcp_metrics_filters=None, id=None, ingesting_host=None, ingesting_paused=None, installation_guide_url=None, live_tail_pattern=None, live_tail_pattern_spans=None, logs_retention=None, metrics_retention=None, name=None, parent_source_id=None, platform=None, query_collections=None, scrape_frequency_secs=None, scrape_request_basic_auth_password=None, scrape_request_basic_auth_user=None, scrape_request_headers=None, scrape_urls=None, service_fields=None, skip_ssl_verify=None, source_group_id=None, source_types=None, table_name=None, team_id=None, team_name=None, token=None, updated_at=None, vrl_transformation_logs=None, vrl_transformation_spans=None):
+        if aws_metrics_filters and not isinstance(aws_metrics_filters, list):
+            raise TypeError("Expected argument 'aws_metrics_filters' to be a list")
+        pulumi.set(__self__, "aws_metrics_filters", aws_metrics_filters)
         if blocked_metrics and not isinstance(blocked_metrics, list):
             raise TypeError("Expected argument 'blocked_metrics' to be a list")
         pulumi.set(__self__, "blocked_metrics", blocked_metrics)
@@ -139,6 +142,11 @@ class GetSourceResult:
         if vrl_transformation_spans and not isinstance(vrl_transformation_spans, str):
             raise TypeError("Expected argument 'vrl_transformation_spans' to be a str")
         pulumi.set(__self__, "vrl_transformation_spans", vrl_transformation_spans)
+
+    @_builtins.property
+    @pulumi.getter(name="awsMetricsFilters")
+    def aws_metrics_filters(self) -> Sequence['outputs.GetSourceAwsMetricsFilterResult']:
+        return pulumi.get(self, "aws_metrics_filters")
 
     @_builtins.property
     @pulumi.getter(name="blockedMetrics")
@@ -332,6 +340,7 @@ class AwaitableGetSourceResult(GetSourceResult):
         if False:
             yield self
         return GetSourceResult(
+            aws_metrics_filters=self.aws_metrics_filters,
             blocked_metrics=self.blocked_metrics,
             cluster=self.cluster,
             collector_id=self.collector_id,
@@ -403,6 +412,7 @@ def get_source(id: Optional[_builtins.str] = None,
     __ret__ = pulumi.runtime.invoke('betterstack:index/getSource:getSource', __args__, opts=opts, typ=GetSourceResult).value
 
     return AwaitableGetSourceResult(
+        aws_metrics_filters=pulumi.get(__ret__, 'aws_metrics_filters'),
         blocked_metrics=pulumi.get(__ret__, 'blocked_metrics'),
         cluster=pulumi.get(__ret__, 'cluster'),
         collector_id=pulumi.get(__ret__, 'collector_id'),
@@ -471,6 +481,7 @@ def get_source_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('betterstack:index/getSource:getSource', __args__, opts=opts, typ=GetSourceResult)
     return __ret__.apply(lambda __response__: GetSourceResult(
+        aws_metrics_filters=pulumi.get(__response__, 'aws_metrics_filters'),
         blocked_metrics=pulumi.get(__response__, 'blocked_metrics'),
         cluster=pulumi.get(__response__, 'cluster'),
         collector_id=pulumi.get(__response__, 'collector_id'),

@@ -9738,6 +9738,17 @@ export interface GetServerPrivateIpItem {
     networkId: string;
 }
 
+export interface GetSourceAwsMetricsFilter {
+    /**
+     * A regular expression for CloudWatch metrics to leave out. Every other metric is collected.
+     */
+    exclude: string;
+    /**
+     * A regular expression for CloudWatch metrics to collect, or `*` for every metric.
+     */
+    include: string;
+}
+
 export interface GetSourceCustomBucket {
     /**
      * The access key ID Better Stack uses to write to the bucket.
@@ -12462,6 +12473,17 @@ export interface ServerPrivateIpItem {
      * The ID of the network.
      */
     networkId: string;
+}
+
+export interface SourceAwsMetricsFilter {
+    /**
+     * A regular expression for CloudWatch metrics to leave out. Every other metric is collected.
+     */
+    exclude: string;
+    /**
+     * A regular expression for CloudWatch metrics to collect, or `*` for every metric.
+     */
+    include: string;
 }
 
 export interface SourceCustomBucket {

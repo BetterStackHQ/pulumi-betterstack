@@ -78,6 +78,12 @@ namespace Pulumi.BetterStack
     public partial class Source : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// Which CloudWatch metrics the source collects. Each rule has one key, `Include` or `Exclude`, holding a regular expression that must match the metric's whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `Include`, a metric that matches any rule is collected. With `Exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the 'aws' platform.
+        /// </summary>
+        [Output("awsMetricsFilters")]
+        public Output<ImmutableArray<Outputs.SourceAwsMetricsFilter>> AwsMetricsFilters { get; private set; } = null!;
+
+        /// <summary>
         /// Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
         /// </summary>
         [Output("blockedMetrics")]
@@ -345,6 +351,18 @@ namespace Pulumi.BetterStack
 
     public sealed class SourceArgs : global::Pulumi.ResourceArgs
     {
+        [Input("awsMetricsFilters")]
+        private InputList<Inputs.SourceAwsMetricsFilterArgs>? _awsMetricsFilters;
+
+        /// <summary>
+        /// Which CloudWatch metrics the source collects. Each rule has one key, `Include` or `Exclude`, holding a regular expression that must match the metric's whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `Include`, a metric that matches any rule is collected. With `Exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the 'aws' platform.
+        /// </summary>
+        public InputList<Inputs.SourceAwsMetricsFilterArgs> AwsMetricsFilters
+        {
+            get => _awsMetricsFilters ?? (_awsMetricsFilters = new InputList<Inputs.SourceAwsMetricsFilterArgs>());
+            set => _awsMetricsFilters = value;
+        }
+
         [Input("blockedMetrics")]
         private InputList<string>? _blockedMetrics;
 
@@ -543,6 +561,18 @@ namespace Pulumi.BetterStack
 
     public sealed class SourceState : global::Pulumi.ResourceArgs
     {
+        [Input("awsMetricsFilters")]
+        private InputList<Inputs.SourceAwsMetricsFilterGetArgs>? _awsMetricsFilters;
+
+        /// <summary>
+        /// Which CloudWatch metrics the source collects. Each rule has one key, `Include` or `Exclude`, holding a regular expression that must match the metric's whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `Include`, a metric that matches any rule is collected. With `Exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the 'aws' platform.
+        /// </summary>
+        public InputList<Inputs.SourceAwsMetricsFilterGetArgs> AwsMetricsFilters
+        {
+            get => _awsMetricsFilters ?? (_awsMetricsFilters = new InputList<Inputs.SourceAwsMetricsFilterGetArgs>());
+            set => _awsMetricsFilters = value;
+        }
+
         [Input("blockedMetrics")]
         private InputList<string>? _blockedMetrics;
 

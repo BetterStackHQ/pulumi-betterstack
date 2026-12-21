@@ -3,6 +3,7 @@
 
 package com.betterstack.pulumi.outputs;
 
+import com.betterstack.pulumi.outputs.GetSourceAwsMetricsFilter;
 import com.betterstack.pulumi.outputs.GetSourceCustomBucket;
 import com.betterstack.pulumi.outputs.GetSourceGcpMetricsFilter;
 import com.betterstack.pulumi.outputs.GetSourceQueryCollections;
@@ -18,6 +19,7 @@ import java.util.Objects;
 
 @CustomType
 public final class GetSourceResult {
+    private List<GetSourceAwsMetricsFilter> awsMetricsFilters;
     private List<String> blockedMetrics;
     private String cluster;
     private String collectorId;
@@ -57,6 +59,9 @@ public final class GetSourceResult {
     private String vrlTransformationSpans;
 
     private GetSourceResult() {}
+    public List<GetSourceAwsMetricsFilter> awsMetricsFilters() {
+        return this.awsMetricsFilters;
+    }
     public List<String> blockedMetrics() {
         return this.blockedMetrics;
     }
@@ -178,6 +183,7 @@ public final class GetSourceResult {
     }
     @CustomType.Builder
     public static final class Builder {
+        private List<GetSourceAwsMetricsFilter> awsMetricsFilters;
         private List<String> blockedMetrics;
         private String cluster;
         private String collectorId;
@@ -218,6 +224,7 @@ public final class GetSourceResult {
         public Builder() {}
         public Builder(GetSourceResult defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.awsMetricsFilters = defaults.awsMetricsFilters;
     	      this.blockedMetrics = defaults.blockedMetrics;
     	      this.cluster = defaults.cluster;
     	      this.collectorId = defaults.collectorId;
@@ -257,6 +264,17 @@ public final class GetSourceResult {
     	      this.vrlTransformationSpans = defaults.vrlTransformationSpans;
         }
 
+        @CustomType.Setter
+        public Builder awsMetricsFilters(List<GetSourceAwsMetricsFilter> awsMetricsFilters) {
+            if (awsMetricsFilters == null) {
+              throw new MissingRequiredPropertyException("GetSourceResult", "awsMetricsFilters");
+            }
+            this.awsMetricsFilters = awsMetricsFilters;
+            return this;
+        }
+        public Builder awsMetricsFilters(GetSourceAwsMetricsFilter... awsMetricsFilters) {
+            return awsMetricsFilters(List.of(awsMetricsFilters));
+        }
         @CustomType.Setter
         public Builder blockedMetrics(List<String> blockedMetrics) {
             if (blockedMetrics == null) {
@@ -576,6 +594,7 @@ public final class GetSourceResult {
         }
         public GetSourceResult build() {
             final var _resultValue = new GetSourceResult();
+            _resultValue.awsMetricsFilters = awsMetricsFilters;
             _resultValue.blockedMetrics = blockedMetrics;
             _resultValue.cluster = cluster;
             _resultValue.collectorId = collectorId;

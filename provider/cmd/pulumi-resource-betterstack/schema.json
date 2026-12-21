@@ -1,5 +1,5 @@
 {
-    "version": "3.1.24",
+    "version": "3.1.25",
     "name": "betterstack",
     "displayName": "Better Stack",
     "description": "A Pulumi package for managing Cloud, errors, incidents and telemetry resources in Better Stack.",
@@ -9389,6 +9389,27 @@
                         "id",
                         "ip",
                         "networkId"
+                    ]
+                }
+            }
+        },
+        "betterstack:index/SourceAwsMetricsFilter:SourceAwsMetricsFilter": {
+            "properties": {
+                "exclude": {
+                    "type": "string",
+                    "description": "A regular expression for CloudWatch metrics to leave out. Every other metric is collected.\n"
+                },
+                "include": {
+                    "type": "string",
+                    "description": "A regular expression for CloudWatch metrics to collect, or `*` for every metric.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "exclude",
+                        "include"
                     ]
                 }
             }
@@ -21740,6 +21761,28 @@
                 "id",
                 "ip",
                 "networkId"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "betterstack:index/getSourceAwsMetricsFilter:getSourceAwsMetricsFilter": {
+            "properties": {
+                "exclude": {
+                    "type": "string",
+                    "description": "A regular expression for CloudWatch metrics to leave out. Every other metric is collected.\n"
+                },
+                "include": {
+                    "type": "string",
+                    "description": "A regular expression for CloudWatch metrics to collect, or `*` for every metric.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "exclude",
+                "include"
             ],
             "language": {
                 "nodejs": {
@@ -40705,6 +40748,13 @@
         "betterstack:index/source:Source": {
             "description": "A telemetry source, a stream of logs, metrics, or traces ingested into Better Stack.\n\n\u003e Destroying a source deletes its data for good, so \u003cspan pulumi-lang-nodejs=\"`deletionProtection`\" pulumi-lang-dotnet=\"`DeletionProtection`\" pulumi-lang-go=\"`deletionProtection`\" pulumi-lang-python=\"`deletion_protection`\" pulumi-lang-yaml=\"`deletionProtection`\" pulumi-lang-java=\"`deletionProtection`\" pulumi-lang-hcl=\"`deletion_protection`\"\u003e`deletionProtection`\u003c/span\u003e is on by default: a preview, an update or a pulumi destroy that destroys or replaces it fails until you set \u003cspan pulumi-lang-nodejs=\"`deletionProtection`\" pulumi-lang-dotnet=\"`DeletionProtection`\" pulumi-lang-go=\"`deletionProtection`\" pulumi-lang-python=\"`deletion_protection`\" pulumi-lang-yaml=\"`deletionProtection`\" pulumi-lang-java=\"`deletionProtection`\" pulumi-lang-hcl=\"`deletion_protection`\"\u003e`deletionProtection`\u003c/span\u003e to false and run pulumi up.\n\n## Example Usage\n\n### Collect logs from Ubuntu servers and keep them for 30 days\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as betterstack from \"@better_stack/pulumi\";\n\nconst servers = new betterstack.Source(\"servers\", {\n    name: \"Production servers\",\n    platform: betterstack.SourcePlatform.Ubuntu,\n    logsRetention: 30,\n    metricsRetention: 90,\n});\n```\n```python\nimport pulumi\nimport pulumi_betterstack as betterstack\n\nservers = betterstack.Source(\"servers\",\n    name=\"Production servers\",\n    platform=betterstack.SourcePlatform.UBUNTU,\n    logs_retention=30,\n    metrics_retention=90)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing BetterStack = Pulumi.BetterStack;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var servers = new BetterStack.Source(\"servers\", new()\n    {\n        Name = \"Production servers\",\n        Platform = BetterStack.SourcePlatform.Ubuntu,\n        LogsRetention = 30,\n        MetricsRetention = 90,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/betterstackhq/pulumi-betterstack/sdk/go/v3/betterstack\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := betterstack.NewSource(ctx, \"servers\", \u0026betterstack.SourceArgs{\n\t\t\tName:             pulumi.String(\"Production servers\"),\n\t\t\tPlatform:         pulumi.String(betterstack.SourcePlatformUbuntu),\n\t\t\tLogsRetention:    pulumi.Int(30),\n\t\t\tMetricsRetention: pulumi.Int(90),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    betterstack = {\n      source = \"pulumi/betterstack\"\n    }\n  }\n}\n\nresource \"betterstack_source\" \"servers\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name              = \"Production servers\"\n  platform          = \"ubuntu\"\n  logs_retention    = 30\n  metrics_retention = 90\n}\n```\n```java\npackage myproject;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.betterstack.pulumi.Source;\nimport com.betterstack.pulumi.SourceArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var servers = new Source(\"servers\", SourceArgs.builder()\n            .name(\"Production servers\")\n            .platform(\"ubuntu\")\n            .logsRetention(30)\n            .metricsRetention(90)\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  servers:\n    type: betterstack:Source\n    properties:\n      name: Production servers\n      platform: ubuntu\n      logsRetention: 30\n      metricsRetention: 90\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n### Receive OpenTelemetry data in a source group\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as betterstack from \"@better_stack/pulumi\";\n\nconst backend = new betterstack.SourceGroup(\"backend\", {name: \"Backend\"});\nconst otel = new betterstack.Source(\"otel\", {\n    name: \"Checkout service\",\n    platform: betterstack.SourcePlatform.OpenTelemetry,\n    sourceGroupId: backend.id,\n});\n```\n```python\nimport pulumi\nimport pulumi_betterstack as betterstack\n\nbackend = betterstack.SourceGroup(\"backend\", name=\"Backend\")\notel = betterstack.Source(\"otel\",\n    name=\"Checkout service\",\n    platform=betterstack.SourcePlatform.OPEN_TELEMETRY,\n    source_group_id=backend.id)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing BetterStack = Pulumi.BetterStack;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var backend = new BetterStack.SourceGroup(\"backend\", new()\n    {\n        Name = \"Backend\",\n    });\n\n    var otel = new BetterStack.Source(\"otel\", new()\n    {\n        Name = \"Checkout service\",\n        Platform = BetterStack.SourcePlatform.OpenTelemetry,\n        SourceGroupId = backend.Id,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/betterstackhq/pulumi-betterstack/sdk/go/v3/betterstack\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tbackend, err := betterstack.NewSourceGroup(ctx, \"backend\", \u0026betterstack.SourceGroupArgs{\n\t\t\tName: pulumi.String(\"Backend\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = betterstack.NewSource(ctx, \"otel\", \u0026betterstack.SourceArgs{\n\t\t\tName:          pulumi.String(\"Checkout service\"),\n\t\t\tPlatform:      pulumi.String(betterstack.SourcePlatformOpenTelemetry),\n\t\t\tSourceGroupId: backend.ID(),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    betterstack = {\n      source = \"pulumi/betterstack\"\n    }\n  }\n}\n\nresource \"betterstack_source_group\" \"backend\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name = \"Backend\"\n}\nresource \"betterstack_source\" \"otel\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name            = \"Checkout service\"\n  platform        = \"open_telemetry\"\n  source_group_id = betterstack_source_group.backend.id\n}\n```\n```java\npackage myproject;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.betterstack.pulumi.SourceGroup;\nimport com.betterstack.pulumi.SourceGroupArgs;\nimport com.betterstack.pulumi.Source;\nimport com.betterstack.pulumi.SourceArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var backend = new SourceGroup(\"backend\", SourceGroupArgs.builder()\n            .name(\"Backend\")\n            .build());\n\n        var otel = new Source(\"otel\", SourceArgs.builder()\n            .name(\"Checkout service\")\n            .platform(\"open_telemetry\")\n            .sourceGroupId(backend.id())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  backend:\n    type: betterstack:SourceGroup\n    properties:\n      name: Backend\n  otel:\n    type: betterstack:Source\n    properties:\n      name: Checkout service\n      platform: open_telemetry\n      sourceGroupId: ${backend.id}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n'apache2', 'aws', 'aws_cloudwatch', 'aws_ecs', 'aws_elb', 'aws_fargate', 'azure', 'azure_logs', 'claude_platform', 'cloudflare_logpush', 'cloudflare_prometheus_exporter', 'cloudflare_worker', 'datadog_agent', 'digitalocean', 'docker', 'dokku', 'dotnet', 'elasticsearch', 'erlang', 'fastly', 'filebeat', 'flights', 'fluentbit', 'fluentd', 'fly_io', 'gcp', 'go', 'google_cloud_pubsub', 'haproxy', 'heroku', 'http', 'java', 'javascript', 'kubernetes', 'logstash', 'minio', 'mongodb', 'mysql', 'nginx', 'open_telemetry', 'oracle_cloud', 'php', 'postgresql', 'prometheus', 'prometheus_scrape', 'python', 'rabbitmq', 'redis', 'render', 'rsyslog', 'ruby', `syslog-ng`, 'traefik', 'ubuntu', 'vector', 'vercel_integration', 'winlogbeat'\n\n'apache2', 'aws', 'aws_cloudwatch', 'aws_ecs', 'aws_elb', 'aws_fargate', 'azure', 'azure_logs', 'claude_platform', 'cloudflare_logpush', 'cloudflare_prometheus_exporter', 'cloudflare_worker', 'datadog_agent', 'digitalocean', 'docker', 'dokku', 'dotnet', 'elasticsearch', 'erlang', 'fastly', 'filebeat', 'flights', 'fluentbit', 'fluentd', 'fly_io', 'gcp', 'go', 'google_cloud_pubsub', 'haproxy', 'heroku', 'http', 'java', 'javascript', 'kubernetes', 'logstash', 'minio', 'mongodb', 'mysql', 'nginx', 'open_telemetry', 'oracle_cloud', 'php', 'postgresql', 'prometheus', 'prometheus_scrape', 'python', 'rabbitmq', 'redis', 'render', 'rsyslog', 'ruby', `syslog-ng`, 'traefik', 'ubuntu', 'vector', 'vercel_integration', 'winlogbeat'\n\n## Import\n\nImport an existing source by its ID. Get the ID from the matching get function, which finds it by \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`tableName`\" pulumi-lang-dotnet=\"`TableName`\" pulumi-lang-go=\"`tableName`\" pulumi-lang-python=\"`table_name`\" pulumi-lang-yaml=\"`tableName`\" pulumi-lang-java=\"`tableName`\" pulumi-lang-hcl=\"`table_name`\"\u003e`tableName`\u003c/span\u003e.\n\n```sh\n$ pulumi import betterstack:index/source:Source example 12345\n```\n\n",
             "properties": {
+                "awsMetricsFilters": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/betterstack:index/SourceAwsMetricsFilter:SourceAwsMetricsFilter"
+                    },
+                    "description": "Which CloudWatch metrics the source collects. Each rule has one key, \u003cspan pulumi-lang-nodejs=\"`include`\" pulumi-lang-dotnet=\"`Include`\" pulumi-lang-go=\"`include`\" pulumi-lang-python=\"`include`\" pulumi-lang-yaml=\"`include`\" pulumi-lang-java=\"`include`\" pulumi-lang-hcl=\"`include`\"\u003e`include`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`exclude`\" pulumi-lang-dotnet=\"`Exclude`\" pulumi-lang-go=\"`exclude`\" pulumi-lang-python=\"`exclude`\" pulumi-lang-yaml=\"`exclude`\" pulumi-lang-java=\"`exclude`\" pulumi-lang-hcl=\"`exclude`\"\u003e`exclude`\u003c/span\u003e, holding a regular expression that must match the metric's whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With \u003cspan pulumi-lang-nodejs=\"`include`\" pulumi-lang-dotnet=\"`Include`\" pulumi-lang-go=\"`include`\" pulumi-lang-python=\"`include`\" pulumi-lang-yaml=\"`include`\" pulumi-lang-java=\"`include`\" pulumi-lang-hcl=\"`include`\"\u003e`include`\u003c/span\u003e, a metric that matches any rule is collected. With \u003cspan pulumi-lang-nodejs=\"`exclude`\" pulumi-lang-dotnet=\"`Exclude`\" pulumi-lang-go=\"`exclude`\" pulumi-lang-python=\"`exclude`\" pulumi-lang-yaml=\"`exclude`\" pulumi-lang-java=\"`exclude`\" pulumi-lang-hcl=\"`exclude`\"\u003e`exclude`\u003c/span\u003e, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the 'aws' platform.\n"
+                },
                 "blockedMetrics": {
                     "type": "array",
                     "items": {
@@ -40874,6 +40924,7 @@
                 }
             },
             "required": [
+                "awsMetricsFilters",
                 "blockedMetrics",
                 "cluster",
                 "collectorId",
@@ -40908,6 +40959,13 @@
                 "vrlTransformationSpans"
             ],
             "inputProperties": {
+                "awsMetricsFilters": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/betterstack:index/SourceAwsMetricsFilter:SourceAwsMetricsFilter"
+                    },
+                    "description": "Which CloudWatch metrics the source collects. Each rule has one key, \u003cspan pulumi-lang-nodejs=\"`include`\" pulumi-lang-dotnet=\"`Include`\" pulumi-lang-go=\"`include`\" pulumi-lang-python=\"`include`\" pulumi-lang-yaml=\"`include`\" pulumi-lang-java=\"`include`\" pulumi-lang-hcl=\"`include`\"\u003e`include`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`exclude`\" pulumi-lang-dotnet=\"`Exclude`\" pulumi-lang-go=\"`exclude`\" pulumi-lang-python=\"`exclude`\" pulumi-lang-yaml=\"`exclude`\" pulumi-lang-java=\"`exclude`\" pulumi-lang-hcl=\"`exclude`\"\u003e`exclude`\u003c/span\u003e, holding a regular expression that must match the metric's whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With \u003cspan pulumi-lang-nodejs=\"`include`\" pulumi-lang-dotnet=\"`Include`\" pulumi-lang-go=\"`include`\" pulumi-lang-python=\"`include`\" pulumi-lang-yaml=\"`include`\" pulumi-lang-java=\"`include`\" pulumi-lang-hcl=\"`include`\"\u003e`include`\u003c/span\u003e, a metric that matches any rule is collected. With \u003cspan pulumi-lang-nodejs=\"`exclude`\" pulumi-lang-dotnet=\"`Exclude`\" pulumi-lang-go=\"`exclude`\" pulumi-lang-python=\"`exclude`\" pulumi-lang-yaml=\"`exclude`\" pulumi-lang-java=\"`exclude`\" pulumi-lang-hcl=\"`exclude`\"\u003e`exclude`\u003c/span\u003e, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the 'aws' platform.\n"
+                },
                 "blockedMetrics": {
                     "type": "array",
                     "items": {
@@ -41040,6 +41098,13 @@
             "stateInputs": {
                 "description": "Input properties used for looking up and filtering Source resources.\n",
                 "properties": {
+                    "awsMetricsFilters": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/betterstack:index/SourceAwsMetricsFilter:SourceAwsMetricsFilter"
+                        },
+                        "description": "Which CloudWatch metrics the source collects. Each rule has one key, \u003cspan pulumi-lang-nodejs=\"`include`\" pulumi-lang-dotnet=\"`Include`\" pulumi-lang-go=\"`include`\" pulumi-lang-python=\"`include`\" pulumi-lang-yaml=\"`include`\" pulumi-lang-java=\"`include`\" pulumi-lang-hcl=\"`include`\"\u003e`include`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`exclude`\" pulumi-lang-dotnet=\"`Exclude`\" pulumi-lang-go=\"`exclude`\" pulumi-lang-python=\"`exclude`\" pulumi-lang-yaml=\"`exclude`\" pulumi-lang-java=\"`exclude`\" pulumi-lang-hcl=\"`exclude`\"\u003e`exclude`\u003c/span\u003e, holding a regular expression that must match the metric's whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With \u003cspan pulumi-lang-nodejs=\"`include`\" pulumi-lang-dotnet=\"`Include`\" pulumi-lang-go=\"`include`\" pulumi-lang-python=\"`include`\" pulumi-lang-yaml=\"`include`\" pulumi-lang-java=\"`include`\" pulumi-lang-hcl=\"`include`\"\u003e`include`\u003c/span\u003e, a metric that matches any rule is collected. With \u003cspan pulumi-lang-nodejs=\"`exclude`\" pulumi-lang-dotnet=\"`Exclude`\" pulumi-lang-go=\"`exclude`\" pulumi-lang-python=\"`exclude`\" pulumi-lang-yaml=\"`exclude`\" pulumi-lang-java=\"`exclude`\" pulumi-lang-hcl=\"`exclude`\"\u003e`exclude`\u003c/span\u003e, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the 'aws' platform.\n"
+                    },
                     "blockedMetrics": {
                         "type": "array",
                         "items": {
@@ -52913,6 +52978,12 @@
             "outputs": {
                 "description": "A collection of values returned by getSource.\n",
                 "properties": {
+                    "awsMetricsFilters": {
+                        "items": {
+                            "$ref": "#/types/betterstack:index/getSourceAwsMetricsFilter:getSourceAwsMetricsFilter"
+                        },
+                        "type": "array"
+                    },
                     "blockedMetrics": {
                         "items": {
                             "type": "string"
@@ -53049,6 +53120,7 @@
                     }
                 },
                 "required": [
+                    "awsMetricsFilters",
                     "blockedMetrics",
                     "cluster",
                     "collectorId",

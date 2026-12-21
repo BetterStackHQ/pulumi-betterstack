@@ -94,6 +94,10 @@ export class Source extends pulumi.CustomResource {
     }
 
     /**
+     * Which CloudWatch metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the metric's whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `include`, a metric that matches any rule is collected. With `exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the 'aws' platform.
+     */
+    declare public readonly awsMetricsFilters: pulumi.Output<outputs.SourceAwsMetricsFilter[]>;
+    /**
      * Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
      */
     declare public readonly blockedMetrics: pulumi.Output<string[]>;
@@ -251,6 +255,7 @@ export class Source extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as SourceState | undefined;
+            resourceInputs["awsMetricsFilters"] = state?.awsMetricsFilters;
             resourceInputs["blockedMetrics"] = state?.blockedMetrics;
             resourceInputs["cluster"] = state?.cluster;
             resourceInputs["collectorId"] = state?.collectorId;
@@ -295,6 +300,7 @@ export class Source extends pulumi.CustomResource {
             if (args?.platform === undefined && !opts.urn) {
                 throw new Error("Missing required property 'platform'");
             }
+            resourceInputs["awsMetricsFilters"] = args?.awsMetricsFilters;
             resourceInputs["blockedMetrics"] = args?.blockedMetrics;
             resourceInputs["connectedSourceIds"] = args?.connectedSourceIds;
             resourceInputs["customBucket"] = args?.customBucket;
@@ -343,6 +349,10 @@ export class Source extends pulumi.CustomResource {
  * Input properties used for looking up and filtering Source resources.
  */
 export interface SourceState {
+    /**
+     * Which CloudWatch metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the metric's whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `include`, a metric that matches any rule is collected. With `exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the 'aws' platform.
+     */
+    awsMetricsFilters?: pulumi.Input<pulumi.Input<inputs.SourceAwsMetricsFilter>[] | undefined>;
     /**
      * Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
      */
@@ -493,6 +503,10 @@ export interface SourceState {
  * The set of arguments for constructing a Source resource.
  */
 export interface SourceArgs {
+    /**
+     * Which CloudWatch metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the metric's whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `include`, a metric that matches any rule is collected. With `exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the 'aws' platform.
+     */
+    awsMetricsFilters?: pulumi.Input<pulumi.Input<inputs.SourceAwsMetricsFilter>[] | undefined>;
     /**
      * Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/). Defaults to `[]`.
      */

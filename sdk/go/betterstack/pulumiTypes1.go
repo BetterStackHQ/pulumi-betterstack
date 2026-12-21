@@ -13,6 +13,254 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type GetValkeyEndpointPublicIp struct {
+	// The public IP address.
+	Ip string `pulumi:"ip"`
+	// The address type, 'ipv4' or 'ipv6'.
+	Type string `pulumi:"type"`
+}
+
+// GetValkeyEndpointPublicIpInput is an input type that accepts GetValkeyEndpointPublicIpArgs and GetValkeyEndpointPublicIpOutput values.
+// You can construct a concrete instance of `GetValkeyEndpointPublicIpInput` via:
+//
+//	GetValkeyEndpointPublicIpArgs{...}
+type GetValkeyEndpointPublicIpInput interface {
+	pulumi.Input
+
+	ToGetValkeyEndpointPublicIpOutput() GetValkeyEndpointPublicIpOutput
+	ToGetValkeyEndpointPublicIpOutputWithContext(context.Context) GetValkeyEndpointPublicIpOutput
+}
+
+type GetValkeyEndpointPublicIpArgs struct {
+	// The public IP address.
+	Ip pulumi.StringInput `pulumi:"ip"`
+	// The address type, 'ipv4' or 'ipv6'.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetValkeyEndpointPublicIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetValkeyEndpointPublicIp)(nil)).Elem()
+}
+
+func (i GetValkeyEndpointPublicIpArgs) ToGetValkeyEndpointPublicIpOutput() GetValkeyEndpointPublicIpOutput {
+	return i.ToGetValkeyEndpointPublicIpOutputWithContext(context.Background())
+}
+
+func (i GetValkeyEndpointPublicIpArgs) ToGetValkeyEndpointPublicIpOutputWithContext(ctx context.Context) GetValkeyEndpointPublicIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetValkeyEndpointPublicIpOutput)
+}
+
+// GetValkeyEndpointPublicIpArrayInput is an input type that accepts GetValkeyEndpointPublicIpArray and GetValkeyEndpointPublicIpArrayOutput values.
+// You can construct a concrete instance of `GetValkeyEndpointPublicIpArrayInput` via:
+//
+//	GetValkeyEndpointPublicIpArray{ GetValkeyEndpointPublicIpArgs{...} }
+type GetValkeyEndpointPublicIpArrayInput interface {
+	pulumi.Input
+
+	ToGetValkeyEndpointPublicIpArrayOutput() GetValkeyEndpointPublicIpArrayOutput
+	ToGetValkeyEndpointPublicIpArrayOutputWithContext(context.Context) GetValkeyEndpointPublicIpArrayOutput
+}
+
+type GetValkeyEndpointPublicIpArray []GetValkeyEndpointPublicIpInput
+
+func (GetValkeyEndpointPublicIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetValkeyEndpointPublicIp)(nil)).Elem()
+}
+
+func (i GetValkeyEndpointPublicIpArray) ToGetValkeyEndpointPublicIpArrayOutput() GetValkeyEndpointPublicIpArrayOutput {
+	return i.ToGetValkeyEndpointPublicIpArrayOutputWithContext(context.Background())
+}
+
+func (i GetValkeyEndpointPublicIpArray) ToGetValkeyEndpointPublicIpArrayOutputWithContext(ctx context.Context) GetValkeyEndpointPublicIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetValkeyEndpointPublicIpArrayOutput)
+}
+
+type GetValkeyEndpointPublicIpOutput struct{ *pulumi.OutputState }
+
+func (GetValkeyEndpointPublicIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetValkeyEndpointPublicIp)(nil)).Elem()
+}
+
+func (o GetValkeyEndpointPublicIpOutput) ToGetValkeyEndpointPublicIpOutput() GetValkeyEndpointPublicIpOutput {
+	return o
+}
+
+func (o GetValkeyEndpointPublicIpOutput) ToGetValkeyEndpointPublicIpOutputWithContext(ctx context.Context) GetValkeyEndpointPublicIpOutput {
+	return o
+}
+
+// The public IP address.
+func (o GetValkeyEndpointPublicIpOutput) Ip() pulumi.StringOutput {
+	return o.ApplyT(func(v GetValkeyEndpointPublicIp) string { return v.Ip }).(pulumi.StringOutput)
+}
+
+// The address type, 'ipv4' or 'ipv6'.
+func (o GetValkeyEndpointPublicIpOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetValkeyEndpointPublicIp) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetValkeyEndpointPublicIpArrayOutput struct{ *pulumi.OutputState }
+
+func (GetValkeyEndpointPublicIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetValkeyEndpointPublicIp)(nil)).Elem()
+}
+
+func (o GetValkeyEndpointPublicIpArrayOutput) ToGetValkeyEndpointPublicIpArrayOutput() GetValkeyEndpointPublicIpArrayOutput {
+	return o
+}
+
+func (o GetValkeyEndpointPublicIpArrayOutput) ToGetValkeyEndpointPublicIpArrayOutputWithContext(ctx context.Context) GetValkeyEndpointPublicIpArrayOutput {
+	return o
+}
+
+func (o GetValkeyEndpointPublicIpArrayOutput) Index(i pulumi.IntInput) GetValkeyEndpointPublicIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetValkeyEndpointPublicIp {
+		return vs[0].([]GetValkeyEndpointPublicIp)[vs[1].(int)]
+	}).(GetValkeyEndpointPublicIpOutput)
+}
+
+type GetValkeyMember struct {
+	// When the node was created.
+	CreatedAt string `pulumi:"createdAt"`
+	// The node's ID.
+	Id string `pulumi:"id"`
+	// The node's addresses in the attached private networks.
+	PrivateIps []GetValkeyMemberPrivateIp `pulumi:"privateIps"`
+	// How far the replica is behind the primary, in bytes, or null for the primary.
+	ReplicationLagBytes int `pulumi:"replicationLagBytes"`
+	// The node's role. 'primary': The node accepts writes. 'replica': The node copies the primary and serves reads.
+	Role string `pulumi:"role"`
+	// The node's state. Send traffic to a node only while it's 'running'. 'provisioning': We're creating the node. 'syncing': The replica is copying the primary's data. 'running': The node serves traffic. 'down': The node doesn't respond.
+	Status string `pulumi:"status"`
+}
+
+// GetValkeyMemberInput is an input type that accepts GetValkeyMemberArgs and GetValkeyMemberOutput values.
+// You can construct a concrete instance of `GetValkeyMemberInput` via:
+//
+//	GetValkeyMemberArgs{...}
+type GetValkeyMemberInput interface {
+	pulumi.Input
+
+	ToGetValkeyMemberOutput() GetValkeyMemberOutput
+	ToGetValkeyMemberOutputWithContext(context.Context) GetValkeyMemberOutput
+}
+
+type GetValkeyMemberArgs struct {
+	// When the node was created.
+	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
+	// The node's ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The node's addresses in the attached private networks.
+	PrivateIps GetValkeyMemberPrivateIpArrayInput `pulumi:"privateIps"`
+	// How far the replica is behind the primary, in bytes, or null for the primary.
+	ReplicationLagBytes pulumi.IntInput `pulumi:"replicationLagBytes"`
+	// The node's role. 'primary': The node accepts writes. 'replica': The node copies the primary and serves reads.
+	Role pulumi.StringInput `pulumi:"role"`
+	// The node's state. Send traffic to a node only while it's 'running'. 'provisioning': We're creating the node. 'syncing': The replica is copying the primary's data. 'running': The node serves traffic. 'down': The node doesn't respond.
+	Status pulumi.StringInput `pulumi:"status"`
+}
+
+func (GetValkeyMemberArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetValkeyMember)(nil)).Elem()
+}
+
+func (i GetValkeyMemberArgs) ToGetValkeyMemberOutput() GetValkeyMemberOutput {
+	return i.ToGetValkeyMemberOutputWithContext(context.Background())
+}
+
+func (i GetValkeyMemberArgs) ToGetValkeyMemberOutputWithContext(ctx context.Context) GetValkeyMemberOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetValkeyMemberOutput)
+}
+
+// GetValkeyMemberArrayInput is an input type that accepts GetValkeyMemberArray and GetValkeyMemberArrayOutput values.
+// You can construct a concrete instance of `GetValkeyMemberArrayInput` via:
+//
+//	GetValkeyMemberArray{ GetValkeyMemberArgs{...} }
+type GetValkeyMemberArrayInput interface {
+	pulumi.Input
+
+	ToGetValkeyMemberArrayOutput() GetValkeyMemberArrayOutput
+	ToGetValkeyMemberArrayOutputWithContext(context.Context) GetValkeyMemberArrayOutput
+}
+
+type GetValkeyMemberArray []GetValkeyMemberInput
+
+func (GetValkeyMemberArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetValkeyMember)(nil)).Elem()
+}
+
+func (i GetValkeyMemberArray) ToGetValkeyMemberArrayOutput() GetValkeyMemberArrayOutput {
+	return i.ToGetValkeyMemberArrayOutputWithContext(context.Background())
+}
+
+func (i GetValkeyMemberArray) ToGetValkeyMemberArrayOutputWithContext(ctx context.Context) GetValkeyMemberArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetValkeyMemberArrayOutput)
+}
+
+type GetValkeyMemberOutput struct{ *pulumi.OutputState }
+
+func (GetValkeyMemberOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetValkeyMember)(nil)).Elem()
+}
+
+func (o GetValkeyMemberOutput) ToGetValkeyMemberOutput() GetValkeyMemberOutput {
+	return o
+}
+
+func (o GetValkeyMemberOutput) ToGetValkeyMemberOutputWithContext(ctx context.Context) GetValkeyMemberOutput {
+	return o
+}
+
+// When the node was created.
+func (o GetValkeyMemberOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetValkeyMember) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+// The node's ID.
+func (o GetValkeyMemberOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetValkeyMember) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The node's addresses in the attached private networks.
+func (o GetValkeyMemberOutput) PrivateIps() GetValkeyMemberPrivateIpArrayOutput {
+	return o.ApplyT(func(v GetValkeyMember) []GetValkeyMemberPrivateIp { return v.PrivateIps }).(GetValkeyMemberPrivateIpArrayOutput)
+}
+
+// How far the replica is behind the primary, in bytes, or null for the primary.
+func (o GetValkeyMemberOutput) ReplicationLagBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetValkeyMember) int { return v.ReplicationLagBytes }).(pulumi.IntOutput)
+}
+
+// The node's role. 'primary': The node accepts writes. 'replica': The node copies the primary and serves reads.
+func (o GetValkeyMemberOutput) Role() pulumi.StringOutput {
+	return o.ApplyT(func(v GetValkeyMember) string { return v.Role }).(pulumi.StringOutput)
+}
+
+// The node's state. Send traffic to a node only while it's 'running'. 'provisioning': We're creating the node. 'syncing': The replica is copying the primary's data. 'running': The node serves traffic. 'down': The node doesn't respond.
+func (o GetValkeyMemberOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetValkeyMember) string { return v.Status }).(pulumi.StringOutput)
+}
+
+type GetValkeyMemberArrayOutput struct{ *pulumi.OutputState }
+
+func (GetValkeyMemberArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetValkeyMember)(nil)).Elem()
+}
+
+func (o GetValkeyMemberArrayOutput) ToGetValkeyMemberArrayOutput() GetValkeyMemberArrayOutput {
+	return o
+}
+
+func (o GetValkeyMemberArrayOutput) ToGetValkeyMemberArrayOutputWithContext(ctx context.Context) GetValkeyMemberArrayOutput {
+	return o
+}
+
+func (o GetValkeyMemberArrayOutput) Index(i pulumi.IntInput) GetValkeyMemberOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetValkeyMember {
+		return vs[0].([]GetValkeyMember)[vs[1].(int)]
+	}).(GetValkeyMemberOutput)
+}
+
 type GetValkeyMemberPrivateIp struct {
 	// The node's IP address in that network.
 	IpAddress string `pulumi:"ipAddress"`
@@ -190,9 +438,17 @@ func (o GetVolumeLockOutput) Reason() pulumi.StringOutput {
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyEndpointPublicIpInput)(nil)).Elem(), GetValkeyEndpointPublicIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyEndpointPublicIpArrayInput)(nil)).Elem(), GetValkeyEndpointPublicIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyMemberInput)(nil)).Elem(), GetValkeyMemberArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyMemberArrayInput)(nil)).Elem(), GetValkeyMemberArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyMemberPrivateIpInput)(nil)).Elem(), GetValkeyMemberPrivateIpArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyMemberPrivateIpArrayInput)(nil)).Elem(), GetValkeyMemberPrivateIpArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVolumeLockInput)(nil)).Elem(), GetVolumeLockArgs{})
+	pulumi.RegisterOutputType(GetValkeyEndpointPublicIpOutput{})
+	pulumi.RegisterOutputType(GetValkeyEndpointPublicIpArrayOutput{})
+	pulumi.RegisterOutputType(GetValkeyMemberOutput{})
+	pulumi.RegisterOutputType(GetValkeyMemberArrayOutput{})
 	pulumi.RegisterOutputType(GetValkeyMemberPrivateIpOutput{})
 	pulumi.RegisterOutputType(GetValkeyMemberPrivateIpArrayOutput{})
 	pulumi.RegisterOutputType(GetVolumeLockOutput{})

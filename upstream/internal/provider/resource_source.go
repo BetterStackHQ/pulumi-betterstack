@@ -40,6 +40,7 @@ func NewSourceResource() resource.Resource {
 
 type SourceModel struct {
 	Id                             types.String `tfsdk:"id"`
+	AwsMetricsFilters              types.List   `tfsdk:"aws_metrics_filters"`
 	BlockedMetrics                 types.List   `tfsdk:"blocked_metrics"`
 	Cluster                        types.String `tfsdk:"cluster"`
 	CollectorId                    types.String `tfsdk:"collector_id"`
@@ -167,6 +168,52 @@ func flattenSourceGcpMetricsFilters(ctx context.Context, prior types.Object, raw
 		m.Exclude = types.StringValue(v)
 	}
 	obj, _ := types.ObjectValueFrom(ctx, sourceGcpMetricsFiltersAttrTypes(), m)
+	return obj
+}
+
+type SourceAwsMetricsFiltersModel struct {
+	Include types.String `tfsdk:"include"`
+	Exclude types.String `tfsdk:"exclude"`
+}
+
+func sourceAwsMetricsFiltersAttrTypes() map[string]attr.Type {
+	return map[string]attr.Type{
+		"include": types.StringType,
+		"exclude": types.StringType,
+	}
+}
+
+// expandSourceAwsMetricsFilters marshals a nested SourceAwsMetricsFilters object into its request map.
+func expandSourceAwsMetricsFilters(ctx context.Context, o types.Object) map[string]interface{} {
+	if o.IsNull() || o.IsUnknown() {
+		return nil
+	}
+	var m SourceAwsMetricsFiltersModel
+	o.As(ctx, &m, basetypes.ObjectAsOptions{})
+	out := map[string]interface{}{}
+	if !m.Include.IsNull() && !m.Include.IsUnknown() {
+		out["include"] = m.Include.ValueString()
+	}
+	if !m.Exclude.IsNull() && !m.Exclude.IsUnknown() {
+		out["exclude"] = m.Exclude.ValueString()
+	}
+	return out
+}
+
+// flattenSourceAwsMetricsFilters refreshes a typed SourceAwsMetricsFilters object from a response map,
+// merging into the prior value so write-only sub-keys (e.g. secrets) survive a refresh.
+func flattenSourceAwsMetricsFilters(ctx context.Context, prior types.Object, raw map[string]interface{}) types.Object {
+	var m SourceAwsMetricsFiltersModel
+	if !prior.IsNull() && !prior.IsUnknown() {
+		prior.As(ctx, &m, basetypes.ObjectAsOptions{})
+	}
+	if v, ok := stringFromAPI(raw["include"]); ok {
+		m.Include = types.StringValue(v)
+	}
+	if v, ok := stringFromAPI(raw["exclude"]); ok {
+		m.Exclude = types.StringValue(v)
+	}
+	obj, _ := types.ObjectValueFrom(ctx, sourceAwsMetricsFiltersAttrTypes(), m)
 	return obj
 }
 
@@ -410,6 +457,7 @@ func (r *SourceResource) Schema(ctx context.Context, req resource.SchemaRequest,
 		MarkdownDescription: "A telemetry source, a stream of logs, metrics, or traces ingested into Better Stack.",
 		Attributes: map[string]schema.Attribute{
 			"id":                   schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
+			"aws_metrics_filters":  schema.ListNestedAttribute{Optional: true, Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"include": schema.StringAttribute{Optional: true, Computed: true, Description: "A regular expression for CloudWatch metrics to collect, or * for every metric.", MarkdownDescription: "A regular expression for CloudWatch metrics to collect, or `*` for every metric."}, "exclude": schema.StringAttribute{Optional: true, Computed: true, Description: "A regular expression for CloudWatch metrics to leave out. Every other metric is collected."}}}, Description: "Which CloudWatch metrics the source collects. Each rule has one key, include or exclude, holding a regular expression that must match the metric's whole namespace and name, such as AWS/EC2/CPUUtilization for one metric or AWS/EC2/.* for a namespace. All rules use the same key. With include, a metric that matches any rule is collected. With exclude, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the aws platform.", MarkdownDescription: "Which CloudWatch metrics the source collects. Each rule has one key, `include` or `exclude`, holding a regular expression that must match the metric's whole namespace and name, such as `AWS/EC2/CPUUtilization` for one metric or `AWS/EC2/.*` for a namespace. All rules use the same key. With `include`, a metric that matches any rule is collected. With `exclude`, a metric that matches any rule is left out and every other metric is collected. Defaults to every metric on a new source. AWS charges you for each metric collected. With an empty list, no metric is collected. Only for the `aws` platform.", PlanModifiers: []planmodifier.List{listplanmodifier.UseStateForUnknown()}},
 			"blocked_metrics":      schema.ListAttribute{Optional: true, Computed: true, Default: listdefault.StaticValue(types.ListValueMust(types.StringType, []attr.Value{})), ElementType: types.StringType, Description: "Metric names marked as spam, which are dropped when they're ingested. Read more about marking metrics as spam (https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/).", MarkdownDescription: "Metric names marked as spam, which are dropped when they're ingested. Read more about [marking metrics as spam](https://betterstack.com/docs/logs/using-logtail/transforming-ingested-data/mark-metrics-as-spam/)."},
 			"cluster":              schema.StringAttribute{Computed: true, Description: "The cluster the source's data is stored on, by its name. To connect Grafana to this data, send it as the cluster of Create a connection (https://betterstack.com/docs/logs/api/connections/create/).", MarkdownDescription: "The cluster the source's data is stored on, by its name. To connect Grafana to this data, send it as the `cluster` of [Create a connection](https://betterstack.com/docs/logs/api/connections/create/)."},
 			"collector_id":         schema.StringAttribute{Computed: true, Description: "The ID of the collector this source belongs to, or null. Get and change a collector's settings with Get a collector (https://betterstack.com/docs/logs/api/get-a-single-collector/) and Update a collector (https://betterstack.com/docs/logs/api/update-a-collector/).", MarkdownDescription: "The ID of the collector this source belongs to, or `null`. Get and change a collector's settings with [Get a collector](https://betterstack.com/docs/logs/api/get-a-single-collector/) and [Update a collector](https://betterstack.com/docs/logs/api/update-a-collector/)."},
@@ -539,6 +587,15 @@ func (r *SourceResource) body(ctx context.Context, m SourceModel) map[string]int
 		}
 		body["gcp_metrics_filters"] = items
 	}
+	if !m.AwsMetricsFilters.IsNull() && !m.AwsMetricsFilters.IsUnknown() {
+		items := make([]map[string]interface{}, 0, len(m.AwsMetricsFilters.Elements()))
+		for _, el := range m.AwsMetricsFilters.Elements() {
+			if obj, ok := el.(types.Object); ok {
+				items = append(items, expandSourceAwsMetricsFilters(ctx, obj))
+			}
+		}
+		body["aws_metrics_filters"] = items
+	}
 	if !m.CustomBucket.IsNull() && !m.CustomBucket.IsUnknown() {
 		body["custom_bucket"] = expandSourceCustomBucket(ctx, m.CustomBucket)
 	}
@@ -628,6 +685,15 @@ func (r *SourceResource) bodyForUpdate(ctx context.Context, m SourceModel) map[s
 			}
 		}
 		body["gcp_metrics_filters"] = items
+	}
+	if !m.AwsMetricsFilters.IsNull() && !m.AwsMetricsFilters.IsUnknown() {
+		items := make([]map[string]interface{}, 0, len(m.AwsMetricsFilters.Elements()))
+		for _, el := range m.AwsMetricsFilters.Elements() {
+			if obj, ok := el.(types.Object); ok {
+				items = append(items, expandSourceAwsMetricsFilters(ctx, obj))
+			}
+		}
+		body["aws_metrics_filters"] = items
 	}
 	if !m.CustomBucket.IsNull() && !m.CustomBucket.IsUnknown() {
 		body["custom_bucket"] = expandSourceCustomBucketForUpdate(ctx, m.CustomBucket)
@@ -868,6 +934,17 @@ func populateSource(ctx context.Context, m *SourceModel, attrs map[string]interf
 		lv, _ := types.ListValueFrom(ctx, types.ObjectType{AttrTypes: sourceGcpMetricsFiltersAttrTypes()}, items)
 		m.GcpMetricsFilters = lv
 	}
+	if raw, ok := attrs["aws_metrics_filters"].([]interface{}); ok {
+		items := make([]types.Object, 0, len(raw))
+		for _, e := range raw {
+			if mp, ok := e.(map[string]interface{}); ok {
+				prior := types.ObjectNull(sourceAwsMetricsFiltersAttrTypes())
+				items = append(items, flattenSourceAwsMetricsFilters(ctx, prior, mp))
+			}
+		}
+		lv, _ := types.ListValueFrom(ctx, types.ObjectType{AttrTypes: sourceAwsMetricsFiltersAttrTypes()}, items)
+		m.AwsMetricsFilters = lv
+	}
 	if rawValue, exists := attrs["custom_bucket"]; exists {
 		if rawValue == nil {
 			m.CustomBucket = types.ObjectNull(sourceCustomBucketAttrTypes())
@@ -1064,7 +1141,7 @@ func (r *SourceResource) Delete(ctx context.Context, req resource.DeleteRequest,
 }
 
 // Attributes whose removal from the configuration keeps the server's value (no default, no null).
-var sourceKeptOnRemoval = []string{"connected_source_ids", "gcp_metrics_filters", "live_tail_pattern", "live_tail_pattern_spans", "logs_retention", "metrics_retention", "scrape_request_headers", "service_fields", "vrl_transformation_logs", "vrl_transformation_spans"}
+var sourceKeptOnRemoval = []string{"aws_metrics_filters", "connected_source_ids", "gcp_metrics_filters", "live_tail_pattern", "live_tail_pattern_spans", "logs_retention", "metrics_retention", "scrape_request_headers", "service_fields", "vrl_transformation_logs", "vrl_transformation_spans"}
 
 func (r *SourceResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
 	// Deferred, so it sees the plan the steps below leave.
