@@ -69,7 +69,7 @@ resource "betterstack_on_call_rotation" "switch_to_12_hour_shifts" {
 - `timezone` (String, Computed) Time zone for `working_hours` and for handovers across daylight saving changes, as an IANA name such as `Europe/Prague`. A short name such as `Prague` is also accepted. `null` when the rotation uses the schedule's time zone. The time zone in use is returned as `effective_timezone`. Leave it out to keep the previous time zone.
 - `apply_from` (String (RFC 3339), Computed) The date the change applies from. Shifts before it stay as they are. Leave it out to apply the change now. Better Stack never returns it, so Terraform keeps the value you set.
 - `apply_from_timezone` (String) Time zone for `apply_from`. Ignored when `apply_from` has a UTC offset. Defaults to `UTC`. Better Stack never returns it, so Terraform keeps the value you set.
-- `working_hours` (Attributes Set, Computed) The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `working_hours`, or with an empty list, the rotation pages around the clock. (see [below for nested schema](#nestedatt--working_hours))
+- `working_hours` (Attributes Set) The times the rotation pages anyone, as up to 50 weekly windows in local time. Windows are returned as `HH:MM`, sorted by day. A window that ends at or before its start runs overnight, and one with the same start and end covers the whole day. Without `working_hours`, or with an empty list, the rotation pages around the clock. (see [below for nested schema](#nestedatt--working_hours))
 
 ### Read-Only
 

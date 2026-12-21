@@ -1253,6 +1253,12 @@ func planNoChangeForZoneNames(ctx context.Context, req resource.ModifyPlanReques
 	if !renamed {
 		return
 	}
+	planStateWhenSame(req, resp)
+}
+
+// planStateWhenSame plans the state when the plan differs from it only by unknowns the configuration
+// leaves unset.
+func planStateWhenSame(req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
 	settled, err := tftypes.Transform(resp.Plan.Raw, func(p *tftypes.AttributePath, v tftypes.Value) (tftypes.Value, error) {
 		if v.IsKnown() {
 			return v, nil
@@ -1274,6 +1280,164 @@ func planNoChangeForZoneNames(ctx context.Context, req resource.ModifyPlanReques
 	if err == nil && settled.Equal(req.State.Raw) {
 		resp.Plan.Raw = req.State.Raw
 	}
+}
+
+// resentWhenUnset is a setting the configuration may leave unset and an update that replaces the whole
+// object resets when the request leaves it out. Clears: removing it from the configuration clears it.
+// After names the times this one has to be later than. A time that isn't, or that has passed, is the
+// API's to pick anew: a rotation sent with a past end gets no coming shifts, and the API refuses an end
+// at or before the date its change applies from.
+type resentWhenUnset struct {
+	Name   string
+	Clears bool
+	After  []string
+}
+
+// planUnsetResent plans what the update does to each unset setting. One no configuration set (set in
+// the web app, or imported) keeps its stored value, which the update sends back. One the last apply
+// configured was removed: an empty list is planned where Clears, and the rest is the API's to reset.
+// Terraform plans a list of objects with required fields as removed when the configuration doesn't set
+// it, which makes every other computed value unknown, so a plan that changes nothing else becomes the
+// state again.
+func planUnsetResent(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse, settings []resentWhenUnset) {
+	if resp.Diagnostics.HasError() || req.State.Raw.IsNull() || resp.Plan.Raw.IsNull() {
+		return
+	}
+	for _, setting := range settings {
+		p := path.Root(setting.Name)
+		var config, state attr.Value
+		if d := req.Config.GetAttribute(ctx, p, &config); d.HasError() || config == nil || !config.IsNull() {
+			continue
+		}
+		if d := req.State.GetAttribute(ctx, p, &state); d.HasError() || state == nil || state.IsNull() || state.IsUnknown() {
+			continue
+		}
+		if configuredBefore(ctx, privateGetter(req.Private), setting.Name) {
+			if setting.Clears {
+				stored, err := state.ToTerraformValue(ctx)
+				if err != nil {
+					continue
+				}
+				empty, err := state.Type(ctx).ValueFromTerraform(ctx, tftypes.NewValue(stored.Type(), []tftypes.Value{}))
+				if err != nil {
+					continue
+				}
+				resp.Diagnostics.Append(resp.Plan.SetAttribute(ctx, p, empty)...)
+			}
+			continue
+		}
+		if !laterThan(ctx, req.Config, setting.After, state) {
+			continue
+		}
+		resp.Diagnostics.Append(resp.Plan.SetAttribute(ctx, p, state)...)
+	}
+	if !resp.Diagnostics.HasError() {
+		planStateWhenSame(req, resp)
+	}
+}
+
+// sendUnsetAsStored adds to an update's body each setting no configuration set, as the object holds it
+// now, so the update doesn't reset it. It reads the object again because the state may be older than a
+// change made in the web app: a Pulumi update reads no live state.
+func sendUnsetAsStored(ctx context.Context, client *Client, binding *apiBinding, vars map[string]string, req resource.UpdateRequest, settings []resentWhenUnset, body map[string]interface{}, diags *diag.Diagnostics) {
+	var current map[string]interface{}
+	for _, setting := range settings {
+		p := path.Root(setting.Name)
+		var config attr.Value
+		if req.Config.GetAttribute(ctx, p, &config).HasError() || config == nil || !config.IsNull() || configuredBefore(ctx, req.Private, setting.Name) {
+			continue
+		}
+		if current == nil {
+			read, found, err := client.Get(ctx, binding, vars)
+			if err != nil {
+				addAPIError(diags, "reading the object before its update", err, req.Plan.Raw.Type())
+				return
+			}
+			if !found {
+				return // the body has the planned values
+			}
+			current = read
+		}
+		value, ok := current[setting.Name]
+		if !ok || value == nil {
+			continue
+		}
+		if s, isString := value.(string); isString && !laterThan(ctx, req.Config, setting.After, types.StringValue(s)) {
+			delete(body, setting.Name)
+			continue
+		}
+		body[setting.Name] = value
+	}
+}
+
+// forgetCleared drops each of names the API returns empty from the configured record: there is nothing
+// left to clear, and items added later in the web app aren't the configuration's. A configuration that
+// still sets them plans an update, which records them again.
+func forgetCleared(ctx context.Context, before privateGetter, after privateSetter, read map[string]interface{}, names ...string) {
+	raw, d := before.GetKey(ctx, configuredKey)
+	var configured []string
+	if d.HasError() || len(raw) == 0 || json.Unmarshal(raw, &configured) != nil {
+		return
+	}
+	kept := slices.DeleteFunc(slices.Clone(configured), func(name string) bool {
+		items, ok := read[name].([]interface{})
+		return ok && len(items) == 0 && slices.Contains(names, name)
+	})
+	if len(kept) == len(configured) {
+		return
+	}
+	if raw, err := json.Marshal(kept); err == nil {
+		after.SetKey(ctx, configuredKey, raw)
+	}
+}
+
+// laterThan reports whether a time is still to come and later than each of the configured times in
+// names, true without any. One the configuration leaves out isn't sent, so it is no limit, and one
+// still unknown may be.
+func laterThan(ctx context.Context, config tfsdk.Config, names []string, value attr.Value) bool {
+	if len(names) == 0 {
+		return true
+	}
+	s, ok := value.(types.String)
+	if !ok {
+		return false
+	}
+	at, err := time.Parse(time.RFC3339, s.ValueString())
+	if err != nil || !at.After(time.Now()) {
+		return false
+	}
+	for _, name := range names {
+		var configured types.String
+		if config.GetAttribute(ctx, path.Root(name), &configured).HasError() || configured.IsUnknown() {
+			return false
+		}
+		if configured.IsNull() {
+			continue
+		}
+		if earliest, ok := latestReading(configured.ValueString()); !ok || !at.After(earliest) {
+			return false
+		}
+	}
+	return true
+}
+
+// latestReading is a time as written. One without a UTC offset is read in a time zone the API picks, so
+// it is the latest that time can be anywhere.
+func latestReading(written string) (time.Time, bool) {
+	if at, err := time.Parse(time.RFC3339, written); err == nil {
+		return at, true
+	}
+	for _, layout := range []string{"2006-01-02T15:04:05", "2006-01-02 15:04:05", "2006-01-02T15:04", "2006-01-02 15:04", "2006-01-02"} {
+		if at, err := time.Parse(layout, written); err == nil {
+			return at.Add(12 * time.Hour), true
+		}
+	}
+	return time.Time{}, false
+}
+
+func emptyList(v tftypes.Value) bool {
+	var items []tftypes.Value
+	return v.IsKnown() && !v.IsNull() && v.As(&items) == nil && len(items) == 0
 }
 
 // requiredWhen is a field of a list's items that the API requires while a sibling of the item holds
@@ -2768,8 +2932,10 @@ func keepImported(ctx context.Context, private privateGetter, stateNull bool) bo
 }
 
 // rememberConfigured records which of names the applied configuration set. It runs after a create
-// or update that succeeded; a refresh carries the record over unchanged.
-func rememberConfigured(ctx context.Context, config tfsdk.Config, private privateSetter, names []string, diags *diag.Diagnostics) {
+// or update that succeeded; a refresh carries the record over unchanged. An empty list of one of
+// clearing isn't recorded: there is nothing to clear once it's removed, and items added later in the
+// web app aren't the configuration's.
+func rememberConfigured(ctx context.Context, config tfsdk.Config, private privateSetter, names []string, diags *diag.Diagnostics, clearing ...string) {
 	if diags.HasError() || private == nil {
 		return
 	}
@@ -2777,6 +2943,9 @@ func rememberConfigured(ctx context.Context, config tfsdk.Config, private privat
 	for _, name := range names {
 		var v attr.Value
 		if d := config.GetAttribute(ctx, path.Root(name), &v); d.HasError() || v == nil || v.IsNull() {
+			continue
+		}
+		if raw, err := v.ToTerraformValue(ctx); err == nil && slices.Contains(clearing, name) && emptyList(raw) {
 			continue
 		}
 		set = append(set, name)

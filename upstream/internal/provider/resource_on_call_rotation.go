@@ -179,7 +179,7 @@ func (r *OnCallRotationResource) body(ctx context.Context, m OnCallRotationModel
 
 func (r *OnCallRotationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating on_call_rotation")
-	defer rememberConfigured(ctx, req.Config, resp.Private, onCallRotationKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfigured(ctx, req.Config, resp.Private, onCallRotationRemembered, &resp.Diagnostics, "working_hours")
 	var plan OnCallRotationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request OnCallRotationModel
@@ -245,6 +245,7 @@ func (r *OnCallRotationResource) Read(ctx context.Context, req resource.ReadRequ
 	}
 	populateOnCallRotation(ctx, &state, out)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
+	forgetCleared(ctx, req.Private, resp.Private, out, "working_hours")
 }
 
 // populateOnCallRotation refreshes attributes from the flattened response map; absent keys keep
@@ -323,7 +324,7 @@ func (r *OnCallRotationResource) mergeResponse(ctx context.Context, m OnCallRota
 func (r *OnCallRotationResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating on_call_rotation")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
-	defer rememberConfigured(ctx, req.Config, resp.Private, onCallRotationKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfigured(ctx, req.Config, resp.Private, onCallRotationRemembered, &resp.Diagnostics, "working_hours")
 	var plan OnCallRotationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request OnCallRotationModel
@@ -333,6 +334,12 @@ func (r *OnCallRotationResource) Update(ctx context.Context, req resource.Update
 	if resp.Diagnostics.HasError() {
 		return
 	}
+	if request.WorkingHours.IsNull() {
+		request.WorkingHours = plan.WorkingHours // what the request leaves out is reset
+	}
+	if request.EndRotationsAt.IsNull() {
+		request.EndRotationsAt = plan.EndRotationsAt // what the request leaves out is reset
+	}
 	// An unset line's default travels only when it changes the stored value (the line was just
 	// removed): resending an unchanged default can act on its own, e.g. unpause a group's members.
 	if !plan.ApplyFromTimezone.Equal(state.ApplyFromTimezone) {
@@ -341,7 +348,12 @@ func (r *OnCallRotationResource) Update(ctx context.Context, req resource.Update
 	ctx = inStateTeam(ctx, state.TeamId.ValueString()) // team_id changes replace, so it is the plan's too
 	vars := map[string]string{}
 	vars["id"] = plan.Id.ValueString()
-	out, err := r.client.Update(ctx, onCallRotationBinding, vars, r.body(ctx, request))
+	body := r.body(ctx, request)
+	sendUnsetAsStored(ctx, r.client, onCallRotationBinding, vars, req, onCallRotationResentWhenUnset, body, &resp.Diagnostics)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	out, err := r.client.Update(ctx, onCallRotationBinding, vars, body)
 	if err != nil {
 		addAPIError(&resp.Diagnostics, "updating on_call_rotation", err, req.Plan.Raw.Type())
 		return
@@ -368,13 +380,22 @@ func (r *OnCallRotationResource) Delete(ctx context.Context, req resource.Delete
 }
 
 // Attributes whose removal from the configuration keeps the server's value (no default, no null).
-var onCallRotationKeptOnRemoval = []string{"apply_from", "end_rotations_at", "timezone", "working_hours"}
+var onCallRotationKeptOnRemoval = []string{"apply_from", "end_rotations_at", "timezone"}
+
+// Settings the update resets when it leaves them out (planUnsetResent, sendUnsetAsStored).
+var onCallRotationResentWhenUnset = []resentWhenUnset{{Name: "working_hours", Clears: true}, {Name: "end_rotations_at", After: []string{"start_rotations_at", "apply_from"}}}
+
+// Attributes the last apply configured, which rememberConfigured records: the kept-on-removal ones,
+// those the API sets by itself that removing clears (keepFilledString), and the roots of objects
+// whose parts the app also writes (configuredPartsOnly's kept).
+var onCallRotationRemembered = []string{"apply_from", "end_rotations_at", "timezone", "working_hours"}
 
 func (r *OnCallRotationResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
 	// Deferred, so it sees the plan the steps below leave.
 	defer planNoChangeForZoneNames(ctx, req, resp, "start_rotations_at", "end_rotations_at", "timezone", "apply_from")
 	refuseUnnamedTeam(ctx, req, resp, r.client, "on call rotation")
 	warnKeptOnRemoval(ctx, "betterstack_on_call_rotation", req, resp, onCallRotationKeptOnRemoval)
+	planUnsetResent(ctx, req, resp, onCallRotationResentWhenUnset)
 }
 
 func (r *OnCallRotationResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
