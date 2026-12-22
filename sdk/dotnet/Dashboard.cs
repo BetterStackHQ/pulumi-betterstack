@@ -132,6 +132,12 @@ namespace Pulumi.BetterStack
         public Output<string> DashboardGroupId { get; private set; } = null!;
 
         /// <summary>
+        /// Name of the group this dashboard belongs to. null when it's in none, or when your role can't view the group's dashboards.
+        /// </summary>
+        [Output("dashboardGroupName")]
+        public Output<string> DashboardGroupName { get; private set; } = null!;
+
+        /// <summary>
         /// Default range start, for example now-3h. Defaults to `now-3h`.
         /// </summary>
         [Output("dateRangeFrom")]
@@ -383,6 +389,12 @@ namespace Pulumi.BetterStack
         /// </summary>
         [Input("dashboardGroupId")]
         public Input<string>? DashboardGroupId { get; set; }
+
+        /// <summary>
+        /// Name of the group this dashboard belongs to. null when it's in none, or when your role can't view the group's dashboards.
+        /// </summary>
+        [Input("dashboardGroupName")]
+        public Input<string>? DashboardGroupName { get; set; }
 
         /// <summary>
         /// Default range start, for example now-3h. Defaults to `now-3h`.

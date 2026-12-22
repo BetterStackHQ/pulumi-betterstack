@@ -107,6 +107,21 @@ public final class SeverityState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Name of the severity group this severity belongs to. null when it&#39;s in none, or when your role can&#39;t view the group.
+     * 
+     */
+    @Import(name="severityGroupName")
+    private @Nullable Output<String> severityGroupName;
+
+    /**
+     * @return Name of the severity group this severity belongs to. null when it&#39;s in none, or when your role can&#39;t view the group.
+     * 
+     */
+    public Optional<Output<String>> severityGroupName() {
+        return Optional.ofNullable(this.severityGroupName);
+    }
+
+    /**
      * Whether escalation policy steps with this severity alert people by SMS. Each person can override this in their own notification settings. Defaults to false.
      * 
      */
@@ -160,6 +175,7 @@ public final class SeverityState extends com.pulumi.resources.ResourceArgs {
         this.name = $.name;
         this.push = $.push;
         this.severityGroupId = $.severityGroupId;
+        this.severityGroupName = $.severityGroupName;
         this.sms = $.sms;
         this.teamId = $.teamId;
         this.teamName = $.teamName;
@@ -307,6 +323,27 @@ public final class SeverityState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder severityGroupId(String severityGroupId) {
             return severityGroupId(Output.of(severityGroupId));
+        }
+
+        /**
+         * @param severityGroupName Name of the severity group this severity belongs to. null when it&#39;s in none, or when your role can&#39;t view the group.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder severityGroupName(@Nullable Output<String> severityGroupName) {
+            $.severityGroupName = severityGroupName;
+            return this;
+        }
+
+        /**
+         * @param severityGroupName Name of the severity group this severity belongs to. null when it&#39;s in none, or when your role can&#39;t view the group.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder severityGroupName(String severityGroupName) {
+            return severityGroupName(Output.of(severityGroupName));
         }
 
         /**

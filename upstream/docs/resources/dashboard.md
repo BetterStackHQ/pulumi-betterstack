@@ -87,6 +87,7 @@ resource "betterstack_dashboard" "orders_db" {
 ### Read-Only
 
 - `id` (String) The ID of this dashboard.
+- `dashboard_group_name` (String) Name of the group this dashboard belongs to. `null` when it's in none, or when your role can't view the group's dashboards.
 - `charts` (Attributes List) A summary of each chart on the dashboard, ordered top to bottom, then left to right. Returned when you get one dashboard. Use [Get dashboard chart](https://betterstack.com/docs/logs/api/charts/get/) for a chart's queries and settings. (see [below for nested schema](#nestedatt--charts))
 - `sections` (Attributes List) Sections on the dashboard. Returned when you get one dashboard. (see [below for nested schema](#nestedatt--sections))
 - `has_overlaps` (Boolean) Whether any charts overlap on the grid. Returned when you get one dashboard.

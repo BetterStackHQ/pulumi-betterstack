@@ -98,6 +98,21 @@ public final class ExplorationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Name of the group this exploration belongs to. null when it&#39;s in none, or when your role can&#39;t view the group&#39;s explorations.
+     * 
+     */
+    @Import(name="explorationGroupName")
+    private @Nullable Output<String> explorationGroupName;
+
+    /**
+     * @return Name of the group this exploration belongs to. null when it&#39;s in none, or when your role can&#39;t view the group&#39;s explorations.
+     * 
+     */
+    public Optional<Output<String>> explorationGroupName() {
+        return Optional.ofNullable(this.explorationGroupName);
+    }
+
+    /**
      * Exploration name. Until you name the exploration, a name generated from its query is returned. The chart is named after the exploration, so you never send a chart name.
      * 
      */
@@ -255,6 +270,7 @@ public final class ExplorationState extends com.pulumi.resources.ResourceArgs {
         this.dateRangeFrom = $.dateRangeFrom;
         this.dateRangeTo = $.dateRangeTo;
         this.explorationGroupId = $.explorationGroupId;
+        this.explorationGroupName = $.explorationGroupName;
         this.name = $.name;
         this.product = $.product;
         this.queries = $.queries;
@@ -388,6 +404,27 @@ public final class ExplorationState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder explorationGroupId(String explorationGroupId) {
             return explorationGroupId(Output.of(explorationGroupId));
+        }
+
+        /**
+         * @param explorationGroupName Name of the group this exploration belongs to. null when it&#39;s in none, or when your role can&#39;t view the group&#39;s explorations.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder explorationGroupName(@Nullable Output<String> explorationGroupName) {
+            $.explorationGroupName = explorationGroupName;
+            return this;
+        }
+
+        /**
+         * @param explorationGroupName Name of the group this exploration belongs to. null when it&#39;s in none, or when your role can&#39;t view the group&#39;s explorations.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder explorationGroupName(String explorationGroupName) {
+            return explorationGroupName(Output.of(explorationGroupName));
         }
 
         /**

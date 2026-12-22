@@ -63,6 +63,7 @@ resource "betterstack_escalation_policy" "slack_first" {
 ### Read-Only
 
 - `id` (String) The ID of this escalation policy.
+- `escalation_policy_group_name` (String) Name of the escalation policy group this policy is in. `null` when it's in none, or when your role can't view the group.
 - `incident_token` (String, Sensitive) The secret token in the link to the policy's incident report form, used to open incidents on this policy. To print it, declare an output with `sensitive = true` and run `terraform output -raw <name>`.
 - `team_name` (String) Name of the team that owns this policy.
 

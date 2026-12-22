@@ -153,6 +153,8 @@ type Source struct {
 	SkipSslVerify pulumi.BoolOutput `pulumi:"skipSslVerify"`
 	// Source group this source belongs to, or null when it's in no group. Get the IDs via [List source groups](https://betterstack.com/docs/logs/api/list-all-existing-source-groups/).
 	SourceGroupId pulumi.StringPtrOutput `pulumi:"sourceGroupId"`
+	// Name of the source group this source belongs to, or null when it's in no group.
+	SourceGroupName pulumi.StringOutput `pulumi:"sourceGroupName"`
 	// Kinds of data the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
 	SourceTypes pulumi.StringArrayOutput `pulumi:"sourceTypes"`
 	// The name you query the source's data by, such as 'prometheus'.
@@ -273,6 +275,8 @@ type sourceState struct {
 	SkipSslVerify *bool `pulumi:"skipSslVerify"`
 	// Source group this source belongs to, or null when it's in no group. Get the IDs via [List source groups](https://betterstack.com/docs/logs/api/list-all-existing-source-groups/).
 	SourceGroupId *string `pulumi:"sourceGroupId"`
+	// Name of the source group this source belongs to, or null when it's in no group.
+	SourceGroupName *string `pulumi:"sourceGroupName"`
 	// Kinds of data the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
 	SourceTypes []string `pulumi:"sourceTypes"`
 	// The name you query the source's data by, such as 'prometheus'.
@@ -350,6 +354,8 @@ type SourceState struct {
 	SkipSslVerify pulumi.BoolPtrInput
 	// Source group this source belongs to, or null when it's in no group. Get the IDs via [List source groups](https://betterstack.com/docs/logs/api/list-all-existing-source-groups/).
 	SourceGroupId pulumi.StringPtrInput
+	// Name of the source group this source belongs to, or null when it's in no group.
+	SourceGroupName pulumi.StringPtrInput
 	// Kinds of data the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
 	SourceTypes pulumi.StringArrayInput
 	// The name you query the source's data by, such as 'prometheus'.
@@ -715,6 +721,11 @@ func (o SourceOutput) SkipSslVerify() pulumi.BoolOutput {
 // Source group this source belongs to, or null when it's in no group. Get the IDs via [List source groups](https://betterstack.com/docs/logs/api/list-all-existing-source-groups/).
 func (o SourceOutput) SourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Source) pulumi.StringPtrOutput { return v.SourceGroupId }).(pulumi.StringPtrOutput)
+}
+
+// Name of the source group this source belongs to, or null when it's in no group.
+func (o SourceOutput) SourceGroupName() pulumi.StringOutput {
+	return o.ApplyT(func(v *Source) pulumi.StringOutput { return v.SourceGroupName }).(pulumi.StringOutput)
 }
 
 // Kinds of data the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.

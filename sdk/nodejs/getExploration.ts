@@ -55,6 +55,7 @@ export interface GetExplorationResult {
     readonly dateRangeFrom: string;
     readonly dateRangeTo: string;
     readonly explorationGroupId: string;
+    readonly explorationGroupName: string;
     readonly id: string;
     readonly name: string;
     readonly product: string;

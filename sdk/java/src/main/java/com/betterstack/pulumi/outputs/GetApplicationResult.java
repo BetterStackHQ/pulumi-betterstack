@@ -18,6 +18,7 @@ import java.util.Objects;
 public final class GetApplicationResult {
     private String aiPromptTemplate;
     private String applicationGroupId;
+    private String applicationGroupName;
     private String codeMappingSourceRoot;
     private String codeMappingStackRoot;
     private String correlateWithSourceId;
@@ -60,6 +61,9 @@ public final class GetApplicationResult {
     }
     public String applicationGroupId() {
         return this.applicationGroupId;
+    }
+    public String applicationGroupName() {
+        return this.applicationGroupName;
     }
     public String codeMappingSourceRoot() {
         return this.codeMappingSourceRoot;
@@ -178,6 +182,7 @@ public final class GetApplicationResult {
     public static final class Builder {
         private String aiPromptTemplate;
         private String applicationGroupId;
+        private String applicationGroupName;
         private String codeMappingSourceRoot;
         private String codeMappingStackRoot;
         private String correlateWithSourceId;
@@ -218,6 +223,7 @@ public final class GetApplicationResult {
     	      Objects.requireNonNull(defaults);
     	      this.aiPromptTemplate = defaults.aiPromptTemplate;
     	      this.applicationGroupId = defaults.applicationGroupId;
+    	      this.applicationGroupName = defaults.applicationGroupName;
     	      this.codeMappingSourceRoot = defaults.codeMappingSourceRoot;
     	      this.codeMappingStackRoot = defaults.codeMappingStackRoot;
     	      this.correlateWithSourceId = defaults.correlateWithSourceId;
@@ -269,6 +275,14 @@ public final class GetApplicationResult {
               throw new MissingRequiredPropertyException("GetApplicationResult", "applicationGroupId");
             }
             this.applicationGroupId = applicationGroupId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder applicationGroupName(String applicationGroupName) {
+            if (applicationGroupName == null) {
+              throw new MissingRequiredPropertyException("GetApplicationResult", "applicationGroupName");
+            }
+            this.applicationGroupName = applicationGroupName;
             return this;
         }
         @CustomType.Setter
@@ -558,6 +572,7 @@ public final class GetApplicationResult {
             final var _resultValue = new GetApplicationResult();
             _resultValue.aiPromptTemplate = aiPromptTemplate;
             _resultValue.applicationGroupId = applicationGroupId;
+            _resultValue.applicationGroupName = applicationGroupName;
             _resultValue.codeMappingSourceRoot = codeMappingSourceRoot;
             _resultValue.codeMappingStackRoot = codeMappingStackRoot;
             _resultValue.correlateWithSourceId = correlateWithSourceId;

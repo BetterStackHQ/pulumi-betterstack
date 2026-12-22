@@ -155,14 +155,17 @@ namespace Pulumi.BetterStack
         public readonly string AnomalyTrigger;
         public readonly bool Call;
         public readonly string ChartId;
+        public readonly string ChartName;
         public readonly int CheckPeriod;
         public readonly int ConfirmationPeriod;
         public readonly string CreatedAt;
         public readonly bool CriticalAlert;
         public readonly string DashboardId;
+        public readonly string DashboardName;
         public readonly bool Email;
         public readonly Outputs.GetAlertEscalationTargetResult EscalationTarget;
         public readonly string ExplorationId;
+        public readonly string ExplorationName;
         public readonly string Id;
         public readonly string IncidentCause;
         public readonly string IncidentName;
@@ -208,6 +211,8 @@ namespace Pulumi.BetterStack
 
             string chartId,
 
+            string chartName,
+
             int checkPeriod,
 
             int confirmationPeriod,
@@ -218,11 +223,15 @@ namespace Pulumi.BetterStack
 
             string dashboardId,
 
+            string dashboardName,
+
             bool email,
 
             Outputs.GetAlertEscalationTargetResult escalationTarget,
 
             string explorationId,
+
+            string explorationName,
 
             string id,
 
@@ -284,14 +293,17 @@ namespace Pulumi.BetterStack
             AnomalyTrigger = anomalyTrigger;
             Call = call;
             ChartId = chartId;
+            ChartName = chartName;
             CheckPeriod = checkPeriod;
             ConfirmationPeriod = confirmationPeriod;
             CreatedAt = createdAt;
             CriticalAlert = criticalAlert;
             DashboardId = dashboardId;
+            DashboardName = dashboardName;
             Email = email;
             EscalationTarget = escalationTarget;
             ExplorationId = explorationId;
+            ExplorationName = explorationName;
             Id = id;
             IncidentCause = incidentCause;
             IncidentName = incidentName;

@@ -49,14 +49,17 @@ type AlertModel struct {
 	AnomalyTrigger           types.String  `tfsdk:"anomaly_trigger"`
 	Call                     types.Bool    `tfsdk:"call"`
 	ChartId                  types.String  `tfsdk:"chart_id"`
+	ChartName                types.String  `tfsdk:"chart_name"`
 	CheckPeriod              types.Int64   `tfsdk:"check_period"`
 	ConfirmationPeriod       types.Int64   `tfsdk:"confirmation_period"`
 	CreatedAt                types.String  `tfsdk:"created_at"`
 	CriticalAlert            types.Bool    `tfsdk:"critical_alert"`
 	DashboardId              types.String  `tfsdk:"dashboard_id"`
+	DashboardName            types.String  `tfsdk:"dashboard_name"`
 	Email                    types.Bool    `tfsdk:"email"`
 	EscalationTarget         types.Object  `tfsdk:"escalation_target"`
 	ExplorationId            types.String  `tfsdk:"exploration_id"`
+	ExplorationName          types.String  `tfsdk:"exploration_name"`
 	IncidentCause            types.String  `tfsdk:"incident_cause"`
 	IncidentName             types.String  `tfsdk:"incident_name"`
 	IncidentPerSeries        types.Bool    `tfsdk:"incident_per_series"`
@@ -339,14 +342,17 @@ func (r *AlertResource) Schema(ctx context.Context, req resource.SchemaRequest, 
 			"anomaly_trigger":             schema.StringAttribute{Optional: true, Computed: true, Description: "Which direction of anomaly fires the alert, for anomaly_rrcf alerts only. Left out of the response on threshold and relative alerts.\n\n- any: Fires on values above or below the prediction.\n- higher: Fires on values above the prediction.\n- lower: Fires on values below the prediction.", MarkdownDescription: "Which direction of anomaly fires the alert, for `anomaly_rrcf` alerts only. Left out of the response on threshold and relative alerts.\n\n- `any`: Fires on values above or below the prediction.\n- `higher`: Fires on values above the prediction.\n- `lower`: Fires on values below the prediction.", Validators: []validator.String{stringvalidator.OneOf("any", "higher", "lower"), appliesWhenConfigString{When: []siblingCond{{Path: "alert_type", Values: []string{"anomaly_rrcf"}}}}}, PlanModifiers: []planmodifier.String{appliesWhenPlanString{When: []siblingCond{{Path: "alert_type", Values: []string{"anomaly_rrcf"}}}, Default: types.StringValue("any")}}},
 			"call":                        schema.BoolAttribute{Optional: true, Computed: true, Description: "Trigger phone-call alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without phone call alerts, unless the alert already has them on.", MarkdownDescription: "Trigger phone-call alerts. Left out of responses when the alert routes to an escalation policy. Sending `true` is refused on a plan without phone call alerts, unless the alert already has them on.", Validators: []validator.Bool{appliesWhenConfigBool{When: []siblingCond{{Path: "escalation_target.policy_id", Values: []string{}, Absent: true}, {Path: "escalation_target.policy_name", Values: []string{}, Absent: true}}}}, PlanModifiers: []planmodifier.Bool{appliesWhenPlanBool{When: []siblingCond{{Path: "escalation_target.policy_id", Values: []string{}, Absent: true}, {Path: "escalation_target.policy_name", Values: []string{}, Absent: true}}, Default: types.BoolValue(false)}}},
 			"chart_id":                    schema.StringAttribute{Optional: true, Description: "Chart this alert watches, on the dashboard in dashboard_id. null for an alert on an exploration. Can't be changed after the alert is created.", MarkdownDescription: "Chart this alert watches, on the dashboard in `dashboard_id`. `null` for an alert on an exploration. Can't be changed after the alert is created.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_alert"}}},
+			"chart_name":                  schema.StringAttribute{Computed: true, Description: "Name of the chart this alert watches. Until you name the chart, a name generated from its query is returned. null for an alert on an exploration, or when your role can't view the dashboard.", MarkdownDescription: "Name of the chart this alert watches. Until you name the chart, a name generated from its query is returned. `null` for an alert on an exploration, or when your role can't view the dashboard."},
 			"check_period":                schema.Int64Attribute{Optional: true, Computed: true, Description: "How often the alert is checked, in seconds. Not returned for anomaly_rrcf alerts. A create that leaves it out checks every aggregation_interval, or on a tail chart at an interval that grows with query_period.", MarkdownDescription: "How often the alert is checked, in seconds. Not returned for `anomaly_rrcf` alerts. A create that leaves it out checks every `aggregation_interval`, or on a tail chart at an interval that grows with `query_period`."},
 			"confirmation_period":         schema.Int64Attribute{Optional: true, Computed: true, Default: int64default.StaticInt64(60), Description: "How long the condition must hold before an incident starts, in seconds, from 0 to 86400. 0 starts it at once.", MarkdownDescription: "How long the condition must hold before an incident starts, in seconds, from `0` to `86400`. `0` starts it at once."},
 			"created_at":                  schema.StringAttribute{Computed: true, Description: "When the alert was created.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"critical_alert":              schema.BoolAttribute{Optional: true, Computed: true, Description: "Trigger critical push alerts that bypass silent mode. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without critical alerts, unless the alert already has them on.", MarkdownDescription: "Trigger critical push alerts that bypass silent mode. Left out of responses when the alert routes to an escalation policy. Sending `true` is refused on a plan without critical alerts, unless the alert already has them on.", Validators: []validator.Bool{appliesWhenConfigBool{When: []siblingCond{{Path: "escalation_target.policy_id", Values: []string{}, Absent: true}, {Path: "escalation_target.policy_name", Values: []string{}, Absent: true}}}}, PlanModifiers: []planmodifier.Bool{appliesWhenPlanBool{When: []siblingCond{{Path: "escalation_target.policy_id", Values: []string{}, Absent: true}, {Path: "escalation_target.policy_name", Values: []string{}, Absent: true}}, Default: types.BoolValue(false)}}},
 			"dashboard_id":                schema.StringAttribute{Optional: true, Description: "Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with chart_id for an alert on a dashboard chart, or set exploration_id instead. Can't be changed after the alert is created. Configure exactly one of these: dashboard_id with chart_id, or exploration_id.", MarkdownDescription: "Dashboard of the chart this alert watches. `null` for an alert on an exploration. Set it with `chart_id` for an alert on a dashboard chart, or set `exploration_id` instead. Can't be changed after the alert is created. Configure exactly one of these: `dashboard_id` with `chart_id`, or `exploration_id`.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_alert"}}},
+			"dashboard_name":              schema.StringAttribute{Computed: true, Description: "Name of the dashboard this alert's chart is on. null for an alert on an exploration, or when your role can't view the dashboard.", MarkdownDescription: "Name of the dashboard this alert's chart is on. `null` for an alert on an exploration, or when your role can't view the dashboard."},
 			"email":                       schema.BoolAttribute{Optional: true, Computed: true, Description: "Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy.", Validators: []validator.Bool{appliesWhenConfigBool{When: []siblingCond{{Path: "escalation_target.policy_id", Values: []string{}, Absent: true}, {Path: "escalation_target.policy_name", Values: []string{}, Absent: true}}}}, PlanModifiers: []planmodifier.Bool{appliesWhenPlanBool{When: []siblingCond{{Path: "escalation_target.policy_id", Values: []string{}, Absent: true}, {Path: "escalation_target.policy_name", Values: []string{}, Absent: true}}, Default: types.BoolValue(false)}}},
 			"escalation_target":           schema.SingleNestedAttribute{Optional: true, Computed: true, Attributes: map[string]schema.Attribute{"policy_id": schema.StringAttribute{Optional: true, Computed: true, Description: "Escalation policy ID.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}}, "policy_name": schema.StringAttribute{Optional: true, Computed: true, Description: "Escalation policy name.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}}, "team_id": schema.StringAttribute{Optional: true, Computed: true, Description: "Team ID, such as t123.", MarkdownDescription: "Team ID, such as `t123`.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}}, "team_name": schema.StringAttribute{Computed: true, Description: "Team name."}}, Description: "Where the incident is routed. Can be the string current_team, which is the default, an object with policy_id and policy_name, or an object with team_id and team_name. The string unknown means the target can't be found or no longer exists. Name a policy by ID, by name or both, and a team by team_id. An empty object routes to the current team too. A request is refused when it names both a policy and a team, names one that doesn't exist, or gives a policy name several policies share without an ID.", MarkdownDescription: "Where the incident is routed. Can be the string `current_team`, which is the default, an object with `policy_id` and `policy_name`, or an object with `team_id` and `team_name`. The string `unknown` means the target can't be found or no longer exists. Name a policy by ID, by name or both, and a team by `team_id`. An empty object routes to the current team too. A request is refused when it names both a policy and a team, names one that doesn't exist, or gives a policy name several policies share without an ID.", PlanModifiers: []planmodifier.Object{objectplanmodifier.UseStateForUnknown(), emptyConfiguredObject{}}},
 			"exploration_id":              schema.StringAttribute{Optional: true, Description: "Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of dashboard_id and chart_id for an alert on an exploration. Can't be changed after the alert is created. Configure exactly one of these: dashboard_id with chart_id, or exploration_id.", MarkdownDescription: "Exploration this alert watches. `null` for an alert on a dashboard chart. Set it instead of `dashboard_id` and `chart_id` for an alert on an exploration. Can't be changed after the alert is created. Configure exactly one of these: `dashboard_id` with `chart_id`, or `exploration_id`.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_alert"}}},
+			"exploration_name":            schema.StringAttribute{Computed: true, Description: "Name of the exploration this alert watches. Until you name the exploration, a name generated from its query is returned. null for an alert on a dashboard chart, or when your role can't view the exploration.", MarkdownDescription: "Name of the exploration this alert watches. Until you name the exploration, a name generated from its query is returned. `null` for an alert on a dashboard chart, or when your role can't view the exploration."},
 			"incident_cause":              schema.StringAttribute{Optional: true, Description: "A custom description for the incidents the alert starts, in Markdown, or null when none is set. Accepts the same template variables as incident_name, such as {{current_value}} and {{threshold_value}}.", MarkdownDescription: "A custom description for the incidents the alert starts, in Markdown, or `null` when none is set. Accepts the same template variables as `incident_name`, such as `{{current_value}}` and `{{threshold_value}}`."},
 			"incident_name":               schema.StringAttribute{Optional: true, Description: "A custom name for the incidents the alert starts, in plain text, or null when none is set. Accepts template variables such as {{alert_name}}, {{series_name}}, {{current_value}}, {{threshold_value}}, {{team_name}}, the chart's variables and the columns its query returns.", MarkdownDescription: "A custom name for the incidents the alert starts, in plain text, or `null` when none is set. Accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns."},
 			"incident_per_series":         schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(false), Description: "Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. An alert on a table chart always starts one incident for the whole table."},
@@ -785,6 +791,15 @@ func populateAlert(ctx context.Context, m *AlertModel, attrs map[string]interfac
 			}
 		}
 	}
+	if rawValue, exists := attrs["dashboard_name"]; exists {
+		if rawValue == nil {
+			m.DashboardName = types.StringNull()
+		} else {
+			if v, ok := stringFromAPI(attrs["dashboard_name"]); ok {
+				m.DashboardName = types.StringValue(v)
+			}
+		}
+	}
 	if rawValue, exists := attrs["chart_id"]; exists {
 		if rawValue == nil {
 			m.ChartId = types.StringNull()
@@ -794,12 +809,30 @@ func populateAlert(ctx context.Context, m *AlertModel, attrs map[string]interfac
 			}
 		}
 	}
+	if rawValue, exists := attrs["chart_name"]; exists {
+		if rawValue == nil {
+			m.ChartName = types.StringNull()
+		} else {
+			if v, ok := stringFromAPI(attrs["chart_name"]); ok {
+				m.ChartName = types.StringValue(v)
+			}
+		}
+	}
 	if rawValue, exists := attrs["exploration_id"]; exists {
 		if rawValue == nil {
 			m.ExplorationId = types.StringNull()
 		} else {
 			if v, ok := stringFromAPI(attrs["exploration_id"]); ok {
 				m.ExplorationId = types.StringValue(v)
+			}
+		}
+	}
+	if rawValue, exists := attrs["exploration_name"]; exists {
+		if rawValue == nil {
+			m.ExplorationName = types.StringNull()
+		} else {
+			if v, ok := stringFromAPI(attrs["exploration_name"]); ok {
+				m.ExplorationName = types.StringValue(v)
 			}
 		}
 	}

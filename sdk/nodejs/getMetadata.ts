@@ -56,6 +56,7 @@ export interface GetMetadataResult {
     readonly key: string;
     readonly mode: string;
     readonly ownerId: string;
+    readonly ownerName: string;
     readonly ownerType: string;
     readonly teamId: string;
     readonly teamName: string;

@@ -77,6 +77,7 @@ resource "betterstack_source" "otel" {
 
 - `id` (String) The ID of this source.
 - `cluster` (String) The cluster the source's data is stored on, by its name. To connect Grafana to this data, send it as the `cluster` of [Create a connection](https://betterstack.com/docs/logs/api/connections/create/).
+- `source_group_name` (String) Name of the source group this source belongs to, or `null` when it's in no group.
 - `source_types` (List of String) Kinds of data the source holds, such as `logs`, `spans`, `metrics`, `exceptions` or `web_events`, sorted by name.
 - `collector_id` (String) The ID of the collector this source belongs to, or `null`. Get and change a collector's settings with [Get a collector](https://betterstack.com/docs/logs/api/get-a-single-collector/) and [Update a collector](https://betterstack.com/docs/logs/api/update-a-collector/).
 - `parent_source_id` (String) The source whose table this source shares, when it's connected to one. `query_collections` then names that source's collections. `null` otherwise.

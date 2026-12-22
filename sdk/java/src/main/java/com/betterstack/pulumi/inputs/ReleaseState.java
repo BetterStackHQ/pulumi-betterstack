@@ -32,6 +32,21 @@ public final class ReleaseState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Name of the application this release belongs to. null when you can view errors but not applications.
+     * 
+     */
+    @Import(name="applicationName")
+    private @Nullable Output<String> applicationName;
+
+    /**
+     * @return Name of the application this release belongs to. null when you can view errors but not applications.
+     * 
+     */
+    public Optional<Output<String>> applicationName() {
+        return Optional.ofNullable(this.applicationName);
+    }
+
+    /**
      * When the release was created.
      * 
      */
@@ -170,6 +185,7 @@ public final class ReleaseState extends com.pulumi.resources.ResourceArgs {
 
     private ReleaseState(ReleaseState $) {
         this.applicationId = $.applicationId;
+        this.applicationName = $.applicationName;
         this.createdAt = $.createdAt;
         this.environment = $.environment;
         this.environments = $.environments;
@@ -218,6 +234,27 @@ public final class ReleaseState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder applicationId(String applicationId) {
             return applicationId(Output.of(applicationId));
+        }
+
+        /**
+         * @param applicationName Name of the application this release belongs to. null when you can view errors but not applications.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder applicationName(@Nullable Output<String> applicationName) {
+            $.applicationName = applicationName;
+            return this;
+        }
+
+        /**
+         * @param applicationName Name of the application this release belongs to. null when you can view errors but not applications.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder applicationName(String applicationName) {
+            return applicationName(Output.of(applicationName));
         }
 
         /**

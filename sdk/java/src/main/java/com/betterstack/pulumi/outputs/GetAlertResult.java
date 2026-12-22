@@ -26,14 +26,17 @@ public final class GetAlertResult {
     private String anomalyTrigger;
     private Boolean call;
     private String chartId;
+    private String chartName;
     private Integer checkPeriod;
     private Integer confirmationPeriod;
     private String createdAt;
     private Boolean criticalAlert;
     private String dashboardId;
+    private String dashboardName;
     private Boolean email;
     private GetAlertEscalationTarget escalationTarget;
     private String explorationId;
+    private String explorationName;
     private String id;
     private String incidentCause;
     private String incidentName;
@@ -86,6 +89,9 @@ public final class GetAlertResult {
     public String chartId() {
         return this.chartId;
     }
+    public String chartName() {
+        return this.chartName;
+    }
     public Integer checkPeriod() {
         return this.checkPeriod;
     }
@@ -101,6 +107,9 @@ public final class GetAlertResult {
     public String dashboardId() {
         return this.dashboardId;
     }
+    public String dashboardName() {
+        return this.dashboardName;
+    }
     public Boolean email() {
         return this.email;
     }
@@ -109,6 +118,9 @@ public final class GetAlertResult {
     }
     public String explorationId() {
         return this.explorationId;
+    }
+    public String explorationName() {
+        return this.explorationName;
     }
     public String id() {
         return this.id;
@@ -206,14 +218,17 @@ public final class GetAlertResult {
         private String anomalyTrigger;
         private Boolean call;
         private String chartId;
+        private String chartName;
         private Integer checkPeriod;
         private Integer confirmationPeriod;
         private String createdAt;
         private Boolean criticalAlert;
         private String dashboardId;
+        private String dashboardName;
         private Boolean email;
         private GetAlertEscalationTarget escalationTarget;
         private String explorationId;
+        private String explorationName;
         private String id;
         private String incidentCause;
         private String incidentName;
@@ -251,14 +266,17 @@ public final class GetAlertResult {
     	      this.anomalyTrigger = defaults.anomalyTrigger;
     	      this.call = defaults.call;
     	      this.chartId = defaults.chartId;
+    	      this.chartName = defaults.chartName;
     	      this.checkPeriod = defaults.checkPeriod;
     	      this.confirmationPeriod = defaults.confirmationPeriod;
     	      this.createdAt = defaults.createdAt;
     	      this.criticalAlert = defaults.criticalAlert;
     	      this.dashboardId = defaults.dashboardId;
+    	      this.dashboardName = defaults.dashboardName;
     	      this.email = defaults.email;
     	      this.escalationTarget = defaults.escalationTarget;
     	      this.explorationId = defaults.explorationId;
+    	      this.explorationName = defaults.explorationName;
     	      this.id = defaults.id;
     	      this.incidentCause = defaults.incidentCause;
     	      this.incidentName = defaults.incidentName;
@@ -355,6 +373,14 @@ public final class GetAlertResult {
             return this;
         }
         @CustomType.Setter
+        public Builder chartName(String chartName) {
+            if (chartName == null) {
+              throw new MissingRequiredPropertyException("GetAlertResult", "chartName");
+            }
+            this.chartName = chartName;
+            return this;
+        }
+        @CustomType.Setter
         public Builder checkPeriod(Integer checkPeriod) {
             if (checkPeriod == null) {
               throw new MissingRequiredPropertyException("GetAlertResult", "checkPeriod");
@@ -395,6 +421,14 @@ public final class GetAlertResult {
             return this;
         }
         @CustomType.Setter
+        public Builder dashboardName(String dashboardName) {
+            if (dashboardName == null) {
+              throw new MissingRequiredPropertyException("GetAlertResult", "dashboardName");
+            }
+            this.dashboardName = dashboardName;
+            return this;
+        }
+        @CustomType.Setter
         public Builder email(Boolean email) {
             if (email == null) {
               throw new MissingRequiredPropertyException("GetAlertResult", "email");
@@ -416,6 +450,14 @@ public final class GetAlertResult {
               throw new MissingRequiredPropertyException("GetAlertResult", "explorationId");
             }
             this.explorationId = explorationId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder explorationName(String explorationName) {
+            if (explorationName == null) {
+              throw new MissingRequiredPropertyException("GetAlertResult", "explorationName");
+            }
+            this.explorationName = explorationName;
             return this;
         }
         @CustomType.Setter
@@ -648,14 +690,17 @@ public final class GetAlertResult {
             _resultValue.anomalyTrigger = anomalyTrigger;
             _resultValue.call = call;
             _resultValue.chartId = chartId;
+            _resultValue.chartName = chartName;
             _resultValue.checkPeriod = checkPeriod;
             _resultValue.confirmationPeriod = confirmationPeriod;
             _resultValue.createdAt = createdAt;
             _resultValue.criticalAlert = criticalAlert;
             _resultValue.dashboardId = dashboardId;
+            _resultValue.dashboardName = dashboardName;
             _resultValue.email = email;
             _resultValue.escalationTarget = escalationTarget;
             _resultValue.explorationId = explorationId;
+            _resultValue.explorationName = explorationName;
             _resultValue.id = id;
             _resultValue.incidentCause = incidentCause;
             _resultValue.incidentName = incidentName;

@@ -82,6 +82,7 @@ export interface GetSourceResult {
     readonly serviceFields: outputs.GetSourceServiceField[];
     readonly skipSslVerify: boolean;
     readonly sourceGroupId: string;
+    readonly sourceGroupName: string;
     readonly sourceTypes: string[];
     readonly tableName: string;
     readonly teamId: string;

@@ -134,6 +134,8 @@ type Dashboard struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Group this dashboard belongs to. Remove the argument or set it to '0' to clear it from its group.
 	DashboardGroupId pulumi.StringOutput `pulumi:"dashboardGroupId"`
+	// Name of the group this dashboard belongs to. null when it's in none, or when your role can't view the group's dashboards.
+	DashboardGroupName pulumi.StringOutput `pulumi:"dashboardGroupName"`
 	// Default range start, for example now-3h. Defaults to `now-3h`.
 	DateRangeFrom pulumi.StringOutput `pulumi:"dateRangeFrom"`
 	// Default range end, for example now. Defaults to 'now'.
@@ -207,6 +209,8 @@ type dashboardState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// Group this dashboard belongs to. Remove the argument or set it to '0' to clear it from its group.
 	DashboardGroupId *string `pulumi:"dashboardGroupId"`
+	// Name of the group this dashboard belongs to. null when it's in none, or when your role can't view the group's dashboards.
+	DashboardGroupName *string `pulumi:"dashboardGroupName"`
 	// Default range start, for example now-3h. Defaults to `now-3h`.
 	DateRangeFrom *string `pulumi:"dateRangeFrom"`
 	// Default range end, for example now. Defaults to 'now'.
@@ -248,6 +252,8 @@ type DashboardState struct {
 	CreatedAt pulumi.StringPtrInput
 	// Group this dashboard belongs to. Remove the argument or set it to '0' to clear it from its group.
 	DashboardGroupId pulumi.StringPtrInput
+	// Name of the group this dashboard belongs to. null when it's in none, or when your role can't view the group's dashboards.
+	DashboardGroupName pulumi.StringPtrInput
 	// Default range start, for example now-3h. Defaults to `now-3h`.
 	DateRangeFrom pulumi.StringPtrInput
 	// Default range end, for example now. Defaults to 'now'.
@@ -447,6 +453,11 @@ func (o DashboardOutput) CreatedAt() pulumi.StringOutput {
 // Group this dashboard belongs to. Remove the argument or set it to '0' to clear it from its group.
 func (o DashboardOutput) DashboardGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Dashboard) pulumi.StringOutput { return v.DashboardGroupId }).(pulumi.StringOutput)
+}
+
+// Name of the group this dashboard belongs to. null when it's in none, or when your role can't view the group's dashboards.
+func (o DashboardOutput) DashboardGroupName() pulumi.StringOutput {
+	return o.ApplyT(func(v *Dashboard) pulumi.StringOutput { return v.DashboardGroupName }).(pulumi.StringOutput)
 }
 
 // Default range start, for example now-3h. Defaults to `now-3h`.

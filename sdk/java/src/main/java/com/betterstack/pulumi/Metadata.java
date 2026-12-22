@@ -194,6 +194,20 @@ public class Metadata extends com.pulumi.resources.CustomResource {
         return this.ownerId;
     }
     /**
+     * Name of the object this metadata is attached to. null when the object was removed, or when your role can&#39;t view it.
+     * 
+     */
+    @Export(name="ownerName", refs={String.class}, tree="[0]")
+    private Output<String> ownerName;
+
+    /**
+     * @return Name of the object this metadata is attached to. null when the object was removed, or when your role can&#39;t view it.
+     * 
+     */
+    public Output<String> ownerName() {
+        return this.ownerName;
+    }
+    /**
      * Type of object this metadata is attached to, one of `Monitor`, `Heartbeat`, `Incident`, `WebhookIntegration`, `EmailIntegration`, `IncomingWebhook`, `AmazonSnsIntegration` or `CallRouting`. Create and update accept every type except `CallRouting`. Changing it together with `ownerId` moves the key to another object.
      * 
      */

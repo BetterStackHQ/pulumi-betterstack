@@ -19,6 +19,7 @@ public final class GetExplorationResult {
     private String dateRangeFrom;
     private String dateRangeTo;
     private String explorationGroupId;
+    private String explorationGroupName;
     private String id;
     private String name;
     private String product;
@@ -46,6 +47,9 @@ public final class GetExplorationResult {
     }
     public String explorationGroupId() {
         return this.explorationGroupId;
+    }
+    public String explorationGroupName() {
+        return this.explorationGroupName;
     }
     public String id() {
         return this.id;
@@ -95,6 +99,7 @@ public final class GetExplorationResult {
         private String dateRangeFrom;
         private String dateRangeTo;
         private String explorationGroupId;
+        private String explorationGroupName;
         private String id;
         private String name;
         private String product;
@@ -114,6 +119,7 @@ public final class GetExplorationResult {
     	      this.dateRangeFrom = defaults.dateRangeFrom;
     	      this.dateRangeTo = defaults.dateRangeTo;
     	      this.explorationGroupId = defaults.explorationGroupId;
+    	      this.explorationGroupName = defaults.explorationGroupName;
     	      this.id = defaults.id;
     	      this.name = defaults.name;
     	      this.product = defaults.product;
@@ -165,6 +171,14 @@ public final class GetExplorationResult {
               throw new MissingRequiredPropertyException("GetExplorationResult", "explorationGroupId");
             }
             this.explorationGroupId = explorationGroupId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder explorationGroupName(String explorationGroupName) {
+            if (explorationGroupName == null) {
+              throw new MissingRequiredPropertyException("GetExplorationResult", "explorationGroupName");
+            }
+            this.explorationGroupName = explorationGroupName;
             return this;
         }
         @CustomType.Setter
@@ -268,6 +282,7 @@ public final class GetExplorationResult {
             _resultValue.dateRangeFrom = dateRangeFrom;
             _resultValue.dateRangeTo = dateRangeTo;
             _resultValue.explorationGroupId = explorationGroupId;
+            _resultValue.explorationGroupName = explorationGroupName;
             _resultValue.id = id;
             _resultValue.name = name;
             _resultValue.product = product;

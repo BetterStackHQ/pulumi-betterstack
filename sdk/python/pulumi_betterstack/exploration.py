@@ -209,6 +209,7 @@ class _ExplorationState:
                  date_range_from: pulumi.Input[Optional[_builtins.str]] = None,
                  date_range_to: pulumi.Input[Optional[_builtins.str]] = None,
                  exploration_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 exploration_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  product: pulumi.Input[Optional[Union[_builtins.str, 'ExplorationProduct']]] = None,
                  queries: pulumi.Input[Optional[Sequence[pulumi.Input['ExplorationQueryArgs']]]] = None,
@@ -227,6 +228,7 @@ class _ExplorationState:
         :param pulumi.Input[_builtins.str] date_range_from: Start of the default date range, such as `now-3h`. A funnel's range starts at `now-7d` by default. Once set, it can't be cleared. Defaults to `now-3h`.
         :param pulumi.Input[_builtins.str] date_range_to: End of the default date range, such as 'now'. Once set, it can't be cleared. Defaults to 'now'.
         :param pulumi.Input[_builtins.str] exploration_group_id: Group this exploration belongs to. Remove the argument or set it to `"0"` to clear it from its group.
+        :param pulumi.Input[_builtins.str] exploration_group_name: Name of the group this exploration belongs to. null when it's in none, or when your role can't view the group's explorations.
         :param pulumi.Input[_builtins.str] name: Exploration name. Until you name the exploration, a name generated from its query is returned. The chart is named after the exploration, so you never send a chart name.
         :param pulumi.Input[Union[_builtins.str, 'ExplorationProduct']] product: The Explore the exploration lives in. Leave it out on create to put the exploration in Telemetry's Explore. A funnel that reads only web events goes in RUM's Explore instead. Changing it moves the exploration to the other Explore. 'telemetry': Telemetry's Explore. 'rum': RUM's Explore, which reads an application's web events only.
         :param pulumi.Input[Sequence[pulumi.Input['ExplorationQueryArgs']]] queries: The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `query_type` uses. A 'sql_expression' query uses `sql_query` and `source_variable`. A 'tail_query' uses `where_condition` and `source_variable`. A `static_text` query uses `static_text`, and a `funnel_query` uses `funnel_query`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
@@ -248,6 +250,8 @@ class _ExplorationState:
             pulumi.set(__self__, "date_range_to", date_range_to)
         if exploration_group_id is not None:
             pulumi.set(__self__, "exploration_group_id", exploration_group_id)
+        if exploration_group_name is not None:
+            pulumi.set(__self__, "exploration_group_name", exploration_group_name)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if product is not None:
@@ -328,6 +332,18 @@ class _ExplorationState:
     @exploration_group_id.setter
     def exploration_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "exploration_group_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="explorationGroupName")
+    def exploration_group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name of the group this exploration belongs to. null when it's in none, or when your role can't view the group's explorations.
+        """
+        return pulumi.get(self, "exploration_group_name")
+
+    @exploration_group_name.setter
+    def exploration_group_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "exploration_group_name", value)
 
     @_builtins.property
     @pulumi.getter
@@ -649,6 +665,7 @@ class Exploration(pulumi.CustomResource):
             __props__.__dict__["team_id"] = team_id
             __props__.__dict__["variables"] = variables
             __props__.__dict__["created_at"] = None
+            __props__.__dict__["exploration_group_name"] = None
             __props__.__dict__["team_name"] = None
             __props__.__dict__["updated_at"] = None
             __props__.__dict__["url"] = None
@@ -667,6 +684,7 @@ class Exploration(pulumi.CustomResource):
             date_range_from: pulumi.Input[Optional[_builtins.str]] = None,
             date_range_to: pulumi.Input[Optional[_builtins.str]] = None,
             exploration_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            exploration_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             product: pulumi.Input[Optional[Union[_builtins.str, 'ExplorationProduct']]] = None,
             queries: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ExplorationQueryArgs', 'ExplorationQueryArgsDict', 'outputs.ExplorationQuery']]]]] = None,
@@ -689,6 +707,7 @@ class Exploration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] date_range_from: Start of the default date range, such as `now-3h`. A funnel's range starts at `now-7d` by default. Once set, it can't be cleared. Defaults to `now-3h`.
         :param pulumi.Input[_builtins.str] date_range_to: End of the default date range, such as 'now'. Once set, it can't be cleared. Defaults to 'now'.
         :param pulumi.Input[_builtins.str] exploration_group_id: Group this exploration belongs to. Remove the argument or set it to `"0"` to clear it from its group.
+        :param pulumi.Input[_builtins.str] exploration_group_name: Name of the group this exploration belongs to. null when it's in none, or when your role can't view the group's explorations.
         :param pulumi.Input[_builtins.str] name: Exploration name. Until you name the exploration, a name generated from its query is returned. The chart is named after the exploration, so you never send a chart name.
         :param pulumi.Input[Union[_builtins.str, 'ExplorationProduct']] product: The Explore the exploration lives in. Leave it out on create to put the exploration in Telemetry's Explore. A funnel that reads only web events goes in RUM's Explore instead. Changing it moves the exploration to the other Explore. 'telemetry': Telemetry's Explore. 'rum': RUM's Explore, which reads an application's web events only.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ExplorationQueryArgs', 'ExplorationQueryArgsDict', 'outputs.ExplorationQuery']]]] queries: The chart's queries, oldest first. Updating an exploration replaces all of its queries. Each query accepts only the keys its `query_type` uses. A 'sql_expression' query uses `sql_query` and `source_variable`. A 'tail_query' uses `where_condition` and `source_variable`. A `static_text` query uses `static_text`, and a `funnel_query` uses `funnel_query`. A key another type uses, or more than one query on a chart other than 'line_chart', is refused.
@@ -709,6 +728,7 @@ class Exploration(pulumi.CustomResource):
         __props__.__dict__["date_range_from"] = date_range_from
         __props__.__dict__["date_range_to"] = date_range_to
         __props__.__dict__["exploration_group_id"] = exploration_group_id
+        __props__.__dict__["exploration_group_name"] = exploration_group_name
         __props__.__dict__["name"] = name
         __props__.__dict__["product"] = product
         __props__.__dict__["queries"] = queries
@@ -729,6 +749,7 @@ class Exploration(pulumi.CustomResource):
             date_range_from: pulumi.Input[Optional[_builtins.str]] = None,
             date_range_to: pulumi.Input[Optional[_builtins.str]] = None,
             exploration_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            exploration_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             product: pulumi.Input[Optional[Union[_builtins.str, 'ExplorationProduct']]] = None,
             queries: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ExplorationQueryArgs', 'ExplorationQueryArgsDict', 'outputs.ExplorationQuery']]]]] = None,
@@ -745,6 +766,7 @@ class Exploration(pulumi.CustomResource):
         __props__["dateRangeFrom"] = date_range_from
         __props__["dateRangeTo"] = date_range_to
         __props__["explorationGroupId"] = exploration_group_id
+        __props__["explorationGroupName"] = exploration_group_name
         __props__["name"] = name
         __props__["product"] = product
         __props__["queries"] = queries
@@ -796,6 +818,14 @@ class Exploration(pulumi.CustomResource):
         Group this exploration belongs to. Remove the argument or set it to `"0"` to clear it from its group.
         """
         return pulumi.get(self, "exploration_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="explorationGroupName")
+    def exploration_group_name(self) -> pulumi.Output[_builtins.str]:
+        """
+        Name of the group this exploration belongs to. null when it's in none, or when your role can't view the group's explorations.
+        """
+        return pulumi.get(self, "exploration_group_name")
 
     @_builtins.property
     @pulumi.getter

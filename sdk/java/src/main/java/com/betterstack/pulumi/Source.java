@@ -529,6 +529,20 @@ public class Source extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.sourceGroupId);
     }
     /**
+     * Name of the source group this source belongs to, or null when it&#39;s in no group.
+     * 
+     */
+    @Export(name="sourceGroupName", refs={String.class}, tree="[0]")
+    private Output<String> sourceGroupName;
+
+    /**
+     * @return Name of the source group this source belongs to, or null when it&#39;s in no group.
+     * 
+     */
+    public Output<String> sourceGroupName() {
+        return this.sourceGroupName;
+    }
+    /**
      * Kinds of data the source holds, such as &#39;logs&#39;, &#39;spans&#39;, &#39;metrics&#39;, &#39;exceptions&#39; or &#39;web_events&#39;, sorted by name.
      * 
      */

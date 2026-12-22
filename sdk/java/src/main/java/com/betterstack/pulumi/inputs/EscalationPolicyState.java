@@ -34,6 +34,21 @@ public final class EscalationPolicyState extends com.pulumi.resources.ResourceAr
     }
 
     /**
+     * Name of the escalation policy group this policy is in. null when it&#39;s in none, or when your role can&#39;t view the group.
+     * 
+     */
+    @Import(name="escalationPolicyGroupName")
+    private @Nullable Output<String> escalationPolicyGroupName;
+
+    /**
+     * @return Name of the escalation policy group this policy is in. null when it&#39;s in none, or when your role can&#39;t view the group.
+     * 
+     */
+    public Optional<Output<String>> escalationPolicyGroupName() {
+        return Optional.ofNullable(this.escalationPolicyGroupName);
+    }
+
+    /**
      * Escalation policy to escalate to after these steps and repeats run out. Must belong to the same organization.
      * 
      */
@@ -157,6 +172,7 @@ public final class EscalationPolicyState extends com.pulumi.resources.ResourceAr
 
     private EscalationPolicyState(EscalationPolicyState $) {
         this.escalationPolicyGroupId = $.escalationPolicyGroupId;
+        this.escalationPolicyGroupName = $.escalationPolicyGroupName;
         this.fallbackEscalationPolicyId = $.fallbackEscalationPolicyId;
         this.incidentToken = $.incidentToken;
         this.name = $.name;
@@ -204,6 +220,27 @@ public final class EscalationPolicyState extends com.pulumi.resources.ResourceAr
          */
         public Builder escalationPolicyGroupId(String escalationPolicyGroupId) {
             return escalationPolicyGroupId(Output.of(escalationPolicyGroupId));
+        }
+
+        /**
+         * @param escalationPolicyGroupName Name of the escalation policy group this policy is in. null when it&#39;s in none, or when your role can&#39;t view the group.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder escalationPolicyGroupName(@Nullable Output<String> escalationPolicyGroupName) {
+            $.escalationPolicyGroupName = escalationPolicyGroupName;
+            return this;
+        }
+
+        /**
+         * @param escalationPolicyGroupName Name of the escalation policy group this policy is in. null when it&#39;s in none, or when your role can&#39;t view the group.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder escalationPolicyGroupName(String escalationPolicyGroupName) {
+            return escalationPolicyGroupName(Output.of(escalationPolicyGroupName));
         }
 
         /**

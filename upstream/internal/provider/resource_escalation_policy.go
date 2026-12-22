@@ -35,6 +35,7 @@ func NewEscalationPolicyResource() resource.Resource {
 type EscalationPolicyModel struct {
 	Id                         types.String `tfsdk:"id"`
 	EscalationPolicyGroupId    types.String `tfsdk:"escalation_policy_group_id"`
+	EscalationPolicyGroupName  types.String `tfsdk:"escalation_policy_group_name"`
 	FallbackEscalationPolicyId types.String `tfsdk:"fallback_escalation_policy_id"`
 	IncidentToken              types.String `tfsdk:"incident_token"`
 	Name                       types.String `tfsdk:"name"`
@@ -451,6 +452,7 @@ func (r *EscalationPolicyResource) Schema(ctx context.Context, req resource.Sche
 		Attributes: map[string]schema.Attribute{
 			"id":                            schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"escalation_policy_group_id":    schema.StringAttribute{Optional: true, Description: "The ID of the escalation policy group this policy is in, or null when it's in none. Remove the argument to clear it from its group.", MarkdownDescription: "The ID of the escalation policy group this policy is in, or `null` when it's in none. Remove the argument to clear it from its group."},
+			"escalation_policy_group_name":  schema.StringAttribute{Computed: true, Description: "Name of the escalation policy group this policy is in. null when it's in none, or when your role can't view the group.", MarkdownDescription: "Name of the escalation policy group this policy is in. `null` when it's in none, or when your role can't view the group."},
 			"fallback_escalation_policy_id": schema.StringAttribute{Optional: true, Description: "Escalation policy to escalate to after these steps and repeats run out. Must belong to the same organization."},
 			"incident_token":                schema.StringAttribute{Computed: true, Description: "The secret token in the link to the policy's incident report form, used to open incidents on this policy.", Sensitive: true},
 			"name":                          schema.StringAttribute{Required: true, Description: "Policy name."},
@@ -612,6 +614,15 @@ func populateEscalationPolicy(ctx context.Context, m *EscalationPolicyModel, att
 		} else {
 			if v, ok := stringFromAPI(attrs["escalation_policy_group_id"]); ok {
 				m.EscalationPolicyGroupId = types.StringValue(v)
+			}
+		}
+	}
+	if rawValue, exists := attrs["escalation_policy_group_name"]; exists {
+		if rawValue == nil {
+			m.EscalationPolicyGroupName = types.StringNull()
+		} else {
+			if v, ok := stringFromAPI(attrs["escalation_policy_group_name"]); ok {
+				m.EscalationPolicyGroupName = types.StringValue(v)
 			}
 		}
 	}

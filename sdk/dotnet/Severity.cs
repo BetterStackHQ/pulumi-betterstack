@@ -107,6 +107,12 @@ namespace Pulumi.BetterStack
         public Output<string?> SeverityGroupId { get; private set; } = null!;
 
         /// <summary>
+        /// Name of the severity group this severity belongs to. null when it's in none, or when your role can't view the group.
+        /// </summary>
+        [Output("severityGroupName")]
+        public Output<string> SeverityGroupName { get; private set; } = null!;
+
+        /// <summary>
         /// Whether escalation policy steps with this severity alert people by SMS. Each person can override this in their own notification settings. Defaults to false.
         /// </summary>
         [Output("sms")]
@@ -262,6 +268,12 @@ namespace Pulumi.BetterStack
         /// </summary>
         [Input("severityGroupId")]
         public Input<string>? SeverityGroupId { get; set; }
+
+        /// <summary>
+        /// Name of the severity group this severity belongs to. null when it's in none, or when your role can't view the group.
+        /// </summary>
+        [Input("severityGroupName")]
+        public Input<string>? SeverityGroupName { get; set; }
 
         /// <summary>
         /// Whether escalation policy steps with this severity alert people by SMS. Each person can override this in their own notification settings. Defaults to false.

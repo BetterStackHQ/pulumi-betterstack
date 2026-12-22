@@ -131,6 +131,10 @@ export class Alert extends pulumi.CustomResource {
      */
     declare public readonly chartId: pulumi.Output<string | undefined>;
     /**
+     * Name of the chart this alert watches. Until you name the chart, a name generated from its query is returned. null for an alert on an exploration, or when your role can't view the dashboard.
+     */
+    declare public /*out*/ readonly chartName: pulumi.Output<string>;
+    /**
      * How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
      */
     declare public readonly checkPeriod: pulumi.Output<number>;
@@ -151,6 +155,10 @@ export class Alert extends pulumi.CustomResource {
      */
     declare public readonly dashboardId: pulumi.Output<string | undefined>;
     /**
+     * Name of the dashboard this alert's chart is on. null for an alert on an exploration, or when your role can't view the dashboard.
+     */
+    declare public /*out*/ readonly dashboardName: pulumi.Output<string>;
+    /**
      * Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
      */
     declare public readonly email: pulumi.Output<boolean>;
@@ -162,6 +170,10 @@ export class Alert extends pulumi.CustomResource {
      * Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboardId` and `chartId` for an alert on an exploration. Can't be changed after the alert is created. At least one of `dashboardId` or `explorationId` must be configured.
      */
     declare public readonly explorationId: pulumi.Output<string | undefined>;
+    /**
+     * Name of the exploration this alert watches. Until you name the exploration, a name generated from its query is returned. null for an alert on a dashboard chart, or when your role can't view the exploration.
+     */
+    declare public /*out*/ readonly explorationName: pulumi.Output<string>;
     /**
      * A custom description for the incidents the alert starts, in Markdown, or null when none is set. Accepts the same template variables as `incidentName`, such as `{{current_value}}` and `{{threshold_value}}`.
      */
@@ -284,14 +296,17 @@ export class Alert extends pulumi.CustomResource {
             resourceInputs["anomalyTrigger"] = state?.anomalyTrigger;
             resourceInputs["call"] = state?.call;
             resourceInputs["chartId"] = state?.chartId;
+            resourceInputs["chartName"] = state?.chartName;
             resourceInputs["checkPeriod"] = state?.checkPeriod;
             resourceInputs["confirmationPeriod"] = state?.confirmationPeriod;
             resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["criticalAlert"] = state?.criticalAlert;
             resourceInputs["dashboardId"] = state?.dashboardId;
+            resourceInputs["dashboardName"] = state?.dashboardName;
             resourceInputs["email"] = state?.email;
             resourceInputs["escalationTarget"] = state?.escalationTarget;
             resourceInputs["explorationId"] = state?.explorationId;
+            resourceInputs["explorationName"] = state?.explorationName;
             resourceInputs["incidentCause"] = state?.incidentCause;
             resourceInputs["incidentName"] = state?.incidentName;
             resourceInputs["incidentPerSeries"] = state?.incidentPerSeries;
@@ -362,7 +377,10 @@ export class Alert extends pulumi.CustomResource {
             resourceInputs["teamId"] = args?.teamId;
             resourceInputs["value"] = args?.value;
             resourceInputs["variableValues"] = args?.variableValues;
+            resourceInputs["chartName"] = undefined /*out*/;
             resourceInputs["createdAt"] = undefined /*out*/;
+            resourceInputs["dashboardName"] = undefined /*out*/;
+            resourceInputs["explorationName"] = undefined /*out*/;
             resourceInputs["pausedReason"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
             resourceInputs["url"] = undefined /*out*/;
@@ -409,6 +427,10 @@ export interface AlertState {
      */
     chartId?: pulumi.Input<string | undefined>;
     /**
+     * Name of the chart this alert watches. Until you name the chart, a name generated from its query is returned. null for an alert on an exploration, or when your role can't view the dashboard.
+     */
+    chartName?: pulumi.Input<string | undefined>;
+    /**
      * How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
      */
     checkPeriod?: pulumi.Input<number | undefined>;
@@ -429,6 +451,10 @@ export interface AlertState {
      */
     dashboardId?: pulumi.Input<string | undefined>;
     /**
+     * Name of the dashboard this alert's chart is on. null for an alert on an exploration, or when your role can't view the dashboard.
+     */
+    dashboardName?: pulumi.Input<string | undefined>;
+    /**
      * Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
      */
     email?: pulumi.Input<boolean | undefined>;
@@ -440,6 +466,10 @@ export interface AlertState {
      * Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboardId` and `chartId` for an alert on an exploration. Can't be changed after the alert is created. At least one of `dashboardId` or `explorationId` must be configured.
      */
     explorationId?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the exploration this alert watches. Until you name the exploration, a name generated from its query is returned. null for an alert on a dashboard chart, or when your role can't view the exploration.
+     */
+    explorationName?: pulumi.Input<string | undefined>;
     /**
      * A custom description for the incidents the alert starts, in Markdown, or null when none is set. Accepts the same template variables as `incidentName`, such as `{{current_value}}` and `{{threshold_value}}`.
      */

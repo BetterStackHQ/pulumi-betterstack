@@ -59,16 +59,17 @@ type LookupSeverityArgs struct {
 
 // A collection of values returned by getSeverity.
 type LookupSeverityResult struct {
-	Call            bool   `pulumi:"call"`
-	CriticalAlert   bool   `pulumi:"criticalAlert"`
-	Email           bool   `pulumi:"email"`
-	Id              string `pulumi:"id"`
-	Name            string `pulumi:"name"`
-	Push            bool   `pulumi:"push"`
-	SeverityGroupId string `pulumi:"severityGroupId"`
-	Sms             bool   `pulumi:"sms"`
-	TeamId          string `pulumi:"teamId"`
-	TeamName        string `pulumi:"teamName"`
+	Call              bool   `pulumi:"call"`
+	CriticalAlert     bool   `pulumi:"criticalAlert"`
+	Email             bool   `pulumi:"email"`
+	Id                string `pulumi:"id"`
+	Name              string `pulumi:"name"`
+	Push              bool   `pulumi:"push"`
+	SeverityGroupId   string `pulumi:"severityGroupId"`
+	SeverityGroupName string `pulumi:"severityGroupName"`
+	Sms               bool   `pulumi:"sms"`
+	TeamId            string `pulumi:"teamId"`
+	TeamName          string `pulumi:"teamName"`
 }
 
 func LookupSeverityOutput(ctx *pulumi.Context, args LookupSeverityOutputArgs, opts ...pulumi.InvokeOption) LookupSeverityResultOutput {
@@ -128,6 +129,10 @@ func (o LookupSeverityResultOutput) Push() pulumi.BoolOutput {
 
 func (o LookupSeverityResultOutput) SeverityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSeverityResult) string { return v.SeverityGroupId }).(pulumi.StringOutput)
+}
+
+func (o LookupSeverityResultOutput) SeverityGroupName() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupSeverityResult) string { return v.SeverityGroupName }).(pulumi.StringOutput)
 }
 
 func (o LookupSeverityResultOutput) Sms() pulumi.BoolOutput {

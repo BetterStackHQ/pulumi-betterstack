@@ -70,14 +70,17 @@ type LookupAlertResult struct {
 	AnomalyTrigger           string                        `pulumi:"anomalyTrigger"`
 	Call                     bool                          `pulumi:"call"`
 	ChartId                  string                        `pulumi:"chartId"`
+	ChartName                string                        `pulumi:"chartName"`
 	CheckPeriod              int                           `pulumi:"checkPeriod"`
 	ConfirmationPeriod       int                           `pulumi:"confirmationPeriod"`
 	CreatedAt                string                        `pulumi:"createdAt"`
 	CriticalAlert            bool                          `pulumi:"criticalAlert"`
 	DashboardId              string                        `pulumi:"dashboardId"`
+	DashboardName            string                        `pulumi:"dashboardName"`
 	Email                    bool                          `pulumi:"email"`
 	EscalationTarget         GetAlertEscalationTarget      `pulumi:"escalationTarget"`
 	ExplorationId            string                        `pulumi:"explorationId"`
+	ExplorationName          string                        `pulumi:"explorationName"`
 	Id                       string                        `pulumi:"id"`
 	IncidentCause            string                        `pulumi:"incidentCause"`
 	IncidentName             string                        `pulumi:"incidentName"`
@@ -172,6 +175,10 @@ func (o LookupAlertResultOutput) ChartId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAlertResult) string { return v.ChartId }).(pulumi.StringOutput)
 }
 
+func (o LookupAlertResultOutput) ChartName() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupAlertResult) string { return v.ChartName }).(pulumi.StringOutput)
+}
+
 func (o LookupAlertResultOutput) CheckPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupAlertResult) int { return v.CheckPeriod }).(pulumi.IntOutput)
 }
@@ -192,6 +199,10 @@ func (o LookupAlertResultOutput) DashboardId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAlertResult) string { return v.DashboardId }).(pulumi.StringOutput)
 }
 
+func (o LookupAlertResultOutput) DashboardName() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupAlertResult) string { return v.DashboardName }).(pulumi.StringOutput)
+}
+
 func (o LookupAlertResultOutput) Email() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupAlertResult) bool { return v.Email }).(pulumi.BoolOutput)
 }
@@ -202,6 +213,10 @@ func (o LookupAlertResultOutput) EscalationTarget() GetAlertEscalationTargetOutp
 
 func (o LookupAlertResultOutput) ExplorationId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAlertResult) string { return v.ExplorationId }).(pulumi.StringOutput)
+}
+
+func (o LookupAlertResultOutput) ExplorationName() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupAlertResult) string { return v.ExplorationName }).(pulumi.StringOutput)
 }
 
 func (o LookupAlertResultOutput) Id() pulumi.StringOutput {

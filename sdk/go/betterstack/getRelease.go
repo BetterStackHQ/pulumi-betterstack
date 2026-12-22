@@ -59,17 +59,18 @@ type LookupReleaseArgs struct {
 
 // A collection of values returned by getRelease.
 type LookupReleaseResult struct {
-	ApplicationId string   `pulumi:"applicationId"`
-	CreatedAt     string   `pulumi:"createdAt"`
-	Environment   []string `pulumi:"environment"`
-	Environments  []string `pulumi:"environments"`
-	FirstSeenAt   string   `pulumi:"firstSeenAt"`
-	Id            string   `pulumi:"id"`
-	LastSeenAt    string   `pulumi:"lastSeenAt"`
-	Origin        string   `pulumi:"origin"`
-	TeamId        string   `pulumi:"teamId"`
-	UpdatedAt     string   `pulumi:"updatedAt"`
-	Version       string   `pulumi:"version"`
+	ApplicationId   string   `pulumi:"applicationId"`
+	ApplicationName string   `pulumi:"applicationName"`
+	CreatedAt       string   `pulumi:"createdAt"`
+	Environment     []string `pulumi:"environment"`
+	Environments    []string `pulumi:"environments"`
+	FirstSeenAt     string   `pulumi:"firstSeenAt"`
+	Id              string   `pulumi:"id"`
+	LastSeenAt      string   `pulumi:"lastSeenAt"`
+	Origin          string   `pulumi:"origin"`
+	TeamId          string   `pulumi:"teamId"`
+	UpdatedAt       string   `pulumi:"updatedAt"`
+	Version         string   `pulumi:"version"`
 }
 
 func LookupReleaseOutput(ctx *pulumi.Context, args LookupReleaseOutputArgs, opts ...pulumi.InvokeOption) LookupReleaseResultOutput {
@@ -105,6 +106,10 @@ func (o LookupReleaseResultOutput) ToLookupReleaseResultOutputWithContext(ctx co
 
 func (o LookupReleaseResultOutput) ApplicationId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupReleaseResult) string { return v.ApplicationId }).(pulumi.StringOutput)
+}
+
+func (o LookupReleaseResultOutput) ApplicationName() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupReleaseResult) string { return v.ApplicationName }).(pulumi.StringOutput)
 }
 
 func (o LookupReleaseResultOutput) CreatedAt() pulumi.StringOutput {

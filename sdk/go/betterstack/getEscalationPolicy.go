@@ -60,6 +60,7 @@ type LookupEscalationPolicyArgs struct {
 // A collection of values returned by getEscalationPolicy.
 type LookupEscalationPolicyResult struct {
 	EscalationPolicyGroupId    string                    `pulumi:"escalationPolicyGroupId"`
+	EscalationPolicyGroupName  string                    `pulumi:"escalationPolicyGroupName"`
 	FallbackEscalationPolicyId string                    `pulumi:"fallbackEscalationPolicyId"`
 	Id                         string                    `pulumi:"id"`
 	IncidentToken              string                    `pulumi:"incidentToken"`
@@ -104,6 +105,10 @@ func (o LookupEscalationPolicyResultOutput) ToLookupEscalationPolicyResultOutput
 
 func (o LookupEscalationPolicyResultOutput) EscalationPolicyGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupEscalationPolicyResult) string { return v.EscalationPolicyGroupId }).(pulumi.StringOutput)
+}
+
+func (o LookupEscalationPolicyResultOutput) EscalationPolicyGroupName() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupEscalationPolicyResult) string { return v.EscalationPolicyGroupName }).(pulumi.StringOutput)
 }
 
 func (o LookupEscalationPolicyResultOutput) FallbackEscalationPolicyId() pulumi.StringOutput {

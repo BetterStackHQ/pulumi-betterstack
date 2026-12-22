@@ -113,6 +113,8 @@ type Alert struct {
 	Call pulumi.BoolOutput `pulumi:"call"`
 	// Chart this alert watches, on the dashboard in `dashboardId`. null for an alert on an exploration. Can't be changed after the alert is created.
 	ChartId pulumi.StringPtrOutput `pulumi:"chartId"`
+	// Name of the chart this alert watches. Until you name the chart, a name generated from its query is returned. null for an alert on an exploration, or when your role can't view the dashboard.
+	ChartName pulumi.StringOutput `pulumi:"chartName"`
 	// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
 	CheckPeriod pulumi.IntOutput `pulumi:"checkPeriod"`
 	// How long the condition must hold before an incident starts, in seconds, from '0' to '86400'. '0' starts it at once. Defaults to '60'.
@@ -123,12 +125,16 @@ type Alert struct {
 	CriticalAlert pulumi.BoolOutput `pulumi:"criticalAlert"`
 	// Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `chartId` for an alert on a dashboard chart, or set `explorationId` instead. Can't be changed after the alert is created. At least one of `dashboardId` or `explorationId` must be configured.
 	DashboardId pulumi.StringPtrOutput `pulumi:"dashboardId"`
+	// Name of the dashboard this alert's chart is on. null for an alert on an exploration, or when your role can't view the dashboard.
+	DashboardName pulumi.StringOutput `pulumi:"dashboardName"`
 	// Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
 	Email pulumi.BoolOutput `pulumi:"email"`
 	// Where the incident is routed. Can be the string 'current_team', which is the default, an object with `policyId` and `policyName`, or an object with `teamId` and `teamName`. The string 'unknown' means the target can't be found or no longer exists. Name a policy by ID, by name or both, and a team by `teamId`. An empty object routes to the current team too. A request is refused when it names both a policy and a team, names one that doesn't exist, or gives a policy name several policies share without an ID. Defaults to 'current_team'.
 	EscalationTarget AlertEscalationTargetOutput `pulumi:"escalationTarget"`
 	// Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboardId` and `chartId` for an alert on an exploration. Can't be changed after the alert is created. At least one of `dashboardId` or `explorationId` must be configured.
 	ExplorationId pulumi.StringPtrOutput `pulumi:"explorationId"`
+	// Name of the exploration this alert watches. Until you name the exploration, a name generated from its query is returned. null for an alert on a dashboard chart, or when your role can't view the exploration.
+	ExplorationName pulumi.StringOutput `pulumi:"explorationName"`
 	// A custom description for the incidents the alert starts, in Markdown, or null when none is set. Accepts the same template variables as `incidentName`, such as `{{current_value}}` and `{{threshold_value}}`.
 	IncidentCause pulumi.StringPtrOutput `pulumi:"incidentCause"`
 	// A custom name for the incidents the alert starts, in plain text, or null when none is set. Accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
@@ -233,6 +239,8 @@ type alertState struct {
 	Call *bool `pulumi:"call"`
 	// Chart this alert watches, on the dashboard in `dashboardId`. null for an alert on an exploration. Can't be changed after the alert is created.
 	ChartId *string `pulumi:"chartId"`
+	// Name of the chart this alert watches. Until you name the chart, a name generated from its query is returned. null for an alert on an exploration, or when your role can't view the dashboard.
+	ChartName *string `pulumi:"chartName"`
 	// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
 	CheckPeriod *int `pulumi:"checkPeriod"`
 	// How long the condition must hold before an incident starts, in seconds, from '0' to '86400'. '0' starts it at once. Defaults to '60'.
@@ -243,12 +251,16 @@ type alertState struct {
 	CriticalAlert *bool `pulumi:"criticalAlert"`
 	// Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `chartId` for an alert on a dashboard chart, or set `explorationId` instead. Can't be changed after the alert is created. At least one of `dashboardId` or `explorationId` must be configured.
 	DashboardId *string `pulumi:"dashboardId"`
+	// Name of the dashboard this alert's chart is on. null for an alert on an exploration, or when your role can't view the dashboard.
+	DashboardName *string `pulumi:"dashboardName"`
 	// Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
 	Email *bool `pulumi:"email"`
 	// Where the incident is routed. Can be the string 'current_team', which is the default, an object with `policyId` and `policyName`, or an object with `teamId` and `teamName`. The string 'unknown' means the target can't be found or no longer exists. Name a policy by ID, by name or both, and a team by `teamId`. An empty object routes to the current team too. A request is refused when it names both a policy and a team, names one that doesn't exist, or gives a policy name several policies share without an ID. Defaults to 'current_team'.
 	EscalationTarget *AlertEscalationTarget `pulumi:"escalationTarget"`
 	// Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboardId` and `chartId` for an alert on an exploration. Can't be changed after the alert is created. At least one of `dashboardId` or `explorationId` must be configured.
 	ExplorationId *string `pulumi:"explorationId"`
+	// Name of the exploration this alert watches. Until you name the exploration, a name generated from its query is returned. null for an alert on a dashboard chart, or when your role can't view the exploration.
+	ExplorationName *string `pulumi:"explorationName"`
 	// A custom description for the incidents the alert starts, in Markdown, or null when none is set. Accepts the same template variables as `incidentName`, such as `{{current_value}}` and `{{threshold_value}}`.
 	IncidentCause *string `pulumi:"incidentCause"`
 	// A custom name for the incidents the alert starts, in plain text, or null when none is set. Accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
@@ -318,6 +330,8 @@ type AlertState struct {
 	Call pulumi.BoolPtrInput
 	// Chart this alert watches, on the dashboard in `dashboardId`. null for an alert on an exploration. Can't be changed after the alert is created.
 	ChartId pulumi.StringPtrInput
+	// Name of the chart this alert watches. Until you name the chart, a name generated from its query is returned. null for an alert on an exploration, or when your role can't view the dashboard.
+	ChartName pulumi.StringPtrInput
 	// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
 	CheckPeriod pulumi.IntPtrInput
 	// How long the condition must hold before an incident starts, in seconds, from '0' to '86400'. '0' starts it at once. Defaults to '60'.
@@ -328,12 +342,16 @@ type AlertState struct {
 	CriticalAlert pulumi.BoolPtrInput
 	// Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `chartId` for an alert on a dashboard chart, or set `explorationId` instead. Can't be changed after the alert is created. At least one of `dashboardId` or `explorationId` must be configured.
 	DashboardId pulumi.StringPtrInput
+	// Name of the dashboard this alert's chart is on. null for an alert on an exploration, or when your role can't view the dashboard.
+	DashboardName pulumi.StringPtrInput
 	// Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
 	Email pulumi.BoolPtrInput
 	// Where the incident is routed. Can be the string 'current_team', which is the default, an object with `policyId` and `policyName`, or an object with `teamId` and `teamName`. The string 'unknown' means the target can't be found or no longer exists. Name a policy by ID, by name or both, and a team by `teamId`. An empty object routes to the current team too. A request is refused when it names both a policy and a team, names one that doesn't exist, or gives a policy name several policies share without an ID. Defaults to 'current_team'.
 	EscalationTarget AlertEscalationTargetPtrInput
 	// Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboardId` and `chartId` for an alert on an exploration. Can't be changed after the alert is created. At least one of `dashboardId` or `explorationId` must be configured.
 	ExplorationId pulumi.StringPtrInput
+	// Name of the exploration this alert watches. Until you name the exploration, a name generated from its query is returned. null for an alert on a dashboard chart, or when your role can't view the exploration.
+	ExplorationName pulumi.StringPtrInput
 	// A custom description for the incidents the alert starts, in Markdown, or null when none is set. Accepts the same template variables as `incidentName`, such as `{{current_value}}` and `{{threshold_value}}`.
 	IncidentCause pulumi.StringPtrInput
 	// A custom name for the incidents the alert starts, in plain text, or null when none is set. Accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
@@ -678,6 +696,11 @@ func (o AlertOutput) ChartId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Alert) pulumi.StringPtrOutput { return v.ChartId }).(pulumi.StringPtrOutput)
 }
 
+// Name of the chart this alert watches. Until you name the chart, a name generated from its query is returned. null for an alert on an exploration, or when your role can't view the dashboard.
+func (o AlertOutput) ChartName() pulumi.StringOutput {
+	return o.ApplyT(func(v *Alert) pulumi.StringOutput { return v.ChartName }).(pulumi.StringOutput)
+}
+
 // How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
 func (o AlertOutput) CheckPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v *Alert) pulumi.IntOutput { return v.CheckPeriod }).(pulumi.IntOutput)
@@ -703,6 +726,11 @@ func (o AlertOutput) DashboardId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Alert) pulumi.StringPtrOutput { return v.DashboardId }).(pulumi.StringPtrOutput)
 }
 
+// Name of the dashboard this alert's chart is on. null for an alert on an exploration, or when your role can't view the dashboard.
+func (o AlertOutput) DashboardName() pulumi.StringOutput {
+	return o.ApplyT(func(v *Alert) pulumi.StringOutput { return v.DashboardName }).(pulumi.StringOutput)
+}
+
 // Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
 func (o AlertOutput) Email() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Alert) pulumi.BoolOutput { return v.Email }).(pulumi.BoolOutput)
@@ -716,6 +744,11 @@ func (o AlertOutput) EscalationTarget() AlertEscalationTargetOutput {
 // Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboardId` and `chartId` for an alert on an exploration. Can't be changed after the alert is created. At least one of `dashboardId` or `explorationId` must be configured.
 func (o AlertOutput) ExplorationId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Alert) pulumi.StringPtrOutput { return v.ExplorationId }).(pulumi.StringPtrOutput)
+}
+
+// Name of the exploration this alert watches. Until you name the exploration, a name generated from its query is returned. null for an alert on a dashboard chart, or when your role can't view the exploration.
+func (o AlertOutput) ExplorationName() pulumi.StringOutput {
+	return o.ApplyT(func(v *Alert) pulumi.StringOutput { return v.ExplorationName }).(pulumi.StringOutput)
 }
 
 // A custom description for the incidents the alert starts, in Markdown, or null when none is set. Accepts the same template variables as `incidentName`, such as `{{current_value}}` and `{{threshold_value}}`.

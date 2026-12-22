@@ -35,6 +35,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `repeat_count` (Number) How many times the whole policy repeats if nobody acknowledges the incident.
 - `repeat_delay` (Number) Seconds until the steps repeat.
 - `escalation_policy_group_id` (String) The ID of the escalation policy group this policy is in, or `null` when it's in none.
+- `escalation_policy_group_name` (String) Name of the escalation policy group this policy is in. `null` when it's in none, or when your role can't view the group.
 - `fallback_escalation_policy_id` (String) Escalation policy to escalate to after these steps and repeats run out. Must belong to the same organization.
 - `incident_token` (String, Sensitive) The secret token in the link to the policy's incident report form, used to open incidents on this policy.
 - `steps` (Attributes List) Ordered escalation steps. An update with steps replaces the whole list. An empty list makes a silent policy that only collects incidents. Every step has a type, a wait set by `wait_before` or by `wait_until_time` and `wait_until_timezone`, and the keys its type uses. (see [below for nested schema](#nestedatt--steps))

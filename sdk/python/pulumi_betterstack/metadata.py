@@ -126,6 +126,7 @@ class _MetadataState:
                  key: pulumi.Input[Optional[_builtins.str]] = None,
                  mode: pulumi.Input[Optional[Union[_builtins.str, 'MetadataMode']]] = None,
                  owner_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner_name: pulumi.Input[Optional[_builtins.str]] = None,
                  owner_type: pulumi.Input[Optional[_builtins.str]] = None,
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  team_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -136,6 +137,7 @@ class _MetadataState:
         :param pulumi.Input[_builtins.str] key: Metadata key. Renaming it keeps the entry's ID and values.
         :param pulumi.Input[Union[_builtins.str, 'MetadataMode']] mode: What create does when the object already has this key. Defaults to 'replace'. Better Stack never returns it, so Pulumi keeps the value you set. 'replace': Overwrites the key's values. 'merge': Adds the new values to the key and skips duplicates.
         :param pulumi.Input[_builtins.str] owner_id: ID of the object this metadata is attached to.
+        :param pulumi.Input[_builtins.str] owner_name: Name of the object this metadata is attached to. null when the object was removed, or when your role can't view it.
         :param pulumi.Input[_builtins.str] owner_type: Type of object this metadata is attached to, one of `Monitor`, `Heartbeat`, `Incident`, `WebhookIntegration`, `EmailIntegration`, `IncomingWebhook`, `AmazonSnsIntegration` or `CallRouting`. Create and update accept every type except `CallRouting`. Changing it together with `owner_id` moves the key to another object.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the object this metadata is attached to, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the object this metadata is attached to.
@@ -147,6 +149,8 @@ class _MetadataState:
             pulumi.set(__self__, "mode", mode)
         if owner_id is not None:
             pulumi.set(__self__, "owner_id", owner_id)
+        if owner_name is not None:
+            pulumi.set(__self__, "owner_name", owner_name)
         if owner_type is not None:
             pulumi.set(__self__, "owner_type", owner_type)
         if team_id is not None:
@@ -191,6 +195,18 @@ class _MetadataState:
     @owner_id.setter
     def owner_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "owner_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ownerName")
+    def owner_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name of the object this metadata is attached to. null when the object was removed, or when your role can't view it.
+        """
+        return pulumi.get(self, "owner_name")
+
+    @owner_name.setter
+    def owner_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner_name", value)
 
     @_builtins.property
     @pulumi.getter(name="ownerType")
@@ -447,6 +463,7 @@ class Metadata(pulumi.CustomResource):
             if values is None and not opts.urn:
                 raise TypeError("Missing required property 'values'")
             __props__.__dict__["values"] = values
+            __props__.__dict__["owner_name"] = None
             __props__.__dict__["team_name"] = None
         super(Metadata, __self__).__init__(
             'betterstack:index/metadata:Metadata',
@@ -461,6 +478,7 @@ class Metadata(pulumi.CustomResource):
             key: pulumi.Input[Optional[_builtins.str]] = None,
             mode: pulumi.Input[Optional[Union[_builtins.str, 'MetadataMode']]] = None,
             owner_id: pulumi.Input[Optional[_builtins.str]] = None,
+            owner_name: pulumi.Input[Optional[_builtins.str]] = None,
             owner_type: pulumi.Input[Optional[_builtins.str]] = None,
             team_id: pulumi.Input[Optional[_builtins.str]] = None,
             team_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -475,6 +493,7 @@ class Metadata(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] key: Metadata key. Renaming it keeps the entry's ID and values.
         :param pulumi.Input[Union[_builtins.str, 'MetadataMode']] mode: What create does when the object already has this key. Defaults to 'replace'. Better Stack never returns it, so Pulumi keeps the value you set. 'replace': Overwrites the key's values. 'merge': Adds the new values to the key and skips duplicates.
         :param pulumi.Input[_builtins.str] owner_id: ID of the object this metadata is attached to.
+        :param pulumi.Input[_builtins.str] owner_name: Name of the object this metadata is attached to. null when the object was removed, or when your role can't view it.
         :param pulumi.Input[_builtins.str] owner_type: Type of object this metadata is attached to, one of `Monitor`, `Heartbeat`, `Incident`, `WebhookIntegration`, `EmailIntegration`, `IncomingWebhook`, `AmazonSnsIntegration` or `CallRouting`. Create and update accept every type except `CallRouting`. Changing it together with `owner_id` moves the key to another object.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the object this metadata is attached to, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns the object this metadata is attached to.
@@ -487,6 +506,7 @@ class Metadata(pulumi.CustomResource):
         __props__.__dict__["key"] = key
         __props__.__dict__["mode"] = mode
         __props__.__dict__["owner_id"] = owner_id
+        __props__.__dict__["owner_name"] = owner_name
         __props__.__dict__["owner_type"] = owner_type
         __props__.__dict__["team_id"] = team_id
         __props__.__dict__["team_name"] = team_name
@@ -499,6 +519,7 @@ class Metadata(pulumi.CustomResource):
             key: pulumi.Input[Optional[_builtins.str]] = None,
             mode: pulumi.Input[Optional[Union[_builtins.str, 'MetadataMode']]] = None,
             owner_id: pulumi.Input[Optional[_builtins.str]] = None,
+            owner_name: pulumi.Input[Optional[_builtins.str]] = None,
             owner_type: pulumi.Input[Optional[_builtins.str]] = None,
             team_id: pulumi.Input[Optional[_builtins.str]] = None,
             team_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -507,6 +528,7 @@ class Metadata(pulumi.CustomResource):
         __props__["key"] = key
         __props__["mode"] = mode
         __props__["ownerId"] = owner_id
+        __props__["ownerName"] = owner_name
         __props__["ownerType"] = owner_type
         __props__["teamId"] = team_id
         __props__["teamName"] = team_name
@@ -536,6 +558,14 @@ class Metadata(pulumi.CustomResource):
         ID of the object this metadata is attached to.
         """
         return pulumi.get(self, "owner_id")
+
+    @_builtins.property
+    @pulumi.getter(name="ownerName")
+    def owner_name(self) -> pulumi.Output[_builtins.str]:
+        """
+        Name of the object this metadata is attached to. null when the object was removed, or when your role can't view it.
+        """
+        return pulumi.get(self, "owner_name")
 
     @_builtins.property
     @pulumi.getter(name="ownerType")

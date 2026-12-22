@@ -30,6 +30,7 @@ Set `id`, or filter attributes matching exactly one record.
 ### Read-Only
 
 - `environment` (List of String) Environments this release was deployed to. A single string is accepted too. Added to any environments the release already has.
+- `application_name` (String) Name of the application this release belongs to. `null` when you can view errors but not applications.
 - `environments` (List of String) Environments this release was deployed to. Registering only a version, without `applications`, adds the environment to that version's release on every application that has one.
 - `origin` (String) How the release first became known.
   - `detected`: The release was found in the first event that carries its version.

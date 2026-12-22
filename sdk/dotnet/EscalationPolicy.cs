@@ -138,6 +138,12 @@ namespace Pulumi.BetterStack
         public Output<string?> EscalationPolicyGroupId { get; private set; } = null!;
 
         /// <summary>
+        /// Name of the escalation policy group this policy is in. null when it's in none, or when your role can't view the group.
+        /// </summary>
+        [Output("escalationPolicyGroupName")]
+        public Output<string> EscalationPolicyGroupName { get; private set; } = null!;
+
+        /// <summary>
         /// Escalation policy to escalate to after these steps and repeats run out. Must belong to the same organization.
         /// </summary>
         [Output("fallbackEscalationPolicyId")]
@@ -297,6 +303,12 @@ namespace Pulumi.BetterStack
         /// </summary>
         [Input("escalationPolicyGroupId")]
         public Input<string>? EscalationPolicyGroupId { get; set; }
+
+        /// <summary>
+        /// Name of the escalation policy group this policy is in. null when it's in none, or when your role can't view the group.
+        /// </summary>
+        [Input("escalationPolicyGroupName")]
+        public Input<string>? EscalationPolicyGroupName { get; set; }
 
         /// <summary>
         /// Escalation policy to escalate to after these steps and repeats run out. Must belong to the same organization.

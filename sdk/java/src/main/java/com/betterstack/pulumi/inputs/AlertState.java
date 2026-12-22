@@ -150,6 +150,21 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Name of the chart this alert watches. Until you name the chart, a name generated from its query is returned. null for an alert on an exploration, or when your role can&#39;t view the dashboard.
+     * 
+     */
+    @Import(name="chartName")
+    private @Nullable Output<String> chartName;
+
+    /**
+     * @return Name of the chart this alert watches. Until you name the chart, a name generated from its query is returned. null for an alert on an exploration, or when your role can&#39;t view the dashboard.
+     * 
+     */
+    public Optional<Output<String>> chartName() {
+        return Optional.ofNullable(this.chartName);
+    }
+
+    /**
      * How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
      * 
      */
@@ -225,6 +240,21 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Name of the dashboard this alert&#39;s chart is on. null for an alert on an exploration, or when your role can&#39;t view the dashboard.
+     * 
+     */
+    @Import(name="dashboardName")
+    private @Nullable Output<String> dashboardName;
+
+    /**
+     * @return Name of the dashboard this alert&#39;s chart is on. null for an alert on an exploration, or when your role can&#39;t view the dashboard.
+     * 
+     */
+    public Optional<Output<String>> dashboardName() {
+        return Optional.ofNullable(this.dashboardName);
+    }
+
+    /**
      * Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn&#39;t use it.
      * 
      */
@@ -267,6 +297,21 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<String>> explorationId() {
         return Optional.ofNullable(this.explorationId);
+    }
+
+    /**
+     * Name of the exploration this alert watches. Until you name the exploration, a name generated from its query is returned. null for an alert on a dashboard chart, or when your role can&#39;t view the exploration.
+     * 
+     */
+    @Import(name="explorationName")
+    private @Nullable Output<String> explorationName;
+
+    /**
+     * @return Name of the exploration this alert watches. Until you name the exploration, a name generated from its query is returned. null for an alert on a dashboard chart, or when your role can&#39;t view the exploration.
+     * 
+     */
+    public Optional<Output<String>> explorationName() {
+        return Optional.ofNullable(this.explorationName);
     }
 
     /**
@@ -655,14 +700,17 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         this.anomalyTrigger = $.anomalyTrigger;
         this.call = $.call;
         this.chartId = $.chartId;
+        this.chartName = $.chartName;
         this.checkPeriod = $.checkPeriod;
         this.confirmationPeriod = $.confirmationPeriod;
         this.createdAt = $.createdAt;
         this.criticalAlert = $.criticalAlert;
         this.dashboardId = $.dashboardId;
+        this.dashboardName = $.dashboardName;
         this.email = $.email;
         this.escalationTarget = $.escalationTarget;
         this.explorationId = $.explorationId;
+        this.explorationName = $.explorationName;
         this.incidentCause = $.incidentCause;
         this.incidentName = $.incidentName;
         this.incidentPerSeries = $.incidentPerSeries;
@@ -927,6 +975,27 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param chartName Name of the chart this alert watches. Until you name the chart, a name generated from its query is returned. null for an alert on an exploration, or when your role can&#39;t view the dashboard.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder chartName(@Nullable Output<String> chartName) {
+            $.chartName = chartName;
+            return this;
+        }
+
+        /**
+         * @param chartName Name of the chart this alert watches. Until you name the chart, a name generated from its query is returned. null for an alert on an exploration, or when your role can&#39;t view the dashboard.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder chartName(String chartName) {
+            return chartName(Output.of(chartName));
+        }
+
+        /**
          * @param checkPeriod How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
          * 
          * @return builder
@@ -1032,6 +1101,27 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param dashboardName Name of the dashboard this alert&#39;s chart is on. null for an alert on an exploration, or when your role can&#39;t view the dashboard.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dashboardName(@Nullable Output<String> dashboardName) {
+            $.dashboardName = dashboardName;
+            return this;
+        }
+
+        /**
+         * @param dashboardName Name of the dashboard this alert&#39;s chart is on. null for an alert on an exploration, or when your role can&#39;t view the dashboard.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dashboardName(String dashboardName) {
+            return dashboardName(Output.of(dashboardName));
+        }
+
+        /**
          * @param email Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn&#39;t use it.
          * 
          * @return builder
@@ -1092,6 +1182,27 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder explorationId(String explorationId) {
             return explorationId(Output.of(explorationId));
+        }
+
+        /**
+         * @param explorationName Name of the exploration this alert watches. Until you name the exploration, a name generated from its query is returned. null for an alert on a dashboard chart, or when your role can&#39;t view the exploration.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder explorationName(@Nullable Output<String> explorationName) {
+            $.explorationName = explorationName;
+            return this;
+        }
+
+        /**
+         * @param explorationName Name of the exploration this alert watches. Until you name the exploration, a name generated from its query is returned. null for an alert on a dashboard chart, or when your role can&#39;t view the exploration.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder explorationName(String explorationName) {
+            return explorationName(Output.of(explorationName));
         }
 
         /**

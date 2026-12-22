@@ -61,22 +61,23 @@ type LookupExplorationArgs struct {
 
 // A collection of values returned by getExploration.
 type LookupExplorationResult struct {
-	Chart              GetExplorationChart      `pulumi:"chart"`
-	CreatedAt          string                   `pulumi:"createdAt"`
-	DateRangeFrom      string                   `pulumi:"dateRangeFrom"`
-	DateRangeTo        string                   `pulumi:"dateRangeTo"`
-	ExplorationGroupId string                   `pulumi:"explorationGroupId"`
-	Id                 string                   `pulumi:"id"`
-	Name               string                   `pulumi:"name"`
-	Product            string                   `pulumi:"product"`
-	Queries            []GetExplorationQuery    `pulumi:"queries"`
-	SourceId           string                   `pulumi:"sourceId"`
-	SourceType         string                   `pulumi:"sourceType"`
-	TeamId             string                   `pulumi:"teamId"`
-	TeamName           string                   `pulumi:"teamName"`
-	UpdatedAt          string                   `pulumi:"updatedAt"`
-	Url                string                   `pulumi:"url"`
-	Variables          []GetExplorationVariable `pulumi:"variables"`
+	Chart                GetExplorationChart      `pulumi:"chart"`
+	CreatedAt            string                   `pulumi:"createdAt"`
+	DateRangeFrom        string                   `pulumi:"dateRangeFrom"`
+	DateRangeTo          string                   `pulumi:"dateRangeTo"`
+	ExplorationGroupId   string                   `pulumi:"explorationGroupId"`
+	ExplorationGroupName string                   `pulumi:"explorationGroupName"`
+	Id                   string                   `pulumi:"id"`
+	Name                 string                   `pulumi:"name"`
+	Product              string                   `pulumi:"product"`
+	Queries              []GetExplorationQuery    `pulumi:"queries"`
+	SourceId             string                   `pulumi:"sourceId"`
+	SourceType           string                   `pulumi:"sourceType"`
+	TeamId               string                   `pulumi:"teamId"`
+	TeamName             string                   `pulumi:"teamName"`
+	UpdatedAt            string                   `pulumi:"updatedAt"`
+	Url                  string                   `pulumi:"url"`
+	Variables            []GetExplorationVariable `pulumi:"variables"`
 }
 
 func LookupExplorationOutput(ctx *pulumi.Context, args LookupExplorationOutputArgs, opts ...pulumi.InvokeOption) LookupExplorationResultOutput {
@@ -130,6 +131,10 @@ func (o LookupExplorationResultOutput) DateRangeTo() pulumi.StringOutput {
 
 func (o LookupExplorationResultOutput) ExplorationGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupExplorationResult) string { return v.ExplorationGroupId }).(pulumi.StringOutput)
+}
+
+func (o LookupExplorationResultOutput) ExplorationGroupName() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupExplorationResult) string { return v.ExplorationGroupName }).(pulumi.StringOutput)
 }
 
 func (o LookupExplorationResultOutput) Id() pulumi.StringOutput {

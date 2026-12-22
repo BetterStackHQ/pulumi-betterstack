@@ -177,6 +177,7 @@ namespace Pulumi.BetterStack
         public readonly ImmutableArray<Outputs.GetSourceServiceFieldResult> ServiceFields;
         public readonly bool SkipSslVerify;
         public readonly string SourceGroupId;
+        public readonly string SourceGroupName;
         public readonly ImmutableArray<string> SourceTypes;
         public readonly string TableName;
         public readonly string TeamId;
@@ -248,6 +249,8 @@ namespace Pulumi.BetterStack
 
             string sourceGroupId,
 
+            string sourceGroupName,
+
             ImmutableArray<string> sourceTypes,
 
             string tableName,
@@ -294,6 +297,7 @@ namespace Pulumi.BetterStack
             ServiceFields = serviceFields;
             SkipSslVerify = skipSslVerify;
             SourceGroupId = sourceGroupId;
+            SourceGroupName = sourceGroupName;
             SourceTypes = sourceTypes;
             TableName = tableName;
             TeamId = teamId;

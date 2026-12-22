@@ -54,6 +54,21 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Name of the application group this application belongs to, or null when it&#39;s in no group.
+     * 
+     */
+    @Import(name="applicationGroupName")
+    private @Nullable Output<String> applicationGroupName;
+
+    /**
+     * @return Name of the application group this application belongs to, or null when it&#39;s in no group.
+     * 
+     */
+    public Optional<Output<String>> applicationGroupName() {
+        return Optional.ofNullable(this.applicationGroupName);
+    }
+
+    /**
      * The path from your repository&#39;s root to the deployed source code, such as `apps/backend/`. A stack frame&#39;s path under `codeMappingStackRoot` is looked up under this path in the linked repository.
      * 
      */
@@ -568,6 +583,7 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
     private ApplicationState(ApplicationState $) {
         this.aiPromptTemplate = $.aiPromptTemplate;
         this.applicationGroupId = $.applicationGroupId;
+        this.applicationGroupName = $.applicationGroupName;
         this.codeMappingSourceRoot = $.codeMappingSourceRoot;
         this.codeMappingStackRoot = $.codeMappingStackRoot;
         this.correlateWithSourceId = $.correlateWithSourceId;
@@ -662,6 +678,27 @@ public final class ApplicationState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder applicationGroupId(String applicationGroupId) {
             return applicationGroupId(Output.of(applicationGroupId));
+        }
+
+        /**
+         * @param applicationGroupName Name of the application group this application belongs to, or null when it&#39;s in no group.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder applicationGroupName(@Nullable Output<String> applicationGroupName) {
+            $.applicationGroupName = applicationGroupName;
+            return this;
+        }
+
+        /**
+         * @param applicationGroupName Name of the application group this application belongs to, or null when it&#39;s in no group.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder applicationGroupName(String applicationGroupName) {
+            return applicationGroupName(Output.of(applicationGroupName));
         }
 
         /**

@@ -130,6 +130,10 @@ export class EscalationPolicy extends pulumi.CustomResource {
      */
     declare public readonly escalationPolicyGroupId: pulumi.Output<string | undefined>;
     /**
+     * Name of the escalation policy group this policy is in. null when it's in none, or when your role can't view the group.
+     */
+    declare public /*out*/ readonly escalationPolicyGroupName: pulumi.Output<string>;
+    /**
      * Escalation policy to escalate to after these steps and repeats run out. Must belong to the same organization.
      */
     declare public readonly fallbackEscalationPolicyId: pulumi.Output<string | undefined>;
@@ -176,6 +180,7 @@ export class EscalationPolicy extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as EscalationPolicyState | undefined;
             resourceInputs["escalationPolicyGroupId"] = state?.escalationPolicyGroupId;
+            resourceInputs["escalationPolicyGroupName"] = state?.escalationPolicyGroupName;
             resourceInputs["fallbackEscalationPolicyId"] = state?.fallbackEscalationPolicyId;
             resourceInputs["incidentToken"] = state?.incidentToken;
             resourceInputs["name"] = state?.name;
@@ -196,6 +201,7 @@ export class EscalationPolicy extends pulumi.CustomResource {
             resourceInputs["repeatDelay"] = args?.repeatDelay;
             resourceInputs["steps"] = args?.steps;
             resourceInputs["teamId"] = args?.teamId;
+            resourceInputs["escalationPolicyGroupName"] = undefined /*out*/;
             resourceInputs["incidentToken"] = undefined /*out*/;
             resourceInputs["teamName"] = undefined /*out*/;
         }
@@ -214,6 +220,10 @@ export interface EscalationPolicyState {
      * The ID of the escalation policy group this policy is in, or null when it's in none. Remove the argument to clear it from its group.
      */
     escalationPolicyGroupId?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the escalation policy group this policy is in. null when it's in none, or when your role can't view the group.
+     */
+    escalationPolicyGroupName?: pulumi.Input<string | undefined>;
     /**
      * Escalation policy to escalate to after these steps and repeats run out. Must belong to the same organization.
      */

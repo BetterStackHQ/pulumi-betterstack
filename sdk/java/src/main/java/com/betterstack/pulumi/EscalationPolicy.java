@@ -166,6 +166,20 @@ public class EscalationPolicy extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.escalationPolicyGroupId);
     }
     /**
+     * Name of the escalation policy group this policy is in. null when it&#39;s in none, or when your role can&#39;t view the group.
+     * 
+     */
+    @Export(name="escalationPolicyGroupName", refs={String.class}, tree="[0]")
+    private Output<String> escalationPolicyGroupName;
+
+    /**
+     * @return Name of the escalation policy group this policy is in. null when it&#39;s in none, or when your role can&#39;t view the group.
+     * 
+     */
+    public Output<String> escalationPolicyGroupName() {
+        return this.escalationPolicyGroupName;
+    }
+    /**
      * Escalation policy to escalate to after these steps and repeats run out. Must belong to the same organization.
      * 
      */

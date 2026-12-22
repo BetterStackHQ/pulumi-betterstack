@@ -36,6 +36,7 @@ Set `id`, or filter attributes matching exactly one record.
 
 ### Read-Only
 
+- `dashboard_group_name` (String) Name of the group this dashboard belongs to. `null` when it's in none, or when your role can't view the group's dashboards.
 - `refresh_interval` (Number) How often the dashboard refreshes its charts, in seconds. `0` turns automatic refresh off.
 - `date_range_from` (String) Default range start, for example now-3h.
 - `date_range_to` (String) Default range end, for example now.

@@ -192,6 +192,20 @@ public class Severity extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.severityGroupId);
     }
     /**
+     * Name of the severity group this severity belongs to. null when it&#39;s in none, or when your role can&#39;t view the group.
+     * 
+     */
+    @Export(name="severityGroupName", refs={String.class}, tree="[0]")
+    private Output<String> severityGroupName;
+
+    /**
+     * @return Name of the severity group this severity belongs to. null when it&#39;s in none, or when your role can&#39;t view the group.
+     * 
+     */
+    public Output<String> severityGroupName() {
+        return this.severityGroupName;
+    }
+    /**
      * Whether escalation policy steps with this severity alert people by SMS. Each person can override this in their own notification settings. Defaults to false.
      * 
      */

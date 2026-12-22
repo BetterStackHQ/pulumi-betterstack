@@ -210,6 +210,10 @@ export class Source extends pulumi.CustomResource {
      */
     declare public readonly sourceGroupId: pulumi.Output<string | undefined>;
     /**
+     * Name of the source group this source belongs to, or null when it's in no group.
+     */
+    declare public /*out*/ readonly sourceGroupName: pulumi.Output<string>;
+    /**
      * Kinds of data the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
      */
     declare public /*out*/ readonly sourceTypes: pulumi.Output<string[]>;
@@ -284,6 +288,7 @@ export class Source extends pulumi.CustomResource {
             resourceInputs["serviceFields"] = state?.serviceFields;
             resourceInputs["skipSslVerify"] = state?.skipSslVerify;
             resourceInputs["sourceGroupId"] = state?.sourceGroupId;
+            resourceInputs["sourceGroupName"] = state?.sourceGroupName;
             resourceInputs["sourceTypes"] = state?.sourceTypes;
             resourceInputs["tableName"] = state?.tableName;
             resourceInputs["teamId"] = state?.teamId;
@@ -332,6 +337,7 @@ export class Source extends pulumi.CustomResource {
             resourceInputs["installationGuideUrl"] = undefined /*out*/;
             resourceInputs["parentSourceId"] = undefined /*out*/;
             resourceInputs["queryCollections"] = undefined /*out*/;
+            resourceInputs["sourceGroupName"] = undefined /*out*/;
             resourceInputs["sourceTypes"] = undefined /*out*/;
             resourceInputs["tableName"] = undefined /*out*/;
             resourceInputs["teamName"] = undefined /*out*/;
@@ -465,6 +471,10 @@ export interface SourceState {
      * Source group this source belongs to, or null when it's in no group. Get the IDs via [List source groups](https://betterstack.com/docs/logs/api/list-all-existing-source-groups/).
      */
     sourceGroupId?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the source group this source belongs to, or null when it's in no group.
+     */
+    sourceGroupName?: pulumi.Input<string | undefined>;
     /**
      * Kinds of data the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
      */

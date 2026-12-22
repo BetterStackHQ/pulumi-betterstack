@@ -629,14 +629,17 @@ class _AlertState:
                  anomaly_trigger: pulumi.Input[Optional[Union[_builtins.str, 'AlertAnomalyTrigger']]] = None,
                  call: pulumi.Input[Optional[_builtins.bool]] = None,
                  chart_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 chart_name: pulumi.Input[Optional[_builtins.str]] = None,
                  check_period: pulumi.Input[Optional[_builtins.int]] = None,
                  confirmation_period: pulumi.Input[Optional[_builtins.int]] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  critical_alert: pulumi.Input[Optional[_builtins.bool]] = None,
                  dashboard_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 dashboard_name: pulumi.Input[Optional[_builtins.str]] = None,
                  email: pulumi.Input[Optional[_builtins.bool]] = None,
                  escalation_target: pulumi.Input[Optional['AlertEscalationTargetArgs']] = None,
                  exploration_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 exploration_name: pulumi.Input[Optional[_builtins.str]] = None,
                  incident_cause: pulumi.Input[Optional[_builtins.str]] = None,
                  incident_name: pulumi.Input[Optional[_builtins.str]] = None,
                  incident_per_series: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -673,14 +676,17 @@ class _AlertState:
         :param pulumi.Input[Union[_builtins.str, 'AlertAnomalyTrigger']] anomaly_trigger: Which direction of anomaly fires the alert, for 'anomaly_rrcf' alerts only. Left out of the response on threshold and relative alerts. Defaults to 'any' on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it. 'any': Fires on values above or below the prediction. 'higher': Fires on values above the prediction. 'lower': Fires on values below the prediction.
         :param pulumi.Input[_builtins.bool] call: Trigger phone-call alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without phone call alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         :param pulumi.Input[_builtins.str] chart_id: Chart this alert watches, on the dashboard in `dashboard_id`. null for an alert on an exploration. Can't be changed after the alert is created.
+        :param pulumi.Input[_builtins.str] chart_name: Name of the chart this alert watches. Until you name the chart, a name generated from its query is returned. null for an alert on an exploration, or when your role can't view the dashboard.
         :param pulumi.Input[_builtins.int] check_period: How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. A create that leaves it out checks every `aggregation_interval`, or on a tail chart at an interval that grows with `query_period`.
         :param pulumi.Input[_builtins.int] confirmation_period: How long the condition must hold before an incident starts, in seconds, from '0' to '86400'. '0' starts it at once. Defaults to '60'.
         :param pulumi.Input[_builtins.str] created_at: When the alert was created.
         :param pulumi.Input[_builtins.bool] critical_alert: Trigger critical push alerts that bypass silent mode. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without critical alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         :param pulumi.Input[_builtins.str] dashboard_id: Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `chart_id` for an alert on a dashboard chart, or set `exploration_id` instead. Can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
+        :param pulumi.Input[_builtins.str] dashboard_name: Name of the dashboard this alert's chart is on. null for an alert on an exploration, or when your role can't view the dashboard.
         :param pulumi.Input[_builtins.bool] email: Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         :param pulumi.Input['AlertEscalationTargetArgs'] escalation_target: Where the incident is routed. Can be the string 'current_team', which is the default, an object with `policy_id` and `policy_name`, or an object with `team_id` and `team_name`. The string 'unknown' means the target can't be found or no longer exists. Name a policy by ID, by name or both, and a team by `team_id`. An empty object routes to the current team too. A request is refused when it names both a policy and a team, names one that doesn't exist, or gives a policy name several policies share without an ID. Defaults to 'current_team'.
         :param pulumi.Input[_builtins.str] exploration_id: Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboard_id` and `chart_id` for an alert on an exploration. Can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
+        :param pulumi.Input[_builtins.str] exploration_name: Name of the exploration this alert watches. Until you name the exploration, a name generated from its query is returned. null for an alert on a dashboard chart, or when your role can't view the exploration.
         :param pulumi.Input[_builtins.str] incident_cause: A custom description for the incidents the alert starts, in Markdown, or null when none is set. Accepts the same template variables as `incident_name`, such as `{{current_value}}` and `{{threshold_value}}`.
         :param pulumi.Input[_builtins.str] incident_name: A custom name for the incidents the alert starts, in plain text, or null when none is set. Accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
         :param pulumi.Input[_builtins.bool] incident_per_series: Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. An alert on a table chart always starts one incident for the whole table. Defaults to false.
@@ -723,6 +729,8 @@ class _AlertState:
             pulumi.set(__self__, "call", call)
         if chart_id is not None:
             pulumi.set(__self__, "chart_id", chart_id)
+        if chart_name is not None:
+            pulumi.set(__self__, "chart_name", chart_name)
         if check_period is not None:
             pulumi.set(__self__, "check_period", check_period)
         if confirmation_period is not None:
@@ -733,12 +741,16 @@ class _AlertState:
             pulumi.set(__self__, "critical_alert", critical_alert)
         if dashboard_id is not None:
             pulumi.set(__self__, "dashboard_id", dashboard_id)
+        if dashboard_name is not None:
+            pulumi.set(__self__, "dashboard_name", dashboard_name)
         if email is not None:
             pulumi.set(__self__, "email", email)
         if escalation_target is not None:
             pulumi.set(__self__, "escalation_target", escalation_target)
         if exploration_id is not None:
             pulumi.set(__self__, "exploration_id", exploration_id)
+        if exploration_name is not None:
+            pulumi.set(__self__, "exploration_name", exploration_name)
         if incident_cause is not None:
             pulumi.set(__self__, "incident_cause", incident_cause)
         if incident_name is not None:
@@ -887,6 +899,18 @@ class _AlertState:
         pulumi.set(self, "chart_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="chartName")
+    def chart_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name of the chart this alert watches. Until you name the chart, a name generated from its query is returned. null for an alert on an exploration, or when your role can't view the dashboard.
+        """
+        return pulumi.get(self, "chart_name")
+
+    @chart_name.setter
+    def chart_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "chart_name", value)
+
+    @_builtins.property
     @pulumi.getter(name="checkPeriod")
     def check_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -947,6 +971,18 @@ class _AlertState:
         pulumi.set(self, "dashboard_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="dashboardName")
+    def dashboard_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name of the dashboard this alert's chart is on. null for an alert on an exploration, or when your role can't view the dashboard.
+        """
+        return pulumi.get(self, "dashboard_name")
+
+    @dashboard_name.setter
+    def dashboard_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "dashboard_name", value)
+
+    @_builtins.property
     @pulumi.getter
     def email(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -981,6 +1017,18 @@ class _AlertState:
     @exploration_id.setter
     def exploration_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "exploration_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="explorationName")
+    def exploration_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name of the exploration this alert watches. Until you name the exploration, a name generated from its query is returned. null for an alert on a dashboard chart, or when your role can't view the exploration.
+        """
+        return pulumi.get(self, "exploration_name")
+
+    @exploration_name.setter
+    def exploration_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "exploration_name", value)
 
     @_builtins.property
     @pulumi.getter(name="incidentCause")
@@ -1575,7 +1623,10 @@ class Alert(pulumi.CustomResource):
             __props__.__dict__["team_id"] = team_id
             __props__.__dict__["value"] = value
             __props__.__dict__["variable_values"] = variable_values
+            __props__.__dict__["chart_name"] = None
             __props__.__dict__["created_at"] = None
+            __props__.__dict__["dashboard_name"] = None
+            __props__.__dict__["exploration_name"] = None
             __props__.__dict__["paused_reason"] = None
             __props__.__dict__["updated_at"] = None
             __props__.__dict__["url"] = None
@@ -1597,14 +1648,17 @@ class Alert(pulumi.CustomResource):
             anomaly_trigger: pulumi.Input[Optional[Union[_builtins.str, 'AlertAnomalyTrigger']]] = None,
             call: pulumi.Input[Optional[_builtins.bool]] = None,
             chart_id: pulumi.Input[Optional[_builtins.str]] = None,
+            chart_name: pulumi.Input[Optional[_builtins.str]] = None,
             check_period: pulumi.Input[Optional[_builtins.int]] = None,
             confirmation_period: pulumi.Input[Optional[_builtins.int]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             critical_alert: pulumi.Input[Optional[_builtins.bool]] = None,
             dashboard_id: pulumi.Input[Optional[_builtins.str]] = None,
+            dashboard_name: pulumi.Input[Optional[_builtins.str]] = None,
             email: pulumi.Input[Optional[_builtins.bool]] = None,
             escalation_target: pulumi.Input[Optional[Union['AlertEscalationTargetArgs', 'AlertEscalationTargetArgsDict', 'outputs.AlertEscalationTarget']]] = None,
             exploration_id: pulumi.Input[Optional[_builtins.str]] = None,
+            exploration_name: pulumi.Input[Optional[_builtins.str]] = None,
             incident_cause: pulumi.Input[Optional[_builtins.str]] = None,
             incident_name: pulumi.Input[Optional[_builtins.str]] = None,
             incident_per_series: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1645,14 +1699,17 @@ class Alert(pulumi.CustomResource):
         :param pulumi.Input[Union[_builtins.str, 'AlertAnomalyTrigger']] anomaly_trigger: Which direction of anomaly fires the alert, for 'anomaly_rrcf' alerts only. Left out of the response on threshold and relative alerts. Defaults to 'any' on 'anomaly_rrcf' alerts. Threshold and relative alerts don't accept it. 'any': Fires on values above or below the prediction. 'higher': Fires on values above the prediction. 'lower': Fires on values below the prediction.
         :param pulumi.Input[_builtins.bool] call: Trigger phone-call alerts. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without phone call alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         :param pulumi.Input[_builtins.str] chart_id: Chart this alert watches, on the dashboard in `dashboard_id`. null for an alert on an exploration. Can't be changed after the alert is created.
+        :param pulumi.Input[_builtins.str] chart_name: Name of the chart this alert watches. Until you name the chart, a name generated from its query is returned. null for an alert on an exploration, or when your role can't view the dashboard.
         :param pulumi.Input[_builtins.int] check_period: How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. A create that leaves it out checks every `aggregation_interval`, or on a tail chart at an interval that grows with `query_period`.
         :param pulumi.Input[_builtins.int] confirmation_period: How long the condition must hold before an incident starts, in seconds, from '0' to '86400'. '0' starts it at once. Defaults to '60'.
         :param pulumi.Input[_builtins.str] created_at: When the alert was created.
         :param pulumi.Input[_builtins.bool] critical_alert: Trigger critical push alerts that bypass silent mode. Left out of responses when the alert routes to an escalation policy. Sending true is refused on a plan without critical alerts, unless the alert already has them on. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         :param pulumi.Input[_builtins.str] dashboard_id: Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with `chart_id` for an alert on a dashboard chart, or set `exploration_id` instead. Can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
+        :param pulumi.Input[_builtins.str] dashboard_name: Name of the dashboard this alert's chart is on. null for an alert on an exploration, or when your role can't view the dashboard.
         :param pulumi.Input[_builtins.bool] email: Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         :param pulumi.Input[Union['AlertEscalationTargetArgs', 'AlertEscalationTargetArgsDict', 'outputs.AlertEscalationTarget']] escalation_target: Where the incident is routed. Can be the string 'current_team', which is the default, an object with `policy_id` and `policy_name`, or an object with `team_id` and `team_name`. The string 'unknown' means the target can't be found or no longer exists. Name a policy by ID, by name or both, and a team by `team_id`. An empty object routes to the current team too. A request is refused when it names both a policy and a team, names one that doesn't exist, or gives a policy name several policies share without an ID. Defaults to 'current_team'.
         :param pulumi.Input[_builtins.str] exploration_id: Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboard_id` and `chart_id` for an alert on an exploration. Can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
+        :param pulumi.Input[_builtins.str] exploration_name: Name of the exploration this alert watches. Until you name the exploration, a name generated from its query is returned. null for an alert on a dashboard chart, or when your role can't view the exploration.
         :param pulumi.Input[_builtins.str] incident_cause: A custom description for the incidents the alert starts, in Markdown, or null when none is set. Accepts the same template variables as `incident_name`, such as `{{current_value}}` and `{{threshold_value}}`.
         :param pulumi.Input[_builtins.str] incident_name: A custom name for the incidents the alert starts, in plain text, or null when none is set. Accepts template variables such as `{{alert_name}}`, `{{series_name}}`, `{{current_value}}`, `{{threshold_value}}`, `{{team_name}}`, the chart's variables and the columns its query returns.
         :param pulumi.Input[_builtins.bool] incident_per_series: Whether each series that breaches the condition starts its own incident, rather than one incident for the whole alert. An alert on a table chart always starts one incident for the whole table. Defaults to false.
@@ -1691,14 +1748,17 @@ class Alert(pulumi.CustomResource):
         __props__.__dict__["anomaly_trigger"] = anomaly_trigger
         __props__.__dict__["call"] = call
         __props__.__dict__["chart_id"] = chart_id
+        __props__.__dict__["chart_name"] = chart_name
         __props__.__dict__["check_period"] = check_period
         __props__.__dict__["confirmation_period"] = confirmation_period
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["critical_alert"] = critical_alert
         __props__.__dict__["dashboard_id"] = dashboard_id
+        __props__.__dict__["dashboard_name"] = dashboard_name
         __props__.__dict__["email"] = email
         __props__.__dict__["escalation_target"] = escalation_target
         __props__.__dict__["exploration_id"] = exploration_id
+        __props__.__dict__["exploration_name"] = exploration_name
         __props__.__dict__["incident_cause"] = incident_cause
         __props__.__dict__["incident_name"] = incident_name
         __props__.__dict__["incident_per_series"] = incident_per_series
@@ -1737,14 +1797,17 @@ class Alert(pulumi.CustomResource):
             anomaly_trigger: pulumi.Input[Optional[Union[_builtins.str, 'AlertAnomalyTrigger']]] = None,
             call: pulumi.Input[Optional[_builtins.bool]] = None,
             chart_id: pulumi.Input[Optional[_builtins.str]] = None,
+            chart_name: pulumi.Input[Optional[_builtins.str]] = None,
             check_period: pulumi.Input[Optional[_builtins.int]] = None,
             confirmation_period: pulumi.Input[Optional[_builtins.int]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             critical_alert: pulumi.Input[Optional[_builtins.bool]] = None,
             dashboard_id: pulumi.Input[Optional[_builtins.str]] = None,
+            dashboard_name: pulumi.Input[Optional[_builtins.str]] = None,
             email: pulumi.Input[Optional[_builtins.bool]] = None,
             escalation_target: pulumi.Input[Optional[Union['AlertEscalationTargetArgs', 'AlertEscalationTargetArgsDict', 'outputs.AlertEscalationTarget']]] = None,
             exploration_id: pulumi.Input[Optional[_builtins.str]] = None,
+            exploration_name: pulumi.Input[Optional[_builtins.str]] = None,
             incident_cause: pulumi.Input[Optional[_builtins.str]] = None,
             incident_name: pulumi.Input[Optional[_builtins.str]] = None,
             incident_per_series: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1779,14 +1842,17 @@ class Alert(pulumi.CustomResource):
         __props__["anomalyTrigger"] = anomaly_trigger
         __props__["call"] = call
         __props__["chartId"] = chart_id
+        __props__["chartName"] = chart_name
         __props__["checkPeriod"] = check_period
         __props__["confirmationPeriod"] = confirmation_period
         __props__["createdAt"] = created_at
         __props__["criticalAlert"] = critical_alert
         __props__["dashboardId"] = dashboard_id
+        __props__["dashboardName"] = dashboard_name
         __props__["email"] = email
         __props__["escalationTarget"] = escalation_target
         __props__["explorationId"] = exploration_id
+        __props__["explorationName"] = exploration_name
         __props__["incidentCause"] = incident_cause
         __props__["incidentName"] = incident_name
         __props__["incidentPerSeries"] = incident_per_series
@@ -1879,6 +1945,14 @@ class Alert(pulumi.CustomResource):
         return pulumi.get(self, "chart_id")
 
     @_builtins.property
+    @pulumi.getter(name="chartName")
+    def chart_name(self) -> pulumi.Output[_builtins.str]:
+        """
+        Name of the chart this alert watches. Until you name the chart, a name generated from its query is returned. null for an alert on an exploration, or when your role can't view the dashboard.
+        """
+        return pulumi.get(self, "chart_name")
+
+    @_builtins.property
     @pulumi.getter(name="checkPeriod")
     def check_period(self) -> pulumi.Output[_builtins.int]:
         """
@@ -1919,6 +1993,14 @@ class Alert(pulumi.CustomResource):
         return pulumi.get(self, "dashboard_id")
 
     @_builtins.property
+    @pulumi.getter(name="dashboardName")
+    def dashboard_name(self) -> pulumi.Output[_builtins.str]:
+        """
+        Name of the dashboard this alert's chart is on. null for an alert on an exploration, or when your role can't view the dashboard.
+        """
+        return pulumi.get(self, "dashboard_name")
+
+    @_builtins.property
     @pulumi.getter
     def email(self) -> pulumi.Output[_builtins.bool]:
         """
@@ -1941,6 +2023,14 @@ class Alert(pulumi.CustomResource):
         Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of `dashboard_id` and `chart_id` for an alert on an exploration. Can't be changed after the alert is created. At least one of `dashboard_id` or `exploration_id` must be configured.
         """
         return pulumi.get(self, "exploration_id")
+
+    @_builtins.property
+    @pulumi.getter(name="explorationName")
+    def exploration_name(self) -> pulumi.Output[_builtins.str]:
+        """
+        Name of the exploration this alert watches. Until you name the exploration, a name generated from its query is returned. null for an alert on a dashboard chart, or when your role can't view the exploration.
+        """
+        return pulumi.get(self, "exploration_name")
 
     @_builtins.property
     @pulumi.getter(name="incidentCause")

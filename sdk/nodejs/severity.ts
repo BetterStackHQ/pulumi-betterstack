@@ -108,6 +108,10 @@ export class Severity extends pulumi.CustomResource {
      */
     declare public readonly severityGroupId: pulumi.Output<string | undefined>;
     /**
+     * Name of the severity group this severity belongs to. null when it's in none, or when your role can't view the group.
+     */
+    declare public /*out*/ readonly severityGroupName: pulumi.Output<string>;
+    /**
      * Whether escalation policy steps with this severity alert people by SMS. Each person can override this in their own notification settings. Defaults to false.
      */
     declare public readonly sms: pulumi.Output<boolean>;
@@ -139,6 +143,7 @@ export class Severity extends pulumi.CustomResource {
             resourceInputs["name"] = state?.name;
             resourceInputs["push"] = state?.push;
             resourceInputs["severityGroupId"] = state?.severityGroupId;
+            resourceInputs["severityGroupName"] = state?.severityGroupName;
             resourceInputs["sms"] = state?.sms;
             resourceInputs["teamId"] = state?.teamId;
             resourceInputs["teamName"] = state?.teamName;
@@ -155,6 +160,7 @@ export class Severity extends pulumi.CustomResource {
             resourceInputs["severityGroupId"] = args?.severityGroupId;
             resourceInputs["sms"] = args?.sms;
             resourceInputs["teamId"] = args?.teamId;
+            resourceInputs["severityGroupName"] = undefined /*out*/;
             resourceInputs["teamName"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -190,6 +196,10 @@ export interface SeverityState {
      * The ID of the severity group this severity belongs to, or null when it's in none. Get the ID via [List severity groups](https://betterstack.com/docs/uptime/api/list-all-existing-severity-groups/). Remove the argument to clear it from its group.
      */
     severityGroupId?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the severity group this severity belongs to. null when it's in none, or when your role can't view the group.
+     */
+    severityGroupName?: pulumi.Input<string | undefined>;
     /**
      * Whether escalation policy steps with this severity alert people by SMS. Each person can override this in their own notification settings. Defaults to false.
      */

@@ -136,6 +136,7 @@ namespace Pulumi.BetterStack
         public readonly string Name;
         public readonly bool Push;
         public readonly string SeverityGroupId;
+        public readonly string SeverityGroupName;
         public readonly bool Sms;
         public readonly string TeamId;
         public readonly string TeamName;
@@ -156,6 +157,8 @@ namespace Pulumi.BetterStack
 
             string severityGroupId,
 
+            string severityGroupName,
+
             bool sms,
 
             string teamId,
@@ -169,6 +172,7 @@ namespace Pulumi.BetterStack
             Name = name;
             Push = push;
             SeverityGroupId = severityGroupId;
+            SeverityGroupName = severityGroupName;
             Sms = sms;
             TeamId = teamId;
             TeamName = teamName;

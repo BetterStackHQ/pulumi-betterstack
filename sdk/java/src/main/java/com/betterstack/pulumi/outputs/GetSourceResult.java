@@ -49,6 +49,7 @@ public final class GetSourceResult {
     private List<GetSourceServiceField> serviceFields;
     private Boolean skipSslVerify;
     private String sourceGroupId;
+    private String sourceGroupName;
     private List<String> sourceTypes;
     private String tableName;
     private String teamId;
@@ -149,6 +150,9 @@ public final class GetSourceResult {
     public String sourceGroupId() {
         return this.sourceGroupId;
     }
+    public String sourceGroupName() {
+        return this.sourceGroupName;
+    }
     public List<String> sourceTypes() {
         return this.sourceTypes;
     }
@@ -213,6 +217,7 @@ public final class GetSourceResult {
         private List<GetSourceServiceField> serviceFields;
         private Boolean skipSslVerify;
         private String sourceGroupId;
+        private String sourceGroupName;
         private List<String> sourceTypes;
         private String tableName;
         private String teamId;
@@ -254,6 +259,7 @@ public final class GetSourceResult {
     	      this.serviceFields = defaults.serviceFields;
     	      this.skipSslVerify = defaults.skipSslVerify;
     	      this.sourceGroupId = defaults.sourceGroupId;
+    	      this.sourceGroupName = defaults.sourceGroupName;
     	      this.sourceTypes = defaults.sourceTypes;
     	      this.tableName = defaults.tableName;
     	      this.teamId = defaults.teamId;
@@ -526,6 +532,14 @@ public final class GetSourceResult {
             return this;
         }
         @CustomType.Setter
+        public Builder sourceGroupName(String sourceGroupName) {
+            if (sourceGroupName == null) {
+              throw new MissingRequiredPropertyException("GetSourceResult", "sourceGroupName");
+            }
+            this.sourceGroupName = sourceGroupName;
+            return this;
+        }
+        @CustomType.Setter
         public Builder sourceTypes(List<String> sourceTypes) {
             if (sourceTypes == null) {
               throw new MissingRequiredPropertyException("GetSourceResult", "sourceTypes");
@@ -624,6 +638,7 @@ public final class GetSourceResult {
             _resultValue.serviceFields = serviceFields;
             _resultValue.skipSslVerify = skipSslVerify;
             _resultValue.sourceGroupId = sourceGroupId;
+            _resultValue.sourceGroupName = sourceGroupName;
             _resultValue.sourceTypes = sourceTypes;
             _resultValue.tableName = tableName;
             _resultValue.teamId = teamId;

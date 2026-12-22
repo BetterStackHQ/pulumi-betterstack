@@ -458,6 +458,7 @@ class _SourceState:
                  service_fields: pulumi.Input[Optional[Sequence[pulumi.Input['SourceServiceFieldArgs']]]] = None,
                  skip_ssl_verify: pulumi.Input[Optional[_builtins.bool]] = None,
                  source_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 source_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                  source_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  table_name: pulumi.Input[Optional[_builtins.str]] = None,
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -498,6 +499,7 @@ class _SourceState:
         :param pulumi.Input[Sequence[pulumi.Input['SourceServiceFieldArgs']]] service_fields: Log fields that break data down by service. Each entry needs a `name_key`, and `type_key` can be null to skip it. An update replaces the existing list, and `[]` removes them all.
         :param pulumi.Input[_builtins.bool] skip_ssl_verify: Whether to skip TLS certificate verification when scraping. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to false.
         :param pulumi.Input[_builtins.str] source_group_id: Source group this source belongs to, or null when it's in no group. Get the IDs via [List source groups](https://betterstack.com/docs/logs/api/list-all-existing-source-groups/).
+        :param pulumi.Input[_builtins.str] source_group_name: Name of the source group this source belongs to, or null when it's in no group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_types: Kinds of data the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
         :param pulumi.Input[_builtins.str] table_name: The name you query the source's data by, such as 'prometheus'.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the source, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
@@ -565,6 +567,8 @@ class _SourceState:
             pulumi.set(__self__, "skip_ssl_verify", skip_ssl_verify)
         if source_group_id is not None:
             pulumi.set(__self__, "source_group_id", source_group_id)
+        if source_group_name is not None:
+            pulumi.set(__self__, "source_group_name", source_group_name)
         if source_types is not None:
             pulumi.set(__self__, "source_types", source_types)
         if table_name is not None:
@@ -931,6 +935,18 @@ class _SourceState:
         pulumi.set(self, "source_group_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="sourceGroupName")
+    def source_group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name of the source group this source belongs to, or null when it's in no group.
+        """
+        return pulumi.get(self, "source_group_name")
+
+    @source_group_name.setter
+    def source_group_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "source_group_name", value)
+
+    @_builtins.property
     @pulumi.getter(name="sourceTypes")
     def source_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
@@ -1270,6 +1286,7 @@ class Source(pulumi.CustomResource):
             __props__.__dict__["installation_guide_url"] = None
             __props__.__dict__["parent_source_id"] = None
             __props__.__dict__["query_collections"] = None
+            __props__.__dict__["source_group_name"] = None
             __props__.__dict__["source_types"] = None
             __props__.__dict__["table_name"] = None
             __props__.__dict__["team_name"] = None
@@ -1316,6 +1333,7 @@ class Source(pulumi.CustomResource):
             service_fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SourceServiceFieldArgs', 'SourceServiceFieldArgsDict', 'outputs.SourceServiceField']]]]] = None,
             skip_ssl_verify: pulumi.Input[Optional[_builtins.bool]] = None,
             source_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            source_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             source_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             table_name: pulumi.Input[Optional[_builtins.str]] = None,
             team_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1360,6 +1378,7 @@ class Source(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['SourceServiceFieldArgs', 'SourceServiceFieldArgsDict', 'outputs.SourceServiceField']]]] service_fields: Log fields that break data down by service. Each entry needs a `name_key`, and `type_key` can be null to skip it. An update replaces the existing list, and `[]` removes them all.
         :param pulumi.Input[_builtins.bool] skip_ssl_verify: Whether to skip TLS certificate verification when scraping. Only for the 'prometheus_scrape' and 'cloudflare_prometheus_exporter' platforms. Defaults to false.
         :param pulumi.Input[_builtins.str] source_group_id: Source group this source belongs to, or null when it's in no group. Get the IDs via [List source groups](https://betterstack.com/docs/logs/api/list-all-existing-source-groups/).
+        :param pulumi.Input[_builtins.str] source_group_name: Name of the source group this source belongs to, or null when it's in no group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_types: Kinds of data the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
         :param pulumi.Input[_builtins.str] table_name: The name you query the source's data by, such as 'prometheus'.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the source, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
@@ -1402,6 +1421,7 @@ class Source(pulumi.CustomResource):
         __props__.__dict__["service_fields"] = service_fields
         __props__.__dict__["skip_ssl_verify"] = skip_ssl_verify
         __props__.__dict__["source_group_id"] = source_group_id
+        __props__.__dict__["source_group_name"] = source_group_name
         __props__.__dict__["source_types"] = source_types
         __props__.__dict__["table_name"] = table_name
         __props__.__dict__["team_id"] = team_id
@@ -1444,6 +1464,7 @@ class Source(pulumi.CustomResource):
             service_fields: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SourceServiceFieldArgs', 'SourceServiceFieldArgsDict', 'outputs.SourceServiceField']]]]] = None,
             skip_ssl_verify: pulumi.Input[Optional[_builtins.bool]] = None,
             source_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            source_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             source_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             table_name: pulumi.Input[Optional[_builtins.str]] = None,
             team_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1482,6 +1503,7 @@ class Source(pulumi.CustomResource):
         __props__["serviceFields"] = service_fields
         __props__["skipSslVerify"] = skip_ssl_verify
         __props__["sourceGroupId"] = source_group_id
+        __props__["sourceGroupName"] = source_group_name
         __props__["sourceTypes"] = source_types
         __props__["tableName"] = table_name
         __props__["teamId"] = team_id
@@ -1723,6 +1745,14 @@ class Source(pulumi.CustomResource):
         Source group this source belongs to, or null when it's in no group. Get the IDs via [List source groups](https://betterstack.com/docs/logs/api/list-all-existing-source-groups/).
         """
         return pulumi.get(self, "source_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceGroupName")
+    def source_group_name(self) -> pulumi.Output[_builtins.str]:
+        """
+        Name of the source group this source belongs to, or null when it's in no group.
+        """
+        return pulumi.get(self, "source_group_name")
 
     @_builtins.property
     @pulumi.getter(name="sourceTypes")

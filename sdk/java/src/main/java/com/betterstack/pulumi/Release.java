@@ -136,6 +136,20 @@ public class Release extends com.pulumi.resources.CustomResource {
         return this.applicationId;
     }
     /**
+     * Name of the application this release belongs to. null when you can view errors but not applications.
+     * 
+     */
+    @Export(name="applicationName", refs={String.class}, tree="[0]")
+    private Output<String> applicationName;
+
+    /**
+     * @return Name of the application this release belongs to. null when you can view errors but not applications.
+     * 
+     */
+    public Output<String> applicationName() {
+        return this.applicationName;
+    }
+    /**
      * When the release was created.
      * 
      */

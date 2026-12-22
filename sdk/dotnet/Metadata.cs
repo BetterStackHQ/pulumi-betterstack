@@ -142,6 +142,12 @@ namespace Pulumi.BetterStack
         public Output<string> OwnerId { get; private set; } = null!;
 
         /// <summary>
+        /// Name of the object this metadata is attached to. null when the object was removed, or when your role can't view it.
+        /// </summary>
+        [Output("ownerName")]
+        public Output<string> OwnerName { get; private set; } = null!;
+
+        /// <summary>
         /// Type of object this metadata is attached to, one of `Monitor`, `Heartbeat`, `Incident`, `WebhookIntegration`, `EmailIntegration`, `IncomingWebhook`, `AmazonSnsIntegration` or `CallRouting`. Create and update accept every type except `CallRouting`. Changing it together with `OwnerId` moves the key to another object.
         /// </summary>
         [Output("ownerType")]
@@ -279,6 +285,12 @@ namespace Pulumi.BetterStack
         /// </summary>
         [Input("ownerId")]
         public Input<string>? OwnerId { get; set; }
+
+        /// <summary>
+        /// Name of the object this metadata is attached to. null when the object was removed, or when your role can't view it.
+        /// </summary>
+        [Input("ownerName")]
+        public Input<string>? OwnerName { get; set; }
 
         /// <summary>
         /// Type of object this metadata is attached to, one of `Monitor`, `Heartbeat`, `Incident`, `WebhookIntegration`, `EmailIntegration`, `IncomingWebhook`, `AmazonSnsIntegration` or `CallRouting`. Create and update accept every type except `CallRouting`. Changing it together with `OwnerId` moves the key to another object.

@@ -65,6 +65,21 @@ public final class MetadataState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Name of the object this metadata is attached to. null when the object was removed, or when your role can&#39;t view it.
+     * 
+     */
+    @Import(name="ownerName")
+    private @Nullable Output<String> ownerName;
+
+    /**
+     * @return Name of the object this metadata is attached to. null when the object was removed, or when your role can&#39;t view it.
+     * 
+     */
+    public Optional<Output<String>> ownerName() {
+        return Optional.ofNullable(this.ownerName);
+    }
+
+    /**
      * Type of object this metadata is attached to, one of `Monitor`, `Heartbeat`, `Incident`, `WebhookIntegration`, `EmailIntegration`, `IncomingWebhook`, `AmazonSnsIntegration` or `CallRouting`. Create and update accept every type except `CallRouting`. Changing it together with `ownerId` moves the key to another object.
      * 
      */
@@ -130,6 +145,7 @@ public final class MetadataState extends com.pulumi.resources.ResourceArgs {
         this.key = $.key;
         this.mode = $.mode;
         this.ownerId = $.ownerId;
+        this.ownerName = $.ownerName;
         this.ownerType = $.ownerType;
         this.teamId = $.teamId;
         this.teamName = $.teamName;
@@ -235,6 +251,27 @@ public final class MetadataState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder ownerId(String ownerId) {
             return ownerId(Output.of(ownerId));
+        }
+
+        /**
+         * @param ownerName Name of the object this metadata is attached to. null when the object was removed, or when your role can&#39;t view it.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ownerName(@Nullable Output<String> ownerName) {
+            $.ownerName = ownerName;
+            return this;
+        }
+
+        /**
+         * @param ownerName Name of the object this metadata is attached to. null when the object was removed, or when your role can&#39;t view it.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ownerName(String ownerName) {
+            return ownerName(Output.of(ownerName));
         }
 
         /**

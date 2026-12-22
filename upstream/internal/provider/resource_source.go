@@ -69,6 +69,7 @@ type SourceModel struct {
 	ServiceFields                  types.List   `tfsdk:"service_fields"`
 	SkipSslVerify                  types.Bool   `tfsdk:"skip_ssl_verify"`
 	SourceGroupId                  types.String `tfsdk:"source_group_id"`
+	SourceGroupName                types.String `tfsdk:"source_group_name"`
 	SourceTypes                    types.List   `tfsdk:"source_types"`
 	TableName                      types.String `tfsdk:"table_name"`
 	TeamId                         types.String `tfsdk:"team_id"`
@@ -490,6 +491,7 @@ func (r *SourceResource) Schema(ctx context.Context, req resource.SchemaRequest,
 			"service_fields":                     schema.ListNestedAttribute{Optional: true, Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"name_key": schema.StringAttribute{Optional: true, Computed: true, Description: "The field to extract the service name from, such as service.name.", MarkdownDescription: "The field to extract the service name from, such as `service.name`."}, "type_key": schema.StringAttribute{Optional: true, Computed: true, Description: "The field to extract the service's platform from, such as service.type. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value.", MarkdownDescription: "The field to extract the service's platform from, such as `service.type`. Platforms such as Nginx, PostgreSQL or Redis are recognized in its value."}}}, Description: "Log fields that break data down by service. Each entry needs a name_key, and type_key can be null to skip it. An update replaces the existing list, and [] removes them all.", MarkdownDescription: "Log fields that break data down by service. Each entry needs a `name_key`, and `type_key` can be `null` to skip it. An update replaces the existing list, and `[]` removes them all.", PlanModifiers: []planmodifier.List{listplanmodifier.UseStateForUnknown()}},
 			"skip_ssl_verify":                    schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(false), Description: "Whether to skip TLS certificate verification when scraping. Only for the prometheus_scrape and cloudflare_prometheus_exporter platforms.", MarkdownDescription: "Whether to skip TLS certificate verification when scraping. Only for the `prometheus_scrape` and `cloudflare_prometheus_exporter` platforms."},
 			"source_group_id":                    schema.StringAttribute{Optional: true, Description: "Source group this source belongs to, or null when it's in no group. Get the IDs via List source groups (https://betterstack.com/docs/logs/api/list-all-existing-source-groups/).", MarkdownDescription: "Source group this source belongs to, or `null` when it's in no group. Get the IDs via [List source groups](https://betterstack.com/docs/logs/api/list-all-existing-source-groups/)."},
+			"source_group_name":                  schema.StringAttribute{Computed: true, Description: "Name of the source group this source belongs to, or null when it's in no group.", MarkdownDescription: "Name of the source group this source belongs to, or `null` when it's in no group."},
 			"source_types":                       schema.ListAttribute{Computed: true, ElementType: types.StringType, Description: "Kinds of data the source holds, such as logs, spans, metrics, exceptions or web_events, sorted by name.", MarkdownDescription: "Kinds of data the source holds, such as `logs`, `spans`, `metrics`, `exceptions` or `web_events`, sorted by name."},
 			"table_name":                         schema.StringAttribute{Computed: true, Description: "The name you query the source's data by, such as prometheus.", MarkdownDescription: "The name you query the source's data by, such as `prometheus`.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"team_id":                            schema.StringAttribute{Optional: true, Computed: true, Description: "Team that owns the source, such as t123. Defaults to the provider's team_id. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.", MarkdownDescription: "Team that owns the source, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_source"}}},
@@ -842,6 +844,15 @@ func populateSource(ctx context.Context, m *SourceModel, attrs map[string]interf
 		} else {
 			if v, ok := stringFromAPI(attrs["source_group_id"]); ok {
 				m.SourceGroupId = types.StringValue(v)
+			}
+		}
+	}
+	if rawValue, exists := attrs["source_group_name"]; exists {
+		if rawValue == nil {
+			m.SourceGroupName = types.StringNull()
+		} else {
+			if v, ok := stringFromAPI(attrs["source_group_name"]); ok {
+				m.SourceGroupName = types.StringValue(v)
 			}
 		}
 	}

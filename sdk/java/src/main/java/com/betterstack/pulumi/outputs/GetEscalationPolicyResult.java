@@ -14,6 +14,7 @@ import java.util.Objects;
 @CustomType
 public final class GetEscalationPolicyResult {
     private String escalationPolicyGroupId;
+    private String escalationPolicyGroupName;
     private String fallbackEscalationPolicyId;
     private String id;
     private String incidentToken;
@@ -27,6 +28,9 @@ public final class GetEscalationPolicyResult {
     private GetEscalationPolicyResult() {}
     public String escalationPolicyGroupId() {
         return this.escalationPolicyGroupId;
+    }
+    public String escalationPolicyGroupName() {
+        return this.escalationPolicyGroupName;
     }
     public String fallbackEscalationPolicyId() {
         return this.fallbackEscalationPolicyId;
@@ -66,6 +70,7 @@ public final class GetEscalationPolicyResult {
     @CustomType.Builder
     public static final class Builder {
         private String escalationPolicyGroupId;
+        private String escalationPolicyGroupName;
         private String fallbackEscalationPolicyId;
         private String id;
         private String incidentToken;
@@ -79,6 +84,7 @@ public final class GetEscalationPolicyResult {
         public Builder(GetEscalationPolicyResult defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.escalationPolicyGroupId = defaults.escalationPolicyGroupId;
+    	      this.escalationPolicyGroupName = defaults.escalationPolicyGroupName;
     	      this.fallbackEscalationPolicyId = defaults.fallbackEscalationPolicyId;
     	      this.id = defaults.id;
     	      this.incidentToken = defaults.incidentToken;
@@ -96,6 +102,14 @@ public final class GetEscalationPolicyResult {
               throw new MissingRequiredPropertyException("GetEscalationPolicyResult", "escalationPolicyGroupId");
             }
             this.escalationPolicyGroupId = escalationPolicyGroupId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder escalationPolicyGroupName(String escalationPolicyGroupName) {
+            if (escalationPolicyGroupName == null) {
+              throw new MissingRequiredPropertyException("GetEscalationPolicyResult", "escalationPolicyGroupName");
+            }
+            this.escalationPolicyGroupName = escalationPolicyGroupName;
             return this;
         }
         @CustomType.Setter
@@ -176,6 +190,7 @@ public final class GetEscalationPolicyResult {
         public GetEscalationPolicyResult build() {
             final var _resultValue = new GetEscalationPolicyResult();
             _resultValue.escalationPolicyGroupId = escalationPolicyGroupId;
+            _resultValue.escalationPolicyGroupName = escalationPolicyGroupName;
             _resultValue.fallbackEscalationPolicyId = fallbackEscalationPolicyId;
             _resultValue.id = id;
             _resultValue.incidentToken = incidentToken;

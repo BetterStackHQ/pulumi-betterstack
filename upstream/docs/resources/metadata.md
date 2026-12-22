@@ -71,6 +71,7 @@ resource "betterstack_metadata" "escalation" {
 ### Read-Only
 
 - `id` (String) The ID of this metadata.
+- `owner_name` (String) Name of the object this metadata is attached to. `null` when the object was removed, or when your role can't view it.
 - `team_name` (String) Name of the team that owns the object this metadata is attached to.
 
 <a id="nestedatt--values"></a>

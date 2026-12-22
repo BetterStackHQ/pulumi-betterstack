@@ -138,6 +138,8 @@ type EscalationPolicy struct {
 
 	// The ID of the escalation policy group this policy is in, or null when it's in none. Remove the argument to clear it from its group.
 	EscalationPolicyGroupId pulumi.StringPtrOutput `pulumi:"escalationPolicyGroupId"`
+	// Name of the escalation policy group this policy is in. null when it's in none, or when your role can't view the group.
+	EscalationPolicyGroupName pulumi.StringOutput `pulumi:"escalationPolicyGroupName"`
 	// Escalation policy to escalate to after these steps and repeats run out. Must belong to the same organization.
 	FallbackEscalationPolicyId pulumi.StringPtrOutput `pulumi:"fallbackEscalationPolicyId"`
 	// The secret token in the link to the policy's incident report form, used to open incidents on this policy. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
@@ -195,6 +197,8 @@ func GetEscalationPolicy(ctx *pulumi.Context,
 type escalationPolicyState struct {
 	// The ID of the escalation policy group this policy is in, or null when it's in none. Remove the argument to clear it from its group.
 	EscalationPolicyGroupId *string `pulumi:"escalationPolicyGroupId"`
+	// Name of the escalation policy group this policy is in. null when it's in none, or when your role can't view the group.
+	EscalationPolicyGroupName *string `pulumi:"escalationPolicyGroupName"`
 	// Escalation policy to escalate to after these steps and repeats run out. Must belong to the same organization.
 	FallbackEscalationPolicyId *string `pulumi:"fallbackEscalationPolicyId"`
 	// The secret token in the link to the policy's incident report form, used to open incidents on this policy. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
@@ -216,6 +220,8 @@ type escalationPolicyState struct {
 type EscalationPolicyState struct {
 	// The ID of the escalation policy group this policy is in, or null when it's in none. Remove the argument to clear it from its group.
 	EscalationPolicyGroupId pulumi.StringPtrInput
+	// Name of the escalation policy group this policy is in. null when it's in none, or when your role can't view the group.
+	EscalationPolicyGroupName pulumi.StringPtrInput
 	// Escalation policy to escalate to after these steps and repeats run out. Must belong to the same organization.
 	FallbackEscalationPolicyId pulumi.StringPtrInput
 	// The secret token in the link to the policy's incident report form, used to open incidents on this policy. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
@@ -369,6 +375,11 @@ func (o EscalationPolicyOutput) ToEscalationPolicyOutputWithContext(ctx context.
 // The ID of the escalation policy group this policy is in, or null when it's in none. Remove the argument to clear it from its group.
 func (o EscalationPolicyOutput) EscalationPolicyGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EscalationPolicy) pulumi.StringPtrOutput { return v.EscalationPolicyGroupId }).(pulumi.StringPtrOutput)
+}
+
+// Name of the escalation policy group this policy is in. null when it's in none, or when your role can't view the group.
+func (o EscalationPolicyOutput) EscalationPolicyGroupName() pulumi.StringOutput {
+	return o.ApplyT(func(v *EscalationPolicy) pulumi.StringOutput { return v.EscalationPolicyGroupName }).(pulumi.StringOutput)
 }
 
 // Escalation policy to escalate to after these steps and repeats run out. Must belong to the same organization.

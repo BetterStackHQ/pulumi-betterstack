@@ -118,6 +118,10 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly applicationGroupId: pulumi.Output<string | undefined>;
     /**
+     * Name of the application group this application belongs to, or null when it's in no group.
+     */
+    declare public /*out*/ readonly applicationGroupName: pulumi.Output<string>;
+    /**
      * The path from your repository's root to the deployed source code, such as `apps/backend/`. A stack frame's path under `codeMappingStackRoot` is looked up under this path in the linked repository.
      */
     declare public readonly codeMappingSourceRoot: pulumi.Output<string | undefined>;
@@ -269,6 +273,7 @@ export class Application extends pulumi.CustomResource {
             const state = argsOrState as ApplicationState | undefined;
             resourceInputs["aiPromptTemplate"] = state?.aiPromptTemplate;
             resourceInputs["applicationGroupId"] = state?.applicationGroupId;
+            resourceInputs["applicationGroupName"] = state?.applicationGroupName;
             resourceInputs["codeMappingSourceRoot"] = state?.codeMappingSourceRoot;
             resourceInputs["codeMappingStackRoot"] = state?.codeMappingStackRoot;
             resourceInputs["correlateWithSourceId"] = state?.correlateWithSourceId;
@@ -335,6 +340,7 @@ export class Application extends pulumi.CustomResource {
             resourceInputs["vrlTransformationSpans"] = args?.vrlTransformationSpans;
             resourceInputs["vrlTransformationWebEvents"] = args?.vrlTransformationWebEvents;
             resourceInputs["webEventsRetention"] = args?.webEventsRetention;
+            resourceInputs["applicationGroupName"] = undefined /*out*/;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["dsn"] = undefined /*out*/;
             resourceInputs["ingestingHost"] = undefined /*out*/;
@@ -367,6 +373,10 @@ export interface ApplicationState {
      * The ID of the application group to put this application in, from [List application groups](https://betterstack.com/docs/errors/api/applications-groups/list/). Remove the argument to move it out of its group.
      */
     applicationGroupId?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the application group this application belongs to, or null when it's in no group.
+     */
+    applicationGroupName?: pulumi.Input<string | undefined>;
     /**
      * The path from your repository's root to the deployed source code, such as `apps/backend/`. A stack frame's path under `codeMappingStackRoot` is looked up under this path in the linked repository.
      */

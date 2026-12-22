@@ -462,6 +462,21 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Name of the source group this source belongs to, or null when it&#39;s in no group.
+     * 
+     */
+    @Import(name="sourceGroupName")
+    private @Nullable Output<String> sourceGroupName;
+
+    /**
+     * @return Name of the source group this source belongs to, or null when it&#39;s in no group.
+     * 
+     */
+    public Optional<Output<String>> sourceGroupName() {
+        return Optional.ofNullable(this.sourceGroupName);
+    }
+
+    /**
      * Kinds of data the source holds, such as &#39;logs&#39;, &#39;spans&#39;, &#39;metrics&#39;, &#39;exceptions&#39; or &#39;web_events&#39;, sorted by name.
      * 
      */
@@ -613,6 +628,7 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
         this.serviceFields = $.serviceFields;
         this.skipSslVerify = $.skipSslVerify;
         this.sourceGroupId = $.sourceGroupId;
+        this.sourceGroupName = $.sourceGroupName;
         this.sourceTypes = $.sourceTypes;
         this.tableName = $.tableName;
         this.teamId = $.teamId;
@@ -1338,6 +1354,27 @@ public final class SourceState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder sourceGroupId(String sourceGroupId) {
             return sourceGroupId(Output.of(sourceGroupId));
+        }
+
+        /**
+         * @param sourceGroupName Name of the source group this source belongs to, or null when it&#39;s in no group.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder sourceGroupName(@Nullable Output<String> sourceGroupName) {
+            $.sourceGroupName = sourceGroupName;
+            return this;
+        }
+
+        /**
+         * @param sourceGroupName Name of the source group this source belongs to, or null when it&#39;s in no group.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder sourceGroupName(String sourceGroupName) {
+            return sourceGroupName(Output.of(sourceGroupName));
         }
 
         /**

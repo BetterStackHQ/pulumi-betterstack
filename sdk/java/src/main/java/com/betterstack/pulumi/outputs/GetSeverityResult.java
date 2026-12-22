@@ -18,6 +18,7 @@ public final class GetSeverityResult {
     private String name;
     private Boolean push;
     private String severityGroupId;
+    private String severityGroupName;
     private Boolean sms;
     private String teamId;
     private String teamName;
@@ -43,6 +44,9 @@ public final class GetSeverityResult {
     }
     public String severityGroupId() {
         return this.severityGroupId;
+    }
+    public String severityGroupName() {
+        return this.severityGroupName;
     }
     public Boolean sms() {
         return this.sms;
@@ -70,6 +74,7 @@ public final class GetSeverityResult {
         private String name;
         private Boolean push;
         private String severityGroupId;
+        private String severityGroupName;
         private Boolean sms;
         private String teamId;
         private String teamName;
@@ -83,6 +88,7 @@ public final class GetSeverityResult {
     	      this.name = defaults.name;
     	      this.push = defaults.push;
     	      this.severityGroupId = defaults.severityGroupId;
+    	      this.severityGroupName = defaults.severityGroupName;
     	      this.sms = defaults.sms;
     	      this.teamId = defaults.teamId;
     	      this.teamName = defaults.teamName;
@@ -145,6 +151,14 @@ public final class GetSeverityResult {
             return this;
         }
         @CustomType.Setter
+        public Builder severityGroupName(String severityGroupName) {
+            if (severityGroupName == null) {
+              throw new MissingRequiredPropertyException("GetSeverityResult", "severityGroupName");
+            }
+            this.severityGroupName = severityGroupName;
+            return this;
+        }
+        @CustomType.Setter
         public Builder sms(Boolean sms) {
             if (sms == null) {
               throw new MissingRequiredPropertyException("GetSeverityResult", "sms");
@@ -177,6 +191,7 @@ public final class GetSeverityResult {
             _resultValue.name = name;
             _resultValue.push = push;
             _resultValue.severityGroupId = severityGroupId;
+            _resultValue.severityGroupName = severityGroupName;
             _resultValue.sms = sms;
             _resultValue.teamId = teamId;
             _resultValue.teamName = teamName;

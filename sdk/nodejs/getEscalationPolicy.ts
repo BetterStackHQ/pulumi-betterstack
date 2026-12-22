@@ -47,6 +47,7 @@ export interface GetEscalationPolicyArgs {
  */
 export interface GetEscalationPolicyResult {
     readonly escalationPolicyGroupId: string;
+    readonly escalationPolicyGroupName: string;
     readonly fallbackEscalationPolicyId: string;
     readonly id: string;
     readonly incidentToken: string;

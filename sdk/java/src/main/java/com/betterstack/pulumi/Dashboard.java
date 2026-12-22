@@ -190,6 +190,20 @@ public class Dashboard extends com.pulumi.resources.CustomResource {
         return this.dashboardGroupId;
     }
     /**
+     * Name of the group this dashboard belongs to. null when it&#39;s in none, or when your role can&#39;t view the group&#39;s dashboards.
+     * 
+     */
+    @Export(name="dashboardGroupName", refs={String.class}, tree="[0]")
+    private Output<String> dashboardGroupName;
+
+    /**
+     * @return Name of the group this dashboard belongs to. null when it&#39;s in none, or when your role can&#39;t view the group&#39;s dashboards.
+     * 
+     */
+    public Output<String> dashboardGroupName() {
+        return this.dashboardGroupName;
+    }
+    /**
      * Default range start, for example now-3h. Defaults to `now-3h`.
      * 
      */

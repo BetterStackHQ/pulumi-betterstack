@@ -67,6 +67,7 @@ type LookupMetadataResult struct {
 	Key       string             `pulumi:"key"`
 	Mode      string             `pulumi:"mode"`
 	OwnerId   string             `pulumi:"ownerId"`
+	OwnerName string             `pulumi:"ownerName"`
 	OwnerType string             `pulumi:"ownerType"`
 	TeamId    string             `pulumi:"teamId"`
 	TeamName  string             `pulumi:"teamName"`
@@ -120,6 +121,10 @@ func (o LookupMetadataResultOutput) Mode() pulumi.StringOutput {
 
 func (o LookupMetadataResultOutput) OwnerId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupMetadataResult) string { return v.OwnerId }).(pulumi.StringOutput)
+}
+
+func (o LookupMetadataResultOutput) OwnerName() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupMetadataResult) string { return v.OwnerName }).(pulumi.StringOutput)
 }
 
 func (o LookupMetadataResultOutput) OwnerType() pulumi.StringOutput {

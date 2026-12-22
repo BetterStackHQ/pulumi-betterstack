@@ -142,6 +142,7 @@ class EscalationPolicyArgs:
 class _EscalationPolicyState:
     def __init__(__self__, *,
                  escalation_policy_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 escalation_policy_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                  fallback_escalation_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                  incident_token: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -154,6 +155,7 @@ class _EscalationPolicyState:
         Input properties used for looking up and filtering EscalationPolicy resources.
 
         :param pulumi.Input[_builtins.str] escalation_policy_group_id: The ID of the escalation policy group this policy is in, or null when it's in none. Remove the argument to clear it from its group.
+        :param pulumi.Input[_builtins.str] escalation_policy_group_name: Name of the escalation policy group this policy is in. null when it's in none, or when your role can't view the group.
         :param pulumi.Input[_builtins.str] fallback_escalation_policy_id: Escalation policy to escalate to after these steps and repeats run out. Must belong to the same organization.
         :param pulumi.Input[_builtins.str] incident_token: The secret token in the link to the policy's incident report form, used to open incidents on this policy. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         :param pulumi.Input[_builtins.str] name: Policy name.
@@ -165,6 +167,8 @@ class _EscalationPolicyState:
         """
         if escalation_policy_group_id is not None:
             pulumi.set(__self__, "escalation_policy_group_id", escalation_policy_group_id)
+        if escalation_policy_group_name is not None:
+            pulumi.set(__self__, "escalation_policy_group_name", escalation_policy_group_name)
         if fallback_escalation_policy_id is not None:
             pulumi.set(__self__, "fallback_escalation_policy_id", fallback_escalation_policy_id)
         if incident_token is not None:
@@ -193,6 +197,18 @@ class _EscalationPolicyState:
     @escalation_policy_group_id.setter
     def escalation_policy_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "escalation_policy_group_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="escalationPolicyGroupName")
+    def escalation_policy_group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name of the escalation policy group this policy is in. null when it's in none, or when your role can't view the group.
+        """
+        return pulumi.get(self, "escalation_policy_group_name")
+
+    @escalation_policy_group_name.setter
+    def escalation_policy_group_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "escalation_policy_group_name", value)
 
     @_builtins.property
     @pulumi.getter(name="fallbackEscalationPolicyId")
@@ -509,6 +525,7 @@ class EscalationPolicy(pulumi.CustomResource):
             __props__.__dict__["repeat_delay"] = repeat_delay
             __props__.__dict__["steps"] = steps
             __props__.__dict__["team_id"] = team_id
+            __props__.__dict__["escalation_policy_group_name"] = None
             __props__.__dict__["incident_token"] = None
             __props__.__dict__["team_name"] = None
         secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["incidentToken"])
@@ -524,6 +541,7 @@ class EscalationPolicy(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             escalation_policy_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            escalation_policy_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             fallback_escalation_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
             incident_token: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -540,6 +558,7 @@ class EscalationPolicy(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] escalation_policy_group_id: The ID of the escalation policy group this policy is in, or null when it's in none. Remove the argument to clear it from its group.
+        :param pulumi.Input[_builtins.str] escalation_policy_group_name: Name of the escalation policy group this policy is in. null when it's in none, or when your role can't view the group.
         :param pulumi.Input[_builtins.str] fallback_escalation_policy_id: Escalation policy to escalate to after these steps and repeats run out. Must belong to the same organization.
         :param pulumi.Input[_builtins.str] incident_token: The secret token in the link to the policy's incident report form, used to open incidents on this policy. To print it, export it as a stack output and run pulumi stack output with its name and --show-secrets.
         :param pulumi.Input[_builtins.str] name: Policy name.
@@ -554,6 +573,7 @@ class EscalationPolicy(pulumi.CustomResource):
         __props__ = _EscalationPolicyState.__new__(_EscalationPolicyState)
 
         __props__.__dict__["escalation_policy_group_id"] = escalation_policy_group_id
+        __props__.__dict__["escalation_policy_group_name"] = escalation_policy_group_name
         __props__.__dict__["fallback_escalation_policy_id"] = fallback_escalation_policy_id
         __props__.__dict__["incident_token"] = incident_token
         __props__.__dict__["name"] = name
@@ -568,6 +588,7 @@ class EscalationPolicy(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             escalation_policy_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            escalation_policy_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             fallback_escalation_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
             incident_token: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -578,6 +599,7 @@ class EscalationPolicy(pulumi.CustomResource):
             team_name: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["escalationPolicyGroupId"] = escalation_policy_group_id
+        __props__["escalationPolicyGroupName"] = escalation_policy_group_name
         __props__["fallbackEscalationPolicyId"] = fallback_escalation_policy_id
         __props__["incidentToken"] = incident_token
         __props__["name"] = name
@@ -595,6 +617,14 @@ class EscalationPolicy(pulumi.CustomResource):
         The ID of the escalation policy group this policy is in, or null when it's in none. Remove the argument to clear it from its group.
         """
         return pulumi.get(self, "escalation_policy_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="escalationPolicyGroupName")
+    def escalation_policy_group_name(self) -> pulumi.Output[_builtins.str]:
+        """
+        Name of the escalation policy group this policy is in. null when it's in none, or when your role can't view the group.
+        """
+        return pulumi.get(self, "escalation_policy_group_name")
 
     @_builtins.property
     @pulumi.getter(name="fallbackEscalationPolicyId")

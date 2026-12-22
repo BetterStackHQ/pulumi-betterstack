@@ -26,17 +26,18 @@ func NewReleaseResource() resource.Resource {
 }
 
 type ReleaseModel struct {
-	Id            types.String `tfsdk:"id"`
-	ApplicationId types.String `tfsdk:"application_id"`
-	CreatedAt     types.String `tfsdk:"created_at"`
-	Environment   types.List   `tfsdk:"environment"`
-	Environments  types.List   `tfsdk:"environments"`
-	FirstSeenAt   types.String `tfsdk:"first_seen_at"`
-	LastSeenAt    types.String `tfsdk:"last_seen_at"`
-	Origin        types.String `tfsdk:"origin"`
-	TeamId        types.String `tfsdk:"team_id"`
-	UpdatedAt     types.String `tfsdk:"updated_at"`
-	Version       types.String `tfsdk:"version"`
+	Id              types.String `tfsdk:"id"`
+	ApplicationId   types.String `tfsdk:"application_id"`
+	ApplicationName types.String `tfsdk:"application_name"`
+	CreatedAt       types.String `tfsdk:"created_at"`
+	Environment     types.List   `tfsdk:"environment"`
+	Environments    types.List   `tfsdk:"environments"`
+	FirstSeenAt     types.String `tfsdk:"first_seen_at"`
+	LastSeenAt      types.String `tfsdk:"last_seen_at"`
+	Origin          types.String `tfsdk:"origin"`
+	TeamId          types.String `tfsdk:"team_id"`
+	UpdatedAt       types.String `tfsdk:"updated_at"`
+	Version         types.String `tfsdk:"version"`
 }
 
 func (r *ReleaseResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -48,17 +49,18 @@ func (r *ReleaseResource) Schema(ctx context.Context, req resource.SchemaRequest
 		Description:         "A release of an error-tracking application, detected automatically or registered through the API so it appears the moment it deploys.",
 		MarkdownDescription: "A release of an error-tracking application, detected automatically or registered through the API so it appears the moment it deploys.",
 		Attributes: map[string]schema.Attribute{
-			"id":             schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
-			"application_id": schema.StringAttribute{Required: true, Description: "IDs of the applications to register this release on. For a connected application, the release is registered on the application it's connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_release"}}},
-			"created_at":     schema.StringAttribute{Computed: true, Description: "When the release was created.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
-			"environment":    schema.ListAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "Environments this release was deployed to. A single string is accepted too. Added to any environments the release already has.", PlanModifiers: []planmodifier.List{listplanmodifier.UseStateForUnknown(), replaceWarningList{listplanmodifier.RequiresReplaceIfConfigured(), "betterstack_release"}}},
-			"environments":   schema.ListAttribute{Computed: true, ElementType: types.StringType, Description: "Environments this release was deployed to. Registering only a version, without applications, adds the environment to that version's release on every application that has one.", MarkdownDescription: "Environments this release was deployed to. Registering only a version, without `applications`, adds the environment to that version's release on every application that has one."},
-			"first_seen_at":  schema.StringAttribute{Computed: true, Description: "When the release was registered or first seen in an event, whichever came first. Later registrations and events don't change it."},
-			"last_seen_at":   schema.StringAttribute{Computed: true, Description: "When an event last carried the release. A registered release shows its registration time until its first event."},
-			"origin":         schema.StringAttribute{Computed: true, Description: "How the release first became known.\n\n- detected: The release was found in the first event that carries its version.\n- reported: The release was registered through this API, MCP or the Sentry CLI.", MarkdownDescription: "How the release first became known.\n\n- `detected`: The release was found in the first event that carries its version.\n- `reported`: The release was registered through this API, MCP or the Sentry CLI."},
-			"team_id":        schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the team the release is for, such as t123. Get it via List teams (https://betterstack.com/docs/uptime/api/teams/list/). When you send only a version, the release is registered only on this team's applications.", MarkdownDescription: "The ID of the team the release is for, such as `t123`. Get it via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). When you send only a version, the release is registered only on this team's applications.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_release"}}},
-			"updated_at":     schema.StringAttribute{Computed: true, Description: "When the release was last updated."},
-			"version":        schema.StringAttribute{Required: true, Description: "Release version or commit ref.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_release"}}},
+			"id":               schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
+			"application_id":   schema.StringAttribute{Required: true, Description: "IDs of the applications to register this release on. For a connected application, the release is registered on the application it's connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_release"}}},
+			"application_name": schema.StringAttribute{Computed: true, Description: "Name of the application this release belongs to. null when you can view errors but not applications.", MarkdownDescription: "Name of the application this release belongs to. `null` when you can view errors but not applications."},
+			"created_at":       schema.StringAttribute{Computed: true, Description: "When the release was created.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
+			"environment":      schema.ListAttribute{Optional: true, Computed: true, ElementType: types.StringType, Description: "Environments this release was deployed to. A single string is accepted too. Added to any environments the release already has.", PlanModifiers: []planmodifier.List{listplanmodifier.UseStateForUnknown(), replaceWarningList{listplanmodifier.RequiresReplaceIfConfigured(), "betterstack_release"}}},
+			"environments":     schema.ListAttribute{Computed: true, ElementType: types.StringType, Description: "Environments this release was deployed to. Registering only a version, without applications, adds the environment to that version's release on every application that has one.", MarkdownDescription: "Environments this release was deployed to. Registering only a version, without `applications`, adds the environment to that version's release on every application that has one."},
+			"first_seen_at":    schema.StringAttribute{Computed: true, Description: "When the release was registered or first seen in an event, whichever came first. Later registrations and events don't change it."},
+			"last_seen_at":     schema.StringAttribute{Computed: true, Description: "When an event last carried the release. A registered release shows its registration time until its first event."},
+			"origin":           schema.StringAttribute{Computed: true, Description: "How the release first became known.\n\n- detected: The release was found in the first event that carries its version.\n- reported: The release was registered through this API, MCP or the Sentry CLI.", MarkdownDescription: "How the release first became known.\n\n- `detected`: The release was found in the first event that carries its version.\n- `reported`: The release was registered through this API, MCP or the Sentry CLI."},
+			"team_id":          schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the team the release is for, such as t123. Get it via List teams (https://betterstack.com/docs/uptime/api/teams/list/). When you send only a version, the release is registered only on this team's applications.", MarkdownDescription: "The ID of the team the release is for, such as `t123`. Get it via [List teams](https://betterstack.com/docs/uptime/api/teams/list/). When you send only a version, the release is registered only on this team's applications.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_release"}}},
+			"updated_at":       schema.StringAttribute{Computed: true, Description: "When the release was last updated."},
+			"version":          schema.StringAttribute{Required: true, Description: "Release version or commit ref.", PlanModifiers: []planmodifier.String{replaceWarningString{stringplanmodifier.RequiresReplace(), "betterstack_release"}}},
 		},
 	}
 	pulumiSchemaDocs(resp.Schema.Attributes)
@@ -166,6 +168,15 @@ func populateRelease(ctx context.Context, m *ReleaseModel, attrs map[string]inte
 	}
 	if v, ok := stringFromAPI(attrs["version"]); ok {
 		m.Version = types.StringValue(v)
+	}
+	if rawValue, exists := attrs["application_name"]; exists {
+		if rawValue == nil {
+			m.ApplicationName = types.StringNull()
+		} else {
+			if v, ok := stringFromAPI(attrs["application_name"]); ok {
+				m.ApplicationName = types.StringValue(v)
+			}
+		}
 	}
 	if m.Environments.IsNull() || m.Environments.IsUnknown() {
 		if raw, ok := attrs["environments"].([]interface{}); ok {

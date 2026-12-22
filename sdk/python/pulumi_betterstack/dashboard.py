@@ -225,6 +225,7 @@ class _DashboardState:
                  charts: pulumi.Input[Optional[Sequence[pulumi.Input['DashboardChartSummaryArgs']]]] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  dashboard_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 dashboard_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                  date_range_from: pulumi.Input[Optional[_builtins.str]] = None,
                  date_range_to: pulumi.Input[Optional[_builtins.str]] = None,
                  has_overlaps: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -247,6 +248,7 @@ class _DashboardState:
         :param pulumi.Input[Sequence[pulumi.Input['DashboardChartSummaryArgs']]] charts: A summary of each chart on the dashboard, ordered top to bottom, then left to right. Returned when you get one dashboard. Use [Get dashboard chart](https://betterstack.com/docs/logs/api/charts/get/) for a chart's queries and settings.
         :param pulumi.Input[_builtins.str] created_at: When the dashboard was created.
         :param pulumi.Input[_builtins.str] dashboard_group_id: Group this dashboard belongs to. Remove the argument or set it to '0' to clear it from its group.
+        :param pulumi.Input[_builtins.str] dashboard_group_name: Name of the group this dashboard belongs to. null when it's in none, or when your role can't view the group's dashboards.
         :param pulumi.Input[_builtins.str] date_range_from: Default range start, for example now-3h. Defaults to `now-3h`.
         :param pulumi.Input[_builtins.str] date_range_to: Default range end, for example now. Defaults to 'now'.
         :param pulumi.Input[_builtins.bool] has_overlaps: Whether any charts overlap on the grid. Returned when you get one dashboard.
@@ -270,6 +272,8 @@ class _DashboardState:
             pulumi.set(__self__, "created_at", created_at)
         if dashboard_group_id is not None:
             pulumi.set(__self__, "dashboard_group_id", dashboard_group_id)
+        if dashboard_group_name is not None:
+            pulumi.set(__self__, "dashboard_group_name", dashboard_group_name)
         if date_range_from is not None:
             pulumi.set(__self__, "date_range_from", date_range_from)
         if date_range_to is not None:
@@ -338,6 +342,18 @@ class _DashboardState:
     @dashboard_group_id.setter
     def dashboard_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "dashboard_group_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dashboardGroupName")
+    def dashboard_group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name of the group this dashboard belongs to. null when it's in none, or when your role can't view the group's dashboards.
+        """
+        return pulumi.get(self, "dashboard_group_name")
+
+    @dashboard_group_name.setter
+    def dashboard_group_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "dashboard_group_name", value)
 
     @_builtins.property
     @pulumi.getter(name="dateRangeFrom")
@@ -756,6 +772,7 @@ class Dashboard(pulumi.CustomResource):
             __props__.__dict__["variables"] = variables
             __props__.__dict__["charts"] = None
             __props__.__dict__["created_at"] = None
+            __props__.__dict__["dashboard_group_name"] = None
             __props__.__dict__["has_overlaps"] = None
             __props__.__dict__["sections"] = None
             __props__.__dict__["team_name"] = None
@@ -774,6 +791,7 @@ class Dashboard(pulumi.CustomResource):
             charts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DashboardChartSummaryArgs', 'DashboardChartSummaryArgsDict', 'outputs.DashboardChartSummary']]]]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             dashboard_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            dashboard_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             date_range_from: pulumi.Input[Optional[_builtins.str]] = None,
             date_range_to: pulumi.Input[Optional[_builtins.str]] = None,
             has_overlaps: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -800,6 +818,7 @@ class Dashboard(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['DashboardChartSummaryArgs', 'DashboardChartSummaryArgsDict', 'outputs.DashboardChartSummary']]]] charts: A summary of each chart on the dashboard, ordered top to bottom, then left to right. Returned when you get one dashboard. Use [Get dashboard chart](https://betterstack.com/docs/logs/api/charts/get/) for a chart's queries and settings.
         :param pulumi.Input[_builtins.str] created_at: When the dashboard was created.
         :param pulumi.Input[_builtins.str] dashboard_group_id: Group this dashboard belongs to. Remove the argument or set it to '0' to clear it from its group.
+        :param pulumi.Input[_builtins.str] dashboard_group_name: Name of the group this dashboard belongs to. null when it's in none, or when your role can't view the group's dashboards.
         :param pulumi.Input[_builtins.str] date_range_from: Default range start, for example now-3h. Defaults to `now-3h`.
         :param pulumi.Input[_builtins.str] date_range_to: Default range end, for example now. Defaults to 'now'.
         :param pulumi.Input[_builtins.bool] has_overlaps: Whether any charts overlap on the grid. Returned when you get one dashboard.
@@ -824,6 +843,7 @@ class Dashboard(pulumi.CustomResource):
         __props__.__dict__["charts"] = charts
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["dashboard_group_id"] = dashboard_group_id
+        __props__.__dict__["dashboard_group_name"] = dashboard_group_name
         __props__.__dict__["date_range_from"] = date_range_from
         __props__.__dict__["date_range_to"] = date_range_to
         __props__.__dict__["has_overlaps"] = has_overlaps
@@ -848,6 +868,7 @@ class Dashboard(pulumi.CustomResource):
             charts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DashboardChartSummaryArgs', 'DashboardChartSummaryArgsDict', 'outputs.DashboardChartSummary']]]]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             dashboard_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            dashboard_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             date_range_from: pulumi.Input[Optional[_builtins.str]] = None,
             date_range_to: pulumi.Input[Optional[_builtins.str]] = None,
             has_overlaps: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -868,6 +889,7 @@ class Dashboard(pulumi.CustomResource):
         __props__["charts"] = charts
         __props__["createdAt"] = created_at
         __props__["dashboardGroupId"] = dashboard_group_id
+        __props__["dashboardGroupName"] = dashboard_group_name
         __props__["dateRangeFrom"] = date_range_from
         __props__["dateRangeTo"] = date_range_to
         __props__["hasOverlaps"] = has_overlaps
@@ -909,6 +931,14 @@ class Dashboard(pulumi.CustomResource):
         Group this dashboard belongs to. Remove the argument or set it to '0' to clear it from its group.
         """
         return pulumi.get(self, "dashboard_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="dashboardGroupName")
+    def dashboard_group_name(self) -> pulumi.Output[_builtins.str]:
+        """
+        Name of the group this dashboard belongs to. null when it's in none, or when your role can't view the group's dashboards.
+        """
+        return pulumi.get(self, "dashboard_group_name")
 
     @_builtins.property
     @pulumi.getter(name="dateRangeFrom")

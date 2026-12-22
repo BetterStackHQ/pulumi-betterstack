@@ -60,14 +60,17 @@ export interface GetAlertResult {
     readonly anomalyTrigger: string;
     readonly call: boolean;
     readonly chartId: string;
+    readonly chartName: string;
     readonly checkPeriod: number;
     readonly confirmationPeriod: number;
     readonly createdAt: string;
     readonly criticalAlert: boolean;
     readonly dashboardId: string;
+    readonly dashboardName: string;
     readonly email: boolean;
     readonly escalationTarget: outputs.GetAlertEscalationTarget;
     readonly explorationId: string;
+    readonly explorationName: string;
     readonly id: string;
     readonly incidentCause: string;
     readonly incidentName: string;

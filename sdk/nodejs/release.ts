@@ -102,6 +102,10 @@ export class Release extends pulumi.CustomResource {
      */
     declare public readonly applicationId: pulumi.Output<string>;
     /**
+     * Name of the application this release belongs to. null when you can view errors but not applications.
+     */
+    declare public /*out*/ readonly applicationName: pulumi.Output<string>;
+    /**
      * When the release was created.
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
@@ -152,6 +156,7 @@ export class Release extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as ReleaseState | undefined;
             resourceInputs["applicationId"] = state?.applicationId;
+            resourceInputs["applicationName"] = state?.applicationName;
             resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["environment"] = state?.environment;
             resourceInputs["environments"] = state?.environments;
@@ -173,6 +178,7 @@ export class Release extends pulumi.CustomResource {
             resourceInputs["environment"] = args?.environment;
             resourceInputs["teamId"] = args?.teamId;
             resourceInputs["version"] = args?.version;
+            resourceInputs["applicationName"] = undefined /*out*/;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["environments"] = undefined /*out*/;
             resourceInputs["firstSeenAt"] = undefined /*out*/;
@@ -193,6 +199,10 @@ export interface ReleaseState {
      * IDs of the applications to register this release on. For a connected application, the release is registered on the application it's connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.
      */
     applicationId?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the application this release belongs to. null when you can view errors but not applications.
+     */
+    applicationName?: pulumi.Input<string | undefined>;
     /**
      * When the release was created.
      */

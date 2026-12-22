@@ -56,6 +56,7 @@ resource "betterstack_severity" "outage" {
 ### Read-Only
 
 - `id` (String) The ID of this severity.
+- `severity_group_name` (String) Name of the severity group this severity belongs to. `null` when it's in none, or when your role can't view the group.
 - `team_name` (String) Name of the team that owns this severity.
 
 ## Import

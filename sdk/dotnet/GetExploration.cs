@@ -146,6 +146,7 @@ namespace Pulumi.BetterStack
         public readonly string DateRangeFrom;
         public readonly string DateRangeTo;
         public readonly string ExplorationGroupId;
+        public readonly string ExplorationGroupName;
         public readonly string Id;
         public readonly string Name;
         public readonly string Product;
@@ -169,6 +170,8 @@ namespace Pulumi.BetterStack
             string dateRangeTo,
 
             string explorationGroupId,
+
+            string explorationGroupName,
 
             string id,
 
@@ -197,6 +200,7 @@ namespace Pulumi.BetterStack
             DateRangeFrom = dateRangeFrom;
             DateRangeTo = dateRangeTo;
             ExplorationGroupId = explorationGroupId;
+            ExplorationGroupName = explorationGroupName;
             Id = id;
             Name = name;
             Product = product;

@@ -38,6 +38,7 @@ type DashboardModel struct {
 	Charts               types.List   `tfsdk:"charts"`
 	CreatedAt            types.String `tfsdk:"created_at"`
 	DashboardGroupId     types.String `tfsdk:"dashboard_group_id"`
+	DashboardGroupName   types.String `tfsdk:"dashboard_group_name"`
 	DateRangeFrom        types.String `tfsdk:"date_range_from"`
 	DateRangeTo          types.String `tfsdk:"date_range_to"`
 	HasOverlaps          types.Bool   `tfsdk:"has_overlaps"`
@@ -572,6 +573,7 @@ func (r *DashboardResource) Schema(ctx context.Context, req resource.SchemaReque
 			"charts":                 schema.ListNestedAttribute{Computed: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true, Description: "The chart's ID."}, "chart_type": schema.StringAttribute{Computed: true, Description: "The chart's type, line_chart, table_chart, bar_chart, number_chart, heatmap_chart, anomalies_chart, pie_chart, scatter_chart, gauge_chart, tail_chart, static_text_chart, map_chart, text_chart, funnel_chart, funnel_trend_chart or hierarchy_chart.", MarkdownDescription: "The chart's type, `line_chart`, `table_chart`, `bar_chart`, `number_chart`, `heatmap_chart`, `anomalies_chart`, `pie_chart`, `scatter_chart`, `gauge_chart`, `tail_chart`, `static_text_chart`, `map_chart`, `text_chart`, `funnel_chart`, `funnel_trend_chart` or `hierarchy_chart`."}, "name": schema.StringAttribute{Computed: true, Description: "The chart's name."}, "x": schema.Int64Attribute{Computed: true, Description: "The chart's horizontal position on the 12-column grid, from 0 at the left.", MarkdownDescription: "The chart's horizontal position on the 12-column grid, from `0` at the left."}, "y": schema.Int64Attribute{Computed: true, Description: "The chart's vertical position on the grid, from 0 at the top.", MarkdownDescription: "The chart's vertical position on the grid, from `0` at the top."}, "w": schema.Int64Attribute{Computed: true, Description: "The chart's width in grid columns, from 1 to 12.", MarkdownDescription: "The chart's width in grid columns, from `1` to `12`."}, "h": schema.Int64Attribute{Computed: true, Description: "The chart's height in grid rows."}}}, Description: "A summary of each chart on the dashboard, ordered top to bottom, then left to right. Returned when you get one dashboard. Use Get dashboard chart (https://betterstack.com/docs/logs/api/charts/get/) for a chart's queries and settings.", MarkdownDescription: "A summary of each chart on the dashboard, ordered top to bottom, then left to right. Returned when you get one dashboard. Use [Get dashboard chart](https://betterstack.com/docs/logs/api/charts/get/) for a chart's queries and settings."},
 			"created_at":             schema.StringAttribute{Computed: true, Description: "When the dashboard was created.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"dashboard_group_id":     schema.StringAttribute{Optional: true, Computed: true, Description: "Group this dashboard belongs to. Remove the argument or set it to 0 to clear it from its group.", MarkdownDescription: "Group this dashboard belongs to. Remove the argument or set it to `0` to clear it from its group.", PlanModifiers: []planmodifier.String{keepFilledString{fillers: []string{"resource_group_name"}}}},
+			"dashboard_group_name":   schema.StringAttribute{Computed: true, Description: "Name of the group this dashboard belongs to. null when it's in none, or when your role can't view the group's dashboards.", MarkdownDescription: "Name of the group this dashboard belongs to. `null` when it's in none, or when your role can't view the group's dashboards."},
 			"date_range_from":        schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString("now-3h"), Description: "Default range start, for example now-3h."},
 			"date_range_to":          schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString("now"), Description: "Default range end, for example now."},
 			"has_overlaps":           schema.BoolAttribute{Computed: true, Description: "Whether any charts overlap on the grid. Returned when you get one dashboard."},
@@ -779,6 +781,15 @@ func populateDashboard(ctx context.Context, m *DashboardModel, attrs map[string]
 		} else {
 			if v, ok := stringFromAPI(attrs["dashboard_group_id"]); ok {
 				m.DashboardGroupId = types.StringValue(v)
+			}
+		}
+	}
+	if rawValue, exists := attrs["dashboard_group_name"]; exists {
+		if rawValue == nil {
+			m.DashboardGroupName = types.StringNull()
+		} else {
+			if v, ok := stringFromAPI(attrs["dashboard_group_name"]); ok {
+				m.DashboardGroupName = types.StringValue(v)
 			}
 		}
 	}

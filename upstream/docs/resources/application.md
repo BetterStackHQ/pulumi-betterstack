@@ -88,6 +88,7 @@ resource "betterstack_application" "in_application_group" {
 ### Read-Only
 
 - `id` (String) The ID of this application.
+- `application_group_name` (String) Name of the application group this application belongs to, or `null` when it's in no group.
 - `js_tag_own_domain_status` (String) Whether the CNAME record of your own subdomain points to `proxy.betterstack.net`. `null` when `js_tag_configuration` has no `own_domain`.
   - `checking`: The CNAME record hasn't been checked yet since the subdomain last changed.
   - `missing`: The subdomain has no CNAME record.

@@ -142,6 +142,8 @@ type Metadata struct {
 	Mode pulumi.StringOutput `pulumi:"mode"`
 	// ID of the object this metadata is attached to.
 	OwnerId pulumi.StringOutput `pulumi:"ownerId"`
+	// Name of the object this metadata is attached to. null when the object was removed, or when your role can't view it.
+	OwnerName pulumi.StringOutput `pulumi:"ownerName"`
 	// Type of object this metadata is attached to, one of `Monitor`, `Heartbeat`, `Incident`, `WebhookIntegration`, `EmailIntegration`, `IncomingWebhook`, `AmazonSnsIntegration` or `CallRouting`. Create and update accept every type except `CallRouting`. Changing it together with `ownerId` moves the key to another object.
 	OwnerType pulumi.StringOutput `pulumi:"ownerType"`
 	// Team that owns the object this metadata is attached to, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
@@ -200,6 +202,8 @@ type metadataState struct {
 	Mode *string `pulumi:"mode"`
 	// ID of the object this metadata is attached to.
 	OwnerId *string `pulumi:"ownerId"`
+	// Name of the object this metadata is attached to. null when the object was removed, or when your role can't view it.
+	OwnerName *string `pulumi:"ownerName"`
 	// Type of object this metadata is attached to, one of `Monitor`, `Heartbeat`, `Incident`, `WebhookIntegration`, `EmailIntegration`, `IncomingWebhook`, `AmazonSnsIntegration` or `CallRouting`. Create and update accept every type except `CallRouting`. Changing it together with `ownerId` moves the key to another object.
 	OwnerType *string `pulumi:"ownerType"`
 	// Team that owns the object this metadata is attached to, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
@@ -217,6 +221,8 @@ type MetadataState struct {
 	Mode pulumi.StringPtrInput
 	// ID of the object this metadata is attached to.
 	OwnerId pulumi.StringPtrInput
+	// Name of the object this metadata is attached to. null when the object was removed, or when your role can't view it.
+	OwnerName pulumi.StringPtrInput
 	// Type of object this metadata is attached to, one of `Monitor`, `Heartbeat`, `Incident`, `WebhookIntegration`, `EmailIntegration`, `IncomingWebhook`, `AmazonSnsIntegration` or `CallRouting`. Create and update accept every type except `CallRouting`. Changing it together with `ownerId` moves the key to another object.
 	OwnerType pulumi.StringPtrInput
 	// Team that owns the object this metadata is attached to, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
@@ -368,6 +374,11 @@ func (o MetadataOutput) Mode() pulumi.StringOutput {
 // ID of the object this metadata is attached to.
 func (o MetadataOutput) OwnerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Metadata) pulumi.StringOutput { return v.OwnerId }).(pulumi.StringOutput)
+}
+
+// Name of the object this metadata is attached to. null when the object was removed, or when your role can't view it.
+func (o MetadataOutput) OwnerName() pulumi.StringOutput {
+	return o.ApplyT(func(v *Metadata) pulumi.StringOutput { return v.OwnerName }).(pulumi.StringOutput)
 }
 
 // Type of object this metadata is attached to, one of `Monitor`, `Heartbeat`, `Incident`, `WebhookIntegration`, `EmailIntegration`, `IncomingWebhook`, `AmazonSnsIntegration` or `CallRouting`. Create and update accept every type except `CallRouting`. Changing it together with `ownerId` moves the key to another object.

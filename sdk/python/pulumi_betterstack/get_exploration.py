@@ -27,7 +27,7 @@ class GetExplorationResult:
     """
     A collection of values returned by getExploration.
     """
-    def __init__(__self__, chart=None, created_at=None, date_range_from=None, date_range_to=None, exploration_group_id=None, id=None, name=None, product=None, queries=None, source_id=None, source_type=None, team_id=None, team_name=None, updated_at=None, url=None, variables=None):
+    def __init__(__self__, chart=None, created_at=None, date_range_from=None, date_range_to=None, exploration_group_id=None, exploration_group_name=None, id=None, name=None, product=None, queries=None, source_id=None, source_type=None, team_id=None, team_name=None, updated_at=None, url=None, variables=None):
         if chart and not isinstance(chart, dict):
             raise TypeError("Expected argument 'chart' to be a dict")
         pulumi.set(__self__, "chart", chart)
@@ -43,6 +43,9 @@ class GetExplorationResult:
         if exploration_group_id and not isinstance(exploration_group_id, str):
             raise TypeError("Expected argument 'exploration_group_id' to be a str")
         pulumi.set(__self__, "exploration_group_id", exploration_group_id)
+        if exploration_group_name and not isinstance(exploration_group_name, str):
+            raise TypeError("Expected argument 'exploration_group_name' to be a str")
+        pulumi.set(__self__, "exploration_group_name", exploration_group_name)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -101,6 +104,11 @@ class GetExplorationResult:
     @pulumi.getter(name="explorationGroupId")
     def exploration_group_id(self) -> _builtins.str:
         return pulumi.get(self, "exploration_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="explorationGroupName")
+    def exploration_group_name(self) -> _builtins.str:
+        return pulumi.get(self, "exploration_group_name")
 
     @_builtins.property
     @pulumi.getter
@@ -169,6 +177,7 @@ class AwaitableGetExplorationResult(GetExplorationResult):
             date_range_from=self.date_range_from,
             date_range_to=self.date_range_to,
             exploration_group_id=self.exploration_group_id,
+            exploration_group_name=self.exploration_group_name,
             id=self.id,
             name=self.name,
             product=self.product,
@@ -217,6 +226,7 @@ def get_exploration(exploration_group_id: Optional[_builtins.str] = None,
         date_range_from=pulumi.get(__ret__, 'date_range_from'),
         date_range_to=pulumi.get(__ret__, 'date_range_to'),
         exploration_group_id=pulumi.get(__ret__, 'exploration_group_id'),
+        exploration_group_name=pulumi.get(__ret__, 'exploration_group_name'),
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
         product=pulumi.get(__ret__, 'product'),
@@ -262,6 +272,7 @@ def get_exploration_output(exploration_group_id: pulumi.Input[Optional[Optional[
         date_range_from=pulumi.get(__response__, 'date_range_from'),
         date_range_to=pulumi.get(__response__, 'date_range_to'),
         exploration_group_id=pulumi.get(__response__, 'exploration_group_id'),
+        exploration_group_name=pulumi.get(__response__, 'exploration_group_name'),
         id=pulumi.get(__response__, 'id'),
         name=pulumi.get(__response__, 'name'),
         product=pulumi.get(__response__, 'product'),

@@ -151,6 +151,7 @@ namespace Pulumi.BetterStack
         public readonly string Key;
         public readonly string Mode;
         public readonly string OwnerId;
+        public readonly string OwnerName;
         public readonly string OwnerType;
         public readonly string TeamId;
         public readonly string TeamName;
@@ -166,6 +167,8 @@ namespace Pulumi.BetterStack
 
             string ownerId,
 
+            string ownerName,
+
             string ownerType,
 
             string teamId,
@@ -178,6 +181,7 @@ namespace Pulumi.BetterStack
             Key = key;
             Mode = mode;
             OwnerId = ownerId;
+            OwnerName = ownerName;
             OwnerType = ownerType;
             TeamId = teamId;
             TeamName = teamName;

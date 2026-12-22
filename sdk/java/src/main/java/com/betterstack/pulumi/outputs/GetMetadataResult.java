@@ -16,6 +16,7 @@ public final class GetMetadataResult {
     private String key;
     private String mode;
     private String ownerId;
+    private String ownerName;
     private String ownerType;
     private String teamId;
     private String teamName;
@@ -33,6 +34,9 @@ public final class GetMetadataResult {
     }
     public String ownerId() {
         return this.ownerId;
+    }
+    public String ownerName() {
+        return this.ownerName;
     }
     public String ownerType() {
         return this.ownerType;
@@ -60,6 +64,7 @@ public final class GetMetadataResult {
         private String key;
         private String mode;
         private String ownerId;
+        private String ownerName;
         private String ownerType;
         private String teamId;
         private String teamName;
@@ -71,6 +76,7 @@ public final class GetMetadataResult {
     	      this.key = defaults.key;
     	      this.mode = defaults.mode;
     	      this.ownerId = defaults.ownerId;
+    	      this.ownerName = defaults.ownerName;
     	      this.ownerType = defaults.ownerType;
     	      this.teamId = defaults.teamId;
     	      this.teamName = defaults.teamName;
@@ -107,6 +113,14 @@ public final class GetMetadataResult {
               throw new MissingRequiredPropertyException("GetMetadataResult", "ownerId");
             }
             this.ownerId = ownerId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder ownerName(String ownerName) {
+            if (ownerName == null) {
+              throw new MissingRequiredPropertyException("GetMetadataResult", "ownerName");
+            }
+            this.ownerName = ownerName;
             return this;
         }
         @CustomType.Setter
@@ -150,6 +164,7 @@ public final class GetMetadataResult {
             _resultValue.key = key;
             _resultValue.mode = mode;
             _resultValue.ownerId = ownerId;
+            _resultValue.ownerName = ownerName;
             _resultValue.ownerType = ownerType;
             _resultValue.teamId = teamId;
             _resultValue.teamName = teamName;

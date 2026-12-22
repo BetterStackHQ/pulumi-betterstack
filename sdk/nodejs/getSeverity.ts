@@ -50,6 +50,7 @@ export interface GetSeverityResult {
     readonly name: string;
     readonly push: boolean;
     readonly severityGroupId: string;
+    readonly severityGroupName: string;
     readonly sms: boolean;
     readonly teamId: string;
     readonly teamName: string;

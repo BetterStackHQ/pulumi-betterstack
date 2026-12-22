@@ -52,6 +52,7 @@ export interface GetApplicationArgs {
 export interface GetApplicationResult {
     readonly aiPromptTemplate: string;
     readonly applicationGroupId: string;
+    readonly applicationGroupName: string;
     readonly codeMappingSourceRoot: string;
     readonly codeMappingStackRoot: string;
     readonly correlateWithSourceId: string;

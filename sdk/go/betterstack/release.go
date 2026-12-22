@@ -109,6 +109,8 @@ type Release struct {
 
 	// IDs of the applications to register this release on. For a connected application, the release is registered on the application it's connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.
 	ApplicationId pulumi.StringOutput `pulumi:"applicationId"`
+	// Name of the application this release belongs to. null when you can view errors but not applications.
+	ApplicationName pulumi.StringOutput `pulumi:"applicationName"`
 	// When the release was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Environments this release was deployed to. A single string is accepted too. Added to any environments the release already has. Better Stack never returns it, so Pulumi keeps the value you set.
@@ -167,6 +169,8 @@ func GetRelease(ctx *pulumi.Context,
 type releaseState struct {
 	// IDs of the applications to register this release on. For a connected application, the release is registered on the application it's connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.
 	ApplicationId *string `pulumi:"applicationId"`
+	// Name of the application this release belongs to. null when you can view errors but not applications.
+	ApplicationName *string `pulumi:"applicationName"`
 	// When the release was created.
 	CreatedAt *string `pulumi:"createdAt"`
 	// Environments this release was deployed to. A single string is accepted too. Added to any environments the release already has. Better Stack never returns it, so Pulumi keeps the value you set.
@@ -190,6 +194,8 @@ type releaseState struct {
 type ReleaseState struct {
 	// IDs of the applications to register this release on. For a connected application, the release is registered on the application it's connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.
 	ApplicationId pulumi.StringPtrInput
+	// Name of the application this release belongs to. null when you can view errors but not applications.
+	ApplicationName pulumi.StringPtrInput
 	// When the release was created.
 	CreatedAt pulumi.StringPtrInput
 	// Environments this release was deployed to. A single string is accepted too. Added to any environments the release already has. Better Stack never returns it, so Pulumi keeps the value you set.
@@ -333,6 +339,11 @@ func (o ReleaseOutput) ToReleaseOutputWithContext(ctx context.Context) ReleaseOu
 // IDs of the applications to register this release on. For a connected application, the release is registered on the application it's connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.
 func (o ReleaseOutput) ApplicationId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Release) pulumi.StringOutput { return v.ApplicationId }).(pulumi.StringOutput)
+}
+
+// Name of the application this release belongs to. null when you can view errors but not applications.
+func (o ReleaseOutput) ApplicationName() pulumi.StringOutput {
+	return o.ApplyT(func(v *Release) pulumi.StringOutput { return v.ApplicationName }).(pulumi.StringOutput)
 }
 
 // When the release was created.

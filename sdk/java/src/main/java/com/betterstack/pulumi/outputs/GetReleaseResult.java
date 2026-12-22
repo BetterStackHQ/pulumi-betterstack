@@ -12,6 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetReleaseResult {
     private String applicationId;
+    private String applicationName;
     private String createdAt;
     private List<String> environment;
     private List<String> environments;
@@ -26,6 +27,9 @@ public final class GetReleaseResult {
     private GetReleaseResult() {}
     public String applicationId() {
         return this.applicationId;
+    }
+    public String applicationName() {
+        return this.applicationName;
     }
     public String createdAt() {
         return this.createdAt;
@@ -68,6 +72,7 @@ public final class GetReleaseResult {
     @CustomType.Builder
     public static final class Builder {
         private String applicationId;
+        private String applicationName;
         private String createdAt;
         private List<String> environment;
         private List<String> environments;
@@ -82,6 +87,7 @@ public final class GetReleaseResult {
         public Builder(GetReleaseResult defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.applicationId = defaults.applicationId;
+    	      this.applicationName = defaults.applicationName;
     	      this.createdAt = defaults.createdAt;
     	      this.environment = defaults.environment;
     	      this.environments = defaults.environments;
@@ -100,6 +106,14 @@ public final class GetReleaseResult {
               throw new MissingRequiredPropertyException("GetReleaseResult", "applicationId");
             }
             this.applicationId = applicationId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder applicationName(String applicationName) {
+            if (applicationName == null) {
+              throw new MissingRequiredPropertyException("GetReleaseResult", "applicationName");
+            }
+            this.applicationName = applicationName;
             return this;
         }
         @CustomType.Setter
@@ -191,6 +205,7 @@ public final class GetReleaseResult {
         public GetReleaseResult build() {
             final var _resultValue = new GetReleaseResult();
             _resultValue.applicationId = applicationId;
+            _resultValue.applicationName = applicationName;
             _resultValue.createdAt = createdAt;
             _resultValue.environment = environment;
             _resultValue.environments = environments;

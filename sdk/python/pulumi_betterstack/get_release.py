@@ -26,10 +26,13 @@ class GetReleaseResult:
     """
     A collection of values returned by getRelease.
     """
-    def __init__(__self__, application_id=None, created_at=None, environment=None, environments=None, first_seen_at=None, id=None, last_seen_at=None, origin=None, team_id=None, updated_at=None, version=None):
+    def __init__(__self__, application_id=None, application_name=None, created_at=None, environment=None, environments=None, first_seen_at=None, id=None, last_seen_at=None, origin=None, team_id=None, updated_at=None, version=None):
         if application_id and not isinstance(application_id, str):
             raise TypeError("Expected argument 'application_id' to be a str")
         pulumi.set(__self__, "application_id", application_id)
+        if application_name and not isinstance(application_name, str):
+            raise TypeError("Expected argument 'application_name' to be a str")
+        pulumi.set(__self__, "application_name", application_name)
         if created_at and not isinstance(created_at, str):
             raise TypeError("Expected argument 'created_at' to be a str")
         pulumi.set(__self__, "created_at", created_at)
@@ -65,6 +68,11 @@ class GetReleaseResult:
     @pulumi.getter(name="applicationId")
     def application_id(self) -> _builtins.str:
         return pulumi.get(self, "application_id")
+
+    @_builtins.property
+    @pulumi.getter(name="applicationName")
+    def application_name(self) -> _builtins.str:
+        return pulumi.get(self, "application_name")
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -124,6 +132,7 @@ class AwaitableGetReleaseResult(GetReleaseResult):
             yield self
         return GetReleaseResult(
             application_id=self.application_id,
+            application_name=self.application_name,
             created_at=self.created_at,
             environment=self.environment,
             environments=self.environments,
@@ -163,6 +172,7 @@ def get_release(application_id: Optional[_builtins.str] = None,
 
     return AwaitableGetReleaseResult(
         application_id=pulumi.get(__ret__, 'application_id'),
+        application_name=pulumi.get(__ret__, 'application_name'),
         created_at=pulumi.get(__ret__, 'created_at'),
         environment=pulumi.get(__ret__, 'environment'),
         environments=pulumi.get(__ret__, 'environments'),
@@ -199,6 +209,7 @@ def get_release_output(application_id: pulumi.Input[Optional[Optional[_builtins.
     __ret__ = pulumi.runtime.invoke_output('betterstack:index/getRelease:getRelease', __args__, opts=opts, typ=GetReleaseResult)
     return __ret__.apply(lambda __response__: GetReleaseResult(
         application_id=pulumi.get(__response__, 'application_id'),
+        application_name=pulumi.get(__response__, 'application_name'),
         created_at=pulumi.get(__response__, 'created_at'),
         environment=pulumi.get(__response__, 'environment'),
         environments=pulumi.get(__response__, 'environments'),

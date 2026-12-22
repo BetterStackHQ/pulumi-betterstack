@@ -97,6 +97,12 @@ namespace Pulumi.BetterStack
         public Output<string> ApplicationId { get; private set; } = null!;
 
         /// <summary>
+        /// Name of the application this release belongs to. null when you can view errors but not applications.
+        /// </summary>
+        [Output("applicationName")]
+        public Output<string> ApplicationName { get; private set; } = null!;
+
+        /// <summary>
         /// When the release was created.
         /// </summary>
         [Output("createdAt")]
@@ -240,6 +246,12 @@ namespace Pulumi.BetterStack
         /// </summary>
         [Input("applicationId")]
         public Input<string>? ApplicationId { get; set; }
+
+        /// <summary>
+        /// Name of the application this release belongs to. null when you can view errors but not applications.
+        /// </summary>
+        [Input("applicationName")]
+        public Input<string>? ApplicationName { get; set; }
 
         /// <summary>
         /// When the release was created.

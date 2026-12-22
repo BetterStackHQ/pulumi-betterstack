@@ -65,6 +65,7 @@ resource "betterstack_release" "staging" {
 ### Read-Only
 
 - `id` (String) The ID of this release.
+- `application_name` (String) Name of the application this release belongs to. `null` when you can view errors but not applications.
 - `environments` (List of String) Environments this release was deployed to. Registering only a version, without `applications`, adds the environment to that version's release on every application that has one.
 - `origin` (String) How the release first became known.
   - `detected`: The release was found in the first event that carries its version.

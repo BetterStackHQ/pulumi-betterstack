@@ -130,6 +130,7 @@ namespace Pulumi.BetterStack
     public sealed class GetEscalationPolicyResult
     {
         public readonly string EscalationPolicyGroupId;
+        public readonly string EscalationPolicyGroupName;
         public readonly string FallbackEscalationPolicyId;
         public readonly string Id;
         public readonly string IncidentToken;
@@ -143,6 +144,8 @@ namespace Pulumi.BetterStack
         [OutputConstructor]
         private GetEscalationPolicyResult(
             string escalationPolicyGroupId,
+
+            string escalationPolicyGroupName,
 
             string fallbackEscalationPolicyId,
 
@@ -163,6 +166,7 @@ namespace Pulumi.BetterStack
             string teamName)
         {
             EscalationPolicyGroupId = escalationPolicyGroupId;
+            EscalationPolicyGroupName = escalationPolicyGroupName;
             FallbackEscalationPolicyId = fallbackEscalationPolicyId;
             Id = id;
             IncidentToken = incidentToken;

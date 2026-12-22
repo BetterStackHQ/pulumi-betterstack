@@ -122,6 +122,10 @@ export class Exploration extends pulumi.CustomResource {
      */
     declare public readonly explorationGroupId: pulumi.Output<string | undefined>;
     /**
+     * Name of the group this exploration belongs to. null when it's in none, or when your role can't view the group's explorations.
+     */
+    declare public /*out*/ readonly explorationGroupName: pulumi.Output<string>;
+    /**
      * Exploration name. Until you name the exploration, a name generated from its query is returned. The chart is named after the exploration, so you never send a chart name.
      */
     declare public readonly name: pulumi.Output<string>;
@@ -180,6 +184,7 @@ export class Exploration extends pulumi.CustomResource {
             resourceInputs["dateRangeFrom"] = state?.dateRangeFrom;
             resourceInputs["dateRangeTo"] = state?.dateRangeTo;
             resourceInputs["explorationGroupId"] = state?.explorationGroupId;
+            resourceInputs["explorationGroupName"] = state?.explorationGroupName;
             resourceInputs["name"] = state?.name;
             resourceInputs["product"] = state?.product;
             resourceInputs["queries"] = state?.queries;
@@ -213,6 +218,7 @@ export class Exploration extends pulumi.CustomResource {
             resourceInputs["teamId"] = args?.teamId;
             resourceInputs["variables"] = args?.variables;
             resourceInputs["createdAt"] = undefined /*out*/;
+            resourceInputs["explorationGroupName"] = undefined /*out*/;
             resourceInputs["teamName"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
             resourceInputs["url"] = undefined /*out*/;
@@ -246,6 +252,10 @@ export interface ExplorationState {
      * Group this exploration belongs to. Remove the argument or set it to `"0"` to clear it from its group.
      */
     explorationGroupId?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the group this exploration belongs to. null when it's in none, or when your role can't view the group's explorations.
+     */
+    explorationGroupName?: pulumi.Input<string | undefined>;
     /**
      * Exploration name. Until you name the exploration, a name generated from its query is returned. The chart is named after the exploration, so you never send a chart name.
      */

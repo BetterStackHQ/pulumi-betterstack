@@ -26,7 +26,7 @@ class GetSeverityResult:
     """
     A collection of values returned by getSeverity.
     """
-    def __init__(__self__, call=None, critical_alert=None, email=None, id=None, name=None, push=None, severity_group_id=None, sms=None, team_id=None, team_name=None):
+    def __init__(__self__, call=None, critical_alert=None, email=None, id=None, name=None, push=None, severity_group_id=None, severity_group_name=None, sms=None, team_id=None, team_name=None):
         if call and not isinstance(call, bool):
             raise TypeError("Expected argument 'call' to be a bool")
         pulumi.set(__self__, "call", call)
@@ -48,6 +48,9 @@ class GetSeverityResult:
         if severity_group_id and not isinstance(severity_group_id, str):
             raise TypeError("Expected argument 'severity_group_id' to be a str")
         pulumi.set(__self__, "severity_group_id", severity_group_id)
+        if severity_group_name and not isinstance(severity_group_name, str):
+            raise TypeError("Expected argument 'severity_group_name' to be a str")
+        pulumi.set(__self__, "severity_group_name", severity_group_name)
         if sms and not isinstance(sms, bool):
             raise TypeError("Expected argument 'sms' to be a bool")
         pulumi.set(__self__, "sms", sms)
@@ -94,6 +97,11 @@ class GetSeverityResult:
         return pulumi.get(self, "severity_group_id")
 
     @_builtins.property
+    @pulumi.getter(name="severityGroupName")
+    def severity_group_name(self) -> _builtins.str:
+        return pulumi.get(self, "severity_group_name")
+
+    @_builtins.property
     @pulumi.getter
     def sms(self) -> _builtins.bool:
         return pulumi.get(self, "sms")
@@ -122,6 +130,7 @@ class AwaitableGetSeverityResult(GetSeverityResult):
             name=self.name,
             push=self.push,
             severity_group_id=self.severity_group_id,
+            severity_group_name=self.severity_group_name,
             sms=self.sms,
             team_id=self.team_id,
             team_name=self.team_name)
@@ -160,6 +169,7 @@ def get_severity(id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         push=pulumi.get(__ret__, 'push'),
         severity_group_id=pulumi.get(__ret__, 'severity_group_id'),
+        severity_group_name=pulumi.get(__ret__, 'severity_group_name'),
         sms=pulumi.get(__ret__, 'sms'),
         team_id=pulumi.get(__ret__, 'team_id'),
         team_name=pulumi.get(__ret__, 'team_name'))
@@ -195,6 +205,7 @@ def get_severity_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = No
         name=pulumi.get(__response__, 'name'),
         push=pulumi.get(__response__, 'push'),
         severity_group_id=pulumi.get(__response__, 'severity_group_id'),
+        severity_group_name=pulumi.get(__response__, 'severity_group_name'),
         sms=pulumi.get(__response__, 'sms'),
         team_id=pulumi.get(__response__, 'team_id'),
         team_name=pulumi.get(__response__, 'team_name')))

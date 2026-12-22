@@ -34,6 +34,7 @@ Set `id`, or filter attributes matching exactly one record.
 
 - `platform` (String) The SDK or framework the application reports errors from. See the [95 valid values](#values--platform).
 - `application_group_id` (String) The ID of the application group to put this application in, from [List application groups](https://betterstack.com/docs/errors/api/applications-groups/list/).
+- `application_group_name` (String) Name of the application group this application belongs to, or `null` when it's in no group.
 - `ingesting_paused` (Boolean) Whether ingestion is paused for this application.
 - `errors_retention` (Number) Days to keep errors. Accepts one of the retention periods your plan offers, or the value already set.
 - `web_events_retention` (Number) Days to keep web events. Accepts one of the retention periods your plan offers, or the value already set. A connected application's web events retention is set on its connected source.

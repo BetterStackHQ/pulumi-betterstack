@@ -130,6 +130,7 @@ namespace Pulumi.BetterStack
     public sealed class GetReleaseResult
     {
         public readonly string ApplicationId;
+        public readonly string ApplicationName;
         public readonly string CreatedAt;
         public readonly ImmutableArray<string> Environment;
         public readonly ImmutableArray<string> Environments;
@@ -144,6 +145,8 @@ namespace Pulumi.BetterStack
         [OutputConstructor]
         private GetReleaseResult(
             string applicationId,
+
+            string applicationName,
 
             string createdAt,
 
@@ -166,6 +169,7 @@ namespace Pulumi.BetterStack
             string version)
         {
             ApplicationId = applicationId;
+            ApplicationName = applicationName;
             CreatedAt = createdAt;
             Environment = environment;
             Environments = environments;

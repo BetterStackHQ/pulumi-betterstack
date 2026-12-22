@@ -94,6 +94,7 @@ type LookupSourceResult struct {
 	ServiceFields                  []GetSourceServiceField        `pulumi:"serviceFields"`
 	SkipSslVerify                  bool                           `pulumi:"skipSslVerify"`
 	SourceGroupId                  string                         `pulumi:"sourceGroupId"`
+	SourceGroupName                string                         `pulumi:"sourceGroupName"`
 	SourceTypes                    []string                       `pulumi:"sourceTypes"`
 	TableName                      string                         `pulumi:"tableName"`
 	TeamId                         string                         `pulumi:"teamId"`
@@ -254,6 +255,10 @@ func (o LookupSourceResultOutput) SkipSslVerify() pulumi.BoolOutput {
 
 func (o LookupSourceResultOutput) SourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSourceResult) string { return v.SourceGroupId }).(pulumi.StringOutput)
+}
+
+func (o LookupSourceResultOutput) SourceGroupName() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupSourceResult) string { return v.SourceGroupName }).(pulumi.StringOutput)
 }
 
 func (o LookupSourceResultOutput) SourceTypes() pulumi.StringArrayOutput {

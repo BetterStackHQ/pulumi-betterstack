@@ -143,6 +143,7 @@ namespace Pulumi.BetterStack
     {
         public readonly string AiPromptTemplate;
         public readonly string ApplicationGroupId;
+        public readonly string ApplicationGroupName;
         public readonly string CodeMappingSourceRoot;
         public readonly string CodeMappingStackRoot;
         public readonly string CorrelateWithSourceId;
@@ -184,6 +185,8 @@ namespace Pulumi.BetterStack
             string aiPromptTemplate,
 
             string applicationGroupId,
+
+            string applicationGroupName,
 
             string codeMappingSourceRoot,
 
@@ -257,6 +260,7 @@ namespace Pulumi.BetterStack
         {
             AiPromptTemplate = aiPromptTemplate;
             ApplicationGroupId = applicationGroupId;
+            ApplicationGroupName = applicationGroupName;
             CodeMappingSourceRoot = codeMappingSourceRoot;
             CodeMappingStackRoot = codeMappingStackRoot;
             CorrelateWithSourceId = correlateWithSourceId;

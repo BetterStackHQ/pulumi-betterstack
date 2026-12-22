@@ -69,6 +69,21 @@ public final class DashboardState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Name of the group this dashboard belongs to. null when it&#39;s in none, or when your role can&#39;t view the group&#39;s dashboards.
+     * 
+     */
+    @Import(name="dashboardGroupName")
+    private @Nullable Output<String> dashboardGroupName;
+
+    /**
+     * @return Name of the group this dashboard belongs to. null when it&#39;s in none, or when your role can&#39;t view the group&#39;s dashboards.
+     * 
+     */
+    public Optional<Output<String>> dashboardGroupName() {
+        return Optional.ofNullable(this.dashboardGroupName);
+    }
+
+    /**
      * Default range start, for example now-3h. Defaults to `now-3h`.
      * 
      */
@@ -314,6 +329,7 @@ public final class DashboardState extends com.pulumi.resources.ResourceArgs {
         this.charts = $.charts;
         this.createdAt = $.createdAt;
         this.dashboardGroupId = $.dashboardGroupId;
+        this.dashboardGroupName = $.dashboardGroupName;
         this.dateRangeFrom = $.dateRangeFrom;
         this.dateRangeTo = $.dateRangeTo;
         this.hasOverlaps = $.hasOverlaps;
@@ -421,6 +437,27 @@ public final class DashboardState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder dashboardGroupId(String dashboardGroupId) {
             return dashboardGroupId(Output.of(dashboardGroupId));
+        }
+
+        /**
+         * @param dashboardGroupName Name of the group this dashboard belongs to. null when it&#39;s in none, or when your role can&#39;t view the group&#39;s dashboards.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dashboardGroupName(@Nullable Output<String> dashboardGroupName) {
+            $.dashboardGroupName = dashboardGroupName;
+            return this;
+        }
+
+        /**
+         * @param dashboardGroupName Name of the group this dashboard belongs to. null when it&#39;s in none, or when your role can&#39;t view the group&#39;s dashboards.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dashboardGroupName(String dashboardGroupName) {
+            return dashboardGroupName(Output.of(dashboardGroupName));
         }
 
         /**

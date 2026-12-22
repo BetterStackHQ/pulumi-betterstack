@@ -144,6 +144,7 @@ namespace Pulumi.BetterStack
         public readonly ImmutableArray<Outputs.GetDashboardChartSummaryResult> Charts;
         public readonly string CreatedAt;
         public readonly string DashboardGroupId;
+        public readonly string DashboardGroupName;
         public readonly object Data;
         public readonly string DateRangeFrom;
         public readonly string DateRangeTo;
@@ -170,6 +171,8 @@ namespace Pulumi.BetterStack
             string createdAt,
 
             string dashboardGroupId,
+
+            string dashboardGroupName,
 
             object data,
 
@@ -210,6 +213,7 @@ namespace Pulumi.BetterStack
             Charts = charts;
             CreatedAt = createdAt;
             DashboardGroupId = dashboardGroupId;
+            DashboardGroupName = dashboardGroupName;
             Data = data;
             DateRangeFrom = dateRangeFrom;
             DateRangeTo = dateRangeTo;

@@ -39,6 +39,7 @@ type ApplicationModel struct {
 	Id                                types.String `tfsdk:"id"`
 	AiPromptTemplate                  types.String `tfsdk:"ai_prompt_template"`
 	ApplicationGroupId                types.String `tfsdk:"application_group_id"`
+	ApplicationGroupName              types.String `tfsdk:"application_group_name"`
 	CodeMappingSourceRoot             types.String `tfsdk:"code_mapping_source_root"`
 	CodeMappingStackRoot              types.String `tfsdk:"code_mapping_stack_root"`
 	CorrelateWithSourceId             types.String `tfsdk:"correlate_with_source_id"`
@@ -591,6 +592,7 @@ func (r *ApplicationResource) Schema(ctx context.Context, req resource.SchemaReq
 			"id":                       schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"ai_prompt_template":       schema.StringAttribute{Optional: true, Computed: true, Description: "The AI prompt used to fix this application's errors, or the default prompt when the application has none of its own. A blank prompt is refused."},
 			"application_group_id":     schema.StringAttribute{Optional: true, Description: "The ID of the application group to put this application in, from List application groups (https://betterstack.com/docs/errors/api/applications-groups/list/). Remove the argument to move it out of its group.", MarkdownDescription: "The ID of the application group to put this application in, from [List application groups](https://betterstack.com/docs/errors/api/applications-groups/list/). Remove the argument to move it out of its group."},
+			"application_group_name":   schema.StringAttribute{Computed: true, Description: "Name of the application group this application belongs to, or null when it's in no group.", MarkdownDescription: "Name of the application group this application belongs to, or `null` when it's in no group."},
 			"code_mapping_source_root": schema.StringAttribute{Optional: true, Description: "The path from your repository's root to the deployed source code, such as apps/backend/. A stack frame's path under code_mapping_stack_root is looked up under this path in the linked repository.", MarkdownDescription: "The path from your repository's root to the deployed source code, such as `apps/backend/`. A stack frame's path under `code_mapping_stack_root` is looked up under this path in the linked repository."},
 			"code_mapping_stack_root":  schema.StringAttribute{Optional: true, Description: "The absolute path to the root of the stack trace on your server, such as /usr/src/app/. Stack frames under it are mapped to files in the linked repository.", MarkdownDescription: "The absolute path to the root of the stack trace on your server, such as `/usr/src/app/`. Stack frames under it are mapped to files in the linked repository."},
 			"correlate_with_source_id": schema.StringAttribute{Optional: true, Computed: true, Description: "The ID of the telemetry source whose logs and traces are linked to these errors. Get it via List sources (https://betterstack.com/docs/logs/api/list-all-existing-sources/).", MarkdownDescription: "The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_application"}}},
@@ -897,6 +899,15 @@ func populateApplication(ctx context.Context, m *ApplicationModel, attrs map[str
 		} else {
 			if v, ok := stringFromAPI(attrs["application_group_id"]); ok {
 				m.ApplicationGroupId = types.StringValue(v)
+			}
+		}
+	}
+	if rawValue, exists := attrs["application_group_name"]; exists {
+		if rawValue == nil {
+			m.ApplicationGroupName = types.StringNull()
+		} else {
+			if v, ok := stringFromAPI(attrs["application_group_name"]); ok {
+				m.ApplicationGroupName = types.StringValue(v)
 			}
 		}
 	}

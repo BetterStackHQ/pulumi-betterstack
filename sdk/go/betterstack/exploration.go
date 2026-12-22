@@ -117,6 +117,8 @@ type Exploration struct {
 	DateRangeTo pulumi.StringOutput `pulumi:"dateRangeTo"`
 	// Group this exploration belongs to. Remove the argument or set it to `"0"` to clear it from its group.
 	ExplorationGroupId pulumi.StringPtrOutput `pulumi:"explorationGroupId"`
+	// Name of the group this exploration belongs to. null when it's in none, or when your role can't view the group's explorations.
+	ExplorationGroupName pulumi.StringOutput `pulumi:"explorationGroupName"`
 	// Exploration name. Until you name the exploration, a name generated from its query is returned. The chart is named after the exploration, so you never send a chart name.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The Explore the exploration lives in. Leave it out on create to put the exploration in Telemetry's Explore. A funnel that reads only web events goes in RUM's Explore instead. Changing it moves the exploration to the other Explore. 'telemetry': Telemetry's Explore. 'rum': RUM's Explore, which reads an application's web events only.
@@ -188,6 +190,8 @@ type explorationState struct {
 	DateRangeTo *string `pulumi:"dateRangeTo"`
 	// Group this exploration belongs to. Remove the argument or set it to `"0"` to clear it from its group.
 	ExplorationGroupId *string `pulumi:"explorationGroupId"`
+	// Name of the group this exploration belongs to. null when it's in none, or when your role can't view the group's explorations.
+	ExplorationGroupName *string `pulumi:"explorationGroupName"`
 	// Exploration name. Until you name the exploration, a name generated from its query is returned. The chart is named after the exploration, so you never send a chart name.
 	Name *string `pulumi:"name"`
 	// The Explore the exploration lives in. Leave it out on create to put the exploration in Telemetry's Explore. A funnel that reads only web events goes in RUM's Explore instead. Changing it moves the exploration to the other Explore. 'telemetry': Telemetry's Explore. 'rum': RUM's Explore, which reads an application's web events only.
@@ -221,6 +225,8 @@ type ExplorationState struct {
 	DateRangeTo pulumi.StringPtrInput
 	// Group this exploration belongs to. Remove the argument or set it to `"0"` to clear it from its group.
 	ExplorationGroupId pulumi.StringPtrInput
+	// Name of the group this exploration belongs to. null when it's in none, or when your role can't view the group's explorations.
+	ExplorationGroupName pulumi.StringPtrInput
 	// Exploration name. Until you name the exploration, a name generated from its query is returned. The chart is named after the exploration, so you never send a chart name.
 	Name pulumi.StringPtrInput
 	// The Explore the exploration lives in. Leave it out on create to put the exploration in Telemetry's Explore. A funnel that reads only web events goes in RUM's Explore instead. Changing it moves the exploration to the other Explore. 'telemetry': Telemetry's Explore. 'rum': RUM's Explore, which reads an application's web events only.
@@ -414,6 +420,11 @@ func (o ExplorationOutput) DateRangeTo() pulumi.StringOutput {
 // Group this exploration belongs to. Remove the argument or set it to `"0"` to clear it from its group.
 func (o ExplorationOutput) ExplorationGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Exploration) pulumi.StringPtrOutput { return v.ExplorationGroupId }).(pulumi.StringPtrOutput)
+}
+
+// Name of the group this exploration belongs to. null when it's in none, or when your role can't view the group's explorations.
+func (o ExplorationOutput) ExplorationGroupName() pulumi.StringOutput {
+	return o.ApplyT(func(v *Exploration) pulumi.StringOutput { return v.ExplorationGroupName }).(pulumi.StringOutput)
 }
 
 // Exploration name. Until you name the exploration, a name generated from its query is returned. The chart is named after the exploration, so you never send a chart name.

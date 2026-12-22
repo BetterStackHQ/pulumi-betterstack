@@ -129,6 +129,10 @@ export class Dashboard extends pulumi.CustomResource {
      */
     declare public readonly dashboardGroupId: pulumi.Output<string>;
     /**
+     * Name of the group this dashboard belongs to. null when it's in none, or when your role can't view the group's dashboards.
+     */
+    declare public /*out*/ readonly dashboardGroupName: pulumi.Output<string>;
+    /**
      * Default range start, for example now-3h. Defaults to `now-3h`.
      */
     declare public readonly dateRangeFrom: pulumi.Output<string>;
@@ -209,6 +213,7 @@ export class Dashboard extends pulumi.CustomResource {
             resourceInputs["charts"] = state?.charts;
             resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["dashboardGroupId"] = state?.dashboardGroupId;
+            resourceInputs["dashboardGroupName"] = state?.dashboardGroupName;
             resourceInputs["dateRangeFrom"] = state?.dateRangeFrom;
             resourceInputs["dateRangeTo"] = state?.dateRangeTo;
             resourceInputs["hasOverlaps"] = state?.hasOverlaps;
@@ -244,6 +249,7 @@ export class Dashboard extends pulumi.CustomResource {
             resourceInputs["variables"] = args?.variables;
             resourceInputs["charts"] = undefined /*out*/;
             resourceInputs["createdAt"] = undefined /*out*/;
+            resourceInputs["dashboardGroupName"] = undefined /*out*/;
             resourceInputs["hasOverlaps"] = undefined /*out*/;
             resourceInputs["sections"] = undefined /*out*/;
             resourceInputs["teamName"] = undefined /*out*/;
@@ -271,6 +277,10 @@ export interface DashboardState {
      * Group this dashboard belongs to. Remove the argument or set it to '0' to clear it from its group.
      */
     dashboardGroupId?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the group this dashboard belongs to. null when it's in none, or when your role can't view the group's dashboards.
+     */
+    dashboardGroupName?: pulumi.Input<string | undefined>;
     /**
      * Default range start, for example now-3h. Defaults to `now-3h`.
      */

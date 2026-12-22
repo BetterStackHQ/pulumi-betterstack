@@ -186,6 +186,20 @@ public class Application extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.applicationGroupId);
     }
     /**
+     * Name of the application group this application belongs to, or null when it&#39;s in no group.
+     * 
+     */
+    @Export(name="applicationGroupName", refs={String.class}, tree="[0]")
+    private Output<String> applicationGroupName;
+
+    /**
+     * @return Name of the application group this application belongs to, or null when it&#39;s in no group.
+     * 
+     */
+    public Output<String> applicationGroupName() {
+        return this.applicationGroupName;
+    }
+    /**
      * The path from your repository&#39;s root to the deployed source code, such as `apps/backend/`. A stack frame&#39;s path under `codeMappingStackRoot` is looked up under this path in the linked repository.
      * 
      */

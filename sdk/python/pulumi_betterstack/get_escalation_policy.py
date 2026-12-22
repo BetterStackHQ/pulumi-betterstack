@@ -27,10 +27,13 @@ class GetEscalationPolicyResult:
     """
     A collection of values returned by getEscalationPolicy.
     """
-    def __init__(__self__, escalation_policy_group_id=None, fallback_escalation_policy_id=None, id=None, incident_token=None, name=None, repeat_count=None, repeat_delay=None, steps=None, team_id=None, team_name=None):
+    def __init__(__self__, escalation_policy_group_id=None, escalation_policy_group_name=None, fallback_escalation_policy_id=None, id=None, incident_token=None, name=None, repeat_count=None, repeat_delay=None, steps=None, team_id=None, team_name=None):
         if escalation_policy_group_id and not isinstance(escalation_policy_group_id, str):
             raise TypeError("Expected argument 'escalation_policy_group_id' to be a str")
         pulumi.set(__self__, "escalation_policy_group_id", escalation_policy_group_id)
+        if escalation_policy_group_name and not isinstance(escalation_policy_group_name, str):
+            raise TypeError("Expected argument 'escalation_policy_group_name' to be a str")
+        pulumi.set(__self__, "escalation_policy_group_name", escalation_policy_group_name)
         if fallback_escalation_policy_id and not isinstance(fallback_escalation_policy_id, str):
             raise TypeError("Expected argument 'fallback_escalation_policy_id' to be a str")
         pulumi.set(__self__, "fallback_escalation_policy_id", fallback_escalation_policy_id)
@@ -63,6 +66,11 @@ class GetEscalationPolicyResult:
     @pulumi.getter(name="escalationPolicyGroupId")
     def escalation_policy_group_id(self) -> _builtins.str:
         return pulumi.get(self, "escalation_policy_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="escalationPolicyGroupName")
+    def escalation_policy_group_name(self) -> _builtins.str:
+        return pulumi.get(self, "escalation_policy_group_name")
 
     @_builtins.property
     @pulumi.getter(name="fallbackEscalationPolicyId")
@@ -117,6 +125,7 @@ class AwaitableGetEscalationPolicyResult(GetEscalationPolicyResult):
             yield self
         return GetEscalationPolicyResult(
             escalation_policy_group_id=self.escalation_policy_group_id,
+            escalation_policy_group_name=self.escalation_policy_group_name,
             fallback_escalation_policy_id=self.fallback_escalation_policy_id,
             id=self.id,
             incident_token=self.incident_token,
@@ -155,6 +164,7 @@ def get_escalation_policy(id: Optional[_builtins.str] = None,
 
     return AwaitableGetEscalationPolicyResult(
         escalation_policy_group_id=pulumi.get(__ret__, 'escalation_policy_group_id'),
+        escalation_policy_group_name=pulumi.get(__ret__, 'escalation_policy_group_name'),
         fallback_escalation_policy_id=pulumi.get(__ret__, 'fallback_escalation_policy_id'),
         id=pulumi.get(__ret__, 'id'),
         incident_token=pulumi.get(__ret__, 'incident_token'),
@@ -190,6 +200,7 @@ def get_escalation_policy_output(id: pulumi.Input[Optional[Optional[_builtins.st
     __ret__ = pulumi.runtime.invoke_output('betterstack:index/getEscalationPolicy:getEscalationPolicy', __args__, opts=opts, typ=GetEscalationPolicyResult)
     return __ret__.apply(lambda __response__: GetEscalationPolicyResult(
         escalation_policy_group_id=pulumi.get(__response__, 'escalation_policy_group_id'),
+        escalation_policy_group_name=pulumi.get(__response__, 'escalation_policy_group_name'),
         fallback_escalation_policy_id=pulumi.get(__response__, 'fallback_escalation_policy_id'),
         id=pulumi.get(__response__, 'id'),
         incident_token=pulumi.get(__response__, 'incident_token'),

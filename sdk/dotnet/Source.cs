@@ -252,6 +252,12 @@ namespace Pulumi.BetterStack
         public Output<string?> SourceGroupId { get; private set; } = null!;
 
         /// <summary>
+        /// Name of the source group this source belongs to, or null when it's in no group.
+        /// </summary>
+        [Output("sourceGroupName")]
+        public Output<string> SourceGroupName { get; private set; } = null!;
+
+        /// <summary>
         /// Kinds of data the source holds, such as 'logs', 'spans', 'metrics', 'exceptions' or 'web_events', sorted by name.
         /// </summary>
         [Output("sourceTypes")]
@@ -786,6 +792,12 @@ namespace Pulumi.BetterStack
         /// </summary>
         [Input("sourceGroupId")]
         public Input<string>? SourceGroupId { get; set; }
+
+        /// <summary>
+        /// Name of the source group this source belongs to, or null when it's in no group.
+        /// </summary>
+        [Input("sourceGroupName")]
+        public Input<string>? SourceGroupName { get; set; }
 
         [Input("sourceTypes")]
         private InputList<string>? _sourceTypes;

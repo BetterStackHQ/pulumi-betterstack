@@ -34,6 +34,7 @@ func (d *EscalationPolicyDataSource) Schema(ctx context.Context, req datasource.
 		Attributes: map[string]schema.Attribute{
 			"id":                            schema.StringAttribute{Optional: true, Computed: true, Description: "Look up by id, or by name."},
 			"escalation_policy_group_id":    schema.StringAttribute{Computed: true, Description: "The ID of the escalation policy group this policy is in, or null when it's in none.", MarkdownDescription: "The ID of the escalation policy group this policy is in, or `null` when it's in none."},
+			"escalation_policy_group_name":  schema.StringAttribute{Computed: true, Description: "Name of the escalation policy group this policy is in. null when it's in none, or when your role can't view the group.", MarkdownDescription: "Name of the escalation policy group this policy is in. `null` when it's in none, or when your role can't view the group."},
 			"fallback_escalation_policy_id": schema.StringAttribute{Computed: true, Description: "Escalation policy to escalate to after these steps and repeats run out. Must belong to the same organization."},
 			"incident_token":                schema.StringAttribute{Computed: true, Description: "The secret token in the link to the policy's incident report form, used to open incidents on this policy.", Sensitive: true},
 			"name":                          schema.StringAttribute{Optional: true, Computed: true, Description: "Policy name."},

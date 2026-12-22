@@ -200,6 +200,20 @@ public class Exploration extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.explorationGroupId);
     }
     /**
+     * Name of the group this exploration belongs to. null when it&#39;s in none, or when your role can&#39;t view the group&#39;s explorations.
+     * 
+     */
+    @Export(name="explorationGroupName", refs={String.class}, tree="[0]")
+    private Output<String> explorationGroupName;
+
+    /**
+     * @return Name of the group this exploration belongs to. null when it&#39;s in none, or when your role can&#39;t view the group&#39;s explorations.
+     * 
+     */
+    public Output<String> explorationGroupName() {
+        return this.explorationGroupName;
+    }
+    /**
      * Exploration name. Until you name the exploration, a name generated from its query is returned. The chart is named after the exploration, so you never send a chart name.
      * 
      */

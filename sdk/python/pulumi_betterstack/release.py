@@ -91,6 +91,7 @@ class ReleaseArgs:
 class _ReleaseState:
     def __init__(__self__, *,
                  application_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 application_name: pulumi.Input[Optional[_builtins.str]] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  environment: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  environments: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -104,6 +105,7 @@ class _ReleaseState:
         Input properties used for looking up and filtering Release resources.
 
         :param pulumi.Input[_builtins.str] application_id: IDs of the applications to register this release on. For a connected application, the release is registered on the application it's connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.
+        :param pulumi.Input[_builtins.str] application_name: Name of the application this release belongs to. null when you can view errors but not applications.
         :param pulumi.Input[_builtins.str] created_at: When the release was created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] environment: Environments this release was deployed to. A single string is accepted too. Added to any environments the release already has. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] environments: Environments this release was deployed to. Registering only a version, without 'applications', adds the environment to that version's release on every application that has one.
@@ -116,6 +118,8 @@ class _ReleaseState:
         """
         if application_id is not None:
             pulumi.set(__self__, "application_id", application_id)
+        if application_name is not None:
+            pulumi.set(__self__, "application_name", application_name)
         if created_at is not None:
             pulumi.set(__self__, "created_at", created_at)
         if environment is not None:
@@ -146,6 +150,18 @@ class _ReleaseState:
     @application_id.setter
     def application_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="applicationName")
+    def application_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name of the application this release belongs to. null when you can view errors but not applications.
+        """
+        return pulumi.get(self, "application_name")
+
+    @application_name.setter
+    def application_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "application_name", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -418,6 +434,7 @@ class Release(pulumi.CustomResource):
             if version is None and not opts.urn:
                 raise TypeError("Missing required property 'version'")
             __props__.__dict__["version"] = version
+            __props__.__dict__["application_name"] = None
             __props__.__dict__["created_at"] = None
             __props__.__dict__["environments"] = None
             __props__.__dict__["first_seen_at"] = None
@@ -435,6 +452,7 @@ class Release(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             application_id: pulumi.Input[Optional[_builtins.str]] = None,
+            application_name: pulumi.Input[Optional[_builtins.str]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             environment: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             environments: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -452,6 +470,7 @@ class Release(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] application_id: IDs of the applications to register this release on. For a connected application, the release is registered on the application it's connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.
+        :param pulumi.Input[_builtins.str] application_name: Name of the application this release belongs to. null when you can view errors but not applications.
         :param pulumi.Input[_builtins.str] created_at: When the release was created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] environment: Environments this release was deployed to. A single string is accepted too. Added to any environments the release already has. Better Stack never returns it, so Pulumi keeps the value you set.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] environments: Environments this release was deployed to. Registering only a version, without 'applications', adds the environment to that version's release on every application that has one.
@@ -467,6 +486,7 @@ class Release(pulumi.CustomResource):
         __props__ = _ReleaseState.__new__(_ReleaseState)
 
         __props__.__dict__["application_id"] = application_id
+        __props__.__dict__["application_name"] = application_name
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["environment"] = environment
         __props__.__dict__["environments"] = environments
@@ -482,6 +502,7 @@ class Release(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             application_id: pulumi.Input[Optional[_builtins.str]] = None,
+            application_name: pulumi.Input[Optional[_builtins.str]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             environment: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             environments: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -493,6 +514,7 @@ class Release(pulumi.CustomResource):
             version: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["applicationId"] = application_id
+        __props__["applicationName"] = application_name
         __props__["createdAt"] = created_at
         __props__["environment"] = environment
         __props__["environments"] = environments
@@ -511,6 +533,14 @@ class Release(pulumi.CustomResource):
         IDs of the applications to register this release on. For a connected application, the release is registered on the application it's connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.
         """
         return pulumi.get(self, "application_id")
+
+    @_builtins.property
+    @pulumi.getter(name="applicationName")
+    def application_name(self) -> pulumi.Output[_builtins.str]:
+        """
+        Name of the application this release belongs to. null when you can view errors but not applications.
+        """
+        return pulumi.get(self, "application_name")
 
     @_builtins.property
     @pulumi.getter(name="createdAt")

@@ -161,6 +161,7 @@ class _SeverityState:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  push: pulumi.Input[Optional[_builtins.bool]] = None,
                  severity_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 severity_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                  sms: pulumi.Input[Optional[_builtins.bool]] = None,
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  team_name: pulumi.Input[Optional[_builtins.str]] = None):
@@ -173,6 +174,7 @@ class _SeverityState:
         :param pulumi.Input[_builtins.str] name: The severity's name, unique within the team, ignoring case.
         :param pulumi.Input[_builtins.bool] push: Whether escalation policy steps with this severity alert people by push notification. Each person can override this in their own notification settings. Defaults to true.
         :param pulumi.Input[_builtins.str] severity_group_id: The ID of the severity group this severity belongs to, or null when it's in none. Get the ID via [List severity groups](https://betterstack.com/docs/uptime/api/list-all-existing-severity-groups/). Remove the argument to clear it from its group.
+        :param pulumi.Input[_builtins.str] severity_group_name: Name of the severity group this severity belongs to. null when it's in none, or when your role can't view the group.
         :param pulumi.Input[_builtins.bool] sms: Whether escalation policy steps with this severity alert people by SMS. Each person can override this in their own notification settings. Defaults to false.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this severity, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns this severity.
@@ -189,6 +191,8 @@ class _SeverityState:
             pulumi.set(__self__, "push", push)
         if severity_group_id is not None:
             pulumi.set(__self__, "severity_group_id", severity_group_id)
+        if severity_group_name is not None:
+            pulumi.set(__self__, "severity_group_name", severity_group_name)
         if sms is not None:
             pulumi.set(__self__, "sms", sms)
         if team_id is not None:
@@ -267,6 +271,18 @@ class _SeverityState:
     @severity_group_id.setter
     def severity_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "severity_group_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="severityGroupName")
+    def severity_group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name of the severity group this severity belongs to. null when it's in none, or when your role can't view the group.
+        """
+        return pulumi.get(self, "severity_group_name")
+
+    @severity_group_name.setter
+    def severity_group_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "severity_group_name", value)
 
     @_builtins.property
     @pulumi.getter
@@ -457,6 +473,7 @@ class Severity(pulumi.CustomResource):
             __props__.__dict__["severity_group_id"] = severity_group_id
             __props__.__dict__["sms"] = sms
             __props__.__dict__["team_id"] = team_id
+            __props__.__dict__["severity_group_name"] = None
             __props__.__dict__["team_name"] = None
         super(Severity, __self__).__init__(
             'betterstack:index/severity:Severity',
@@ -474,6 +491,7 @@ class Severity(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             push: pulumi.Input[Optional[_builtins.bool]] = None,
             severity_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            severity_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             sms: pulumi.Input[Optional[_builtins.bool]] = None,
             team_id: pulumi.Input[Optional[_builtins.str]] = None,
             team_name: pulumi.Input[Optional[_builtins.str]] = None) -> 'Severity':
@@ -490,6 +508,7 @@ class Severity(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: The severity's name, unique within the team, ignoring case.
         :param pulumi.Input[_builtins.bool] push: Whether escalation policy steps with this severity alert people by push notification. Each person can override this in their own notification settings. Defaults to true.
         :param pulumi.Input[_builtins.str] severity_group_id: The ID of the severity group this severity belongs to, or null when it's in none. Get the ID via [List severity groups](https://betterstack.com/docs/uptime/api/list-all-existing-severity-groups/). Remove the argument to clear it from its group.
+        :param pulumi.Input[_builtins.str] severity_group_name: Name of the severity group this severity belongs to. null when it's in none, or when your role can't view the group.
         :param pulumi.Input[_builtins.bool] sms: Whether escalation policy steps with this severity alert people by SMS. Each person can override this in their own notification settings. Defaults to false.
         :param pulumi.Input[_builtins.str] team_id: Team that owns this severity, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
         :param pulumi.Input[_builtins.str] team_name: Name of the team that owns this severity.
@@ -504,6 +523,7 @@ class Severity(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["push"] = push
         __props__.__dict__["severity_group_id"] = severity_group_id
+        __props__.__dict__["severity_group_name"] = severity_group_name
         __props__.__dict__["sms"] = sms
         __props__.__dict__["team_id"] = team_id
         __props__.__dict__["team_name"] = team_name
@@ -518,6 +538,7 @@ class Severity(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             push: pulumi.Input[Optional[_builtins.bool]] = None,
             severity_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            severity_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             sms: pulumi.Input[Optional[_builtins.bool]] = None,
             team_id: pulumi.Input[Optional[_builtins.str]] = None,
             team_name: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
@@ -528,6 +549,7 @@ class Severity(pulumi.CustomResource):
         __props__["name"] = name
         __props__["push"] = push
         __props__["severityGroupId"] = severity_group_id
+        __props__["severityGroupName"] = severity_group_name
         __props__["sms"] = sms
         __props__["teamId"] = team_id
         __props__["teamName"] = team_name
@@ -580,6 +602,14 @@ class Severity(pulumi.CustomResource):
         The ID of the severity group this severity belongs to, or null when it's in none. Get the ID via [List severity groups](https://betterstack.com/docs/uptime/api/list-all-existing-severity-groups/). Remove the argument to clear it from its group.
         """
         return pulumi.get(self, "severity_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="severityGroupName")
+    def severity_group_name(self) -> pulumi.Output[_builtins.str]:
+        """
+        Name of the severity group this severity belongs to. null when it's in none, or when your role can't view the group.
+        """
+        return pulumi.get(self, "severity_group_name")
 
     @_builtins.property
     @pulumi.getter

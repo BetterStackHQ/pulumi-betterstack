@@ -100,6 +100,8 @@ type Severity struct {
 	Push pulumi.BoolOutput `pulumi:"push"`
 	// The ID of the severity group this severity belongs to, or null when it's in none. Get the ID via [List severity groups](https://betterstack.com/docs/uptime/api/list-all-existing-severity-groups/). Remove the argument to clear it from its group.
 	SeverityGroupId pulumi.StringPtrOutput `pulumi:"severityGroupId"`
+	// Name of the severity group this severity belongs to. null when it's in none, or when your role can't view the group.
+	SeverityGroupName pulumi.StringOutput `pulumi:"severityGroupName"`
 	// Whether escalation policy steps with this severity alert people by SMS. Each person can override this in their own notification settings. Defaults to false.
 	Sms pulumi.BoolOutput `pulumi:"sms"`
 	// Team that owns this severity, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
@@ -153,6 +155,8 @@ type severityState struct {
 	Push *bool `pulumi:"push"`
 	// The ID of the severity group this severity belongs to, or null when it's in none. Get the ID via [List severity groups](https://betterstack.com/docs/uptime/api/list-all-existing-severity-groups/). Remove the argument to clear it from its group.
 	SeverityGroupId *string `pulumi:"severityGroupId"`
+	// Name of the severity group this severity belongs to. null when it's in none, or when your role can't view the group.
+	SeverityGroupName *string `pulumi:"severityGroupName"`
 	// Whether escalation policy steps with this severity alert people by SMS. Each person can override this in their own notification settings. Defaults to false.
 	Sms *bool `pulumi:"sms"`
 	// Team that owns this severity, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
@@ -174,6 +178,8 @@ type SeverityState struct {
 	Push pulumi.BoolPtrInput
 	// The ID of the severity group this severity belongs to, or null when it's in none. Get the ID via [List severity groups](https://betterstack.com/docs/uptime/api/list-all-existing-severity-groups/). Remove the argument to clear it from its group.
 	SeverityGroupId pulumi.StringPtrInput
+	// Name of the severity group this severity belongs to. null when it's in none, or when your role can't view the group.
+	SeverityGroupName pulumi.StringPtrInput
 	// Whether escalation policy steps with this severity alert people by SMS. Each person can override this in their own notification settings. Defaults to false.
 	Sms pulumi.BoolPtrInput
 	// Team that owns this severity, such as 't123'. Defaults to the provider's `teamId`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
@@ -346,6 +352,11 @@ func (o SeverityOutput) Push() pulumi.BoolOutput {
 // The ID of the severity group this severity belongs to, or null when it's in none. Get the ID via [List severity groups](https://betterstack.com/docs/uptime/api/list-all-existing-severity-groups/). Remove the argument to clear it from its group.
 func (o SeverityOutput) SeverityGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Severity) pulumi.StringPtrOutput { return v.SeverityGroupId }).(pulumi.StringPtrOutput)
+}
+
+// Name of the severity group this severity belongs to. null when it's in none, or when your role can't view the group.
+func (o SeverityOutput) SeverityGroupName() pulumi.StringOutput {
+	return o.ApplyT(func(v *Severity) pulumi.StringOutput { return v.SeverityGroupName }).(pulumi.StringOutput)
 }
 
 // Whether escalation policy steps with this severity alert people by SMS. Each person can override this in their own notification settings. Defaults to false.

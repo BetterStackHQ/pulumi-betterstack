@@ -27,7 +27,7 @@ class GetAlertResult:
     """
     A collection of values returned by getAlert.
     """
-    def __init__(__self__, additional_conditions=None, aggregation_interval=None, alert_type=None, anomaly_sensitivity=None, anomaly_training_range_days=None, anomaly_trigger=None, call=None, chart_id=None, check_period=None, confirmation_period=None, created_at=None, critical_alert=None, dashboard_id=None, email=None, escalation_target=None, exploration_id=None, id=None, incident_cause=None, incident_name=None, incident_per_series=None, metadata=None, name=None, on_missing_data=None, operator=None, paused=None, paused_reason=None, push=None, query_period=None, recovery_period=None, series_names=None, series_names_except=None, shown_interval=None, sms=None, source_mode=None, source_platforms=None, source_variable=None, string_value=None, team_id=None, updated_at=None, url=None, value=None, variable_values=None):
+    def __init__(__self__, additional_conditions=None, aggregation_interval=None, alert_type=None, anomaly_sensitivity=None, anomaly_training_range_days=None, anomaly_trigger=None, call=None, chart_id=None, chart_name=None, check_period=None, confirmation_period=None, created_at=None, critical_alert=None, dashboard_id=None, dashboard_name=None, email=None, escalation_target=None, exploration_id=None, exploration_name=None, id=None, incident_cause=None, incident_name=None, incident_per_series=None, metadata=None, name=None, on_missing_data=None, operator=None, paused=None, paused_reason=None, push=None, query_period=None, recovery_period=None, series_names=None, series_names_except=None, shown_interval=None, sms=None, source_mode=None, source_platforms=None, source_variable=None, string_value=None, team_id=None, updated_at=None, url=None, value=None, variable_values=None):
         if additional_conditions and not isinstance(additional_conditions, list):
             raise TypeError("Expected argument 'additional_conditions' to be a list")
         pulumi.set(__self__, "additional_conditions", additional_conditions)
@@ -52,6 +52,9 @@ class GetAlertResult:
         if chart_id and not isinstance(chart_id, str):
             raise TypeError("Expected argument 'chart_id' to be a str")
         pulumi.set(__self__, "chart_id", chart_id)
+        if chart_name and not isinstance(chart_name, str):
+            raise TypeError("Expected argument 'chart_name' to be a str")
+        pulumi.set(__self__, "chart_name", chart_name)
         if check_period and not isinstance(check_period, int):
             raise TypeError("Expected argument 'check_period' to be a int")
         pulumi.set(__self__, "check_period", check_period)
@@ -67,6 +70,9 @@ class GetAlertResult:
         if dashboard_id and not isinstance(dashboard_id, str):
             raise TypeError("Expected argument 'dashboard_id' to be a str")
         pulumi.set(__self__, "dashboard_id", dashboard_id)
+        if dashboard_name and not isinstance(dashboard_name, str):
+            raise TypeError("Expected argument 'dashboard_name' to be a str")
+        pulumi.set(__self__, "dashboard_name", dashboard_name)
         if email and not isinstance(email, bool):
             raise TypeError("Expected argument 'email' to be a bool")
         pulumi.set(__self__, "email", email)
@@ -76,6 +82,9 @@ class GetAlertResult:
         if exploration_id and not isinstance(exploration_id, str):
             raise TypeError("Expected argument 'exploration_id' to be a str")
         pulumi.set(__self__, "exploration_id", exploration_id)
+        if exploration_name and not isinstance(exploration_name, str):
+            raise TypeError("Expected argument 'exploration_name' to be a str")
+        pulumi.set(__self__, "exploration_name", exploration_name)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -196,6 +205,11 @@ class GetAlertResult:
         return pulumi.get(self, "chart_id")
 
     @_builtins.property
+    @pulumi.getter(name="chartName")
+    def chart_name(self) -> _builtins.str:
+        return pulumi.get(self, "chart_name")
+
+    @_builtins.property
     @pulumi.getter(name="checkPeriod")
     def check_period(self) -> _builtins.int:
         return pulumi.get(self, "check_period")
@@ -221,6 +235,11 @@ class GetAlertResult:
         return pulumi.get(self, "dashboard_id")
 
     @_builtins.property
+    @pulumi.getter(name="dashboardName")
+    def dashboard_name(self) -> _builtins.str:
+        return pulumi.get(self, "dashboard_name")
+
+    @_builtins.property
     @pulumi.getter
     def email(self) -> _builtins.bool:
         return pulumi.get(self, "email")
@@ -234,6 +253,11 @@ class GetAlertResult:
     @pulumi.getter(name="explorationId")
     def exploration_id(self) -> _builtins.str:
         return pulumi.get(self, "exploration_id")
+
+    @_builtins.property
+    @pulumi.getter(name="explorationName")
+    def exploration_name(self) -> _builtins.str:
+        return pulumi.get(self, "exploration_name")
 
     @_builtins.property
     @pulumi.getter
@@ -380,14 +404,17 @@ class AwaitableGetAlertResult(GetAlertResult):
             anomaly_trigger=self.anomaly_trigger,
             call=self.call,
             chart_id=self.chart_id,
+            chart_name=self.chart_name,
             check_period=self.check_period,
             confirmation_period=self.confirmation_period,
             created_at=self.created_at,
             critical_alert=self.critical_alert,
             dashboard_id=self.dashboard_id,
+            dashboard_name=self.dashboard_name,
             email=self.email,
             escalation_target=self.escalation_target,
             exploration_id=self.exploration_id,
+            exploration_name=self.exploration_name,
             id=self.id,
             incident_cause=self.incident_cause,
             incident_name=self.incident_name,
@@ -456,14 +483,17 @@ def get_alert(chart_id: Optional[_builtins.str] = None,
         anomaly_trigger=pulumi.get(__ret__, 'anomaly_trigger'),
         call=pulumi.get(__ret__, 'call'),
         chart_id=pulumi.get(__ret__, 'chart_id'),
+        chart_name=pulumi.get(__ret__, 'chart_name'),
         check_period=pulumi.get(__ret__, 'check_period'),
         confirmation_period=pulumi.get(__ret__, 'confirmation_period'),
         created_at=pulumi.get(__ret__, 'created_at'),
         critical_alert=pulumi.get(__ret__, 'critical_alert'),
         dashboard_id=pulumi.get(__ret__, 'dashboard_id'),
+        dashboard_name=pulumi.get(__ret__, 'dashboard_name'),
         email=pulumi.get(__ret__, 'email'),
         escalation_target=pulumi.get(__ret__, 'escalation_target'),
         exploration_id=pulumi.get(__ret__, 'exploration_id'),
+        exploration_name=pulumi.get(__ret__, 'exploration_name'),
         id=pulumi.get(__ret__, 'id'),
         incident_cause=pulumi.get(__ret__, 'incident_cause'),
         incident_name=pulumi.get(__ret__, 'incident_name'),
@@ -529,14 +559,17 @@ def get_alert_output(chart_id: pulumi.Input[Optional[Optional[_builtins.str]]] =
         anomaly_trigger=pulumi.get(__response__, 'anomaly_trigger'),
         call=pulumi.get(__response__, 'call'),
         chart_id=pulumi.get(__response__, 'chart_id'),
+        chart_name=pulumi.get(__response__, 'chart_name'),
         check_period=pulumi.get(__response__, 'check_period'),
         confirmation_period=pulumi.get(__response__, 'confirmation_period'),
         created_at=pulumi.get(__response__, 'created_at'),
         critical_alert=pulumi.get(__response__, 'critical_alert'),
         dashboard_id=pulumi.get(__response__, 'dashboard_id'),
+        dashboard_name=pulumi.get(__response__, 'dashboard_name'),
         email=pulumi.get(__response__, 'email'),
         escalation_target=pulumi.get(__response__, 'escalation_target'),
         exploration_id=pulumi.get(__response__, 'exploration_id'),
+        exploration_name=pulumi.get(__response__, 'exploration_name'),
         id=pulumi.get(__response__, 'id'),
         incident_cause=pulumi.get(__response__, 'incident_cause'),
         incident_name=pulumi.get(__response__, 'incident_name'),

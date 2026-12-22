@@ -126,6 +126,12 @@ namespace Pulumi.BetterStack
         public Output<string?> ExplorationGroupId { get; private set; } = null!;
 
         /// <summary>
+        /// Name of the group this exploration belongs to. null when it's in none, or when your role can't view the group's explorations.
+        /// </summary>
+        [Output("explorationGroupName")]
+        public Output<string> ExplorationGroupName { get; private set; } = null!;
+
+        /// <summary>
         /// Exploration name. Until you name the exploration, a name generated from its query is returned. The chart is named after the exploration, so you never send a chart name.
         /// </summary>
         [Output("name")]
@@ -347,6 +353,12 @@ namespace Pulumi.BetterStack
         /// </summary>
         [Input("explorationGroupId")]
         public Input<string>? ExplorationGroupId { get; set; }
+
+        /// <summary>
+        /// Name of the group this exploration belongs to. null when it's in none, or when your role can't view the group's explorations.
+        /// </summary>
+        [Input("explorationGroupName")]
+        public Input<string>? ExplorationGroupName { get; set; }
 
         /// <summary>
         /// Exploration name. Until you name the exploration, a name generated from its query is returned. The chart is named after the exploration, so you never send a chart name.

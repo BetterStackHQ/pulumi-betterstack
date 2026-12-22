@@ -122,6 +122,9 @@ Configure exactly one of these: `dashboard_id` with `chart_id`, or `exploration_
 ### Read-Only
 
 - `id` (String) The ID of this alert.
+- `dashboard_name` (String) Name of the dashboard this alert's chart is on. `null` for an alert on an exploration, or when your role can't view the dashboard.
+- `chart_name` (String) Name of the chart this alert watches. Until you name the chart, a name generated from its query is returned. `null` for an alert on an exploration, or when your role can't view the dashboard.
+- `exploration_name` (String) Name of the exploration this alert watches. Until you name the exploration, a name generated from its query is returned. `null` for an alert on a dashboard chart, or when your role can't view the exploration.
 - `paused_reason` (String) Why the alert is paused. `Manually paused` for an alert paused by hand, or a sentence that says why Better Stack paused it. `null` when the alert isn't paused.
 - `created_at` (String (RFC 3339)) When the alert was created.
 - `updated_at` (String (RFC 3339)) When the alert was last updated.

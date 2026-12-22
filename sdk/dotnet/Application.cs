@@ -113,6 +113,12 @@ namespace Pulumi.BetterStack
         public Output<string?> ApplicationGroupId { get; private set; } = null!;
 
         /// <summary>
+        /// Name of the application group this application belongs to, or null when it's in no group.
+        /// </summary>
+        [Output("applicationGroupName")]
+        public Output<string> ApplicationGroupName { get; private set; } = null!;
+
+        /// <summary>
         /// The path from your repository's root to the deployed source code, such as `apps/backend/`. A stack frame's path under `CodeMappingStackRoot` is looked up under this path in the linked repository.
         /// </summary>
         [Output("codeMappingSourceRoot")]
@@ -532,6 +538,12 @@ namespace Pulumi.BetterStack
         /// </summary>
         [Input("applicationGroupId")]
         public Input<string>? ApplicationGroupId { get; set; }
+
+        /// <summary>
+        /// Name of the application group this application belongs to, or null when it's in no group.
+        /// </summary>
+        [Input("applicationGroupName")]
+        public Input<string>? ApplicationGroupName { get; set; }
 
         /// <summary>
         /// The path from your repository's root to the deployed source code, such as `apps/backend/`. A stack frame's path under `CodeMappingStackRoot` is looked up under this path in the linked repository.

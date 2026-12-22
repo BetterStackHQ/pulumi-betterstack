@@ -132,6 +132,12 @@ namespace Pulumi.BetterStack
         public Output<string?> ChartId { get; private set; } = null!;
 
         /// <summary>
+        /// Name of the chart this alert watches. Until you name the chart, a name generated from its query is returned. null for an alert on an exploration, or when your role can't view the dashboard.
+        /// </summary>
+        [Output("chartName")]
+        public Output<string> ChartName { get; private set; } = null!;
+
+        /// <summary>
         /// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. A create that leaves it out checks every `AggregationInterval`, or on a tail chart at an interval that grows with `QueryPeriod`.
         /// </summary>
         [Output("checkPeriod")]
@@ -162,6 +168,12 @@ namespace Pulumi.BetterStack
         public Output<string?> DashboardId { get; private set; } = null!;
 
         /// <summary>
+        /// Name of the dashboard this alert's chart is on. null for an alert on an exploration, or when your role can't view the dashboard.
+        /// </summary>
+        [Output("dashboardName")]
+        public Output<string> DashboardName { get; private set; } = null!;
+
+        /// <summary>
         /// Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         /// </summary>
         [Output("email")]
@@ -178,6 +190,12 @@ namespace Pulumi.BetterStack
         /// </summary>
         [Output("explorationId")]
         public Output<string?> ExplorationId { get; private set; } = null!;
+
+        /// <summary>
+        /// Name of the exploration this alert watches. Until you name the exploration, a name generated from its query is returned. null for an alert on a dashboard chart, or when your role can't view the exploration.
+        /// </summary>
+        [Output("explorationName")]
+        public Output<string> ExplorationName { get; private set; } = null!;
 
         /// <summary>
         /// A custom description for the incidents the alert starts, in Markdown, or null when none is set. Accepts the same template variables as `IncidentName`, such as `{{current_value}}` and `{{threshold_value}}`.
@@ -697,6 +715,12 @@ namespace Pulumi.BetterStack
         public Input<string>? ChartId { get; set; }
 
         /// <summary>
+        /// Name of the chart this alert watches. Until you name the chart, a name generated from its query is returned. null for an alert on an exploration, or when your role can't view the dashboard.
+        /// </summary>
+        [Input("chartName")]
+        public Input<string>? ChartName { get; set; }
+
+        /// <summary>
         /// How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. A create that leaves it out checks every `AggregationInterval`, or on a tail chart at an interval that grows with `QueryPeriod`.
         /// </summary>
         [Input("checkPeriod")]
@@ -727,6 +751,12 @@ namespace Pulumi.BetterStack
         public Input<string>? DashboardId { get; set; }
 
         /// <summary>
+        /// Name of the dashboard this alert's chart is on. null for an alert on an exploration, or when your role can't view the dashboard.
+        /// </summary>
+        [Input("dashboardName")]
+        public Input<string>? DashboardName { get; set; }
+
+        /// <summary>
         /// Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.
         /// </summary>
         [Input("email")]
@@ -743,6 +773,12 @@ namespace Pulumi.BetterStack
         /// </summary>
         [Input("explorationId")]
         public Input<string>? ExplorationId { get; set; }
+
+        /// <summary>
+        /// Name of the exploration this alert watches. Until you name the exploration, a name generated from its query is returned. null for an alert on a dashboard chart, or when your role can't view the exploration.
+        /// </summary>
+        [Input("explorationName")]
+        public Input<string>? ExplorationName { get; set; }
 
         /// <summary>
         /// A custom description for the incidents the alert starts, in Markdown, or null when none is set. Accepts the same template variables as `IncidentName`, such as `{{current_value}}` and `{{threshold_value}}`.

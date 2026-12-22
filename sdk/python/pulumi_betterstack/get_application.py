@@ -27,13 +27,16 @@ class GetApplicationResult:
     """
     A collection of values returned by getApplication.
     """
-    def __init__(__self__, ai_prompt_template=None, application_group_id=None, code_mapping_source_root=None, code_mapping_stack_root=None, correlate_with_source_id=None, created_at=None, custom_bucket=None, data_region=None, deletion_protection=None, dsn=None, errors_retention=None, github_repository_name=None, gitlab_repository_name=None, id=None, ingesting_host=None, ingesting_paused=None, js_tag_configuration=None, js_tag_own_domain_status=None, js_tag_token=None, name=None, parent_source_id=None, platform=None, query_collections=None, replays_retention=None, source_types=None, spike_protection_baseline_multiplier=None, table_name=None, team_id=None, team_name=None, token=None, updated_at=None, vrl_transformation_exceptions=None, vrl_transformation_logs=None, vrl_transformation_replays=None, vrl_transformation_spans=None, vrl_transformation_web_events=None, web_events_retention=None):
+    def __init__(__self__, ai_prompt_template=None, application_group_id=None, application_group_name=None, code_mapping_source_root=None, code_mapping_stack_root=None, correlate_with_source_id=None, created_at=None, custom_bucket=None, data_region=None, deletion_protection=None, dsn=None, errors_retention=None, github_repository_name=None, gitlab_repository_name=None, id=None, ingesting_host=None, ingesting_paused=None, js_tag_configuration=None, js_tag_own_domain_status=None, js_tag_token=None, name=None, parent_source_id=None, platform=None, query_collections=None, replays_retention=None, source_types=None, spike_protection_baseline_multiplier=None, table_name=None, team_id=None, team_name=None, token=None, updated_at=None, vrl_transformation_exceptions=None, vrl_transformation_logs=None, vrl_transformation_replays=None, vrl_transformation_spans=None, vrl_transformation_web_events=None, web_events_retention=None):
         if ai_prompt_template and not isinstance(ai_prompt_template, str):
             raise TypeError("Expected argument 'ai_prompt_template' to be a str")
         pulumi.set(__self__, "ai_prompt_template", ai_prompt_template)
         if application_group_id and not isinstance(application_group_id, str):
             raise TypeError("Expected argument 'application_group_id' to be a str")
         pulumi.set(__self__, "application_group_id", application_group_id)
+        if application_group_name and not isinstance(application_group_name, str):
+            raise TypeError("Expected argument 'application_group_name' to be a str")
+        pulumi.set(__self__, "application_group_name", application_group_name)
         if code_mapping_source_root and not isinstance(code_mapping_source_root, str):
             raise TypeError("Expected argument 'code_mapping_source_root' to be a str")
         pulumi.set(__self__, "code_mapping_source_root", code_mapping_source_root)
@@ -149,6 +152,11 @@ class GetApplicationResult:
     @pulumi.getter(name="applicationGroupId")
     def application_group_id(self) -> _builtins.str:
         return pulumi.get(self, "application_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="applicationGroupName")
+    def application_group_name(self) -> _builtins.str:
+        return pulumi.get(self, "application_group_name")
 
     @_builtins.property
     @pulumi.getter(name="codeMappingSourceRoot")
@@ -334,6 +342,7 @@ class AwaitableGetApplicationResult(GetApplicationResult):
         return GetApplicationResult(
             ai_prompt_template=self.ai_prompt_template,
             application_group_id=self.application_group_id,
+            application_group_name=self.application_group_name,
             code_mapping_source_root=self.code_mapping_source_root,
             code_mapping_stack_root=self.code_mapping_stack_root,
             correlate_with_source_id=self.correlate_with_source_id,
@@ -403,6 +412,7 @@ def get_application(id: Optional[_builtins.str] = None,
     return AwaitableGetApplicationResult(
         ai_prompt_template=pulumi.get(__ret__, 'ai_prompt_template'),
         application_group_id=pulumi.get(__ret__, 'application_group_id'),
+        application_group_name=pulumi.get(__ret__, 'application_group_name'),
         code_mapping_source_root=pulumi.get(__ret__, 'code_mapping_source_root'),
         code_mapping_stack_root=pulumi.get(__ret__, 'code_mapping_stack_root'),
         correlate_with_source_id=pulumi.get(__ret__, 'correlate_with_source_id'),
@@ -469,6 +479,7 @@ def get_application_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] =
     return __ret__.apply(lambda __response__: GetApplicationResult(
         ai_prompt_template=pulumi.get(__response__, 'ai_prompt_template'),
         application_group_id=pulumi.get(__response__, 'application_group_id'),
+        application_group_name=pulumi.get(__response__, 'application_group_name'),
         code_mapping_source_root=pulumi.get(__response__, 'code_mapping_source_root'),
         code_mapping_stack_root=pulumi.get(__response__, 'code_mapping_stack_root'),
         correlate_with_source_id=pulumi.get(__response__, 'correlate_with_source_id'),

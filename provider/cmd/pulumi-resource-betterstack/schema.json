@@ -1,5 +1,5 @@
 {
-    "version": "3.1.27",
+    "version": "3.1.28",
     "name": "betterstack",
     "displayName": "Better Stack",
     "description": "A Pulumi package for managing Cloud, errors, incidents and telemetry resources in Better Stack.",
@@ -23690,6 +23690,10 @@
                     "type": "string",
                     "description": "Chart this alert watches, on the dashboard in \u003cspan pulumi-lang-nodejs=\"`dashboardId`\" pulumi-lang-dotnet=\"`DashboardId`\" pulumi-lang-go=\"`dashboardId`\" pulumi-lang-python=\"`dashboard_id`\" pulumi-lang-yaml=\"`dashboardId`\" pulumi-lang-java=\"`dashboardId`\" pulumi-lang-hcl=\"`dashboard_id`\"\u003e`dashboardId`\u003c/span\u003e. null for an alert on an exploration. Can't be changed after the alert is created.\n"
                 },
+                "chartName": {
+                    "type": "string",
+                    "description": "Name of the chart this alert watches. Until you name the chart, a name generated from its query is returned. null for an alert on an exploration, or when your role can't view the dashboard.\n"
+                },
                 "checkPeriod": {
                     "type": "integer",
                     "description": "How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. A create that leaves it out checks every \u003cspan pulumi-lang-nodejs=\"`aggregationInterval`\" pulumi-lang-dotnet=\"`AggregationInterval`\" pulumi-lang-go=\"`aggregationInterval`\" pulumi-lang-python=\"`aggregation_interval`\" pulumi-lang-yaml=\"`aggregationInterval`\" pulumi-lang-java=\"`aggregationInterval`\" pulumi-lang-hcl=\"`aggregation_interval`\"\u003e`aggregationInterval`\u003c/span\u003e, or on a tail chart at an interval that grows with \u003cspan pulumi-lang-nodejs=\"`queryPeriod`\" pulumi-lang-dotnet=\"`QueryPeriod`\" pulumi-lang-go=\"`queryPeriod`\" pulumi-lang-python=\"`query_period`\" pulumi-lang-yaml=\"`queryPeriod`\" pulumi-lang-java=\"`queryPeriod`\" pulumi-lang-hcl=\"`query_period`\"\u003e`queryPeriod`\u003c/span\u003e.\n"
@@ -23710,6 +23714,10 @@
                     "type": "string",
                     "description": "Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with \u003cspan pulumi-lang-nodejs=\"`chartId`\" pulumi-lang-dotnet=\"`ChartId`\" pulumi-lang-go=\"`chartId`\" pulumi-lang-python=\"`chart_id`\" pulumi-lang-yaml=\"`chartId`\" pulumi-lang-java=\"`chartId`\" pulumi-lang-hcl=\"`chart_id`\"\u003e`chartId`\u003c/span\u003e for an alert on a dashboard chart, or set \u003cspan pulumi-lang-nodejs=\"`explorationId`\" pulumi-lang-dotnet=\"`ExplorationId`\" pulumi-lang-go=\"`explorationId`\" pulumi-lang-python=\"`exploration_id`\" pulumi-lang-yaml=\"`explorationId`\" pulumi-lang-java=\"`explorationId`\" pulumi-lang-hcl=\"`exploration_id`\"\u003e`explorationId`\u003c/span\u003e instead. Can't be changed after the alert is created. At least one of \u003cspan pulumi-lang-nodejs=\"`dashboardId`\" pulumi-lang-dotnet=\"`DashboardId`\" pulumi-lang-go=\"`dashboardId`\" pulumi-lang-python=\"`dashboard_id`\" pulumi-lang-yaml=\"`dashboardId`\" pulumi-lang-java=\"`dashboardId`\" pulumi-lang-hcl=\"`dashboard_id`\"\u003e`dashboardId`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`explorationId`\" pulumi-lang-dotnet=\"`ExplorationId`\" pulumi-lang-go=\"`explorationId`\" pulumi-lang-python=\"`exploration_id`\" pulumi-lang-yaml=\"`explorationId`\" pulumi-lang-java=\"`explorationId`\" pulumi-lang-hcl=\"`exploration_id`\"\u003e`explorationId`\u003c/span\u003e must be configured.\n"
                 },
+                "dashboardName": {
+                    "type": "string",
+                    "description": "Name of the dashboard this alert's chart is on. null for an alert on an exploration, or when your role can't view the dashboard.\n"
+                },
                 "email": {
                     "type": "boolean",
                     "description": "Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.\n"
@@ -23721,6 +23729,10 @@
                 "explorationId": {
                     "type": "string",
                     "description": "Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of \u003cspan pulumi-lang-nodejs=\"`dashboardId`\" pulumi-lang-dotnet=\"`DashboardId`\" pulumi-lang-go=\"`dashboardId`\" pulumi-lang-python=\"`dashboard_id`\" pulumi-lang-yaml=\"`dashboardId`\" pulumi-lang-java=\"`dashboardId`\" pulumi-lang-hcl=\"`dashboard_id`\"\u003e`dashboardId`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`chartId`\" pulumi-lang-dotnet=\"`ChartId`\" pulumi-lang-go=\"`chartId`\" pulumi-lang-python=\"`chart_id`\" pulumi-lang-yaml=\"`chartId`\" pulumi-lang-java=\"`chartId`\" pulumi-lang-hcl=\"`chart_id`\"\u003e`chartId`\u003c/span\u003e for an alert on an exploration. Can't be changed after the alert is created. At least one of \u003cspan pulumi-lang-nodejs=\"`dashboardId`\" pulumi-lang-dotnet=\"`DashboardId`\" pulumi-lang-go=\"`dashboardId`\" pulumi-lang-python=\"`dashboard_id`\" pulumi-lang-yaml=\"`dashboardId`\" pulumi-lang-java=\"`dashboardId`\" pulumi-lang-hcl=\"`dashboard_id`\"\u003e`dashboardId`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`explorationId`\" pulumi-lang-dotnet=\"`ExplorationId`\" pulumi-lang-go=\"`explorationId`\" pulumi-lang-python=\"`exploration_id`\" pulumi-lang-yaml=\"`explorationId`\" pulumi-lang-java=\"`explorationId`\" pulumi-lang-hcl=\"`exploration_id`\"\u003e`explorationId`\u003c/span\u003e must be configured.\n"
+                },
+                "explorationName": {
+                    "type": "string",
+                    "description": "Name of the exploration this alert watches. Until you name the exploration, a name generated from its query is returned. null for an alert on a dashboard chart, or when your role can't view the exploration.\n"
                 },
                 "incidentCause": {
                     "type": "string",
@@ -23849,12 +23861,15 @@
                 "anomalyTrainingRangeDays",
                 "anomalyTrigger",
                 "call",
+                "chartName",
                 "checkPeriod",
                 "confirmationPeriod",
                 "createdAt",
                 "criticalAlert",
+                "dashboardName",
                 "email",
                 "escalationTarget",
+                "explorationName",
                 "incidentPerSeries",
                 "name",
                 "onMissingData",
@@ -24152,6 +24167,10 @@
                         "type": "string",
                         "description": "Chart this alert watches, on the dashboard in \u003cspan pulumi-lang-nodejs=\"`dashboardId`\" pulumi-lang-dotnet=\"`DashboardId`\" pulumi-lang-go=\"`dashboardId`\" pulumi-lang-python=\"`dashboard_id`\" pulumi-lang-yaml=\"`dashboardId`\" pulumi-lang-java=\"`dashboardId`\" pulumi-lang-hcl=\"`dashboard_id`\"\u003e`dashboardId`\u003c/span\u003e. null for an alert on an exploration. Can't be changed after the alert is created.\n"
                     },
+                    "chartName": {
+                        "type": "string",
+                        "description": "Name of the chart this alert watches. Until you name the chart, a name generated from its query is returned. null for an alert on an exploration, or when your role can't view the dashboard.\n"
+                    },
                     "checkPeriod": {
                         "type": "integer",
                         "description": "How often the alert is checked, in seconds. Not returned for 'anomaly_rrcf' alerts. A create that leaves it out checks every \u003cspan pulumi-lang-nodejs=\"`aggregationInterval`\" pulumi-lang-dotnet=\"`AggregationInterval`\" pulumi-lang-go=\"`aggregationInterval`\" pulumi-lang-python=\"`aggregation_interval`\" pulumi-lang-yaml=\"`aggregationInterval`\" pulumi-lang-java=\"`aggregationInterval`\" pulumi-lang-hcl=\"`aggregation_interval`\"\u003e`aggregationInterval`\u003c/span\u003e, or on a tail chart at an interval that grows with \u003cspan pulumi-lang-nodejs=\"`queryPeriod`\" pulumi-lang-dotnet=\"`QueryPeriod`\" pulumi-lang-go=\"`queryPeriod`\" pulumi-lang-python=\"`query_period`\" pulumi-lang-yaml=\"`queryPeriod`\" pulumi-lang-java=\"`queryPeriod`\" pulumi-lang-hcl=\"`query_period`\"\u003e`queryPeriod`\u003c/span\u003e.\n"
@@ -24172,6 +24191,10 @@
                         "type": "string",
                         "description": "Dashboard of the chart this alert watches. null for an alert on an exploration. Set it with \u003cspan pulumi-lang-nodejs=\"`chartId`\" pulumi-lang-dotnet=\"`ChartId`\" pulumi-lang-go=\"`chartId`\" pulumi-lang-python=\"`chart_id`\" pulumi-lang-yaml=\"`chartId`\" pulumi-lang-java=\"`chartId`\" pulumi-lang-hcl=\"`chart_id`\"\u003e`chartId`\u003c/span\u003e for an alert on a dashboard chart, or set \u003cspan pulumi-lang-nodejs=\"`explorationId`\" pulumi-lang-dotnet=\"`ExplorationId`\" pulumi-lang-go=\"`explorationId`\" pulumi-lang-python=\"`exploration_id`\" pulumi-lang-yaml=\"`explorationId`\" pulumi-lang-java=\"`explorationId`\" pulumi-lang-hcl=\"`exploration_id`\"\u003e`explorationId`\u003c/span\u003e instead. Can't be changed after the alert is created. At least one of \u003cspan pulumi-lang-nodejs=\"`dashboardId`\" pulumi-lang-dotnet=\"`DashboardId`\" pulumi-lang-go=\"`dashboardId`\" pulumi-lang-python=\"`dashboard_id`\" pulumi-lang-yaml=\"`dashboardId`\" pulumi-lang-java=\"`dashboardId`\" pulumi-lang-hcl=\"`dashboard_id`\"\u003e`dashboardId`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`explorationId`\" pulumi-lang-dotnet=\"`ExplorationId`\" pulumi-lang-go=\"`explorationId`\" pulumi-lang-python=\"`exploration_id`\" pulumi-lang-yaml=\"`explorationId`\" pulumi-lang-java=\"`explorationId`\" pulumi-lang-hcl=\"`exploration_id`\"\u003e`explorationId`\u003c/span\u003e must be configured.\n"
                     },
+                    "dashboardName": {
+                        "type": "string",
+                        "description": "Name of the dashboard this alert's chart is on. null for an alert on an exploration, or when your role can't view the dashboard.\n"
+                    },
                     "email": {
                         "type": "boolean",
                         "description": "Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn't use it.\n"
@@ -24183,6 +24206,10 @@
                     "explorationId": {
                         "type": "string",
                         "description": "Exploration this alert watches. null for an alert on a dashboard chart. Set it instead of \u003cspan pulumi-lang-nodejs=\"`dashboardId`\" pulumi-lang-dotnet=\"`DashboardId`\" pulumi-lang-go=\"`dashboardId`\" pulumi-lang-python=\"`dashboard_id`\" pulumi-lang-yaml=\"`dashboardId`\" pulumi-lang-java=\"`dashboardId`\" pulumi-lang-hcl=\"`dashboard_id`\"\u003e`dashboardId`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`chartId`\" pulumi-lang-dotnet=\"`ChartId`\" pulumi-lang-go=\"`chartId`\" pulumi-lang-python=\"`chart_id`\" pulumi-lang-yaml=\"`chartId`\" pulumi-lang-java=\"`chartId`\" pulumi-lang-hcl=\"`chart_id`\"\u003e`chartId`\u003c/span\u003e for an alert on an exploration. Can't be changed after the alert is created. At least one of \u003cspan pulumi-lang-nodejs=\"`dashboardId`\" pulumi-lang-dotnet=\"`DashboardId`\" pulumi-lang-go=\"`dashboardId`\" pulumi-lang-python=\"`dashboard_id`\" pulumi-lang-yaml=\"`dashboardId`\" pulumi-lang-java=\"`dashboardId`\" pulumi-lang-hcl=\"`dashboard_id`\"\u003e`dashboardId`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`explorationId`\" pulumi-lang-dotnet=\"`ExplorationId`\" pulumi-lang-go=\"`explorationId`\" pulumi-lang-python=\"`exploration_id`\" pulumi-lang-yaml=\"`explorationId`\" pulumi-lang-java=\"`explorationId`\" pulumi-lang-hcl=\"`exploration_id`\"\u003e`explorationId`\u003c/span\u003e must be configured.\n"
+                    },
+                    "explorationName": {
+                        "type": "string",
+                        "description": "Name of the exploration this alert watches. Until you name the exploration, a name generated from its query is returned. null for an alert on a dashboard chart, or when your role can't view the exploration.\n"
                     },
                     "incidentCause": {
                         "type": "string",
@@ -24361,6 +24388,10 @@
                     "type": "string",
                     "description": "The ID of the application group to put this application in, from [List application groups](https://betterstack.com/docs/errors/api/applications-groups/list/). Remove the argument to move it out of its group.\n"
                 },
+                "applicationGroupName": {
+                    "type": "string",
+                    "description": "Name of the application group this application belongs to, or null when it's in no group.\n"
+                },
                 "codeMappingSourceRoot": {
                     "type": "string",
                     "description": "The path from your repository's root to the deployed source code, such as `apps/backend/`. A stack frame's path under \u003cspan pulumi-lang-nodejs=\"`codeMappingStackRoot`\" pulumi-lang-dotnet=\"`CodeMappingStackRoot`\" pulumi-lang-go=\"`codeMappingStackRoot`\" pulumi-lang-python=\"`code_mapping_stack_root`\" pulumi-lang-yaml=\"`codeMappingStackRoot`\" pulumi-lang-java=\"`codeMappingStackRoot`\" pulumi-lang-hcl=\"`code_mapping_stack_root`\"\u003e`codeMappingStackRoot`\u003c/span\u003e is looked up under this path in the linked repository.\n"
@@ -24506,6 +24537,7 @@
             },
             "required": [
                 "aiPromptTemplate",
+                "applicationGroupName",
                 "correlateWithSourceId",
                 "createdAt",
                 "dataRegion",
@@ -24656,6 +24688,10 @@
                     "applicationGroupId": {
                         "type": "string",
                         "description": "The ID of the application group to put this application in, from [List application groups](https://betterstack.com/docs/errors/api/applications-groups/list/). Remove the argument to move it out of its group.\n"
+                    },
+                    "applicationGroupName": {
+                        "type": "string",
+                        "description": "Name of the application group this application belongs to, or null when it's in no group.\n"
                     },
                     "codeMappingSourceRoot": {
                         "type": "string",
@@ -26853,6 +26889,10 @@
                     "type": "string",
                     "description": "Group this dashboard belongs to. Remove the argument or set it to '0' to clear it from its group.\n"
                 },
+                "dashboardGroupName": {
+                    "type": "string",
+                    "description": "Name of the group this dashboard belongs to. null when it's in none, or when your role can't view the group's dashboards.\n"
+                },
                 "dateRangeFrom": {
                     "type": "string",
                     "description": "Default range start, for example now-3h. Defaults to `now-3h`.\n"
@@ -26928,6 +26968,7 @@
                 "charts",
                 "createdAt",
                 "dashboardGroupId",
+                "dashboardGroupName",
                 "dateRangeFrom",
                 "dateRangeTo",
                 "hasOverlaps",
@@ -27027,6 +27068,10 @@
                     "dashboardGroupId": {
                         "type": "string",
                         "description": "Group this dashboard belongs to. Remove the argument or set it to '0' to clear it from its group.\n"
+                    },
+                    "dashboardGroupName": {
+                        "type": "string",
+                        "description": "Name of the group this dashboard belongs to. null when it's in none, or when your role can't view the group's dashboards.\n"
                     },
                     "dateRangeFrom": {
                         "type": "string",
@@ -28514,6 +28559,10 @@
                     "type": "string",
                     "description": "The ID of the escalation policy group this policy is in, or null when it's in none. Remove the argument to clear it from its group.\n"
                 },
+                "escalationPolicyGroupName": {
+                    "type": "string",
+                    "description": "Name of the escalation policy group this policy is in. null when it's in none, or when your role can't view the group.\n"
+                },
                 "fallbackEscalationPolicyId": {
                     "type": "string",
                     "description": "Escalation policy to escalate to after these steps and repeats run out. Must belong to the same organization.\n"
@@ -28552,6 +28601,7 @@
                 }
             },
             "required": [
+                "escalationPolicyGroupName",
                 "incidentToken",
                 "name",
                 "repeatCount",
@@ -28602,6 +28652,10 @@
                     "escalationPolicyGroupId": {
                         "type": "string",
                         "description": "The ID of the escalation policy group this policy is in, or null when it's in none. Remove the argument to clear it from its group.\n"
+                    },
+                    "escalationPolicyGroupName": {
+                        "type": "string",
+                        "description": "Name of the escalation policy group this policy is in. null when it's in none, or when your role can't view the group.\n"
                     },
                     "fallbackEscalationPolicyId": {
                         "type": "string",
@@ -28749,6 +28803,10 @@
                     "type": "string",
                     "description": "Group this exploration belongs to. Remove the argument or set it to `\"0\"` to clear it from its group.\n"
                 },
+                "explorationGroupName": {
+                    "type": "string",
+                    "description": "Name of the group this exploration belongs to. null when it's in none, or when your role can't view the group's explorations.\n"
+                },
                 "name": {
                     "type": "string",
                     "description": "Exploration name. Until you name the exploration, a name generated from its query is returned. The chart is named after the exploration, so you never send a chart name.\n"
@@ -28801,6 +28859,7 @@
                 "createdAt",
                 "dateRangeFrom",
                 "dateRangeTo",
+                "explorationGroupName",
                 "name",
                 "product",
                 "queries",
@@ -28909,6 +28968,10 @@
                     "explorationGroupId": {
                         "type": "string",
                         "description": "Group this exploration belongs to. Remove the argument or set it to `\"0\"` to clear it from its group.\n"
+                    },
+                    "explorationGroupName": {
+                        "type": "string",
+                        "description": "Name of the group this exploration belongs to. null when it's in none, or when your role can't view the group's explorations.\n"
                     },
                     "name": {
                         "type": "string",
@@ -35724,6 +35787,10 @@
                     "type": "string",
                     "description": "ID of the object this metadata is attached to.\n"
                 },
+                "ownerName": {
+                    "type": "string",
+                    "description": "Name of the object this metadata is attached to. null when the object was removed, or when your role can't view it.\n"
+                },
                 "ownerType": {
                     "type": "string",
                     "description": "Type of object this metadata is attached to, one of `Monitor`, `Heartbeat`, `Incident`, `WebhookIntegration`, `EmailIntegration`, `IncomingWebhook`, `AmazonSnsIntegration` or `CallRouting`. Create and update accept every type except `CallRouting`. Changing it together with \u003cspan pulumi-lang-nodejs=\"`ownerId`\" pulumi-lang-dotnet=\"`OwnerId`\" pulumi-lang-go=\"`ownerId`\" pulumi-lang-python=\"`owner_id`\" pulumi-lang-yaml=\"`ownerId`\" pulumi-lang-java=\"`ownerId`\" pulumi-lang-hcl=\"`owner_id`\"\u003e`ownerId`\u003c/span\u003e moves the key to another object.\n"
@@ -35748,6 +35815,7 @@
                 "key",
                 "mode",
                 "ownerId",
+                "ownerName",
                 "ownerType",
                 "teamId",
                 "teamName",
@@ -35820,6 +35888,10 @@
                     "ownerId": {
                         "type": "string",
                         "description": "ID of the object this metadata is attached to.\n"
+                    },
+                    "ownerName": {
+                        "type": "string",
+                        "description": "Name of the object this metadata is attached to. null when the object was removed, or when your role can't view it.\n"
                     },
                     "ownerType": {
                         "type": "string",
@@ -39239,6 +39311,10 @@
                     "type": "string",
                     "description": "IDs of the applications to register this release on. For a connected application, the release is registered on the application it's connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.\n"
                 },
+                "applicationName": {
+                    "type": "string",
+                    "description": "Name of the application this release belongs to. null when you can view errors but not applications.\n"
+                },
                 "createdAt": {
                     "type": "string",
                     "description": "When the release was created.\n"
@@ -39284,6 +39360,7 @@
             },
             "required": [
                 "applicationId",
+                "applicationName",
                 "createdAt",
                 "environment",
                 "environments",
@@ -39325,6 +39402,10 @@
                     "applicationId": {
                         "type": "string",
                         "description": "IDs of the applications to register this release on. For a connected application, the release is registered on the application it's connected to. Leave it out to register the release on every application already reporting this version. When no application reports this version, nothing is registered and the response is still 201.\n"
+                    },
+                    "applicationName": {
+                        "type": "string",
+                        "description": "Name of the application this release belongs to. null when you can view errors but not applications.\n"
                     },
                     "createdAt": {
                         "type": "string",
@@ -40559,6 +40640,10 @@
                     "type": "string",
                     "description": "The ID of the severity group this severity belongs to, or null when it's in none. Get the ID via [List severity groups](https://betterstack.com/docs/uptime/api/list-all-existing-severity-groups/). Remove the argument to clear it from its group.\n"
                 },
+                "severityGroupName": {
+                    "type": "string",
+                    "description": "Name of the severity group this severity belongs to. null when it's in none, or when your role can't view the group.\n"
+                },
                 "sms": {
                     "type": "boolean",
                     "description": "Whether escalation policy steps with this severity alert people by SMS. Each person can override this in their own notification settings. Defaults to false.\n"
@@ -40578,6 +40663,7 @@
                 "email",
                 "name",
                 "push",
+                "severityGroupName",
                 "sms",
                 "teamId",
                 "teamName"
@@ -40645,6 +40731,10 @@
                     "severityGroupId": {
                         "type": "string",
                         "description": "The ID of the severity group this severity belongs to, or null when it's in none. Get the ID via [List severity groups](https://betterstack.com/docs/uptime/api/list-all-existing-severity-groups/). Remove the argument to clear it from its group.\n"
+                    },
+                    "severityGroupName": {
+                        "type": "string",
+                        "description": "Name of the severity group this severity belongs to. null when it's in none, or when your role can't view the group.\n"
                     },
                     "sms": {
                         "type": "boolean",
@@ -40886,6 +40976,10 @@
                     "type": "string",
                     "description": "Source group this source belongs to, or null when it's in no group. Get the IDs via [List source groups](https://betterstack.com/docs/logs/api/list-all-existing-source-groups/).\n"
                 },
+                "sourceGroupName": {
+                    "type": "string",
+                    "description": "Name of the source group this source belongs to, or null when it's in no group.\n"
+                },
                 "sourceTypes": {
                     "type": "array",
                     "items": {
@@ -40949,6 +41043,7 @@
                 "scrapeUrls",
                 "serviceFields",
                 "skipSslVerify",
+                "sourceGroupName",
                 "sourceTypes",
                 "tableName",
                 "teamId",
@@ -41244,6 +41339,10 @@
                     "sourceGroupId": {
                         "type": "string",
                         "description": "Source group this source belongs to, or null when it's in no group. Get the IDs via [List source groups](https://betterstack.com/docs/logs/api/list-all-existing-source-groups/).\n"
+                    },
+                    "sourceGroupName": {
+                        "type": "string",
+                        "description": "Name of the source group this source belongs to, or null when it's in no group.\n"
                     },
                     "sourceTypes": {
                         "type": "array",
@@ -43689,6 +43788,9 @@
                     "chartId": {
                         "type": "string"
                     },
+                    "chartName": {
+                        "type": "string"
+                    },
                     "checkPeriod": {
                         "type": "integer"
                     },
@@ -43704,6 +43806,9 @@
                     "dashboardId": {
                         "type": "string"
                     },
+                    "dashboardName": {
+                        "type": "string"
+                    },
                     "email": {
                         "type": "boolean"
                     },
@@ -43711,6 +43816,9 @@
                         "$ref": "#/types/betterstack:index/getAlertEscalationTarget:getAlertEscalationTarget"
                     },
                     "explorationId": {
+                        "type": "string"
+                    },
+                    "explorationName": {
                         "type": "string"
                     },
                     "id": {
@@ -43819,14 +43927,17 @@
                     "anomalyTrigger",
                     "call",
                     "chartId",
+                    "chartName",
                     "checkPeriod",
                     "confirmationPeriod",
                     "createdAt",
                     "criticalAlert",
                     "dashboardId",
+                    "dashboardName",
                     "email",
                     "escalationTarget",
                     "explorationId",
+                    "explorationName",
                     "id",
                     "incidentCause",
                     "incidentName",
@@ -43881,6 +43992,9 @@
                         "type": "string"
                     },
                     "applicationGroupId": {
+                        "type": "string"
+                    },
+                    "applicationGroupName": {
                         "type": "string"
                     },
                     "codeMappingSourceRoot": {
@@ -43998,6 +44112,7 @@
                 "required": [
                     "aiPromptTemplate",
                     "applicationGroupId",
+                    "applicationGroupName",
                     "codeMappingSourceRoot",
                     "codeMappingStackRoot",
                     "correlateWithSourceId",
@@ -45181,6 +45296,9 @@
                     "dashboardGroupId": {
                         "type": "string"
                     },
+                    "dashboardGroupName": {
+                        "type": "string"
+                    },
                     "data": {
                         "$ref": "pulumi.json#/Any"
                     },
@@ -45246,6 +45364,7 @@
                     "charts",
                     "createdAt",
                     "dashboardGroupId",
+                    "dashboardGroupName",
                     "data",
                     "dateRangeFrom",
                     "dateRangeTo",
@@ -46041,6 +46160,9 @@
                     "escalationPolicyGroupId": {
                         "type": "string"
                     },
+                    "escalationPolicyGroupName": {
+                        "type": "string"
+                    },
                     "fallbackEscalationPolicyId": {
                         "type": "string"
                     },
@@ -46075,6 +46197,7 @@
                 },
                 "required": [
                     "escalationPolicyGroupId",
+                    "escalationPolicyGroupName",
                     "fallbackEscalationPolicyId",
                     "id",
                     "incidentToken",
@@ -46192,6 +46315,9 @@
                     "explorationGroupId": {
                         "type": "string"
                     },
+                    "explorationGroupName": {
+                        "type": "string"
+                    },
                     "id": {
                         "type": "string"
                     },
@@ -46238,6 +46364,7 @@
                     "dateRangeFrom",
                     "dateRangeTo",
                     "explorationGroupId",
+                    "explorationGroupName",
                     "id",
                     "name",
                     "product",
@@ -50026,6 +50153,9 @@
                     "ownerId": {
                         "type": "string"
                     },
+                    "ownerName": {
+                        "type": "string"
+                    },
                     "ownerType": {
                         "type": "string"
                     },
@@ -50047,6 +50177,7 @@
                     "key",
                     "mode",
                     "ownerId",
+                    "ownerName",
                     "ownerType",
                     "teamId",
                     "teamName",
@@ -52107,6 +52238,9 @@
                     "applicationId": {
                         "type": "string"
                     },
+                    "applicationName": {
+                        "type": "string"
+                    },
                     "createdAt": {
                         "type": "string"
                     },
@@ -52146,6 +52280,7 @@
                 },
                 "required": [
                     "applicationId",
+                    "applicationName",
                     "createdAt",
                     "environment",
                     "environments",
@@ -52867,6 +53002,9 @@
                     "severityGroupId": {
                         "type": "string"
                     },
+                    "severityGroupName": {
+                        "type": "string"
+                    },
                     "sms": {
                         "type": "boolean"
                     },
@@ -52885,6 +53023,7 @@
                     "name",
                     "push",
                     "severityGroupId",
+                    "severityGroupName",
                     "sms",
                     "teamId",
                     "teamName"
@@ -53090,6 +53229,9 @@
                     "sourceGroupId": {
                         "type": "string"
                     },
+                    "sourceGroupName": {
+                        "type": "string"
+                    },
                     "sourceTypes": {
                         "items": {
                             "type": "string"
@@ -53150,6 +53292,7 @@
                     "serviceFields",
                     "skipSslVerify",
                     "sourceGroupId",
+                    "sourceGroupName",
                     "sourceTypes",
                     "tableName",
                     "teamId",

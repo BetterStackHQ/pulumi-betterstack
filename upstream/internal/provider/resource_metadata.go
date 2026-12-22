@@ -35,6 +35,7 @@ type MetadataModel struct {
 	Key       types.String `tfsdk:"key"`
 	Mode      types.String `tfsdk:"mode"`
 	OwnerId   types.String `tfsdk:"owner_id"`
+	OwnerName types.String `tfsdk:"owner_name"`
 	OwnerType types.String `tfsdk:"owner_type"`
 	TeamId    types.String `tfsdk:"team_id"`
 	TeamName  types.String `tfsdk:"team_name"`
@@ -130,6 +131,7 @@ func (r *MetadataResource) Schema(ctx context.Context, req resource.SchemaReques
 			"key":        schema.StringAttribute{Required: true, Description: "Metadata key. Renaming it keeps the entry's ID and values."},
 			"mode":       schema.StringAttribute{Optional: true, Computed: true, Description: "What create does when the object already has this key.\n\n- replace: Overwrites the key's values.\n- merge: Adds the new values to the key and skips duplicates.", MarkdownDescription: "What create does when the object already has this key.\n\n- `replace`: Overwrites the key's values.\n- `merge`: Adds the new values to the key and skips duplicates.", Validators: []validator.String{stringvalidator.OneOf("replace", "merge")}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_metadata"}}},
 			"owner_id":   schema.StringAttribute{Required: true, Description: "ID of the object this metadata is attached to."},
+			"owner_name": schema.StringAttribute{Computed: true, Description: "Name of the object this metadata is attached to. null when the object was removed, or when your role can't view it.", MarkdownDescription: "Name of the object this metadata is attached to. `null` when the object was removed, or when your role can't view it."},
 			"owner_type": schema.StringAttribute{Required: true, Description: "Type of object this metadata is attached to, one of Monitor, Heartbeat, Incident, WebhookIntegration, EmailIntegration, IncomingWebhook, AmazonSnsIntegration or CallRouting. Create and update accept every type except CallRouting. Changing it together with owner_id moves the key to another object.", MarkdownDescription: "Type of object this metadata is attached to, one of `Monitor`, `Heartbeat`, `Incident`, `WebhookIntegration`, `EmailIntegration`, `IncomingWebhook`, `AmazonSnsIntegration` or `CallRouting`. Create and update accept every type except `CallRouting`. Changing it together with `owner_id` moves the key to another object."},
 			"team_id":    schema.StringAttribute{Optional: true, Computed: true, Description: "Team that owns the object this metadata is attached to, such as t123. Defaults to the provider's team_id. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.", MarkdownDescription: "Team that owns the object this metadata is attached to, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_metadata"}}},
 			"team_name":  schema.StringAttribute{Computed: true, Description: "Name of the team that owns the object this metadata is attached to.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
@@ -281,6 +283,15 @@ func populateMetadata(ctx context.Context, m *MetadataModel, attrs map[string]in
 	}
 	if v, ok := stringFromAPI(attrs["owner_id"]); ok {
 		m.OwnerId = types.StringValue(v)
+	}
+	if rawValue, exists := attrs["owner_name"]; exists {
+		if rawValue == nil {
+			m.OwnerName = types.StringNull()
+		} else {
+			if v, ok := stringFromAPI(attrs["owner_name"]); ok {
+				m.OwnerName = types.StringValue(v)
+			}
+		}
 	}
 	if v, ok := stringFromAPI(attrs["key"]); ok {
 		m.Key = types.StringValue(v)

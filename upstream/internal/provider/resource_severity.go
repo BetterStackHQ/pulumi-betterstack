@@ -28,16 +28,17 @@ func NewSeverityResource() resource.Resource {
 }
 
 type SeverityModel struct {
-	Id              types.String `tfsdk:"id"`
-	Call            types.Bool   `tfsdk:"call"`
-	CriticalAlert   types.Bool   `tfsdk:"critical_alert"`
-	Email           types.Bool   `tfsdk:"email"`
-	Name            types.String `tfsdk:"name"`
-	Push            types.Bool   `tfsdk:"push"`
-	SeverityGroupId types.String `tfsdk:"severity_group_id"`
-	Sms             types.Bool   `tfsdk:"sms"`
-	TeamId          types.String `tfsdk:"team_id"`
-	TeamName        types.String `tfsdk:"team_name"`
+	Id                types.String `tfsdk:"id"`
+	Call              types.Bool   `tfsdk:"call"`
+	CriticalAlert     types.Bool   `tfsdk:"critical_alert"`
+	Email             types.Bool   `tfsdk:"email"`
+	Name              types.String `tfsdk:"name"`
+	Push              types.Bool   `tfsdk:"push"`
+	SeverityGroupId   types.String `tfsdk:"severity_group_id"`
+	SeverityGroupName types.String `tfsdk:"severity_group_name"`
+	Sms               types.Bool   `tfsdk:"sms"`
+	TeamId            types.String `tfsdk:"team_id"`
+	TeamName          types.String `tfsdk:"team_name"`
 }
 
 func (r *SeverityResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -49,16 +50,17 @@ func (r *SeverityResource) Schema(ctx context.Context, req resource.SchemaReques
 		Description:         "A named alerting level, such as low or high, that sets how people are alerted when an escalation policy step uses it.",
 		MarkdownDescription: "A named alerting level, such as low or high, that sets how people are alerted when an escalation policy step uses it.",
 		Attributes: map[string]schema.Attribute{
-			"id":                schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
-			"call":              schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(false), Description: "Whether escalation policy steps with this severity alert people by phone call. Each person can override this in their own notification settings."},
-			"critical_alert":    schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(false), Description: "Whether escalation policy steps with this severity send a critical alert, a push notification that ignores the mute switch and Do Not Disturb mode."},
-			"email":             schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true), Description: "Whether escalation policy steps with this severity alert people by e-mail. Each person can override this in their own notification settings."},
-			"name":              schema.StringAttribute{Required: true, Description: "The severity's name, unique within the team, ignoring case."},
-			"push":              schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true), Description: "Whether escalation policy steps with this severity alert people by push notification. Each person can override this in their own notification settings."},
-			"severity_group_id": schema.StringAttribute{Optional: true, Description: "The ID of the severity group this severity belongs to, or null when it's in none. Get the ID via List severity groups (https://betterstack.com/docs/uptime/api/list-all-existing-severity-groups/). Remove the argument to clear it from its group.", MarkdownDescription: "The ID of the severity group this severity belongs to, or `null` when it's in none. Get the ID via [List severity groups](https://betterstack.com/docs/uptime/api/list-all-existing-severity-groups/). Remove the argument to clear it from its group."},
-			"sms":               schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(false), Description: "Whether escalation policy steps with this severity alert people by SMS. Each person can override this in their own notification settings."},
-			"team_id":           schema.StringAttribute{Optional: true, Computed: true, Description: "Team that owns this severity, such as t123. Defaults to the provider's team_id. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.", MarkdownDescription: "Team that owns this severity, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_severity"}}},
-			"team_name":         schema.StringAttribute{Computed: true, Description: "Name of the team that owns this severity.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
+			"id":                  schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
+			"call":                schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(false), Description: "Whether escalation policy steps with this severity alert people by phone call. Each person can override this in their own notification settings."},
+			"critical_alert":      schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(false), Description: "Whether escalation policy steps with this severity send a critical alert, a push notification that ignores the mute switch and Do Not Disturb mode."},
+			"email":               schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true), Description: "Whether escalation policy steps with this severity alert people by e-mail. Each person can override this in their own notification settings."},
+			"name":                schema.StringAttribute{Required: true, Description: "The severity's name, unique within the team, ignoring case."},
+			"push":                schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true), Description: "Whether escalation policy steps with this severity alert people by push notification. Each person can override this in their own notification settings."},
+			"severity_group_id":   schema.StringAttribute{Optional: true, Description: "The ID of the severity group this severity belongs to, or null when it's in none. Get the ID via List severity groups (https://betterstack.com/docs/uptime/api/list-all-existing-severity-groups/). Remove the argument to clear it from its group.", MarkdownDescription: "The ID of the severity group this severity belongs to, or `null` when it's in none. Get the ID via [List severity groups](https://betterstack.com/docs/uptime/api/list-all-existing-severity-groups/). Remove the argument to clear it from its group."},
+			"severity_group_name": schema.StringAttribute{Computed: true, Description: "Name of the severity group this severity belongs to. null when it's in none, or when your role can't view the group.", MarkdownDescription: "Name of the severity group this severity belongs to. `null` when it's in none, or when your role can't view the group."},
+			"sms":                 schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(false), Description: "Whether escalation policy steps with this severity alert people by SMS. Each person can override this in their own notification settings."},
+			"team_id":             schema.StringAttribute{Optional: true, Computed: true, Description: "Team that owns this severity, such as t123. Defaults to the provider's team_id. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.", MarkdownDescription: "Team that owns this severity, such as `t123`. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.", Validators: []validator.String{teamIDValidator()}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown(), replaceWarningString{stringplanmodifier.RequiresReplaceIfConfigured(), "betterstack_severity"}}},
+			"team_name":           schema.StringAttribute{Computed: true, Description: "Name of the team that owns this severity.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 		},
 	}
 	pulumiSchemaDocs(resp.Schema.Attributes)
@@ -214,6 +216,15 @@ func populateSeverity(ctx context.Context, m *SeverityModel, attrs map[string]in
 		} else {
 			if v, ok := stringFromAPI(attrs["severity_group_id"]); ok {
 				m.SeverityGroupId = types.StringValue(v)
+			}
+		}
+	}
+	if rawValue, exists := attrs["severity_group_name"]; exists {
+		if rawValue == nil {
+			m.SeverityGroupName = types.StringNull()
+		} else {
+			if v, ok := stringFromAPI(attrs["severity_group_name"]); ok {
+				m.SeverityGroupName = types.StringValue(v)
 			}
 		}
 	}

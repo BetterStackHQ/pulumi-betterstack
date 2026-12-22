@@ -68,6 +68,7 @@ resource "betterstack_exploration" "grouped_errors" {
 ### Read-Only
 
 - `id` (String) The ID of this exploration.
+- `exploration_group_name` (String) Name of the group this exploration belongs to. `null` when it's in none, or when your role can't view the group's explorations.
 - `created_at` (String (RFC 3339)) When the exploration was created.
 - `updated_at` (String (RFC 3339)) When the exploration was last updated.
 - `url` (String) Link to this exploration's page in the Better Stack web app.

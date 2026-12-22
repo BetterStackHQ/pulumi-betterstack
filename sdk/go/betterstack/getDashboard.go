@@ -64,6 +64,7 @@ type LookupDashboardResult struct {
 	Charts               []GetDashboardChartSummary   `pulumi:"charts"`
 	CreatedAt            string                       `pulumi:"createdAt"`
 	DashboardGroupId     string                       `pulumi:"dashboardGroupId"`
+	DashboardGroupName   string                       `pulumi:"dashboardGroupName"`
 	Data                 interface{}                  `pulumi:"data"`
 	DateRangeFrom        string                       `pulumi:"dateRangeFrom"`
 	DateRangeTo          string                       `pulumi:"dateRangeTo"`
@@ -127,6 +128,10 @@ func (o LookupDashboardResultOutput) CreatedAt() pulumi.StringOutput {
 
 func (o LookupDashboardResultOutput) DashboardGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDashboardResult) string { return v.DashboardGroupId }).(pulumi.StringOutput)
+}
+
+func (o LookupDashboardResultOutput) DashboardGroupName() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupDashboardResult) string { return v.DashboardGroupName }).(pulumi.StringOutput)
 }
 
 func (o LookupDashboardResultOutput) Data() pulumi.AnyOutput {

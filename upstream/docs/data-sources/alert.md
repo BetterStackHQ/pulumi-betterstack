@@ -35,6 +35,9 @@ Set `id`, or filter attributes matching exactly one record.
 
 ### Read-Only
 
+- `dashboard_name` (String) Name of the dashboard this alert's chart is on. `null` for an alert on an exploration, or when your role can't view the dashboard.
+- `chart_name` (String) Name of the chart this alert watches. Until you name the chart, a name generated from its query is returned. `null` for an alert on an exploration, or when your role can't view the dashboard.
+- `exploration_name` (String) Name of the exploration this alert watches. Until you name the exploration, a name generated from its query is returned. `null` for an alert on a dashboard chart, or when your role can't view the exploration.
 - `alert_type` (String) Alert type. An update can change it.
   - `threshold`: Fires when the value crosses a threshold.
   - `relative`: Compares the value with the previous period as a percentage change.

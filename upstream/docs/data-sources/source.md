@@ -37,6 +37,7 @@ Set `id`, or filter attributes matching exactly one record.
 - `data_region` (String) The data region, `europe`, `us`, `singapore` or a dedicated cluster's name from [List data regions](https://betterstack.com/docs/logs/api/data-regions/).
 - `cluster` (String) The cluster the source's data is stored on, by its name. To connect Grafana to this data, send it as the `cluster` of [Create a connection](https://betterstack.com/docs/logs/api/connections/create/).
 - `source_group_id` (String) Source group this source belongs to, or `null` when it's in no group. Get the IDs via [List source groups](https://betterstack.com/docs/logs/api/list-all-existing-source-groups/).
+- `source_group_name` (String) Name of the source group this source belongs to, or `null` when it's in no group.
 - `ingesting_paused` (Boolean) Whether ingestion is paused for this source.
 - `logs_retention` (Number) Days logs are kept, one of the retention periods your plan offers.
 - `metrics_retention` (Number) Days metrics are kept, one of the retention periods your plan offers.

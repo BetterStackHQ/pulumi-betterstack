@@ -130,6 +130,8 @@ type Application struct {
 	AiPromptTemplate pulumi.StringOutput `pulumi:"aiPromptTemplate"`
 	// The ID of the application group to put this application in, from [List application groups](https://betterstack.com/docs/errors/api/applications-groups/list/). Remove the argument to move it out of its group.
 	ApplicationGroupId pulumi.StringPtrOutput `pulumi:"applicationGroupId"`
+	// Name of the application group this application belongs to, or null when it's in no group.
+	ApplicationGroupName pulumi.StringOutput `pulumi:"applicationGroupName"`
 	// The path from your repository's root to the deployed source code, such as `apps/backend/`. A stack frame's path under `codeMappingStackRoot` is looked up under this path in the linked repository.
 	CodeMappingSourceRoot pulumi.StringPtrOutput `pulumi:"codeMappingSourceRoot"`
 	// The absolute path to the root of the stack trace on your server, such as `/usr/src/app/`. Stack frames under it are mapped to files in the linked repository.
@@ -246,6 +248,8 @@ type applicationState struct {
 	AiPromptTemplate *string `pulumi:"aiPromptTemplate"`
 	// The ID of the application group to put this application in, from [List application groups](https://betterstack.com/docs/errors/api/applications-groups/list/). Remove the argument to move it out of its group.
 	ApplicationGroupId *string `pulumi:"applicationGroupId"`
+	// Name of the application group this application belongs to, or null when it's in no group.
+	ApplicationGroupName *string `pulumi:"applicationGroupName"`
 	// The path from your repository's root to the deployed source code, such as `apps/backend/`. A stack frame's path under `codeMappingStackRoot` is looked up under this path in the linked repository.
 	CodeMappingSourceRoot *string `pulumi:"codeMappingSourceRoot"`
 	// The absolute path to the root of the stack trace on your server, such as `/usr/src/app/`. Stack frames under it are mapped to files in the linked repository.
@@ -321,6 +325,8 @@ type ApplicationState struct {
 	AiPromptTemplate pulumi.StringPtrInput
 	// The ID of the application group to put this application in, from [List application groups](https://betterstack.com/docs/errors/api/applications-groups/list/). Remove the argument to move it out of its group.
 	ApplicationGroupId pulumi.StringPtrInput
+	// Name of the application group this application belongs to, or null when it's in no group.
+	ApplicationGroupName pulumi.StringPtrInput
 	// The path from your repository's root to the deployed source code, such as `apps/backend/`. A stack frame's path under `codeMappingStackRoot` is looked up under this path in the linked repository.
 	CodeMappingSourceRoot pulumi.StringPtrInput
 	// The absolute path to the root of the stack trace on your server, such as `/usr/src/app/`. Stack frames under it are mapped to files in the linked repository.
@@ -599,6 +605,11 @@ func (o ApplicationOutput) AiPromptTemplate() pulumi.StringOutput {
 // The ID of the application group to put this application in, from [List application groups](https://betterstack.com/docs/errors/api/applications-groups/list/). Remove the argument to move it out of its group.
 func (o ApplicationOutput) ApplicationGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringPtrOutput { return v.ApplicationGroupId }).(pulumi.StringPtrOutput)
+}
+
+// Name of the application group this application belongs to, or null when it's in no group.
+func (o ApplicationOutput) ApplicationGroupName() pulumi.StringOutput {
+	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.ApplicationGroupName }).(pulumi.StringOutput)
 }
 
 // The path from your repository's root to the deployed source code, such as `apps/backend/`. A stack frame's path under `codeMappingStackRoot` is looked up under this path in the linked repository.

@@ -65,6 +65,7 @@ type LookupApplicationArgs struct {
 type LookupApplicationResult struct {
 	AiPromptTemplate                  string                           `pulumi:"aiPromptTemplate"`
 	ApplicationGroupId                string                           `pulumi:"applicationGroupId"`
+	ApplicationGroupName              string                           `pulumi:"applicationGroupName"`
 	CodeMappingSourceRoot             string                           `pulumi:"codeMappingSourceRoot"`
 	CodeMappingStackRoot              string                           `pulumi:"codeMappingStackRoot"`
 	CorrelateWithSourceId             string                           `pulumi:"correlateWithSourceId"`
@@ -139,6 +140,10 @@ func (o LookupApplicationResultOutput) AiPromptTemplate() pulumi.StringOutput {
 
 func (o LookupApplicationResultOutput) ApplicationGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupApplicationResult) string { return v.ApplicationGroupId }).(pulumi.StringOutput)
+}
+
+func (o LookupApplicationResultOutput) ApplicationGroupName() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupApplicationResult) string { return v.ApplicationGroupName }).(pulumi.StringOutput)
 }
 
 func (o LookupApplicationResultOutput) CodeMappingSourceRoot() pulumi.StringOutput {

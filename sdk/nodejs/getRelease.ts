@@ -44,6 +44,7 @@ export interface GetReleaseArgs {
  */
 export interface GetReleaseResult {
     readonly applicationId: string;
+    readonly applicationName: string;
     readonly createdAt: string;
     readonly environment: string[];
     readonly environments: string[];

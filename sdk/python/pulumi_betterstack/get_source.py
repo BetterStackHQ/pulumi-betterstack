@@ -27,7 +27,7 @@ class GetSourceResult:
     """
     A collection of values returned by getSource.
     """
-    def __init__(__self__, aws_metrics_filters=None, blocked_metrics=None, cluster=None, collector_id=None, connected_source_ids=None, created_at=None, custom_bucket=None, data_region=None, deletion_protection=None, gcp_metrics_filters=None, id=None, ingesting_host=None, ingesting_paused=None, installation_guide_url=None, live_tail_pattern=None, live_tail_pattern_spans=None, logs_retention=None, metrics_retention=None, name=None, parent_source_id=None, platform=None, query_collections=None, scrape_frequency_secs=None, scrape_request_basic_auth_password=None, scrape_request_basic_auth_user=None, scrape_request_headers=None, scrape_urls=None, service_fields=None, skip_ssl_verify=None, source_group_id=None, source_types=None, table_name=None, team_id=None, team_name=None, token=None, updated_at=None, vrl_transformation_logs=None, vrl_transformation_spans=None):
+    def __init__(__self__, aws_metrics_filters=None, blocked_metrics=None, cluster=None, collector_id=None, connected_source_ids=None, created_at=None, custom_bucket=None, data_region=None, deletion_protection=None, gcp_metrics_filters=None, id=None, ingesting_host=None, ingesting_paused=None, installation_guide_url=None, live_tail_pattern=None, live_tail_pattern_spans=None, logs_retention=None, metrics_retention=None, name=None, parent_source_id=None, platform=None, query_collections=None, scrape_frequency_secs=None, scrape_request_basic_auth_password=None, scrape_request_basic_auth_user=None, scrape_request_headers=None, scrape_urls=None, service_fields=None, skip_ssl_verify=None, source_group_id=None, source_group_name=None, source_types=None, table_name=None, team_id=None, team_name=None, token=None, updated_at=None, vrl_transformation_logs=None, vrl_transformation_spans=None):
         if aws_metrics_filters and not isinstance(aws_metrics_filters, list):
             raise TypeError("Expected argument 'aws_metrics_filters' to be a list")
         pulumi.set(__self__, "aws_metrics_filters", aws_metrics_filters)
@@ -118,6 +118,9 @@ class GetSourceResult:
         if source_group_id and not isinstance(source_group_id, str):
             raise TypeError("Expected argument 'source_group_id' to be a str")
         pulumi.set(__self__, "source_group_id", source_group_id)
+        if source_group_name and not isinstance(source_group_name, str):
+            raise TypeError("Expected argument 'source_group_name' to be a str")
+        pulumi.set(__self__, "source_group_name", source_group_name)
         if source_types and not isinstance(source_types, list):
             raise TypeError("Expected argument 'source_types' to be a list")
         pulumi.set(__self__, "source_types", source_types)
@@ -294,6 +297,11 @@ class GetSourceResult:
         return pulumi.get(self, "source_group_id")
 
     @_builtins.property
+    @pulumi.getter(name="sourceGroupName")
+    def source_group_name(self) -> _builtins.str:
+        return pulumi.get(self, "source_group_name")
+
+    @_builtins.property
     @pulumi.getter(name="sourceTypes")
     def source_types(self) -> Sequence[_builtins.str]:
         return pulumi.get(self, "source_types")
@@ -370,6 +378,7 @@ class AwaitableGetSourceResult(GetSourceResult):
             service_fields=self.service_fields,
             skip_ssl_verify=self.skip_ssl_verify,
             source_group_id=self.source_group_id,
+            source_group_name=self.source_group_name,
             source_types=self.source_types,
             table_name=self.table_name,
             team_id=self.team_id,
@@ -442,6 +451,7 @@ def get_source(id: Optional[_builtins.str] = None,
         service_fields=pulumi.get(__ret__, 'service_fields'),
         skip_ssl_verify=pulumi.get(__ret__, 'skip_ssl_verify'),
         source_group_id=pulumi.get(__ret__, 'source_group_id'),
+        source_group_name=pulumi.get(__ret__, 'source_group_name'),
         source_types=pulumi.get(__ret__, 'source_types'),
         table_name=pulumi.get(__ret__, 'table_name'),
         team_id=pulumi.get(__ret__, 'team_id'),
@@ -511,6 +521,7 @@ def get_source_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None
         service_fields=pulumi.get(__response__, 'service_fields'),
         skip_ssl_verify=pulumi.get(__response__, 'skip_ssl_verify'),
         source_group_id=pulumi.get(__response__, 'source_group_id'),
+        source_group_name=pulumi.get(__response__, 'source_group_name'),
         source_types=pulumi.get(__response__, 'source_types'),
         table_name=pulumi.get(__response__, 'table_name'),
         team_id=pulumi.get(__response__, 'team_id'),

@@ -415,6 +415,7 @@ class _ApplicationState:
     def __init__(__self__, *,
                  ai_prompt_template: pulumi.Input[Optional[_builtins.str]] = None,
                  application_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 application_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                  code_mapping_source_root: pulumi.Input[Optional[_builtins.str]] = None,
                  code_mapping_stack_root: pulumi.Input[Optional[_builtins.str]] = None,
                  correlate_with_source_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -454,6 +455,7 @@ class _ApplicationState:
 
         :param pulumi.Input[_builtins.str] ai_prompt_template: The AI prompt used to fix this application's errors, or the default prompt when the application has none of its own. A blank prompt is refused.
         :param pulumi.Input[_builtins.str] application_group_id: The ID of the application group to put this application in, from [List application groups](https://betterstack.com/docs/errors/api/applications-groups/list/). Remove the argument to move it out of its group.
+        :param pulumi.Input[_builtins.str] application_group_name: Name of the application group this application belongs to, or null when it's in no group.
         :param pulumi.Input[_builtins.str] code_mapping_source_root: The path from your repository's root to the deployed source code, such as `apps/backend/`. A stack frame's path under `code_mapping_stack_root` is looked up under this path in the linked repository.
         :param pulumi.Input[_builtins.str] code_mapping_stack_root: The absolute path to the root of the stack trace on your server, such as `/usr/src/app/`. Stack frames under it are mapped to files in the linked repository.
         :param pulumi.Input[_builtins.str] correlate_with_source_id: The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
@@ -493,6 +495,8 @@ class _ApplicationState:
             pulumi.set(__self__, "ai_prompt_template", ai_prompt_template)
         if application_group_id is not None:
             pulumi.set(__self__, "application_group_id", application_group_id)
+        if application_group_name is not None:
+            pulumi.set(__self__, "application_group_name", application_group_name)
         if code_mapping_source_root is not None:
             pulumi.set(__self__, "code_mapping_source_root", code_mapping_source_root)
         if code_mapping_stack_root is not None:
@@ -585,6 +589,18 @@ class _ApplicationState:
     @application_group_id.setter
     def application_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_group_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="applicationGroupName")
+    def application_group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name of the application group this application belongs to, or null when it's in no group.
+        """
+        return pulumi.get(self, "application_group_name")
+
+    @application_group_name.setter
+    def application_group_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "application_group_name", value)
 
     @_builtins.property
     @pulumi.getter(name="codeMappingSourceRoot")
@@ -1257,6 +1273,7 @@ class Application(pulumi.CustomResource):
             __props__.__dict__["vrl_transformation_spans"] = vrl_transformation_spans
             __props__.__dict__["vrl_transformation_web_events"] = vrl_transformation_web_events
             __props__.__dict__["web_events_retention"] = web_events_retention
+            __props__.__dict__["application_group_name"] = None
             __props__.__dict__["created_at"] = None
             __props__.__dict__["dsn"] = None
             __props__.__dict__["ingesting_host"] = None
@@ -1283,6 +1300,7 @@ class Application(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             ai_prompt_template: pulumi.Input[Optional[_builtins.str]] = None,
             application_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            application_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             code_mapping_source_root: pulumi.Input[Optional[_builtins.str]] = None,
             code_mapping_stack_root: pulumi.Input[Optional[_builtins.str]] = None,
             correlate_with_source_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1326,6 +1344,7 @@ class Application(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] ai_prompt_template: The AI prompt used to fix this application's errors, or the default prompt when the application has none of its own. A blank prompt is refused.
         :param pulumi.Input[_builtins.str] application_group_id: The ID of the application group to put this application in, from [List application groups](https://betterstack.com/docs/errors/api/applications-groups/list/). Remove the argument to move it out of its group.
+        :param pulumi.Input[_builtins.str] application_group_name: Name of the application group this application belongs to, or null when it's in no group.
         :param pulumi.Input[_builtins.str] code_mapping_source_root: The path from your repository's root to the deployed source code, such as `apps/backend/`. A stack frame's path under `code_mapping_stack_root` is looked up under this path in the linked repository.
         :param pulumi.Input[_builtins.str] code_mapping_stack_root: The absolute path to the root of the stack trace on your server, such as `/usr/src/app/`. Stack frames under it are mapped to files in the linked repository.
         :param pulumi.Input[_builtins.str] correlate_with_source_id: The ID of the telemetry source whose logs and traces are linked to these errors. Get it via [List sources](https://betterstack.com/docs/logs/api/list-all-existing-sources/).
@@ -1367,6 +1386,7 @@ class Application(pulumi.CustomResource):
 
         __props__.__dict__["ai_prompt_template"] = ai_prompt_template
         __props__.__dict__["application_group_id"] = application_group_id
+        __props__.__dict__["application_group_name"] = application_group_name
         __props__.__dict__["code_mapping_source_root"] = code_mapping_source_root
         __props__.__dict__["code_mapping_stack_root"] = code_mapping_stack_root
         __props__.__dict__["correlate_with_source_id"] = correlate_with_source_id
@@ -1408,6 +1428,7 @@ class Application(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             ai_prompt_template: pulumi.Input[Optional[_builtins.str]] = None,
             application_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            application_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             code_mapping_source_root: pulumi.Input[Optional[_builtins.str]] = None,
             code_mapping_stack_root: pulumi.Input[Optional[_builtins.str]] = None,
             correlate_with_source_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1445,6 +1466,7 @@ class Application(pulumi.CustomResource):
         __props__: dict = {}
         __props__["aiPromptTemplate"] = ai_prompt_template
         __props__["applicationGroupId"] = application_group_id
+        __props__["applicationGroupName"] = application_group_name
         __props__["codeMappingSourceRoot"] = code_mapping_source_root
         __props__["codeMappingStackRoot"] = code_mapping_stack_root
         __props__["correlateWithSourceId"] = correlate_with_source_id
@@ -1496,6 +1518,14 @@ class Application(pulumi.CustomResource):
         The ID of the application group to put this application in, from [List application groups](https://betterstack.com/docs/errors/api/applications-groups/list/). Remove the argument to move it out of its group.
         """
         return pulumi.get(self, "application_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="applicationGroupName")
+    def application_group_name(self) -> pulumi.Output[_builtins.str]:
+        """
+        Name of the application group this application belongs to, or null when it's in no group.
+        """
+        return pulumi.get(self, "application_group_name")
 
     @_builtins.property
     @pulumi.getter(name="codeMappingSourceRoot")

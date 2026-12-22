@@ -38,4 +38,5 @@ Set `id`, or filter attributes matching exactly one record.
 - `push` (Boolean) Whether escalation policy steps with this severity alert people by push notification. Each person can override this in their own notification settings.
 - `critical_alert` (Boolean) Whether escalation policy steps with this severity send a critical alert, a push notification that ignores the mute switch and Do Not Disturb mode.
 - `severity_group_id` (String) The ID of the severity group this severity belongs to, or `null` when it's in none. Get the ID via [List severity groups](https://betterstack.com/docs/uptime/api/list-all-existing-severity-groups/).
+- `severity_group_name` (String) Name of the severity group this severity belongs to. `null` when it's in none, or when your role can't view the group.
 - `team_name` (String) Name of the team that owns this severity.

@@ -224,6 +224,20 @@ public class Alert extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.chartId);
     }
     /**
+     * Name of the chart this alert watches. Until you name the chart, a name generated from its query is returned. null for an alert on an exploration, or when your role can&#39;t view the dashboard.
+     * 
+     */
+    @Export(name="chartName", refs={String.class}, tree="[0]")
+    private Output<String> chartName;
+
+    /**
+     * @return Name of the chart this alert watches. Until you name the chart, a name generated from its query is returned. null for an alert on an exploration, or when your role can&#39;t view the dashboard.
+     * 
+     */
+    public Output<String> chartName() {
+        return this.chartName;
+    }
+    /**
      * How often the alert is checked, in seconds. Not returned for &#39;anomaly_rrcf&#39; alerts. A create that leaves it out checks every `aggregationInterval`, or on a tail chart at an interval that grows with `queryPeriod`.
      * 
      */
@@ -294,6 +308,20 @@ public class Alert extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dashboardId);
     }
     /**
+     * Name of the dashboard this alert&#39;s chart is on. null for an alert on an exploration, or when your role can&#39;t view the dashboard.
+     * 
+     */
+    @Export(name="dashboardName", refs={String.class}, tree="[0]")
+    private Output<String> dashboardName;
+
+    /**
+     * @return Name of the dashboard this alert&#39;s chart is on. null for an alert on an exploration, or when your role can&#39;t view the dashboard.
+     * 
+     */
+    public Output<String> dashboardName() {
+        return this.dashboardName;
+    }
+    /**
      * Trigger e-mail alerts. Left out of responses when the alert routes to an escalation policy. Defaults to false on create. An alert that routes to an escalation policy doesn&#39;t use it.
      * 
      */
@@ -334,6 +362,20 @@ public class Alert extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<String>> explorationId() {
         return Codegen.optional(this.explorationId);
+    }
+    /**
+     * Name of the exploration this alert watches. Until you name the exploration, a name generated from its query is returned. null for an alert on a dashboard chart, or when your role can&#39;t view the exploration.
+     * 
+     */
+    @Export(name="explorationName", refs={String.class}, tree="[0]")
+    private Output<String> explorationName;
+
+    /**
+     * @return Name of the exploration this alert watches. Until you name the exploration, a name generated from its query is returned. null for an alert on a dashboard chart, or when your role can&#39;t view the exploration.
+     * 
+     */
+    public Output<String> explorationName() {
+        return this.explorationName;
     }
     /**
      * A custom description for the incidents the alert starts, in Markdown, or null when none is set. Accepts the same template variables as `incidentName`, such as `{{current_value}}` and `{{threshold_value}}`.

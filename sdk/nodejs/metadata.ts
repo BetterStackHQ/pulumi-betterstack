@@ -132,6 +132,10 @@ export class Metadata extends pulumi.CustomResource {
      */
     declare public readonly ownerId: pulumi.Output<string>;
     /**
+     * Name of the object this metadata is attached to. null when the object was removed, or when your role can't view it.
+     */
+    declare public /*out*/ readonly ownerName: pulumi.Output<string>;
+    /**
      * Type of object this metadata is attached to, one of `Monitor`, `Heartbeat`, `Incident`, `WebhookIntegration`, `EmailIntegration`, `IncomingWebhook`, `AmazonSnsIntegration` or `CallRouting`. Create and update accept every type except `CallRouting`. Changing it together with `ownerId` moves the key to another object.
      */
     declare public readonly ownerType: pulumi.Output<string>;
@@ -164,6 +168,7 @@ export class Metadata extends pulumi.CustomResource {
             resourceInputs["key"] = state?.key;
             resourceInputs["mode"] = state?.mode;
             resourceInputs["ownerId"] = state?.ownerId;
+            resourceInputs["ownerName"] = state?.ownerName;
             resourceInputs["ownerType"] = state?.ownerType;
             resourceInputs["teamId"] = state?.teamId;
             resourceInputs["teamName"] = state?.teamName;
@@ -188,6 +193,7 @@ export class Metadata extends pulumi.CustomResource {
             resourceInputs["ownerType"] = args?.ownerType;
             resourceInputs["teamId"] = args?.teamId;
             resourceInputs["values"] = args?.values;
+            resourceInputs["ownerName"] = undefined /*out*/;
             resourceInputs["teamName"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -211,6 +217,10 @@ export interface MetadataState {
      * ID of the object this metadata is attached to.
      */
     ownerId?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the object this metadata is attached to. null when the object was removed, or when your role can't view it.
+     */
+    ownerName?: pulumi.Input<string | undefined>;
     /**
      * Type of object this metadata is attached to, one of `Monitor`, `Heartbeat`, `Incident`, `WebhookIntegration`, `EmailIntegration`, `IncomingWebhook`, `AmazonSnsIntegration` or `CallRouting`. Create and update accept every type except `CallRouting`. Changing it together with `ownerId` moves the key to another object.
      */

@@ -36,6 +36,7 @@ Set `id`, or filter attributes matching exactly one record.
 
 ### Read-Only
 
+- `owner_name` (String) Name of the object this metadata is attached to. `null` when the object was removed, or when your role can't view it.
 - `values` (Attributes List) Values attached to the key. (see [below for nested schema](#nestedatt--values))
 - `mode` (String) What create does when the object already has this key.
   - `replace`: Overwrites the key's values.

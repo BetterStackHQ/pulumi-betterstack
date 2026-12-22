@@ -27,7 +27,7 @@ class GetMetadataResult:
     """
     A collection of values returned by getMetadata.
     """
-    def __init__(__self__, id=None, key=None, mode=None, owner_id=None, owner_type=None, team_id=None, team_name=None, values=None):
+    def __init__(__self__, id=None, key=None, mode=None, owner_id=None, owner_name=None, owner_type=None, team_id=None, team_name=None, values=None):
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -40,6 +40,9 @@ class GetMetadataResult:
         if owner_id and not isinstance(owner_id, str):
             raise TypeError("Expected argument 'owner_id' to be a str")
         pulumi.set(__self__, "owner_id", owner_id)
+        if owner_name and not isinstance(owner_name, str):
+            raise TypeError("Expected argument 'owner_name' to be a str")
+        pulumi.set(__self__, "owner_name", owner_name)
         if owner_type and not isinstance(owner_type, str):
             raise TypeError("Expected argument 'owner_type' to be a str")
         pulumi.set(__self__, "owner_type", owner_type)
@@ -74,6 +77,11 @@ class GetMetadataResult:
         return pulumi.get(self, "owner_id")
 
     @_builtins.property
+    @pulumi.getter(name="ownerName")
+    def owner_name(self) -> _builtins.str:
+        return pulumi.get(self, "owner_name")
+
+    @_builtins.property
     @pulumi.getter(name="ownerType")
     def owner_type(self) -> _builtins.str:
         return pulumi.get(self, "owner_type")
@@ -104,6 +112,7 @@ class AwaitableGetMetadataResult(GetMetadataResult):
             key=self.key,
             mode=self.mode,
             owner_id=self.owner_id,
+            owner_name=self.owner_name,
             owner_type=self.owner_type,
             team_id=self.team_id,
             team_name=self.team_name,
@@ -146,6 +155,7 @@ def get_metadata(id: Optional[_builtins.str] = None,
         key=pulumi.get(__ret__, 'key'),
         mode=pulumi.get(__ret__, 'mode'),
         owner_id=pulumi.get(__ret__, 'owner_id'),
+        owner_name=pulumi.get(__ret__, 'owner_name'),
         owner_type=pulumi.get(__ret__, 'owner_type'),
         team_id=pulumi.get(__ret__, 'team_id'),
         team_name=pulumi.get(__ret__, 'team_name'),
@@ -185,6 +195,7 @@ def get_metadata_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = No
         key=pulumi.get(__response__, 'key'),
         mode=pulumi.get(__response__, 'mode'),
         owner_id=pulumi.get(__response__, 'owner_id'),
+        owner_name=pulumi.get(__response__, 'owner_name'),
         owner_type=pulumi.get(__response__, 'owner_type'),
         team_id=pulumi.get(__response__, 'team_id'),
         team_name=pulumi.get(__response__, 'team_name'),
