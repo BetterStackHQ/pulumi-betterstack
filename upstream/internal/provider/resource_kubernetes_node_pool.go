@@ -408,6 +408,7 @@ func (r *KubernetesNodePoolResource) updateBody(ctx context.Context, config, pla
 func (r *KubernetesNodePoolResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating kubernetes_node_pool")
 	defer rememberConfigured(ctx, req.Config, resp.Private, kubernetesNodePoolKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan KubernetesNodePoolModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request KubernetesNodePoolModel
@@ -584,6 +585,7 @@ func (r *KubernetesNodePoolResource) Update(ctx context.Context, req resource.Up
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating kubernetes_node_pool")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, kubernetesNodePoolKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan KubernetesNodePoolModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request KubernetesNodePoolModel
@@ -635,6 +637,8 @@ func (r *KubernetesNodePoolResource) Delete(ctx context.Context, req resource.De
 var kubernetesNodePoolKeptOnRemoval = []string{"labels", "taints"}
 
 func (r *KubernetesNodePoolResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	// Deferred, so it sees the plan the steps below leave.
+	defer warnRemovedParts(ctx, "betterstack_kubernetes_node_pool", req, resp)
 	warnKeptOnRemoval(ctx, "betterstack_kubernetes_node_pool", req, resp, kubernetesNodePoolKeptOnRemoval)
 }
 

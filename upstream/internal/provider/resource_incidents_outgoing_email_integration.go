@@ -258,6 +258,7 @@ func (r *IncidentsOutgoingEmailIntegrationResource) updateBody(ctx context.Conte
 func (r *IncidentsOutgoingEmailIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating incidents_outgoing_email_integration")
 	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsOutgoingEmailIntegrationKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan IncidentsOutgoingEmailIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request IncidentsOutgoingEmailIntegrationModel
@@ -403,6 +404,7 @@ func (r *IncidentsOutgoingEmailIntegrationResource) Update(ctx context.Context, 
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating incidents_outgoing_email_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsOutgoingEmailIntegrationKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan IncidentsOutgoingEmailIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request IncidentsOutgoingEmailIntegrationModel
@@ -464,6 +466,8 @@ func (r *IncidentsOutgoingEmailIntegrationResource) Delete(ctx context.Context, 
 var incidentsOutgoingEmailIntegrationKeptOnRemoval = []string{"templates"}
 
 func (r *IncidentsOutgoingEmailIntegrationResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	// Deferred, so it sees the plan the steps below leave.
+	defer warnRemovedParts(ctx, "betterstack_incidents_outgoing_email_integration", req, resp)
 	refuseUnnamedTeam(ctx, req, resp, r.client, "incidents outgoing email integration")
 	warnKeptOnRemoval(ctx, "betterstack_incidents_outgoing_email_integration", req, resp, incidentsOutgoingEmailIntegrationKeptOnRemoval)
 }

@@ -577,9 +577,9 @@ class Dashboard(pulumi.CustomResource):
                     "default_values": ["production"],
                 },
                 {
-                    "name": "service",
+                    "name": "level",
                     "variable_type": "select_with_sql",
-                    "sql_definition": "JSONExtractString(raw, 'service')",
+                    "sql_definition": "coalesce(label('level'), label('severity_text'), label('severity'))",
                     "allow_multiple_values": True,
                 },
             ])
@@ -664,9 +664,9 @@ class Dashboard(pulumi.CustomResource):
                     "default_values": ["production"],
                 },
                 {
-                    "name": "service",
+                    "name": "level",
                     "variable_type": "select_with_sql",
-                    "sql_definition": "JSONExtractString(raw, 'service')",
+                    "sql_definition": "coalesce(label('level'), label('severity_text'), label('severity'))",
                     "allow_multiple_values": True,
                 },
             ])

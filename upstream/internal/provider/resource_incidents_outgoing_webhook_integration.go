@@ -490,6 +490,7 @@ func (r *IncidentsOutgoingWebhookIntegrationResource) updateBody(ctx context.Con
 func (r *IncidentsOutgoingWebhookIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating incidents_outgoing_webhook_integration")
 	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsOutgoingWebhookIntegrationRemembered, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan IncidentsOutgoingWebhookIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request IncidentsOutgoingWebhookIntegrationModel
@@ -665,6 +666,7 @@ func (r *IncidentsOutgoingWebhookIntegrationResource) Update(ctx context.Context
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating incidents_outgoing_webhook_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsOutgoingWebhookIntegrationRemembered, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan IncidentsOutgoingWebhookIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request IncidentsOutgoingWebhookIntegrationModel
@@ -750,6 +752,8 @@ var incidentsOutgoingWebhookIntegrationKeptOnRemoval = []string{"custom_webhook_
 var incidentsOutgoingWebhookIntegrationRemembered = []string{"custom_webhook_template_attributes", "metadata_api_version", "paused"}
 
 func (r *IncidentsOutgoingWebhookIntegrationResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	// Deferred, so it sees the plan the steps below leave.
+	defer warnRemovedParts(ctx, "betterstack_incidents_outgoing_webhook_integration", req, resp)
 	refuseUnnamedTeam(ctx, req, resp, r.client, "incidents outgoing webhook integration")
 	warnKeptOnRemoval(ctx, "betterstack_incidents_outgoing_webhook_integration", req, resp, incidentsOutgoingWebhookIntegrationKeptOnRemoval)
 	planReadBackOnWrite(ctx, req, resp, "custom_webhook_template_attributes", "custom_webhook_template", []string{"id"})

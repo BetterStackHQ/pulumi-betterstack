@@ -504,6 +504,7 @@ func (r *ObjectCacheResource) bodyForUpdate(ctx context.Context, m ObjectCacheMo
 func (r *ObjectCacheResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating object_cache")
 	defer rememberConfigured(ctx, req.Config, resp.Private, objectCacheKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan ObjectCacheModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request ObjectCacheModel
@@ -707,6 +708,7 @@ func (r *ObjectCacheResource) Update(ctx context.Context, req resource.UpdateReq
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating object_cache")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, objectCacheKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan ObjectCacheModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request ObjectCacheModel
@@ -776,6 +778,8 @@ func (r *ObjectCacheResource) Delete(ctx context.Context, req resource.DeleteReq
 var objectCacheKeptOnRemoval = []string{"firewall_ids", "max_capacity_gb", "metadata", "network_ids"}
 
 func (r *ObjectCacheResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	// Deferred, so it sees the plan the steps below leave.
+	defer warnRemovedParts(ctx, "betterstack_object_cache", req, resp)
 	refuseUnnamedTeam(ctx, req, resp, r.client, "object cache")
 	refuseMissingTeam(ctx, req, resp, r.client, "object cache")
 	refuseSeedChange(ctx, req, resp, "buckets", "betterstack_object_cache_bucket")

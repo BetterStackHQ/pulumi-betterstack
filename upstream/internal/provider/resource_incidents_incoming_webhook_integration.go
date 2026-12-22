@@ -1699,6 +1699,7 @@ func (r *IncidentsIncomingWebhookIntegrationResource) updateBody(ctx context.Con
 func (r *IncidentsIncomingWebhookIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating incidents_incoming_webhook_integration")
 	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsIncomingWebhookIntegrationKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan IncidentsIncomingWebhookIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request IncidentsIncomingWebhookIntegrationModel
@@ -2032,6 +2033,7 @@ func (r *IncidentsIncomingWebhookIntegrationResource) Update(ctx context.Context
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating incidents_incoming_webhook_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsIncomingWebhookIntegrationKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan IncidentsIncomingWebhookIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request IncidentsIncomingWebhookIntegrationModel
@@ -2105,6 +2107,8 @@ func (r *IncidentsIncomingWebhookIntegrationResource) Delete(ctx context.Context
 var incidentsIncomingWebhookIntegrationKeptOnRemoval = []string{"acknowledged_rules", "metadata", "resolved_rules", "started_rules"}
 
 func (r *IncidentsIncomingWebhookIntegrationResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	// Deferred, so it sees the plan the steps below leave.
+	defer warnRemovedParts(ctx, "betterstack_incidents_incoming_webhook_integration", req, resp)
 	refuseUnnamedTeam(ctx, req, resp, r.client, "incidents incoming webhook integration")
 	warnKeptOnRemoval(ctx, "betterstack_incidents_incoming_webhook_integration", req, resp, incidentsIncomingWebhookIntegrationKeptOnRemoval)
 }

@@ -350,6 +350,7 @@ func (r *HeartbeatResource) updateBody(ctx context.Context, config, plan, state 
 func (r *HeartbeatResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating heartbeat")
 	defer rememberConfigured(ctx, req.Config, resp.Private, heartbeatKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan HeartbeatModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request HeartbeatModel
@@ -596,6 +597,7 @@ func (r *HeartbeatResource) Update(ctx context.Context, req resource.UpdateReque
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer keepPlannedDeletionProtection(ctx, req, resp)
 	defer rememberConfigured(ctx, req.Config, resp.Private, heartbeatKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan HeartbeatModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request HeartbeatModel
@@ -668,6 +670,8 @@ func (r *HeartbeatResource) Delete(ctx context.Context, req resource.DeleteReque
 var heartbeatKeptOnRemoval = []string{"metadata"}
 
 func (r *HeartbeatResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	// Deferred, so it sees the plan the steps below leave.
+	defer warnRemovedParts(ctx, "betterstack_heartbeat", req, resp)
 	// Deferred, so it sees the plan the steps below leave.
 	defer planNoChangeForZoneNames(ctx, req, resp, "maintenance_timezone")
 	refuseUnnamedTeam(ctx, req, resp, r.client, "heartbeat")

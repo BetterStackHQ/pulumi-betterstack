@@ -25,12 +25,12 @@ public final class GetExplorationChartSettings {
      */
     private String colorGreenWords;
     /**
-     * @return Lower threshold of a number chart&#39;s colors.
+     * @return Lower threshold of a number chart&#39;s or gauge&#39;s colors.
      * 
      */
     private Double colorLowerThreshold;
     /**
-     * @return How a number chart colors its value. Usually &#39;auto&#39;, &#39;high_green&#39;, &#39;high_red&#39; or &#39;specific_words&#39;.
+     * @return How a number chart colors its value, or a gauge its arc. Usually &#39;auto&#39;, &#39;high_green&#39;, &#39;high_red&#39; or &#39;specific_words&#39;. A gauge accepts &#39;auto&#39;, &#39;high_green&#39; or &#39;high_red&#39;.
      * 
      */
     private String colorMode;
@@ -40,7 +40,7 @@ public final class GetExplorationChartSettings {
      */
     private String colorRedWords;
     /**
-     * @return Upper threshold of a number chart&#39;s colors.
+     * @return Upper threshold of a number chart&#39;s or gauge&#39;s colors.
      * 
      */
     private Double colorUpperThreshold;
@@ -265,7 +265,7 @@ public final class GetExplorationChartSettings {
      */
     private String treatZeroValues;
     /**
-     * @return Unit the values are shown in, such as &#39;percent&#39;, &#39;bytes&#39; or &#39;ms&#39;. Table charts use `columnUnits` instead.
+     * @return Unit the values are shown in, such as &#39;percent&#39;, &#39;bytes&#39; or &#39;ms&#39;. A &#39;percent&#39; value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge&#39;s `min` and `max` are ratios too. Table charts use `columnUnits` instead.
      * 
      */
     private String unit;
@@ -329,14 +329,14 @@ public final class GetExplorationChartSettings {
         return this.colorGreenWords;
     }
     /**
-     * @return Lower threshold of a number chart&#39;s colors.
+     * @return Lower threshold of a number chart&#39;s or gauge&#39;s colors.
      * 
      */
     public Double colorLowerThreshold() {
         return this.colorLowerThreshold;
     }
     /**
-     * @return How a number chart colors its value. Usually &#39;auto&#39;, &#39;high_green&#39;, &#39;high_red&#39; or &#39;specific_words&#39;.
+     * @return How a number chart colors its value, or a gauge its arc. Usually &#39;auto&#39;, &#39;high_green&#39;, &#39;high_red&#39; or &#39;specific_words&#39;. A gauge accepts &#39;auto&#39;, &#39;high_green&#39; or &#39;high_red&#39;.
      * 
      */
     public String colorMode() {
@@ -350,7 +350,7 @@ public final class GetExplorationChartSettings {
         return this.colorRedWords;
     }
     /**
-     * @return Upper threshold of a number chart&#39;s colors.
+     * @return Upper threshold of a number chart&#39;s or gauge&#39;s colors.
      * 
      */
     public Double colorUpperThreshold() {
@@ -665,7 +665,7 @@ public final class GetExplorationChartSettings {
         return this.treatZeroValues;
     }
     /**
-     * @return Unit the values are shown in, such as &#39;percent&#39;, &#39;bytes&#39; or &#39;ms&#39;. Table charts use `columnUnits` instead.
+     * @return Unit the values are shown in, such as &#39;percent&#39;, &#39;bytes&#39; or &#39;ms&#39;. A &#39;percent&#39; value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge&#39;s `min` and `max` are ratios too. Table charts use `columnUnits` instead.
      * 
      */
     public String unit() {

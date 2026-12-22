@@ -43,7 +43,7 @@ namespace Pulumi.BetterStack
     ///             new BetterStack.Inputs.DashboardChartQueryArgs
     ///             {
     ///                 QueryType = "sql_expression",
-    ///                 SqlQuery = "SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time",
+    ///                 SqlQuery = "SELECT {{time}} AS time, sumIf(logs_count, lower(coalesce(label('level'), label('severity_text'), label('severity'))) = 'error') AS value FROM {{source}} WHERE dt &gt;= {{start_time}} AND dt &lt; {{end_time}} GROUP BY time",
     ///             },
     ///         },
     ///     });

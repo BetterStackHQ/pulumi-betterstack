@@ -577,6 +577,7 @@ func (r *MonitorResource) updateBody(ctx context.Context, config, plan, state Mo
 func (r *MonitorResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating monitor")
 	defer rememberConfigured(ctx, req.Config, resp.Private, monitorRemembered, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	defer rememberConfiguredItems(ctx, req.Config, resp.Private, []string{"request_headers"}, &resp.Diagnostics)
 	var plan MonitorModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -1030,6 +1031,7 @@ func (r *MonitorResource) Update(ctx context.Context, req resource.UpdateRequest
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer keepPlannedDeletionProtection(ctx, req, resp)
 	defer rememberConfigured(ctx, req.Config, resp.Private, monitorRemembered, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	defer rememberConfiguredItems(ctx, req.Config, resp.Private, []string{"request_headers"}, &resp.Diagnostics)
 	var plan MonitorModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -1144,6 +1146,8 @@ var monitorKeptOnRemoval = []string{"auth_password", "auth_username", "environme
 var monitorRemembered = []string{"auth_password", "auth_username", "domain_expiration", "environment_variables", "expiration_escalation_policy_id", "metadata", "pronounceable_name", "regions", "request_headers", "request_timeout", "ssl_expiration"}
 
 func (r *MonitorResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	// Deferred, so it sees the plan the steps below leave.
+	defer warnRemovedParts(ctx, "betterstack_monitor", req, resp)
 	// Deferred, so it sees the plan the steps below leave.
 	defer planNoChangeForZoneNames(ctx, req, resp, "maintenance_timezone")
 	refuseUnnamedTeam(ctx, req, resp, r.client, "monitor")

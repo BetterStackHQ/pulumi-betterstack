@@ -470,6 +470,7 @@ func (r *ErrorsMicrosoftTeamsIntegrationResource) body(ctx context.Context, m Er
 func (r *ErrorsMicrosoftTeamsIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating errors_microsoft_teams_integration")
 	defer rememberConfigured(ctx, req.Config, resp.Private, errorsMicrosoftTeamsIntegrationKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan ErrorsMicrosoftTeamsIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request ErrorsMicrosoftTeamsIntegrationModel
@@ -630,6 +631,7 @@ func (r *ErrorsMicrosoftTeamsIntegrationResource) Update(ctx context.Context, re
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating errors_microsoft_teams_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, errorsMicrosoftTeamsIntegrationKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan ErrorsMicrosoftTeamsIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request ErrorsMicrosoftTeamsIntegrationModel
@@ -673,6 +675,8 @@ func (r *ErrorsMicrosoftTeamsIntegrationResource) Delete(ctx context.Context, re
 var errorsMicrosoftTeamsIntegrationKeptOnRemoval = []string{"notifications", "routes", "tag_filter"}
 
 func (r *ErrorsMicrosoftTeamsIntegrationResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	// Deferred, so it sees the plan the steps below leave.
+	defer warnRemovedParts(ctx, "betterstack_errors_microsoft_teams_integration", req, resp)
 	refuseUnnamedTeam(ctx, req, resp, r.client, "errors microsoft teams integration")
 	warnKeptOnRemoval(ctx, "betterstack_errors_microsoft_teams_integration", req, resp, errorsMicrosoftTeamsIntegrationKeptOnRemoval)
 }

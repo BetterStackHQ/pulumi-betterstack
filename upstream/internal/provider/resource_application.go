@@ -804,6 +804,7 @@ func (r *ApplicationResource) updateBody(ctx context.Context, config, plan, stat
 func (r *ApplicationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating application")
 	defer rememberConfigured(ctx, req.Config, resp.Private, applicationKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan ApplicationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request ApplicationModel
@@ -1111,6 +1112,7 @@ func (r *ApplicationResource) Update(ctx context.Context, req resource.UpdateReq
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer keepPlannedDeletionProtection(ctx, req, resp)
 	defer rememberConfigured(ctx, req.Config, resp.Private, applicationKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan ApplicationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request ApplicationModel
@@ -1171,6 +1173,8 @@ func (r *ApplicationResource) Delete(ctx context.Context, req resource.DeleteReq
 var applicationKeptOnRemoval = []string{"ai_prompt_template", "errors_retention", "js_tag_configuration", "replays_retention", "vrl_transformation_exceptions", "vrl_transformation_logs", "vrl_transformation_replays", "vrl_transformation_spans", "vrl_transformation_web_events", "web_events_retention"}
 
 func (r *ApplicationResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	// Deferred, so it sees the plan the steps below leave.
+	defer warnRemovedParts(ctx, "betterstack_application", req, resp)
 	// Deferred, so it sees the plan the steps below leave.
 	defer planNoChangeForZoneNames(ctx, req, resp, "vrl_transformation_exceptions", "vrl_transformation_replays", "vrl_transformation_web_events", "vrl_transformation_logs", "vrl_transformation_spans")
 	refuseUnnamedTeam(ctx, req, resp, r.client, "application")

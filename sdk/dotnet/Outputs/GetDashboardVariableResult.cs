@@ -38,7 +38,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly ImmutableArray<string> SourceIds;
         /// <summary>
-        /// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+        /// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `label('service')`. The expression runs against the metrics of the variable's source over the selected range. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from 'raw'.
         /// </summary>
         public readonly string SqlDefinition;
         /// <summary>

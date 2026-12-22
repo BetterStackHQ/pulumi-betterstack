@@ -349,6 +349,7 @@ func (r *ErrorsSlackIntegrationResource) body(ctx context.Context, m ErrorsSlack
 func (r *ErrorsSlackIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating errors_slack_integration")
 	defer rememberConfigured(ctx, req.Config, resp.Private, errorsSlackIntegrationKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan ErrorsSlackIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request ErrorsSlackIntegrationModel
@@ -509,6 +510,7 @@ func (r *ErrorsSlackIntegrationResource) Update(ctx context.Context, req resourc
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating errors_slack_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, errorsSlackIntegrationKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan ErrorsSlackIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request ErrorsSlackIntegrationModel
@@ -561,6 +563,8 @@ func (r *ErrorsSlackIntegrationResource) Delete(ctx context.Context, req resourc
 var errorsSlackIntegrationKeptOnRemoval = []string{"applications", "notifications", "tag_filter"}
 
 func (r *ErrorsSlackIntegrationResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	// Deferred, so it sees the plan the steps below leave.
+	defer warnRemovedParts(ctx, "betterstack_errors_slack_integration", req, resp)
 	refuseUnnamedTeam(ctx, req, resp, r.client, "errors slack integration")
 	warnKeptOnRemoval(ctx, "betterstack_errors_slack_integration", req, resp, errorsSlackIntegrationKeptOnRemoval)
 }

@@ -1699,6 +1699,7 @@ func (r *IncidentsAmazonSnsIntegrationResource) updateBody(ctx context.Context, 
 func (r *IncidentsAmazonSnsIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating incidents_amazon_sns_integration")
 	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsAmazonSnsIntegrationKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan IncidentsAmazonSnsIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request IncidentsAmazonSnsIntegrationModel
@@ -2044,6 +2045,7 @@ func (r *IncidentsAmazonSnsIntegrationResource) Update(ctx context.Context, req 
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating incidents_amazon_sns_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsAmazonSnsIntegrationKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan IncidentsAmazonSnsIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request IncidentsAmazonSnsIntegrationModel
@@ -2117,6 +2119,8 @@ func (r *IncidentsAmazonSnsIntegrationResource) Delete(ctx context.Context, req 
 var incidentsAmazonSnsIntegrationKeptOnRemoval = []string{"acknowledged_rules", "cause_field", "metadata", "resolved_rules", "started_alert_id_field", "started_rules"}
 
 func (r *IncidentsAmazonSnsIntegrationResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	// Deferred, so it sees the plan the steps below leave.
+	defer warnRemovedParts(ctx, "betterstack_incidents_amazon_sns_integration", req, resp)
 	refuseUnnamedTeam(ctx, req, resp, r.client, "incidents amazon sns integration")
 	warnKeptOnRemoval(ctx, "betterstack_incidents_amazon_sns_integration", req, resp, incidentsAmazonSnsIntegrationKeptOnRemoval)
 }

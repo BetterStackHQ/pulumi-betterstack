@@ -20,6 +20,7 @@ import (
 var _ resource.Resource = &CatalogRecordResource{}
 var _ resource.ResourceWithConfigure = &CatalogRecordResource{}
 var _ resource.ResourceWithImportState = &CatalogRecordResource{}
+var _ resource.ResourceWithModifyPlan = &CatalogRecordResource{}
 
 type CatalogRecordResource struct {
 	client *Client
@@ -263,6 +264,7 @@ func (r *CatalogRecordResource) body(ctx context.Context, m CatalogRecordModel) 
 
 func (r *CatalogRecordResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating catalog_record")
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan CatalogRecordModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request CatalogRecordModel
@@ -342,6 +344,7 @@ func populateCatalogRecord(ctx context.Context, m *CatalogRecordModel, attrs map
 func (r *CatalogRecordResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating catalog_record")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan CatalogRecordModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request CatalogRecordModel
@@ -377,6 +380,11 @@ func (r *CatalogRecordResource) Delete(ctx context.Context, req resource.DeleteR
 	if err := r.client.Delete(ctx, catalogRecordBinding, vars); err != nil {
 		addAPIError(&resp.Diagnostics, "deleting catalog_record", err, req.State.Raw.Type())
 	}
+}
+
+func (r *CatalogRecordResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	// Deferred, so it sees the plan the steps below leave.
+	defer warnRemovedParts(ctx, "betterstack_catalog_record", req, resp)
 }
 
 // The object hangs off a parent collection, so its address is composite:

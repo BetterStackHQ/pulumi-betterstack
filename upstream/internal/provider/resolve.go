@@ -3149,9 +3149,387 @@ func itemID(attrs map[string]tftypes.Value) string {
 	return id
 }
 
+// configuredPartsKey is the private-state key holding which parts of nested objects, list items and
+// map entries the last apply configured: the names only, never a value.
+const configuredPartsKey = "configured_parts"
+
+// rememberConfiguredParts records them after a create or update that succeeded, so warnRemovedParts
+// can tell a part taken out of the configuration from one the API fills in. A refresh, and an apply
+// with no change, carry the record over.
+func rememberConfiguredParts(ctx context.Context, config tfsdk.Config, private privateSetter, diags *diag.Diagnostics) {
+	if diags.HasError() || private == nil {
+		return
+	}
+	set := map[string]interface{}{}
+	for name, value := range tfEntries(config.Raw) {
+		if parts := configuredParts(value); parts != nil && parts != true {
+			set[name] = parts
+		}
+	}
+	raw, err := json.Marshal(set)
+	if err != nil {
+		return
+	}
+	diags.Append(private.SetKey(ctx, configuredPartsKey, raw)...)
+}
+
+// configuredParts is the shape of a configured value: an object or a map as its set names, a list or
+// set of objects as one shape per item, anything else as true, and null as nil.
+func configuredParts(v tftypes.Value) interface{} {
+	if v.IsNull() {
+		return nil
+	}
+	if !v.IsKnown() {
+		return true
+	}
+	if entries := tfEntries(v); entries != nil {
+		parts, nested := map[string]interface{}{}, v.Type().Is(tftypes.Object{})
+		for name, value := range entries {
+			if part := configuredParts(value); part != nil {
+				parts[name] = part
+				nested = nested || part != true
+			}
+		}
+		if nested {
+			return parts
+		}
+		return true
+	}
+	items := []interface{}{}
+	for _, item := range tfItems(v) {
+		part, ok := configuredParts(item).(map[string]interface{})
+		if !ok {
+			return true
+		}
+		items = append(items, part)
+	}
+	if len(items) == 0 {
+		return true
+	}
+	return items
+}
+
+// tfEntries is an object's attributes or a map's elements, nil for any other value.
+func tfEntries(v tftypes.Value) map[string]tftypes.Value {
+	if v.Type() == nil || v.IsNull() || !v.IsKnown() || !(v.Type().Is(tftypes.Object{}) || v.Type().Is(tftypes.Map{})) {
+		return nil
+	}
+	entries := map[string]tftypes.Value{}
+	if v.As(&entries) != nil {
+		return nil
+	}
+	return entries
+}
+
+// tfItems is a list's, set's or tuple's elements, nil for any other value.
+func tfItems(v tftypes.Value) []tftypes.Value {
+	if v.Type() == nil || v.IsNull() || !v.IsKnown() || !(v.Type().Is(tftypes.List{}) || v.Type().Is(tftypes.Set{}) || v.Type().Is(tftypes.Tuple{})) {
+		return nil
+	}
+	var items []tftypes.Value
+	if v.As(&items) != nil {
+		return nil
+	}
+	return items
+}
+
+// warnRemovedParts warns about each part of an object, list item or map entry that the last apply
+// configured and this configuration no longer sets, unless the plan shows it going away. The write
+// leaves such a part out: an API that merges keeps its value, one that replaces the object resets it,
+// and either way only once something else in the resource changes. So the warning stays in every plan
+// until the next update. A state written before this record existed warns about nothing.
+func warnRemovedParts(ctx context.Context, resourceType string, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	if resp.Diagnostics.HasError() || req.State.Raw.IsNull() || req.Plan.Raw.IsNull() || req.Private == nil || len(resp.RequiresReplace) > 0 {
+		return
+	}
+	raw, d := privateGetter(req.Private).GetKey(ctx, configuredPartsKey)
+	if d.HasError() || len(raw) == 0 {
+		return
+	}
+	var applied map[string]interface{}
+	if json.Unmarshal(raw, &applied) != nil {
+		return
+	}
+	config, state, plan := tfEntries(req.Config.Raw), tfEntries(req.State.Raw), tfEntries(resp.Plan.Raw)
+	var removed []path.Path
+	for _, name := range sortedNames(applied) {
+		// A whole attribute taken out is warnKeptOnRemoval's.
+		if c, ok := config[name]; ok && !c.IsNull() && c.IsKnown() {
+			removed = append(removed, removedParts(applied[name], c, state[name], plan[name], path.Root(name))...)
+		}
+	}
+	warnRemoved(resp, resourceType, removed, true)
+}
+
+func sortedNames(m map[string]interface{}) []string {
+	names := make([]string, 0, len(m))
+	for name := range m {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+	return names
+}
+
+func removedParts(applied interface{}, config, state, plan tftypes.Value, at path.Path) []path.Path {
+	var removed []path.Path
+	switch was := applied.(type) {
+	case map[string]interface{}:
+		configured, stored, planned := tfEntries(config), tfEntries(state), tfEntries(plan)
+		if configured == nil || stored == nil {
+			return nil
+		}
+		object := config.Type().Is(tftypes.Object{})
+		for _, name := range sortedNames(was) {
+			now, set := configured[name]
+			old, ok := stored[name]
+			if !ok || emptyValue(old) || (!set && !object) {
+				// The API holds nothing, or a map entry goes as a whole, which the plan shows.
+				continue
+			}
+			p := at.AtName(name)
+			if !object {
+				p = at.AtMapKey(name)
+			}
+			next, shown := planned[name]
+			switch {
+			case !now.IsNull():
+				removed = append(removed, removedParts(was[name], now, old, next, p)...)
+			case planned != nil && (!shown || next.IsNull() || (next.IsFullyKnown() && !next.Equal(old))):
+				// The plan shows it cleared or reset.
+			default:
+				removed = append(removed, p)
+			}
+		}
+	case []interface{}:
+		configured, stored, planned := tfItems(config), tfItems(state), tfItems(plan)
+		set := config.Type().Is(tftypes.Set{})
+		var records map[int]int
+		if set {
+			records = setRecords(was, configured)
+		}
+		for i, item := range configured {
+			j := storedItem(item, stored, i, set)
+			if j < 0 {
+				continue
+			}
+			next := tftypes.Value{}
+			if i < len(planned) && !set {
+				next = planned[i]
+			}
+			if !set {
+				if j < len(was) {
+					removed = append(removed, removedParts(was[j], item, stored[j], next, at.AtListIndex(i))...)
+				}
+				continue
+			}
+			// A set has no order to find the item's record by (setRecords), and its path has no index (partName).
+			if k, ok := records[i]; ok {
+				removed = append(removed, removedParts(was[k], item, stored[j], next, at.AtListIndex(anyItem))...)
+			}
+		}
+	}
+	return removed
+}
+
+// anyItem is the index a set's item gets in a warned path (partName).
+const anyItem = -1
+
+// storedItem is the index of the stored item a configured one stands for: the one that shares the most
+// configured values, the same position winning a tie, and at least half of them. -1 is a new item.
+func storedItem(item tftypes.Value, stored []tftypes.Value, position int, set bool) int {
+	best, most := -1, 0
+	total := 0
+	for _, value := range tfEntries(item) {
+		if !value.IsNull() {
+			total++
+		}
+	}
+	for j, candidate := range stored {
+		was, same := tfEntries(candidate), 0
+		for name, value := range tfEntries(item) {
+			if old, ok := was[name]; ok && !value.IsNull() && sharesValue(value, old) {
+				same++
+			}
+		}
+		if same > most || (same == most && same > 0 && j == position && !set) {
+			best, most = j, same
+		}
+	}
+	if total == 0 {
+		// An item with nothing configured left stands for the one at its position, or any of a set's.
+		if set && len(stored) > 0 {
+			return 0
+		}
+		if position < len(stored) {
+			return position
+		}
+		return -1
+	}
+	if most*2 < total {
+		return -1
+	}
+	return best
+}
+
+// sharesValue reports whether a configured value is the stored one, as far as the configuration sets it.
+func sharesValue(configured, stored tftypes.Value) bool {
+	if configured.IsNull() {
+		return true
+	}
+	if !configured.IsKnown() || stored.IsNull() || !stored.IsKnown() {
+		return false
+	}
+	if now := tfEntries(configured); now != nil {
+		was := tfEntries(stored)
+		for name, value := range now {
+			old, ok := was[name]
+			if !ok || !sharesValue(value, old) {
+				return false
+			}
+		}
+		return true
+	}
+	if now := tfItems(configured); now != nil && !configured.Type().Is(tftypes.Set{}) {
+		was := tfItems(stored)
+		if len(now) != len(was) {
+			return false
+		}
+		for i := range now {
+			if !sharesValue(now[i], was[i]) {
+				return false
+			}
+		}
+		return true
+	}
+	return configured.Equal(stored)
+}
+
+// setRecords gives each configured set item a recorded item of its own, since a set has no order to
+// find it by. Items that set the most parts choose first, each taking the recorded item with the fewest
+// parts that holds every part it sets, so one item's record never stands in for another's.
+func setRecords(was []interface{}, configured []tftypes.Value) map[int]int {
+	parts := make([]map[string]interface{}, len(configured))
+	order := make([]int, len(configured))
+	for i, item := range configured {
+		order[i] = i
+		parts[i], _ = configuredParts(item).(map[string]interface{})
+	}
+	sort.SliceStable(order, func(a, b int) bool { return len(parts[order[a]]) > len(parts[order[b]]) })
+	taken, records := map[int]bool{}, map[int]int{}
+	for _, i := range order {
+		best, fewest := -1, 0
+		for k, shape := range was {
+			recorded, ok := shape.(map[string]interface{})
+			if !ok || taken[k] || !holdsParts(recorded, parts[i]) {
+				continue
+			}
+			if best < 0 || len(recorded) < fewest {
+				best, fewest = k, len(recorded)
+			}
+		}
+		if best >= 0 {
+			taken[best] = true
+			records[i] = best
+		}
+	}
+	return records
+}
+
+// holdsParts is whether a recorded item has every part an item sets.
+func holdsParts(recorded, parts map[string]interface{}) bool {
+	for name := range parts {
+		if _, ok := recorded[name]; !ok {
+			return false
+		}
+	}
+	return true
+}
+
+func emptyValue(v tftypes.Value) bool {
+	if v.IsNull() || !v.IsKnown() {
+		return true
+	}
+	if entries := tfEntries(v); entries != nil {
+		return len(entries) == 0
+	}
+	if v.Type().Is(tftypes.List{}) || v.Type().Is(tftypes.Set{}) {
+		return len(tfItems(v)) == 0
+	}
+	return false
+}
+
+// removedApart is how many removed parts still get a warning each. More go into one warning, which
+// names removedNamed of them.
+const (
+	removedApart = 3
+	removedNamed = 20
+)
+
+// warnRemoved warns that removed settings keep their current values, naming them and never a value.
+// A part of an object, list item or map entry also warns that a later change may reset it: an update
+// that replaces the object leaves the part out. A whole setting is never sent once removed.
+func warnRemoved(resp *resource.ModifyPlanResponse, resourceType string, removed []path.Path, parts bool) {
+	if len(removed) == 0 {
+		return
+	}
+	names := make([]string, len(removed))
+	for i, p := range removed {
+		names[i] = p.String()
+		if pulumiNames != nil {
+			names[i] = pulumiNames(resourceType, p)
+		}
+		names[i] = partName(names[i])
+	}
+	warn := func(p path.Path, summary, detail string) {
+		if pulumiNames != nil {
+			resp.Diagnostics.AddWarning("", summary+". "+detail)
+			return
+		}
+		resp.Diagnostics.AddAttributeWarning(p, summary, detail)
+	}
+	if len(names) <= removedApart {
+		for i, name := range names {
+			summary := "Removing " + name + " keeps its current value"
+			if parts {
+				summary += ", but a later change to this resource may reset it"
+			}
+			warn(path.Root(removed[i].Steps()[0].String()), summary, "Set it to the value you want instead.")
+		}
+		return
+	}
+	listed := names
+	if len(listed) > removedNamed {
+		listed = listed[:removedNamed]
+	}
+	list := strings.Join(listed, ", ")
+	if more := len(names) - len(listed); more > 0 {
+		list += fmt.Sprintf(" and %d more", more)
+	}
+	summary := fmt.Sprintf("Removing %d settings keeps their current values", len(names))
+	if parts {
+		summary += ", but a later change to this resource may reset them"
+	}
+	warn(path.Root(removed[0].Steps()[0].String()), summary, "Set them to the values you want instead: "+list+".")
+}
+
+// partName is how a warning names a removed setting. A set's item has no index, so a part of one is
+// named by the set it is in, as "environments from an item of applications": [*] would read as every item.
+func partName(name string) string {
+	marker := fmt.Sprintf("[%d]", anyItem)
+	i := strings.LastIndex(name, marker)
+	if i < 0 {
+		return name
+	}
+	set := strings.ReplaceAll(name[:i], marker, "[*]")
+	if part := strings.TrimPrefix(name[i+len(marker):], "."); part != "" {
+		return part + " from an item of " + set
+	}
+	return "an item of " + set
+}
+
 // warnKeptOnRemoval warns, for each of names the last apply configured and this configuration no
-// longer sets, that the server keeps its value: the attribute has no default to reset to and no
-// null to send, so the plan shows no change for the removed line. Setting it again ends the warning.
+// longer sets, that the server keeps its value for now: the attribute has no default to reset to and
+// no null to send, so the plan shows no change for the removed line. Setting it again ends the warning.
 func warnKeptOnRemoval(ctx context.Context, resourceType string, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse, names []string) {
 	if req.State.Raw.IsNull() || req.Plan.Raw.IsNull() || req.Private == nil {
 		return
@@ -3168,6 +3546,7 @@ func warnKeptOnRemoval(ctx context.Context, resourceType string, req resource.Mo
 	for _, name := range applied {
 		was[name] = true
 	}
+	var removed []path.Path
 	for _, name := range names {
 		if !was[name] {
 			continue
@@ -3179,14 +3558,9 @@ func warnKeptOnRemoval(ctx context.Context, resourceType string, req resource.Mo
 		if d := req.State.GetAttribute(ctx, path.Root(name), &state); d.HasError() || state == nil || state.IsNull() {
 			continue
 		}
-		p := path.Root(name)
-		if pulumiNames != nil {
-			resp.Diagnostics.AddWarning("", "Removing "+pulumiNames(resourceType, p)+" keeps its current value in Better Stack: it has no default to reset to. Set it to the value you want instead.")
-			continue
-		}
-		resp.Diagnostics.AddAttributeWarning(p, "Removing "+name+" keeps its current value",
-			name+" has no default to reset to, so Better Stack keeps the value it has now and the plan shows no change. Set it to the value you want instead.")
+		removed = append(removed, path.Root(name))
 	}
+	warnRemoved(resp, resourceType, removed, false)
 }
 
 // resource is the Terraform type, for the Pulumi property name.

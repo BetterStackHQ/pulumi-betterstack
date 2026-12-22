@@ -44,7 +44,7 @@ class DashboardChartArgs:
         :param pulumi.Input[_builtins.str] description: Chart description.
         :param pulumi.Input[_builtins.str] explanation: Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
         :param pulumi.Input[_builtins.str] explore_link_url: The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
-        :param pulumi.Input[_builtins.int] h: Grid height. Defaults to '4'.
+        :param pulumi.Input[_builtins.int] h: Grid height. Leave it out of a new chart to make the chart '8' rows tall.
         :param pulumi.Input[_builtins.str] name: Chart name. Defaults to `Your chart`.
         :param pulumi.Input['DashboardChartSettingsArgs'] settings: Display settings for the `chart_type`, such as unit, axes, legend, stacking and decimal places. Switching `x_axis_type` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. A new chart gets the default settings of its `chart_type` and the ones worked out from the columns its first query returns, and the settings you send override them. When an update changes the first query's SQL, the settings worked out from its new columns replace the ones you don't send.
         :param pulumi.Input[_builtins.str] team_id: Team that owns the chart's dashboard, such as 't123'. Defaults to the provider's `team_id`. Set it to create this object in another team. Changing it replaces the resource, because an object can't move to another team.
@@ -152,7 +152,7 @@ class DashboardChartArgs:
     @pulumi.getter
     def h(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Grid height. Defaults to '4'.
+        Grid height. Leave it out of a new chart to make the chart '8' rows tall.
         """
         return pulumi.get(self, "h")
 
@@ -257,7 +257,7 @@ class _DashboardChartState:
         :param pulumi.Input[_builtins.str] description: Chart description.
         :param pulumi.Input[_builtins.str] explanation: Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
         :param pulumi.Input[_builtins.str] explore_link_url: The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
-        :param pulumi.Input[_builtins.int] h: Grid height. Defaults to '4'.
+        :param pulumi.Input[_builtins.int] h: Grid height. Leave it out of a new chart to make the chart '8' rows tall.
         :param pulumi.Input[_builtins.str] name: Chart name. Defaults to `Your chart`.
         :param pulumi.Input[Sequence[pulumi.Input['DashboardChartQueryArgs']]] queries: The chart's queries. You can write 'sql_expression', 'tail_query' and `static_text` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces its queries with the ones sent, in order. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
         :param pulumi.Input['DashboardChartSettingsArgs'] settings: Display settings for the `chart_type`, such as unit, axes, legend, stacking and decimal places. Switching `x_axis_type` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. A new chart gets the default settings of its `chart_type` and the ones worked out from the columns its first query returns, and the settings you send override them. When an update changes the first query's SQL, the settings worked out from its new columns replace the ones you don't send.
@@ -357,7 +357,7 @@ class _DashboardChartState:
     @pulumi.getter
     def h(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Grid height. Defaults to '4'.
+        Grid height. Leave it out of a new chart to make the chart '8' rows tall.
         """
         return pulumi.get(self, "h")
 
@@ -488,7 +488,7 @@ class DashboardChart(pulumi.CustomResource):
             name="Errors",
             queries=[{
                 "query_type": "sql_expression",
-                "sql_query": "SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time",
+                "sql_query": "SELECT {{time}} AS time, sumIf(logs_count, lower(coalesce(label('level'), label('severity_text'), label('severity'))) = 'error') AS value FROM {{source}} WHERE dt >= {{start_time}} AND dt < {{end_time}} GROUP BY time",
             }])
         ```
 
@@ -511,7 +511,7 @@ class DashboardChart(pulumi.CustomResource):
             },
             queries=[{
                 "query_type": "sql_expression",
-                "sql_query": "SELECT count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error'",
+                "sql_query": "SELECT sumIf(logs_count, lower(coalesce(label('level'), label('severity_text'), label('severity'))) = 'error') AS value FROM {{source}} WHERE dt >= {{start_time}} AND dt < {{end_time}}",
             }])
         ```
 
@@ -554,7 +554,7 @@ class DashboardChart(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: Chart description.
         :param pulumi.Input[_builtins.str] explanation: Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
         :param pulumi.Input[_builtins.str] explore_link_url: The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
-        :param pulumi.Input[_builtins.int] h: Grid height. Defaults to '4'.
+        :param pulumi.Input[_builtins.int] h: Grid height. Leave it out of a new chart to make the chart '8' rows tall.
         :param pulumi.Input[_builtins.str] name: Chart name. Defaults to `Your chart`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DashboardChartQueryArgs', 'DashboardChartQueryArgsDict', 'outputs.DashboardChartQuery']]]] queries: The chart's queries. You can write 'sql_expression', 'tail_query' and `static_text` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces its queries with the ones sent, in order. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
         :param pulumi.Input[Union['DashboardChartSettingsArgs', 'DashboardChartSettingsArgsDict', 'outputs.DashboardChartSettings']] settings: Display settings for the `chart_type`, such as unit, axes, legend, stacking and decimal places. Switching `x_axis_type` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. A new chart gets the default settings of its `chart_type` and the ones worked out from the columns its first query returns, and the settings you send override them. When an update changes the first query's SQL, the settings worked out from its new columns replace the ones you don't send.
@@ -587,7 +587,7 @@ class DashboardChart(pulumi.CustomResource):
             name="Errors",
             queries=[{
                 "query_type": "sql_expression",
-                "sql_query": "SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time",
+                "sql_query": "SELECT {{time}} AS time, sumIf(logs_count, lower(coalesce(label('level'), label('severity_text'), label('severity'))) = 'error') AS value FROM {{source}} WHERE dt >= {{start_time}} AND dt < {{end_time}} GROUP BY time",
             }])
         ```
 
@@ -610,7 +610,7 @@ class DashboardChart(pulumi.CustomResource):
             },
             queries=[{
                 "query_type": "sql_expression",
-                "sql_query": "SELECT count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error'",
+                "sql_query": "SELECT sumIf(logs_count, lower(coalesce(label('level'), label('severity_text'), label('severity'))) = 'error') AS value FROM {{source}} WHERE dt >= {{start_time}} AND dt < {{end_time}}",
             }])
         ```
 
@@ -737,7 +737,7 @@ class DashboardChart(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: Chart description.
         :param pulumi.Input[_builtins.str] explanation: Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
         :param pulumi.Input[_builtins.str] explore_link_url: The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
-        :param pulumi.Input[_builtins.int] h: Grid height. Defaults to '4'.
+        :param pulumi.Input[_builtins.int] h: Grid height. Leave it out of a new chart to make the chart '8' rows tall.
         :param pulumi.Input[_builtins.str] name: Chart name. Defaults to `Your chart`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DashboardChartQueryArgs', 'DashboardChartQueryArgsDict', 'outputs.DashboardChartQuery']]]] queries: The chart's queries. You can write 'sql_expression', 'tail_query' and `static_text` queries. Other types, such as 'query_builder', 'pql_expression' and PromQL, are returned but can't be written. Updating a chart replaces its queries with the ones sent, in order. A chart other than 'static_text_chart' needs at least one query, and only a 'line_chart' can have more than one.
         :param pulumi.Input[Union['DashboardChartSettingsArgs', 'DashboardChartSettingsArgsDict', 'outputs.DashboardChartSettings']] settings: Display settings for the `chart_type`, such as unit, axes, legend, stacking and decimal places. Switching `x_axis_type` to or from 'category' in an update without `queries` turns the chart's Drag & drop queries into 'sql_expression' queries with the same SQL. A new chart gets the default settings of its `chart_type` and the ones worked out from the columns its first query returns, and the settings you send override them. When an update changes the first query's SQL, the settings worked out from its new columns replace the ones you don't send.
@@ -841,7 +841,7 @@ class DashboardChart(pulumi.CustomResource):
     @pulumi.getter
     def h(self) -> pulumi.Output[_builtins.int]:
         """
-        Grid height. Defaults to '4'.
+        Grid height. Leave it out of a new chart to make the chart '8' rows tall.
         """
         return pulumi.get(self, "h")
 

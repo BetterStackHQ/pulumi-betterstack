@@ -39,7 +39,7 @@ namespace Pulumi.BetterStack
     ///             new BetterStack.Inputs.DashboardChartQueryArgs
     ///             {
     ///                 QueryType = "sql_expression",
-    ///                 SqlQuery = "SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time",
+    ///                 SqlQuery = "SELECT {{time}} AS time, sumIf(logs_count, lower(coalesce(label('level'), label('severity_text'), label('severity'))) = 'error') AS value FROM {{source}} WHERE dt &gt;= {{start_time}} AND dt &lt; {{end_time}} GROUP BY time",
     ///             },
     ///         },
     ///     });
@@ -79,7 +79,7 @@ namespace Pulumi.BetterStack
     ///             new BetterStack.Inputs.DashboardChartQueryArgs
     ///             {
     ///                 QueryType = "sql_expression",
-    ///                 SqlQuery = "SELECT count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error'",
+    ///                 SqlQuery = "SELECT sumIf(logs_count, lower(coalesce(label('level'), label('severity_text'), label('severity'))) = 'error') AS value FROM {{source}} WHERE dt &gt;= {{start_time}} AND dt &lt; {{end_time}}",
     ///             },
     ///         },
     ///     });
@@ -168,7 +168,7 @@ namespace Pulumi.BetterStack
         public Output<string?> ExploreLinkUrl { get; private set; } = null!;
 
         /// <summary>
-        /// Grid height. Defaults to '4'.
+        /// Grid height. Leave it out of a new chart to make the chart '8' rows tall.
         /// </summary>
         [Output("h")]
         public Output<int> H { get; private set; } = null!;
@@ -293,7 +293,7 @@ namespace Pulumi.BetterStack
         public Input<string>? ExploreLinkUrl { get; set; }
 
         /// <summary>
-        /// Grid height. Defaults to '4'.
+        /// Grid height. Leave it out of a new chart to make the chart '8' rows tall.
         /// </summary>
         [Input("h")]
         public Input<int>? H { get; set; }
@@ -385,7 +385,7 @@ namespace Pulumi.BetterStack
         public Input<string>? ExploreLinkUrl { get; set; }
 
         /// <summary>
-        /// Grid height. Defaults to '4'.
+        /// Grid height. Leave it out of a new chart to make the chart '8' rows tall.
         /// </summary>
         [Input("h")]
         public Input<int>? H { get; set; }

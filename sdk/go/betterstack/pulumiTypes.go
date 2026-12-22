@@ -8673,13 +8673,13 @@ func (o DashboardChartQueryYAxisArrayOutput) Index(i pulumi.IntInput) DashboardC
 type DashboardChartSettings struct {
 	// Values a number chart shows in green, separated by commas.
 	ColorGreenWords *string `pulumi:"colorGreenWords"`
-	// Lower threshold of a number chart's colors.
+	// Lower threshold of a number chart's or gauge's colors.
 	ColorLowerThreshold *float64 `pulumi:"colorLowerThreshold"`
-	// How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+	// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 	ColorMode *string `pulumi:"colorMode"`
 	// Values a number chart shows in red, separated by commas.
 	ColorRedWords *string `pulumi:"colorRedWords"`
-	// Upper threshold of a number chart's colors.
+	// Upper threshold of a number chart's or gauge's colors.
 	ColorUpperThreshold *float64 `pulumi:"colorUpperThreshold"`
 	// Values a number chart shows in yellow, separated by commas.
 	ColorYellowWords *string `pulumi:"colorYellowWords"`
@@ -8769,7 +8769,7 @@ type DashboardChartSettings struct {
 	TreatMissingValues *string `pulumi:"treatMissingValues"`
 	// How zero values are drawn, 'keep' or 'drop_disconnected'. Defaults to 'keep'.
 	TreatZeroValues *string `pulumi:"treatZeroValues"`
-	// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `columnUnits` instead.
+	// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge's `min` and `max` are ratios too. Table charts use `columnUnits` instead.
 	Unit *string `pulumi:"unit"`
 	// Label and color of each cell value of a categorized heatmap.
 	ValueCategories map[string]DashboardChartSettingsValueCategories `pulumi:"valueCategories"`
@@ -8807,13 +8807,13 @@ type DashboardChartSettingsInput interface {
 type DashboardChartSettingsArgs struct {
 	// Values a number chart shows in green, separated by commas.
 	ColorGreenWords pulumi.StringPtrInput `pulumi:"colorGreenWords"`
-	// Lower threshold of a number chart's colors.
+	// Lower threshold of a number chart's or gauge's colors.
 	ColorLowerThreshold pulumi.Float64PtrInput `pulumi:"colorLowerThreshold"`
-	// How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+	// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 	ColorMode pulumi.StringPtrInput `pulumi:"colorMode"`
 	// Values a number chart shows in red, separated by commas.
 	ColorRedWords pulumi.StringPtrInput `pulumi:"colorRedWords"`
-	// Upper threshold of a number chart's colors.
+	// Upper threshold of a number chart's or gauge's colors.
 	ColorUpperThreshold pulumi.Float64PtrInput `pulumi:"colorUpperThreshold"`
 	// Values a number chart shows in yellow, separated by commas.
 	ColorYellowWords pulumi.StringPtrInput `pulumi:"colorYellowWords"`
@@ -8903,7 +8903,7 @@ type DashboardChartSettingsArgs struct {
 	TreatMissingValues pulumi.StringPtrInput `pulumi:"treatMissingValues"`
 	// How zero values are drawn, 'keep' or 'drop_disconnected'. Defaults to 'keep'.
 	TreatZeroValues pulumi.StringPtrInput `pulumi:"treatZeroValues"`
-	// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `columnUnits` instead.
+	// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge's `min` and `max` are ratios too. Table charts use `columnUnits` instead.
 	Unit pulumi.StringPtrInput `pulumi:"unit"`
 	// Label and color of each cell value of a categorized heatmap.
 	ValueCategories DashboardChartSettingsValueCategoriesMapInput `pulumi:"valueCategories"`
@@ -9009,12 +9009,12 @@ func (o DashboardChartSettingsOutput) ColorGreenWords() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DashboardChartSettings) *string { return v.ColorGreenWords }).(pulumi.StringPtrOutput)
 }
 
-// Lower threshold of a number chart's colors.
+// Lower threshold of a number chart's or gauge's colors.
 func (o DashboardChartSettingsOutput) ColorLowerThreshold() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v DashboardChartSettings) *float64 { return v.ColorLowerThreshold }).(pulumi.Float64PtrOutput)
 }
 
-// How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 func (o DashboardChartSettingsOutput) ColorMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DashboardChartSettings) *string { return v.ColorMode }).(pulumi.StringPtrOutput)
 }
@@ -9024,7 +9024,7 @@ func (o DashboardChartSettingsOutput) ColorRedWords() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DashboardChartSettings) *string { return v.ColorRedWords }).(pulumi.StringPtrOutput)
 }
 
-// Upper threshold of a number chart's colors.
+// Upper threshold of a number chart's or gauge's colors.
 func (o DashboardChartSettingsOutput) ColorUpperThreshold() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v DashboardChartSettings) *float64 { return v.ColorUpperThreshold }).(pulumi.Float64PtrOutput)
 }
@@ -9249,7 +9249,7 @@ func (o DashboardChartSettingsOutput) TreatZeroValues() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DashboardChartSettings) *string { return v.TreatZeroValues }).(pulumi.StringPtrOutput)
 }
 
-// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `columnUnits` instead.
+// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge's `min` and `max` are ratios too. Table charts use `columnUnits` instead.
 func (o DashboardChartSettingsOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DashboardChartSettings) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -9340,7 +9340,7 @@ func (o DashboardChartSettingsPtrOutput) ColorGreenWords() pulumi.StringPtrOutpu
 	}).(pulumi.StringPtrOutput)
 }
 
-// Lower threshold of a number chart's colors.
+// Lower threshold of a number chart's or gauge's colors.
 func (o DashboardChartSettingsPtrOutput) ColorLowerThreshold() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *DashboardChartSettings) *float64 {
 		if v == nil {
@@ -9350,7 +9350,7 @@ func (o DashboardChartSettingsPtrOutput) ColorLowerThreshold() pulumi.Float64Ptr
 	}).(pulumi.Float64PtrOutput)
 }
 
-// How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 func (o DashboardChartSettingsPtrOutput) ColorMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DashboardChartSettings) *string {
 		if v == nil {
@@ -9370,7 +9370,7 @@ func (o DashboardChartSettingsPtrOutput) ColorRedWords() pulumi.StringPtrOutput 
 	}).(pulumi.StringPtrOutput)
 }
 
-// Upper threshold of a number chart's colors.
+// Upper threshold of a number chart's or gauge's colors.
 func (o DashboardChartSettingsPtrOutput) ColorUpperThreshold() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *DashboardChartSettings) *float64 {
 		if v == nil {
@@ -9820,7 +9820,7 @@ func (o DashboardChartSettingsPtrOutput) TreatZeroValues() pulumi.StringPtrOutpu
 	}).(pulumi.StringPtrOutput)
 }
 
-// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `columnUnits` instead.
+// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge's `min` and `max` are ratios too. Table charts use `columnUnits` instead.
 func (o DashboardChartSettingsPtrOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DashboardChartSettings) *string {
 		if v == nil {
@@ -9933,7 +9933,7 @@ func (o DashboardChartSettingsPtrOutput) YAxisType() pulumi.StringPtrOutput {
 type DashboardChartSettingsColumnUnits struct {
 	// Whether `unit` is your own suffix, shown after the value as written and never scaled.
 	CustomUnit *bool `pulumi:"customUnit"`
-	// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+	// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
 	Unit *string `pulumi:"unit"`
 }
 
@@ -9951,7 +9951,7 @@ type DashboardChartSettingsColumnUnitsInput interface {
 type DashboardChartSettingsColumnUnitsArgs struct {
 	// Whether `unit` is your own suffix, shown after the value as written and never scaled.
 	CustomUnit pulumi.BoolPtrInput `pulumi:"customUnit"`
-	// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+	// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
 	Unit pulumi.StringPtrInput `pulumi:"unit"`
 }
 
@@ -10011,7 +10011,7 @@ func (o DashboardChartSettingsColumnUnitsOutput) CustomUnit() pulumi.BoolPtrOutp
 	return o.ApplyT(func(v DashboardChartSettingsColumnUnits) *bool { return v.CustomUnit }).(pulumi.BoolPtrOutput)
 }
 
-// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
 func (o DashboardChartSettingsColumnUnitsOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DashboardChartSettingsColumnUnits) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -10660,7 +10660,7 @@ type DashboardVariable struct {
 	SelectedLabel *string `pulumi:"selectedLabel"`
 	// The IDs of the sources a 'source' variable selects. Each must be one of your sources.
 	SourceIds []string `pulumi:"sourceIds"`
-	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `label('service')`. The expression runs against the metrics of the variable's source over the selected range. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from 'raw'.
 	SqlDefinition *string `pulumi:"sqlDefinition"`
 	// The variable's other settings, such as the selected sources of a 'source' variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a 'select_predefined_sql' variable. Left out when not set.
 	StructuredValue *DashboardVariableStructuredValue `pulumi:"structuredValue"`
@@ -10694,7 +10694,7 @@ type DashboardVariableArgs struct {
 	SelectedLabel pulumi.StringPtrInput `pulumi:"selectedLabel"`
 	// The IDs of the sources a 'source' variable selects. Each must be one of your sources.
 	SourceIds pulumi.StringArrayInput `pulumi:"sourceIds"`
-	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `label('service')`. The expression runs against the metrics of the variable's source over the selected range. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from 'raw'.
 	SqlDefinition pulumi.StringPtrInput `pulumi:"sqlDefinition"`
 	// The variable's other settings, such as the selected sources of a 'source' variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a 'select_predefined_sql' variable. Left out when not set.
 	StructuredValue DashboardVariableStructuredValuePtrInput `pulumi:"structuredValue"`
@@ -10785,7 +10785,7 @@ func (o DashboardVariableOutput) SourceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DashboardVariable) []string { return v.SourceIds }).(pulumi.StringArrayOutput)
 }
 
-// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `label('service')`. The expression runs against the metrics of the variable's source over the selected range. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from 'raw'.
 func (o DashboardVariableOutput) SqlDefinition() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DashboardVariable) *string { return v.SqlDefinition }).(pulumi.StringPtrOutput)
 }
@@ -14012,13 +14012,13 @@ func (o ExplorationChartPtrOutput) Settings() ExplorationChartSettingsPtrOutput 
 type ExplorationChartSettings struct {
 	// Values a number chart shows in green, separated by commas.
 	ColorGreenWords *string `pulumi:"colorGreenWords"`
-	// Lower threshold of a number chart's colors.
+	// Lower threshold of a number chart's or gauge's colors.
 	ColorLowerThreshold *float64 `pulumi:"colorLowerThreshold"`
-	// How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+	// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 	ColorMode *string `pulumi:"colorMode"`
 	// Values a number chart shows in red, separated by commas.
 	ColorRedWords *string `pulumi:"colorRedWords"`
-	// Upper threshold of a number chart's colors.
+	// Upper threshold of a number chart's or gauge's colors.
 	ColorUpperThreshold *float64 `pulumi:"colorUpperThreshold"`
 	// Values a number chart shows in yellow, separated by commas.
 	ColorYellowWords *string `pulumi:"colorYellowWords"`
@@ -14108,7 +14108,7 @@ type ExplorationChartSettings struct {
 	TreatMissingValues *string `pulumi:"treatMissingValues"`
 	// How zero values are drawn, 'keep' or 'drop_disconnected'. Defaults to 'keep'.
 	TreatZeroValues *string `pulumi:"treatZeroValues"`
-	// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `columnUnits` instead.
+	// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge's `min` and `max` are ratios too. Table charts use `columnUnits` instead.
 	Unit *string `pulumi:"unit"`
 	// Label and color of each cell value of a categorized heatmap.
 	ValueCategories map[string]ExplorationChartSettingsValueCategories `pulumi:"valueCategories"`
@@ -14146,13 +14146,13 @@ type ExplorationChartSettingsInput interface {
 type ExplorationChartSettingsArgs struct {
 	// Values a number chart shows in green, separated by commas.
 	ColorGreenWords pulumi.StringPtrInput `pulumi:"colorGreenWords"`
-	// Lower threshold of a number chart's colors.
+	// Lower threshold of a number chart's or gauge's colors.
 	ColorLowerThreshold pulumi.Float64PtrInput `pulumi:"colorLowerThreshold"`
-	// How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+	// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 	ColorMode pulumi.StringPtrInput `pulumi:"colorMode"`
 	// Values a number chart shows in red, separated by commas.
 	ColorRedWords pulumi.StringPtrInput `pulumi:"colorRedWords"`
-	// Upper threshold of a number chart's colors.
+	// Upper threshold of a number chart's or gauge's colors.
 	ColorUpperThreshold pulumi.Float64PtrInput `pulumi:"colorUpperThreshold"`
 	// Values a number chart shows in yellow, separated by commas.
 	ColorYellowWords pulumi.StringPtrInput `pulumi:"colorYellowWords"`
@@ -14242,7 +14242,7 @@ type ExplorationChartSettingsArgs struct {
 	TreatMissingValues pulumi.StringPtrInput `pulumi:"treatMissingValues"`
 	// How zero values are drawn, 'keep' or 'drop_disconnected'. Defaults to 'keep'.
 	TreatZeroValues pulumi.StringPtrInput `pulumi:"treatZeroValues"`
-	// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `columnUnits` instead.
+	// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge's `min` and `max` are ratios too. Table charts use `columnUnits` instead.
 	Unit pulumi.StringPtrInput `pulumi:"unit"`
 	// Label and color of each cell value of a categorized heatmap.
 	ValueCategories ExplorationChartSettingsValueCategoriesMapInput `pulumi:"valueCategories"`
@@ -14348,12 +14348,12 @@ func (o ExplorationChartSettingsOutput) ColorGreenWords() pulumi.StringPtrOutput
 	return o.ApplyT(func(v ExplorationChartSettings) *string { return v.ColorGreenWords }).(pulumi.StringPtrOutput)
 }
 
-// Lower threshold of a number chart's colors.
+// Lower threshold of a number chart's or gauge's colors.
 func (o ExplorationChartSettingsOutput) ColorLowerThreshold() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v ExplorationChartSettings) *float64 { return v.ColorLowerThreshold }).(pulumi.Float64PtrOutput)
 }
 
-// How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 func (o ExplorationChartSettingsOutput) ColorMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ExplorationChartSettings) *string { return v.ColorMode }).(pulumi.StringPtrOutput)
 }
@@ -14363,7 +14363,7 @@ func (o ExplorationChartSettingsOutput) ColorRedWords() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ExplorationChartSettings) *string { return v.ColorRedWords }).(pulumi.StringPtrOutput)
 }
 
-// Upper threshold of a number chart's colors.
+// Upper threshold of a number chart's or gauge's colors.
 func (o ExplorationChartSettingsOutput) ColorUpperThreshold() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v ExplorationChartSettings) *float64 { return v.ColorUpperThreshold }).(pulumi.Float64PtrOutput)
 }
@@ -14588,7 +14588,7 @@ func (o ExplorationChartSettingsOutput) TreatZeroValues() pulumi.StringPtrOutput
 	return o.ApplyT(func(v ExplorationChartSettings) *string { return v.TreatZeroValues }).(pulumi.StringPtrOutput)
 }
 
-// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `columnUnits` instead.
+// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge's `min` and `max` are ratios too. Table charts use `columnUnits` instead.
 func (o ExplorationChartSettingsOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ExplorationChartSettings) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -14679,7 +14679,7 @@ func (o ExplorationChartSettingsPtrOutput) ColorGreenWords() pulumi.StringPtrOut
 	}).(pulumi.StringPtrOutput)
 }
 
-// Lower threshold of a number chart's colors.
+// Lower threshold of a number chart's or gauge's colors.
 func (o ExplorationChartSettingsPtrOutput) ColorLowerThreshold() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *ExplorationChartSettings) *float64 {
 		if v == nil {
@@ -14689,7 +14689,7 @@ func (o ExplorationChartSettingsPtrOutput) ColorLowerThreshold() pulumi.Float64P
 	}).(pulumi.Float64PtrOutput)
 }
 
-// How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 func (o ExplorationChartSettingsPtrOutput) ColorMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ExplorationChartSettings) *string {
 		if v == nil {
@@ -14709,7 +14709,7 @@ func (o ExplorationChartSettingsPtrOutput) ColorRedWords() pulumi.StringPtrOutpu
 	}).(pulumi.StringPtrOutput)
 }
 
-// Upper threshold of a number chart's colors.
+// Upper threshold of a number chart's or gauge's colors.
 func (o ExplorationChartSettingsPtrOutput) ColorUpperThreshold() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *ExplorationChartSettings) *float64 {
 		if v == nil {
@@ -15159,7 +15159,7 @@ func (o ExplorationChartSettingsPtrOutput) TreatZeroValues() pulumi.StringPtrOut
 	}).(pulumi.StringPtrOutput)
 }
 
-// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `columnUnits` instead.
+// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge's `min` and `max` are ratios too. Table charts use `columnUnits` instead.
 func (o ExplorationChartSettingsPtrOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ExplorationChartSettings) *string {
 		if v == nil {
@@ -15272,7 +15272,7 @@ func (o ExplorationChartSettingsPtrOutput) YAxisType() pulumi.StringPtrOutput {
 type ExplorationChartSettingsColumnUnits struct {
 	// Whether `unit` is your own suffix, shown after the value as written and never scaled.
 	CustomUnit *bool `pulumi:"customUnit"`
-	// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+	// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
 	Unit *string `pulumi:"unit"`
 }
 
@@ -15290,7 +15290,7 @@ type ExplorationChartSettingsColumnUnitsInput interface {
 type ExplorationChartSettingsColumnUnitsArgs struct {
 	// Whether `unit` is your own suffix, shown after the value as written and never scaled.
 	CustomUnit pulumi.BoolPtrInput `pulumi:"customUnit"`
-	// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+	// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
 	Unit pulumi.StringPtrInput `pulumi:"unit"`
 }
 
@@ -15350,7 +15350,7 @@ func (o ExplorationChartSettingsColumnUnitsOutput) CustomUnit() pulumi.BoolPtrOu
 	return o.ApplyT(func(v ExplorationChartSettingsColumnUnits) *bool { return v.CustomUnit }).(pulumi.BoolPtrOutput)
 }
 
-// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
 func (o ExplorationChartSettingsColumnUnitsOutput) Unit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ExplorationChartSettingsColumnUnits) *string { return v.Unit }).(pulumi.StringPtrOutput)
 }
@@ -18437,7 +18437,7 @@ type ExplorationVariable struct {
 	SelectedLabel *string `pulumi:"selectedLabel"`
 	// The IDs of the sources a 'source' variable selects. Each must be one of your sources.
 	SourceIds []string `pulumi:"sourceIds"`
-	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `label('service')`. When the exploration is saved, the expression is checked against the metrics of the variable's source. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from 'raw'.
 	SqlDefinition *string `pulumi:"sqlDefinition"`
 	// The variable's other settings, such as the selected sources of a 'source' variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a 'select_predefined_sql' variable. Left out when not set.
 	StructuredValue *ExplorationVariableStructuredValue `pulumi:"structuredValue"`
@@ -18471,7 +18471,7 @@ type ExplorationVariableArgs struct {
 	SelectedLabel pulumi.StringPtrInput `pulumi:"selectedLabel"`
 	// The IDs of the sources a 'source' variable selects. Each must be one of your sources.
 	SourceIds pulumi.StringArrayInput `pulumi:"sourceIds"`
-	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `label('service')`. When the exploration is saved, the expression is checked against the metrics of the variable's source. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from 'raw'.
 	SqlDefinition pulumi.StringPtrInput `pulumi:"sqlDefinition"`
 	// The variable's other settings, such as the selected sources of a 'source' variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a 'select_predefined_sql' variable. Left out when not set.
 	StructuredValue ExplorationVariableStructuredValuePtrInput `pulumi:"structuredValue"`
@@ -18562,7 +18562,7 @@ func (o ExplorationVariableOutput) SourceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ExplorationVariable) []string { return v.SourceIds }).(pulumi.StringArrayOutput)
 }
 
-// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `label('service')`. When the exploration is saved, the expression is checked against the metrics of the variable's source. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from 'raw'.
 func (o ExplorationVariableOutput) SqlDefinition() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ExplorationVariable) *string { return v.SqlDefinition }).(pulumi.StringPtrOutput)
 }
@@ -45547,13 +45547,13 @@ func (o GetDashboardChartQueryYAxisArrayOutput) Index(i pulumi.IntInput) GetDash
 type GetDashboardChartSettings struct {
 	// Values a number chart shows in green, separated by commas.
 	ColorGreenWords string `pulumi:"colorGreenWords"`
-	// Lower threshold of a number chart's colors.
+	// Lower threshold of a number chart's or gauge's colors.
 	ColorLowerThreshold float64 `pulumi:"colorLowerThreshold"`
-	// How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+	// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 	ColorMode string `pulumi:"colorMode"`
 	// Values a number chart shows in red, separated by commas.
 	ColorRedWords string `pulumi:"colorRedWords"`
-	// Upper threshold of a number chart's colors.
+	// Upper threshold of a number chart's or gauge's colors.
 	ColorUpperThreshold float64 `pulumi:"colorUpperThreshold"`
 	// Values a number chart shows in yellow, separated by commas.
 	ColorYellowWords string `pulumi:"colorYellowWords"`
@@ -45643,7 +45643,7 @@ type GetDashboardChartSettings struct {
 	TreatMissingValues string `pulumi:"treatMissingValues"`
 	// How zero values are drawn, 'keep' or 'drop_disconnected'. Defaults to 'keep'.
 	TreatZeroValues string `pulumi:"treatZeroValues"`
-	// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `columnUnits` instead.
+	// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge's `min` and `max` are ratios too. Table charts use `columnUnits` instead.
 	Unit string `pulumi:"unit"`
 	// Label and color of each cell value of a categorized heatmap.
 	ValueCategories map[string]GetDashboardChartSettingsValueCategories `pulumi:"valueCategories"`
@@ -45681,13 +45681,13 @@ type GetDashboardChartSettingsInput interface {
 type GetDashboardChartSettingsArgs struct {
 	// Values a number chart shows in green, separated by commas.
 	ColorGreenWords pulumi.StringInput `pulumi:"colorGreenWords"`
-	// Lower threshold of a number chart's colors.
+	// Lower threshold of a number chart's or gauge's colors.
 	ColorLowerThreshold pulumi.Float64Input `pulumi:"colorLowerThreshold"`
-	// How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+	// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 	ColorMode pulumi.StringInput `pulumi:"colorMode"`
 	// Values a number chart shows in red, separated by commas.
 	ColorRedWords pulumi.StringInput `pulumi:"colorRedWords"`
-	// Upper threshold of a number chart's colors.
+	// Upper threshold of a number chart's or gauge's colors.
 	ColorUpperThreshold pulumi.Float64Input `pulumi:"colorUpperThreshold"`
 	// Values a number chart shows in yellow, separated by commas.
 	ColorYellowWords pulumi.StringInput `pulumi:"colorYellowWords"`
@@ -45777,7 +45777,7 @@ type GetDashboardChartSettingsArgs struct {
 	TreatMissingValues pulumi.StringInput `pulumi:"treatMissingValues"`
 	// How zero values are drawn, 'keep' or 'drop_disconnected'. Defaults to 'keep'.
 	TreatZeroValues pulumi.StringInput `pulumi:"treatZeroValues"`
-	// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `columnUnits` instead.
+	// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge's `min` and `max` are ratios too. Table charts use `columnUnits` instead.
 	Unit pulumi.StringInput `pulumi:"unit"`
 	// Label and color of each cell value of a categorized heatmap.
 	ValueCategories GetDashboardChartSettingsValueCategoriesMapInput `pulumi:"valueCategories"`
@@ -45832,12 +45832,12 @@ func (o GetDashboardChartSettingsOutput) ColorGreenWords() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDashboardChartSettings) string { return v.ColorGreenWords }).(pulumi.StringOutput)
 }
 
-// Lower threshold of a number chart's colors.
+// Lower threshold of a number chart's or gauge's colors.
 func (o GetDashboardChartSettingsOutput) ColorLowerThreshold() pulumi.Float64Output {
 	return o.ApplyT(func(v GetDashboardChartSettings) float64 { return v.ColorLowerThreshold }).(pulumi.Float64Output)
 }
 
-// How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 func (o GetDashboardChartSettingsOutput) ColorMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDashboardChartSettings) string { return v.ColorMode }).(pulumi.StringOutput)
 }
@@ -45847,7 +45847,7 @@ func (o GetDashboardChartSettingsOutput) ColorRedWords() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDashboardChartSettings) string { return v.ColorRedWords }).(pulumi.StringOutput)
 }
 
-// Upper threshold of a number chart's colors.
+// Upper threshold of a number chart's or gauge's colors.
 func (o GetDashboardChartSettingsOutput) ColorUpperThreshold() pulumi.Float64Output {
 	return o.ApplyT(func(v GetDashboardChartSettings) float64 { return v.ColorUpperThreshold }).(pulumi.Float64Output)
 }
@@ -46074,7 +46074,7 @@ func (o GetDashboardChartSettingsOutput) TreatZeroValues() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDashboardChartSettings) string { return v.TreatZeroValues }).(pulumi.StringOutput)
 }
 
-// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `columnUnits` instead.
+// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge's `min` and `max` are ratios too. Table charts use `columnUnits` instead.
 func (o GetDashboardChartSettingsOutput) Unit() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDashboardChartSettings) string { return v.Unit }).(pulumi.StringOutput)
 }
@@ -46138,7 +46138,7 @@ func (o GetDashboardChartSettingsOutput) YAxisType() pulumi.StringOutput {
 type GetDashboardChartSettingsColumnUnits struct {
 	// Whether `unit` is your own suffix, shown after the value as written and never scaled.
 	CustomUnit bool `pulumi:"customUnit"`
-	// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+	// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
 	Unit string `pulumi:"unit"`
 }
 
@@ -46156,7 +46156,7 @@ type GetDashboardChartSettingsColumnUnitsInput interface {
 type GetDashboardChartSettingsColumnUnitsArgs struct {
 	// Whether `unit` is your own suffix, shown after the value as written and never scaled.
 	CustomUnit pulumi.BoolInput `pulumi:"customUnit"`
-	// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+	// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
 	Unit pulumi.StringInput `pulumi:"unit"`
 }
 
@@ -46216,7 +46216,7 @@ func (o GetDashboardChartSettingsColumnUnitsOutput) CustomUnit() pulumi.BoolOutp
 	return o.ApplyT(func(v GetDashboardChartSettingsColumnUnits) bool { return v.CustomUnit }).(pulumi.BoolOutput)
 }
 
-// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
 func (o GetDashboardChartSettingsColumnUnitsOutput) Unit() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDashboardChartSettingsColumnUnits) string { return v.Unit }).(pulumi.StringOutput)
 }
@@ -46865,7 +46865,7 @@ type GetDashboardVariable struct {
 	SelectedLabel string `pulumi:"selectedLabel"`
 	// The IDs of the sources a 'source' variable selects. Each must be one of your sources.
 	SourceIds []string `pulumi:"sourceIds"`
-	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `label('service')`. The expression runs against the metrics of the variable's source over the selected range. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from 'raw'.
 	SqlDefinition string `pulumi:"sqlDefinition"`
 	// The variable's other settings, such as the selected sources of a 'source' variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a 'select_predefined_sql' variable. Left out when not set.
 	StructuredValue GetDashboardVariableStructuredValue `pulumi:"structuredValue"`
@@ -46899,7 +46899,7 @@ type GetDashboardVariableArgs struct {
 	SelectedLabel pulumi.StringInput `pulumi:"selectedLabel"`
 	// The IDs of the sources a 'source' variable selects. Each must be one of your sources.
 	SourceIds pulumi.StringArrayInput `pulumi:"sourceIds"`
-	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `label('service')`. The expression runs against the metrics of the variable's source over the selected range. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from 'raw'.
 	SqlDefinition pulumi.StringInput `pulumi:"sqlDefinition"`
 	// The variable's other settings, such as the selected sources of a 'source' variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a 'select_predefined_sql' variable. Left out when not set.
 	StructuredValue GetDashboardVariableStructuredValueInput `pulumi:"structuredValue"`
@@ -46990,7 +46990,7 @@ func (o GetDashboardVariableOutput) SourceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDashboardVariable) []string { return v.SourceIds }).(pulumi.StringArrayOutput)
 }
 
-// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `label('service')`. The expression runs against the metrics of the variable's source over the selected range. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from 'raw'.
 func (o GetDashboardVariableOutput) SqlDefinition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDashboardVariable) string { return v.SqlDefinition }).(pulumi.StringOutput)
 }
@@ -49524,13 +49524,13 @@ func (o GetExplorationChartOutput) Settings() GetExplorationChartSettingsOutput 
 type GetExplorationChartSettings struct {
 	// Values a number chart shows in green, separated by commas.
 	ColorGreenWords string `pulumi:"colorGreenWords"`
-	// Lower threshold of a number chart's colors.
+	// Lower threshold of a number chart's or gauge's colors.
 	ColorLowerThreshold float64 `pulumi:"colorLowerThreshold"`
-	// How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+	// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 	ColorMode string `pulumi:"colorMode"`
 	// Values a number chart shows in red, separated by commas.
 	ColorRedWords string `pulumi:"colorRedWords"`
-	// Upper threshold of a number chart's colors.
+	// Upper threshold of a number chart's or gauge's colors.
 	ColorUpperThreshold float64 `pulumi:"colorUpperThreshold"`
 	// Values a number chart shows in yellow, separated by commas.
 	ColorYellowWords string `pulumi:"colorYellowWords"`
@@ -49620,7 +49620,7 @@ type GetExplorationChartSettings struct {
 	TreatMissingValues string `pulumi:"treatMissingValues"`
 	// How zero values are drawn, 'keep' or 'drop_disconnected'. Defaults to 'keep'.
 	TreatZeroValues string `pulumi:"treatZeroValues"`
-	// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `columnUnits` instead.
+	// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge's `min` and `max` are ratios too. Table charts use `columnUnits` instead.
 	Unit string `pulumi:"unit"`
 	// Label and color of each cell value of a categorized heatmap.
 	ValueCategories map[string]GetExplorationChartSettingsValueCategories `pulumi:"valueCategories"`
@@ -49658,13 +49658,13 @@ type GetExplorationChartSettingsInput interface {
 type GetExplorationChartSettingsArgs struct {
 	// Values a number chart shows in green, separated by commas.
 	ColorGreenWords pulumi.StringInput `pulumi:"colorGreenWords"`
-	// Lower threshold of a number chart's colors.
+	// Lower threshold of a number chart's or gauge's colors.
 	ColorLowerThreshold pulumi.Float64Input `pulumi:"colorLowerThreshold"`
-	// How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+	// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 	ColorMode pulumi.StringInput `pulumi:"colorMode"`
 	// Values a number chart shows in red, separated by commas.
 	ColorRedWords pulumi.StringInput `pulumi:"colorRedWords"`
-	// Upper threshold of a number chart's colors.
+	// Upper threshold of a number chart's or gauge's colors.
 	ColorUpperThreshold pulumi.Float64Input `pulumi:"colorUpperThreshold"`
 	// Values a number chart shows in yellow, separated by commas.
 	ColorYellowWords pulumi.StringInput `pulumi:"colorYellowWords"`
@@ -49754,7 +49754,7 @@ type GetExplorationChartSettingsArgs struct {
 	TreatMissingValues pulumi.StringInput `pulumi:"treatMissingValues"`
 	// How zero values are drawn, 'keep' or 'drop_disconnected'. Defaults to 'keep'.
 	TreatZeroValues pulumi.StringInput `pulumi:"treatZeroValues"`
-	// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `columnUnits` instead.
+	// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge's `min` and `max` are ratios too. Table charts use `columnUnits` instead.
 	Unit pulumi.StringInput `pulumi:"unit"`
 	// Label and color of each cell value of a categorized heatmap.
 	ValueCategories GetExplorationChartSettingsValueCategoriesMapInput `pulumi:"valueCategories"`
@@ -49809,12 +49809,12 @@ func (o GetExplorationChartSettingsOutput) ColorGreenWords() pulumi.StringOutput
 	return o.ApplyT(func(v GetExplorationChartSettings) string { return v.ColorGreenWords }).(pulumi.StringOutput)
 }
 
-// Lower threshold of a number chart's colors.
+// Lower threshold of a number chart's or gauge's colors.
 func (o GetExplorationChartSettingsOutput) ColorLowerThreshold() pulumi.Float64Output {
 	return o.ApplyT(func(v GetExplorationChartSettings) float64 { return v.ColorLowerThreshold }).(pulumi.Float64Output)
 }
 
-// How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 func (o GetExplorationChartSettingsOutput) ColorMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExplorationChartSettings) string { return v.ColorMode }).(pulumi.StringOutput)
 }
@@ -49824,7 +49824,7 @@ func (o GetExplorationChartSettingsOutput) ColorRedWords() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExplorationChartSettings) string { return v.ColorRedWords }).(pulumi.StringOutput)
 }
 
-// Upper threshold of a number chart's colors.
+// Upper threshold of a number chart's or gauge's colors.
 func (o GetExplorationChartSettingsOutput) ColorUpperThreshold() pulumi.Float64Output {
 	return o.ApplyT(func(v GetExplorationChartSettings) float64 { return v.ColorUpperThreshold }).(pulumi.Float64Output)
 }
@@ -50051,7 +50051,7 @@ func (o GetExplorationChartSettingsOutput) TreatZeroValues() pulumi.StringOutput
 	return o.ApplyT(func(v GetExplorationChartSettings) string { return v.TreatZeroValues }).(pulumi.StringOutput)
 }
 
-// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `columnUnits` instead.
+// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge's `min` and `max` are ratios too. Table charts use `columnUnits` instead.
 func (o GetExplorationChartSettingsOutput) Unit() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExplorationChartSettings) string { return v.Unit }).(pulumi.StringOutput)
 }
@@ -50115,7 +50115,7 @@ func (o GetExplorationChartSettingsOutput) YAxisType() pulumi.StringOutput {
 type GetExplorationChartSettingsColumnUnits struct {
 	// Whether `unit` is your own suffix, shown after the value as written and never scaled.
 	CustomUnit bool `pulumi:"customUnit"`
-	// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+	// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
 	Unit string `pulumi:"unit"`
 }
 
@@ -50133,7 +50133,7 @@ type GetExplorationChartSettingsColumnUnitsInput interface {
 type GetExplorationChartSettingsColumnUnitsArgs struct {
 	// Whether `unit` is your own suffix, shown after the value as written and never scaled.
 	CustomUnit pulumi.BoolInput `pulumi:"customUnit"`
-	// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+	// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
 	Unit pulumi.StringInput `pulumi:"unit"`
 }
 
@@ -50193,7 +50193,7 @@ func (o GetExplorationChartSettingsColumnUnitsOutput) CustomUnit() pulumi.BoolOu
 	return o.ApplyT(func(v GetExplorationChartSettingsColumnUnits) bool { return v.CustomUnit }).(pulumi.BoolOutput)
 }
 
-// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
 func (o GetExplorationChartSettingsColumnUnitsOutput) Unit() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExplorationChartSettingsColumnUnits) string { return v.Unit }).(pulumi.StringOutput)
 }
@@ -53070,7 +53070,7 @@ type GetExplorationVariable struct {
 	SelectedLabel string `pulumi:"selectedLabel"`
 	// The IDs of the sources a 'source' variable selects. Each must be one of your sources.
 	SourceIds []string `pulumi:"sourceIds"`
-	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `label('service')`. When the exploration is saved, the expression is checked against the metrics of the variable's source. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from 'raw'.
 	SqlDefinition string `pulumi:"sqlDefinition"`
 	// The variable's other settings, such as the selected sources of a 'source' variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a 'select_predefined_sql' variable. Left out when not set.
 	StructuredValue GetExplorationVariableStructuredValue `pulumi:"structuredValue"`
@@ -53104,7 +53104,7 @@ type GetExplorationVariableArgs struct {
 	SelectedLabel pulumi.StringInput `pulumi:"selectedLabel"`
 	// The IDs of the sources a 'source' variable selects. Each must be one of your sources.
 	SourceIds pulumi.StringArrayInput `pulumi:"sourceIds"`
-	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+	// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `label('service')`. When the exploration is saved, the expression is checked against the metrics of the variable's source. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from 'raw'.
 	SqlDefinition pulumi.StringInput `pulumi:"sqlDefinition"`
 	// The variable's other settings, such as the selected sources of a 'source' variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a 'select_predefined_sql' variable. Left out when not set.
 	StructuredValue GetExplorationVariableStructuredValueInput `pulumi:"structuredValue"`
@@ -53195,7 +53195,7 @@ func (o GetExplorationVariableOutput) SourceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetExplorationVariable) []string { return v.SourceIds }).(pulumi.StringArrayOutput)
 }
 
-// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+// The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `label('service')`. When the exploration is saved, the expression is checked against the metrics of the variable's source. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from 'raw'.
 func (o GetExplorationVariableOutput) SqlDefinition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExplorationVariable) string { return v.SqlDefinition }).(pulumi.StringOutput)
 }

@@ -60,7 +60,7 @@ import javax.annotation.Nullable;
  *             .name("Errors")
  *             .queries(DashboardChartQueryArgs.builder()
  *                 .queryType("sql_expression")
- *                 .sqlQuery("SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time")
+ *                 .sqlQuery("SELECT {{time}} AS time, sumIf(logs_count, lower(coalesce(label('level'), label('severity_text'), label('severity'))) = 'error') AS value FROM {{source}} WHERE dt >= {{start_time}} AND dt < {{end_time}} GROUP BY time")
  *                 .build())
  *             .build());
  * 
@@ -113,7 +113,7 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .queries(DashboardChartQueryArgs.builder()
  *                 .queryType("sql_expression")
- *                 .sqlQuery("SELECT count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error'")
+ *                 .sqlQuery("SELECT sumIf(logs_count, lower(coalesce(label('level'), label('severity_text'), label('severity'))) = 'error') AS value FROM {{source}} WHERE dt >= {{start_time}} AND dt < {{end_time}}")
  *                 .build())
  *             .build());
  * 
@@ -256,14 +256,14 @@ public class DashboardChart extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.exploreLinkUrl);
     }
     /**
-     * Grid height. Defaults to &#39;4&#39;.
+     * Grid height. Leave it out of a new chart to make the chart &#39;8&#39; rows tall.
      * 
      */
     @Export(name="h", refs={Integer.class}, tree="[0]")
     private Output<Integer> h;
 
     /**
-     * @return Grid height. Defaults to &#39;4&#39;.
+     * @return Grid height. Leave it out of a new chart to make the chart &#39;8&#39; rows tall.
      * 
      */
     public Output<Integer> h() {

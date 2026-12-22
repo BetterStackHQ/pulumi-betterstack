@@ -50,7 +50,7 @@ import (
 //				Queries: betterstack.DashboardChartQueryArray{
 //					&betterstack.DashboardChartQueryArgs{
 //						QueryType: pulumi.String("sql_expression"),
-//						SqlQuery:  pulumi.String("SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time"),
+//						SqlQuery:  pulumi.String("SELECT {{time}} AS time, sumIf(logs_count, lower(coalesce(label('level'), label('severity_text'), label('severity'))) = 'error') AS value FROM {{source}} WHERE dt >= {{start_time}} AND dt < {{end_time}} GROUP BY time"),
 //					},
 //				},
 //			})

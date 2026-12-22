@@ -1149,6 +1149,7 @@ func (r *StatusPageResource) updateBody(ctx context.Context, config, plan, state
 func (r *StatusPageResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating status_page")
 	defer rememberConfigured(ctx, req.Config, resp.Private, statusPageKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan StatusPageModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request StatusPageModel
@@ -1528,6 +1529,7 @@ func (r *StatusPageResource) Update(ctx context.Context, req resource.UpdateRequ
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer keepPlannedDeletionProtection(ctx, req, resp)
 	defer rememberConfigured(ctx, req.Config, resp.Private, statusPageKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan StatusPageModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request StatusPageModel
@@ -1627,6 +1629,8 @@ var statusPageKeptOnRemoval = []string{"ip_allowlist", "navigation_links", "pass
 // by the list's item key, and plans that item's id and unconfigured values from it. The write then
 // updates the item in place, where an item sent without an id would be created anew.
 func (r *StatusPageResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	// Deferred, so it sees the plan the steps below leave.
+	defer warnRemovedParts(ctx, "betterstack_status_page", req, resp)
 	// Deferred, so it sees the plan the steps below leave.
 	defer planNoChangeForZoneNames(ctx, req, resp, "timezone")
 	refuseProtectedDestroy(ctx, req, resp, "status page")

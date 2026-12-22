@@ -98,14 +98,14 @@ public final class DashboardChartArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Grid height. Defaults to &#39;4&#39;.
+     * Grid height. Leave it out of a new chart to make the chart &#39;8&#39; rows tall.
      * 
      */
     @Import(name="h")
     private @Nullable Output<Integer> h;
 
     /**
-     * @return Grid height. Defaults to &#39;4&#39;.
+     * @return Grid height. Leave it out of a new chart to make the chart &#39;8&#39; rows tall.
      * 
      */
     public Optional<Output<Integer>> h() {
@@ -379,7 +379,7 @@ public final class DashboardChartArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param h Grid height. Defaults to &#39;4&#39;.
+         * @param h Grid height. Leave it out of a new chart to make the chart &#39;8&#39; rows tall.
          * 
          * @return builder
          * 
@@ -390,7 +390,7 @@ public final class DashboardChartArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param h Grid height. Defaults to &#39;4&#39;.
+         * @param h Grid height. Leave it out of a new chart to make the chart &#39;8&#39; rows tall.
          * 
          * @return builder
          * 

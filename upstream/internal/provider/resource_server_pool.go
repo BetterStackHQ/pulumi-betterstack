@@ -293,6 +293,7 @@ func (r *ServerPoolResource) bodyForUpdate(ctx context.Context, m ServerPoolMode
 func (r *ServerPoolResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating server_pool")
 	defer rememberConfigured(ctx, req.Config, resp.Private, serverPoolKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan ServerPoolModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request ServerPoolModel
@@ -434,6 +435,7 @@ func (r *ServerPoolResource) Update(ctx context.Context, req resource.UpdateRequ
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating server_pool")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, serverPoolKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan ServerPoolModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request ServerPoolModel
@@ -490,6 +492,8 @@ func (r *ServerPoolResource) Delete(ctx context.Context, req resource.DeleteRequ
 var serverPoolKeptOnRemoval = []string{"defaults", "shrink_multiplier"}
 
 func (r *ServerPoolResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	// Deferred, so it sees the plan the steps below leave.
+	defer warnRemovedParts(ctx, "betterstack_server_pool", req, resp)
 	refuseUnnamedTeam(ctx, req, resp, r.client, "server pool")
 	refuseMissingTeam(ctx, req, resp, r.client, "server pool")
 	warnKeptOnRemoval(ctx, "betterstack_server_pool", req, resp, serverPoolKeptOnRemoval)

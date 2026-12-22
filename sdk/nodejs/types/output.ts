@@ -1420,11 +1420,11 @@ export interface DashboardChartSettings {
      */
     colorGreenWords: string;
     /**
-     * Lower threshold of a number chart's colors.
+     * Lower threshold of a number chart's or gauge's colors.
      */
     colorLowerThreshold: number;
     /**
-     * How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+     * How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
      */
     colorMode: string;
     /**
@@ -1432,7 +1432,7 @@ export interface DashboardChartSettings {
      */
     colorRedWords: string;
     /**
-     * Upper threshold of a number chart's colors.
+     * Upper threshold of a number chart's or gauge's colors.
      */
     colorUpperThreshold: number;
     /**
@@ -1612,7 +1612,7 @@ export interface DashboardChartSettings {
      */
     treatZeroValues: string;
     /**
-     * Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `columnUnits` instead.
+     * Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge's `min` and `max` are ratios too. Table charts use `columnUnits` instead.
      */
     unit: string;
     /**
@@ -1663,7 +1663,7 @@ export interface DashboardChartSettingsColumnUnits {
      */
     customUnit: boolean;
     /**
-     * Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+     * Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
      */
     unit: string;
 }
@@ -1785,7 +1785,7 @@ export interface DashboardVariable {
      */
     sourceIds: string[];
     /**
-     * The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+     * The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `label('service')`. The expression runs against the metrics of the variable's source over the selected range. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from 'raw'.
      */
     sqlDefinition: string;
     /**
@@ -2223,11 +2223,11 @@ export interface ExplorationChartSettings {
      */
     colorGreenWords: string;
     /**
-     * Lower threshold of a number chart's colors.
+     * Lower threshold of a number chart's or gauge's colors.
      */
     colorLowerThreshold: number;
     /**
-     * How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+     * How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
      */
     colorMode: string;
     /**
@@ -2235,7 +2235,7 @@ export interface ExplorationChartSettings {
      */
     colorRedWords: string;
     /**
-     * Upper threshold of a number chart's colors.
+     * Upper threshold of a number chart's or gauge's colors.
      */
     colorUpperThreshold: number;
     /**
@@ -2415,7 +2415,7 @@ export interface ExplorationChartSettings {
      */
     treatZeroValues: string;
     /**
-     * Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `columnUnits` instead.
+     * Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge's `min` and `max` are ratios too. Table charts use `columnUnits` instead.
      */
     unit: string;
     /**
@@ -2466,7 +2466,7 @@ export interface ExplorationChartSettingsColumnUnits {
      */
     customUnit: boolean;
     /**
-     * Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+     * Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
      */
     unit: string;
 }
@@ -3221,7 +3221,7 @@ export interface ExplorationVariable {
      */
     sourceIds: string[];
     /**
-     * The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+     * The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `label('service')`. When the exploration is saved, the expression is checked against the metrics of the variable's source. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from 'raw'.
      */
     sqlDefinition: string;
     /**
@@ -4720,11 +4720,11 @@ export interface GetDashboardChartSettings {
      */
     colorGreenWords: string;
     /**
-     * Lower threshold of a number chart's colors.
+     * Lower threshold of a number chart's or gauge's colors.
      */
     colorLowerThreshold: number;
     /**
-     * How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+     * How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
      */
     colorMode: string;
     /**
@@ -4732,7 +4732,7 @@ export interface GetDashboardChartSettings {
      */
     colorRedWords: string;
     /**
-     * Upper threshold of a number chart's colors.
+     * Upper threshold of a number chart's or gauge's colors.
      */
     colorUpperThreshold: number;
     /**
@@ -4912,7 +4912,7 @@ export interface GetDashboardChartSettings {
      */
     treatZeroValues: string;
     /**
-     * Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `columnUnits` instead.
+     * Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge's `min` and `max` are ratios too. Table charts use `columnUnits` instead.
      */
     unit: string;
     /**
@@ -4963,7 +4963,7 @@ export interface GetDashboardChartSettingsColumnUnits {
      */
     customUnit: boolean;
     /**
-     * Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+     * Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
      */
     unit: string;
 }
@@ -5085,7 +5085,7 @@ export interface GetDashboardVariable {
      */
     sourceIds: string[];
     /**
-     * The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+     * The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `label('service')`. The expression runs against the metrics of the variable's source over the selected range. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from 'raw'.
      */
     sqlDefinition: string;
     /**
@@ -5538,11 +5538,11 @@ export interface GetExplorationChartSettings {
      */
     colorGreenWords: string;
     /**
-     * Lower threshold of a number chart's colors.
+     * Lower threshold of a number chart's or gauge's colors.
      */
     colorLowerThreshold: number;
     /**
-     * How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+     * How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
      */
     colorMode: string;
     /**
@@ -5550,7 +5550,7 @@ export interface GetExplorationChartSettings {
      */
     colorRedWords: string;
     /**
-     * Upper threshold of a number chart's colors.
+     * Upper threshold of a number chart's or gauge's colors.
      */
     colorUpperThreshold: number;
     /**
@@ -5730,7 +5730,7 @@ export interface GetExplorationChartSettings {
      */
     treatZeroValues: string;
     /**
-     * Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `columnUnits` instead.
+     * Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge's `min` and `max` are ratios too. Table charts use `columnUnits` instead.
      */
     unit: string;
     /**
@@ -5781,7 +5781,7 @@ export interface GetExplorationChartSettingsColumnUnits {
      */
     customUnit: boolean;
     /**
-     * Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+     * Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
      */
     unit: string;
 }
@@ -6536,7 +6536,7 @@ export interface GetExplorationVariable {
      */
     sourceIds: string[];
     /**
-     * The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+     * The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `label('service')`. When the exploration is saved, the expression is checked against the metrics of the variable's source. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from 'raw'.
      */
     sqlDefinition: string;
     /**

@@ -733,6 +733,7 @@ func (r *SourceResource) updateBody(ctx context.Context, config, plan, state Sou
 func (r *SourceResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating source")
 	defer rememberConfigured(ctx, req.Config, resp.Private, sourceKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan SourceModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request SourceModel
@@ -1072,6 +1073,7 @@ func (r *SourceResource) Update(ctx context.Context, req resource.UpdateRequest,
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer keepPlannedDeletionProtection(ctx, req, resp)
 	defer rememberConfigured(ctx, req.Config, resp.Private, sourceKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan SourceModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request SourceModel
@@ -1144,6 +1146,8 @@ func (r *SourceResource) Delete(ctx context.Context, req resource.DeleteRequest,
 var sourceKeptOnRemoval = []string{"aws_metrics_filters", "connected_source_ids", "gcp_metrics_filters", "live_tail_pattern", "live_tail_pattern_spans", "logs_retention", "metrics_retention", "scrape_request_headers", "service_fields", "vrl_transformation_logs", "vrl_transformation_spans"}
 
 func (r *SourceResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	// Deferred, so it sees the plan the steps below leave.
+	defer warnRemovedParts(ctx, "betterstack_source", req, resp)
 	// Deferred, so it sees the plan the steps below leave.
 	defer planNoChangeForZoneNames(ctx, req, resp, "vrl_transformation_logs", "vrl_transformation_spans")
 	refuseUnnamedTeam(ctx, req, resp, r.client, "source")

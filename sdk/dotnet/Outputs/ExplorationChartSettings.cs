@@ -18,11 +18,11 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string? ColorGreenWords;
         /// <summary>
-        /// Lower threshold of a number chart's colors.
+        /// Lower threshold of a number chart's or gauge's colors.
         /// </summary>
         public readonly double? ColorLowerThreshold;
         /// <summary>
-        /// How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+        /// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
         /// </summary>
         public readonly string? ColorMode;
         /// <summary>
@@ -30,7 +30,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string? ColorRedWords;
         /// <summary>
-        /// Upper threshold of a number chart's colors.
+        /// Upper threshold of a number chart's or gauge's colors.
         /// </summary>
         public readonly double? ColorUpperThreshold;
         /// <summary>
@@ -210,7 +210,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly string? TreatZeroValues;
         /// <summary>
-        /// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `ColumnUnits` instead.
+        /// Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `YAxisMin`, `YAxisMax` and a gauge's `Min` and `Max` are ratios too. Table charts use `ColumnUnits` instead.
         /// </summary>
         public readonly string? Unit;
         /// <summary>

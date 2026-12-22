@@ -351,6 +351,7 @@ func (r *LoadBalancerServiceResource) body(ctx context.Context, m LoadBalancerSe
 func (r *LoadBalancerServiceResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating load_balancer_service")
 	defer rememberConfigured(ctx, req.Config, resp.Private, loadBalancerServiceKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan LoadBalancerServiceModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request LoadBalancerServiceModel
@@ -491,6 +492,7 @@ func (r *LoadBalancerServiceResource) Update(ctx context.Context, req resource.U
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating load_balancer_service")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, loadBalancerServiceKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan LoadBalancerServiceModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request LoadBalancerServiceModel
@@ -549,6 +551,8 @@ func (r *LoadBalancerServiceResource) Delete(ctx context.Context, req resource.D
 var loadBalancerServiceKeptOnRemoval = []string{"certificate_ids", "health_check", "sticky_cookie_name"}
 
 func (r *LoadBalancerServiceResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	// Deferred, so it sees the plan the steps below leave.
+	defer warnRemovedParts(ctx, "betterstack_load_balancer_service", req, resp)
 	warnKeptOnRemoval(ctx, "betterstack_load_balancer_service", req, resp, loadBalancerServiceKeptOnRemoval)
 }
 

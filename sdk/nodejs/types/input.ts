@@ -1420,11 +1420,11 @@ export interface DashboardChartSettings {
      */
     colorGreenWords?: pulumi.Input<string | undefined>;
     /**
-     * Lower threshold of a number chart's colors.
+     * Lower threshold of a number chart's or gauge's colors.
      */
     colorLowerThreshold?: pulumi.Input<number | undefined>;
     /**
-     * How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+     * How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
      */
     colorMode?: pulumi.Input<string | undefined>;
     /**
@@ -1432,7 +1432,7 @@ export interface DashboardChartSettings {
      */
     colorRedWords?: pulumi.Input<string | undefined>;
     /**
-     * Upper threshold of a number chart's colors.
+     * Upper threshold of a number chart's or gauge's colors.
      */
     colorUpperThreshold?: pulumi.Input<number | undefined>;
     /**
@@ -1612,7 +1612,7 @@ export interface DashboardChartSettings {
      */
     treatZeroValues?: pulumi.Input<string | undefined>;
     /**
-     * Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `columnUnits` instead.
+     * Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge's `min` and `max` are ratios too. Table charts use `columnUnits` instead.
      */
     unit?: pulumi.Input<string | undefined>;
     /**
@@ -1663,7 +1663,7 @@ export interface DashboardChartSettingsColumnUnits {
      */
     customUnit?: pulumi.Input<boolean | undefined>;
     /**
-     * Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+     * Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
      */
     unit?: pulumi.Input<string | undefined>;
 }
@@ -1785,7 +1785,7 @@ export interface DashboardVariable {
      */
     sourceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+     * The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `label('service')`. The expression runs against the metrics of the variable's source over the selected range. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from 'raw'.
      */
     sqlDefinition?: pulumi.Input<string | undefined>;
     /**
@@ -2223,11 +2223,11 @@ export interface ExplorationChartSettings {
      */
     colorGreenWords?: pulumi.Input<string | undefined>;
     /**
-     * Lower threshold of a number chart's colors.
+     * Lower threshold of a number chart's or gauge's colors.
      */
     colorLowerThreshold?: pulumi.Input<number | undefined>;
     /**
-     * How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+     * How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
      */
     colorMode?: pulumi.Input<string | undefined>;
     /**
@@ -2235,7 +2235,7 @@ export interface ExplorationChartSettings {
      */
     colorRedWords?: pulumi.Input<string | undefined>;
     /**
-     * Upper threshold of a number chart's colors.
+     * Upper threshold of a number chart's or gauge's colors.
      */
     colorUpperThreshold?: pulumi.Input<number | undefined>;
     /**
@@ -2415,7 +2415,7 @@ export interface ExplorationChartSettings {
      */
     treatZeroValues?: pulumi.Input<string | undefined>;
     /**
-     * Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `columnUnits` instead.
+     * Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge's `min` and `max` are ratios too. Table charts use `columnUnits` instead.
      */
     unit?: pulumi.Input<string | undefined>;
     /**
@@ -2466,7 +2466,7 @@ export interface ExplorationChartSettingsColumnUnits {
      */
     customUnit?: pulumi.Input<boolean | undefined>;
     /**
-     * Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+     * Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
      */
     unit?: pulumi.Input<string | undefined>;
 }
@@ -3221,7 +3221,7 @@ export interface ExplorationVariable {
      */
     sourceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+     * The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `label('service')`. When the exploration is saved, the expression is checked against the metrics of the variable's source. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from 'raw'.
      */
     sqlDefinition?: pulumi.Input<string | undefined>;
     /**

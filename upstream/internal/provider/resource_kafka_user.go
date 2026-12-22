@@ -154,6 +154,7 @@ func (r *KafkaUserResource) bodyForUpdate(ctx context.Context, m KafkaUserModel)
 func (r *KafkaUserResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating kafka_user")
 	defer rememberConfigured(ctx, req.Config, resp.Private, kafkaUserKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan KafkaUserModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request KafkaUserModel
@@ -260,6 +261,7 @@ func (r *KafkaUserResource) Update(ctx context.Context, req resource.UpdateReque
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating kafka_user")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, kafkaUserKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan KafkaUserModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request KafkaUserModel
@@ -301,6 +303,8 @@ func (r *KafkaUserResource) Delete(ctx context.Context, req resource.DeleteReque
 var kafkaUserKeptOnRemoval = []string{"privileges"}
 
 func (r *KafkaUserResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	// Deferred, so it sees the plan the steps below leave.
+	defer warnRemovedParts(ctx, "betterstack_kafka_user", req, resp)
 	warnKeptOnRemoval(ctx, "betterstack_kafka_user", req, resp, kafkaUserKeptOnRemoval)
 }
 

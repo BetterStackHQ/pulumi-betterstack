@@ -517,6 +517,7 @@ func (r *EscalationPolicyResource) updateBody(ctx context.Context, config, plan,
 func (r *EscalationPolicyResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating escalation_policy")
 	defer rememberConfigured(ctx, req.Config, resp.Private, escalationPolicyKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan EscalationPolicyModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request EscalationPolicyModel
@@ -649,6 +650,7 @@ func (r *EscalationPolicyResource) Update(ctx context.Context, req resource.Upda
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating escalation_policy")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, escalationPolicyKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan EscalationPolicyModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request EscalationPolicyModel
@@ -703,6 +705,8 @@ var escalationPolicyRequiredWhen = []requiredWhen{{List: "steps", Field: "action
 var escalationPolicyKeptOnRemoval = []string{"steps"}
 
 func (r *EscalationPolicyResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	// Deferred, so it sees the plan the steps below leave.
+	defer warnRemovedParts(ctx, "betterstack_escalation_policy", req, resp)
 	// Deferred, so it sees the plan the steps below leave.
 	defer planNoChangeForZoneNames(ctx, req, resp, "steps")
 	refuseUnnamedTeam(ctx, req, resp, r.client, "escalation policy")

@@ -32,14 +32,14 @@ public final class DashboardChartSettingsColumnUnitsArgs extends com.pulumi.reso
     }
 
     /**
-     * Unit the column&#39;s values are shown in, such as &#39;auto&#39;, &#39;percent&#39; or &#39;bytes&#39;.
+     * Unit the column&#39;s values are shown in, such as &#39;auto&#39;, &#39;percent&#39; or &#39;bytes&#39;. A &#39;percent&#39; value is a 0 to 1 ratio, so 0.75 shows as 75%.
      * 
      */
     @Import(name="unit")
     private @Nullable Output<String> unit;
 
     /**
-     * @return Unit the column&#39;s values are shown in, such as &#39;auto&#39;, &#39;percent&#39; or &#39;bytes&#39;.
+     * @return Unit the column&#39;s values are shown in, such as &#39;auto&#39;, &#39;percent&#39; or &#39;bytes&#39;. A &#39;percent&#39; value is a 0 to 1 ratio, so 0.75 shows as 75%.
      * 
      */
     public Optional<Output<String>> unit() {
@@ -93,7 +93,7 @@ public final class DashboardChartSettingsColumnUnitsArgs extends com.pulumi.reso
         }
 
         /**
-         * @param unit Unit the column&#39;s values are shown in, such as &#39;auto&#39;, &#39;percent&#39; or &#39;bytes&#39;.
+         * @param unit Unit the column&#39;s values are shown in, such as &#39;auto&#39;, &#39;percent&#39; or &#39;bytes&#39;. A &#39;percent&#39; value is a 0 to 1 ratio, so 0.75 shows as 75%.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class DashboardChartSettingsColumnUnitsArgs extends com.pulumi.reso
         }
 
         /**
-         * @param unit Unit the column&#39;s values are shown in, such as &#39;auto&#39;, &#39;percent&#39; or &#39;bytes&#39;.
+         * @param unit Unit the column&#39;s values are shown in, such as &#39;auto&#39;, &#39;percent&#39; or &#39;bytes&#39;. A &#39;percent&#39; value is a 0 to 1 ratio, so 0.75 shows as 75%.
          * 
          * @return builder
          * 

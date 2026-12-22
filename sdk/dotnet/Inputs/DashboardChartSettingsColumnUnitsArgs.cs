@@ -19,7 +19,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<bool>? CustomUnit { get; set; }
 
         /// <summary>
-        /// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+        /// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
         /// </summary>
         [Input("unit")]
         public Input<string>? Unit { get; set; }

@@ -33,9 +33,9 @@ import * as utilities from "./utilities";
  *             defaultValues: ["production"],
  *         },
  *         {
- *             name: "service",
+ *             name: "level",
  *             variableType: "select_with_sql",
- *             sqlDefinition: "JSONExtractString(raw, 'service')",
+ *             sqlDefinition: "coalesce(label('level'), label('severity_text'), label('severity'))",
  *             allowMultipleValues: true,
  *         },
  *     ],

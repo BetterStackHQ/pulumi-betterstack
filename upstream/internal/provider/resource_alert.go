@@ -684,6 +684,7 @@ func (r *AlertResource) Create(ctx context.Context, req resource.CreateRequest, 
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating alert")
 	defer func() { syncIdentity(ctx, resp.State, resp.Identity, alertIdentityNames, &resp.Diagnostics) }()
 	defer rememberConfigured(ctx, req.Config, resp.Private, alertKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan AlertModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request AlertModel
@@ -1073,6 +1074,7 @@ func (r *AlertResource) Update(ctx context.Context, req resource.UpdateRequest, 
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer func() { syncIdentity(ctx, resp.State, resp.Identity, alertIdentityNames, &resp.Diagnostics) }()
 	defer rememberConfigured(ctx, req.Config, resp.Private, alertKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan AlertModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request AlertModel
@@ -1162,6 +1164,8 @@ func (r *AlertResource) Delete(ctx context.Context, req resource.DeleteRequest, 
 var alertKeptOnRemoval = []string{"additional_conditions", "aggregation_interval", "check_period", "escalation_target", "operator", "query_period", "series_names", "series_names_except", "shown_interval", "source_variable", "variable_values"}
 
 func (r *AlertResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	// Deferred, so it sees the plan the steps below leave.
+	defer warnRemovedParts(ctx, "betterstack_alert", req, resp)
 	refuseUnnamedTeam(ctx, req, resp, r.client, "alert")
 	warnKeptOnRemoval(ctx, "betterstack_alert", req, resp, alertKeptOnRemoval)
 }

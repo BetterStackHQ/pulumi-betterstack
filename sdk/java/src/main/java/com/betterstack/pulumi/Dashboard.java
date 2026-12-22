@@ -69,9 +69,9 @@ import javax.annotation.Nullable;
  *                     .defaultValues("production")
  *                     .build(),
  *                 DashboardVariableArgs.builder()
- *                     .name("service")
+ *                     .name("level")
  *                     .variableType("select_with_sql")
- *                     .sqlDefinition("JSONExtractString(raw, 'service')")
+ *                     .sqlDefinition("coalesce(label('level'), label('severity_text'), label('severity'))")
  *                     .allowMultipleValues(true)
  *                     .build())
  *             .build());

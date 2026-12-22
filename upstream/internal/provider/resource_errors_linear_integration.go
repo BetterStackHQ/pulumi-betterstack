@@ -372,6 +372,7 @@ func (r *ErrorsLinearIntegrationResource) body(ctx context.Context, m ErrorsLine
 func (r *ErrorsLinearIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating errors_linear_integration")
 	defer rememberConfigured(ctx, req.Config, resp.Private, errorsLinearIntegrationKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan ErrorsLinearIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request ErrorsLinearIntegrationModel
@@ -588,6 +589,7 @@ func (r *ErrorsLinearIntegrationResource) Update(ctx context.Context, req resour
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating errors_linear_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, errorsLinearIntegrationKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan ErrorsLinearIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request ErrorsLinearIntegrationModel
@@ -643,6 +645,8 @@ func (r *ErrorsLinearIntegrationResource) Delete(ctx context.Context, req resour
 var errorsLinearIntegrationKeptOnRemoval = []string{"applications", "linear_assignee_id", "linear_priority", "linear_project_id", "linear_resolved_status_id", "linear_status_id", "linear_team_id", "name", "notifications", "tag_filter"}
 
 func (r *ErrorsLinearIntegrationResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	// Deferred, so it sees the plan the steps below leave.
+	defer warnRemovedParts(ctx, "betterstack_errors_linear_integration", req, resp)
 	refuseUnnamedTeam(ctx, req, resp, r.client, "errors linear integration")
 	warnKeptOnRemoval(ctx, "betterstack_errors_linear_integration", req, resp, errorsLinearIntegrationKeptOnRemoval)
 }

@@ -107,7 +107,7 @@ Read-Only:
 
 Optional:
 
-- `unit` (String) Unit the values are shown in, such as `percent`, `bytes` or `ms`. Table charts use `column_units` instead.
+- `unit` (String) Unit the values are shown in, such as `percent`, `bytes` or `ms`. A `percent` value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `y_axis_min`, `y_axis_max` and a gauge's `min` and `max` are ratios too. Table charts use `column_units` instead.
 - `custom_unit` (Boolean) Whether `unit` is your own suffix, shown after the value as written and never scaled.
 - `decimal_places` (Number) Number of decimal places shown.
 - `time_column` (String) Column on the X axis, `time` by default. For a category bar chart it's the grouping column.
@@ -137,9 +137,9 @@ Optional:
 - `series_colors` (Map of String) Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `series_name`, as a hex color such as `#22c55e`.
 - `series_order` (List of String) Order the series are shown in, by name.
 - `show_previous_period` (Boolean) Whether a line chart also shows the previous period.
-- `color_mode` (String) How a number chart colors its value. Usually `auto`, `high_green`, `high_red` or `specific_words`.
-- `color_upper_threshold` (Number) Upper threshold of a number chart's colors.
-- `color_lower_threshold` (Number) Lower threshold of a number chart's colors.
+- `color_mode` (String) How a number chart colors its value, or a gauge its arc. Usually `auto`, `high_green`, `high_red` or `specific_words`. A gauge accepts `auto`, `high_green` or `high_red`.
+- `color_upper_threshold` (Number) Upper threshold of a number chart's or gauge's colors.
+- `color_lower_threshold` (Number) Lower threshold of a number chart's or gauge's colors.
 - `color_green_words` (String) Values a number chart shows in green, separated by commas.
 - `color_yellow_words` (String) Values a number chart shows in yellow, separated by commas.
 - `color_red_words` (String) Values a number chart shows in red, separated by commas.
@@ -173,7 +173,7 @@ Optional:
 
 Optional:
 
-- `unit` (String) Unit the column's values are shown in, such as `auto`, `percent` or `bytes`.
+- `unit` (String) Unit the column's values are shown in, such as `auto`, `percent` or `bytes`. A `percent` value is a 0 to 1 ratio, so 0.75 shows as 75%.
 - `custom_unit` (Boolean) Whether `unit` is your own suffix, shown after the value as written and never scaled.
 
 <a id="nestedatt--chart--settings--value_categories"></a>
@@ -466,7 +466,7 @@ Optional:
 - `variable_type` (String) Variable kind. A variable named `source` sent without `variable_type` is a `source` variable. Valid values: `source`, `date`, `datetime`, `string`, `number`, `sql_expression`, `select_value`, `boolean`, `select_with_sql`, `multi_select_with_sql`, `select_predefined_sql`.
 - `values` (List of String) The variable's current values as strings, or an empty array when it has none. For a `source` variable, these are the IDs of the selected sources.
 - `default_values` (List of String) The variable's default values as strings, or an empty array when it has none.
-- `sql_definition` (String) The SQL expression whose distinct values are the options of a `select_with_sql` variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+- `sql_definition` (String) The SQL expression whose distinct values are the options of a `select_with_sql` variable, such as `label('service')`. When the exploration is saved, the expression is checked against the metrics of the variable's source. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from `raw`.
 - `structured_value` (Attributes) The variable's other settings, such as the selected sources of a `source` variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a `select_predefined_sql` variable. Left out when not set. (see [below for nested schema](#nestedatt--variables--structured_value))
 - `allow_multiple_values` (Boolean) Whether a `select_value` or `select_with_sql` variable accepts more than one value at a time.
 - `source_ids` (List of String) The IDs of the sources a `source` variable selects. Each must be one of your sources.

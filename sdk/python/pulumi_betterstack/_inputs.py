@@ -7228,11 +7228,11 @@ class DashboardChartSettingsArgsDict(TypedDict):
     """
     color_lower_threshold: NotRequired[pulumi.Input[Optional[_builtins.float]]]
     """
-    Lower threshold of a number chart's colors.
+    Lower threshold of a number chart's or gauge's colors.
     """
     color_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+    How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
     """
     color_red_words: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -7240,7 +7240,7 @@ class DashboardChartSettingsArgsDict(TypedDict):
     """
     color_upper_threshold: NotRequired[pulumi.Input[Optional[_builtins.float]]]
     """
-    Upper threshold of a number chart's colors.
+    Upper threshold of a number chart's or gauge's colors.
     """
     color_yellow_words: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -7420,7 +7420,7 @@ class DashboardChartSettingsArgsDict(TypedDict):
     """
     unit: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `column_units` instead.
+    Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `y_axis_min`, `y_axis_max` and a gauge's `min` and `max` are ratios too. Table charts use `column_units` instead.
     """
     value_categories: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input['DashboardChartSettingsValueCategoriesArgsDict']]]]]
     """
@@ -7528,10 +7528,10 @@ class DashboardChartSettingsArgs:
                  y_axis_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] color_green_words: Values a number chart shows in green, separated by commas.
-        :param pulumi.Input[_builtins.float] color_lower_threshold: Lower threshold of a number chart's colors.
-        :param pulumi.Input[_builtins.str] color_mode: How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+        :param pulumi.Input[_builtins.float] color_lower_threshold: Lower threshold of a number chart's or gauge's colors.
+        :param pulumi.Input[_builtins.str] color_mode: How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
         :param pulumi.Input[_builtins.str] color_red_words: Values a number chart shows in red, separated by commas.
-        :param pulumi.Input[_builtins.float] color_upper_threshold: Upper threshold of a number chart's colors.
+        :param pulumi.Input[_builtins.float] color_upper_threshold: Upper threshold of a number chart's or gauge's colors.
         :param pulumi.Input[_builtins.str] color_yellow_words: Values a number chart shows in yellow, separated by commas.
         :param pulumi.Input[Mapping[str, pulumi.Input['DashboardChartSettingsColumnUnitsArgs']]] column_units: Unit of each table column, by column name.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.float]]] column_widths: Width of each table column, by column name, as the chart editor saves it.
@@ -7576,7 +7576,7 @@ class DashboardChartSettingsArgs:
         :param pulumi.Input[_builtins.str] time_column: Column on the X axis, 'time' by default. For a category bar chart it's the grouping column.
         :param pulumi.Input[_builtins.str] treat_missing_values: How gaps in the data are drawn. Usually 'connected', 'disconnected', 'zero' or 'previous'.
         :param pulumi.Input[_builtins.str] treat_zero_values: How zero values are drawn, 'keep' or 'drop_disconnected'. Defaults to 'keep'.
-        :param pulumi.Input[_builtins.str] unit: Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `column_units` instead.
+        :param pulumi.Input[_builtins.str] unit: Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `y_axis_min`, `y_axis_max` and a gauge's `min` and `max` are ratios too. Table charts use `column_units` instead.
         :param pulumi.Input[Mapping[str, pulumi.Input['DashboardChartSettingsValueCategoriesArgs']]] value_categories: Label and color of each cell value of a categorized heatmap.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] value_columns: Result columns that hold the values to chart.
         :param pulumi.Input[Sequence[pulumi.Input['DashboardChartSettingsXAxisAnnotationArgs']]] x_axis_annotations: Vertical lines drawn at values on the X axis, each with a label and color. A value is a time or a number, as the X axis reads it.
@@ -7725,7 +7725,7 @@ class DashboardChartSettingsArgs:
     @pulumi.getter(name="colorLowerThreshold")
     def color_lower_threshold(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        Lower threshold of a number chart's colors.
+        Lower threshold of a number chart's or gauge's colors.
         """
         return pulumi.get(self, "color_lower_threshold")
 
@@ -7737,7 +7737,7 @@ class DashboardChartSettingsArgs:
     @pulumi.getter(name="colorMode")
     def color_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+        How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
         """
         return pulumi.get(self, "color_mode")
 
@@ -7761,7 +7761,7 @@ class DashboardChartSettingsArgs:
     @pulumi.getter(name="colorUpperThreshold")
     def color_upper_threshold(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        Upper threshold of a number chart's colors.
+        Upper threshold of a number chart's or gauge's colors.
         """
         return pulumi.get(self, "color_upper_threshold")
 
@@ -8301,7 +8301,7 @@ class DashboardChartSettingsArgs:
     @pulumi.getter
     def unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `column_units` instead.
+        Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `y_axis_min`, `y_axis_max` and a gauge's `min` and `max` are ratios too. Table charts use `column_units` instead.
         """
         return pulumi.get(self, "unit")
 
@@ -8437,7 +8437,7 @@ class DashboardChartSettingsColumnUnitsArgsDict(TypedDict):
     """
     unit: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+    Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
     """
 
 @pulumi.input_type
@@ -8447,7 +8447,7 @@ class DashboardChartSettingsColumnUnitsArgs:
                  unit: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.bool] custom_unit: Whether `unit` is your own suffix, shown after the value as written and never scaled.
-        :param pulumi.Input[_builtins.str] unit: Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+        :param pulumi.Input[_builtins.str] unit: Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
         """
         if custom_unit is not None:
             pulumi.set(__self__, "custom_unit", custom_unit)
@@ -8470,7 +8470,7 @@ class DashboardChartSettingsColumnUnitsArgs:
     @pulumi.getter
     def unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+        Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
         """
         return pulumi.get(self, "unit")
 
@@ -8931,7 +8931,7 @@ class DashboardVariableArgsDict(TypedDict):
     """
     sql_definition: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+    The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `label('service')`. The expression runs against the metrics of the variable's source over the selected range. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from 'raw'.
     """
     structured_value: NotRequired[pulumi.Input[Optional['DashboardVariableStructuredValueArgsDict']]]
     """
@@ -8966,7 +8966,7 @@ class DashboardVariableArgs:
         :param pulumi.Input[_builtins.str] name: The name of the variable, used as `{{name}}` in queries.
         :param pulumi.Input[_builtins.str] selected_label: The label of the selected filter of a 'select_predefined_sql' variable. When not sent, the first filter is selected. A label that matches none of `filters` is refused.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_ids: The IDs of the sources a 'source' variable selects. Each must be one of your sources.
-        :param pulumi.Input[_builtins.str] sql_definition: The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+        :param pulumi.Input[_builtins.str] sql_definition: The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `label('service')`. The expression runs against the metrics of the variable's source over the selected range. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from 'raw'.
         :param pulumi.Input['DashboardVariableStructuredValueArgs'] structured_value: The variable's other settings, such as the selected sources of a 'source' variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a 'select_predefined_sql' variable. Left out when not set.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: The variable's current values as strings, or an empty list when it has none. For a 'source' variable, the IDs of the selected sources.
         :param pulumi.Input[_builtins.str] variable_type: The type of the variable, 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql' or 'select_predefined_sql'.
@@ -9068,7 +9068,7 @@ class DashboardVariableArgs:
     @pulumi.getter(name="sqlDefinition")
     def sql_definition(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+        The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `label('service')`. The expression runs against the metrics of the variable's source over the selected range. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from 'raw'.
         """
         return pulumi.get(self, "sql_definition")
 
@@ -11067,11 +11067,11 @@ class ExplorationChartSettingsArgsDict(TypedDict):
     """
     color_lower_threshold: NotRequired[pulumi.Input[Optional[_builtins.float]]]
     """
-    Lower threshold of a number chart's colors.
+    Lower threshold of a number chart's or gauge's colors.
     """
     color_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+    How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
     """
     color_red_words: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -11079,7 +11079,7 @@ class ExplorationChartSettingsArgsDict(TypedDict):
     """
     color_upper_threshold: NotRequired[pulumi.Input[Optional[_builtins.float]]]
     """
-    Upper threshold of a number chart's colors.
+    Upper threshold of a number chart's or gauge's colors.
     """
     color_yellow_words: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -11259,7 +11259,7 @@ class ExplorationChartSettingsArgsDict(TypedDict):
     """
     unit: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `column_units` instead.
+    Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `y_axis_min`, `y_axis_max` and a gauge's `min` and `max` are ratios too. Table charts use `column_units` instead.
     """
     value_categories: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input['ExplorationChartSettingsValueCategoriesArgsDict']]]]]
     """
@@ -11367,10 +11367,10 @@ class ExplorationChartSettingsArgs:
                  y_axis_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] color_green_words: Values a number chart shows in green, separated by commas.
-        :param pulumi.Input[_builtins.float] color_lower_threshold: Lower threshold of a number chart's colors.
-        :param pulumi.Input[_builtins.str] color_mode: How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+        :param pulumi.Input[_builtins.float] color_lower_threshold: Lower threshold of a number chart's or gauge's colors.
+        :param pulumi.Input[_builtins.str] color_mode: How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
         :param pulumi.Input[_builtins.str] color_red_words: Values a number chart shows in red, separated by commas.
-        :param pulumi.Input[_builtins.float] color_upper_threshold: Upper threshold of a number chart's colors.
+        :param pulumi.Input[_builtins.float] color_upper_threshold: Upper threshold of a number chart's or gauge's colors.
         :param pulumi.Input[_builtins.str] color_yellow_words: Values a number chart shows in yellow, separated by commas.
         :param pulumi.Input[Mapping[str, pulumi.Input['ExplorationChartSettingsColumnUnitsArgs']]] column_units: Unit of each table column, by column name.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.float]]] column_widths: Width of each table column, by column name, as the chart editor saves it.
@@ -11415,7 +11415,7 @@ class ExplorationChartSettingsArgs:
         :param pulumi.Input[_builtins.str] time_column: Column on the X axis, 'time' by default. For a category bar chart it's the grouping column.
         :param pulumi.Input[_builtins.str] treat_missing_values: How gaps in the data are drawn. Usually 'connected', 'disconnected', 'zero' or 'previous'.
         :param pulumi.Input[_builtins.str] treat_zero_values: How zero values are drawn, 'keep' or 'drop_disconnected'. Defaults to 'keep'.
-        :param pulumi.Input[_builtins.str] unit: Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `column_units` instead.
+        :param pulumi.Input[_builtins.str] unit: Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `y_axis_min`, `y_axis_max` and a gauge's `min` and `max` are ratios too. Table charts use `column_units` instead.
         :param pulumi.Input[Mapping[str, pulumi.Input['ExplorationChartSettingsValueCategoriesArgs']]] value_categories: Label and color of each cell value of a categorized heatmap.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] value_columns: Result columns that hold the values to chart.
         :param pulumi.Input[Sequence[pulumi.Input['ExplorationChartSettingsXAxisAnnotationArgs']]] x_axis_annotations: Vertical lines drawn at values on the X axis, each with a label and color. A value is a time or a number, as the X axis reads it.
@@ -11564,7 +11564,7 @@ class ExplorationChartSettingsArgs:
     @pulumi.getter(name="colorLowerThreshold")
     def color_lower_threshold(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        Lower threshold of a number chart's colors.
+        Lower threshold of a number chart's or gauge's colors.
         """
         return pulumi.get(self, "color_lower_threshold")
 
@@ -11576,7 +11576,7 @@ class ExplorationChartSettingsArgs:
     @pulumi.getter(name="colorMode")
     def color_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        How a number chart colors its value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'.
+        How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
         """
         return pulumi.get(self, "color_mode")
 
@@ -11600,7 +11600,7 @@ class ExplorationChartSettingsArgs:
     @pulumi.getter(name="colorUpperThreshold")
     def color_upper_threshold(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        Upper threshold of a number chart's colors.
+        Upper threshold of a number chart's or gauge's colors.
         """
         return pulumi.get(self, "color_upper_threshold")
 
@@ -12140,7 +12140,7 @@ class ExplorationChartSettingsArgs:
     @pulumi.getter
     def unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. Table charts use `column_units` instead.
+        Unit the values are shown in, such as 'percent', 'bytes' or 'ms'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `y_axis_min`, `y_axis_max` and a gauge's `min` and `max` are ratios too. Table charts use `column_units` instead.
         """
         return pulumi.get(self, "unit")
 
@@ -12276,7 +12276,7 @@ class ExplorationChartSettingsColumnUnitsArgsDict(TypedDict):
     """
     unit: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+    Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
     """
 
 @pulumi.input_type
@@ -12286,7 +12286,7 @@ class ExplorationChartSettingsColumnUnitsArgs:
                  unit: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.bool] custom_unit: Whether `unit` is your own suffix, shown after the value as written and never scaled.
-        :param pulumi.Input[_builtins.str] unit: Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+        :param pulumi.Input[_builtins.str] unit: Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
         """
         if custom_unit is not None:
             pulumi.set(__self__, "custom_unit", custom_unit)
@@ -12309,7 +12309,7 @@ class ExplorationChartSettingsColumnUnitsArgs:
     @pulumi.getter
     def unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+        Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
         """
         return pulumi.get(self, "unit")
 
@@ -15868,7 +15868,7 @@ class ExplorationVariableArgsDict(TypedDict):
     """
     sql_definition: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+    The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `label('service')`. When the exploration is saved, the expression is checked against the metrics of the variable's source. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from 'raw'.
     """
     structured_value: NotRequired[pulumi.Input[Optional['ExplorationVariableStructuredValueArgsDict']]]
     """
@@ -15903,7 +15903,7 @@ class ExplorationVariableArgs:
         :param pulumi.Input[_builtins.str] name: The variable's name, used as `{{name}}` in queries.
         :param pulumi.Input[_builtins.str] selected_label: The label of the selected filter of a 'select_predefined_sql' variable. When not sent, the first filter is selected. A label that matches none of `filters` is refused.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_ids: The IDs of the sources a 'source' variable selects. Each must be one of your sources.
-        :param pulumi.Input[_builtins.str] sql_definition: The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+        :param pulumi.Input[_builtins.str] sql_definition: The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `label('service')`. When the exploration is saved, the expression is checked against the metrics of the variable's source. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from 'raw'.
         :param pulumi.Input['ExplorationVariableStructuredValueArgs'] structured_value: The variable's other settings, such as the selected sources of a 'source' variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a 'select_predefined_sql' variable. Left out when not set.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: The variable's current values as strings, or an empty array when it has none. For a 'source' variable, these are the IDs of the selected sources.
         :param pulumi.Input[_builtins.str] variable_type: Variable kind. A variable named 'source' sent without `variable_type` is a 'source' variable. Valid values: 'source', 'date', 'datetime', 'string', 'number', 'sql_expression', 'select_value', 'boolean', 'select_with_sql', 'multi_select_with_sql', 'select_predefined_sql'.
@@ -16005,7 +16005,7 @@ class ExplorationVariableArgs:
     @pulumi.getter(name="sqlDefinition")
     def sql_definition(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+        The SQL expression whose distinct values are the options of a 'select_with_sql' variable, such as `label('service')`. When the exploration is saved, the expression is checked against the metrics of the variable's source. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from 'raw'.
         """
         return pulumi.get(self, "sql_definition")
 

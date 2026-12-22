@@ -190,6 +190,7 @@ func (r *IncidentsLinearIntegrationResource) updateBody(ctx context.Context, con
 func (r *IncidentsLinearIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating incidents_linear_integration")
 	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsLinearIntegrationKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan IncidentsLinearIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request IncidentsLinearIntegrationModel
@@ -374,6 +375,7 @@ func (r *IncidentsLinearIntegrationResource) Update(ctx context.Context, req res
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating incidents_linear_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsLinearIntegrationKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan IncidentsLinearIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request IncidentsLinearIntegrationModel
@@ -406,6 +408,8 @@ func (r *IncidentsLinearIntegrationResource) Delete(ctx context.Context, req res
 var incidentsLinearIntegrationKeptOnRemoval = []string{"automatic_issue_closure", "automatic_issue_creation", "linear_labels", "linear_priority", "linear_team_id", "name"}
 
 func (r *IncidentsLinearIntegrationResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	// Deferred, so it sees the plan the steps below leave.
+	defer warnRemovedParts(ctx, "betterstack_incidents_linear_integration", req, resp)
 	refuseUnnamedTeam(ctx, req, resp, r.client, "incidents linear integration")
 	warnKeptOnRemoval(ctx, "betterstack_incidents_linear_integration", req, resp, incidentsLinearIntegrationKeptOnRemoval)
 }

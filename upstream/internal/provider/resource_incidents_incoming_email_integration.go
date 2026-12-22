@@ -1536,6 +1536,7 @@ func (r *IncidentsIncomingEmailIntegrationResource) updateBody(ctx context.Conte
 func (r *IncidentsIncomingEmailIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating incidents_incoming_email_integration")
 	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsIncomingEmailIntegrationKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan IncidentsIncomingEmailIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request IncidentsIncomingEmailIntegrationModel
@@ -1842,6 +1843,7 @@ func (r *IncidentsIncomingEmailIntegrationResource) Update(ctx context.Context, 
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating incidents_incoming_email_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, incidentsIncomingEmailIntegrationKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan IncidentsIncomingEmailIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request IncidentsIncomingEmailIntegrationModel
@@ -1915,6 +1917,8 @@ func (r *IncidentsIncomingEmailIntegrationResource) Delete(ctx context.Context, 
 var incidentsIncomingEmailIntegrationKeptOnRemoval = []string{"acknowledged_rules", "cause_field", "metadata", "resolved_rules", "started_rules"}
 
 func (r *IncidentsIncomingEmailIntegrationResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	// Deferred, so it sees the plan the steps below leave.
+	defer warnRemovedParts(ctx, "betterstack_incidents_incoming_email_integration", req, resp)
 	refuseUnnamedTeam(ctx, req, resp, r.client, "incidents incoming email integration")
 	warnKeptOnRemoval(ctx, "betterstack_incidents_incoming_email_integration", req, resp, incidentsIncomingEmailIntegrationKeptOnRemoval)
 }

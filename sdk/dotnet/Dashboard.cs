@@ -53,9 +53,9 @@ namespace Pulumi.BetterStack
     ///             },
     ///             new BetterStack.Inputs.DashboardVariableArgs
     ///             {
-    ///                 Name = "service",
+    ///                 Name = "level",
     ///                 VariableType = "select_with_sql",
-    ///                 SqlDefinition = "JSONExtractString(raw, 'service')",
+    ///                 SqlDefinition = "coalesce(label('level'), label('severity_text'), label('severity'))",
     ///                 AllowMultipleValues = true,
     ///             },
     ///         },

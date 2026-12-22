@@ -144,7 +144,7 @@ kafka
 
 kafka_topic
   warning: [WARNING] Changing name replaces this resource: Pulumi creates the new one first, then deletes this one.
-  warning: [WARNING] Removing partitions keeps its current value in Better Stack: it has no default to reset to. Set it to the value you want instead.
+  warning: [WARNING] Removing partitions keeps its current value. Set it to the value you want instead.
 
 kafka_user
   warning: [WARNING] Changing username replaces this resource: Pulumi creates the new one first, then deletes this one.
@@ -268,7 +268,7 @@ team
 
 team_member
   warning: [WARNING] Changing email replaces this resource: Pulumi creates the new one first, then deletes this one.
-  warning: [WARNING] Removing roleId keeps its current value in Better Stack: it has no default to reset to. Set it to the value you want instead.
+  warning: [WARNING] Removing roleId keeps its current value. Set it to the value you want instead.
 
 valkey
   warning: [WARNING] Changing teamId replaces this resource: Pulumi deletes this one first, then creates the new one.

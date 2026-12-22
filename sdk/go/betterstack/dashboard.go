@@ -54,9 +54,9 @@ import (
 //						},
 //					},
 //					&betterstack.DashboardVariableArgs{
-//						Name:                pulumi.String("service"),
+//						Name:                pulumi.String("level"),
 //						VariableType:        pulumi.String("select_with_sql"),
-//						SqlDefinition:       pulumi.String("JSONExtractString(raw, 'service')"),
+//						SqlDefinition:       pulumi.String("coalesce(label('level'), label('severity_text'), label('severity'))"),
 //						AllowMultipleValues: pulumi.Bool(true),
 //					},
 //				},

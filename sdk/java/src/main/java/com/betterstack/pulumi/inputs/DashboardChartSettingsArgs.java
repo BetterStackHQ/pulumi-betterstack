@@ -40,14 +40,14 @@ public final class DashboardChartSettingsArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Lower threshold of a number chart&#39;s colors.
+     * Lower threshold of a number chart&#39;s or gauge&#39;s colors.
      * 
      */
     @Import(name="colorLowerThreshold")
     private @Nullable Output<Double> colorLowerThreshold;
 
     /**
-     * @return Lower threshold of a number chart&#39;s colors.
+     * @return Lower threshold of a number chart&#39;s or gauge&#39;s colors.
      * 
      */
     public Optional<Output<Double>> colorLowerThreshold() {
@@ -55,14 +55,14 @@ public final class DashboardChartSettingsArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * How a number chart colors its value. Usually &#39;auto&#39;, &#39;high_green&#39;, &#39;high_red&#39; or &#39;specific_words&#39;.
+     * How a number chart colors its value, or a gauge its arc. Usually &#39;auto&#39;, &#39;high_green&#39;, &#39;high_red&#39; or &#39;specific_words&#39;. A gauge accepts &#39;auto&#39;, &#39;high_green&#39; or &#39;high_red&#39;.
      * 
      */
     @Import(name="colorMode")
     private @Nullable Output<String> colorMode;
 
     /**
-     * @return How a number chart colors its value. Usually &#39;auto&#39;, &#39;high_green&#39;, &#39;high_red&#39; or &#39;specific_words&#39;.
+     * @return How a number chart colors its value, or a gauge its arc. Usually &#39;auto&#39;, &#39;high_green&#39;, &#39;high_red&#39; or &#39;specific_words&#39;. A gauge accepts &#39;auto&#39;, &#39;high_green&#39; or &#39;high_red&#39;.
      * 
      */
     public Optional<Output<String>> colorMode() {
@@ -85,14 +85,14 @@ public final class DashboardChartSettingsArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Upper threshold of a number chart&#39;s colors.
+     * Upper threshold of a number chart&#39;s or gauge&#39;s colors.
      * 
      */
     @Import(name="colorUpperThreshold")
     private @Nullable Output<Double> colorUpperThreshold;
 
     /**
-     * @return Upper threshold of a number chart&#39;s colors.
+     * @return Upper threshold of a number chart&#39;s or gauge&#39;s colors.
      * 
      */
     public Optional<Output<Double>> colorUpperThreshold() {
@@ -760,14 +760,14 @@ public final class DashboardChartSettingsArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Unit the values are shown in, such as &#39;percent&#39;, &#39;bytes&#39; or &#39;ms&#39;. Table charts use `columnUnits` instead.
+     * Unit the values are shown in, such as &#39;percent&#39;, &#39;bytes&#39; or &#39;ms&#39;. A &#39;percent&#39; value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge&#39;s `min` and `max` are ratios too. Table charts use `columnUnits` instead.
      * 
      */
     @Import(name="unit")
     private @Nullable Output<String> unit;
 
     /**
-     * @return Unit the values are shown in, such as &#39;percent&#39;, &#39;bytes&#39; or &#39;ms&#39;. Table charts use `columnUnits` instead.
+     * @return Unit the values are shown in, such as &#39;percent&#39;, &#39;bytes&#39; or &#39;ms&#39;. A &#39;percent&#39; value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge&#39;s `min` and `max` are ratios too. Table charts use `columnUnits` instead.
      * 
      */
     public Optional<Output<String>> unit() {
@@ -1029,7 +1029,7 @@ public final class DashboardChartSettingsArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param colorLowerThreshold Lower threshold of a number chart&#39;s colors.
+         * @param colorLowerThreshold Lower threshold of a number chart&#39;s or gauge&#39;s colors.
          * 
          * @return builder
          * 
@@ -1040,7 +1040,7 @@ public final class DashboardChartSettingsArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param colorLowerThreshold Lower threshold of a number chart&#39;s colors.
+         * @param colorLowerThreshold Lower threshold of a number chart&#39;s or gauge&#39;s colors.
          * 
          * @return builder
          * 
@@ -1050,7 +1050,7 @@ public final class DashboardChartSettingsArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param colorMode How a number chart colors its value. Usually &#39;auto&#39;, &#39;high_green&#39;, &#39;high_red&#39; or &#39;specific_words&#39;.
+         * @param colorMode How a number chart colors its value, or a gauge its arc. Usually &#39;auto&#39;, &#39;high_green&#39;, &#39;high_red&#39; or &#39;specific_words&#39;. A gauge accepts &#39;auto&#39;, &#39;high_green&#39; or &#39;high_red&#39;.
          * 
          * @return builder
          * 
@@ -1061,7 +1061,7 @@ public final class DashboardChartSettingsArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param colorMode How a number chart colors its value. Usually &#39;auto&#39;, &#39;high_green&#39;, &#39;high_red&#39; or &#39;specific_words&#39;.
+         * @param colorMode How a number chart colors its value, or a gauge its arc. Usually &#39;auto&#39;, &#39;high_green&#39;, &#39;high_red&#39; or &#39;specific_words&#39;. A gauge accepts &#39;auto&#39;, &#39;high_green&#39; or &#39;high_red&#39;.
          * 
          * @return builder
          * 
@@ -1092,7 +1092,7 @@ public final class DashboardChartSettingsArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param colorUpperThreshold Upper threshold of a number chart&#39;s colors.
+         * @param colorUpperThreshold Upper threshold of a number chart&#39;s or gauge&#39;s colors.
          * 
          * @return builder
          * 
@@ -1103,7 +1103,7 @@ public final class DashboardChartSettingsArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param colorUpperThreshold Upper threshold of a number chart&#39;s colors.
+         * @param colorUpperThreshold Upper threshold of a number chart&#39;s or gauge&#39;s colors.
          * 
          * @return builder
          * 
@@ -2087,7 +2087,7 @@ public final class DashboardChartSettingsArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param unit Unit the values are shown in, such as &#39;percent&#39;, &#39;bytes&#39; or &#39;ms&#39;. Table charts use `columnUnits` instead.
+         * @param unit Unit the values are shown in, such as &#39;percent&#39;, &#39;bytes&#39; or &#39;ms&#39;. A &#39;percent&#39; value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge&#39;s `min` and `max` are ratios too. Table charts use `columnUnits` instead.
          * 
          * @return builder
          * 
@@ -2098,7 +2098,7 @@ public final class DashboardChartSettingsArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param unit Unit the values are shown in, such as &#39;percent&#39;, &#39;bytes&#39; or &#39;ms&#39;. Table charts use `columnUnits` instead.
+         * @param unit Unit the values are shown in, such as &#39;percent&#39;, &#39;bytes&#39; or &#39;ms&#39;. A &#39;percent&#39; value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `yAxisMin`, `yAxisMax` and a gauge&#39;s `min` and `max` are ratios too. Table charts use `columnUnits` instead.
          * 
          * @return builder
          * 

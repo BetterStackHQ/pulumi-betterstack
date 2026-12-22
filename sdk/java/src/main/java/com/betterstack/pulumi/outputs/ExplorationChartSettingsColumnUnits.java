@@ -18,7 +18,7 @@ public final class ExplorationChartSettingsColumnUnits {
      */
     private @Nullable Boolean customUnit;
     /**
-     * @return Unit the column&#39;s values are shown in, such as &#39;auto&#39;, &#39;percent&#39; or &#39;bytes&#39;.
+     * @return Unit the column&#39;s values are shown in, such as &#39;auto&#39;, &#39;percent&#39; or &#39;bytes&#39;. A &#39;percent&#39; value is a 0 to 1 ratio, so 0.75 shows as 75%.
      * 
      */
     private @Nullable String unit;
@@ -32,7 +32,7 @@ public final class ExplorationChartSettingsColumnUnits {
         return Optional.ofNullable(this.customUnit);
     }
     /**
-     * @return Unit the column&#39;s values are shown in, such as &#39;auto&#39;, &#39;percent&#39; or &#39;bytes&#39;.
+     * @return Unit the column&#39;s values are shown in, such as &#39;auto&#39;, &#39;percent&#39; or &#39;bytes&#39;. A &#39;percent&#39; value is a 0 to 1 ratio, so 0.75 shows as 75%.
      * 
      */
     public Optional<String> unit() {

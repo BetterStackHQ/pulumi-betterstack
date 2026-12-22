@@ -340,6 +340,7 @@ func (r *ErrorsJiraIntegrationResource) body(ctx context.Context, m ErrorsJiraIn
 func (r *ErrorsJiraIntegrationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating errors_jira_integration")
 	defer rememberConfigured(ctx, req.Config, resp.Private, errorsJiraIntegrationKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan ErrorsJiraIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request ErrorsJiraIntegrationModel
@@ -512,6 +513,7 @@ func (r *ErrorsJiraIntegrationResource) Update(ctx context.Context, req resource
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating errors_jira_integration")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, errorsJiraIntegrationKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan ErrorsJiraIntegrationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request ErrorsJiraIntegrationModel
@@ -555,6 +557,8 @@ func (r *ErrorsJiraIntegrationResource) Delete(ctx context.Context, req resource
 var errorsJiraIntegrationKeptOnRemoval = []string{"applications", "jira_fields", "jira_issue_type_id", "jira_project_key", "name", "notifications", "tag_filter"}
 
 func (r *ErrorsJiraIntegrationResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	// Deferred, so it sees the plan the steps below leave.
+	defer warnRemovedParts(ctx, "betterstack_errors_jira_integration", req, resp)
 	refuseUnnamedTeam(ctx, req, resp, r.client, "errors jira integration")
 	warnKeptOnRemoval(ctx, "betterstack_errors_jira_integration", req, resp, errorsJiraIntegrationKeptOnRemoval)
 }

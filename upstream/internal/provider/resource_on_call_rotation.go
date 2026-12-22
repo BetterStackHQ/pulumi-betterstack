@@ -180,6 +180,7 @@ func (r *OnCallRotationResource) body(ctx context.Context, m OnCallRotationModel
 func (r *OnCallRotationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating on_call_rotation")
 	defer rememberConfigured(ctx, req.Config, resp.Private, onCallRotationRemembered, &resp.Diagnostics, "working_hours")
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan OnCallRotationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request OnCallRotationModel
@@ -325,6 +326,7 @@ func (r *OnCallRotationResource) Update(ctx context.Context, req resource.Update
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "updating on_call_rotation")
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer rememberConfigured(ctx, req.Config, resp.Private, onCallRotationRemembered, &resp.Diagnostics, "working_hours")
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan OnCallRotationModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request OnCallRotationModel
@@ -391,6 +393,8 @@ var onCallRotationResentWhenUnset = []resentWhenUnset{{Name: "working_hours", Cl
 var onCallRotationRemembered = []string{"apply_from", "end_rotations_at", "timezone", "working_hours"}
 
 func (r *OnCallRotationResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	// Deferred, so it sees the plan the steps below leave.
+	defer warnRemovedParts(ctx, "betterstack_on_call_rotation", req, resp)
 	// Deferred, so it sees the plan the steps below leave.
 	defer planNoChangeForZoneNames(ctx, req, resp, "start_rotations_at", "end_rotations_at", "timezone", "apply_from")
 	refuseUnnamedTeam(ctx, req, resp, r.client, "on call rotation")

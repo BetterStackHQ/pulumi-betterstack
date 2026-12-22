@@ -43,7 +43,7 @@ import (
 //				Queries: betterstack.DashboardChartQueryArray{
 //					&betterstack.DashboardChartQueryArgs{
 //						QueryType: pulumi.String("sql_expression"),
-//						SqlQuery:  pulumi.String("SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time"),
+//						SqlQuery:  pulumi.String("SELECT {{time}} AS time, sumIf(logs_count, lower(coalesce(label('level'), label('severity_text'), label('severity'))) = 'error') AS value FROM {{source}} WHERE dt >= {{start_time}} AND dt < {{end_time}} GROUP BY time"),
 //					},
 //				},
 //			})
@@ -89,7 +89,7 @@ import (
 //				Queries: betterstack.DashboardChartQueryArray{
 //					&betterstack.DashboardChartQueryArgs{
 //						QueryType: pulumi.String("sql_expression"),
-//						SqlQuery:  pulumi.String("SELECT count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error'"),
+//						SqlQuery:  pulumi.String("SELECT sumIf(logs_count, lower(coalesce(label('level'), label('severity_text'), label('severity'))) = 'error') AS value FROM {{source}} WHERE dt >= {{start_time}} AND dt < {{end_time}}"),
 //					},
 //				},
 //			})
@@ -168,7 +168,7 @@ type DashboardChart struct {
 	Explanation pulumi.StringPtrOutput `pulumi:"explanation"`
 	// The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
 	ExploreLinkUrl pulumi.StringPtrOutput `pulumi:"exploreLinkUrl"`
-	// Grid height. Defaults to '4'.
+	// Grid height. Leave it out of a new chart to make the chart '8' rows tall.
 	H pulumi.IntOutput `pulumi:"h"`
 	// Chart name. Defaults to `Your chart`.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -235,7 +235,7 @@ type dashboardChartState struct {
 	Explanation *string `pulumi:"explanation"`
 	// The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
 	ExploreLinkUrl *string `pulumi:"exploreLinkUrl"`
-	// Grid height. Defaults to '4'.
+	// Grid height. Leave it out of a new chart to make the chart '8' rows tall.
 	H *int `pulumi:"h"`
 	// Chart name. Defaults to `Your chart`.
 	Name *string `pulumi:"name"`
@@ -264,7 +264,7 @@ type DashboardChartState struct {
 	Explanation pulumi.StringPtrInput
 	// The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
 	ExploreLinkUrl pulumi.StringPtrInput
-	// Grid height. Defaults to '4'.
+	// Grid height. Leave it out of a new chart to make the chart '8' rows tall.
 	H pulumi.IntPtrInput
 	// Chart name. Defaults to `Your chart`.
 	Name pulumi.StringPtrInput
@@ -303,7 +303,7 @@ type dashboardChartArgs struct {
 	Explanation *string `pulumi:"explanation"`
 	// The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
 	ExploreLinkUrl *string `pulumi:"exploreLinkUrl"`
-	// Grid height. Defaults to '4'.
+	// Grid height. Leave it out of a new chart to make the chart '8' rows tall.
 	H *int `pulumi:"h"`
 	// Chart name. Defaults to `Your chart`.
 	Name *string `pulumi:"name"`
@@ -333,7 +333,7 @@ type DashboardChartArgs struct {
 	Explanation pulumi.StringPtrInput
 	// The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. null when the chart has none. Remove the argument to remove the link.
 	ExploreLinkUrl pulumi.StringPtrInput
-	// Grid height. Defaults to '4'.
+	// Grid height. Leave it out of a new chart to make the chart '8' rows tall.
 	H pulumi.IntPtrInput
 	// Chart name. Defaults to `Your chart`.
 	Name pulumi.StringPtrInput
@@ -463,7 +463,7 @@ func (o DashboardChartOutput) ExploreLinkUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DashboardChart) pulumi.StringPtrOutput { return v.ExploreLinkUrl }).(pulumi.StringPtrOutput)
 }
 
-// Grid height. Defaults to '4'.
+// Grid height. Leave it out of a new chart to make the chart '8' rows tall.
 func (o DashboardChartOutput) H() pulumi.IntOutput {
 	return o.ApplyT(func(v *DashboardChart) pulumi.IntOutput { return v.H }).(pulumi.IntOutput)
 }

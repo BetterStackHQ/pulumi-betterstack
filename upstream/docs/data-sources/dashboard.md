@@ -71,7 +71,7 @@ Read-Only:
 - `variable_type` (String) The type of the variable, `source`, `date`, `datetime`, `string`, `number`, `sql_expression`, `select_value`, `boolean`, `select_with_sql` or `select_predefined_sql`.
 - `values` (List of String) The variable's current values as strings, or an empty list when it has none. For a `source` variable, the IDs of the selected sources.
 - `default_values` (List of String) The variable's default values as strings, or an empty list when it has none.
-- `sql_definition` (String) The SQL expression whose distinct values are the options of a `select_with_sql` variable, such as `JSONExtractString(raw, 'service')`. The expression runs against the variable's source over the selected range.
+- `sql_definition` (String) The SQL expression whose distinct values are the options of a `select_with_sql` variable, such as `label('service')`. The expression runs against the metrics of the variable's source over the selected range. A logs source's metrics hold its logs' labels, so read a field with `label()`, not from `raw`.
 - `structured_value` (Attributes) The variable's other settings, such as the selected sources of a `source` variable in `canonicalSourceIds` and its services in `serviceIds`, or the saved filters of a `select_predefined_sql` variable. Left out when not set. (see [below for nested schema](#nestedatt--variables--structured_value))
 - `allow_multiple_values` (Boolean) Whether a `select_value` or `select_with_sql` variable accepts more than one value at a time.
 - `source_ids` (List of String) The IDs of the sources a `source` variable selects. Each must be one of your sources.

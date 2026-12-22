@@ -25,7 +25,7 @@ import * as utilities from "./utilities";
  *     name: "Errors",
  *     queries: [{
  *         queryType: "sql_expression",
- *         sqlQuery: "SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time",
+ *         sqlQuery: "SELECT {{time}} AS time, sumIf(logs_count, lower(coalesce(label('level'), label('severity_text'), label('severity'))) = 'error') AS value FROM {{source}} WHERE dt >= {{start_time}} AND dt < {{end_time}} GROUP BY time",
  *     }],
  * });
  * ```
@@ -49,7 +49,7 @@ import * as utilities from "./utilities";
  *     },
  *     queries: [{
  *         queryType: "sql_expression",
- *         sqlQuery: "SELECT count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error'",
+ *         sqlQuery: "SELECT sumIf(logs_count, lower(coalesce(label('level'), label('severity_text'), label('severity'))) = 'error') AS value FROM {{source}} WHERE dt >= {{start_time}} AND dt < {{end_time}}",
  *     }],
  * });
  * ```
@@ -146,7 +146,7 @@ export class DashboardChart extends pulumi.CustomResource {
      */
     declare public readonly exploreLinkUrl: pulumi.Output<string | undefined>;
     /**
-     * Grid height. Defaults to '4'.
+     * Grid height. Leave it out of a new chart to make the chart '8' rows tall.
      */
     declare public readonly h: pulumi.Output<number>;
     /**
@@ -259,7 +259,7 @@ export interface DashboardChartState {
      */
     exploreLinkUrl?: pulumi.Input<string | undefined>;
     /**
-     * Grid height. Defaults to '4'.
+     * Grid height. Leave it out of a new chart to make the chart '8' rows tall.
      */
     h?: pulumi.Input<number | undefined>;
     /**
@@ -317,7 +317,7 @@ export interface DashboardChartArgs {
      */
     exploreLinkUrl?: pulumi.Input<string | undefined>;
     /**
-     * Grid height. Defaults to '4'.
+     * Grid height. Leave it out of a new chart to make the chart '8' rows tall.
      */
     h?: pulumi.Input<number | undefined>;
     /**

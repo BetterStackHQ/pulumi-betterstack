@@ -11,7 +11,7 @@ resource "betterstack_dashboard" "checkout" {
   date_range_to      = "now"
   variables = [
     { name = "environment", variable_type = "string", values = ["production"], default_values = ["production"] },
-    { name = "service", variable_type = "select_with_sql", sql_definition = "JSONExtractString(raw, 'service')", allow_multiple_values = true },
+    { name = "level", variable_type = "select_with_sql", sql_definition = "coalesce(label('level'), label('severity_text'), label('severity'))", allow_multiple_values = true },
   ]
 }
 

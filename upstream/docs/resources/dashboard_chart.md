@@ -26,7 +26,7 @@ resource "betterstack_dashboard_chart" "errors" {
   name         = "Errors"
   queries = [{
     query_type = "sql_expression"
-    sql_query  = "SELECT {{time}} AS time, count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error' GROUP BY time"
+    sql_query  = "SELECT {{time}} AS time, sumIf(logs_count, lower(coalesce(label('level'), label('severity_text'), label('severity'))) = 'error') AS value FROM {{source}} WHERE dt >= {{start_time}} AND dt < {{end_time}} GROUP BY time"
   }]
 }
 ```
@@ -46,7 +46,7 @@ resource "betterstack_dashboard_chart" "error_count" {
   settings     = { color_mode = "high_red", color_upper_threshold = 100, color_lower_threshold = 10 }
   queries = [{
     query_type = "sql_expression"
-    sql_query  = "SELECT count(*) AS value FROM {{source}} WHERE dt BETWEEN {{start_time}} AND {{end_time}} AND JSONExtract(raw, 'level', 'Nullable(String)') = 'error'"
+    sql_query  = "SELECT sumIf(logs_count, lower(coalesce(label('level'), label('severity_text'), label('severity'))) = 'error') AS value FROM {{source}} WHERE dt >= {{start_time}} AND dt < {{end_time}}"
   }]
 }
 ```
@@ -107,7 +107,7 @@ This object lives under a parent collection, so its parent is part of its addres
 - `x` (Number, Computed) The chart's horizontal position on the 12-column grid, from `0` at the left. Send `x` and `y` together. A new chart sent without them goes on the dashboard's first free spot, or on the first free spot of `section`.
 - `y` (Number, Computed) The chart's vertical position on the grid, from `0` at the top.
 - `w` (Number) Grid width. Defaults to `6`.
-- `h` (Number) Grid height. Defaults to `4`.
+- `h` (Number, Computed) Grid height. Leave it out of a new chart to make the chart `8` rows tall.
 - `settings` (Attributes, Computed) Display settings for the `chart_type`, such as unit, axes, legend, stacking and decimal places. Switching `x_axis_type` to or from `category` in an update without `queries` turns the chart's Drag & drop queries into `sql_expression` queries with the same SQL. A new chart gets the default settings of its `chart_type` and the ones worked out from the columns its first query returns, and the settings you send override them. When an update changes the first query's SQL, the settings worked out from its new columns replace the ones you don't send. (see [below for nested schema](#nestedatt--settings))
 - `explanation` (String) Explanation of what the chart shows. AI SRE and the chart's AI summary use it.
 - `explore_link_url` (String) The link the chart's Explore icon opens, as a full URL or a path in the web app. Variables in it, such as `{{team_id}}`, are filled in when the icon is drawn. `null` when the chart has none. Remove the argument to remove the link.
@@ -362,7 +362,7 @@ Optional:
 
 Optional:
 
-- `unit` (String) Unit the values are shown in, such as `percent`, `bytes` or `ms`. Table charts use `column_units` instead.
+- `unit` (String) Unit the values are shown in, such as `percent`, `bytes` or `ms`. A `percent` value is a 0 to 1 ratio, so 0.75 shows as 75%. Thresholds, `y_axis_min`, `y_axis_max` and a gauge's `min` and `max` are ratios too. Table charts use `column_units` instead.
 - `custom_unit` (Boolean) Whether `unit` is your own suffix, shown after the value as written and never scaled.
 - `decimal_places` (Number) Number of decimal places shown.
 - `time_column` (String) Column on the X axis, `time` by default. For a category bar chart it's the grouping column.
@@ -392,9 +392,9 @@ Optional:
 - `series_colors` (Map of String) Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `series_name`, as a hex color such as `#22c55e`.
 - `series_order` (List of String) Order the series are shown in, by name.
 - `show_previous_period` (Boolean) Whether a line chart also shows the previous period.
-- `color_mode` (String) How a number chart colors its value. Usually `auto`, `high_green`, `high_red` or `specific_words`.
-- `color_upper_threshold` (Number) Upper threshold of a number chart's colors.
-- `color_lower_threshold` (Number) Lower threshold of a number chart's colors.
+- `color_mode` (String) How a number chart colors its value, or a gauge its arc. Usually `auto`, `high_green`, `high_red` or `specific_words`. A gauge accepts `auto`, `high_green` or `high_red`.
+- `color_upper_threshold` (Number) Upper threshold of a number chart's or gauge's colors.
+- `color_lower_threshold` (Number) Lower threshold of a number chart's or gauge's colors.
 - `color_green_words` (String) Values a number chart shows in green, separated by commas.
 - `color_yellow_words` (String) Values a number chart shows in yellow, separated by commas.
 - `color_red_words` (String) Values a number chart shows in red, separated by commas.
@@ -428,7 +428,7 @@ Optional:
 
 Optional:
 
-- `unit` (String) Unit the column's values are shown in, such as `auto`, `percent` or `bytes`.
+- `unit` (String) Unit the column's values are shown in, such as `auto`, `percent` or `bytes`. A `percent` value is a 0 to 1 ratio, so 0.75 shows as 75%.
 - `custom_unit` (Boolean) Whether `unit` is your own suffix, shown after the value as written and never scaled.
 
 <a id="nestedatt--settings--value_categories"></a>

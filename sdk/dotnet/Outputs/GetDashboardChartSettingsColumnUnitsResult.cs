@@ -18,7 +18,7 @@ namespace Pulumi.BetterStack.Outputs
         /// </summary>
         public readonly bool CustomUnit;
         /// <summary>
-        /// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'.
+        /// Unit the column's values are shown in, such as 'auto', 'percent' or 'bytes'. A 'percent' value is a 0 to 1 ratio, so 0.75 shows as 75%.
         /// </summary>
         public readonly string Unit;
 

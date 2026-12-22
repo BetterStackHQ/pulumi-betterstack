@@ -46,7 +46,7 @@ public final class ExplorationVariable {
      */
     private @Nullable List<String> sourceIds;
     /**
-     * @return The SQL expression whose distinct values are the options of a &#39;select_with_sql&#39; variable, such as `JSONExtractString(raw, &#39;service&#39;)`. The expression runs against the variable&#39;s source over the selected range.
+     * @return The SQL expression whose distinct values are the options of a &#39;select_with_sql&#39; variable, such as `label(&#39;service&#39;)`. When the exploration is saved, the expression is checked against the metrics of the variable&#39;s source. A logs source&#39;s metrics hold its logs&#39; labels, so read a field with `label()`, not from &#39;raw&#39;.
      * 
      */
     private @Nullable String sqlDefinition;
@@ -110,7 +110,7 @@ public final class ExplorationVariable {
         return this.sourceIds == null ? List.of() : this.sourceIds;
     }
     /**
-     * @return The SQL expression whose distinct values are the options of a &#39;select_with_sql&#39; variable, such as `JSONExtractString(raw, &#39;service&#39;)`. The expression runs against the variable&#39;s source over the selected range.
+     * @return The SQL expression whose distinct values are the options of a &#39;select_with_sql&#39; variable, such as `label(&#39;service&#39;)`. When the exploration is saved, the expression is checked against the metrics of the variable&#39;s source. A logs source&#39;s metrics hold its logs&#39; labels, so read a field with `label()`, not from &#39;raw&#39;.
      * 
      */
     public Optional<String> sqlDefinition() {

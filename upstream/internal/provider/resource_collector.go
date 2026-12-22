@@ -1099,6 +1099,7 @@ func (r *CollectorResource) updateBody(ctx context.Context, config, plan, state 
 func (r *CollectorResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx = withAPIWarnings(ctx, &resp.Diagnostics, "creating collector")
 	defer rememberConfigured(ctx, req.Config, resp.Private, collectorKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan CollectorModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request CollectorModel
@@ -1427,6 +1428,7 @@ func (r *CollectorResource) Update(ctx context.Context, req resource.UpdateReque
 	defer clearImported(ctx, resp.Private, &resp.Diagnostics)
 	defer keepPlannedDeletionProtection(ctx, req, resp)
 	defer rememberConfigured(ctx, req.Config, resp.Private, collectorKeptOnRemoval, &resp.Diagnostics)
+	defer rememberConfiguredParts(ctx, req.Config, resp.Private, &resp.Diagnostics)
 	var plan CollectorModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	var request CollectorModel
@@ -1490,6 +1492,8 @@ func (r *CollectorResource) Delete(ctx context.Context, req resource.DeleteReque
 var collectorKeptOnRemoval = []string{"configuration", "connected_source_ids", "live_tail_pattern", "live_tail_pattern_spans", "logs_retention", "metrics_retention", "service_fields"}
 
 func (r *CollectorResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	// Deferred, so it sees the plan the steps below leave.
+	defer warnRemovedParts(ctx, "betterstack_collector", req, resp)
 	// Deferred, so it sees the plan the steps below leave.
 	defer planNoChangeForZoneNames(ctx, req, resp, "collector_logs_transformation", "collector_metrics_transformation", "collector_traces_transformation", "ingestion_logs_transformation", "ingestion_traces_transformation")
 	refuseUnnamedTeam(ctx, req, resp, r.client, "collector")

@@ -110,14 +110,14 @@ public final class DashboardVariableArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The SQL expression whose distinct values are the options of a &#39;select_with_sql&#39; variable, such as `JSONExtractString(raw, &#39;service&#39;)`. The expression runs against the variable&#39;s source over the selected range.
+     * The SQL expression whose distinct values are the options of a &#39;select_with_sql&#39; variable, such as `label(&#39;service&#39;)`. The expression runs against the metrics of the variable&#39;s source over the selected range. A logs source&#39;s metrics hold its logs&#39; labels, so read a field with `label()`, not from &#39;raw&#39;.
      * 
      */
     @Import(name="sqlDefinition")
     private @Nullable Output<String> sqlDefinition;
 
     /**
-     * @return The SQL expression whose distinct values are the options of a &#39;select_with_sql&#39; variable, such as `JSONExtractString(raw, &#39;service&#39;)`. The expression runs against the variable&#39;s source over the selected range.
+     * @return The SQL expression whose distinct values are the options of a &#39;select_with_sql&#39; variable, such as `label(&#39;service&#39;)`. The expression runs against the metrics of the variable&#39;s source over the selected range. A logs source&#39;s metrics hold its logs&#39; labels, so read a field with `label()`, not from &#39;raw&#39;.
      * 
      */
     public Optional<Output<String>> sqlDefinition() {
@@ -359,7 +359,7 @@ public final class DashboardVariableArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param sqlDefinition The SQL expression whose distinct values are the options of a &#39;select_with_sql&#39; variable, such as `JSONExtractString(raw, &#39;service&#39;)`. The expression runs against the variable&#39;s source over the selected range.
+         * @param sqlDefinition The SQL expression whose distinct values are the options of a &#39;select_with_sql&#39; variable, such as `label(&#39;service&#39;)`. The expression runs against the metrics of the variable&#39;s source over the selected range. A logs source&#39;s metrics hold its logs&#39; labels, so read a field with `label()`, not from &#39;raw&#39;.
          * 
          * @return builder
          * 
@@ -370,7 +370,7 @@ public final class DashboardVariableArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param sqlDefinition The SQL expression whose distinct values are the options of a &#39;select_with_sql&#39; variable, such as `JSONExtractString(raw, &#39;service&#39;)`. The expression runs against the variable&#39;s source over the selected range.
+         * @param sqlDefinition The SQL expression whose distinct values are the options of a &#39;select_with_sql&#39; variable, such as `label(&#39;service&#39;)`. The expression runs against the metrics of the variable&#39;s source over the selected range. A logs source&#39;s metrics hold its logs&#39; labels, so read a field with `label()`, not from &#39;raw&#39;.
          * 
          * @return builder
          * 
