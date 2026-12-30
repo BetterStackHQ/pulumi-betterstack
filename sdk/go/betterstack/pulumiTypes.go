@@ -8675,7 +8675,7 @@ type DashboardChartSettings struct {
 	ColorGreenWords *string `pulumi:"colorGreenWords"`
 	// Lower threshold of a number chart's or gauge's colors.
 	ColorLowerThreshold *float64 `pulumi:"colorLowerThreshold"`
-	// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
+	// How a number chart colors its value, or a gauge its arc and value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 	ColorMode *string `pulumi:"colorMode"`
 	// Values a number chart shows in red, separated by commas.
 	ColorRedWords *string `pulumi:"colorRedWords"`
@@ -8809,7 +8809,7 @@ type DashboardChartSettingsArgs struct {
 	ColorGreenWords pulumi.StringPtrInput `pulumi:"colorGreenWords"`
 	// Lower threshold of a number chart's or gauge's colors.
 	ColorLowerThreshold pulumi.Float64PtrInput `pulumi:"colorLowerThreshold"`
-	// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
+	// How a number chart colors its value, or a gauge its arc and value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 	ColorMode pulumi.StringPtrInput `pulumi:"colorMode"`
 	// Values a number chart shows in red, separated by commas.
 	ColorRedWords pulumi.StringPtrInput `pulumi:"colorRedWords"`
@@ -9014,7 +9014,7 @@ func (o DashboardChartSettingsOutput) ColorLowerThreshold() pulumi.Float64PtrOut
 	return o.ApplyT(func(v DashboardChartSettings) *float64 { return v.ColorLowerThreshold }).(pulumi.Float64PtrOutput)
 }
 
-// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
+// How a number chart colors its value, or a gauge its arc and value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 func (o DashboardChartSettingsOutput) ColorMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DashboardChartSettings) *string { return v.ColorMode }).(pulumi.StringPtrOutput)
 }
@@ -9350,7 +9350,7 @@ func (o DashboardChartSettingsPtrOutput) ColorLowerThreshold() pulumi.Float64Ptr
 	}).(pulumi.Float64PtrOutput)
 }
 
-// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
+// How a number chart colors its value, or a gauge its arc and value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 func (o DashboardChartSettingsPtrOutput) ColorMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DashboardChartSettings) *string {
 		if v == nil {
@@ -14014,7 +14014,7 @@ type ExplorationChartSettings struct {
 	ColorGreenWords *string `pulumi:"colorGreenWords"`
 	// Lower threshold of a number chart's or gauge's colors.
 	ColorLowerThreshold *float64 `pulumi:"colorLowerThreshold"`
-	// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
+	// How a number chart colors its value, or a gauge its arc and value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 	ColorMode *string `pulumi:"colorMode"`
 	// Values a number chart shows in red, separated by commas.
 	ColorRedWords *string `pulumi:"colorRedWords"`
@@ -14148,7 +14148,7 @@ type ExplorationChartSettingsArgs struct {
 	ColorGreenWords pulumi.StringPtrInput `pulumi:"colorGreenWords"`
 	// Lower threshold of a number chart's or gauge's colors.
 	ColorLowerThreshold pulumi.Float64PtrInput `pulumi:"colorLowerThreshold"`
-	// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
+	// How a number chart colors its value, or a gauge its arc and value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 	ColorMode pulumi.StringPtrInput `pulumi:"colorMode"`
 	// Values a number chart shows in red, separated by commas.
 	ColorRedWords pulumi.StringPtrInput `pulumi:"colorRedWords"`
@@ -14353,7 +14353,7 @@ func (o ExplorationChartSettingsOutput) ColorLowerThreshold() pulumi.Float64PtrO
 	return o.ApplyT(func(v ExplorationChartSettings) *float64 { return v.ColorLowerThreshold }).(pulumi.Float64PtrOutput)
 }
 
-// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
+// How a number chart colors its value, or a gauge its arc and value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 func (o ExplorationChartSettingsOutput) ColorMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ExplorationChartSettings) *string { return v.ColorMode }).(pulumi.StringPtrOutput)
 }
@@ -14689,7 +14689,7 @@ func (o ExplorationChartSettingsPtrOutput) ColorLowerThreshold() pulumi.Float64P
 	}).(pulumi.Float64PtrOutput)
 }
 
-// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
+// How a number chart colors its value, or a gauge its arc and value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 func (o ExplorationChartSettingsPtrOutput) ColorMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ExplorationChartSettings) *string {
 		if v == nil {
@@ -45549,7 +45549,7 @@ type GetDashboardChartSettings struct {
 	ColorGreenWords string `pulumi:"colorGreenWords"`
 	// Lower threshold of a number chart's or gauge's colors.
 	ColorLowerThreshold float64 `pulumi:"colorLowerThreshold"`
-	// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
+	// How a number chart colors its value, or a gauge its arc and value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 	ColorMode string `pulumi:"colorMode"`
 	// Values a number chart shows in red, separated by commas.
 	ColorRedWords string `pulumi:"colorRedWords"`
@@ -45683,7 +45683,7 @@ type GetDashboardChartSettingsArgs struct {
 	ColorGreenWords pulumi.StringInput `pulumi:"colorGreenWords"`
 	// Lower threshold of a number chart's or gauge's colors.
 	ColorLowerThreshold pulumi.Float64Input `pulumi:"colorLowerThreshold"`
-	// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
+	// How a number chart colors its value, or a gauge its arc and value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 	ColorMode pulumi.StringInput `pulumi:"colorMode"`
 	// Values a number chart shows in red, separated by commas.
 	ColorRedWords pulumi.StringInput `pulumi:"colorRedWords"`
@@ -45837,7 +45837,7 @@ func (o GetDashboardChartSettingsOutput) ColorLowerThreshold() pulumi.Float64Out
 	return o.ApplyT(func(v GetDashboardChartSettings) float64 { return v.ColorLowerThreshold }).(pulumi.Float64Output)
 }
 
-// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
+// How a number chart colors its value, or a gauge its arc and value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 func (o GetDashboardChartSettingsOutput) ColorMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDashboardChartSettings) string { return v.ColorMode }).(pulumi.StringOutput)
 }
@@ -49526,7 +49526,7 @@ type GetExplorationChartSettings struct {
 	ColorGreenWords string `pulumi:"colorGreenWords"`
 	// Lower threshold of a number chart's or gauge's colors.
 	ColorLowerThreshold float64 `pulumi:"colorLowerThreshold"`
-	// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
+	// How a number chart colors its value, or a gauge its arc and value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 	ColorMode string `pulumi:"colorMode"`
 	// Values a number chart shows in red, separated by commas.
 	ColorRedWords string `pulumi:"colorRedWords"`
@@ -49660,7 +49660,7 @@ type GetExplorationChartSettingsArgs struct {
 	ColorGreenWords pulumi.StringInput `pulumi:"colorGreenWords"`
 	// Lower threshold of a number chart's or gauge's colors.
 	ColorLowerThreshold pulumi.Float64Input `pulumi:"colorLowerThreshold"`
-	// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
+	// How a number chart colors its value, or a gauge its arc and value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 	ColorMode pulumi.StringInput `pulumi:"colorMode"`
 	// Values a number chart shows in red, separated by commas.
 	ColorRedWords pulumi.StringInput `pulumi:"colorRedWords"`
@@ -49814,7 +49814,7 @@ func (o GetExplorationChartSettingsOutput) ColorLowerThreshold() pulumi.Float64O
 	return o.ApplyT(func(v GetExplorationChartSettings) float64 { return v.ColorLowerThreshold }).(pulumi.Float64Output)
 }
 
-// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
+// How a number chart colors its value, or a gauge its arc and value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
 func (o GetExplorationChartSettingsOutput) ColorMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExplorationChartSettings) string { return v.ColorMode }).(pulumi.StringOutput)
 }

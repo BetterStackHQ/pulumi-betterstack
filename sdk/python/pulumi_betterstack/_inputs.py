@@ -7232,7 +7232,7 @@ class DashboardChartSettingsArgsDict(TypedDict):
     """
     color_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
+    How a number chart colors its value, or a gauge its arc and value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
     """
     color_red_words: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -7529,7 +7529,7 @@ class DashboardChartSettingsArgs:
         """
         :param pulumi.Input[_builtins.str] color_green_words: Values a number chart shows in green, separated by commas.
         :param pulumi.Input[_builtins.float] color_lower_threshold: Lower threshold of a number chart's or gauge's colors.
-        :param pulumi.Input[_builtins.str] color_mode: How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
+        :param pulumi.Input[_builtins.str] color_mode: How a number chart colors its value, or a gauge its arc and value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
         :param pulumi.Input[_builtins.str] color_red_words: Values a number chart shows in red, separated by commas.
         :param pulumi.Input[_builtins.float] color_upper_threshold: Upper threshold of a number chart's or gauge's colors.
         :param pulumi.Input[_builtins.str] color_yellow_words: Values a number chart shows in yellow, separated by commas.
@@ -7737,7 +7737,7 @@ class DashboardChartSettingsArgs:
     @pulumi.getter(name="colorMode")
     def color_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
+        How a number chart colors its value, or a gauge its arc and value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
         """
         return pulumi.get(self, "color_mode")
 
@@ -11071,7 +11071,7 @@ class ExplorationChartSettingsArgsDict(TypedDict):
     """
     color_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
+    How a number chart colors its value, or a gauge its arc and value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
     """
     color_red_words: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -11368,7 +11368,7 @@ class ExplorationChartSettingsArgs:
         """
         :param pulumi.Input[_builtins.str] color_green_words: Values a number chart shows in green, separated by commas.
         :param pulumi.Input[_builtins.float] color_lower_threshold: Lower threshold of a number chart's or gauge's colors.
-        :param pulumi.Input[_builtins.str] color_mode: How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
+        :param pulumi.Input[_builtins.str] color_mode: How a number chart colors its value, or a gauge its arc and value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
         :param pulumi.Input[_builtins.str] color_red_words: Values a number chart shows in red, separated by commas.
         :param pulumi.Input[_builtins.float] color_upper_threshold: Upper threshold of a number chart's or gauge's colors.
         :param pulumi.Input[_builtins.str] color_yellow_words: Values a number chart shows in yellow, separated by commas.
@@ -11576,7 +11576,7 @@ class ExplorationChartSettingsArgs:
     @pulumi.getter(name="colorMode")
     def color_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
+        How a number chart colors its value, or a gauge its arc and value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
         """
         return pulumi.get(self, "color_mode")
 

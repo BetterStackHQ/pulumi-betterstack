@@ -25,7 +25,7 @@ namespace Pulumi.BetterStack.Inputs
         public Input<double>? ColorLowerThreshold { get; set; }
 
         /// <summary>
-        /// How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
+        /// How a number chart colors its value, or a gauge its arc and value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
         /// </summary>
         [Input("colorMode")]
         public Input<string>? ColorMode { get; set; }

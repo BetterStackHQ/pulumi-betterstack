@@ -1424,7 +1424,7 @@ export interface DashboardChartSettings {
      */
     colorLowerThreshold?: pulumi.Input<number | undefined>;
     /**
-     * How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
+     * How a number chart colors its value, or a gauge its arc and value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
      */
     colorMode?: pulumi.Input<string | undefined>;
     /**
@@ -2227,7 +2227,7 @@ export interface ExplorationChartSettings {
      */
     colorLowerThreshold?: pulumi.Input<number | undefined>;
     /**
-     * How a number chart colors its value, or a gauge its arc. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
+     * How a number chart colors its value, or a gauge its arc and value. Usually 'auto', 'high_green', 'high_red' or 'specific_words'. A gauge accepts 'auto', 'high_green' or 'high_red'.
      */
     colorMode?: pulumi.Input<string | undefined>;
     /**

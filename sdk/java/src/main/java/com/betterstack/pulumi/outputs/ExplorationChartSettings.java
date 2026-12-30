@@ -31,7 +31,7 @@ public final class ExplorationChartSettings {
      */
     private @Nullable Double colorLowerThreshold;
     /**
-     * @return How a number chart colors its value, or a gauge its arc. Usually &#39;auto&#39;, &#39;high_green&#39;, &#39;high_red&#39; or &#39;specific_words&#39;. A gauge accepts &#39;auto&#39;, &#39;high_green&#39; or &#39;high_red&#39;.
+     * @return How a number chart colors its value, or a gauge its arc and value. Usually &#39;auto&#39;, &#39;high_green&#39;, &#39;high_red&#39; or &#39;specific_words&#39;. A gauge accepts &#39;auto&#39;, &#39;high_green&#39; or &#39;high_red&#39;.
      * 
      */
     private @Nullable String colorMode;
@@ -337,7 +337,7 @@ public final class ExplorationChartSettings {
         return Optional.ofNullable(this.colorLowerThreshold);
     }
     /**
-     * @return How a number chart colors its value, or a gauge its arc. Usually &#39;auto&#39;, &#39;high_green&#39;, &#39;high_red&#39; or &#39;specific_words&#39;. A gauge accepts &#39;auto&#39;, &#39;high_green&#39; or &#39;high_red&#39;.
+     * @return How a number chart colors its value, or a gauge its arc and value. Usually &#39;auto&#39;, &#39;high_green&#39;, &#39;high_red&#39; or &#39;specific_words&#39;. A gauge accepts &#39;auto&#39;, &#39;high_green&#39; or &#39;high_red&#39;.
      * 
      */
     public Optional<String> colorMode() {

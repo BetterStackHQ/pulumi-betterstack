@@ -38,11 +38,11 @@ Set `id`, or filter attributes matching exactly one record.
 
 - `dashboard_group_name` (String) Name of the group this dashboard belongs to. `null` when it's in none, or when your role can't view the group's dashboards.
 - `refresh_interval` (Number) How often the dashboard refreshes its charts, in seconds. `0` turns automatic refresh off.
-- `date_range_from` (String) Default range start, for example now-3h.
-- `date_range_to` (String) Default range end, for example now.
+- `date_range_from` (String) Start of the time range the dashboard opens with, for example `now-3h`.
+- `date_range_to` (String) End of the time range the dashboard opens with, for example `now`.
 - `source_eligibility_sql` (String) SQL that decides which sources this dashboard's charts can read. Returned when you get one dashboard.
 - `variables` (Attributes List) The dashboard's variables, which chart queries use by name, such as `{{source}}`. Returned when you get one dashboard. See [Query variables](https://betterstack.com/docs/logs/dashboards/variables/). (see [below for nested schema](#nestedatt--variables))
-  - Built-in variables: A new dashboard has the built-in `start_time`, `end_time` and `source` variables, or the template's own variables when it's created from one. A built-in `time`, `start_time`, `end_time` or `source` variable the dashboard already has keeps its own type.
+  - Built-in variables: A new dashboard has the built-in `start_time`, `end_time` and `source` variables, or the template's own variables when it's created from one. A built-in `time`, `start_time`, `end_time` or `source` variable the dashboard already has keeps its own type. Charts fill `{{start_time}}` and `{{end_time}}` with the dashboard's time range, `date_range_from` to `date_range_to` until a viewer picks another, in place of the `values` these two variables hold.
   - Creating: The variables you send are added to the new dashboard. A variable named like one the dashboard starts with, built-in or from the template, changes it as an update would. The template's other variables stay.
   - Updating: An update replaces all variables, so a variable you leave out is removed, except the built-in ones.
   - Fields you leave out: For a variable that already exists, any of `variable_type`, `default_values`, `sql_definition`, `structured_value` and `allow_multiple_values` you leave out keeps its value, and `null` clears any of them except `variable_type`.

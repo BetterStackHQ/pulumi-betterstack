@@ -55,14 +55,14 @@ public final class ExplorationChartSettingsArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * How a number chart colors its value, or a gauge its arc. Usually &#39;auto&#39;, &#39;high_green&#39;, &#39;high_red&#39; or &#39;specific_words&#39;. A gauge accepts &#39;auto&#39;, &#39;high_green&#39; or &#39;high_red&#39;.
+     * How a number chart colors its value, or a gauge its arc and value. Usually &#39;auto&#39;, &#39;high_green&#39;, &#39;high_red&#39; or &#39;specific_words&#39;. A gauge accepts &#39;auto&#39;, &#39;high_green&#39; or &#39;high_red&#39;.
      * 
      */
     @Import(name="colorMode")
     private @Nullable Output<String> colorMode;
 
     /**
-     * @return How a number chart colors its value, or a gauge its arc. Usually &#39;auto&#39;, &#39;high_green&#39;, &#39;high_red&#39; or &#39;specific_words&#39;. A gauge accepts &#39;auto&#39;, &#39;high_green&#39; or &#39;high_red&#39;.
+     * @return How a number chart colors its value, or a gauge its arc and value. Usually &#39;auto&#39;, &#39;high_green&#39;, &#39;high_red&#39; or &#39;specific_words&#39;. A gauge accepts &#39;auto&#39;, &#39;high_green&#39; or &#39;high_red&#39;.
      * 
      */
     public Optional<Output<String>> colorMode() {
@@ -1050,7 +1050,7 @@ public final class ExplorationChartSettingsArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param colorMode How a number chart colors its value, or a gauge its arc. Usually &#39;auto&#39;, &#39;high_green&#39;, &#39;high_red&#39; or &#39;specific_words&#39;. A gauge accepts &#39;auto&#39;, &#39;high_green&#39; or &#39;high_red&#39;.
+         * @param colorMode How a number chart colors its value, or a gauge its arc and value. Usually &#39;auto&#39;, &#39;high_green&#39;, &#39;high_red&#39; or &#39;specific_words&#39;. A gauge accepts &#39;auto&#39;, &#39;high_green&#39; or &#39;high_red&#39;.
          * 
          * @return builder
          * 
@@ -1061,7 +1061,7 @@ public final class ExplorationChartSettingsArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param colorMode How a number chart colors its value, or a gauge its arc. Usually &#39;auto&#39;, &#39;high_green&#39;, &#39;high_red&#39; or &#39;specific_words&#39;. A gauge accepts &#39;auto&#39;, &#39;high_green&#39; or &#39;high_red&#39;.
+         * @param colorMode How a number chart colors its value, or a gauge its arc and value. Usually &#39;auto&#39;, &#39;high_green&#39;, &#39;high_red&#39; or &#39;specific_words&#39;. A gauge accepts &#39;auto&#39;, &#39;high_green&#39; or &#39;high_red&#39;.
          * 
          * @return builder
          * 

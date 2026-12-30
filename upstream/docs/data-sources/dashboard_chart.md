@@ -337,7 +337,7 @@ Read-Only:
 - `series_colors` (Map of String) Color of each series on a line, bar, scatter, pie or funnel chart, keyed by its `series_name`, as a hex color such as `#22c55e`.
 - `series_order` (List of String) Order the series are shown in, by name.
 - `show_previous_period` (Boolean) Whether a line chart also shows the previous period.
-- `color_mode` (String) How a number chart colors its value, or a gauge its arc. Usually `auto`, `high_green`, `high_red` or `specific_words`. A gauge accepts `auto`, `high_green` or `high_red`.
+- `color_mode` (String) How a number chart colors its value, or a gauge its arc and value. Usually `auto`, `high_green`, `high_red` or `specific_words`. A gauge accepts `auto`, `high_green` or `high_red`.
 - `color_upper_threshold` (Number) Upper threshold of a number chart's or gauge's colors.
 - `color_lower_threshold` (Number) Lower threshold of a number chart's or gauge's colors.
 - `color_green_words` (String) Values a number chart shows in green, separated by commas.
