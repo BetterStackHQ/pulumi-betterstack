@@ -10,8 +10,9 @@ LDFLAGS      := -X github.com/betterstackhq/pulumi-betterstack/provider.Version=
 export PATH := $(HOME)/.pulumi/bin:$(PATH)
 
 # tfgen's SDK generation leaves a pulumi-package-gen-sdk* and a schema* directory in $TMPDIR for
-# every language and never removes them. The SDK targets give it a directory of their own and remove
-# it afterwards; one a failed run leaves behind is cleared by the next run.
+# every language and never removes them, and the Terraform converter that `schema` runs leaves
+# pulumi-tf-registry*. These targets give them a directory of their own and remove it afterwards;
+# one a failed run leaves behind is cleared by the next run.
 GEN_TMP      := $(CURDIR)/.gen-tmp
 
 .PHONY: tfgen schema provider test upgrade_test build_go_sdk build_sdks clean install_convert_plugins
@@ -20,7 +21,9 @@ GEN_TMP      := $(CURDIR)/.gen-tmp
 # (../generated/terraform), then stamp the version (tfgen strips it; the committed schema
 # should carry it).
 schema:
-	(cd provider && go run -ldflags "$(LDFLAGS)" ./cmd/$(TFGEN) schema --out cmd/$(PROVIDER))
+	rm -rf $(GEN_TMP) && mkdir -p $(GEN_TMP)
+	(cd provider && TMPDIR=$(GEN_TMP) go run -ldflags "$(LDFLAGS)" ./cmd/$(TFGEN) schema --out cmd/$(PROVIDER))
+	rm -rf $(GEN_TMP)
 	ruby stamp_version.rb $(SCHEMA_DIR)/schema.json $(VERSION)
 	ruby java_examples.rb --write
 
